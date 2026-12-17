@@ -1,0 +1,26 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Ephemeris & gravity model data (rebuilt via hpop/scripts/setup_data.py)
+hpop/data/
+*.bsp
+
+# Copyrighted / downloaded academic papers (only Markdown indices & scripts are tracked)
+papers/**/*.pdf
+
+# OS / IDE / temp caches
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+.vscode/

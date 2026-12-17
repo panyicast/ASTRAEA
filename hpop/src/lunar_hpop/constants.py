@@ -1,0 +1,36 @@
+"""Physical and astronomical constants for the unified Lunar HPOP (units: km, s, kg)."""
+
+from __future__ import annotations
+
+# Gravitational parameters (DE440 / IAU 2015, km^3 / s^2)
+GM_EARTH = 398600.435507
+GM_MOON = 4902.800118
+GM_SUN = 132712440041.27942
+GM_VENUS = 324858.592000
+GM_MARS = 42828.375816
+GM_JUPITER = 126712764.100000
+GM_SATURN = 37940584.841800
+
+# Reference radii (km)
+R_EARTH = 6378.1363
+R_MOON = 1737.4
+R_SUN = 695700.0
+
+# Speed of light (km/s), Astronomical Unit (km), standard gravity (km/s^2)
+C_LIGHT = 299792.458
+AU_KM = 149597870.7
+G0_KM_S2 = 9.80665e-3
+
+# Solar radiation pressure at 1 AU (N/m^2 = kg / (m * s^2))
+P_SRP_1AU = 4.56e-6
+
+# Earth sidereal rotation rate (rad/s)
+OMEGA_EARTH = 7.292115146706979e-5
+
+# Time constants
+SECONDS_PER_DAY = 86400.0
+JD_J2000 = 2451545.0
+TT_MINUS_TAI = 32.184
+
+# Earth-Moon system characteristic values
+MOON_SOI_APPROX_KM = 66183.0

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEEP-SPACE HPOP · 人类地外航天任务高精度 3D 轨道重构平台</title>
+  <link rel="stylesheet" href="./styles.css?v=2" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">DEEP-SPACE HPOP</div>
+          <div class="brand-sub">人类地外航天任务高精度动力学重构与 3D 展示系统</div>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist">
+        <button id="tab-3d" class="tab-btn active" data-view="3d">
+          <span class="tab-icon">◎</span> 3D 轨道视图
+        </button>
+        <button id="tab-dossier" class="tab-btn" data-view="dossier">
+          <span class="tab-icon">▤</span> 任务详细数据页
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span id="hdr-mission-badge" class="badge badge-cyan">加载中...</span>
+        <span id="hdr-status-badge" class="badge badge-emerald">DE440s · HPOP</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Mission Selector Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">已重构任务库 <span id="mission-count" class="count-pill">0</span></div>
+          <div class="filter-pills">
+            <button class="pill active" data-filter="all">全部</button>
+            <button class="pill" data-filter="china_lunar">中国探月</button>
+            <button class="pill" data-filter="apollo_lunar">阿波罗</button>
+            <button class="pill" data-filter="artemis_cislunar">深空 / NRHO</button>
+          </div>
+          <input id="mission-search" class="search-input" type="search" placeholder="搜索任务名 / 年份 / 轨道..." />
+        </div>
+        <div id="mission-list" class="mission-list"></div>
+      </aside>
+
+      <!-- Main Content Stage -->
+      <main class="main-stage">
+        <!-- ==================== VIEW 1: 3D ORBIT VIEW ==================== -->
+        <section id="view-3d" class="stage-view active">
+          <div id="canvas-container"></div>
+
+          <!-- Top-Left 3D Controls HUD -->
+          <div class="hud hud-top-left">
+            <div class="hud-group">
+              <div class="hud-label">轨道参考系</div>
+              <div class="seg-control" id="frame-switcher">
+                <button class="seg-btn active" data-frame="EME2000" title="地心惯性系 EME2000/ICRF">地心 EME2000</button>
+                <button class="seg-btn" data-frame="LCI" title="月心惯性系 LCI">月心 LCI</button>
+                <button class="seg-btn" data-frame="SYNODIC" title="地月旋转会合系">地月旋转系</button>
+                <button class="seg-btn" data-frame="SE_SYNODIC" title="日地旋转会合系 (Sun-Earth L1/L2)">日地旋转系</button>
+              </div>
+            </div>
+
+            <div class="hud-group" id="branch-group" style="display:none">
+              <div class="hud-label">航天器分支</div>
+              <div class="seg-control" id="branch-switcher"></div>
+            </div>
+
+            <div class="hud-group">
+              <div class="hud-label">视角聚焦与天体尺度</div>
+              <div class="btn-row">
+                <button class="mini-btn" data-cam="overview">全景</button>
+                <button class="mini-btn" data-cam="earth">地球</button>
+                <button class="mini-btn" data-cam="moon">月球</button>
+                <button class="mini-btn" data-cam="sc">追踪探测器</button>
+                <button class="mini-btn toggle-on" id="btn-scale">1:1 真实尺度</button>
+                <button class="mini-btn toggle-on" id="btn-burns">点火点</button>
+                <button class="mini-btn toggle-on" id="btn-atmo" title="开关地球大气层（散射光晕与云层）">地球大气层</button>
+                <button class="mini-btn toggle-on" id="btn-phase-panel" title="一键切换显示或隐藏左下角任务分段轨道面板">分段列表</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-Right Live Telemetry HUD -->
+          <div class="hud hud-top-right">
+            <div class="hud-header-row">
+              <div>
+                <div id="hud-mission-name" class="hud-mission-name">—</div>
+                <div id="hud-mission-sub" class="hud-mission-sub">—</div>
+              </div>
+              <button id="btn-open-dossier" class="link-btn">查看详实数据页 →</button>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telem-cell">
+                <span class="telem-k">当前历元 (UTC)</span>
+                <span id="t-utc" class="telem-v mono">—</span>
+              </div>
+              <div class="telem-cell">
+                <span class="telem-k">任务阶段</span>
+                <span id="t-phase" class="telem-v phase-tag">—</span>
+              </div>
+              <div class="telem-cell">
+                <span class="telem-k">距地心 / 距地表</span>
+                <span id="t-rearth" class="telem-v mono">—</span>
+              </div>
+              <div class="telem-cell">
+                <span class="telem-k">距月心 / 距月面</span>
+                <span id="t-rmoon" class="telem-v mono">—</span>
+              </div>
+              <div class="telem-cell">
+                <span class="telem-k">速度 (ECI / LCI)</span>
+                <span id="t-vel" class="telem-v mono">—</span>
+              </div>
+              <div class="telem-cell">
+                <span class="telem-k">瞬时质量</span>
+                <span id="t-mass" class="telem-v mono">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Mission Phase Legend -->
+          <div class="hud hud-bottom-left" id="hud-phase-panel">
+            <div class="hud-label-row">
+              <span class="hud-label">任务分段轨道（点击跳转 / 勾选显隐）</span>
+              <div class="hud-label-actions">
+                <button id="btn-all-phases" class="tiny-link">全显</button>
+                <button id="btn-hide-phase-panel" class="tiny-link tiny-link-muted" title="隐藏任务分段轨道面板">隐藏</button>
+              </div>
+            </div>
+            <div id="phase-legend" class="phase-legend"></div>
+          </div>
+
+          <!-- Bottom Playback Bar -->
+          <div class="hud hud-playback">
+            <button id="btn-play" class="play-btn" title="播放 / 暂停">▶</button>
+            <div class="scrubber-wrap">
+              <div id="timeline-markers" class="timeline-markers"></div>
+              <input id="time-scrubber" type="range" min="0" max="1000" value="0" step="1" />
+              <div class="scrubber-meta">
+                <span id="pb-start" class="mono">—</span>
+                <span id="pb-met" class="mono accent">MET 0.00 d</span>
+                <span id="pb-end" class="mono">—</span>
+              </div>
+            </div>
+            <div class="speed-wrap">
+              <label for="speed-select">倍速</label>
+              <select id="speed-select">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2.5">2.5×</option>
+                <option value="6">6×</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Burn Tooltip -->
+          <div id="scene-tooltip" class="scene-tooltip hidden"></div>
+        </section>
+
+        <!-- ==================== VIEW 2: MISSION DATA DOSSIER ==================== -->
+        <section id="view-dossier" class="stage-view dossier-view">
+          <div id="dossier-content" class="dossier-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

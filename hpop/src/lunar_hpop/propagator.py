@@ -1,0 +1,682 @@
+"""Adaptive DOP853 orbit propagator, finite-burn execution, and CSV/CCSDS OEM exporters."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import math
+import pathlib
+from typing import Callable
+
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import least_squares
+
+from .constants import G0_KM_S2, GM_EARTH, GM_MOON, R_EARTH, SECONDS_PER_DAY
+from .forces import HPOPForceModel
+from .time_frames import eme2000_to_synodic, jd_tdb_to_utc_iso, vnb_frame
+
+
+@dataclass
+class ManeuverRecord:
+    name: str
+    jd_tdb: float
+    epoch_utc: str
+    frame: str
+    dv_vec_kms: np.ndarray
+    dv_mag_ms: float
+    mass_before_kg: float
+    mass_after_kg: float
+    r_km: np.ndarray
+    v_before_kms: np.ndarray
+    v_after_kms: np.ndarray
+    engine_name: str = "Impulsive"
+    thrust_n: float = 0.0
+    isp_s: float = 0.0
+    attitude_law: str = "IMPULSIVE"
+    ignition_utc: str = ""
+    cutoff_utc: str = ""
+    burn_duration_s: float = 0.0
+    propellant_used_kg: float = 0.0
+    gravity_loss_ms: float = 0.0
+
+
+@dataclass
+class PropagationSegment:
+    phase: str
+    jd_tdb: np.ndarray
+    r_km: np.ndarray
+    v_kms: np.ndarray
+    mass_kg: np.ndarray
+    t_events: list[np.ndarray] = field(default_factory=list)
+    y_events: list[np.ndarray] = field(default_factory=list)
+
+    @property
+    def final_jd(self) -> float:
+        return float(self.jd_tdb[-1])
+
+    @property
+    def final_r(self) -> np.ndarray:
+        return self.r_km[-1].copy()
+
+    @property
+    def final_v(self) -> np.ndarray:
+        return self.v_kms[-1].copy()
+
+    @property
+    def final_mass(self) -> float:
+        return float(self.mass_kg[-1])
+
+
+@dataclass
+class SpacecraftBranch:
+    """Independent trajectory branch for multi-spacecraft / separated module stages."""
+
+    branch_id: str
+    name_cn: str
+    name_en: str
+    role: str
+    sc_config: object
+    segments: list[PropagationSegment]
+    maneuvers: list[ManeuverRecord] = field(default_factory=list)
+    parent_branch_id: str | None = None
+    split_utc: str = ""
+    split_jd: float | None = None
+    rejoin_jd: float | None = None
+    termination_reason: str = ""
+    color: str = ""
+    summary: dict = field(default_factory=dict)
+
+
+def maneuver_to_dict(m: ManeuverRecord) -> dict:
+    """Serialize a ManeuverRecord into a standardized JSON-compatible dictionary."""
+    return {
+        "name": m.name,
+        "jd_tdb": round(float(m.jd_tdb), 9),
+        "epoch_utc": m.epoch_utc,
+        "frame": m.frame,
+        "engine_name": m.engine_name,
+        "thrust_n": round(float(m.thrust_n), 3),
+        "isp_s": round(float(m.isp_s), 2),
+        "attitude_law": m.attitude_law,
+        "ignition_utc": m.ignition_utc or m.epoch_utc,
+        "cutoff_utc": m.cutoff_utc or m.epoch_utc,
+        "burn_duration_s": round(float(m.burn_duration_s), 2),
+        "dv_mag_ms": round(float(m.dv_mag_ms), 3),
+        "gravity_loss_ms": round(float(m.gravity_loss_ms), 3),
+        "mass_before_kg": round(float(m.mass_before_kg), 3),
+        "mass_after_kg": round(float(m.mass_after_kg), 3),
+        "propellant_used_kg": round(float(m.propellant_used_kg), 4),
+    }
+
+
+def make_impact_events(ephem, jd0_tdb: float) -> list[Callable]:
+    """Return smooth terminal impact-guard events for Moon (500 km) and Earth (R_EARTH + 40 km)."""
+
+    def moon_impact(t_s: float, y: np.ndarray) -> float:
+        rm = ephem.moon_geocentric_pos(jd0_tdb + t_s / SECONDS_PER_DAY)
+        return float(np.linalg.norm(y[:3] - rm) - 500.0)
+
+    moon_impact.terminal = True
+    moon_impact.direction = -1.0
+
+    r_earth_guard = R_EARTH + 40.0
+
+    def earth_impact(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - r_earth_guard)
+
+    earth_impact.terminal = True
+    earth_impact.direction = -1.0
+    return [moon_impact, earth_impact]
+
+
+def trim_segment_before_epoch(
+    seg: PropagationSegment,
+    jd_cutoff: float,
+    r_end: np.ndarray,
+    v_end: np.ndarray,
+    mass_end: float,
+) -> PropagationSegment:
+    """Trim a coast segment so it ends cleanly at jd_cutoff (strictly monotonic timestamps)."""
+    mask = seg.jd_tdb < jd_cutoff - 1e-10
+    if np.any(mask):
+        jd_new = np.append(seg.jd_tdb[mask], jd_cutoff)
+        r_new = np.vstack((seg.r_km[mask], r_end.reshape(1, 3)))
+        v_new = np.vstack((seg.v_kms[mask], v_end.reshape(1, 3)))
+        m_new = np.append(seg.mass_kg[mask], mass_end)
+    else:
+        jd_new = np.array([float(seg.jd_tdb[0]), jd_cutoff], dtype=float)
+        r_new = np.vstack((seg.r_km[0], r_end))
+        v_new = np.vstack((seg.v_kms[0], v_end))
+        m_new = np.array([float(seg.mass_kg[0]), mass_end], dtype=float)
+    return PropagationSegment(phase=seg.phase, jd_tdb=jd_new, r_km=r_new, v_kms=v_new, mass_kg=m_new)
+
+
+class HPOPPropagator:
+    """DOP853 high-precision trajectory propagator coupled to HPOPForceModel."""
+
+    def __init__(self, force_model: HPOPForceModel) -> None:
+        self.fm = force_model
+
+    def propagate(
+        self,
+        jd0_tdb: float,
+        r0_km: np.ndarray,
+        v0_kms: np.ndarray,
+        dt_sec: float,
+        mass_kg: float | None = None,
+        phase: str = "coast",
+        rtol: float = 1e-11,
+        atol: float = 1e-11,
+        dense_step_s: float = 600.0,
+        events: list[Callable] | None = None,
+        max_step_s: float = np.inf,
+        method: str = "DOP853",
+        save_dense: bool = True,
+    ) -> PropagationSegment:
+        """Propagate 6D state over dt_sec (can be negative for backward propagation)."""
+        m_kg = self.fm.sc.mass_kg if mass_kg is None else float(mass_kg)
+        y0 = np.concatenate((np.asarray(r0_km, dtype=float), np.asarray(v0_kms, dtype=float)))
+
+        if abs(dt_sec) < 1e-9:
+            return PropagationSegment(
+                phase=phase,
+                jd_tdb=np.array([jd0_tdb], dtype=float),
+                r_km=y0[:3].reshape(1, 3),
+                v_kms=y0[3:].reshape(1, 3),
+                mass_kg=np.array([m_kg], dtype=float),
+            )
+
+        def rhs(t_s: float, y: np.ndarray) -> np.ndarray:
+            jd_cur = jd0_tdb + t_s / SECONDS_PER_DAY
+            acc = self.fm.acceleration(jd_cur, y[:3], y[3:], mass_kg=m_kg)
+            return np.concatenate((y[3:], acc))
+
+        n_steps = max(2, int(math.ceil(abs(dt_sec) / dense_step_s)) + 1)
+        t_eval = np.linspace(0.0, dt_sec, n_steps)
+
+        need_dense = (events is not None) and save_dense
+        sol = solve_ivp(
+            rhs,
+            (0.0, dt_sec),
+            y0,
+            method=method,
+            t_eval=(t_eval if (events is None and save_dense) else None),
+            dense_output=need_dense,
+            events=events,
+            rtol=rtol,
+            atol=atol,
+            max_step=max_step_s,
+        )
+        if not sol.success:
+            raise RuntimeError(f"{method} propagation failed ({phase}): {sol.message}")
+
+        t_end = float(sol.t[-1])
+        if not save_dense or events is None:
+            t_out = sol.t
+            y_out = sol.y.T
+        else:
+            n_ev_steps = max(2, int(math.ceil(abs(t_end) / dense_step_s)) + 1)
+            t_out = np.linspace(0.0, t_end, n_ev_steps)
+            y_out = sol.sol(t_out).T
+
+        jd_arr = jd0_tdb + t_out / SECONDS_PER_DAY
+        masses = np.full(len(t_out), m_kg, dtype=float)
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=jd_arr,
+            r_km=y_out[:, :3],
+            v_kms=y_out[:, 3:],
+            mass_kg=masses,
+            t_events=list(sol.t_events) if sol.t_events is not None else [],
+            y_events=list(sol.y_events) if sol.y_events is not None else [],
+        )
+
+    def apply_impulsive_burn(
+        self,
+        name: str,
+        jd_tdb: float,
+        r_km: np.ndarray,
+        v_kms: np.ndarray,
+        dv_vec_kms: np.ndarray,
+        frame: str = "VNB",
+        mass_kg: float | None = None,
+        isp_s: float | None = None,
+    ) -> tuple[np.ndarray, float, ManeuverRecord]:
+        """Apply an impulsive delta-V in VNB or EME2000 frame and update propellant mass."""
+        m_before = self.fm.sc.mass_kg if mass_kg is None else float(mass_kg)
+        isp = self.fm.sc.isp_s if isp_s is None else float(isp_s)
+        dv_arr = np.asarray(dv_vec_kms, dtype=float)
+
+        if frame.upper() == "VNB":
+            dv_inertial = vnb_frame(r_km, v_kms) @ dv_arr
+        elif frame.upper() in ("EME2000", "ICRF", "INERTIAL"):
+            dv_inertial = dv_arr
+        else:
+            raise ValueError(f"Unsupported maneuver frame: {frame}")
+
+        dv_mag_kms = float(np.linalg.norm(dv_inertial))
+        v_after = v_kms + dv_inertial
+        m_after = m_before * math.exp(-dv_mag_kms / (isp * G0_KM_S2))
+        utc = jd_tdb_to_utc_iso(jd_tdb)
+        rec = ManeuverRecord(
+            name=name,
+            jd_tdb=jd_tdb,
+            epoch_utc=utc,
+            frame=frame.upper(),
+            dv_vec_kms=dv_arr,
+            dv_mag_ms=dv_mag_kms * 1000.0,
+            mass_before_kg=m_before,
+            mass_after_kg=m_after,
+            r_km=r_km.copy(),
+            v_before_kms=v_kms.copy(),
+            v_after_kms=v_after.copy(),
+            ignition_utc=utc,
+            cutoff_utc=utc,
+            propellant_used_kg=m_before - m_after,
+        )
+        return v_after, m_after, rec
+
+    def propagate_finite_burn(
+        self,
+        jd0_tdb: float,
+        r0_km: np.ndarray,
+        v0_kms: np.ndarray,
+        mass0_kg: float,
+        thrust_n: float,
+        isp_s: float,
+        burn_sec: float,
+        attitude_law: str = "RETROGRADE_LCI",
+        dir_vec: np.ndarray = np.array([1.0, 0.0, 0.0]),
+        phase: str = "finite_burn",
+        rtol: float = 1e-11,
+        atol: float = 1e-11,
+        dense_step_s: float = 30.0,
+        method: str = "DOP853",
+    ) -> PropagationSegment:
+        """Propagate 7D state [r, v, m] under constant-thrust finite burn with real attitude law."""
+        if burn_sec <= 1e-3:
+            return PropagationSegment(
+                phase=phase,
+                jd_tdb=np.array([jd0_tdb], dtype=float),
+                r_km=np.asarray(r0_km, dtype=float).reshape(1, 3),
+                v_kms=np.asarray(v0_kms, dtype=float).reshape(1, 3),
+                mass_kg=np.array([mass0_kg], dtype=float),
+            )
+
+        u_dir = np.asarray(dir_vec, dtype=float)
+        u_norm = float(np.linalg.norm(u_dir))
+        u_dir = u_dir / u_norm if u_norm > 1e-12 else np.array([1.0, 0.0, 0.0])
+        mdot = -thrust_n / (isp_s * 9.80665)  # kg/s
+        y0 = np.concatenate((r0_km, v0_kms, [mass0_kg]))
+        law = attitude_law.upper()
+
+        def rhs(t_s: float, y: np.ndarray) -> np.ndarray:
+            jd_cur = jd0_tdb + t_s / SECONDS_PER_DAY
+            r_cur, v_cur, m_cur = y[:3], y[3:6], max(1.0, float(y[6]))
+            acc = self.fm.acceleration(jd_cur, r_cur, v_cur, mass_kg=m_cur)
+            if law == "PROGRADE_VNB":
+                t_hat = v_cur / float(np.linalg.norm(v_cur))
+            elif law == "RETROGRADE_LCI":
+                _, vm = self.fm.ephem.moon_geocentric_state(jd_cur)
+                v_lci = v_cur - vm
+                t_hat = -v_lci / float(np.linalg.norm(v_lci))
+            elif law == "PROGRADE_LCI":
+                _, vm = self.fm.ephem.moon_geocentric_state(jd_cur)
+                v_lci = v_cur - vm
+                t_hat = v_lci / float(np.linalg.norm(v_lci))
+            elif law == "VNB_VEC":
+                t_hat = vnb_frame(r_cur, v_cur) @ u_dir
+            elif law == "INERTIAL_VEC":
+                t_hat = u_dir
+            else:
+                raise ValueError(f"Unsupported finite-burn attitude law: {attitude_law}")
+            a_thrust = (thrust_n / m_cur) * 1e-3 * t_hat  # km/s^2
+            return np.concatenate((v_cur, acc + a_thrust, [mdot]))
+
+        n_steps = max(3, int(math.ceil(burn_sec / dense_step_s)) + 1)
+        t_eval = np.linspace(0.0, burn_sec, n_steps)
+        sol = solve_ivp(rhs, (0.0, burn_sec), y0, method=method, t_eval=t_eval, rtol=rtol, atol=atol)
+        if not sol.success:
+            raise RuntimeError(f"Finite-burn propagation failed ({phase}): {sol.message}")
+        y_out = sol.y.T
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=jd0_tdb + sol.t / SECONDS_PER_DAY,
+            r_km=y_out[:, :3],
+            v_kms=y_out[:, 3:6],
+            mass_kg=y_out[:, 6],
+        )
+
+    def execute_centered_lunar_brake(
+        self,
+        name: str,
+        jd_p: float,
+        r_p: np.ndarray,
+        v_p: np.ndarray,
+        mass_kg: float,
+        a_target_km: float,
+        thrust_n: float,
+        isp_s: float,
+        engine_name: str,
+        prev_segment: PropagationSegment | None = None,
+        phase: str = "finite_burn_loi",
+    ) -> tuple[PropagationSegment, ManeuverRecord, PropagationSegment | None]:
+        """Execute a center-aligned RETROGRADE_LCI finite burn straddling lunar perilune."""
+        rm, vm = self.fm.ephem.moon_geocentric_state(jd_p)
+        r_lci = r_p - rm
+        v_lci = v_p - vm
+        r_m = float(np.linalg.norm(r_lci))
+        v_m = float(np.linalg.norm(v_lci))
+        v_tgt = math.sqrt(max(0.01, GM_MOON * (2.0 / r_m - 1.0 / a_target_km)))
+        is_prograde = v_tgt > v_m
+        law = "PROGRADE_LCI" if is_prograde else "RETROGRADE_LCI"
+        dv_imp_kms = max(0.001, abs(v_m - v_tgt))
+
+        ve = isp_s * G0_KM_S2
+        mdot = thrust_n / (isp_s * 9.80665)
+        m_prop0 = mass_kg * (1.0 - math.exp(-dv_imp_kms / ve))
+        t_burn0 = max(1.0, m_prop0 / mdot)
+
+        def eval_burn(t_b: float, rtol: float = 1e-7, method: str = "RK45") -> tuple[PropagationSegment, float, np.ndarray, np.ndarray, float]:
+            seg_back = self.propagate(
+                jd_p, r_p, v_p, -0.5 * t_b, mass_kg=mass_kg, phase="back_ign", rtol=rtol, atol=rtol,
+                dense_step_s=max(30.0, t_b / 4.0), method=method, save_dense=False,
+            )
+            jd_ign = seg_back.final_jd
+            r_ign = seg_back.final_r
+            v_ign = seg_back.final_v
+            seg_burn = self.propagate_finite_burn(
+                jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
+                attitude_law=law, phase=phase, rtol=rtol, atol=rtol,
+                dense_step_s=max(15.0, t_b / 30.0), method=method,
+            )
+            rm_e, vm_e = self.fm.ephem.moon_geocentric_state(seg_burn.final_jd)
+            re_l = seg_burn.final_r - rm_e
+            ve_l = seg_burn.final_v - vm_e
+            inv_a_post = 2.0 / float(np.linalg.norm(re_l)) - float(np.dot(ve_l, ve_l)) / GM_MOON
+            return seg_burn, jd_ign, r_ign, v_ign, inv_a_post
+
+        target_inv_a = 1.0 / a_target_km
+        # Fast 1D secant root-finder with RK45 (4-6 evals total, <0.6s)
+        t0_b = t_burn0
+        t1_b = t_burn0 * 1.02
+        f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
+        f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
+        t_burn_f = t1_b
+        for _ in range(5):
+            if abs(f1) < 1e-8 or abs(f1 - f0) < 1e-14:
+                break
+            t_next = max(0.5, min(5000.0, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            f_next = eval_burn(t_next, rtol=1e-7, method="RK45")[4] - target_inv_a
+            t0_b, f0 = t1_b, f1
+            t1_b, f1 = t_next, f_next
+            t_burn_f = t1_b
+
+        seg_burn, jd_ign, r_ign, v_ign, _ = eval_burn(t_burn_f, rtol=1e-11, method="DOP853")
+        m_after = seg_burn.final_mass
+        dv_actual_ms = isp_s * 9.80665 * math.log(mass_kg / m_after)
+        grav_loss_ms = dv_actual_ms - dv_imp_kms * 1000.0
+
+        rec = ManeuverRecord(
+            name=name,
+            jd_tdb=jd_p,
+            epoch_utc=jd_tdb_to_utc_iso(jd_p),
+            frame=law,
+            dv_vec_kms=np.array([(1.0 if is_prograde else -1.0) * dv_actual_ms / 1000.0, 0.0, 0.0]),
+            dv_mag_ms=dv_actual_ms,
+            mass_before_kg=mass_kg,
+            mass_after_kg=m_after,
+            r_km=r_p.copy(),
+            v_before_kms=v_ign.copy(),
+            v_after_kms=seg_burn.final_v.copy(),
+            engine_name=engine_name,
+            thrust_n=thrust_n,
+            isp_s=isp_s,
+            attitude_law=law,
+            ignition_utc=jd_tdb_to_utc_iso(jd_ign),
+            cutoff_utc=jd_tdb_to_utc_iso(seg_burn.final_jd),
+            burn_duration_s=t_burn_f,
+            propellant_used_kg=mass_kg - m_after,
+            gravity_loss_ms=grav_loss_ms,
+        )
+        trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
+        return seg_burn, rec, trimmed_prev
+
+    def execute_centered_perigee_raise(
+        self,
+        name: str,
+        jd_p: float,
+        r_p: np.ndarray,
+        v_p: np.ndarray,
+        mass_kg: float,
+        a_target_km: float,
+        thrust_n: float,
+        isp_s: float,
+        engine_name: str,
+        prev_segment: PropagationSegment | None = None,
+        phase: str = "finite_burn_perigee",
+    ) -> tuple[PropagationSegment, ManeuverRecord, PropagationSegment | None]:
+        """Execute a center-aligned PROGRADE_VNB finite burn straddling Earth perigee."""
+        r_m = float(np.linalg.norm(r_p))
+        v_m = float(np.linalg.norm(v_p))
+        v_tgt = math.sqrt(max(0.01, GM_EARTH * max(1e-8, 2.0 / r_m - 1.0 / a_target_km)))
+        dv_imp_kms = max(0.001, v_tgt - v_m)
+
+        ve = isp_s * G0_KM_S2
+        mdot = thrust_n / (isp_s * 9.80665)
+        m_prop0 = mass_kg * (1.0 - math.exp(-dv_imp_kms / ve))
+        t_burn0 = max(1.0, m_prop0 / mdot)
+
+        def eval_burn(t_b: float, rtol: float = 1e-7, method: str = "RK45") -> tuple[PropagationSegment, float, np.ndarray, np.ndarray, float]:
+            seg_back = self.propagate(
+                jd_p, r_p, v_p, -0.5 * t_b, mass_kg=mass_kg, phase="back_ign_e", rtol=rtol, atol=rtol,
+                dense_step_s=max(30.0, t_b / 4.0), method=method, save_dense=False,
+            )
+            jd_ign, r_ign, v_ign = seg_back.final_jd, seg_back.final_r, seg_back.final_v
+            seg_burn = self.propagate_finite_burn(
+                jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
+                attitude_law="PROGRADE_VNB", phase=phase, rtol=rtol, atol=rtol,
+                dense_step_s=max(15.0, t_b / 30.0), method=method,
+            )
+            rf, vf = seg_burn.final_r, seg_burn.final_v
+            inv_a_post = 2.0 / float(np.linalg.norm(rf)) - float(np.dot(vf, vf)) / GM_EARTH
+            return seg_burn, jd_ign, r_ign, v_ign, inv_a_post
+
+        target_inv_a = 1.0 / a_target_km
+        t0_b = t_burn0
+        t1_b = t_burn0 * 1.02
+        f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
+        f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
+        t_burn_f = t1_b
+        for _ in range(5):
+            if abs(f1) < 1e-9 or abs(f1 - f0) < 1e-15:
+                break
+            t_next = max(0.5, min(6000.0, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            f_next = eval_burn(t_next, rtol=1e-7, method="RK45")[4] - target_inv_a
+            t0_b, f0 = t1_b, f1
+            t1_b, f1 = t_next, f_next
+            t_burn_f = t1_b
+
+        seg_burn, jd_ign, r_ign, v_ign, _ = eval_burn(t_burn_f, rtol=1e-11, method="DOP853")
+        m_after = seg_burn.final_mass
+        dv_actual_ms = isp_s * 9.80665 * math.log(mass_kg / m_after)
+        grav_loss_ms = dv_actual_ms - dv_imp_kms * 1000.0
+
+        rec = ManeuverRecord(
+            name=name,
+            jd_tdb=jd_p,
+            epoch_utc=jd_tdb_to_utc_iso(jd_p),
+            frame="PROGRADE_VNB",
+            dv_vec_kms=np.array([dv_actual_ms / 1000.0, 0.0, 0.0]),
+            dv_mag_ms=dv_actual_ms,
+            mass_before_kg=mass_kg,
+            mass_after_kg=m_after,
+            r_km=r_p.copy(),
+            v_before_kms=v_ign.copy(),
+            v_after_kms=seg_burn.final_v.copy(),
+            engine_name=engine_name,
+            thrust_n=thrust_n,
+            isp_s=isp_s,
+            attitude_law="PROGRADE_VNB",
+            ignition_utc=jd_tdb_to_utc_iso(jd_ign),
+            cutoff_utc=jd_tdb_to_utc_iso(seg_burn.final_jd),
+            burn_duration_s=t_burn_f,
+            propellant_used_kg=mass_kg - m_after,
+            gravity_loss_ms=grav_loss_ms,
+        )
+        trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
+        return seg_burn, rec, trimmed_prev
+
+    def execute_targeted_finite_burn(
+        self,
+        name: str,
+        jd_center: float,
+        r_center: np.ndarray,
+        v_center: np.ndarray,
+        mass_kg: float,
+        dv_vec_kms: np.ndarray,
+        frame: str,
+        thrust_n: float,
+        isp_s: float,
+        engine_name: str,
+        prev_segment: PropagationSegment | None = None,
+        phase: str = "finite_burn_maneuver",
+    ) -> tuple[PropagationSegment, ManeuverRecord, PropagationSegment | None]:
+        """Convert an inertial/VNB delta-V vector into a centered constant-thrust INERTIAL_VEC finite burn."""
+        dv_arr = np.asarray(dv_vec_kms, dtype=float)
+        if frame.upper() == "VNB":
+            dv_iner = vnb_frame(r_center, v_center) @ dv_arr
+        else:
+            dv_iner = dv_arr
+
+        dv_mag_kms = float(np.linalg.norm(dv_iner))
+        u_iner = dv_iner / dv_mag_kms if dv_mag_kms > 1e-12 else np.array([1.0, 0.0, 0.0])
+
+        ve = isp_s * G0_KM_S2
+        mdot = thrust_n / (isp_s * 9.80665)
+        m_prop = mass_kg * (1.0 - math.exp(-dv_mag_kms / ve))
+        t_burn = max(0.2, m_prop / mdot)
+
+        seg_back = self.propagate(
+            jd_center, r_center, v_center, -0.5 * t_burn, mass_kg=mass_kg, phase="back_ign_t", rtol=1e-10, atol=1e-10, dense_step_s=max(30.0, t_burn / 4.0)
+        )
+        jd_ign, r_ign, v_ign = seg_back.final_jd, seg_back.final_r, seg_back.final_v
+        seg_burn = self.propagate_finite_burn(
+            jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_burn,
+            attitude_law="INERTIAL_VEC", dir_vec=u_iner, phase=phase,
+            rtol=1e-11, atol=1e-11, dense_step_s=max(10.0, t_burn / 40.0),
+        )
+        m_after = seg_burn.final_mass
+        dv_actual_ms = isp_s * 9.80665 * math.log(mass_kg / m_after)
+
+        rec = ManeuverRecord(
+            name=name,
+            jd_tdb=jd_center,
+            epoch_utc=jd_tdb_to_utc_iso(jd_center),
+            frame="INERTIAL_VEC",
+            dv_vec_kms=dv_iner,
+            dv_mag_ms=dv_actual_ms,
+            mass_before_kg=mass_kg,
+            mass_after_kg=m_after,
+            r_km=r_center.copy(),
+            v_before_kms=v_ign.copy(),
+            v_after_kms=seg_burn.final_v.copy(),
+            engine_name=engine_name,
+            thrust_n=thrust_n,
+            isp_s=isp_s,
+            attitude_law="INERTIAL_VEC",
+            ignition_utc=jd_tdb_to_utc_iso(jd_ign),
+            cutoff_utc=jd_tdb_to_utc_iso(seg_burn.final_jd),
+            burn_duration_s=t_burn,
+            propellant_used_kg=mass_kg - m_after,
+            gravity_loss_ms=dv_actual_ms - dv_mag_kms * 1000.0,
+        )
+        trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
+        return seg_burn, rec, trimmed_prev
+
+
+def export_trajectory_csv(
+    segments: list[PropagationSegment],
+    fm: HPOPForceModel,
+    out_path: str | pathlib.Path,
+    max_points_per_phase: int | None = None,
+) -> None:
+    """Export multi-segment trajectory to CSV with EME2000, LCI, and Synodic states."""
+    path = pathlib.Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = (
+        "epoch_utc,jd_tdb,phase,mass_kg,"
+        "x_eme2000_km,y_eme2000_km,z_eme2000_km,vx_eme2000_kms,vy_eme2000_kms,vz_eme2000_kms,"
+        "x_lci_km,y_lci_km,z_lci_km,vx_lci_kms,vy_lci_kms,vz_lci_kms,"
+        "x_synodic_km,y_synodic_km,z_synodic_km,r_earth_km,r_moon_km\n"
+    )
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(header)
+        for seg_idx, seg in enumerate(segments):
+            start_i = 0 if seg_idx == 0 else 1
+            n_pts = len(seg.jd_tdb)
+            if max_points_per_phase is not None and (n_pts - start_i) > max_points_per_phase and "burn" not in seg.phase.lower():
+                idxs = np.unique(np.linspace(start_i, n_pts - 1, max_points_per_phase, dtype=int))
+            else:
+                idxs = range(start_i, n_pts)
+            for i in idxs:
+                jd = float(seg.jd_tdb[i])
+                r = seg.r_km[i]
+                v = seg.v_kms[i]
+                m = float(seg.mass_kg[i])
+                rm, vm = fm.ephem.moon_geocentric_state(jd)
+                rlci = r - rm
+                vlci = v - vm
+                rsyn = eme2000_to_synodic(r, rm, vm, center="earth")
+                utc = jd_tdb_to_utc_iso(jd)
+                re_mag = float(np.linalg.norm(r))
+                rm_mag = float(np.linalg.norm(rlci))
+                f.write(
+                    f"{utc},{jd:.9f},{seg.phase},{m:.3f},"
+                    f"{r[0]:.6f},{r[1]:.6f},{r[2]:.6f},{v[0]:.9f},{v[1]:.9f},{v[2]:.9f},"
+                    f"{rlci[0]:.6f},{rlci[1]:.6f},{rlci[2]:.6f},{vlci[0]:.9f},{vlci[1]:.9f},{vlci[2]:.9f},"
+                    f"{rsyn[0]:.6f},{rsyn[1]:.6f},{rsyn[2]:.6f},{re_mag:.6f},{rm_mag:.6f}\n"
+                )
+
+
+def export_ccsds_oem(
+    segments: list[PropagationSegment],
+    out_path: str | pathlib.Path,
+    object_name: str,
+    object_id: str,
+) -> None:
+    """Export trajectory in CCSDS OEM v2.0 format (EME2000, UTC)."""
+    path = pathlib.Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    t_start = jd_tdb_to_utc_iso(float(segments[0].jd_tdb[0]))
+    t_stop = jd_tdb_to_utc_iso(float(segments[-1].jd_tdb[-1]))
+    creation = "2026-12-16T12:00:00.000Z"
+
+    lines = [
+        "CCSDS_OEM_VERS = 2.0",
+        f"CREATION_DATE = {creation}",
+        "ORIGINATOR = LUNAR-HPOP-PYTHON",
+        "",
+        "META_START",
+        f"OBJECT_NAME = {object_name}",
+        f"OBJECT_ID = {object_id}",
+        "CENTER_NAME = EARTH",
+        "REF_FRAME = EME2000",
+        "TIME_SYSTEM = UTC",
+        f"START_TIME = {t_start}",
+        f"STOP_TIME = {t_stop}",
+        "INTERPOLATION = LAGRANGE",
+        "INTERPOLATION_DEGREE = 5",
+        "META_STOP",
+        "",
+    ]
+    for seg_idx, seg in enumerate(segments):
+        start_i = 0 if seg_idx == 0 else 1
+        for i in range(start_i, len(seg.jd_tdb)):
+            utc = jd_tdb_to_utc_iso(float(seg.jd_tdb[i]))
+            r = seg.r_km[i]
+            v = seg.v_kms[i]
+            lines.append(
+                f"{utc} {r[0]:.6f} {r[1]:.6f} {r[2]:.6f} {v[0]:.9f} {v[1]:.9f} {v[2]:.9f}"
+            )
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")

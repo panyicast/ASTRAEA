@@ -1,0 +1,2 @@
+2026-12-16
+Notified user to check the OpenAlex terms of use at https://help.openalex.org/ and to always check the license of the papers retrieved by the skill for any restrictions.

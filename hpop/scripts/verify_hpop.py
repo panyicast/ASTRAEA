@@ -1,0 +1,153 @@
+"""Physics and numerical validation suite for the unified Lunar HPOP."""
+
+from __future__ import annotations
+
+import pathlib
+import numpy as np
+
+from lunar_hpop.constants import GM_EARTH, R_EARTH, R_MOON
+from lunar_hpop.elements import rv_to_coe
+from lunar_hpop.ephemeris import DE440Ephemeris
+from lunar_hpop.forces import (
+    ForceModelConfig,
+    HPOPForceModel,
+    SpacecraftConfig,
+    conical_shadow_factor,
+    exponential_atmosphere_density,
+)
+from lunar_hpop.gravity import SphericalHarmonicsGravity
+from lunar_hpop.propagator import HPOPPropagator
+from lunar_hpop.time_frames import utc_to_jd_tdb
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def check_de440(ephem: DE440Ephemeris) -> None:
+    jd = utc_to_jd_tdb("2024-05-03T09:27:00Z")
+    r_m, v_m = ephem.moon_geocentric_state(jd)
+    r_s, _ = ephem.sun_geocentric_state(jd)
+    d_m = float(np.linalg.norm(r_m))
+    d_s = float(np.linalg.norm(r_s))
+    v_m_mag = float(np.linalg.norm(v_m))
+    assert 356000.0 <= d_m <= 407000.0, f"Unexpected Moon distance: {d_m}"
+    assert 1.47e8 <= d_s <= 1.53e8, f"Unexpected Sun distance: {d_s}"
+    assert 0.9 <= v_m_mag <= 1.15, f"Unexpected Moon speed: {v_m_mag}"
+    print(f"[PASS] DE440s sanity: d_Moon={d_m:.2f} km, v_Moon={v_m_mag:.4f} km/s, d_Sun={d_s/1e6:.3f}M km")
+
+
+def check_pines_gradient(grav: SphericalHarmonicsGravity, label: str, r_base: float) -> None:
+    pts = [
+        ("general", np.array([0.62 * r_base, -0.49 * r_base, 0.71 * r_base])),
+        ("north_pole", np.array([0.0, 0.0, r_base])),
+        ("south_pole", np.array([0.0, 0.0, -r_base])),
+    ]
+    h = 1e-4  # km
+    for tag, pt in pts:
+        _, a_ana = grav.potential_and_accel_perturbation(pt, adaptive=False)
+        assert np.all(np.isfinite(a_ana)), f"{label} {tag} non-finite!"
+        a_fd = np.zeros(3)
+        for i in range(3):
+            dp = np.zeros(3)
+            dp[i] = h
+            u_plus, _ = grav.potential_and_accel_perturbation(pt + dp, adaptive=False)
+            u_minus, _ = grav.potential_and_accel_perturbation(pt - dp, adaptive=False)
+            a_fd[i] = (u_plus - u_minus) / (2.0 * h)
+        rel_err = float(np.linalg.norm(a_ana - a_fd) / max(np.linalg.norm(a_ana), 1e-18))
+        assert rel_err < 1e-8, f"{label} {tag} gradient error {rel_err:.3e}"
+        print(f"[PASS] Pines gradient {label} ({tag}): rel_err={rel_err:.3e}")
+
+
+def check_two_body_conservation(ephem: DE440Ephemeris, eg: SphericalHarmonicsGravity, mg: SphericalHarmonicsGravity) -> None:
+    cfg = ForceModelConfig(
+        use_earth_harmonics=False,
+        use_moon=False,
+        use_moon_harmonics=False,
+        use_sun_and_planets=False,
+        use_srp=False,
+        use_drag=False,
+        use_relativity=False,
+    )
+    fm = HPOPForceModel(ephem, eg, mg, SpacecraftConfig(), cfg)
+    prop = HPOPPropagator(fm)
+    jd0 = utc_to_jd_tdb("2020-11-23T20:30:00Z")
+    r0 = np.array([6578.137, 0.0, 0.0])
+    v0 = np.array([0.0, 10.89, 0.0])
+    coe0 = rv_to_coe(r0, v0, GM_EARTH)
+    seg = prop.propagate(jd0, r0, v0, 10.0 * 86400.0, rtol=1e-12, atol=1e-12, dense_step_s=3600.0)
+    coe1 = rv_to_coe(seg.final_r, seg.final_v, GM_EARTH)
+    dE = abs((coe1["energy_km2_s2"] - coe0["energy_km2_s2"]) / coe0["energy_km2_s2"])
+    dh = abs((coe1["h_km2_s"] - coe0["h_km2_s"]) / coe0["h_km2_s"])
+    assert dE < 1e-11 and dh < 1e-11, f"Two-body drift dE={dE:.3e}, dh={dh:.3e}"
+    print(f"[PASS] 2-body conservation (10 d): |dE/E|={dE:.3e}, |dh/h|={dh:.3e}")
+
+
+def check_full_hpop_reversibility(ephem: DE440Ephemeris, eg: SphericalHarmonicsGravity, mg: SphericalHarmonicsGravity) -> None:
+    dt = 5.0 * 86400.0
+    jd0 = utc_to_jd_tdb("2024-05-03T09:27:00Z")
+
+    # 1. Sunlit cislunar arc with FULL force model (Earth 8x8 + Moon 8x8 + N-body + SRP + 1PN)
+    cfg_full = ForceModelConfig(
+        earth_degree=8,
+        moon_degree=8,
+        use_earth_harmonics=True,
+        use_moon=True,
+        use_moon_harmonics=True,
+        use_sun_and_planets=True,
+        use_srp=True,
+        use_drag=False,
+        use_relativity=True,
+        adaptive_harmonics=False,
+    )
+    prop_full = HPOPPropagator(HPOPForceModel(ephem, eg, mg, SpacecraftConfig(mass_kg=2400.0, area_m2=15.0), cfg_full))
+    r_sunlit = np.array([150000.0, 50000.0, 80000.0])
+    v_sunlit = np.array([-0.5, 1.4, 0.3])
+    fwd_s = prop_full.propagate(jd0, r_sunlit, v_sunlit, dt, rtol=1e-12, atol=1e-13, dense_step_s=1800.0)
+    bwd_s = prop_full.propagate(fwd_s.final_jd, fwd_s.final_r, fwd_s.final_v, -dt, rtol=1e-12, atol=1e-13, dense_step_s=1800.0)
+    pos_err_s = float(np.linalg.norm(bwd_s.final_r - r_sunlit))
+    vel_err_s = float(np.linalg.norm(bwd_s.final_v - v_sunlit))
+    assert pos_err_s < 1e-4 and vel_err_s < 1e-7, f"Sunlit reversibility err pos={pos_err_s:.3e}, vel={vel_err_s:.3e}"
+    print(f"[PASS] Full-HPOP 5-day sunlit reversibility: pos_err={pos_err_s:.3e} km, vel_err={vel_err_s:.3e} km/s")
+
+    # 2. Low-perigee eccentric arc crossing Earth umbra/penumbra (validates shadow-crossing robustness < 50 m)
+    r_ecl = np.array([6580.0, 1200.0, 500.0])
+    v_ecl = np.array([-1.5, 10.4, 2.2])
+    fwd_e = prop_full.propagate(jd0, r_ecl, v_ecl, dt, rtol=1e-12, atol=1e-13, dense_step_s=1800.0)
+    bwd_e = prop_full.propagate(fwd_e.final_jd, fwd_e.final_r, fwd_e.final_v, -dt, rtol=1e-12, atol=1e-13, dense_step_s=1800.0)
+    pos_err_e = float(np.linalg.norm(bwd_e.final_r - r_ecl))
+    vel_err_e = float(np.linalg.norm(bwd_e.final_v - v_ecl))
+    assert pos_err_e < 5e-2, f"Eclipse-crossing reversibility err pos={pos_err_e:.3e} km"
+    print(f"[PASS] Full-HPOP 5-day eclipse-crossing reversibility: pos_err={pos_err_e:.3e} km, vel_err={vel_err_e:.3e} km/s")
+
+
+def check_shadow_and_drag() -> None:
+    r_sun = np.array([1.496e8, 0.0, 0.0])
+    nu_umbra = conical_shadow_factor(np.array([-10000.0, 0.0, 0.0]), r_sun, R_EARTH)
+    nu_lit = conical_shadow_factor(np.array([10000.0, 0.0, 0.0]), r_sun, R_EARTH)
+    nu_pen = conical_shadow_factor(np.array([-10000.0, R_EARTH + 40.0, 0.0]), r_sun, R_EARTH)
+    assert nu_umbra == 0.0, f"Expected umbra 0.0, got {nu_umbra}"
+    assert nu_lit == 1.0, f"Expected lit 1.0, got {nu_lit}"
+    assert 0.0 < nu_pen < 1.0, f"Expected penumbra (0,1), got {nu_pen}"
+    rho_200 = exponential_atmosphere_density(200.0)
+    rho_1200 = exponential_atmosphere_density(1200.0)
+    assert rho_200 > 1e-10 and rho_1200 == 0.0
+    print(f"[PASS] Shadow & drag checks: nu_umbra={nu_umbra}, nu_pen={nu_pen:.4f}, nu_lit={nu_lit}, rho200={rho_200:.3e}")
+
+
+def main() -> None:
+    ephem = DE440Ephemeris(ROOT / "data" / "ephemeris" / "de440s.bsp")
+    eg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "earth_gravity.json")
+    mg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "moon_gravity.json")
+    try:
+        check_de440(ephem)
+        check_pines_gradient(eg, "Earth_8x8", R_EARTH + 500.0)
+        check_pines_gradient(mg, "Moon_8x8", R_MOON + 100.0)
+        check_two_body_conservation(ephem, eg, mg)
+        check_full_hpop_reversibility(ephem, eg, mg)
+        check_shadow_and_drag()
+        print("ALL HPOP PHYSICS & NUMERICAL CHECKS PASSED.")
+    finally:
+        ephem.close()
+
+
+if __name__ == "__main__":
+    main()

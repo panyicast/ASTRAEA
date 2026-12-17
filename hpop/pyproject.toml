@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lunar-hpop"
+version = "0.1.0"
+description = "Unified High-Precision Orbit Propagator (HPOP) for Chinese Lunar Exploration Transfer Orbits"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "jplephem>=2.21",
+    "matplotlib>=3.8",
+    "pypdf>=4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

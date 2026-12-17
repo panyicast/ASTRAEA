@@ -1,0 +1,603 @@
+{
+  "01_嫦娥一号": [
+    {
+      "file": "2010_嫦娥一号卫星受控撞月轨迹测量与落月点坐标分析.pdf",
+      "snippets": [
+        "[p.1] 2004 年 1 月正式立项[1,2]. 于 2007 年 10 月 24 日发射",
+        "[p.6] 一号于 2007 年 10 月 24 日成功发射, 2009 年 3 月 1 日受控"
+      ]
+    },
+    {
+      "file": "2011_Real time monitoring the orbit insertion of Chang'E-1 lunar mission.pdf",
+      "snippets": [
+        "[p.1] China’S first lunar satellite Chang’B1(CBl)was launched on Oct．24，2007．During its 丑ight",
+        "[p.2] words Chang’E-1，Lunar Orbit Insertion(LOI)，Monitoring，Maneuver 1引言",
+        "[p.2] 态f2】；日本的月球探测器KAGUYA于2007年发射，",
+        "[p.2] 年10月24日在西昌卫星发射中心发射．在进入工",
+        "[p.2] CE-1绕月轨道投人制动过程力学模型 CE-1在最后一次近地点点火以后进入地月转移",
+        "[p.3] x i04 km的近月点处，其轨道面相对地 球测站处于正视(face-on)状态，即探测器与测站的",
+        "[p.3] Kit(STK)软件包．在实际LOI制动过程中，跟 踪测量数据是由位于青岛的USB测站提供的．图1",
+        "[p.3] LOI制动过程中探测器相对于测站的视向速度变化(虚线对应持续制动，实线对应脉冲制动) Fig．1",
+        "[p.4] 若将制动后轨道倾角约束在90。±1。范围内，将",
+        "[p.4] 轨道近月点高度约束在208km=c15km范围内，可得",
+        "[p.4] 2525km／s；将轨道远月点高 度约束在200d-15km范围内(即探测器直接进入绕",
+        "[p.4] n=一0 8203km／s 根据设计轨道，CE-1在LOI制动后应进入周期",
+        "[p.4] 所示，其中轨道半长轴及轨道周期与△”_可用6次",
+        "[p.4] 多项式拟合，轨道倾角与△”间用2孜多项式拟合",
+        "[p.4] 图2月固卓标系下LOI制动中△\"与制动后轨道对应",
+        "[p.4] ch“ge dllringthe LOI…v日fThe bold ∞ntm…linge—n“CE-1’目haⅡ}I—trajectory beforem㈨㈣me#wDd础捌】i丑∞n口∞∞t the",
+        "[p.5] Av与制动后轨道周期、半长轴、偏心率之间的关系 Fig．3",
+        "[p.5] CE-1卫星于2007年11月5日到达近月点，制",
+        "[p.6] 显示了对CE-1实际LOI制动前后1h内对双程",
+        "[p.6] LOI制动前后1 h内双程视向速度数据的斜率变化 Fig．5",
+        "[p.7] 6 8l删Imed柚d actum t—way m。学rate ……bdurmgtheLOIm叽euver The heH呵line reprints",
+        "[p.8] 15．72 o．5978 --0．6064 轨道偏心率",
+        "[p.8] 6．335 1．083 --0．2379 轨道倾角"
+      ]
+    },
+    {
+      "file": "2022_Overview of Earth-Moon Transfer Trajectory Modeling and Design.pdf",
+      "snippets": [
+        "[p.1] conventional transfer trajectory design method began with the Hohmann transfer (Fig. 1)andwas",
+        "[p.2] Figure 1: Hohmann transfer geometry",
+        "[p.2] [1]. The direct Moon transfer trajectory is the most commonly used method in engineering tasks [2].",
+        "[p.2] flight time and simple flight control system. The total /Delta1V acquired transferring from a 300 km circular",
+        "[p.2] transfer needs about 4.5 days. Any more time-consuming travel typically sends the spacecraft beyond",
+        "[p.3] hyperbolic velocity is not a necessary condition for a cislunar transfer [6]. By exploiting the concept of",
+        "[p.3] temporary ballistic capture, or weak ballistic capture theory, low-energy transfer [7] was proposed to",
+        "[p.3] recently, in the ARTEMIS [9]andGRAIL missions [10]. For a transfer from a 167 km circular Earth",
+        "[p.3] parking orbit to a 100 km circular cislunar orbit, the low-energy transfer yields improvements over",
+        "[p.3] (or translunar) [5,12]. Trajectories are basically located within the Moon orbit in the interior transfer",
+        "[p.3] point or the periodic orbits [12]. For the exterior transfer, the spacecraft is injected into highly ellipse",
+        "[p.3] transfer could be constructed by using the WSB theory [8,17,18] or the patched manifold technique",
+        "[p.3] L1 point, the exterior transfer has fewer opportunities to transit the L2 point. An effective way to",
+        "[p.3] increase the transfer opportunities is to transit a periodic orbit near the L2 point instead of the point",
+        "[p.3] types of transfer is listed in Table 1.",
+        "[p.4] Table 1: A summary of several different Earth-Moon transfer methods",
+        "[p.4] Direct transfer 3–6 days Quick but fuel consuming Apollo, Lunar,",
+        "[p.4] Phasing looping 2–10 weeks Quick, many launch days",
+        "[p.4] Low-energy 2.5–4 months Low fuel, many launch days but",
+        "[p.4] 2 Traditional Transfer Approach",
+        "[p.4] In 1925, Hohmann [22] discussed the double-impulse transfer method between two circular",
+        "[p.4] condition, maneuvering at the perigee and neglecting the Moon’s influence on the spacecraft. In 1956,",
+        "[p.5] outward/return inclinations to the Moon’s plane on the flight time [28]. It is concluded that the possible",
+        "[p.6] consumption vector for a spacecraft transferring to the Moon. As shown in Fig. 6, λ1 denotes the",
+        "[p.6] total cost (/Delta1V) occurs when the λ1 = 44°. Qi et al. [34] investigated the two-impulse transfer from the",
+        "[p.6] the optimal transfer and the capture point. As illustrated in Fig. 7, /Delta1V generally decreases and",
+        "[p.6] transfer orbit. For the Chang’E-1 mission, two essential midcourse impulses were planned to perform",
+        "[p.6] a small maneuver in the second apogee to increase the height of the perigee to 600 km. The later three"
+      ]
+    }
+  ],
+  "02_嫦娥二号": [
+    {
+      "file": "2011_嫦娥二号卫星非对称降轨控制技术.pdf",
+      "snippets": [
+        "[p.1] 的轨控参数, 并在迭代过程中对目标近月点漂移进行修正. 2010 年 10 月 26 日, 嫦娥二号",
+        "[p.1] 控制卫星由 100 km×100 km 圆轨道转移到近月点距",
+        "[p.1] 月面 15 km 的椭圆轨道. 由于目标轨道近月点位于月",
+        "[p.1] 2) 降轨后卫星近月点在成像区域中心线(北纬",
+        "[p.2] 域, 近月点幅角漂移约 10°. 不同近月点幅角初值的",
+        "[p.2] 如图 2 所示, 控制点即为控后轨道的远月点. 因",
+        "[p.2] 图 2 近月点高度和近月点幅角控制示意图",
+        "[p.3] 月点幅角, 0 为控前轨道近月点幅角, e0 为控前偏心",
+        "[p.3] 率, p0 为控前半通径, p 为控后半通径, e 为控后偏心率,",
+        "[p.3] 近月点高度 15 km, 则近月点幅角偏离 10°左右. 如",
+        "[p.3] 式中, 为控后轨道近月点幅角, 0 为控前轨道近月点",
+        "[p.3] 高度 Hp、近月点幅角和关机时刻 Toff 0, 求解速度增",
+        "[p.4] 使用 LP165 月球引力场模型[8, 9]计算近月点漂移",
+        "[p.4] 区点共间隔约 12 圈, 在此期间不同近月点幅角初值",
+        "[p.4] 虹湾成像区纬度中心为 44.1°, 考虑近月点幅角",
+        "[p.4] 漂移, 则对降轨圈近月点幅角进行偏置, 目标为 34°,",
+        "[p.4] 相应近月点高度降低约 2 km, 并且成像区高度最低.",
+        "[p.4] 2010 年 10 月 26 日 21 时 27 分, 即环月段第 224",
+        "[p.4] 图 6 某组轨道下不同近月点幅角初值的近月点漂移情况",
+        "[p.5] the perilune of the target orbit 1802.104 20.190 108.018 18.924 21:38:50.931 187 No",
+        "[p.5] 标区域上空时近月点最低高度为 15.1 km. 任务执行",
+        "[p.5] 控制目标为 18.840 km, 其中考虑近月点漂移为 4 km.",
+        "[p.6] (a) 近月点纬度漂移; (b) 纬度 44.1°处高度和近月点高度漂移",
+        "[p.6] 6 刘莹莹, 刘睿, 周军. 月球重力场及低轨环月卫星轨道保持仿真分析. 飞行力学, 2009, 27(6): 56–59"
+      ]
+    },
+    {
+      "file": "2013_嫦娥二号卫星飞越4179小行星逼近策略及成像技术.pdf",
+      "snippets": [
+        "[p.1] 轨道转移至日-地 Lagrangian(拉格朗日)L2 点, 开展",
+        "[p.8] 2) 在从 L2 转移 4179 小行星期间, 对地、月、"
+      ]
+    },
+    {
+      "file": "2013_嫦娥二号卫星高可靠高精度变轨控制技术.pdf",
+      "snippets": [
+        "[p.1] 的转移轨道控制需求, 本文提出了适用于从卫星入轨, 经月球和日-地 L2 点至飞越图塔蒂斯小",
+        "[p.1] 发射中心发射升空; 采用直接地月转移方式, 经 1 次",
+        "[p.1] 中途修正, 3 次近月制动和 1 次轨道平面内修正, 嫦",
+        "[p.1] 次加速控制和 5 次中途修正, 到达日-地 L2 环绕轨道,",
+        "[p.1] 向的转移轨道, 经 1 次中途修正和两次临近修正, 于",
+        "[p.1] 道控制, 如从月球轨道出发进入 L2 点的转移轨道,",
+        "[p.2] 嫦娥一号的近地球段调相轨道[4], 嫦娥二号卫星既定",
+        "[p.2] 如图 1 所示. 扩展任务段包括月球逃逸轨道(调相轨",
+        "[p.2] 道)、转移轨道、日-地 L2 点环绕轨道和小行星交会",
+        "[p.2] 点 100 km 的地月转移轨道, 飞行 17 h 后, 进行第 1",
+        "[p.2] 次中途修正, 第 2 次中途修正在入轨后 41 h, 是备选",
+        "[p.2] 的一次中途修正, 在到达近月点前的 24 h 进行第 3",
+        "[p.2] 次中途修正. 卫星在转移轨道上飞行约 112 h 后, 到",
+        "[p.2] 达 100 km 高的近月点. 近月点制动分 3 次进行, 首先",
+        "[p.2] 后进行第 3 次近月点制动, 轨道变成 100 km 圆的环",
+        "[p.2] 月极轨道. 在 100 km 的环月轨道上调整并运行一段",
+        "[p.2] 行第 1 次加速, 将环月轨道变成周期 3.5 h 的椭圆轨",
+        "[p.2] 道; 在 3.5 h 椭圆轨道上运行 7 圈, 在近月点进行第",
+        "[p.2] 2 次加速, 轨道变成 12 h 的环月椭圆轨道; 在 12 h 环",
+        "[p.2] 月椭圆轨道上运行两圈, 在近月点进行第 3 次加速,",
+        "[p.2] 卫星进入从月球到日-地 L2 点的转移轨道. 在转移轨",
+        "[p.2] 道上共安排 4 次中途修正, 经过 103 d 左右的飞行,",
+        "[p.2] 出, 进入过渡轨道, 飞行约 196 d, 控制转移进入与",
+        "[p.2] 第 1 次近月点制动具有唯一性. 必须在近月点附",
+        "[p.5] 精确转移至 L2 点轨道, 而且在 L2 点的轨道维持间隔",
+        "[p.5] 平[7]. 卫星从 L2 转移、飞越 4179 小行星, 实现了创",
+        "[p.5] 03 秒星箭分离, 进入近地点 212.8 km, 远地点",
+        "[p.5] 357000 km, 倾角 28.5°的地月转移轨道; 2010 年 10 月"
+      ]
+    }
+  ],
+  "03_嫦娥三号": [
+    {
+      "file": "2015_Introduction to Chang'e-3 and Analysis of Estimated Mission Trajectory.pdf",
+      "snippets": [
+        "[p.1] Chang'e-3 consisting of a lunar lander and exploration rover was launched on",
+        "[p.1] December 1, 2013 aboard a Long March 3B rocket flying from Xichang space launch",
+        "[p.1] Key Words : Chang'e-3, Direct Transfer Trajectory(직접 전이궤적), Lunar Lander(달 착륙",
+        "[p.8] Fig.8.LaunchandTrans-LunarInjectionOrbit",
+        "[p.12] Table 14. Delta-V of Chang'e-3"
+      ]
+    },
+    {
+      "file": "2015_The Orbital Design and Control Strategy of Chang'e-3 Soft-landing.pdf",
+      "snippets": [
+        "[p.1] with the perilune point of 15km and the",
+        "[p.1] （1）Confirm the position of the perilune",
+        "[p.2] semi-major axis of its orbit; V1 indicates the",
+        "[p.5] by the perilune point with 100 x 15km"
+      ]
+    }
+  ],
+  "04_嫦娥五号T1": [
+    {
+      "file": "2017_Real-time orbit determination for transfer orbit and lunar orbit of the CE-5T1 probe.pdf",
+      "snippets": []
+    },
+    {
+      "file": "2018_Orbit determination of CE-5T1 in Earth-Moon L2 libration point orbit with ground trac.pdf",
+      "snippets": [
+        "[p.1] 我国于2007年和2010年分别发射了“嫦娥一",
+        "[p.1] 年发射了“嫦娥三号”(CE-3)月球探测器, CE-3在月球",
+        "[p.1] 18时0分(UTC时间)发射, 入轨时近地点高度为",
+        "[p.1] 209 km、远地点高度4.13×10",
+        "[p.2] 近月点变轨 2014-11-23 15:11:41-15:26:30 –",
+        "[p.4] 阳辐射压模型). 在TCM2至TCM3期间CE-5T1进行了",
+        "[p.4] 从TCM1到TCM2共有约12 d, 采用约7 d定轨弧段",
+        "[p.4] 另外针对TCM1至TCM2的数据, 尝试仅仅采用测",
+        "[p.4] 从TCM2到TCM3共有约15.5 d, 采用7 d定轨弧段",
+        "[p.4] 重叠1 d的方法分析轨道精度. 由于TCM2后从12月1 1",
+        "[p.4] 表 3 TCM1至TCM2的定轨弧段划分",
+        "[p.4] Table 3 The OD arc from TCM1 to TCM2",
+        "[p.5] 2.3 TCM3至TCM4(L2点逃逸)",
+        "[p.5] 从TCM3到TCM4(L2点逃逸)共有约9 d, 采用5 d",
+        "[p.5] 图 3 (网络版彩图)TCM1-TCM2弧段2的残差图",
+        "[p.5] Figure 3 (Color online) Residuals of arc 2 OD from TCM1 to TCM2.",
+        "[p.6] 图 4 (网络版彩图)TCM1-TCM2的重叠轨道误差",
+        "[p.6] from TCM1 to TCM2.",
+        "[p.6] 表 4 TCM2至TCM3的定轨弧段划分",
+        "[p.6] Table 4 The OD arc from TCM2 to TCM3",
+        "[p.6] 图 5 (网络版彩图)TCM2-TCM3的重叠轨道误差",
+        "[p.6] from TCM2 to TCM3.",
+        "[p.6] 表 5 TCM3至TCM4(L2点逃逸)的定轨弧段划分",
+        "[p.6] Table 5 The OD arc from TCM3 to TCM4",
+        "[p.6] 图 6 (网络版彩图)TCM3-TCM4(L2点逃逸)的重叠轨道误",
+        "[p.6] from TCM3 to TCM4."
+      ]
+    },
+    {
+      "file": "2018_Scheme design of the CHANG’E-5T1 extended mission.pdf",
+      "snippets": [
+        "[p.2] transfer trajectory for the Genesis mission,13–15 demonstrating",
+        "[p.2] as the CHANG’E-5T1, when the epoch and corresponding",
+        "[p.2] tal epoch occurred at 22:18:08.084 (UTC) on October 31, 2014.",
+        "[p.2] 0.98 and a semi-major axis of 361081 km. The service module",
+        "[p.3] 3. Design and control of transfer trajectories",
+        "[p.3] Based on the analysis in Section 1, a direct LP orbit transfer",
+        "[p.3] where Uðt; t0Þ is the state transfer matrix of the trajectory from",
+        "[p.3] the initial epoch t0 to t.",
+        "[p.3] state x0 and epoch t0 are determinative, only the initial velocity",
+        "[p.4] orbit with an altitude of 200 km and an inclination of 45/C176,",
+        "[p.4] transfer and injection method described in Section 3 is adopted",
+        "[p.4] service module into a halo orbit near SEL1. The resulting halo",
+        "[p.4] Ctr2 in Fig. 4(a)) to depart from the L1 halo orbit and then",
+        "[p.4] ﬂy to EML2. A mid-course correction maneuver, i.e., TCM",
+        "[p.4] Fig. 2 Direct LP orbit transfer and injection.",
+        "[p.5] transfer trajectory from EML2 to EML1 is designed. With",
+        "[p.5] a halo orbit near SEL2 without a maneuver. To return to the",
+        "[p.5] Fig. 3 Halo orbit near SEL1 and corresponding transfer",
+        "[p.6] maneuver in the vicinity of SEL2 (i.e., TCM in Fig. 6(b))",
+        "[p.6] and then another maneuver 82 days after TCM (i.e., Ctr5 in",
+        "[p.6] Fig. 7 Transfer trajectory and orbit near EML4 in Scheme II.",
+        "[p.7] L2 to the Moon.24 The transfer trajectory in the ﬁrst stage",
+        "[p.7] by the Moon to enter the L2 orbit. This type of transfer trajec-",
+        "[p.7] with weak stability transfer trajectories.27,28 The second phase,",
+        "[p.7] the transfer trajectory (i.e., Trajectory b in Fig. 8(a)) has iden-",
+        "[p.8] 2 9 Nov 2014 01:10:31.624 Apogee maneuver 47.0",
+        "[p.8] 3 17 Nov 2014 07:12:46.447 Perigee maneuver 35.5",
+        "[p.8] 4 23 Nov 2014 11:04:00.532 Perilune maneuver 255.2"
+      ]
+    }
+  ],
+  "05_鹊桥号与龙江一二号": [
+    {
+      "file": "2019_Technical characteristics of the relay communication satellite “Queqiao” for Chang’e.pdf",
+      "snippets": [
+        "[p.1] 不同于其他月球探测器, 鹊桥首次选择了绕地月L2平动点运行的晕(Halo)轨道以保证对月球背面的着陆器和巡",
+        "[p.2] 身的推进系统实现到地月L2平动点的转移, 完成绕地",
+        "[p.2] 月L2平动点晕(Halo)任务轨道的捕获和修正, 并在该",
+        "[p.2] L2平动点运行的轨道类型很多, 包括Halo轨道和Lissa-",
+        "[p.2] 各种振幅的Halo轨道如图3所示, 因此, 建立高精度的",
+        "[p.3] 于鹊桥运行在绕地月L2平动点Halo轨道上, 离嫦娥四",
+        "[p.3] 图 3 (网络版彩图)绕地月L2平动点的各种振幅Halo轨道",
+        "[p.4] 量要求, 鹊桥的发射重量为448.7 kg, 太阳电池阵最大",
+        "[p.4] 月L2平动点使命轨道的轨道转移、轨道捕获和在使",
+        "[p.5] 道转移, 月球到地月L2点转移, L2点Halo使命轨道捕",
+        "[p.5] 月球附近, 在距月面约100 km处成功实施了近月制动,",
+        "[p.5] 月球至地月L2平动点的转移轨道. 6月14日, 中继星通",
+        "[p.5] 过捕获控制, 最终进入绕地月L2平动点运行的Halo使",
+        "[p.5] 4.1 首次采用绕地月平动点运行的Halo轨道",
+        "[p.5] 信, 鹊桥采用了绕地月L2平动点运行的Halo轨道. 该种",
+        "[p.6] 在近月制动中, 鹊桥的4个20 N发动机连续点火时",
+        "[p.6] 图 8 (网络版彩图)卫星发射前的中继通信天线展开测试",
+        "[p.9] farside. Different from other spacecraft for lunar mission, a Halo orbit around the Earth-Moon liberation point 2 is used first in the"
+      ]
+    },
+    {
+      "file": "2019_Trajectory design and flight results for Chang’e 4-relay satellite.pdf",
+      "snippets": [
+        "[p.1] 关键词 嫦娥四号中继星, 地月L2点, 月球近旁飞行, Halo轨道, 轨道维持, 在轨飞行",
+        "[p.1] 了发射一颗中继卫星至地月L2点Halo轨道以支持月背",
+        "[p.2] 四号中继星于2018年5月21日发射入轨, 与此前两次",
+        "[p.2] 出发到地月L2点的转移轨道和L2点附近的使命轨道",
+        "[p.2] 图 1 轨道类型示意图. (a) Lissajous轨道; (b) Halo轨道",
+        "[p.3] 13000km)的Halo轨道, 开展不同初始相位条件下的轨",
+        "[p.3] 图 2 (网络版彩图)Halo轨道各向振幅关系. (a) 不同A z振幅下的近/远月端位置; (b) 不同A z振幅下的A x和A y振幅",
+        "[p.5] 道为A z向约13000 km的南向Halo轨道, 相应的A x向振",
+        "[p.5] 在L2点附近的长期运行. Halo轨道的维持位置、频率",
+        "[p.5] : (1) 拟Halo轨道方式, 维持目标是轨道在Halo",
+        "[p.5] (2) Halo轨道方式, 其维持目标是严格的Halo轨道.",
+        "[p.5] 星轨道维持选择拟Halo方式, 维持频率为7天左右一",
+        "[p.5] 程如图5所示. 首先由运载火箭发射直接进入地月转",
+        "[p.6] 上中继星择机执行2~3次的捕获机动, 最终进入Halo",
+        "[p.6] 球至L2点转移以及捕获段共4个飞行阶段的轨道, 变",
+        "[p.6] 点倾角等. 图6和7给出关键参数与变轨速度增量之间",
+        "[p.6] 性等因素, 确定了地月转移轨道近月点高度100 km,",
+        "[p.6] 降轨15°到达, 转移时间约4.6天.",
+        "[p.6] 2.2.2 近月制动与捕获控制策略设计",
+        "[p.6] 近月制动至捕获段飞行轨迹示意如图8所示.",
+        "[p.6] 修正. 中途修正共安排了5次, 分别用于修正运载入轨",
+        "[p.6] 排了3次中途修正, 通过调整变轨速度增量瞄准近月",
+        "[p.6] 点目标状态; 近月制动结束后至L2点的转移段安排了",
+        "[p.6] 2次中途修正, 用于消除近月制动控制残差, 其控制策",
+        "[p.6] 略与近月制动策略一致. 轨道修正共安排了3次, 目的",
+        "[p.6] 图 6 转移时间(a)和到达方式(b)对近月制动的影响",
+        "[p.7] 需求, 针对2018年5~6月间的所有发射窗口进行了搜",
+        "[p.7] 索. 发射窗口的计算按照近地点200 km、出发倾角"
+      ]
+    }
+  ],
+  "06_嫦娥四号": [
+    {
+      "file": "2019_Descent trajectory reconstruction and landing site positioning of Chang’E-4 on the lu.pdf",
+      "snippets": [
+        "[p.2] rover are 6 and 3 months, respectively. After launch on December",
+        "[p.2] 8, 2018, CE-4 conducted several stages, including transfer from"
+      ]
+    },
+    {
+      "file": "2020_Vision based Chang’E-4 landing point localization.pdf",
+      "snippets": [
+        "[p.1] 摘要 我国于2018年12月8日发射嫦娥四号月球探测器, 实施世界上首次月球背面软着陆和巡视探测. 探测器着",
+        "[p.5] Figure 5 Flowchart of landing location transfer based on descent"
+      ]
+    }
+  ],
+  "07_嫦娥五号": [
+    {
+      "file": "2021_Guidance Navigation and Control for Chang’E-5 Powered Descent.pdf",
+      "snippets": [
+        "[p.1] launched on 24 Nov., 2020 04 : 30 : 25 (BJT) at Wenchang.",
+        "[p.8] in the body frame, i =1,⋯,6, and δvi denote the diﬀerence"
+      ]
+    },
+    {
+      "file": "2021_Lunar trans-Earth trajectory design and practice for the Chang’e-5 mission.pdf",
+      "snippets": [
+        "[p.1] 计划牵引的2010年前后. 下面从月地转移轨道设计、",
+        "[p.1] 引用格式: 孟占峰, 高珊, 彭兢. 嫦娥五号任务月地转移轨道设计与实践. 中国科学: 技术科学, 2021, 51: 859–872",
+        "[p.2] 律性的结论. Yegorov[5]讨论了月地转移轨道设计中的",
+        "[p.2] v+ 矢量的三脉冲转移策略. Bean[15]提出了从地球",
+        "[p.2] 案. Edelbaum[16]分析了转移时间固定, 从给定圆轨道",
+        "[p.3] 返组合体进入月地转移轨道, 在距地球5000 km高度处",
+        "[p.4] 依然采用4~6天的最优能量的直接转移轨道, 而低能",
+        "[p.4] 图3和4分别给出了不同地月距离下, 转移时间对月地",
+        "[p.4] 间在4~6天左右, 图3的计算结果表明: (1) 转移时间对",
+        "[p.4] 月地转移入射速度增量的影响不超过25 m/s; (2) 再入",
+        "[p.4] 点地固系相对速度大小的量级在10.6 km/s, 转移时间",
+        "[p.4] 图 2 (网络版彩图)月地转移飞行轨迹示意图",
+        "[p.4] 图 3 转移时间对月地转移入口点速度的影响",
+        "[p.4] 图 4 转移时间对地球再入点速度的影响",
+        "[p.5] 6天的转移轨道, 具体如图5所示. 受发射窗口造成的近",
+        "[p.5] 轨道倾角从0°到180°遍历, 再入点在地球表面形成一",
+        "[p.5] 于4~6天的最优转移轨道, 需要将再入角增加到−10°",
+        "[p.5] 以上, 再入轨道倾角大于60°, 才能保证再入点纬度高",
+        "[p.5] 角范围为20°~90°. 倾角越大, 再入航程越短, 当倾角为",
+        "[p.5] 图 5 (网络版彩图)月地转移出发时刻测控条件",
+        "[p.5] 图 6 (网络版彩图)月地转移到达地球的轨道类型",
+        "[p.6] 的月地转移轨道方案, 标称再入倾角设计为45°, 再入",
+        "[p.6] 航程越长. 图9给出了2020年12月每天月地转移轨道对",
+        "[p.6] 图 8 月地转移时间和再入角对再入点位置影响",
+        "[p.6] Figure 8 Location of entry interface with different transfer durations",
+        "[p.7] 月地转移轨道采用转移时间为88, 112或136 h的直接",
+        "[p.7] 120 km, 再入点轨道倾角为45°(地固系), 再入角为",
+        "[p.7] (3) 根据给定的变轨点在初始环月轨道上的纬度"
+      ]
+    },
+    {
+      "file": "2021_Orbit Design Elements of Chang’e 5 Mission.pdf",
+      "snippets": [
+        "[p.1] Moon-to-Earth transfer. First, an overview of the Chang’e 5 mission proﬁle is presented, which is followed by detailed discussions",
+        "[p.2] enters the Moon-to-Earth transfer orbit. After 4–5 days, the",
+        "[p.2] The launch of the Chang’e 5 mission was postponed sev-",
+        "[p.2] decided that the mission would be launched in late 2020,",
+        "[p.2] and three launch windows were identiﬁed: November 24,",
+        "[p.2] launch day was November 24, 2020. The ﬂight sequence",
+        "[p.2] for the launch window, November 24, 2020, is displayed in",
+        "[p.2] Note that the LOI and the TEI are approximately 14 days",
+        "[p.4] TCM-5 TCM-6 TCM-1 TCM-2",
+        "[p.4] Figure 2: Flight sequence of Chang’e 5 mission (launch window 2020-11-24, Beijing time).",
+        "[p.5] celestial sphere, as shown in Figure 4, following the LOI",
+        "[p.5] on the Moon is about 10 km. For the actual ﬂight, the perilune",
+        "[p.5] with a perilune altitude of 15 km. After several revolutions",
+        "[p.6] 4.2. Orbit Inclination Optimization. The optimization of the",
+        "[p.6] the orbit inclination is i =43:7∘ for the example considered",
+        "[p.6] ΔvT in Figure 5 is a two-to-two targeting maneuver: (ΔvT,",
+        "[p.7] Referring to Figure 5, the approximate values of ΔvT and",
+        "[p.7] uT = 241:8∘, ΔvT =40:4 m/s.",
+        "[p.7] two-to-two targeting sequence: (ΔvT, uT) → (hE =15km,",
+        "[p.7] Figure 6: Core algorithm of precision lunar landing and inclination optimization.",
+        "[p.8] ﬁnishes, Δ/C22q = /C22q − /C22qd is computed. If the error transfer matrix",
+        "[p.8] end error Δ/C22q, then a new error transfer matrix is computed",
+        "[p.8] value of the design parameters as /C22p0 = ðΔvT0, uT0ÞT and the",
+        "[p.8] /C22p1 = ΔvT0 + δΔvT0ðÞ uT0",
+        "[p.8] be taken as δðΔvT0Þ =0:001 m/s, δðuT0Þ =0:001∘. Then the",
+        "[p.8] Since P = /C22p1 − /C22p0 /C22p2 − /C22p0½/C138= δðΔvT0Þ δðuT0Þ",
+        "[p.8] is limited, the phasing strategy is impractical [6, 7].",
+        "[p.9] na2 ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ 1 − e2 p sin i ⋅ Δvn, ð18Þ"
+      ]
+    }
+  ],
+  "08_DRO-A_B_L": [
+    {
+      "file": "2023_Multi-orbit lunar GNSS constellation design with distant retrograde orbit and Halo or.pdf",
+      "snippets": [
+        "[p.1] detail. It is concluded that the Halo orbit with a period of 8 days has a better coverage effect on the",
+        "[p.1] DRO and Halo orbits can cover 100% of the Moon surface, provides there are more than 4 visible",
+        "[p.1] project Chang’E-IV mission “Magpie Bridge” relay satellite entered the Halo orbit around the Earth–Moon L2",
+        "[p.1] LP, becoming the world’s first satellite to operate in the L2 Halo orbit5.",
+        "[p.2] satellite mission. Gao9 proposed a lunar communication constellation design using a combination of Halo orbit",
+        "[p.2] consists of Halo orbiting satellites near the L1 and L2 points, to provide navigation and position services for",
+        "[p.2] of using L1-point and L2-point Halo orbits to implement a lunar GNSS system and gave a constellation design",
+        "[p.2] around the Earth–Moon L1 and L2 points mainly include Halo orbit, DROs, etc. Halo orbits revolve around",
+        "[p.2] the L1 or L2 points, and satellites in Halo orbits rotate around the LP, maintaining roughly equal distance from",
+        "[p.3] orbit families are symmetric about the x–y plane (see Fig. 3 left). Halo orbits depart from the L1 or L2 point and",
+        "[p.3] retrograde orbit, in which the satellites running around the L1 and L2 points in a direction opposite to that of",
+        "[p.3] Figure 3. Halo orbit spatial configuration (left) and DRO spatial configuration (right).",
+        "[p.5] Halo orbit is about 8 to 12 days, the period of the L2-point Halo orbit is between 4 and 15 days, and the period",
+        "[p.5] of the DRO is concentrated between 6 and 28 days. To ensure the stability of the multi-orbital constellation,",
+        "[p.5] the period of the Halo orbits we study is limited between 8 and 12 days. The simulation calculation results of",
+        "[p.5] SVOP values for satellite coverage in Halo orbit are shown in Fig. 5. Where T stands for the orbital period, and",
+        "[p.5] From Fig. 5, it can be seen that satellites operating in Halo-North family orbit with an orbital period of about",
+        "[p.5] The simulation calculation results of SVOP values for satellite coverage in DRO orbit are shown in Fig. 6.",
+        "[p.5] DRO satellite, around 0.45. The stability of DRO satellites to cover the equatorial region is stronger than that of",
+        "[p.5] Halo orbit satellites. When the orbital period is 14.8 days and 16.267 days, the coverage effect of the DRO satellite",
+        "[p.5] \"Analysis of the SVOP values\" section, the Halo orbits with revisit periods of 8 days and the DRO with revisit",
+        "[p.5] L1N, L1S, L2N, L2S, DRO1 and DRO2 are used in each case to represent the L1 point northern halo orbit",
+        "[p.5] with a period of 8 days, the L1 point southern halo orbit with a period of 8 days, the L2 point northern halo orbit",
+        "[p.5] with a period of 8 days, the L2 point southern halo orbit with a period of 8 days and the DRO with a period of",
+        "[p.5] 14.680 days and the DRO with a period of 16.17 days, respectively.",
+        "[p.5] All possible cases are shown in Table 1. Due to the symmetry of the Halo orbit, where Case 3-3 and Case",
+        "[p.6] All possible cases are shown in Table 2. Due to the symmetry of Halo orbits, Case 4-1 and Case 4-2, Case",
+        "[p.6] (a) L1 North family Halo orbit"
+      ]
+    },
+    {
+      "file": "2023_Phasing analysis on DRO with impulsive maneuver.pdf",
+      "snippets": [
+        "[p.1] attention. In 2018, Queqiao, the relay satellite of the Chinese Chang’e-4, was launched",
+        "[p.2] et al., 2018). Hence, the DRO is suitable as the parking orbit of a cis-",
+        "[p.2] Murakami and Yamanaka (2015) introduced a DRO rendezvous",
+        "[p.2] (2019) examined transfers between the Near-Rectilinear Halo",
+        "[p.2] Transfer Orbit (sGTO) to NRHOs (Singh et al., 2021a; Singh",
+        "[p.2] orbit (Bucchioni and Innocenti, 2021) and phasing in different",
+        "[p.2] Ma (2017) studied a phasing method using the invariable",
+        "[p.2] phasing studies have considered these errors. Davis et al. (2020)",
+        "[p.3] the phasing problem is presented in Section 3. The characteristics of",
+        "[p.4] 2.4 DRO baseline orbit",
+        "[p.4] The DRO family is illustrated in Figure 2. Among these, a DRO",
+        "[p.4] This orbit is denoted as a 2:1 lunar synodic resonant DRO, which",
+        "[p.4] where t0 is the time the DRO intersects the positive x-axis, and this",
+        "[p.4] We use the DRO trajectory under the CR3BP model as the",
+        "[p.4] DRO still maintains the basic shape as that of the CR3BP-DRO.",
+        "[p.4] averaged period. The DRO phase diagrams in the CR3BP and",
+        "[p.4] ephemerismodelsareshowninFigure 3. The initial epoch of the",
+        "[p.4] DRO in the ephemeris model was 2030/1/1 00:00:00. It is",
+        "[p.4] 3 Phasing problem statement",
+        "[p.4] 2π TDRO /equals θr − θc + Δθ 2π TDRO (6)",
+        "[p.5] rk /equals r− tk , vk /equals v− tk + Δvk,k /equals 2, ...,N (8)",
+        "[p.5] The unsolved variables consist of N pulses: Δvk,k /equals 1, ...,Nand",
+        "[p.5] pulse phasing problem. When N = 2, the preceding equations",
+        "[p.5] 4 Characters of phasing orbit on DRO",
+        "[p.5] Given departure phase θ1 and velocity Δv1, the free ﬂight",
+        "[p.5] The deﬁnition of DRO (2:1) phase. (A) CR3BP model, (B) ephemeris model.",
+        "[p.5] TABLE 1 Multi-impulse phasing model.",
+        "[p.5] initial state x1 /equals xc +[0, Δv1]T x+ k /equals x− k +[0, Δvk]T x+ N−1 /equals x− N−1 +[0, ΔvN−1]T"
+      ]
+    },
+    {
+      "file": "2026_Fuel-Optimal Transfers to Distant Retrograde Orbits Based on the Indirect Method.pdf",
+      "snippets": [
+        "[p.1] Asteroid Redirect Mission [1]. Selected members of the DRO family can remain bound to",
+        "[p.1] considered [2]. For missions accessing these orbits, transfer design must account for both",
+        "[p.2] imum fuel orbital transfers. Jiang et al. [13] developed practical techniques for energy to",
+        "[p.6] selected 0.5 and 3 N cases use a 30-day transfer duration, whereas the selected 15 and 20 N",
+        "[p.7] Figure 1 illustrates the initial and terminal states using the simulated 𝑇max = 0.5 N transfer",
+        "[p.8] When 𝑇max = 0.5 N, 𝑆 remains positive for almost the entire transfer, and the optimal",
+        "[p.11] positive and thrust is applied throughout the transfer. In the selected 3 N case, 𝑆 becomes",
+        "[p.11] 20.6% of the transfer. The 15 N case contains repeated positive and negative intervals, with",
+        "[p.11] and coast regions. In the 20 N case, 𝑆 is negative for approximately 89.5% of the transfer,"
+      ]
+    }
+  ],
+  "09_鹊桥二号与天都一二号": [
+    {
+      "file": "2024_Lunar orbits for telecommunication and navigation services.pdf",
+      "snippets": [
+        "[p.1] Marco Cinelli1(B), Emiliano Ortore2, Giovanni Mengali3, Alessandro A. Quarta3,",
+        "[p.1] with substantial variations in orbit eccentricity (e) [1–3].",
+        "[p.2] [11]. Accordingly, the possibility of exploiting scenarios",
+        "[p.2] [13] the problem related to the determination of frozen",
+        "[p.2] or 180 deg (obtained when the orbital inclination is 90",
+        "[p.3] Fig. 2 Relative inclinations of the Earth’s and the Moon’s equatorial planes. Reproduced with permission from Ref. [19],",
+        "[p.3] Section 3 explains how the frozen orbits in the averaged",
+        "[p.5] 2.1 Frozen orbits with a disturbing body on",
+        "[p.5] The frozen orbits given by Eqs. (12) and (13) represent",
+        "[p.6] Fig. 4 Frozen orbits around the Moon at ω = 0 or 180 deg (a) and at ω = 90 or 270 deg (b), assuming the Earth’s relative",
+        "[p.7] inclination values smaller than 63.43 deg and greater",
+        "[p.7] than 116.57 deg (critical inclinations at only J2). In fact,",
+        "[p.10] probe orbit equal to 0 or 180 deg and an eccentricity",
+        "[p.11] [12] Coﬀey, S. L., Deprit, A., Deprit, E. Frozen orbits",
+        "[p.11] [13] Ma, Y., He, Y., Xu., Zheng, Y. Global searches of frozen",
+        "[p.11] [14] Nie, T., Gurﬁl, P. Lunar frozen orbits revisited. Celestial",
+        "[p.11] [15] Condoleo, E., Cinelli, M., Ortore, E., Circi, C. Frozen"
+      ]
+    },
+    {
+      "file": "2025_Improved Multi-Impulse Insertion Design to Elliptical Lunar Frozen Orbit for South Po.pdf",
+      "snippets": [
+        "[p.3] tical frozen orbits [18]. In 2021, ESA announced the launch of Lunar Pathﬁnder to",
+        "[p.3] demonstrate relay communication technology in ELFO [19]. In 2022, JAXA proposed",
+        "[p.4] ELFO to provide communication services for the lunar south pole [20]. In 2024, China",
+        "[p.4] launched the Queqiao-2 relay satellite, which was deployed for the ﬁrst time in a cir-",
+        "[p.4] cumlunar ELFO to provide relay communication services for the upcoming Chang’e-6,",
+        "[p.4] with speciﬁc orbital inclination and right ascension of the ascending node (RAAN) [21].",
+        "[p.4] tion [25] and forward search algorithms [26] to ﬁnd Earth-Moon WSB transfer orbits.",
+        "[p.4] on launch windows [30]. In contrast, traditional methods complete transfers within",
+        "[p.4] dynamic model of the Earth-Moon system and brieﬂy introduces the ELFO. Section 3",
+        "[p.5] and further proposes an improved multi-impulse LOI method. Section 4 analyzes the",
+        "[p.5] in the Earth-Moon transfer phase orbit design is shown in Table1.",
+        "[p.5] Table 1: The high-ﬁeld dynamic model used in the Earth-Moon transfer phase.",
+        "[p.6] 2.2 Elliptical lunar frozen orbit",
+        "[p.6] of perilune (AOP) ωm inﬂuenced by the Earth’s gravitational perturbation [31, 32],",
+        "[p.6] in a longer communication duration per orbit. Table 3 shows the normal frozen orbit",
+        "[p.6] parameters of the target ELFO used in this paper [10]. To ensure eﬀective coverage",
+        "[p.7] of the lunar south pole, the AOP is required to be 90◦. Fig. 1 shows the target ELFO",
+        "[p.7] seen from the Fig. 1 that ELFO has good stability and essentially does not require",
+        "[p.7] Fig. 1: The target ELFO propagated over one year in the Moon-centered J2000 inertial",
+        "[p.7] Table 3: The normal frozen orbit parameters of the target ELFO [12].",
+        "[p.7] Perilune altitude (km) 200",
+        "[p.7] Apolune altitude (km) 16279.7",
+        "[p.7] Semi-major axis (km) 9977.2",
+        "[p.7] Inclination (deg) 117.302",
+        "[p.7] Eccentricity 0.805818",
+        "[p.7] 3 Earth-Moon direct transfer and improved",
+        "[p.9] 3.2 Design of the Earth-Moon direct transfer orbit",
+        "[p.9] transfer orbit, a hierarchical design method is employed [33, 34], gradually iterating"
+      ]
+    },
+    {
+      "file": "2025_Research on Attitude and Orbit Control Technologies for Queqiao CNRS Constellation Sy.pdf",
+      "snippets": [
+        "[p.1] 行轨道，“鹊桥一号”运行在地月 L2点 Halo轨道，通",
+        "[p.1] 奠定了技术基础。2024年 3月 20日发射入轨的“鹊桥",
+        "[p.1] 行在环月 24 h大椭圆轨道[3]，实现月面南极阴影区",
+        "[p.1] 桥一号”的 L2点 Halo轨道进一步降低年均维轨需要",
+        "[p.2] 格朗日 L1、L2点等 Halo轨道的中继星，重点关注",
+        "[p.2] L2 点近直线晕轨道 （Near-Rectilinear Halo Orbit，",
+        "[p.2] NRHO）运行，平均轨道周期 6.6 d，近月点半径",
+        "[p.2] 3 196～3 557 km，远月点位于月球南极上方约",
+        "[p.3] 步，使 ELFO和 Halo轨道分别达到优于 10 m和 30 m",
+        "[p.3] 于地月 L2点 Halo轨道，提供长期的通信中继服务，",
+        "[p.3] 施中继通信任务时，受益于运行在地月 L2的 Halo轨",
+        "[p.6] 制的可行方法。2022年发射的“北京三号”卫星采",
+        "[p.8] [11] CHIARA P，MAURO P，ALESSANDRO B，et al. Optimization，",
+        "[p.8] [22] 李霜琳，蒲京辉，郭鹏斌，等 . DRO卫星编队同波束差分相对导航"
+      ]
+    }
+  ],
+  "10_嫦娥六号": [
+    {
+      "file": "2025_Technical design and implementation of Chang’e-6 robotic sample return mission on the.pdf",
+      "snippets": [
+        "[p.1] . 2024年5月3日, 嫦娥六号探测器成功发射, 经历",
+        "[p.2] 号大量产品已于2016~2017年完成投产工作. 按照发射",
+        "[p.2] 点约200 km、远地点高度约380000 km地月转移轨道.",
+        "[p.2] 月地转移段和再入回收段等1 1个飞行阶段, 与嫦娥五",
+        "[p.2] 道均选择了转移时间5天左右的入射能量最优轨道.",
+        "[p.3] 4h的环月小椭圆轨道, 利用不同周期轨道的升交点摄",
+        "[p.3] 动差异, 合理选择第三次近月制动进入周期约2 h的",
+        "[p.3] 200km环月圆轨道的时机, 从而调整落点经度, 结合",
+        "[p.3] (1) 环月轨道探测器重力梯度效应影响明显, 需要",
+        "[p.3] 2 发射收拢状态包络 ≤Φ4500mm × 7200mm",
+        "[p.5] 2024年1月8日~9日探测器空运至海南文昌发射",
+        "[p.5] 工作, 嫦娥六号探测器于2024年5月3日成功发射入轨,",
+        "[p.6] (1) 设计了逆行环月轨道方案, 通过调整捕获方向",
+        "[p.6] (2) 采用了基于进动速率差的环月轨道面外参数",
+        "[p.6] 图 3 (网络版彩图)嫦娥六号(a)顺行和(b)逆行轨道动力下",
+        "[p.8] 第二次近月制动后, 在4 h环月大椭圆轨道上开展",
+        "[p.9] 作; 立方星在第一次近月制动后6 h与探测器分离, 开",
+        "[p.11] 15:00, 样品转移开始, 转移过程约9 min; 15:12, 转",
+        "[p.11] 会对接与样品转移任务, 样品转移过程如图10所示.",
+        "[p.11] 立方星于2024年5月8日16:14在12 h环月轨道上与",
+        "[p.12] 图 10 (网络版彩图)样品转移过程图像",
+        "[p.12] Figure 10 (Color online) Photos of sample transfer."
+      ]
+    },
+    {
+      "file": "2026_Mission Orbit Design for the First-Ever Lunar Far-Side Sample Return Mission.pdf",
+      "snippets": [
+        "[p.2] targeting strategy leveraging 3-impulse LOI and 3-impulse",
+        "[p.2] processes, namely, 2 deorbit ignitions (DOIs) of the LAC, 4 phasing",
+        "[p.2] The Chang’e-6 spacecraft was launched into a direct translu-",
+        "[p.2] launch site. It was placed into a nominal 200 km × 380,000 km",
+        "[p.2] highly eccentric orbit with an inclination of 23.3°.",
+        "[p.2] and an inclination of about 135° with respect to the Moon.",
+        "[p.3] the Chang’e-6 spacecraft successively performed 3 LOIs, enter-",
+        "[p.3] 127.5 min, respectively. After about 8 d of loitering in the lunar",
+        "[p.3] 4 phasing maneuvers were scheduled to target a final circular",
+        "[p.3] After about 14 d of loitering, the ORC successively performed",
+        "[p.4] tor at epoch J2000.0 as defined by the International",
+        "[p.4] By selecting J2000.0 as the reference epoch and setting the",
+        "[p.5] J2000.0 epoch retrieved from the DE430 ephemeris file.",
+        "[p.5] /bracketleft.s1rMCE/parenleft.s1T0 /parenright.s1,vMCE/parenleft.s1T0 /parenright.s1/bracketright.s1 at an initial epoch T0 , the spacecraft’s",
+        "[p.5] orbital state /bracketleft.s1rMCE(T ),vMCE(T ) /bracketright.s1 at a specified target epoch",
+        "[p.6] The epoch of separation, denoted as TSep , is scheduled 3 lunar-",
+        "[p.6] descent duration of 15 min, the PDI epoch is designated as",
+        "[p.6] ascent duration of 5 min, the ascent orbit insertion (AOI) epoch",
+        "[p.7] perilune can be set to 15 km; the apolune altitude is set to 180 km,",
+        "[p.7] the argument of the perilune is set to 270°; and the true anomaly",
+        "[p.7] The targeting state at the API epoch involves 2 sets of orbital",
+        "[p.7] Eq. (14) , the in-plane orbital elements at the separation epoch",
+        "[p.8] the ORC at the API epoch. The 4 maneuvers consist of 1",
+        "[p.8] primary phasing maneuver, 1 out-of-plane maneuver, and 2",
+        "[p.8] where CAM RVD = /parenleft.s1ΔvAM 1T , ΔvAM 2N , uAM 2 , ΔvAM 3T , ΔvAM 4R , ΔvAM 4T /parenright.s1T denotes",
+        "[p.8] the design variables. ΔvAM 1T is the transverse component of the",
+        "[p.8] first maneuver; ΔvAM 2N is the normal component of the second",
+        "[p.8] maneuver; ΔvAM 3T is the transverse component of the third"
+      ]
+    }
+  ]
+}

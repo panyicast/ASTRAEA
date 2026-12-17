@@ -1,0 +1,1662 @@
+"""Build 3D WebUI mission data packages and download real NASA Earth/Moon textures.
+
+Usage (from hpop/ directory):
+    uv run python ../webui/build_data.py
+"""
+
+from __future__ import annotations
+
+import csv
+from datetime import datetime, timedelta
+import json
+import math
+import pathlib
+import re
+import sys
+import urllib.request
+from typing import Any
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+HPOP_ROOT = ROOT / "hpop"
+HPOP_SRC = HPOP_ROOT / "src"
+if str(HPOP_SRC) not in sys.path:
+    sys.path.insert(0, str(HPOP_SRC))
+
+from lunar_hpop.constants import GM_EARTH, GM_MOON, R_EARTH, R_MOON, SECONDS_PER_DAY
+from lunar_hpop.elements import rv_to_coe
+from lunar_hpop.ephemeris import DE440Ephemeris
+
+WEBUI_DIR = ROOT / "webui"
+DATA_OUT = WEBUI_DIR / "data"
+MISSIONS_OUT = DATA_OUT / "missions"
+TEX_OUT = WEBUI_DIR / "assets" / "textures"
+
+# Reliable public NASA / Three.js planetary texture mirrors
+TEXTURE_SOURCES: dict[str, list[str]] = {
+    "earth_day.jpg": [
+        "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg",
+        "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg",
+        "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/textures/planets/earth_atmos_2048.jpg",
+    ],
+    "earth_specular.jpg": [
+        "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg",
+        "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/textures/planets/earth_specular_2048.jpg",
+    ],
+    "earth_clouds.png": [
+        "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png",
+        "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/textures/planets/earth_clouds_1024.png",
+    ],
+    "moon_color.jpg": [
+        "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/moon_1024.jpg",
+        "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/textures/planets/moon_1024.jpg",
+    ],
+    "starfield_j2000.jpg": [
+        "https://svs.gsfc.nasa.gov/vis/a000000/a003800/a003895/starmap_4k.jpg",
+        "https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_4k_print.jpg",
+    ],
+}
+
+# Human-readable phase labels and colors
+PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
+    ("earth_parking", "地球停泊轨道", "Earth Parking Orbit", "#38bdf8"),
+    ("photon_phasing", "Lunar Photon 抬轨调相", "Lunar Photon Apogee Raising", "#0ea5e9"),
+    ("phasing_16h", "16h 调相轨道", "16-h Phasing Orbit", "#38bdf8"),
+    ("phasing_24h", "24h 调相轨道", "24-h Phasing Orbit", "#0ea5e9"),
+    ("phasing_48h", "48h 调相轨道", "48-h Phasing Orbit", "#0284c7"),
+    ("stranded", "异常停泊初始轨", "Stranded Initial Orbit", "#f43f5e"),
+    ("rescue", "轨道抢救变轨段", "Orbit Rescue Transfer", "#fb7185"),
+    ("tli", "地月转移点火 (TLI)", "Trans-Lunar Injection", "#f97316"),
+    ("translunar", "地月转移滑行段", "Translunar Coast", "#60a5fa"),
+    ("blt_outbound", "BLT 出发远地点段", "BLT Outbound to Apogee", "#60a5fa"),
+    ("blt_wsb", "弱稳定边界 WSB 滑行段", "WSB Coast", "#a78bfa"),
+    ("blt_inbound", "BLT 返回地月段", "BLT Inbound to Moon", "#38bdf8"),
+    ("blt_final", "NRHO 近月点进近段", "NRHO Perilune Approach", "#818cf8"),
+    ("nrho_post_nim", "NRHO 入轨过渡段", "NRHO Post-NIM Coast", "#2dd4bf"),
+    ("nrho_9_2", "9:2 南 L2 NRHO 工作轨", "9:2 Southern L2 NRHO", "#34d399"),
+    ("finite_burn_nim", "NRHO 入轨制动 (NIM)", "NRHO Insertion (NIM)", "#f97316"),
+    ("finite_burn_icm", "入轨清理机动 (ICM-1)", "Insertion Cleanup (ICM-1)", "#fb923c"),
+    ("finite_burn_omm", "NRHO 轨道维持 (OMM)", "NRHO Maintenance (OMM)", "#eab308"),
+    ("lunar_orbit_rendezvous_wait", "环月等待与交会对接轨", "Lunar Orbit Wait & Rendezvous", "#34d399"),
+    ("tei1_phasing_orbit", "月地入射调相椭圆轨", "TEI-1 Phasing Orbit", "#f472b6"),
+    ("finite_burn_tei1", "首次月地入射 (TEI-1)", "Trans-Earth Injection 1 (TEI-1)", "#f43f5e"),
+    ("finite_burn_tei2", "二次月地入射 (TEI-2)", "Trans-Earth Injection 2 (TEI-2)", "#e11d48"),
+    ("finite_burn_ret_tcm", "月地返回中途修正 (TCM)", "Transearth Return TCM", "#f59e0b"),
+    ("finite_burn_avoidance_sel1", "轨返分离规避点火", "Post-Sep Avoidance Burn", "#fb923c"),
+    ("finite_burn_sel1_inj", "日地 L1 转移注入", "SEL1 Transfer Injection", "#f97316"),
+    ("finite_burn_tcm_sel1", "日地 L1 转移中途修正", "SEL1 Transfer TCM", "#f59e0b"),
+    ("finite_burn_sel1_hoi", "日地 L1 入轨机动 (HOI)", "SEL1 Orbit Insertion (HOI)", "#ec4899"),
+    ("sel1_transfer", "日地 L1 转移滑行段", "Sun-Earth L1 Transfer", "#38bdf8"),
+    ("sel1_halo_orbit", "日地 L1 周期驻留轨", "Sun-Earth L1 Periodic Orbit", "#22d3ee"),
+    ("finite_burn_sel1_dep", "日地 L1 离轨返回机动", "SEL1 Departure Burn", "#fb7185"),
+    ("sel1_return_transfer", "日地 L1 返回地月段", "SEL1 Return to Earth-Moon", "#818cf8"),
+    ("finite_burn_flyby_trim", "月球借力飞越修正", "Lunar Flyby Trim Burn", "#c084fc"),
+    ("cislunar_dro_transfer", "地月空间 DRO 转移段", "Cislunar DRO Transfer", "#60a5fa"),
+    ("finite_burn_dro_tcm", "DRO 转移中途修正", "DRO Transfer TCM", "#f59e0b"),
+    ("finite_burn_droi", "DRO 入轨机动 (DROI)", "DRO Insertion (DROI)", "#f97316"),
+    ("dro_extended_ops", "地月 DRO 拓展工作轨", "Earth-Moon DRO Extended Ops", "#2dd4bf"),
+    ("finite_burn_tcm", "中途轨道修正 (TCM)", "Trajectory Correction (TCM)", "#f59e0b"),
+    ("tcm_out", "去程中途修正 (TCM)", "Outbound TCM", "#f59e0b"),
+    ("tcm", "中途轨道修正 (TCM)", "Trajectory Correction", "#f59e0b"),
+    ("flyby", "近月飞越段", "Lunar Flyby", "#a78bfa"),
+    ("swingby", "月球借力飞越段", "Lunar Swingby", "#a78bfa"),
+    ("pc2", "PC+2 应急返航点火", "PC+2 Abort Burn (LMDE)", "#ef4444"),
+    ("loi1", "近月制动 LOI-1", "Lunar Orbit Insertion 1", "#f97316"),
+    ("loi2", "环月圆化 LOI-2", "LOI-2 Circularization", "#fb923c"),
+    ("loi3", "环月降轨 LOI-3", "LOI-3 Maneuver", "#fdba74"),
+    ("loi", "近月制动捕获 (LOI)", "Lunar Orbit Insertion", "#f97316"),
+    ("capture", "月球捕获过渡轨", "Lunar Capture Orbit", "#c084fc"),
+    ("hoi", "Halo 入轨机动 (HOI)", "Halo Orbit Insertion", "#f97316"),
+    ("halo", "地月 L2 Halo 轨道", "Earth-Moon L2 Halo", "#34d399"),
+    ("dro_a_long_term_ops", "DRO-A 长期在轨驻留", "DRO-A Long-Term Ops", "#2dd4bf"),
+    ("dro_b_companion_dro", "DRO-B 分离后伴飞段", "DRO-B Companion DRO", "#38bdf8"),
+    ("finite_burn_drob_dep", "DRO-B 离轨转 3:2 共振点火", "DRO-B Departure Burn", "#f97316"),
+    ("dro_b_3_2_resonant_patrol", "DRO-B 地月 3:2 共振巡游轨", "DRO-B 3:2 Resonant Patrol", "#a78bfa"),
+    ("finite_burn_sm_avoidance", "服务舱轨返分离规避点火", "SM Avoidance Burn", "#fb923c"),
+    ("sm_phasing_orbit", "服务舱地球大椭圆调相轨", "SM Earth Phasing Orbit", "#38bdf8"),
+    ("sm_eml2_transfer", "服务舱赴地月 L2 转移段", "SM to EML2 Transfer", "#60a5fa"),
+    ("eml2_lissajous_orbit", "地月 L2 Lissajous/Halo 轨", "EML2 Lissajous Orbit", "#22d3ee"),
+    ("eml2_to_moon_return", "地月 L2 重返月球转移段", "EML2 Return to Moon", "#818cf8"),
+    ("extended_lunar_orbit", "拓展 200 km 环月试验轨", "Extended Lunar Orbit", "#34d399"),
+    ("dro", "远距离逆行轨道 (DRO)", "Distant Retrograde Orbit", "#2dd4bf"),
+    ("elfo_ce6_relay_orbit", "24h 冻结轨中继工作段 (嫦娥六号)", "24-h ELFO CE-6 Relay Ops", "#2dd4bf"),
+    ("finite_burn_elfo_trim", "24h 冻结轨定轨微调", "24-h ELFO Trim Burn", "#f59e0b"),
+    ("finite_burn_om_trim", "环月轨道维持修正", "Lunar Orbit Maintenance", "#eab308"),
+    ("finite_burn_deorbit", "受控离轨撞月点火", "Controlled Deorbit Burn", "#ef4444"),
+    ("controlled_lunar_impact", "受控离轨撞月段", "Controlled Lunar Impact", "#f43f5e"),
+    ("powered_descent_landing", "动力下降与月面软着陆", "Powered Descent & Soft Landing", "#f97316"),
+    ("elfo", "24h 环月大椭圆冻结轨", "24-h Lunar ELFO", "#34d399"),
+    ("lunar_orbit", "环月工作轨道", "Lunar Orbit", "#34d399"),
+    ("lunar_work", "环月科学工作轨", "Lunar Working Orbit", "#34d399"),
+    ("descent", "动力下降准备轨", "Descent Prep Orbit", "#eab308"),
+    ("tei", "月地返回点火 (TEI)", "Trans-Earth Injection", "#f43f5e"),
+    ("transearth", "月地返回滑行段", "Transearth Coast", "#818cf8"),
+    ("return", "自由返回地球段", "Earth Return Leg", "#818cf8"),
+    ("entry", "再入走廊段", "Earth Entry Corridor", "#f43f5e"),
+]
+
+
+def phase_meta(phase: str) -> dict[str, str]:
+    p_low = phase.lower()
+    for key, cn, en, color in PHASE_STYLE_RULES:
+        if key in p_low:
+            return {"id": phase, "name_cn": cn, "name_en": en, "color": color}
+    return {"id": phase, "name_cn": phase, "name_en": phase, "color": "#94a3b8"}
+
+
+CN_MISSION_PROFILES: dict[str, dict[str, Any]] = {
+    "01_CE1": {
+        "name_cn": "嫦娥一号",
+        "name_en": "Chang'e-1",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2007-051A",
+        "year": 2007,
+        "launch_utc": "2007-10-24T10:05:05Z",
+        "launch_vehicle": "长征三号甲 (LM-3A)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "三圈调相地月转移 + 200 km 极轨圆轨道",
+        "orbit_type_en": "Multi-Rev Phasing Transfer + 200 km Polar Circular Orbit",
+        "description_cn": (
+            "中国首颗绕月人造卫星。受长征三号甲运载能力限制，嫦娥一号采用创新的 16h → 24h → 48h 地球大椭圆调相轨道，"
+            "在三次近地点加速后于 2007 年 10 月 31 日进入地月转移轨道；经三次近月制动后进入 200 km 高度、90° 倾角环月极轨圆轨道，"
+            "最终于 2009 年 3 月受控撞月。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 2350.0,
+            "dry_mass_kg": 1150.0,
+            "area_m2": 14.0,
+            "engine_name": "490 N 双组元主发动机",
+            "main_thrust_n": 490.0,
+            "isp_s": 309.0,
+            "tcm_thrust_n": 490.0,
+            "tcm_isp_s": 309.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "地月转移入轨 (TLI)", "historical": "2007-10-31 09:28 UTC", "reconstructed": "与历史历元严格对齐"},
+            {"metric": "首次近月制动 (LOI-1)", "historical": "2007-11-05 03:15 UTC", "reconstructed": "飞行 4.74 天到达近月点"},
+            {"metric": "目标环月工作轨道", "historical": "200 × 200 km, i = 90°", "reconstructed": "HPOP 7D 有限推力分级制动入轨"},
+        ],
+        "references": [
+            {"title": "Overview of Earth-Moon Transfer Trajectory Modeling and Design (CMES, 2022)", "url": "https://doi.org/10.32604/cmes.2022.022585"},
+            {"title": "Real time monitoring the orbit insertion of Chang'E-1 lunar mission (CJSS, 2011)", "url": "https://doi.org/10.11728/cjss2011.03.330"},
+        ],
+    },
+    "02_CE2": {
+        "name_cn": "嫦娥二号",
+        "name_en": "Chang'e-2",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2010-050A",
+        "year": 2010,
+        "launch_utc": "2010-10-01T10:59:57Z",
+        "launch_vehicle": "长征三号丙 (LM-3C)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "直接地月转移 + 100 km 环月极轨（后续拓展日地 L2 与图塔蒂斯飞越）",
+        "orbit_type_en": "Direct Lunar Transfer + 100 km Polar Orbit",
+        "description_cn": (
+            "中国探月工程二期技术先导星，首次由长征三号丙直接送入近地点 212.8 km、远地点 38 万 km 的直接地月转移轨道，"
+            "将地月飞行时间缩短至约 4.7 天；经 12h → 3.5h → 100 km 三次近月制动进入 100 km 极轨圆轨道，为嫦娥三号虹湾着陆区开展高分辨率成像，"
+            "后续拓展飞赴日地 L2 点并近距飞越 4179 号小行星图塔蒂斯。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 2480.0,
+            "dry_mass_kg": 1180.0,
+            "area_m2": 14.0,
+            "engine_name": "490 N 双组元主发动机",
+            "main_thrust_n": 490.0,
+            "isp_s": 309.0,
+            "tcm_thrust_n": 490.0,
+            "tcm_isp_s": 309.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与直接 TLI", "historical": "2010-10-01 10:59:57 UTC", "reconstructed": "hp = 212.8 km, i = 28.5°"},
+            {"metric": "首次近月制动 (LOI-1)", "historical": "2010-10-06 03:06 UTC", "reconstructed": "12h → 3.5h → 100 km 三级制动"},
+            {"metric": "目标环月工作轨道", "historical": "100 × 100 km, i = 90°", "reconstructed": "HPOP 7D 有限推力收敛"},
+        ],
+        "references": [
+            {"title": "嫦娥二号卫星高可靠高精度变轨控制技术 (中国科学:技术科学, 2013)", "url": "https://doi.org/10.1360/092013-478"},
+            {"title": "嫦娥二号卫星非对称降轨控制技术 (中国科学:技术科学, 2011)", "url": "https://doi.org/10.1360/ze2011-41-10-1336"},
+        ],
+    },
+    "03_CE3": {
+        "name_cn": "嫦娥三号",
+        "name_en": "Chang'e-3",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2013-070A",
+        "year": 2013,
+        "launch_utc": "2013-12-01T17:30:00Z",
+        "launch_vehicle": "长征三号乙改二型 (LM-3B/G2)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "直接地月转移 + 100 km 环月 + 100×15 km 动力下降准备轨",
+        "orbit_type_en": "Direct Lunar Transfer + 100×15 km Descent Prep Orbit",
+        "description_cn": (
+            "中国首次实现地外天体软着陆与巡视探测（玉兔号月球车）。探测器总重 3780 kg，搭载 7500 N 变推力主发动机，"
+            "直飞地月转移约 4.7 天后一次大推力近月制动直接进入 100 km 环月圆轨道，随后变轨进入 100×15 km 椭圆动力下降准备轨道，"
+            "最终在月球雨海西北虹湾地区平稳软着陆。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 3780.0,
+            "dry_mass_kg": 1200.0,
+            "area_m2": 18.0,
+            "engine_name": "YF-36 7500 N 变推力发动机",
+            "main_thrust_n": 7500.0,
+            "isp_s": 300.0,
+            "tcm_thrust_n": 150.0,
+            "tcm_isp_s": 290.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与直接 TLI", "historical": "2013-12-01 17:30:00 UTC", "reconstructed": "hp = 210 km, i = 28.5°"},
+            {"metric": "近月制动 (LOI)", "historical": "2013-12-06 09:53 UTC", "reconstructed": "7500 N 单次大推力捕获入 100 km 圆轨"},
+            {"metric": "动力下降准备轨", "historical": "100 × 15 km", "reconstructed": "4.14 天后霍曼降近月点至 15 km"},
+        ],
+        "references": [
+            {"title": "The Orbital Design and Control Strategy of Chang'e-3 Soft-landing (2015)", "url": "https://doi.org/10.2991/icsste-15.2015.212"},
+            {"title": "Reconstructing the landing trajectory of the CE-3 lunar probe (RAA, 2014)", "url": "https://doi.org/10.1088/1674-4527/14/12/003"},
+        ],
+    },
+    "04_CE5T1": {
+        "name_cn": "嫦娥五号 T1",
+        "name_en": "Chang'e-5T1",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2014-065A",
+        "year": 2014,
+        "launch_utc": "2014-10-23T18:00:04Z",
+        "launch_vehicle": "长征三号丙改二型 (LM-3C/G2)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "地月自由返回轨道 + 第二宇宙速度跳跃式再入",
+        "orbit_type_en": "Lunar Free-Return Trajectory + Skip Reentry",
+        "description_cn": (
+            "嫦娥五号再入返回飞行试验器（“小飞”）。采用经典地月 8 字形自由返回轨道，飞越月球背面近月点约 12,000 km 后无需大推力制动自动返回地球，"
+            "在约 8 天总飞行后以接近第二宇宙速度验证半弹道跳跃式大气再入，服务舱随后拓展飞往地月 L2 点及环月轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 2450.0,
+            "dry_mass_kg": 1100.0,
+            "area_m2": 16.0,
+            "engine_name": "490 N 服务舱主发动机",
+            "main_thrust_n": 490.0,
+            "isp_s": 309.0,
+            "tcm_thrust_n": 20.0,
+            "tcm_isp_s": 290.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与入轨", "historical": "2014-10-23 18:00:04 UTC", "reconstructed": "hp = 209 km, i = 28.5°"},
+            {"metric": "近月飞越高度", "historical": "~12,000 km", "reconstructed": "地月旋转系典型 8 字自由返回"},
+            {"metric": "返回地球再入时刻", "historical": "2014-10-31 22:18:08 UTC", "reconstructed": "约 8.18 天精准命中再入走廊"},
+        ],
+        "references": [
+            {"title": "Scheme design of the CHANG'E-5T1 extended mission (CJA, 2018)", "url": "https://doi.org/10.1016/j.cja.2018.04.012"},
+            {"title": "Chang'E-5T Orbit Determination Using Onboard GPS Observations (Sensors, 2017)", "url": "https://doi.org/10.3390/s17061260"},
+        ],
+    },
+    "05_Queqiao": {
+        "name_cn": "鹊桥号中继星",
+        "name_en": "Queqiao Relay",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2018-045A",
+        "year": 2018,
+        "launch_utc": "2018-05-20T21:28:00Z",
+        "launch_vehicle": "长征四号丙 (LM-4C)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "月球近距借力 + 地月 L2 点 Halo 使命轨道",
+        "orbit_type_en": "Lunar Swingby + Earth-Moon L2 Halo Orbit",
+        "description_cn": (
+            "人类首颗运行于地月拉格朗日 L2 点 Halo 轨道的通信中继卫星，为嫦娥四号月球背面软着陆提供全天候地月测控与数传链路。"
+            "卫星在 5 月 25 日以约 100 km 近月高度实施月球引力借力并配合制动进入地月 L2 转移流形，6 月 14 日完成 Halo 捕获机动（HOI）稳定绕飞 L2 点。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 448.7,
+            "dry_mass_kg": 250.0,
+            "area_m2": 6.0,
+            "engine_name": "4×20 N 轨控推力器组 (80 N)",
+            "main_thrust_n": 80.0,
+            "isp_s": 295.0,
+            "tcm_thrust_n": 40.0,
+            "tcm_isp_s": 295.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "近月借力制动", "historical": "2018-05-25 13:32 UTC (~100 km)", "reconstructed": "近月 100 km 借力进入 L2 流形"},
+            {"metric": "Halo 入轨机动 (HOI)", "historical": "2018-06-14 03:06 UTC", "reconstructed": "稳定绕飞地月 L2 点"},
+            {"metric": "Halo 轨道特征", "historical": "Az ≈ 13,000 km", "reconstructed": "旋转系清晰呈现三维 Halo 轨迹"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 05_鹊桥号与龙江一二号", "url": "https://doi.org/10.1360/SSPMA-2019-0061"},
+        ],
+    },
+    "06_CE4": {
+        "name_cn": "嫦娥四号",
+        "name_en": "Chang'e-4",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2018-103A",
+        "year": 2018,
+        "launch_utc": "2018-12-07T18:23:34Z",
+        "launch_vehicle": "长征三号乙改三型 (LM-3B/G3)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "直接地月转移 + 100 km 环月极轨 + 100×15 km 降轨",
+        "orbit_type_en": "Direct Lunar Transfer + Far-Side Descent Prep Orbit",
+        "description_cn": (
+            "人类首次实现月球背面软着陆与巡视探测（南极-艾特肯盆地冯·卡门撞击坑，玉兔二号月球车）。"
+            "延续嫦娥三号高精度直接地月转移与 7500 N 变推力近月捕获构型，在鹊桥号地月 L2 中继支持下完成月背精准着陆。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 3780.0,
+            "dry_mass_kg": 1200.0,
+            "area_m2": 18.0,
+            "engine_name": "YF-36 7500 N 变推力发动机",
+            "main_thrust_n": 7500.0,
+            "isp_s": 308.0,
+            "tcm_thrust_n": 150.0,
+            "tcm_isp_s": 290.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与直接 TLI", "historical": "2018-12-07 18:23:34 UTC", "reconstructed": "hp = 200 km, i = 28.5°"},
+            {"metric": "近月制动 (LOI)", "historical": "2018-12-12 08:45 UTC", "reconstructed": "100 km 环月圆轨道捕获"},
+            {"metric": "动力下降准备轨", "historical": "100 × 15 km", "reconstructed": "精准降近月点至 15 km"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 06_嫦娥四号", "url": "https://doi.org/10.1007/s11431-019-9514-6"},
+        ],
+    },
+    "07_CE5": {
+        "name_cn": "嫦娥五号",
+        "name_en": "Chang'e-5",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2020-087A",
+        "year": 2020,
+        "launch_utc": "2020-11-23T20:30:00Z",
+        "launch_vehicle": "长征五号遥五 (LM-5 Y5)",
+        "launch_site": "文昌航天发射场",
+        "orbit_type_cn": "全周期采样返回 + 日地 L1 周期轨 + 月球飞越 + 地月 DRO 拓展",
+        "orbit_type_en": "Full Lunar Sample Return + Sun-Earth L1 + Lunar Flyby + DRO Extended",
+        "description_cn": (
+            "中国首次无人月球采样返回任务，四器组合起飞总重 8200 kg。主任务（23 天）经 3000 N 主发动机两次近月制动进入 200 km 环月轨道，"
+            "完成着陆采样与首次无人月球轨道交会对接后，由 4×150 N 推力器分两次月地入射（TEI-1/2）携 1731 g 月壤返回地球 5000 km 高度轨返分离。"
+            "轨返分离后，轨道器开展约 420 天拓展任务：实施规避机动飞赴约 150 万公里外的日地 L1 点驻留，随后离轨飞越月球并进入人类首个地月空间远距离逆行轨道（DRO）。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 8200.0,
+            "dry_mass_kg": 2400.0,
+            "area_m2": 24.0,
+            "engine_name": "3000 N 轨道器主发动机",
+            "main_thrust_n": 3000.0,
+            "isp_s": 310.0,
+            "tcm_thrust_n": 150.0,
+            "tcm_isp_s": 295.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与 TLI", "historical": "2020-11-23 20:30:00 UTC", "reconstructed": "hp = 200 km, i = 28.5°"},
+            {"metric": "近月制动 LOI-1 / LOI-2", "historical": "2020-11-28 12:58 / 11-29 12:23 UTC", "reconstructed": "7.8h 过渡轨 → 200 km 圆轨"},
+            {"metric": "环月工作轨道", "historical": "200 × 200 km, i = 43.7°", "reconstructed": "3000 N 有限推力精准入轨"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 07_嫦娥五号", "url": "https://doi.org/10.1093/nsr/nwab188"},
+        ],
+    },
+    "08_DRO_AB": {
+        "name_cn": "DRO-A / B 双星",
+        "name_en": "DRO-A / B",
+        "country": "中国",
+        "agency": "CAS (中科院)",
+        "cospar_id": "2024-048A",
+        "year": 2024,
+        "launch_utc": "2024-03-13T12:51:00Z",
+        "launch_vehicle": "长征二号丙 / 远征一号 S (LM-2C/YZ-1S)",
+        "launch_site": "西昌卫星发射中心",
+        "orbit_type_cn": "异常初始轨多圈抢救变轨 + 地月远距离逆行轨道 (DRO)",
+        "orbit_type_en": "Anomaly Rescue Transfer + Distant Retrograde Orbit (DRO)",
+        "description_cn": (
+            "中国科学院地月空间远距离逆行轨道（DRO）先导试验双星。发射时因远征一号 S 上面级飞行异常，双星滞留于 525 × 134,000 km 异常大椭圆轨道；"
+            "飞控团队历经 123 天，利用星载 80 N 推力器组实施多圈近地点抢救加速与月球借力，奇迹般将双星送入稳定的地月空间 DRO 轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 550.0,
+            "dry_mass_kg": 220.0,
+            "area_m2": 6.0,
+            "engine_name": "80 N 轨道抢救推力器组",
+            "main_thrust_n": 80.0,
+            "isp_s": 295.0,
+            "tcm_thrust_n": 40.0,
+            "tcm_isp_s": 295.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "异常滞留初始轨道", "historical": "525 × 134,000 km", "reconstructed": "真实初始滞留轨道起算"},
+            {"metric": "首次抢救点火 (RB1)", "historical": "2024-03-18 04:42 UTC", "reconstructed": "多圈近地点抬高远地点"},
+            {"metric": "DRO 目标轨道入轨", "historical": "2024-07-15 (总历时 123 天)", "reconstructed": "地月旋转系稳定逆行 DRO 环绕"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 08_DRO-A_B_L", "url": "https://doi.org/10.1007/s42064-024-0210-1"},
+        ],
+    },
+    "09_Queqiao2": {
+        "name_cn": "鹊桥二号中继星",
+        "name_en": "Queqiao-2 Relay",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2024-051A",
+        "year": 2024,
+        "launch_utc": "2024-03-20T00:31:28Z",
+        "launch_vehicle": "长征八号遥三 (LM-8 Y3)",
+        "launch_site": "文昌航天发射场",
+        "orbit_type_cn": "直接地月转移 + 24 小时环月大椭圆冻结轨道 (ELFO)",
+        "orbit_type_en": "Direct Lunar Transfer + 24-h Elliptical Lunar Frozen Orbit",
+        "description_cn": (
+            "探月工程四期核心中继通信星（同时搭载天都一号、天都二号通导技术试验星）。"
+            "直飞地月转移约 4.7 天后捕获入轨，最终精准进入近月点 300 km、远月点约 15,728 km、倾角 54.8°、近月点幅角 90° 的 24 小时环月大椭圆冻结轨道（ELFO），"
+            "远月点长期悬停于月球南极上空，为嫦娥六号、七号、八号提供高仰角长弧段通信保障。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1200.0,
+            "dry_mass_kg": 550.0,
+            "area_m2": 10.0,
+            "engine_name": "490 N 双组元主发动机",
+            "main_thrust_n": 490.0,
+            "isp_s": 309.0,
+            "tcm_thrust_n": 80.0,
+            "tcm_isp_s": 295.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与直接 TLI", "historical": "2024-03-20 00:31:28 UTC", "reconstructed": "hp = 200 km, i = 28.5°"},
+            {"metric": "近月制动 (LOI)", "historical": "2024-03-24 16:46 UTC", "reconstructed": "精准捕获入 24h 冻结轨道"},
+            {"metric": "目标 ELFO 轨道", "historical": "300 × 15,728 km, i = 54.8°, ω = 90°", "reconstructed": "周期 24h，南极长弧段覆盖"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 09_鹊桥二号与天都一二号", "url": "https://doi.org/10.1007/s11431-024-2700-2"},
+        ],
+    },
+    "10_CE6": {
+        "name_cn": "嫦娥六号",
+        "name_en": "Chang'e-6",
+        "country": "中国",
+        "agency": "CNSA",
+        "cospar_id": "2024-083A",
+        "year": 2024,
+        "launch_utc": "2024-05-03T09:27:00Z",
+        "launch_vehicle": "长征五号遥八 (LM-5 Y8)",
+        "launch_site": "文昌航天发射场",
+        "orbit_type_cn": "重型直接地月转移 + 200 km 逆行环月轨道 (i = 136.5°)",
+        "orbit_type_en": "Heavy Direct Transfer + 200 km Retrograde Lunar Orbit",
+        "description_cn": (
+            "人类首次月球背面采样返回任务（同时搭载巴基斯坦立方星 ICUBE-Q）。受月背南极-艾特肯盆地阿波罗撞击坑光照与着陆几何约束，"
+            "嫦娥六号创新采用 136.5° 倾角环月逆行轨道设计，经三次近月制动进入 200 km 逆行圆轨，成功采回 1935.3 g 月背样品并安全返回内蒙古四子王旗。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 8200.0,
+            "dry_mass_kg": 2400.0,
+            "area_m2": 24.0,
+            "engine_name": "3000 N 轨道器主发动机",
+            "main_thrust_n": 3000.0,
+            "isp_s": 310.0,
+            "tcm_thrust_n": 150.0,
+            "tcm_isp_s": 295.0,
+            "cr": 1.3,
+            "cd": 2.2,
+        },
+        "target_benchmarks": [
+            {"metric": "发射与直接 TLI", "historical": "2024-05-03 09:27:00 UTC", "reconstructed": "hp = 200 km, i = 23.3°"},
+            {"metric": "近月制动 LOI-1", "historical": "2024-05-08 02:12 UTC", "reconstructed": "12h → 4h → 200 km 三级逆行制动"},
+            {"metric": "环月工作轨道", "historical": "200 × 200 km, i = 136.5° (逆行)", "reconstructed": "3000 N 有限推力精准入逆行轨"},
+        ],
+        "references": [
+            {"title": "中国已发射月球探测任务轨道设计论文库 — 10_嫦娥六号", "url": "https://doi.org/10.1093/nsr/nwae328"},
+        ],
+    },
+}
+
+APOLLO_DESCRIPTIONS: dict[str, tuple[str, str, str]] = {
+    "APOLLO_08": (
+        "1968-118A",
+        "自由返回去程 + 10 圈环月轨道 + 月地返回",
+        "人类首次离开近地轨道并环绕另一颗天体的载人航天任务（博尔曼、洛威尔、安德斯）。土星五号 S-IVB J-2 点火进入地月自由返回转移轨，SPS 主发动机执行 LOI-1/2 进入约 111 km 环月轨道绕飞 10 圈，随后 TEI 点火安全返回地球。",
+    ),
+    "APOLLO_10": (
+        "1969-043A",
+        "全系统登月彩排（CSM + LM 环月分离近月演练）",
+        "阿波罗 11 号登月前的全流程彩排任务。首次携带完整登月舱（Snoopy）飞赴月球，在环月轨道完成指挥服务舱与登月舱分离、下降至距月面 14.4 km 侦察静海着陆区并完成环月交会对接后安全返航。",
+    ),
+    "APOLLO_11": (
+        "1969-059A",
+        "人类首次载人登月（静海基地）",
+        "人类航天史里程碑（阿姆斯特朗、奥尔德林、柯林斯）。S-IVB J-2 执行 335 s 有限推力 TLI，SPS 执行 LOI-1/LOI-2 进入约 101×123 km 逆行环月轨；登月舱“鹰号”着陆静海并起飞对接后，SPS 点火 TEI 精准命中 -6.48° 地球再入走廊。",
+    ),
+    "APOLLO_12": (
+        "1969-099A",
+        "混合非自由返回转移 + 风暴洋精准登月",
+        "首次采用混合轨道（Hybrid Trajectory）实现高精度定点着陆，登月舱着陆点距 1967 年勘测者 3 号仅约 163 米。任务总时长约 10.2 天，验证了阿波罗后期精细月面导航能力。",
+    ),
+    "APOLLO_13": (
+        "1970-029A",
+        "服务舱氧罐爆炸 + 登月舱下降发动机 PC+2 应急自由返回",
+        "航天史上最著名的太空救援。在去程服务舱二号液氧罐爆炸失去 SPS 动力后，机组以登月舱“水瓶座”作为救生艇，绕过月球背面 254 km 近月点后 2 小时利用 TRW LMDE（43.9 kN）实施 242 s 的 PC+2 加速机动缩短返航时间并精准命中地球再入走廊。",
+    ),
+    "APOLLO_14": (
+        "1971-008A",
+        "弗拉·毛罗高地载人登月",
+        "阿波罗 13 号事故后的重返月球任务，着陆目标直指原定弗拉·毛罗（Fra Mauro）月球高地，成功采集雨海盆地古老撞击溅射物样本并安全返回。",
+    ),
+    "APOLLO_15": (
+        "1971-063A",
+        "首个 J 系列重型科学任务（首次携带月球车 LRV）",
+        "进入高倾角环月轨道并着陆哈德利溪-亚平宁山脉，首次部署阿波罗月球车（LRV）并释放环月子卫星 PFS-1，推进剂装填与入轨质量显著提升。",
+    ),
+    "APOLLO_16": (
+        "1972-031A",
+        "笛卡尔高地登月 + 子卫星 PFS-2",
+        "首次在月球古老高地（笛卡尔高原）实施载人着陆与月球车长距离科考，释放环月科学子卫星 PFS-2，验证月球高地火山与撞击成因。",
+    ),
+    "APOLLO_17": (
+        "1972-096A",
+        "阿波罗计划收官任务（陶拉斯-利特罗峡谷）",
+        "阿波罗载人登月收官之作，唯一携带职业地质学家（哈里森·施密特）的任务，创下阿波罗最长月面驻留（75 小时）与最多月壤采样（110.5 kg）纪录。",
+    ),
+}
+
+
+def download_textures() -> dict[str, bool]:
+    """Download real NASA/Three.js Earth and Moon textures to webui/assets/textures/."""
+    TEX_OUT.mkdir(parents=True, exist_ok=True)
+    status: dict[str, bool] = {}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; LunarHPOP-WebUI/1.0)"}
+    for fname, urls in TEXTURE_SOURCES.items():
+        dst = TEX_OUT / fname
+        if dst.exists() and dst.stat().st_size > 10_000:
+            status[fname] = True
+            continue
+        ok = False
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    raw = resp.read()
+                if len(raw) > 10_000 and (
+                    raw[:2] == b"\xff\xd8" or raw[:8] == b"\x89PNG\r\n\x1a\n"
+                ):
+                    dst.write_bytes(raw)
+                    print(f"[TEX OK] {fname} ({len(raw) / 1024:.1f} KB) <- {url}")
+                    ok = True
+                    break
+            except Exception as exc:
+                print(f"[TEX RETRY] {fname} failed from {url}: {exc}")
+        status[fname] = ok
+    return status
+
+
+def parse_apollo_maneuvers_from_md(md_path: pathlib.Path) -> dict[str, list[dict[str, Any]]]:
+    """Parse exact 7D finite-burn maneuver sequences from apollo_summary.md."""
+    result: dict[str, list[dict[str, Any]]] = {}
+    if not md_path.exists():
+        return result
+    cur_id: str | None = None
+    pat_hdr = re.compile(r"^###\s+(APOLLO_\d+)\s+—")
+    pat_burn = re.compile(
+        r"^\s*-\s+\*\*(.+?)\*\*\s*\|\s*`(.+?)`\s*\(\$F=([0-9.]+)\\text\{\s*N\},\s*I_\{sp\}=([0-9.]+)\\text\{\s*s\}\$\)\s*\|\s*`([^`]+)`\s*→\s*`([^`]+)`\s*\(\*\*([0-9.]+)\s*s\*\*\)\s*\|\s*\$\\Delta v\s*=\s*([0-9.]+)\\text\{\s*m/s\}\$（重力损失\s*`([-0-9.]+)\s*m/s`）\|\s*耗油\s*`([0-9.]+)\s*kg`"
+    )
+    for line in md_path.read_text(encoding="utf-8").splitlines():
+        m_hdr = pat_hdr.match(line)
+        if m_hdr:
+            cur_id = m_hdr.group(1)
+            result[cur_id] = []
+            continue
+        if cur_id is not None:
+            m_b = pat_burn.match(line)
+            if m_b:
+                result[cur_id].append({
+                    "name": m_b.group(1),
+                    "engine_name": m_b.group(2),
+                    "thrust_n": float(m_b.group(3)),
+                    "isp_s": float(m_b.group(4)),
+                    "ignition_utc": m_b.group(5),
+                    "cutoff_utc": m_b.group(6),
+                    "burn_duration_s": float(m_b.group(7)),
+                    "dv_mag_ms": float(m_b.group(8)),
+                    "gravity_loss_ms": float(m_b.group(9)),
+                    "propellant_used_kg": float(m_b.group(10)),
+                })
+    return result
+
+
+def _vec_angle_deg(a: np.ndarray, b: np.ndarray) -> float:
+    na = float(np.linalg.norm(a))
+    nb = float(np.linalg.norm(b))
+    if na <= 1e-12 or nb <= 1e-12:
+        return 0.0
+    cos_t = float(np.dot(a, b) / (na * nb))
+    cos_t = max(-1.0, min(1.0, cos_t))
+    return math.degrees(math.acos(cos_t))
+
+
+def _densify_coarse_arcs(rows: list[dict[str, Any]], max_angle_deg: float = 4.5) -> list[dict[str, Any]]:
+    """Insert physically faithful Earth+Moon 3-body RK4 sub-samples wherever a raw CSV step sweeps a large angle."""
+    if len(rows) < 2:
+        return rows
+
+    def _acc(r: np.ndarray, r_m: np.ndarray) -> np.ndarray:
+        rn = float(np.linalg.norm(r))
+        d = r - r_m
+        dn = float(np.linalg.norm(d))
+        rmn = float(np.linalg.norm(r_m))
+        return (
+            -GM_EARTH * r / max(rn ** 3, 1.0)
+            - GM_MOON * d / max(dn ** 3, 1.0)
+            - GM_MOON * r_m / max(rmn ** 3, 1.0)
+        )
+
+    out: list[dict[str, Any]] = [rows[0]]
+    for i in range(len(rows) - 1):
+        a = rows[i]
+        b = rows[i + 1]
+        dt = (b["jd"] - a["jd"]) * SECONDS_PER_DAY
+        if a["phase"] == b["phase"] and 1.0 < dt <= 43200.0:
+            re0 = np.array(a["re"], dtype=float)
+            re1 = np.array(b["re"], dtype=float)
+            ve0 = np.array(a["ve"], dtype=float)
+            ve1 = np.array(b["ve"], dtype=float)
+            rl0 = np.array(a["rl"], dtype=float)
+            rl1 = np.array(b["rl"], dtype=float)
+            vl0 = np.array(a["vl"], dtype=float)
+            vl1 = np.array(b["vl"], dtype=float)
+            max_ang = max(
+                _vec_angle_deg(re0, re1),
+                _vec_angle_deg(ve0, ve1),
+                _vec_angle_deg(rl0, rl1),
+                _vec_angle_deg(vl0, vl1),
+            )
+            if max_ang > max_angle_deg:
+                n_sub = min(36, max(2, int(math.ceil(max_ang / 3.8))))
+                rm0, rm1 = re0 - rl0, re1 - rl1
+                vm0, vm1 = ve0 - vl0, ve1 - vl1
+
+                def _moon_rv(s: float) -> tuple[np.ndarray, np.ndarray]:
+                    # Cubic Hermite interpolation of Moon EME2000 state (sub-meter accuracy over hours)
+                    s2 = s * s
+                    s3 = s2 * s
+                    h00 = 2 * s3 - 3 * s2 + 1
+                    h10 = s3 - 2 * s2 + s
+                    h01 = -2 * s3 + 3 * s2
+                    h11 = s3 - s2
+                    rm = h00 * rm0 + h10 * dt * vm0 + h01 * rm1 + h11 * dt * vm1
+                    dh00 = 6 * s2 - 6 * s
+                    dh10 = 3 * s2 - 4 * s + 1
+                    dh01 = -6 * s2 + 6 * s
+                    dh11 = 3 * s2 - 2 * s
+                    vm = (dh00 * rm0 + dh01 * rm1) / dt + dh10 * vm0 + dh11 * vm1
+                    return rm, vm
+
+                # Forward 3-body RK4 across the interval
+                h = dt / n_sub
+                r = re0.copy()
+                v = ve0.copy()
+                r_fwd = [r.copy()]
+                v_fwd = [v.copy()]
+                for k in range(n_sub):
+                    s0 = k / n_sub
+                    sm = (k + 0.5) / n_sub
+                    s1 = (k + 1) / n_sub
+                    rm_a, _ = _moon_rv(s0)
+                    rm_m, _ = _moon_rv(sm)
+                    rm_b, _ = _moon_rv(s1)
+
+                    k1r = v
+                    k1v = _acc(r, rm_a)
+                    k2r = v + 0.5 * h * k1v
+                    k2v = _acc(r + 0.5 * h * k1r, rm_m)
+                    k3r = v + 0.5 * h * k2v
+                    k3v = _acc(r + 0.5 * h * k2r, rm_m)
+                    k4r = v + h * k3v
+                    k4v = _acc(r + h * k3r, rm_b)
+
+                    r = r + (h / 6.0) * (k1r + 2.0 * k2r + 2.0 * k3r + k4r)
+                    v = v + (h / 6.0) * (k1v + 2.0 * k2v + 2.0 * k3v + k4v)
+                    r_fwd.append(r.copy())
+                    v_fwd.append(v.copy())
+
+                # Exact endpoint closure so sub-arc matches HPOP CSV endpoints cleanly
+                err_r = re1 - r_fwd[-1]
+                err_v = ve1 - v_fwd[-1]
+                t0_dt = datetime.fromisoformat(a["utc"].replace("Z", ""))
+
+                for k in range(1, n_sub):
+                    s = k / n_sub
+                    rk = r_fwd[k] + s * err_r
+                    vk = v_fwd[k] + s * err_v
+                    rm_k, vm_k = _moon_rv(s)
+                    rlk = rk - rm_k
+                    vlk = vk - vm_k
+                    x_hat = rm_k / max(float(np.linalg.norm(rm_k)), 1e-9)
+                    h_m = np.cross(rm_k, vm_k)
+                    z_hat = h_m / max(float(np.linalg.norm(h_m)), 1e-9)
+                    y_hat = np.cross(z_hat, x_hat)
+                    rsk = [
+                        float(np.dot(rk, x_hat)),
+                        float(np.dot(rk, y_hat)),
+                        float(np.dot(rk, z_hat)),
+                    ]
+                    utc_k = (t0_dt + timedelta(seconds=s * dt)).isoformat(timespec="milliseconds") + "Z"
+                    out.append({
+                        "utc": utc_k,
+                        "jd": a["jd"] + s * (b["jd"] - a["jd"]),
+                        "phase": a["phase"],
+                        "mass": a["mass"] + s * (b["mass"] - a["mass"]),
+                        "re": rk.tolist(),
+                        "ve": vk.tolist(),
+                        "rl": rlk.tolist(),
+                        "vl": vlk.tolist(),
+                        "rs": rsk,
+                        "r_earth": float(np.linalg.norm(rk)),
+                        "r_moon": float(np.linalg.norm(rlk)),
+                    })
+        out.append(b)
+    return out
+
+
+def _adaptive_downsample(rows: list[dict[str, Any]], max_points: int) -> list[dict[str, Any]]:
+    """Curvature- and phase-boundary-preserving adaptive downsampler."""
+    n = len(rows)
+    if n <= max_points:
+        return rows
+
+    re = np.array([r["re"] for r in rows], dtype=float)
+    ve = np.array([r["ve"] for r in rows], dtype=float)
+    rl = np.array([r["rl"] for r in rows], dtype=float)
+    vl = np.array([r["vl"] for r in rows], dtype=float)
+
+    def _run_pass(angle_thresh_deg: float, max_dt_days: float) -> list[int]:
+        keep = [0]
+        last = 0
+        for idx in range(1, n - 1):
+            is_boundary = (
+                rows[idx - 1]["phase"] != rows[idx]["phase"]
+                or rows[idx + 1]["phase"] != rows[idx]["phase"]
+            )
+            if is_boundary:
+                keep.append(idx)
+                last = idx
+                continue
+            dt_days = rows[idx]["jd"] - rows[last]["jd"]
+            if dt_days >= max_dt_days:
+                keep.append(idx)
+                last = idx
+                continue
+            ang = max(
+                _vec_angle_deg(re[last], re[idx]),
+                _vec_angle_deg(ve[last], ve[idx]),
+                _vec_angle_deg(rl[last], rl[idx]),
+                _vec_angle_deg(vl[last], vl[idx]),
+            )
+            if ang >= angle_thresh_deg:
+                keep.append(idx)
+                last = idx
+        keep.append(n - 1)
+        return keep
+
+    keep_idx = _run_pass(3.2, 0.45)
+    for thresh, dt_d in [(4.5, 0.75), (6.0, 1.2), (8.0, 2.0)]:
+        if len(keep_idx) <= max_points:
+            break
+        keep_idx = _run_pass(thresh, dt_d)
+    return [rows[i] for i in keep_idx]
+
+
+def read_csv_trajectory(
+    csv_path: pathlib.Path,
+    max_points: int = 3600,
+    ephem: DE440Ephemeris | None = None,
+) -> dict[str, Any]:
+    """Read HPOP CSV trajectory, preserve phase boundaries, and extract phase stats + burn steps."""
+    rows: list[dict[str, Any]] = []
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for r in reader:
+            rows.append({
+                "utc": r["epoch_utc"],
+                "jd": float(r["jd_tdb"]),
+                "phase": r["phase"],
+                "mass": float(r["mass_kg"]),
+                "re": [float(r["x_eme2000_km"]), float(r["y_eme2000_km"]), float(r["z_eme2000_km"])],
+                "ve": [float(r["vx_eme2000_kms"]), float(r["vy_eme2000_kms"]), float(r["vz_eme2000_kms"])],
+                "rl": [float(r["x_lci_km"]), float(r["y_lci_km"]), float(r["z_lci_km"])],
+                "vl": [float(r["vx_lci_kms"]), float(r["vy_lci_kms"]), float(r["vz_lci_kms"])],
+                "rs": [float(r["x_synodic_km"]), float(r["y_synodic_km"]), float(r["z_synodic_km"])],
+                "r_earth": float(r["r_earth_km"]),
+                "r_moon": float(r["r_moon_km"]),
+            })
+
+    if not rows:
+        raise ValueError(f"Empty CSV: {csv_path}")
+
+    # Group contiguous phase segments
+    segments_raw: list[tuple[str, list[dict[str, Any]]]] = []
+    for row in rows:
+        if not segments_raw or segments_raw[-1][0] != row["phase"]:
+            segments_raw.append((row["phase"], [row]))
+        else:
+            segments_raw[-1][1].append(row)
+
+    # Compute phase statistics and detect mass-drop maneuvers (for CN missions without summary JSON)
+    phases_summary: list[dict[str, Any]] = []
+    inferred_burns: list[dict[str, Any]] = []
+
+    for seg_idx, (phase_name, seg_rows) in enumerate(segments_raw):
+        pm = phase_meta(phase_name)
+        r_e_vals = [x["r_earth"] for x in seg_rows]
+        r_m_vals = [x["r_moon"] for x in seg_rows]
+        v_e_vals = [math.sqrt(sum(c * c for c in x["ve"])) for x in seg_rows]
+        v_l_vals = [math.sqrt(sum(c * c for c in x["vl"])) for x in seg_rows]
+        dur_h = (seg_rows[-1]["jd"] - seg_rows[0]["jd"]) * 24.0
+        dm = seg_rows[0]["mass"] - seg_rows[-1]["mass"]
+        phases_summary.append({
+            "index": seg_idx,
+            "phase": phase_name,
+            "name_cn": pm["name_cn"],
+            "name_en": pm["name_en"],
+            "color": pm["color"],
+            "start_utc": seg_rows[0]["utc"],
+            "end_utc": seg_rows[-1]["utc"],
+            "duration_h": round(dur_h, 3),
+            "min_r_earth_km": round(min(r_e_vals), 2),
+            "max_r_earth_km": round(max(r_e_vals), 2),
+            "min_r_moon_km": round(min(r_m_vals), 2),
+            "max_r_moon_km": round(max(r_m_vals), 2),
+            "max_v_eci_kms": round(max(v_e_vals), 4),
+            "max_v_lci_kms": round(max(v_l_vals), 4),
+            "mass_start_kg": round(seg_rows[0]["mass"], 2),
+            "mass_end_kg": round(seg_rows[-1]["mass"], 2),
+            "delta_mass_kg": round(dm, 2),
+            "sample_count": len(seg_rows),
+        })
+
+        # Detect burn inside segment or at transition
+        if dm > 0.5:
+            inferred_burns.append({
+                "name": pm["name_cn"],
+                "phase": phase_name,
+                "ignition_utc": seg_rows[0]["utc"],
+                "cutoff_utc": seg_rows[-1]["utc"],
+                "burn_duration_s": round(max(dur_h * 3600.0, 0.1), 1),
+                "propellant_used_kg": round(dm, 2),
+                "mass_before_kg": round(seg_rows[0]["mass"], 2),
+                "mass_after_kg": round(seg_rows[-1]["mass"], 2),
+                "jd": seg_rows[0]["jd"],
+            })
+        elif seg_idx > 0:
+            prev_last = segments_raw[seg_idx - 1][1][-1]
+            step_dm = prev_last["mass"] - seg_rows[0]["mass"]
+            if step_dm > 0.5:
+                dt_s = max((seg_rows[0]["jd"] - prev_last["jd"]) * SECONDS_PER_DAY, 0.0)
+                inferred_burns.append({
+                    "name": f"变轨 → {pm['name_cn']}",
+                    "phase": phase_name,
+                    "ignition_utc": prev_last["utc"],
+                    "cutoff_utc": seg_rows[0]["utc"],
+                    "burn_duration_s": round(dt_s, 1),
+                    "propellant_used_kg": round(step_dm, 2),
+                    "mass_before_kg": round(prev_last["mass"], 2),
+                    "mass_after_kg": round(seg_rows[0]["mass"], 2),
+                    "jd": prev_last["jd"],
+                })
+
+    # Densify any coarse high-curvature arcs (e.g. eccentric perigee passes in multi-month missions)
+    # and then apply curvature-preserving adaptive downsampling.
+    n_total = len(rows)
+    dense_rows = _densify_coarse_arcs(rows, max_angle_deg=4.5)
+    sampled = _adaptive_downsample(dense_rows, max_points=max_points)
+
+    # Build compact parallel arrays for fast WebGL ingestion
+    jd_arr = []
+    utc_arr = []
+    phase_idx_arr = []
+    mass_arr = []
+    r_eme = []
+    v_eme = []
+    r_lci = []
+    v_lci = []
+    r_syn = []
+    r_se_syn = []
+    r_moon_eme = []
+    r_moon_se_syn = []
+    r_earth_arr = []
+    r_moon_arr = []
+
+    # Map contiguous segment index per point
+    cur_seg = 0
+    for i, row in enumerate(sampled):
+        if i > 0 and row["phase"] != sampled[i - 1]["phase"]:
+            while cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg]["phase"] != row["phase"]:
+                cur_seg += 1
+            if cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg + 1]["phase"] == row["phase"] and i > 0:
+                # Advance when entering next contiguous segment with same or new name
+                if row["jd"] >= (
+                    segments_raw[cur_seg + 1][1][0]["jd"] - 1e-9
+                ):
+                    cur_seg += 1
+        jd_arr.append(round(row["jd"], 7))
+        utc_arr.append(row["utc"])
+        phase_idx_arr.append(cur_seg)
+        mass_arr.append(round(row["mass"], 2))
+        r_eme.append([round(c, 2) for c in row["re"]])
+        v_eme.append([round(c, 4) for c in row["ve"]])
+        r_lci.append([round(c, 2) for c in row["rl"]])
+        v_lci.append([round(c, 4) for c in row["vl"]])
+        r_syn.append([round(c, 2) for c in row["rs"]])
+        # Exact Moon position in EME2000: r_moon = r_sc_eme2000 - r_sc_lci
+        rm = [round(row["re"][k] - row["rl"][k], 2) for k in range(3)]
+        r_moon_eme.append(rm)
+        if ephem is not None:
+            r_sun, v_sun = ephem.sun_geocentric_state(row["jd"])
+            d_sun = float(np.linalg.norm(r_sun))
+            if d_sun > 1.0:
+                x_se = -r_sun / d_sun
+                h_se = np.cross(r_sun, v_sun)
+                h_norm = float(np.linalg.norm(h_se))
+                z_se = h_se / h_norm if h_norm > 0 else np.array([0.0, 0.0, 1.0])
+                y_se = np.cross(z_se, x_se)
+                rot_se = np.column_stack((x_se, y_se, z_se))
+                sc_se = rot_se.T @ np.array(row["re"], dtype=float)
+                mn_se = rot_se.T @ np.array(rm, dtype=float)
+                r_se_syn.append([round(float(sc_se[0]), 2), round(float(sc_se[1]), 2), round(float(sc_se[2]), 2)])
+                r_moon_se_syn.append([round(float(mn_se[0]), 2), round(float(mn_se[1]), 2), round(float(mn_se[2]), 2)])
+            else:
+                r_se_syn.append([round(c, 2) for c in row["re"]])
+                r_moon_se_syn.append(rm)
+        r_earth_arr.append(round(row["r_earth"], 2))
+        r_moon_arr.append(round(row["r_moon"], 2))
+
+    # Compute final lunar orbit elements from last point if near Moon
+    last = rows[-1]
+    final_lunar_coe: dict[str, float] = {}
+    if last["r_moon"] < 120_000.0:
+        coe = rv_to_coe(np.array(last["rl"], dtype=float), np.array(last["vl"], dtype=float), GM_MOON)
+        a_km = float(coe["a_km"])
+        e = float(coe["e"])
+        if a_km > 0 and e < 1.0:
+            hp_km = a_km * (1.0 - e) - R_MOON
+            ha_km = a_km * (1.0 + e) - R_MOON
+            period_h = 2.0 * math.pi * math.sqrt((a_km ** 3) / GM_MOON) / 3600.0
+            final_lunar_coe = {
+                "a_km": round(a_km, 2),
+                "e": round(e, 5),
+                "inc_deg": round(float(coe["inc_deg"]), 2),
+                "hp_km": round(hp_km, 2),
+                "ha_km": round(ha_km, 2),
+                "period_h": round(period_h, 3),
+            }
+
+    return {
+        "raw_count": n_total,
+        "sampled_count": len(sampled),
+        "start_utc": rows[0]["utc"],
+        "end_utc": rows[-1]["utc"],
+        "start_jd": rows[0]["jd"],
+        "end_jd": rows[-1]["jd"],
+        "tof_days": round(rows[-1]["jd"] - rows[0]["jd"], 3),
+        "min_r_moon_km": round(min(r["r_moon"] for r in rows), 2),
+        "min_r_earth_km": round(min(r["r_earth"] for r in rows), 2),
+        "mass_initial_kg": round(rows[0]["mass"], 2),
+        "mass_final_kg": round(rows[-1]["mass"], 2),
+        "phases": phases_summary,
+        "inferred_burns": inferred_burns,
+        "final_lunar_coe": final_lunar_coe,
+        "series": {
+            "jd": jd_arr,
+            "utc": utc_arr,
+            "phase_idx": phase_idx_arr,
+            "mass_kg": mass_arr,
+            "r_eme2000": r_eme,
+            "v_eme2000": v_eme,
+            "r_lci": r_lci,
+            "v_lci": v_lci,
+            "r_synodic": r_syn,
+            "r_se_synodic": r_se_syn if r_se_syn else r_eme,
+            "r_moon_eme2000": r_moon_eme,
+            "r_moon_se_synodic": r_moon_se_syn if r_moon_se_syn else r_moon_eme,
+            "r_earth_km": r_earth_arr,
+            "r_moon_km": r_moon_arr,
+        },
+    }
+
+
+def _attach_maneuver_jds(burns: list[dict[str, Any]], tr: dict[str, Any]) -> list[dict[str, Any]]:
+    utc_list = tr["series"]["utc"]
+    jd_list = tr["series"]["jd"]
+    out: list[dict[str, Any]] = []
+    for raw in burns:
+        b = dict(raw)
+        if "jd" not in b or b["jd"] is None:
+            target_utc = str(b.get("ignition_utc", ""))
+            best_i = 0
+            for idx, u in enumerate(utc_list):
+                if u >= target_utc:
+                    best_i = idx
+                    break
+            b["jd"] = jd_list[best_i]
+        out.append(b)
+    return out
+
+
+def _discover_branches(
+    traj_dir: pathlib.Path,
+    mid: str,
+    ephem: DE440Ephemeris,
+    primary_name_cn: str,
+    primary_name_en: str,
+) -> list[dict[str, Any]]:
+    branches: list[dict[str, Any]] = [
+        {
+            "branch_id": "primary",
+            "name_cn": primary_name_cn,
+            "name_en": primary_name_en,
+            "is_primary": True,
+            "color": "#38bdf8",
+        }
+    ]
+    branch_colors = ["#f472b6", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"]
+    for idx, b_csv in enumerate(sorted(traj_dir.glob(f"{mid}__*.csv"))):
+        bid = b_csv.stem.split("__", 1)[1]
+        b_tr = read_csv_trajectory(b_csv, max_points=2600, ephem=ephem)
+        b_burns = [
+            {
+                "name": b["name"],
+                "engine_name": "Branch Propulsion",
+                "thrust_n": 0.0,
+                "isp_s": 0.0,
+                "ignition_utc": b["ignition_utc"],
+                "cutoff_utc": b["cutoff_utc"],
+                "burn_duration_s": b["burn_duration_s"],
+                "dv_mag_ms": 0.0,
+                "gravity_loss_ms": 0.0,
+                "propellant_used_kg": b["propellant_used_kg"],
+                "jd": b["jd"],
+            }
+            for b in b_tr["inferred_burns"]
+        ]
+        branches.append({
+            "branch_id": bid,
+            "name_cn": bid.replace("_", " "),
+            "name_en": bid.replace("_", " "),
+            "is_primary": False,
+            "color": branch_colors[idx % len(branch_colors)],
+            "tof_days": b_tr["tof_days"],
+            "phases": b_tr["phases"],
+            "maneuvers": b_burns,
+            "trajectory": b_tr["series"],
+        })
+    return branches
+
+
+def sun_unit_vec(ephem: DE440Ephemeris, jd_tdb: float) -> list[float]:
+    r_sun, _ = ephem.sun_geocentric_state(jd_tdb)
+    n = float(np.linalg.norm(r_sun))
+    if n <= 0:
+        return [1.0, 0.0, 0.0]
+    u = r_sun / n
+    return [round(float(u[0]), 5), round(float(u[1]), 5), round(float(u[2]), 5)]
+
+
+def _unit_vec_rounded(v: np.ndarray, fallback: list[float]) -> list[float]:
+    n = float(np.linalg.norm(v))
+    if n <= 0.0:
+        return fallback
+    u = v / n
+    return [round(float(u[0]), 6), round(float(u[1]), 6), round(float(u[2]), 6)]
+
+
+def build_solar_ephem(ephem: DE440Ephemeris, jd_start: float, jd_end: float) -> dict[str, Any]:
+    """Sample DE440s Sun direction & lunar/ecliptic normals across [jd_start, jd_end]."""
+    span = max(jd_end - jd_start, 0.01)
+    n_steps = max(16, min(750, int(math.ceil(span / 0.25)) + 1))
+    jds = np.linspace(jd_start, jd_end, n_steps)
+    mid_idx = len(jds) // 2
+
+    jd_list: list[float] = []
+    sun_dirs: list[list[float]] = []
+    moon_hs: list[list[float]] = []
+    se_z_vec: list[float] = [0.0, -0.397777, 0.917482]
+
+    for idx, jd_val in enumerate(jds):
+        jd = float(jd_val)
+        r_sun, v_sun = ephem.sun_geocentric_state(jd)
+        r_moon, v_moon = ephem.moon_geocentric_state(jd)
+        jd_list.append(round(jd, 6))
+        sun_dirs.append(_unit_vec_rounded(r_sun, [1.0, 0.0, 0.0]))
+        moon_hs.append(_unit_vec_rounded(np.cross(r_moon, v_moon), [0.0, 0.0, 1.0]))
+        if idx == mid_idx:
+            se_z_vec = _unit_vec_rounded(np.cross(r_sun, v_sun), se_z_vec)
+
+    return {
+        "jd": jd_list,
+        "sun_dir_eme2000": sun_dirs,
+        "moon_h_eme2000": moon_hs,
+        "se_z_eme2000": se_z_vec,
+    }
+
+
+def _jd_span_with_branches(tr: dict[str, Any], branches: list[dict[str, Any]]) -> tuple[float, float]:
+    """Return (min_jd, max_jd) covering primary trajectory and all companion branches."""
+    min_jd = float(tr["start_jd"])
+    max_jd = float(tr["end_jd"])
+    for b in branches:
+        b_traj = b.get("trajectory")
+        if b_traj and b_traj.get("jd"):
+            min_jd = min(min_jd, float(b_traj["jd"][0]))
+            max_jd = max(max_jd, float(b_traj["jd"][-1]))
+    return min_jd, max_jd
+
+
+def build_all() -> None:
+    DATA_OUT.mkdir(parents=True, exist_ok=True)
+    MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+
+    print("1) Checking / downloading real planetary textures ...")
+    tex_status = download_textures()
+
+    ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+    catalog: list[dict[str, Any]] = []
+
+    try:
+        # --- Part A: 10 Chinese Lunar Missions ---
+        print("2) Building 10 Chinese lunar mission packages ...")
+        traj_dir = HPOP_ROOT / "outputs" / "trajectories"
+        for mid, prof in CN_MISSION_PROFILES.items():
+            full_csv_path = traj_dir / f"{mid}_full.csv"
+            use_ce5_full = (
+                mid == "07_CE5"
+                and full_csv_path.exists()
+                and (HPOP_ROOT / "outputs" / "ce5_full_summary.json").exists()
+            )
+            csv_path = full_csv_path if use_ce5_full else (traj_dir / f"{mid}_transfer.csv")
+            if not csv_path.exists():
+                print(f"[SKIP] Missing {csv_path}")
+                continue
+            tr = read_csv_trajectory(csv_path, max_points=5500 if use_ce5_full else 4500, ephem=ephem)
+            sc = prof["spacecraft"]
+            g0 = 9.80665
+            # Enrich inferred burns with Tsiolkovsky dv estimate from exact engine Isp
+            maneuvers = []
+            total_dv_ms = 0.0
+            total_prop_kg = 0.0
+            benchmarks = list(prof["target_benchmarks"])
+            converged_flag = True
+            if use_ce5_full:
+                ce5_sum = json.loads((HPOP_ROOT / "outputs" / "ce5_full_summary.json").read_text(encoding="utf-8"))
+                ce5_md = HPOP_ROOT / "outputs" / "ce5_full_summary.md"
+                converged_flag = bool(ce5_sum.get("converged", True))
+                total_dv_ms = float(ce5_sum.get("total_dv_ms", 0.0))
+                if isinstance(ce5_sum.get("maneuvers"), list) and ce5_sum["maneuvers"]:
+                    maneuvers = _attach_maneuver_jds(ce5_sum["maneuvers"], tr)
+                    total_prop_kg = sum(float(m.get("propellant_used_kg", 0.0)) for m in maneuvers)
+                elif ce5_md.exists():
+                    pat_ce5 = re.compile(
+                        r"^\s*-\s+\*\*(.+?)\*\*\s*\|\s*`(.+?)`\s*\|\s*`([^`]+)`\s*→\s*`([^`]+)`\s*\(\*\*([0-9.]+)\s*s\*\*\)\s*\|\s*\$\\Delta v\s*=\s*([0-9.]+)\\text\{\s*m/s\}\$\s*\|\s*耗油\s*`([0-9.]+)\s*kg`"
+                    )
+                    utc_list = tr["series"]["utc"]
+                    jd_list = tr["series"]["jd"]
+                    for line in ce5_md.read_text(encoding="utf-8").splitlines():
+                        m_5 = pat_ce5.match(line)
+                        if m_5:
+                            eng = m_5.group(2)
+                            thrust_n = 3000.0 if "3000" in eng else (600.0 if "4×150" in eng else 300.0)
+                            isp_s = 310.0 if "3000" in eng else 295.0
+                            prop_kg = float(m_5.group(7))
+                            total_prop_kg += prop_kg
+                            target_utc = m_5.group(3)
+                            best_i = 0
+                            for idx, u in enumerate(utc_list):
+                                if u >= target_utc:
+                                    best_i = idx
+                                    break
+                            maneuvers.append({
+                                "name": m_5.group(1),
+                                "engine_name": eng,
+                                "thrust_n": thrust_n,
+                                "isp_s": isp_s,
+                                "ignition_utc": target_utc,
+                                "cutoff_utc": m_5.group(4),
+                                "burn_duration_s": float(m_5.group(5)),
+                                "dv_mag_ms": float(m_5.group(6)),
+                                "gravity_loss_ms": 0.0,
+                                "propellant_used_kg": prop_kg,
+                                "jd": jd_list[best_i],
+                            })
+                benchmarks = [
+                    {"metric": "发射与地月转移 (TLI)", "historical": "2020-11-23 20:30:00 UTC", "reconstructed": "hp = 200 km, i = 28.5° → LOI-1/2 (200 km 圆轨)"},
+                    {"metric": "月地返回与轨返分离", "historical": "2020-12-16 17:13 UTC (5,000 km 高度)", "reconstructed": f"{ce5_sum['returner_sep_utc']} (高度 {ce5_sum['returner_sep_alt_km']:.1f} km)"},
+                    {"metric": "日地 L1 拓展周期轨", "historical": "2021-03-15 入轨 (距地 ~150 万 km)", "reconstructed": f"地心距 {ce5_sum['sel1_min_r_km']/1e6:.2f}–{ce5_sum['sel1_max_r_km']/1e6:.2f}M km"},
+                    {"metric": "地月空间 DRO 拓展轨", "historical": "2022-01 首次入轨 (月心距 ~7 万 km)", "reconstructed": f"月心距 {ce5_sum['dro_min_r_moon_km']:,.0f}–{ce5_sum['dro_max_r_moon_km']:,.0f} km (绕飞 30 d)"},
+                ]
+            else:
+                for b in tr["inferred_burns"]:
+                    m0, m1 = b["mass_before_kg"], b["mass_after_kg"]
+                    isp = sc["isp_s"]
+                    dv = isp * g0 * math.log(m0 / m1) if m1 > 0 and m0 > m1 else 0.0
+                    total_dv_ms += dv
+                    total_prop_kg += b["propellant_used_kg"]
+                    maneuvers.append({
+                        "name": b["name"],
+                        "engine_name": sc["engine_name"],
+                        "thrust_n": sc["main_thrust_n"],
+                        "isp_s": isp,
+                        "ignition_utc": b["ignition_utc"],
+                        "cutoff_utc": b["cutoff_utc"],
+                        "burn_duration_s": b["burn_duration_s"],
+                        "dv_mag_ms": round(dv, 2),
+                        "gravity_loss_ms": 0.0,
+                        "propellant_used_kg": b["propellant_used_kg"],
+                        "mass_before_kg": m0,
+                        "mass_after_kg": m1,
+                        "jd": b["jd"],
+                    })
+
+            mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+            sun_dir = sun_unit_vec(ephem, mid_jd)
+            branches = _discover_branches(traj_dir, mid, ephem, prof["name_cn"] + " 主器", prof["name_en"] + " Primary")
+            min_jd, max_jd = _jd_span_with_branches(tr, branches)
+
+            pkg = {
+                "mission_id": mid,
+                "category": "china_lunar",
+                "category_cn": "中国探月工程",
+                "name_cn": prof["name_cn"],
+                "name_en": prof["name_en"],
+                "country": prof["country"],
+                "agency": prof["agency"],
+                "cospar_id": prof["cospar_id"],
+                "year": prof["year"],
+                "launch_utc": prof["launch_utc"],
+                "launch_vehicle": prof["launch_vehicle"],
+                "launch_site": prof["launch_site"],
+                "orbit_type_cn": prof["orbit_type_cn"],
+                "orbit_type_en": prof["orbit_type_en"],
+                "description_cn": prof["description_cn"],
+                "converged": converged_flag,
+                "sun_dir_eme2000": sun_dir,
+                "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+                "spacecraft": sc,
+                "metrics": {
+                    "tof_days": tr["tof_days"],
+                    "total_dv_ms": round(total_dv_ms, 1),
+                    "spacecraft_dv_ms": round(total_dv_ms, 1),
+                    "propellant_used_kg": round(total_prop_kg, 1),
+                    "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                    "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                    "mass_initial_kg": tr["mass_initial_kg"],
+                    "mass_final_kg": tr["mass_final_kg"],
+                    "final_lunar_coe": tr["final_lunar_coe"],
+                },
+                "benchmarks": benchmarks,
+                "maneuvers": maneuvers,
+                "phases": tr["phases"],
+                "references": prof["references"],
+                "hpop_model": {
+                    "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                    "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                    "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                    "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                    "non_gravitational": "双锥形本影/半影太阳光压 + US76 分段指数大气阻力 (<1000 km) + 地球 1PN 相对论",
+                    "integrator": "SciPy DOP853 (自适应 8 阶, rtol=1e-11, 7D 变质量有限推力)",
+                },
+                "trajectory": tr["series"],
+                "branches": branches,
+            }
+
+            (MISSIONS_OUT / f"{mid}.json").write_text(
+                json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+            catalog.append({
+                "mission_id": mid,
+                "category": "china_lunar",
+                "category_cn": "中国探月",
+                "name_cn": prof["name_cn"],
+                "name_en": prof["name_en"],
+                "agency": prof["agency"],
+                "year": prof["year"],
+                "launch_utc": prof["launch_utc"],
+                "orbit_type_cn": prof["orbit_type_cn"],
+                "tof_days": tr["tof_days"],
+                "total_dv_ms": round(total_dv_ms, 1),
+                "phase_count": len(tr["phases"]),
+                "converged": True,
+            })
+            print(f"  [OK] {mid} ({prof['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(maneuvers)} burns")
+
+        # --- Part B: 9 Apollo Crewed Lunar Missions ---
+        print("3) Building 9 Apollo crewed lunar mission packages ...")
+        apollo_json = json.loads((HPOP_ROOT / "outputs" / "apollo_summary.json").read_text(encoding="utf-8"))
+        apollo_burns_map = parse_apollo_maneuvers_from_md(HPOP_ROOT / "outputs" / "apollo_summary.md")
+        apollo_dir = HPOP_ROOT / "outputs" / "apollo_trajectories"
+
+        for item in apollo_json:
+            mid = item["mission_id"]
+            csv_path = apollo_dir / f"{mid}_full.csv"
+            if not csv_path.exists():
+                print(f"[SKIP] Missing {csv_path}")
+                continue
+            tr = read_csv_trajectory(csv_path, max_points=3200, ephem=ephem)
+            cospar_id, orbit_type_cn, desc_cn = APOLLO_DESCRIPTIONS.get(
+                mid, ("—", "载人地月往返轨道", "阿波罗载人探月任务。")
+            )
+            mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+            sun_dir = sun_unit_vec(ephem, mid_jd)
+            apollo_branches = _discover_branches(apollo_dir, mid, ephem, "指令服务舱 (CSM)", "CSM Primary")
+            a_min_jd, a_max_jd = _jd_span_with_branches(tr, apollo_branches)
+
+            # Map maneuver timestamps to nearest JD in trajectory
+            if isinstance(item.get("maneuvers"), list) and item["maneuvers"]:
+                burns = _attach_maneuver_jds(item["maneuvers"], tr)
+            else:
+                burns = _attach_maneuver_jds(apollo_burns_map.get(mid, []), tr)
+
+            is_a13 = mid == "APOLLO_13"
+            benchmarks = [
+                {
+                    "metric": "近月制动 / 飞越时刻偏差",
+                    "historical": f"TLI {item['tli_utc']}",
+                    "reconstructed": f"{item['lunar_arrival_utc']} (偏差 {item['loi1_epoch_offset_h']:+.2f} h)",
+                },
+                {
+                    "metric": "环月轨道 / 近月飞越",
+                    "historical": "飞越 ~254 km (PC+2)" if is_a13 else "约 110 × 110 km 逆行环月",
+                    "reconstructed": (
+                        f"飞越 {item['final_hp_moon_km']:.1f} km"
+                        if is_a13
+                        else f"{item['final_hp_moon_km']:.1f} × {item['final_ha_moon_km']:.1f} km, i = {item['final_inc_moon_deg']:.2f}°"
+                    ),
+                },
+                {
+                    "metric": "再入界面高度 (EI)",
+                    "historical": "121.92 km (400,000 ft)",
+                    "reconstructed": f"{item['ei_alt_km']:.2f} km (偏差 {item['ei_epoch_offset_h']:+.2f} h)",
+                },
+                {
+                    "metric": "再入界面速度",
+                    "historical": f"{item['ei_speed_hist_kms']:.3f} km/s",
+                    "reconstructed": f"{item['ei_speed_kms']:.3f} km/s",
+                },
+                {
+                    "metric": "再入航迹角 (FPA)",
+                    "historical": f"{item['ei_fpa_hist_deg']:.2f}°",
+                    "reconstructed": f"{item['ei_fpa_deg']:.2f}°",
+                },
+            ]
+
+            pkg = {
+                "mission_id": mid,
+                "category": "apollo_lunar",
+                "category_cn": "阿波罗载人登月",
+                "name_cn": item["name_cn"],
+                "name_en": item["name_en"],
+                "country": "美国",
+                "agency": "NASA",
+                "cospar_id": cospar_id,
+                "year": int(item["launch_utc"][:4]),
+                "launch_utc": item["launch_utc"],
+                "launch_vehicle": "土星五号 (Saturn V)",
+                "launch_site": "肯尼迪航天中心 LC-39A",
+                "orbit_type_cn": orbit_type_cn,
+                "orbit_type_en": "Crewed Lunar Transfer, Orbit & Earth Return",
+                "description_cn": desc_cn,
+                "converged": bool(item["converged"]),
+                "sun_dir_eme2000": sun_dir,
+                "solar_ephem": build_solar_ephem(ephem, a_min_jd, a_max_jd),
+                "spacecraft": {
+                    "initial_mass_kg": round(item["s4b_tli_mass_kg"], 1),
+                    "dry_mass_kg": round(item["cm_entry_mass_kg"], 1),
+                    "csm_lm_loi_mass_kg": round(item["csm_lm_loi_mass_kg"], 1),
+                    "csm_tei_mass_kg": round(item["csm_tei_mass_kg"], 1),
+                    "cm_entry_mass_kg": round(item["cm_entry_mass_kg"], 1),
+                    "engine_name": "S-IVB J-2 + SPS AJ10-137" + (" + TRW LMDE" if is_a13 else ""),
+                    "main_thrust_n": 91188.5,
+                    "isp_s": 314.5,
+                    "tli_engine_isp_s": 424.0,
+                    "cr": 1.3,
+                    "cd": 2.2,
+                },
+                "metrics": {
+                    "tof_days": item["total_tof_days"],
+                    "total_dv_ms": round(item["total_dv_ms"], 1),
+                    "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "propellant_used_kg": round(item["propellant_used_kg"], 1),
+                    "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                    "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                    "mass_initial_kg": round(item["s4b_tli_mass_kg"], 1),
+                    "mass_final_kg": round(item["cm_entry_mass_kg"], 1),
+                    "final_hp_moon_km": item["final_hp_moon_km"],
+                    "final_ha_moon_km": item["final_ha_moon_km"],
+                    "final_inc_moon_deg": item["final_inc_moon_deg"],
+                    "ei_speed_kms": item["ei_speed_kms"],
+                    "ei_fpa_deg": item["ei_fpa_deg"],
+                },
+                "benchmarks": benchmarks,
+                "maneuvers": burns,
+                "phases": tr["phases"],
+                "references": [
+                    {"title": "NASA SP-2000-4029: Apollo by the Numbers (Richard W. Orloff)", "url": "https://history.nasa.gov/SP-4029/Apollo_00g_Table_of_Contents.htm"},
+                    {"title": "Apollo Mission Techniques Lunar Orbit Activities (NASA NTRS)", "url": "https://ntrs.nasa.gov/citations/20090015331"},
+                ],
+                "hpop_model": {
+                    "ephemeris": "JPL DE440s (1849–2150, 原生覆盖 1968–1972 阿波罗历元)",
+                    "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                    "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                    "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                    "non_gravitational": "双锥形本影/半影太阳光压 + US76 分段指数大气阻力 (<1000 km) + 地球 1PN 相对论",
+                    "integrator": "SciPy DOP853 (7D 变质量有限推力: S-IVB J-2 / SPS AJ10-137 / TRW LMDE)",
+                },
+                "trajectory": tr["series"],
+                "branches": apollo_branches,
+            }
+
+            (MISSIONS_OUT / f"{mid}.json").write_text(
+                json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+            catalog.append({
+                "mission_id": mid,
+                "category": "apollo_lunar",
+                "category_cn": "阿波罗载人",
+                "name_cn": item["name_cn"],
+                "name_en": item["name_en"],
+                "agency": "NASA",
+                "year": int(item["launch_utc"][:4]),
+                "launch_utc": item["launch_utc"],
+                "orbit_type_cn": orbit_type_cn,
+                "tof_days": item["total_tof_days"],
+                "total_dv_ms": round(item["total_dv_ms"], 1),
+                "phase_count": len(tr["phases"]),
+                "converged": bool(item["converged"]),
+            })
+            print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+
+        # --- Part C: CAPSTONE (BLT + 9:2 Southern L2 NRHO) ---
+        cap_sum_path = HPOP_ROOT / "outputs" / "capstone_summary.json"
+        cap_md_path = HPOP_ROOT / "outputs" / "capstone_summary.md"
+        cap_csv_path = traj_dir / "CAPSTONE_full.csv"
+        if cap_sum_path.exists() and cap_csv_path.exists():
+            print("4) Building CAPSTONE mission package ...")
+            cap_sum = json.loads(cap_sum_path.read_text(encoding="utf-8"))
+            cap_tr = read_csv_trajectory(cap_csv_path, max_points=4500, ephem=ephem)
+            cap_burns: list[dict[str, Any]] = []
+            if isinstance(cap_sum.get("maneuvers"), list) and cap_sum["maneuvers"]:
+                cap_burns = _attach_maneuver_jds(cap_sum["maneuvers"], cap_tr)
+            elif cap_md_path.exists():
+                pat_cap = re.compile(
+                    r"^\s*-\s+\*\*(.+?)\*\*\s*\|\s*`(.+?)`\s*\|\s*`([^`]+)`\s*→\s*`([^`]+)`\s*\(\*\*([0-9.]+)\s*s\*\*\)\s*\|\s*\$\\Delta v\s*=\s*([0-9.]+)\\text\{\s*m/s\}\$\s*\|\s*耗油\s*`([0-9.]+)\s*kg`"
+                )
+                for line in cap_md_path.read_text(encoding="utf-8").splitlines():
+                    m_c = pat_cap.match(line)
+                    if m_c:
+                        eng = m_c.group(2)
+                        is_tli = "HyperCurie" in eng
+                        cap_burns.append({
+                            "name": m_c.group(1),
+                            "engine_name": eng,
+                            "thrust_n": 3100.0 if is_tli else 1.0,
+                            "isp_s": 330.0 if is_tli else 220.0,
+                            "ignition_utc": m_c.group(3),
+                            "cutoff_utc": m_c.group(4),
+                            "burn_duration_s": float(m_c.group(5)),
+                            "dv_mag_ms": float(m_c.group(6)),
+                            "gravity_loss_ms": 0.0,
+                            "propellant_used_kg": float(m_c.group(7)),
+                        })
+
+            utc_list = cap_tr["series"]["utc"]
+            jd_list = cap_tr["series"]["jd"]
+            for b in cap_burns:
+                target_utc = b["ignition_utc"]
+                best_i = 0
+                for idx, u in enumerate(utc_list):
+                    if u >= target_utc:
+                        best_i = idx
+                        break
+                b["jd"] = jd_list[best_i]
+
+            cap_mid_jd = 0.5 * (cap_tr["start_jd"] + cap_tr["end_jd"])
+            cap_sun = sun_unit_vec(ephem, cap_mid_jd)
+            cap_branches = _discover_branches(traj_dir, "CAPSTONE", ephem, "CAPSTONE 主星", "CAPSTONE Primary")
+            c_min_jd, c_max_jd = _jd_span_with_branches(cap_tr, cap_branches)
+            cap_benchmarks = [
+                {
+                    "metric": "BLT 弱稳定边界远地点",
+                    "historical": "1,538,000 km (2022-08-26)",
+                    "reconstructed": f"{cap_sum['blt_apogee_km']:,.1f} km ({cap_sum['blt_apogee_utc'][:10]})",
+                },
+                {
+                    "metric": "地月转移飞行时间 (TLI→NIM)",
+                    "historical": "132.72 d (2022-07-04 → 2022-11-14)",
+                    "reconstructed": f"{cap_sum['blt_tof_days']:.3f} d (到达偏差 {cap_sum['nim_pos_err_km']:.2f} km)",
+                },
+                {
+                    "metric": "9:2 南 L2 NRHO 几何与周期",
+                    "historical": "1,609 × 70,007 km, T = 6.5624 d",
+                    "reconstructed": f"{cap_sum['nrho_hp_km']:.1f} × {cap_sum['nrho_ha_km']:,.1f} km, T = {cap_sum['nrho_period_days']:.4f} d",
+                },
+                {
+                    "metric": "推进系统与星上 Δv",
+                    "historical": "4×0.25 N 联氨单组元 (Isp 220 s)",
+                    "reconstructed": f"{cap_sum['spacecraft_dv_ms']:.2f} m/s (耗油 {cap_sum['propellant_used_kg']:.3f} kg)",
+                },
+            ]
+
+            cap_pkg = {
+                "mission_id": "CAPSTONE",
+                "category": "artemis_cislunar",
+                "category_cn": "深空 / NRHO",
+                "name_cn": cap_sum["name_cn"],
+                "name_en": cap_sum["name_en"],
+                "country": "美国",
+                "agency": "NASA / Advanced Space",
+                "cospar_id": "2022-070A",
+                "year": 2022,
+                "launch_utc": cap_sum["launch_utc"],
+                "launch_vehicle": "Electron + Lunar Photon (HyperCurie)",
+                "launch_site": "新西兰马希亚半岛 LC-1B",
+                "orbit_type_cn": "四体弱稳定边界转移 (BLT) + 9:2 南 L2 NRHO",
+                "orbit_type_en": "Ballistic Lunar Transfer (BLT) + 9:2 Southern L2 NRHO",
+                "description_cn": (
+                    "NASA 阿尔忒弥斯计划“月球门户”(Lunar Gateway) 9:2 会合共振近直线晕轨道 (NRHO) 先导探路者任务。"
+                    "这颗 25 kg 的 12U 立方星由 Rocket Lab 电子号与月球光子号上面级送入 C3≈-0.58 km²/s² 转移轨道，"
+                    "历时 132.7 天飞抵约 148 万公里日-地弱稳定边界远地点并借太阳引力抬升近地点后无捕获大刹车直接切入月球南极上方 9:2 NRHO。"
+                ),
+                "converged": bool(cap_sum["converged"]),
+                "sun_dir_eme2000": cap_sun,
+                "solar_ephem": build_solar_ephem(ephem, c_min_jd, c_max_jd),
+                "spacecraft": {
+                    "initial_mass_kg": 25.0,
+                    "dry_mass_kg": 21.8,
+                    "area_m2": 0.5,
+                    "cr": 1.3,
+                    "cd": 2.2,
+                    "engine_name": "Stellar Exploration 4×0.25 N Hydrazine",
+                    "main_thrust_n": 1.0,
+                    "isp_s": 220.0,
+                },
+                "metrics": {
+                    "tof_days": cap_tr["tof_days"],
+                    "total_dv_ms": round(cap_sum["total_dv_ms"], 1),
+                    "spacecraft_dv_ms": round(cap_sum["spacecraft_dv_ms"], 1),
+                    "propellant_used_kg": round(cap_sum["propellant_used_kg"], 3),
+                    "min_lunar_alt_km": round(cap_tr["min_r_moon_km"] - R_MOON, 2),
+                    "min_earth_alt_km": round(cap_tr["min_r_earth_km"] - R_EARTH, 2),
+                    "mass_initial_kg": 25.0,
+                    "mass_final_kg": round(cap_sum["final_mass_kg"], 3),
+                    "blt_apogee_km": cap_sum["blt_apogee_km"],
+                    "nrho_hp_km": cap_sum["nrho_hp_km"],
+                    "nrho_ha_km": cap_sum["nrho_ha_km"],
+                },
+                "benchmarks": cap_benchmarks,
+                "maneuvers": cap_burns,
+                "phases": cap_tr["phases"],
+                "references": [
+                    {"title": "SSC23-I-04: CAPSTONE Ballistic Lunar Transfer & NRHO Navigation", "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5595&context=smallsat"},
+                    {"title": "eoPortal: CAPSTONE Mission Overview", "url": "https://www.eoportal.org/satellite-missions/capstone"},
+                ],
+                "hpop_model": {
+                    "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                    "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                    "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                    "third_bodies": "太阳、月球、金星、火星、木星、土星（四体 BLT 核心驱动）",
+                    "non_gravitational": "双锥形本影/半影太阳光压 (A=0.5 m², Cr=1.3) + 地球 1PN 相对论",
+                    "integrator": "SciPy DOP853 (7D 变质量有限推力: 4×0.25 N 联氨推进)",
+                },
+                "trajectory": cap_tr["series"],
+                "branches": cap_branches,
+            }
+
+            (MISSIONS_OUT / "CAPSTONE.json").write_text(
+                json.dumps(cap_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+            catalog.append({
+                "mission_id": "CAPSTONE",
+                "category": "artemis_cislunar",
+                "category_cn": "深空 / NRHO",
+                "name_cn": cap_sum["name_cn"],
+                "name_en": cap_sum["name_en"],
+                "agency": "NASA",
+                "year": 2022,
+                "launch_utc": cap_sum["launch_utc"],
+                "orbit_type_cn": "四体 BLT + 9:2 南 L2 NRHO",
+                "tof_days": cap_tr["tof_days"],
+                "total_dv_ms": round(cap_sum["spacecraft_dv_ms"], 1),
+                "phase_count": len(cap_tr["phases"]),
+                "converged": bool(cap_sum["converged"]),
+            })
+            print(f"  [OK] CAPSTONE: {cap_tr['sampled_count']} pts, {len(cap_tr['phases'])} phases, {len(cap_burns)} burns")
+
+        catalog_payload = {
+            "generated_by": "webui/build_data.py",
+            "textures": tex_status,
+            "mission_count": len(catalog),
+            "missions": catalog,
+        }
+        (DATA_OUT / "catalog.json").write_text(
+            json.dumps(catalog_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"\nDone! Built {len(catalog)} missions -> {DATA_OUT}")
+    finally:
+        ephem.close()
+
+
+if __name__ == "__main__":
+    build_all()

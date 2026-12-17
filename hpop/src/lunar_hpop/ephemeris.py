@@ -1,0 +1,157 @@
+"""Unified JPL DE440s ephemeris provider in geocentric EME2000/ICRF coordinates (km, km/s)."""
+
+from __future__ import annotations
+
+import pathlib
+import numpy as np
+from jplephem.spk import SPK
+from scipy.interpolate import CubicSpline
+
+from .constants import SECONDS_PER_DAY
+
+
+class DE440Ephemeris:
+    """Wrapper around JPL DE440s SPK ephemeris kernel."""
+
+    def __init__(self, bsp_path: str | pathlib.Path) -> None:
+        self.bsp_path = pathlib.Path(bsp_path)
+        if not self.bsp_path.exists():
+            raise FileNotFoundError(f"Ephemeris file not found: {self.bsp_path}")
+        self._kernel = SPK.open(str(self.bsp_path))
+        self._s03 = self._kernel[0, 3]
+        self._s3_399 = self._kernel[3, 399]
+        self._s3_301 = self._kernel[3, 301]
+        self._s0_10 = self._kernel[0, 10]
+        self._s0_2 = self._kernel[0, 2]
+        self._s0_4 = self._kernel[0, 4]
+        self._s0_5 = self._kernel[0, 5]
+        self._s0_6 = self._kernel[0, 6]
+        self._c_dt = 0.01
+        self._c_inv_dt = 1.0 / self._c_dt
+        self._c_jd0 = 0.0
+        self._c_jd1 = -1.0
+        self._c_nseg = 0
+
+    def _build_cache(self, jd_ref: float) -> None:
+        """Build a C2 cubic-spline sliding-window cache [jd_ref-100d, jd_ref+140d] with 0.01d knots."""
+        dt = self._c_dt
+        jd_grid = np.arange(jd_ref - 100.0, jd_ref + 140.0 + 0.5 * dt, dt, dtype=float)
+        r_emb = self._s03.compute(jd_grid).T
+        r_e_rel = self._s3_399.compute(jd_grid).T
+        r_m_rel = self._s3_301.compute(jd_grid).T
+        r_earth_ssb = r_emb + r_e_rel
+        pos_all = np.stack(
+            (
+                r_m_rel - r_e_rel,
+                self._s0_10.compute(jd_grid).T - r_earth_ssb,
+                self._s0_2.compute(jd_grid).T - r_earth_ssb,
+                self._s0_4.compute(jd_grid).T - r_earth_ssb,
+                self._s0_5.compute(jd_grid).T - r_earth_ssb,
+                self._s0_6.compute(jd_grid).T - r_earth_ssb,
+            ),
+            axis=1,
+        )
+        cs = CubicSpline(jd_grid, pos_all, axis=0)
+        self._c0 = np.ascontiguousarray(cs.c[0])
+        self._c1 = np.ascontiguousarray(cs.c[1])
+        self._c2 = np.ascontiguousarray(cs.c[2])
+        self._c3 = np.ascontiguousarray(cs.c[3])
+        self._m0 = np.ascontiguousarray(cs.c[0, :, 0, :])
+        self._m1 = np.ascontiguousarray(cs.c[1, :, 0, :])
+        self._m2 = np.ascontiguousarray(cs.c[2, :, 0, :])
+        self._m3 = np.ascontiguousarray(cs.c[3, :, 0, :])
+        self._c_jd0 = float(jd_grid[0])
+        self._c_jd1 = float(jd_grid[-1])
+        self._c_nseg = len(jd_grid) - 1
+
+    def _ensure_cache(self, jd_tdb: float) -> tuple[int, float]:
+        if not (self._c_jd0 <= jd_tdb <= self._c_jd1):
+            self._build_cache(jd_tdb)
+        idx = int((jd_tdb - self._c_jd0) * self._c_inv_dt)
+        if idx < 0:
+            idx = 0
+        elif idx >= self._c_nseg:
+            idx = self._c_nseg - 1
+        s = jd_tdb - (self._c_jd0 + idx * self._c_dt)
+        return idx, s
+
+    def close(self) -> None:
+        self._kernel.close()
+
+    def _seg(self, center: int, target: int, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        pos, vel_per_day = self._kernel[center, target].compute_and_differentiate(jd_tdb)
+        return np.asarray(pos, dtype=float), np.asarray(vel_per_day, dtype=float) / SECONDS_PER_DAY
+
+    def earth_ssb_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Earth (399) barycentric position (km) and velocity (km/s)."""
+        r_emb, v_emb = self._seg(0, 3, jd_tdb)
+        r_e_rel, v_e_rel = self._seg(3, 399, jd_tdb)
+        return r_emb + r_e_rel, v_emb + v_e_rel
+
+    def moon_geocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Moon (301) geocentric (wrt 399) position (km) and velocity (km/s)."""
+        idx, s = self._ensure_cache(jd_tdb)
+        c0 = self._m0[idx]
+        c1 = self._m1[idx]
+        c2 = self._m2[idx]
+        c3 = self._m3[idx]
+        pos = ((c0 * s + c1) * s + c2) * s + c3
+        vel = ((3.0 * c0 * s + 2.0 * c1) * s + c2) / SECONDS_PER_DAY
+        return pos, vel
+
+    def sun_geocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Sun (10) geocentric position (km) and velocity (km/s)."""
+        r_sun_ssb, v_sun_ssb = self._seg(0, 10, jd_tdb)
+        r_earth_ssb, v_earth_ssb = self.earth_ssb_state(jd_tdb)
+        return r_sun_ssb - r_earth_ssb, v_sun_ssb - v_earth_ssb
+
+    def planet_geocentric_pos(self, body_id: int, jd_tdb: float) -> np.ndarray:
+        """Return geocentric position (km) for planetary barycenter body_id (2=Venus, 4=Mars, 5=Jupiter, 6=Saturn)."""
+        r_body_ssb, _ = self._seg(0, body_id, jd_tdb)
+        r_earth_ssb, _ = self.earth_ssb_state(jd_tdb)
+        return r_body_ssb - r_earth_ssb
+
+    def _pos(self, center: int, target: int, jd_tdb: float) -> np.ndarray:
+        return np.asarray(self._kernel[center, target].compute(jd_tdb), dtype=float)
+
+    def moon_geocentric_pos(self, jd_tdb: float) -> np.ndarray:
+        """Fast position-only Moon (301) geocentric vector wrt Earth (399) in km."""
+        idx, s = self._ensure_cache(jd_tdb)
+        return ((self._m0[idx] * s + self._m1[idx]) * s + self._m2[idx]) * s + self._m3[idx]
+
+    def all_perturbing_positions_geocentric(self, jd_tdb: float) -> dict[str, np.ndarray]:
+        """Fast position-only geocentric lookup for Moon, Sun, Venus, Mars, Jupiter, Saturn."""
+        idx, s = self._ensure_cache(jd_tdb)
+        vals = ((self._c0[idx] * s + self._c1[idx]) * s + self._c2[idx]) * s + self._c3[idx]
+        return {
+            "moon": vals[0],
+            "sun": vals[1],
+            "venus": vals[2],
+            "mars": vals[3],
+            "jupiter": vals[4],
+            "saturn": vals[5],
+        }
+
+    def all_perturbing_bodies_geocentric(self, jd_tdb: float) -> dict[str, tuple[np.ndarray, np.ndarray | None]]:
+        """Return geocentric positions (and velocities where needed) for Moon, Sun, Venus, Mars, Jupiter, Saturn."""
+        r_emb, v_emb = self._seg(0, 3, jd_tdb)
+        r_e_rel, v_e_rel = self._seg(3, 399, jd_tdb)
+        r_m_rel, v_m_rel = self._seg(3, 301, jd_tdb)
+
+        r_earth_ssb = r_emb + r_e_rel
+        v_earth_ssb = v_emb + v_e_rel
+        r_moon = r_m_rel - r_e_rel
+        v_moon = v_m_rel - v_e_rel
+
+        r_sun_ssb, v_sun_ssb = self._seg(0, 10, jd_tdb)
+        r_sun = r_sun_ssb - r_earth_ssb
+        v_sun = v_sun_ssb - v_earth_ssb
+
+        out: dict[str, tuple[np.ndarray, np.ndarray | None]] = {
+            "moon": (r_moon, v_moon),
+            "sun": (r_sun, v_sun),
+        }
+        for name, bid in (("venus", 2), ("mars", 4), ("jupiter", 5), ("saturn", 6)):
+            r_b, _ = self._seg(0, bid, jd_tdb)
+            out[name] = (r_b - r_earth_ssb, None)
+        return out

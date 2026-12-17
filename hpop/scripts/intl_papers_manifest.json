@@ -1,0 +1,620 @@
+[
+  {
+    "country": "美国_USA",
+    "folder": "01_Apollo_阿波罗",
+    "label": "阿波罗计划 (Apollo, 1968-1972)",
+    "focus": "自由返回地月转移轨道、月球轨道交会 (LOR)、动力下降制导与再入轨迹设计",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Maximum allowable lateral velocity errors during LM powered descent - Program Apollo",
+        "year": 1967,
+        "venue": "NASA NTRS (Technical Memorandum (TM))",
+        "doi_url": "https://ntrs.nasa.gov/citations/19700025221",
+        "record_url": "https://ntrs.nasa.gov/citations/19700025221",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19700025221/downloads/19700025221.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "1967_Maximum allowable lateral velocity errors during LM powered descent - Program Apollo.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "High-Fidelity Lunar Free-Return Trajectory Optimization via Neural Network and ATK Software",
+        "year": 2025,
+        "venue": "Journal of Physics Conference Series",
+        "doi_url": "https://doi.org/10.1088/1742-6596/3109/1/012038",
+        "record_url": "https://openalex.org/W4415617437",
+        "pdf_url": "https://iopscience.iop.org/article/10.1088/1742-6596/3109/1/012038/pdf",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2025_High-Fidelity Lunar Free-Return Trajectory Optimization via Neural Network and ATK So.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Apollo Mission Techniques Lunar Orbit Activities - Part 1a",
+        "year": 2009,
+        "venue": "NASA NTRS (Presentation)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20090015331",
+        "record_url": "https://ntrs.nasa.gov/citations/20090015331",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20090015331/downloads/20090015331.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2009_Apollo Mission Techniques Lunar Orbit Activities - Part 1a.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Development of guidance-monitoring techniques and guidance-monitoring experience during the Apollo 11 lunar descent",
+        "year": 1970,
+        "venue": "NASA NTRS (Technical Memorandum (TM))",
+        "doi_url": "https://ntrs.nasa.gov/citations/19700023940",
+        "record_url": "https://ntrs.nasa.gov/citations/19700023940",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19700023940/downloads/19700023940.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "1970_Development of guidance-monitoring techniques and guidance-monitoring experience duri.pdf"
+      }
+    ]
+  },
+  {
+    "country": "美国_USA",
+    "folder": "02_LRO_LCROSS",
+    "label": "LRO 与 LCROSS (2009)",
+    "focus": "直接地月转移、50 km 极轨维持、月球重力场摄动与 LCROSS 摆动飞越撞月轨道设计",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Orbit Determination for the Lunar Reconnaissance Orbiter Using an Extended Kalman Filter",
+        "year": 2015,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20150019754",
+        "record_url": "https://ntrs.nasa.gov/citations/20150019754",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20150019754/downloads/20150019754.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2015_Orbit Determination for the Lunar Reconnaissance Orbiter Using an Extended Kalman Fil.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Stationkeeping for the Lunar Reconnaissance Orbiter (LRO)",
+        "year": 2007,
+        "venue": "Proceedings of the 20th International Symposium on Space Flight Dynamics",
+        "doi_url": "https://ntrs.nasa.gov/citations/20080012683",
+        "record_url": "https://ntrs.nasa.gov/citations/20080012683",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20080012683/downloads/20080012683.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2007_Stationkeeping for the Lunar Reconnaissance Orbiter (LRO).pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Flight Operations for the LCROSS Lunar Impactor Mission",
+        "year": 2010,
+        "venue": "NASA NTRS",
+        "doi_url": "https://ntrs.nasa.gov/citations/20100026403",
+        "record_url": "https://ntrs.nasa.gov/citations/20100026403",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20100026403/downloads/20100026403.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2010_Flight Operations for the LCROSS Lunar Impactor Mission.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Flight Team Development in Support of LCROSS - A Class D Mission",
+        "year": 2010,
+        "venue": "NASA NTRS",
+        "doi_url": "https://ntrs.nasa.gov/citations/20100036780",
+        "record_url": "https://ntrs.nasa.gov/citations/20100036780",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20100036780/downloads/20100036780.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2010_Flight Team Development in Support of LCROSS - A Class D Mission.pdf"
+      }
+    ]
+  },
+  {
+    "country": "美国_USA",
+    "folder": "03_GRAIL",
+    "label": "GRAIL 重力回溯探测器 (2011)",
+    "focus": "日地弱稳定边界 (WSB) 低能弹道月球转移、双星编队入轨与低轨重力测绘轨道设计",
+    "papers": [
+      {
+        "source": "NASA JPL DESCANSO",
+        "title": "Low-Energy Lunar Trajectory Design - Chapter 4: Transfers to Low Lunar Orbits (GRAIL Reference)",
+        "year": 2013,
+        "venue": "NASA JPL DESCANSO Monograph Series 12",
+        "doi_url": "https://descanso.jpl.nasa.gov/monograph/series12/LunarTraj--05Chapter4TransferstoLowLunarOrbits.pdf",
+        "record_url": "https://descanso.jpl.nasa.gov/monograph/mono.html",
+        "pdf_url": "https://descanso.jpl.nasa.gov/monograph/series12/LunarTraj--05Chapter4TransferstoLowLunarOrbits.pdf",
+        "license": "NASA JPL Public Access",
+        "filename": "2013_Low-Energy Lunar Trajectory Design - Chapter 4 Transfers to Low Lunar Orbits (GRAIL R.pdf"
+      },
+      {
+        "source": "NASA JPL",
+        "title": "Gravity Recovery and Interior Laboratory (GRAIL) Launch Press Kit - Mission and Trajectory Profile",
+        "year": 2011,
+        "venue": "NASA Jet Propulsion Laboratory",
+        "doi_url": "https://www.jpl.nasa.gov/news/press_kits/graiLaunch.pdf",
+        "record_url": "https://www.jpl.nasa.gov/news/press_kits/graiLaunch.pdf",
+        "pdf_url": "https://www.jpl.nasa.gov/news/press_kits/graiLaunch.pdf",
+        "license": "NASA Public Domain",
+        "filename": "2011_Gravity Recovery and Interior Laboratory (GRAIL) Launch Press Kit - Mission and Traje.pdf"
+      },
+      {
+        "source": "NASA JPL DESCANSO",
+        "title": "Low-Energy Lunar Trajectory Design (Complete Monograph, GRAIL & ARTEMIS)",
+        "year": 2013,
+        "venue": "NASA JPL DESCANSO Monograph Series 12",
+        "doi_url": "https://descanso.jpl.nasa.gov/monograph/series12/LunarTraj--Overall.pdf",
+        "record_url": "https://descanso.jpl.nasa.gov/monograph/mono.html",
+        "pdf_url": "https://descanso.jpl.nasa.gov/monograph/series12/LunarTraj--Overall.pdf",
+        "license": "NASA JPL Public Access",
+        "filename": "2013_Low-Energy Lunar Trajectory Design (Complete Monograph, GRAIL & ARTEMIS).pdf"
+      }
+    ]
+  },
+  {
+    "country": "美国_USA",
+    "folder": "04_LADEE_ARTEMIS",
+    "label": "LADEE 与 ARTEMIS/THEMIS (2009-2013)",
+    "focus": "多圈调相地月转移、近月赤道逆行轨道 (LADEE) 与地月 L1/L2 丽莎如/Halo 轨道转移 (ARTEMIS)",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Contingency Trajectory Design for a Lunar Orbit Insertion Maneuver Failure by the LADEE Spacecraft",
+        "year": 2014,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20150000695",
+        "record_url": "https://ntrs.nasa.gov/citations/20150000695",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20150000695/downloads/20150000695.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2014_Contingency Trajectory Design for a Lunar Orbit Insertion Maneuver Failure by the LAD.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "ARTEMIS: The First Mission to the Lunar Libration Orbits",
+        "year": 2009,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20180000069",
+        "record_url": "https://ntrs.nasa.gov/citations/20180000069",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20180000069/downloads/20180000069.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2009_ARTEMIS The First Mission to the Lunar Libration Orbits.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "LADEE preparations for contingency operations for the Lunar Orbit Insertion Maneuver",
+        "year": 2015,
+        "venue": "NASA STI Repository (National Aeronautics and Space Administration)",
+        "doi_url": "https://doi.org/10.1109/aero.2015.7119199",
+        "record_url": "https://openalex.org/W1486371831",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20180008773/downloads/20180008773.pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2015_LADEE preparations for contingency operations for the Lunar Orbit Insertion Maneuver.pdf"
+      }
+    ]
+  },
+  {
+    "country": "美国_USA",
+    "folder": "05_CAPSTONE_Artemis",
+    "label": "CAPSTONE 与 Artemis I / Gateway (2022)",
+    "focus": "弹道月球转移 (BLT)、9:2 同步近直线晕轨道 (NRHO) 维持与 Artemis I 远距离逆行轨道 (DRO) 设计",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Strategies and Applications for Sustained Multi-Vehicle Loitering in the Gateway NRHO",
+        "year": 2025,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20250002626",
+        "record_url": "https://ntrs.nasa.gov/citations/20250002626",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20250002626/downloads/2024_AAS_McCSchDav_final.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2025_Strategies and Applications for Sustained Multi-Vehicle Loitering in the Gateway NRHO.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Abort Trajectory Design Strategies for the Artemis Missions",
+        "year": 2024,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20240011644",
+        "record_url": "https://ntrs.nasa.gov/citations/20240011644",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20240011644/downloads/2024_AAS_McCGei.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2024_Abort Trajectory Design Strategies for the Artemis Missions.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "A History of Orion Mission Design, Copernicus Software Development, and the Artemis I Trajectory",
+        "year": 2023,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20230010149",
+        "record_url": "https://ntrs.nasa.gov/citations/20230010149",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20230010149/downloads/Artemis1-History%20Rev%201.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2023_A History of Orion Mission Design, Copernicus Software Development, and the Artemis I.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Artemis I Off-Nominal-Trajectory Design and Optimization",
+        "year": 2023,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20230010126",
+        "record_url": "https://ntrs.nasa.gov/citations/20230010126",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20230010126/downloads/Artemis1%20Offnominal%20Trajectory%20Design%20and%20Optimization%20Rev%201.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2023_Artemis I Off-Nominal-Trajectory Design and Optimization.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Rephasing and Loitering Strategies in the Gateway Near Rectilinear Halo Orbit",
+        "year": 2023,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20230010792",
+        "record_url": "https://ntrs.nasa.gov/citations/20230010792",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20230010792/downloads/2023_AAS_McCSchZimWilDavHow_corrected.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2023_Rephasing and Loitering Strategies in the Gateway Near Rectilinear Halo Orbit.pdf"
+      }
+    ]
+  },
+  {
+    "country": "美国_USA",
+    "folder": "06_CLPS_商业月球任务",
+    "label": "CLPS 商业月球着陆任务 (IM-1 / Peregrine / Blue Ghost, 2024-2025)",
+    "focus": "商业月球有效载荷服务任务地月转移、低能/直接入轨与月面自主软着陆制导导航",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Navigation Doppler Lidar Performance Assessment and Trajectory Reconstruction of the Intuitive Machines IM-1 Lunar Landing",
+        "year": 2025,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20250007036",
+        "record_url": "https://ntrs.nasa.gov/citations/20250007036",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20250007036/downloads/aasimndl.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2025_Navigation Doppler Lidar Performance Assessment and Trajectory Reconstruction of the.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Transfers from TLI to Lunar Frozen Orbits with Applications to NASA’s CLPS & Artemis Programs",
+        "year": 2024,
+        "venue": "NASA NTRS (Conference Paper)",
+        "doi_url": "https://ntrs.nasa.gov/citations/20230016564",
+        "record_url": "https://ntrs.nasa.gov/citations/20230016564",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20230016564/downloads/AIAASciTechArtemisHLSCLPS.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2024_Transfers from TLI to Lunar Frozen Orbits with Applications to NASA’s CLPS & Artemis.pdf"
+      }
+    ]
+  },
+  {
+    "country": "日本_Japan",
+    "folder": "01_Hiten_飞天号",
+    "label": "飞天号与弹道月球捕获 (Hiten / MUSES-A, 1990)",
+    "focus": "人类首次弱稳定边界 (WSB) 弹道月球捕获、双月球借力与低能转移轨道设计",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Constructing Four-Body Ballistic Lunar Transfers via Analytical Energy Conditions",
+        "year": 2025,
+        "venue": "arXiv",
+        "doi_url": "https://doi.org/10.48550/arxiv.2504.16804",
+        "record_url": "https://openalex.org/W4416374869",
+        "pdf_url": "https://arxiv.org/pdf/2504.16804",
+        "license": "OpenAlex OA license: cc-by-nc-nd",
+        "filename": "2025_Constructing Four-Body Ballistic Lunar Transfers via Analytical Energy Conditions.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Double Tisserand graphs for low-energy lunar transfer design",
+        "year": 2022,
+        "venue": "Frontiers in Space Technologies",
+        "doi_url": "https://doi.org/10.3389/frspt.2022.920456",
+        "record_url": "https://openalex.org/W4297381503",
+        "pdf_url": "https://www.frontiersin.org/articles/10.3389/frspt.2022.920456/pdf",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2022_Double Tisserand graphs for low-energy lunar transfer design.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Analysis of Multi-GNSS Signal Visibility Throughout a Representative Ballistic Lunar Transfer Scenario",
+        "year": 2026,
+        "venue": "NAVIGATION Journal of the Institute of Navigation",
+        "doi_url": "https://doi.org/10.33012/navi.765",
+        "record_url": "https://openalex.org/W7155509419",
+        "pdf_url": "https://navi.ion.org/content/navi/73/1/navi.765.full.pdf",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2026_Analysis of Multi-GNSS Signal Visibility Throughout a Representative Ballistic Lunar.pdf"
+      }
+    ]
+  },
+  {
+    "country": "日本_Japan",
+    "folder": "02_Kaguya_辉夜姬",
+    "label": "辉夜姬 (Kaguya / SELENE, 2007)",
+    "focus": "调相转移、100 km 极轨圆轨道维持、主发动机异常转移重构与月球定轨",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Orbit Maneuver Compensation of KAGUYA for Its Safe and Accurate Lunar Transfer",
+        "year": 2009,
+        "venue": "TRANSACTIONS OF THE JAPAN SOCIETY FOR AERONAUTICAL AND SPACE SCIENCES SPACE TECHNOLOGY JAPAN",
+        "doi_url": "https://doi.org/10.2322/tstj.7.pd_111",
+        "record_url": "https://openalex.org/W2009200806",
+        "pdf_url": "https://www.jstage.jst.go.jp/article/tstj/7/ists26/7_ists26_Pd_111/_pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2009_Orbit Maneuver Compensation of KAGUYA for Its Safe and Accurate Lunar Transfer.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "SELENE Translunar Trajectory Reconfiguration Plan Provided for the Case of Main Engine Anomaly",
+        "year": 2007,
+        "venue": "NASA STI Repository (National Aeronautics and Space Administration)",
+        "doi_url": "https://openalex.org/W2561348195",
+        "record_url": "https://openalex.org/W2561348195",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20080012721/downloads/20080012721.pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2007_SELENE Translunar Trajectory Reconfiguration Plan Provided for the Case of Main Engin.pdf"
+      }
+    ]
+  },
+  {
+    "country": "日本_Japan",
+    "folder": "03_EQUULEUS_OMOTENASHI",
+    "label": "EQUULEUS 与 OMOTENASHI (2022)",
+    "focus": "6U 立方星地月 L2 点 Halo 轨道低能转移、水推进轨控与半硬着陆轨道设计",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Trajectory Design for the JAXA Moon Nano-Lander OMOTENASHI",
+        "year": 2017,
+        "venue": "Digital Commons - USU (Utah State University)",
+        "doi_url": "https://openalex.org/W2739556611",
+        "record_url": "https://openalex.org/W2739556611",
+        "pdf_url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=3615&context=smallsat",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2017_Trajectory Design for the JAXA Moon Nano-Lander OMOTENASHI.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "On-orbit Performance Evaluation of AQUARIUS: a Water Resistojet Propulsion System during Initial Flight Operation of a 6U CubeSat EQUULEUS",
+        "year": 2024,
+        "venue": "TRANSACTIONS OF THE JAPAN SOCIETY FOR AERONAUTICAL AND SPACE SCIENCES",
+        "doi_url": "https://doi.org/10.2322/tjsass.67.274",
+        "record_url": "https://openalex.org/W4402178537",
+        "pdf_url": "https://www.jstage.jst.go.jp/article/tjsass/67/5/67_T-23-55/_pdf",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2024_On-orbit Performance Evaluation of AQUARIUS a Water Resistojet Propulsion System duri.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Development of the Water Resistojet Propulsion System for Deep Space Exploration by the CubeSat: EQUULEUS",
+        "year": 2017,
+        "venue": "Digital Commons - USU (Utah State University)",
+        "doi_url": "https://openalex.org/W2730638659",
+        "record_url": "https://openalex.org/W2730638659",
+        "pdf_url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=3799&context=smallsat",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2017_Development of the Water Resistojet Propulsion System for Deep Space Exploration by t.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "OMOTENASHI Trajectory Analysis and Design: Earth-Moon Transfer Phase",
+        "year": 2019,
+        "venue": "TRANSACTIONS OF THE JAPAN SOCIETY FOR AERONAUTICAL AND SPACE SCIENCES AEROSPACE TECHNOLOGY JAPAN",
+        "doi_url": "https://doi.org/10.2322/tastj.17.496",
+        "record_url": "https://openalex.org/W2913451301",
+        "pdf_url": "https://www.jstage.jst.go.jp/article/tastj/17/4/17_17.496/_pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2019_OMOTENASHI Trajectory Analysis and Design Earth-Moon Transfer Phase.pdf"
+      }
+    ]
+  },
+  {
+    "country": "日本_Japan",
+    "folder": "04_SLIM",
+    "label": "SLIM 月球精准着陆器 (2023)",
+    "focus": "月球借力弱稳定边界转移、两段式动力下降与 100 m 级视觉精准着陆制导控制",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Optimal Trajectory of Powered Descending Phase with Coasting for Smart Lander for Investigating Moon",
+        "year": 2018,
+        "venue": "AEROSPACE TECHNOLOGY JAPAN THE JAPAN SOCIETY FOR AERONAUTICAL AND SPACE SCIENCES",
+        "doi_url": "https://doi.org/10.2322/astj.jsass-d-17-00013",
+        "record_url": "https://openalex.org/W2795640069",
+        "pdf_url": "https://www.jstage.jst.go.jp/article/astj/17/0/17_JSASS-D-17-00013/_pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2018_Optimal Trajectory of Powered Descending Phase with Coasting for Smart Lander for Inv.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Optimization of Lunar Landing Trajectory of Small Lunar Landing Demonstrator SLIM",
+        "year": 2017,
+        "venue": "AEROSPACE TECHNOLOGY JAPAN THE JAPAN SOCIETY FOR AERONAUTICAL AND SPACE SCIENCES",
+        "doi_url": "https://doi.org/10.2322/astj.jsass-d-17-00020",
+        "record_url": "https://openalex.org/W2766562875",
+        "pdf_url": "https://www.jstage.jst.go.jp/article/astj/17/0/17_JSASS-D-17-00020/_pdf",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2017_Optimization of Lunar Landing Trajectory of Small Lunar Landing Demonstrator SLIM.pdf"
+      }
+    ]
+  },
+  {
+    "country": "俄罗斯_Russia",
+    "folder": "01_Luna_苏联与俄罗斯月球任务",
+    "label": "苏联/俄罗斯月球系列 (Luna 3/9/10/12, Zond-5 & Luna-25)",
+    "focus": "直接地月转移、月球背面自由返回、环月入轨制动、软着陆中途修正与月球-25 进近着陆分析",
+    "papers": [
+      {
+        "source": "NASA NTRS",
+        "title": "Interplanetary Terminal Procedure Design Applied to Lunar Landing (incl. Luna-25 Approach Analysis)",
+        "year": 2023,
+        "venue": "AIAA ASCEND 2023 / NASA NTRS",
+        "doi_url": "https://ntrs.nasa.gov/citations/20230013970",
+        "record_url": "https://ntrs.nasa.gov/citations/20230013970",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20230013970/downloads/iTERPS_AIAA_Ascend_2023.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "2023_Interplanetary Terminal Procedure Design Applied to Lunar Landing (incl. Luna-25 Appr.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Flight of Soviet Automatic Station Zond-5 Around the Moon and Return Trajectory (incl. Luna-3, 9, 10)",
+        "year": 1968,
+        "venue": "NASA NTRS Technical Translation (USSR)",
+        "doi_url": "https://ntrs.nasa.gov/citations/19680026128",
+        "record_url": "https://ntrs.nasa.gov/citations/19680026128",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19680026128/downloads/19680026128.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "1968_Flight of Soviet Automatic Station Zond-5 Around the Moon and Return Trajectory (incl.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Luna-9 Flight Trajectory, Midcourse Correction and Lunar Soft Landing Report",
+        "year": 1966,
+        "venue": "NASA NTRS Technical Translation (USSR)",
+        "doi_url": "https://ntrs.nasa.gov/citations/19660022601",
+        "record_url": "https://ntrs.nasa.gov/citations/19660022601",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19660022601/downloads/19660022601.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "1966_Luna-9 Flight Trajectory, Midcourse Correction and Lunar Soft Landing Report.pdf"
+      },
+      {
+        "source": "NASA NTRS",
+        "title": "Luna-12 Selenocentric Orbit Insertion and Trajectory Parameters Report",
+        "year": 1967,
+        "venue": "NASA NTRS Technical Translation (USSR)",
+        "doi_url": "https://ntrs.nasa.gov/citations/19670003888",
+        "record_url": "https://ntrs.nasa.gov/citations/19670003888",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/19670003888/downloads/19670003888.pdf",
+        "license": "NASA Public Domain / NTRS Open Access",
+        "filename": "1967_Luna-12 Selenocentric Orbit Insertion and Trajectory Parameters Report.pdf"
+      }
+    ]
+  },
+  {
+    "country": "其他国家_Others",
+    "folder": "01_印度_Chandrayaan_月船系列",
+    "label": "印度月船系列 (Chandrayaan-1/2/3, 2008-2023)",
+    "focus": "多圈近地点变轨调相、地月转移、月球捕获降轨与月船三号南极软着陆动力下降制导",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Powered Descent Trajectory Optimization of Chandrayaan-3 using Radau Collocation and Controllable Sets",
+        "year": 2025,
+        "venue": "arXiv",
+        "doi_url": "https://doi.org/10.1109/icc69100.2025.11372411",
+        "record_url": "https://openalex.org/W7128605393",
+        "pdf_url": "https://arxiv.org/pdf/2511.03594",
+        "license": "OpenAlex OA license: unknown",
+        "filename": "2025_Powered Descent Trajectory Optimization of Chandrayaan-3 using Radau Collocation and.pdf"
+      },
+      {
+        "source": "ISRO / PIB India",
+        "title": "India's Mission Chandrayaan-3 - Complete Launch, Orbit-Raising, LOI and Landing Profile",
+        "year": 2023,
+        "venue": "Press Information Bureau (Government of India)",
+        "doi_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023828246201.pdf",
+        "record_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023828246201.pdf",
+        "pdf_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023828246201.pdf",
+        "license": "Government of India Public Release",
+        "filename": "2023_India's Mission Chandrayaan-3 - Complete Launch, Orbit-Raising, LOI and Landing Profi.pdf"
+      }
+    ]
+  },
+  {
+    "country": "其他国家_Others",
+    "folder": "02_欧洲_SMART-1_Moonlight",
+    "label": "欧洲 SMART-1 与 Moonlight / Lunar Pathfinder (2003 / 2025+)",
+    "focus": "人类首次太阳能电推低推力螺旋地月转移 (SMART-1) 与环月大椭圆冻结轨道 (ELFO) 通导星座 (Moonlight)",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Lunar Descent and Landing Via Fusion of Deep Learning-Based Visual Navigation and Moonlight Signals",
+        "year": 2026,
+        "venue": "Materials research proceedings",
+        "doi_url": "https://doi.org/10.21741/9781644904251-9",
+        "record_url": "https://openalex.org/W7167825118",
+        "pdf_url": "https://d21zja6o12zyp0.cloudfront.net/9781644904251/9.pdf",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2026_Lunar Descent and Landing Via Fusion of Deep Learning-Based Visual Navigation and Moo.pdf"
+      },
+      {
+        "source": "ESA",
+        "title": "SMART-1: Europe's Lunar Mission Paving the Way for New Cost Effective Ground Operations and Navigation",
+        "year": 2005,
+        "venue": "ESA Science & Technology",
+        "doi_url": "https://sci.esa.int/documents/34677/36590/1567255091970-RCSGSO_SMART-1_-Europe'sLunarMission_Camino(114381).pdf",
+        "record_url": "https://sci.esa.int/documents/34677/36590/1567255091970-RCSGSO_SMART-1_-Europe'sLunarMission_Camino(114381).pdf",
+        "pdf_url": "https://sci.esa.int/documents/34677/36590/1567255091970-RCSGSO_SMART-1_-Europe'sLunarMission_Camino(114381).pdf",
+        "license": "ESA Public Document",
+        "filename": "2005_SMART-1 Europe's Lunar Mission Paving the Way for New Cost Effective Ground Operation.pdf"
+      },
+      {
+        "source": "NASA NTRS / ESA",
+        "title": "SMART-1 Moon Impact Operations and Trajectory Optimization",
+        "year": 2008,
+        "venue": "ESA / NASA NTRS",
+        "doi_url": "https://ntrs.nasa.gov/citations/20080012693",
+        "record_url": "https://ntrs.nasa.gov/citations/20080012693",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20080012693/downloads/20080012693.pdf",
+        "license": "ESA / NASA NTRS Open Access",
+        "filename": "2008_SMART-1 Moon Impact Operations and Trajectory Optimization.pdf"
+      },
+      {
+        "source": "ESA / SSTL",
+        "title": "SSTL Lunar Pathfinder and ESA Moonlight Elliptical Lunar Frozen Orbit (ELFO) Mission Overview",
+        "year": 2024,
+        "venue": "ESA ESTEC Presentation",
+        "doi_url": "https://bsgn.esa.int/wp-content/uploads/2024/02/02-SSTL-Lunar-ESTEC-Jan-2024-V3.pdf",
+        "record_url": "https://bsgn.esa.int/wp-content/uploads/2024/02/02-SSTL-Lunar-ESTEC-Jan-2024-V3.pdf",
+        "pdf_url": "https://bsgn.esa.int/wp-content/uploads/2024/02/02-SSTL-Lunar-ESTEC-Jan-2024-V3.pdf",
+        "license": "ESA Public Document",
+        "filename": "2024_SSTL Lunar Pathfinder and ESA Moonlight Elliptical Lunar Frozen Orbit (ELFO) Mission.pdf"
+      }
+    ]
+  },
+  {
+    "country": "其他国家_Others",
+    "folder": "03_韩国_Danuri_KPLO",
+    "label": "韩国赏月号 (Danuri / KPLO, 2022)",
+    "focus": "弱稳定边界弹道月球转移 (BLT)、中途修正与 100 km 极轨捕获入轨任务设计",
+    "papers": [
+      {
+        "source": "OpenAlex",
+        "title": "Ground Tracking Support Condition Effect on Orbit Determination for Korea Pathfinder Lunar Orbiter (KPLO) in Lunar Orbit",
+        "year": 2020,
+        "venue": "Journal of Astronomy and Space Sciences",
+        "doi_url": "https://doi.org/10.5140/jass.2020.37.4.237",
+        "record_url": "https://openalex.org/W3110703483",
+        "pdf_url": "https://www.janss.kr/download/download_pdf?pid=jass-37-4-237",
+        "license": "OpenAlex OA license: cc-by-nc",
+        "filename": "2020_Ground Tracking Support Condition Effect on Orbit Determination for Korea Pathfinder.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Korea Pathfinder Lunar Orbiter Flight Dynamics Simulation and Rehearsal Results for Its Operational Readiness Checkout",
+        "year": 2022,
+        "venue": "Journal of Astronomy and Space Sciences",
+        "doi_url": "https://doi.org/10.5140/jass.2022.39.4.181",
+        "record_url": "https://openalex.org/W4377080267",
+        "pdf_url": "https://www.janss.kr/download/download_pdf?pid=jass-39-4-181",
+        "license": "OpenAlex OA license: cc-by-nc",
+        "filename": "2022_Korea Pathfinder Lunar Orbiter Flight Dynamics Simulation and Rehearsal Results for I.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "KARI and NASA JSC Collaborative Endeavors for Joint Korea Pathfinder Lunar Orbiter Flight Dynamics Operations: Architecture, Challenges, Successes, and Lessons Learned",
+        "year": 2023,
+        "venue": "Aerospace",
+        "doi_url": "https://doi.org/10.3390/aerospace10080664",
+        "record_url": "https://openalex.org/W4385308294",
+        "pdf_url": "https://www.mdpi.com/2226-4310/10/8/664/pdf?version=1690351136",
+        "license": "OpenAlex OA license: cc-by",
+        "filename": "2023_KARI and NASA JSC Collaborative Endeavors for Joint Korea Pathfinder Lunar Orbiter Fl.pdf"
+      },
+      {
+        "source": "OpenAlex",
+        "title": "Lessons Learned from Korea Pathfinder Lunar Orbiter Flight Dynamics Operations: NASA Deep Space Network Interfaces and Support Levels",
+        "year": 2023,
+        "venue": "Journal of Astronomy and Space Sciences",
+        "doi_url": "https://doi.org/10.5140/jass.2023.40.2.79",
+        "record_url": "https://openalex.org/W4381805899",
+        "pdf_url": "https://www.janss.kr/download/download_pdf?pid=jass-40-2-79",
+        "license": "OpenAlex OA license: cc-by-nc",
+        "filename": "2023_Lessons Learned from Korea Pathfinder Lunar Orbiter Flight Dynamics Operations NASA D.pdf"
+      }
+    ]
+  }
+]

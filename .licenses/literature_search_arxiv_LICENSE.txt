@@ -1,0 +1,2 @@
+2026-12-16
+Notified user to check the arXiv API terms of use at https://info.arxiv.org/help/api/index.html and to always check the license of the papers retrieved by the skill for any restrictions.
