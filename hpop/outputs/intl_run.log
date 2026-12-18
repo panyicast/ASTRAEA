@@ -1,0 +1,25 @@
+Starting 6 international & ARTEMIS lunar missions...
+Running HITEN ...
+[HITEN] converged=False (65.5s) | dv=41069.2 m/s | final_mass=-4.71 / 143.0 kg | summary={"mission_id": "HITEN", "name_cn": "飞天号与羽衣号 (Hiten / MUSES-A)", "name_en": "Hiten (MUSES-A) & Hagoromo", "launch_utc": "1990-01-24T11:46:00Z", "wsb_departure_utc": "1991-04-24T12:00:00.000Z", "wsb_apogee_km": 1678941.0, "total_tof_days": 1602.14, "loi_utc": "1991-08-10T11:42:50.793Z", "loi_dv_ms": 898.73, "loi_hp_km": 13243.4, "loi_ha_km": 1924938.0, "loi_inc_deg": 150.19, "impact_utc": "1995-09-12T15:25:02.640Z", "impact_alt_km": 257056588.072, "impact_lat_deg": -0.37, "impact_lon_deg": -16.46, "impact_speed_kms": 35.925, "spacecraft_dv_ms": 41069.18, "propellant_used_kg": 189.71, "final_mass_kg": -4.71, "dry_mass_kg": 143.0, "converged": false}
+[HITEN] SKIPPING CSV/OEM/PNG export because converged=False
+Running KAGUYA ...
+[KAGUYA] converged=False (231.6s) | dv=1047.0 m/s | final_mass=2056.33 / 1720.0 kg | summary={"mission_id": "KAGUYA", "name_cn": "辉夜姬 (Kaguya / SELENE + 翁/妪双子星)", "name_en": "Kaguya (SELENE) with Okina & Ouna", "launch_utc": "2007-09-14T01:31:01Z", "total_tof_days": 15.66, "loi1_utc": "2007-10-04T08:23:02.528Z", "loi1_ha_km": 11777.2, "sci_hp_km": 102.5, "sci_ha_km": 122.2, "sci_inc_deg": 59.33, "sci_period_min": 119.0, "xm_hp_km": 50.0, "xm_ha_km": 51.0, "impact_utc": "2007-10-07T16:14:53.494Z", "impact_alt_km": 0.0, "impact_lat_deg": 70.89, "impact_lon_deg": -98.5, "impact_speed_kms": 1.691, "spacecraft_dv_ms": 1046.98, "propellant_used_kg": 857.67, "final_mass_kg": 2056.33, "dry_mass_kg": 1720.0, "converged": false}
+[KAGUYA] SKIPPING CSV/OEM/PNG export because converged=False
+Running CHANDRAYAAN_3 ...
+[CHANDRAYAAN_3] EXCEPTION after 123.9s:
+Traceback (most recent call last):
+  File "scripts/run_intl_lunar_missions.py", line 87, in main
+    res = fn(ephem, earth_grav, moon_grav)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Orbit\月球探测\hpop\src\lunar_hpop\intl_lunar_missions.py", line 1317, in run_chandrayaan3_mission
+    seg_b3 = prop.propagate(jd_p3, r_p3, v_e3, -t_e3, mass_kg=sc.mass_kg, phase="b3", rtol=1e-10, atol=1e-10, dense_step_s=1200.0)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Orbit\月球探测\hpop\src\lunar_hpop\us_lunar_missions.py", line 169, in _propagate_to_lunar_apsis
+    seg_wait = prop.propagate(
+               ^^^^^^^^^^^^^^^
+  File "D:\Orbit\月球探测\hpop\src\lunar_hpop\propagator.py", line 194, in propagate
+    n_steps = max(2, int(math.ceil(abs(dt_sec) / dense_step_s)) + 1)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer
+
+Running SLIM ...

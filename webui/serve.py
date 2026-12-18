@@ -1,4 +1,4 @@
-"""Local HTTP server for the Deep-Space HPOP 3D WebUI."""
+"""Local HTTP server for ASTRAEA (星轨志) 3D WebUI."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ class ReusableTCPServer(socketserver.TCPServer):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve the Lunar/Deep-Space HPOP 3D WebUI.")
+    parser = argparse.ArgumentParser(description="Serve ASTRAEA (星轨志) — Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas 3D WebUI.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
     parser.add_argument("--no-browser", action="store_true", help="Do not auto-open browser")
@@ -24,7 +24,7 @@ def main() -> None:
     webui_dir = pathlib.Path(__file__).resolve().parent
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(webui_dir))
     url = f"http://{args.host}:{args.port}/"
-    print(f"Serving Deep-Space HPOP 3D WebUI at {url} (dir: {webui_dir})")
+    print(f"Serving ASTRAEA (星轨志) 3D WebUI at {url} (dir: {webui_dir})")
     print("Press Ctrl+C to stop.")
     if not args.no_browser:
         webbrowser.open(url)

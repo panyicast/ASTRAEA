@@ -68,7 +68,7 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "tag_cn": "构型渲染",
         "caption_cn": "嫦娥五号 T1 服务舱（DFH-3A）与“小飞”再入返回试验器构型",
         "caption_en": "Chang'e-5T1 Service Module & Xiaofei Return Capsule Render",
-        "credit": "Deep-Space HPOP Technical Render",
+        "credit": "ASTRAEA (星轨志) Technical Render",
         "source_url": "",
     },
     "05_Queqiao": {
@@ -100,7 +100,7 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "tag_cn": "构型渲染",
         "caption_cn": "中科院 DRO-A / DRO-B 远距离逆行轨道双星编队构型",
         "caption_en": "CAS DRO-A & DRO-B Twin Spacecraft Formation Render",
-        "credit": "Deep-Space HPOP Technical Render",
+        "credit": "ASTRAEA (星轨志) Technical Render",
         "source_url": "",
     },
     "09_Queqiao2": {
@@ -2373,6 +2373,136 @@ def build_all() -> None:
                     "name_cn": item["name_cn"], "name_en": item["name_en"],
                     "agency": um["agency"], "year": um["year"], "launch_utc": item["launch_utc"],
                     "orbit_type_cn": um["orbit_cn"], "tof_days": item["total_tof_days"],
+                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "phase_count": len(tr["phases"]), "converged": bool(item["converged"]),
+                })
+                print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+
+        # --- Part G: ARTEMIS P1/P2 & International Lunar Missions (Hiten, Kaguya, Chandrayaan-3, SLIM, SMART-1) ---
+        intl_sum_path = HPOP_ROOT / "outputs" / "intl_lunar_summary.json"
+        if intl_sum_path.exists():
+            print("8) Building ARTEMIS P1/P2 & International Lunar mission packages ...")
+            intl_list = json.loads(intl_sum_path.read_text(encoding="utf-8"))
+            intl_meta_map = {
+                "ARTEMIS_P1": {
+                    "category": "us_lunar", "category_cn": "美国探月", "country": "美国",
+                    "agency": "NASA / UC Berkeley", "cospar_id": "2007-004B / 2007-004C", "year": 2010,
+                    "launch_vehicle": "德尔塔 II 7925 (Delta II 7925)", "launch_site": "卡纳维拉尔角 SLC-17B",
+                    "p_cn": "ARTEMIS P1 (THEMIS-B 逆行环月)", "p_en": "ARTEMIS P1 (THEMIS-B)",
+                    "orbit_cn": "地月 L2/L1 丽莎如轨 (Lissajous) + 双星逆行/顺行赤道环月大椭圆轨",
+                    "orbit_en": "Earth-Moon L2/L1 Lissajous Orbits + Retrograde & Prograde Equatorial Lunar Orbits",
+                    "desc_cn": "人类首个进入地月 L1/L2 拉格朗日点丽莎如轨道的深空复用任务（由 THEMIS-B/C 延长任务转变而来）。P1 经 L2 丽莎如轨转入逆行赤道环月轨，P2 经 L1 丽莎如轨转入顺行赤道环月轨，联合研究地月空间等离子体与磁尾环境。",
+                    "sc": {"initial_mass_kg": 98.0, "dry_mass_kg": 77.0, "area_m2": 1.6, "cr": 1.3, "cd": 2.2, "engine_name": "THEMIS 2×4.4 N Hydrazine (8.8 N, Isp 220 s)", "main_thrust_n": 8.8, "isp_s": 220.0},
+                    "refs": [{"title": "NASA NTRS 20180000069: ARTEMIS Mission Design", "url": "https://ntrs.nasa.gov/citations/20180000069"}, {"title": "NASA Science: THEMIS-ARTEMIS", "url": "https://science.nasa.gov/mission/themis-artemis/"}],
+                },
+                "HITEN": {
+                    "category": "intl_lunar", "category_cn": "国际探月", "country": "日本",
+                    "agency": "ISAS (JAXA)", "cospar_id": "1990-007A / 1990-007B", "year": 1990,
+                    "launch_vehicle": "M-3SII-5", "launch_site": "内之浦宇宙空间观测所 (Kagoshima)",
+                    "p_cn": "飞天号主星 (Hiten / MUSES-A)", "p_en": "Hiten (MUSES-A)",
+                    "orbit_cn": "首次月球借力释放羽衣号 + Belbruno-Miller 弱稳定边界 (WSB) 弹道捕获 + 受控撞月",
+                    "orbit_en": "Lunar Swingby + Hagoromo Subsatellite + Belbruno-Miller WSB Ballistic Capture + Impact",
+                    "desc_cn": "日本首个探月探测器，开创人类历史上首次弱稳定边界 (WSB) 低能弹道月球捕获先河。首次月球借力释放 12 kg 羽衣号子卫星，随后主星经约 145 万公里日地 WSB 弹道返月捕获并于 1993 年受控撞击月球。",
+                    "sc": {"initial_mass_kg": 197.0, "dry_mass_kg": 143.0, "area_m2": 1.54, "cr": 1.3, "cd": 2.2, "engine_name": "Hiten 2×23 N Hydrazine (46 N, Isp 220 s)", "main_thrust_n": 46.0, "isp_s": 220.0},
+                    "refs": [{"title": "JAXA ISAS: Hiten (MUSES-A)", "url": "https://www.isas.jaxa.jp/missions/spacecraft/past/hiten.html"}, {"title": "JAXA DARTS: Hiten Archive", "url": "https://darts.isas.jaxa.jp/missions/hiten"}],
+                },
+                "KAGUYA": {
+                    "category": "intl_lunar", "category_cn": "国际探月", "country": "日本",
+                    "agency": "JAXA", "cospar_id": "2007-039A / B / C", "year": 2007,
+                    "launch_vehicle": "H-IIA F13", "launch_site": "种子岛宇宙中心 LA-Y1",
+                    "p_cn": "辉夜姬主星 (Kaguya / SELENE)", "p_en": "Kaguya (SELENE Main Orbiter)",
+                    "orbit_cn": "2.5 圈地球调相转移 + 五级近月制动 + 释放翁/妪双子星 + 100/50 km 极轨 + 受控撞月",
+                    "orbit_en": "2.5-Rev Phasing + 5-Burn LOI + Okina & Ouna Subsatellites + 100/50 km Polar Orbit + Impact",
+                    "desc_cn": "日本 JAXA 旗舰级月球科学探测任务（月女神 SELENE），配备 500 N 主发动机并携带翁 (Okina, 2,400 km) 与妪 (Ouna, 800 km) 两颗 VLBI/中继子卫星，主星进入 100 km 极轨及 50 km 拓展轨测绘后受控撞击吉尔坑附近。",
+                    "sc": {"initial_mass_kg": 3020.0, "dry_mass_kg": 1720.0, "area_m2": 22.0, "cr": 1.3, "cd": 2.2, "engine_name": "IHI 500 N OME Bipropellant (Isp 316 s)", "main_thrust_n": 500.0, "isp_s": 316.0},
+                    "refs": [{"title": "JAXA KAGUYA Official Overview", "url": "https://www.kaguya.jaxa.jp/en/about/about_sat_e.htm"}, {"title": "TSTJ: Orbit Determination of KAGUYA", "url": "https://doi.org/10.2322/tstj.7.pd_111"}],
+                },
+                "CHANDRAYAAN_3": {
+                    "category": "intl_lunar", "category_cn": "国际探月", "country": "印度",
+                    "agency": "ISRO", "cospar_id": "2023-098A", "year": 2023,
+                    "launch_vehicle": "LVM3-M4", "launch_site": "萨蒂什·达万航天中心 SLP",
+                    "p_cn": "维克拉姆着陆器 (Vikram Lander)", "p_en": "Chandrayaan-3 Vikram Lander",
+                    "orbit_cn": "多圈近地点变轨调相 + 极轨近月制动 + 南极高纬动力下降软着陆 + 推进舱返回地球高轨",
+                    "orbit_en": "Earth-Bound Phasing + Polar LOI + South-Pole Powered Soft Landing + PM Return to HEO",
+                    "desc_cn": "印度 ISRO 首次成功实现月球南极高纬度（69.37°S 湿婆神力点）软着陆任务。组合体经多圈地球调相与极轨近月降轨后分离，维克拉姆着陆器完成动力下降着陆；推进舱 (PM) 则利用余量燃料创造性地从环月轨道机动返回地球高轨。",
+                    "sc": {"initial_mass_kg": 3900.0, "dry_mass_kg": 840.0, "area_m2": 14.0, "cr": 1.3, "cd": 2.2, "engine_name": "440 N LAM (PM) + 4×800 N Vikram Descent", "main_thrust_n": 440.0, "isp_s": 315.0},
+                    "refs": [{"title": "PIB India: Chandrayaan-3 Mission Brochure", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc2023828246201.pdf"}, {"title": "Space.com: Chandrayaan-3 PM Returns to Earth Orbit", "url": "https://www.space.com/india-chandrayaan-3-moon-module-returns-earth-orbit"}],
+                },
+                "SLIM": {
+                    "category": "intl_lunar", "category_cn": "国际探月", "country": "日本",
+                    "agency": "JAXA", "cospar_id": "2023-137D", "year": 2023,
+                    "launch_vehicle": "H-IIA F47", "launch_site": "种子岛宇宙中心 LA-Y1",
+                    "p_cn": "SLIM 精准着陆器", "p_en": "SLIM Pinpoint Lander",
+                    "orbit_cn": "月球借力弱稳定边界 (WSB) 低能转移 + 600×4,000 km 捕获 + 15×600 km 降轨 + 100 m 级精准软着陆",
+                    "orbit_en": "WSB Ballistic Lunar Transfer + 600x4,000 km LOI + 15x600 km Descent + Pinpoint Soft Landing",
+                    "desc_cn": "日本 JAXA 小型月球精准着陆验证机（Smart Lander for Investigating Moon），经日地弱稳定边界低能弹道转移于 2023 年圣诞节捕获入轨，2024 年 1 月 19 日在酒海西侧神酒坑斜坡实现 100 米级高精度软着陆。",
+                    "sc": {"initial_mass_kg": 700.0, "dry_mass_kg": 200.0, "area_m2": 4.2, "cr": 1.3, "cd": 2.2, "engine_name": "2×500 N OME Bipropellant (1,000 N, Isp 320 s)", "main_thrust_n": 1000.0, "isp_s": 320.0},
+                    "refs": [{"title": "JAXA SLIM Project Page", "url": "https://www.jaxa.jp/projects/sas/slim/index_j.html"}, {"title": "JAXA Press Release: SLIM Lunar Orbit Insertion", "url": "https://global.jaxa.jp/press/2023/12/20231225-1_e.html"}],
+                },
+                "SMART_1": {
+                    "category": "intl_lunar", "category_cn": "国际探月", "country": "欧洲 (ESA)",
+                    "agency": "ESA", "cospar_id": "2003-043C", "year": 2003,
+                    "launch_vehicle": "阿丽亚娜 5G (Ariane 5G)", "launch_site": "库鲁航天中心 ELA-3",
+                    "p_cn": "SMART-1 电推轨道器", "p_en": "SMART-1 SEP Orbiter",
+                    "orbit_cn": "GTO 地球同步转移轨 + 68 mN 霍尔太阳能电推螺旋升轨 + 月球共振捕获 + 470×2,900 km 极轨 + 撞月",
+                    "orbit_en": "GTO + 68 mN Hall-Thruster SEP Spiral + Lunar Resonance Capture + 470x2,900 km Polar + Impact",
+                    "desc_cn": "欧空局 (ESA) 首个探月任务，亦是人类首次采用太阳能电推进 (SEP, PPS-1350-G 霍尔推力器, 68 mN, Isp 1,640 s) 从地球同步转移轨道螺旋攀升至月球共振捕获的深空任务，最终受控撞击卓越湖。",
+                    "sc": {"initial_mass_kg": 367.0, "dry_mass_kg": 285.0, "area_m2": 10.0, "cr": 1.3, "cd": 2.2, "engine_name": "Snecma PPS-1350-G Hall Thruster (68 mN, Isp 1,640 s)", "main_thrust_n": 0.068, "isp_s": 1640.0},
+                    "refs": [{"title": "ESA Science: SMART-1 Europe's Lunar Mission (Camino)", "url": "https://sci.esa.int/documents/34677/36590/1567255091970-RCSGSO_SMART-1_-Europe'sLunarMission_Camino(114381).pdf"}, {"title": "NASA NTRS 20080012693: SMART-1 Flight Dynamics", "url": "https://ntrs.nasa.gov/citations/20080012693"}],
+                },
+            }
+            for item in intl_list:
+                mid = item["mission_id"]
+                csv_path = traj_dir / f"{mid}_full.csv"
+                if not csv_path.exists() or mid not in intl_meta_map:
+                    continue
+                im = intl_meta_map[mid]
+                tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+                burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+                mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+                sun_dir = sun_unit_vec(ephem, mid_jd)
+                branches = _discover_branches(traj_dir, mid, ephem, im["p_cn"], im["p_en"])
+                i_min_jd, i_max_jd = _jd_span_with_branches(tr, branches)
+                intl_pkg = {
+                    "mission_id": mid, "category": im["category"], "category_cn": im["category_cn"],
+                    "name_cn": item["name_cn"], "name_en": item["name_en"],
+                    "country": im["country"], "agency": im["agency"], "cospar_id": im["cospar_id"],
+                    "year": im["year"], "launch_utc": item["launch_utc"],
+                    "launch_vehicle": im["launch_vehicle"], "launch_site": im["launch_site"],
+                    "orbit_type_cn": im["orbit_cn"], "orbit_type_en": im["orbit_en"],
+                    "description_cn": im["desc_cn"], "converged": bool(item["converged"]),
+                    "sun_dir_eme2000": sun_dir, "solar_ephem": build_solar_ephem(ephem, i_min_jd, i_max_jd),
+                    "spacecraft": im["sc"], "spacecraft_image": get_spacecraft_image_meta(mid),
+                    "metrics": {
+                        "tof_days": item["total_tof_days"],
+                        "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "propellant_used_kg": round(item["propellant_used_kg"], 2),
+                        "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                        "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                        "mass_initial_kg": im["sc"]["initial_mass_kg"],
+                        "mass_final_kg": item["final_mass_kg"],
+                    },
+                    "benchmarks": [], "maneuvers": burns, "phases": tr["phases"],
+                    "references": im["refs"],
+                    "hpop_model": {
+                        "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                        "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                        "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                        "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                        "non_gravitational": "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+                        "integrator": "SciPy DOP853 (7D 变质量有限推力)",
+                    },
+                    "trajectory": tr["series"], "branches": branches,
+                }
+                (MISSIONS_OUT / f"{mid}.json").write_text(
+                    json.dumps(intl_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                catalog.append({
+                    "mission_id": mid, "category": im["category"], "category_cn": im["category_cn"],
+                    "name_cn": item["name_cn"], "name_en": item["name_en"],
+                    "agency": im["agency"], "year": im["year"], "launch_utc": item["launch_utc"],
+                    "orbit_type_cn": im["orbit_cn"], "tof_days": item["total_tof_days"],
                     "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
                     "phase_count": len(tr["phases"]), "converged": bool(item["converged"]),
                 })

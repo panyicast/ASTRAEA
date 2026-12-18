@@ -289,10 +289,14 @@ def _execute_lunar_apsis_burn(
             rtol=rtol, atol=rtol, dense_step_s=max(burn_s / 6.0, 10.0), method=method,
         )
         rm_f, vm_f = p_obj.fm.ephem.moon_geocentric_state(sf.final_jd)
-        coe_f = rv_to_coe(sf.final_r - rm_f, sf.final_v - vm_f, GM_MOON)
+        r_rel = sf.final_r - rm_f
+        v_rel = sf.final_v - vm_f
+        coe_f = rv_to_coe(r_rel, v_rel, GM_MOON)
         a_f, e_f = coe_f["a_km"], coe_f["e"]
         if a_f <= 0 or e_f >= 1.0:
-            return 1e5
+            eps_f = 0.5 * float(np.dot(v_rel, v_rel)) - GM_MOON / max(float(np.linalg.norm(r_rel)), 1.0)
+            eps_tgt = -GM_MOON / (2.0 * a_target)
+            return 1e5 + 1e5 * (eps_f - eps_tgt)
         return 2.0 * (a_f - a_target)
 
     t_guess = _tsiolkovsky_burn_sec(dv_guess, mass_pre, thrust_n, isp_s)

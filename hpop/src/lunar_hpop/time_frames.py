@@ -8,8 +8,12 @@ import numpy as np
 
 from .constants import JD_J2000, SECONDS_PER_DAY, TT_MINUS_TAI
 
-# Leap seconds (TAI - UTC) table valid across 1993–2026+
+# Leap seconds (TAI - UTC) table valid across 1988–2026+
 _LEAP_SECOND_EPOCHS: list[tuple[datetime, int]] = [
+    (datetime(1988, 1, 1, tzinfo=timezone.utc), 24),
+    (datetime(1990, 1, 1, tzinfo=timezone.utc), 25),
+    (datetime(1991, 1, 1, tzinfo=timezone.utc), 26),
+    (datetime(1992, 7, 1, tzinfo=timezone.utc), 27),
     (datetime(1993, 7, 1, tzinfo=timezone.utc), 28),
     (datetime(1994, 7, 1, tzinfo=timezone.utc), 29),
     (datetime(1996, 1, 1, tzinfo=timezone.utc), 30),

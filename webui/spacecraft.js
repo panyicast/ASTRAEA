@@ -1791,6 +1791,161 @@ function buildLADEEModel() {
   return { model: root, plume, parts: {} };
 }
 
+// ==================== 4. ARTEMIS P1/P2 & INTERNATIONAL LUNAR MISSIONS ====================
+
+function buildArtemisThemisModel(isP2 = false) {
+  const root = new THREE.Group();
+  // Compact octagonal spin-stabilized THEMIS bus (0.84 m cube) with body-mounted solar panels
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.22), MAT.solarCell);
+  root.add(bus);
+  const topCap = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.2), isP2 ? MAT.amberFoil : MAT.goldFoil);
+  topCap.position.y = 0.11;
+  root.add(topCap);
+  // 4 Iconic long THEMIS wire electric-field booms + 2 magnetometer stacer booms
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2 + Math.PI / 4;
+    addStrut(root, new THREE.Vector3(Math.cos(a) * 0.11, 0, Math.sin(a) * 0.11),
+      new THREE.Vector3(Math.cos(a) * 0.65, 0, Math.sin(a) * 0.65), 0.004, MAT.silverMetal);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), MAT.goldFoil);
+    tip.position.set(Math.cos(a) * 0.65, 0, Math.sin(a) * 0.65);
+    root.add(tip);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.015, 0.032, 0.06);
+  eng.position.y = -0.11;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildHitenModel(isHagoromo = false) {
+  const root = new THREE.Group();
+  if (isHagoromo) {
+    // 26-sided polyhedron (40 cm, 12 kg) covered in solar cells
+    const poly = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 1), MAT.solarCell);
+    root.add(poly);
+    const { group: eng, plume } = createEngineNozzle(0.02, 0.04, 0.06);
+    eng.position.y = -0.14;
+    root.add(eng);
+    return { model: root, plume, parts: {} };
+  }
+  // Cylindrical spin-stabilized bus (1.4 m dia x 0.8 m tall) wrapped in solar cells
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.28, 24), MAT.solarCell);
+  root.add(drum);
+  const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.02, 24), MAT.goldFoil);
+  topDeck.position.y = 0.15;
+  root.add(topDeck);
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.02, 0.05, 16), MAT.whiteThermal);
+  dish.position.y = 0.19;
+  root.add(dish);
+  const { group: eng, plume } = createEngineNozzle(0.022, 0.045, 0.08);
+  eng.position.y = -0.15;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildKaguyaModel(subSat = "") {
+  const root = new THREE.Group();
+  if (subSat) {
+    // Okina / Ouna octagonal spin-stabilized 53 kg subsatellites
+    const oct = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.18, 8), MAT.solarCell);
+    root.add(oct);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 8), subSat === "okina" ? MAT.goldFoil : MAT.silverMetal);
+    cap.position.y = 0.1;
+    root.add(cap);
+    return { model: root, plume: null, parts: {} };
+  }
+  // Tall rectangular Kaguya (SELENE) bus (2.1x2.1x4.8 m) with 1 long solar paddle & 4 radar sounder antennas
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.24), MAT.goldFoil);
+  root.add(bus);
+  const hga = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.03, 0.06, 20), MAT.whiteThermal);
+  hga.position.set(0.14, 0.15, 0);
+  hga.rotation.z = -Math.PI / 2;
+  root.add(hga);
+  const wing = createSolarWing(-1, 4, 0.28, 0.22, { yokeLen: 0.1 });
+  wing.position.set(-0.12, 0.08, 0);
+  root.add(wing);
+  // 4 Lunar Radar Sounder (LRS) 15 m dipole booms
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2;
+    addStrut(root, new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(Math.cos(a) * 0.55, -0.22, Math.sin(a) * 0.55), 0.004, MAT.silverMetal);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.04, 0.085, 0.14);
+  eng.position.y = -0.27;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildChandrayaan3Model(isPM = false) {
+  const root = new THREE.Group();
+  if (isPM) {
+    // Propulsion Module: gold-foil box bus + single solar panel + 440 N LAM
+    const pm = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), MAT.goldFoil);
+    root.add(pm);
+    const wing = createSolarWing(1, 2, 0.26, 0.22, { yokeLen: 0.08 });
+    wing.position.set(0.14, 0, 0);
+    root.add(wing);
+    const { group: eng, plume } = createEngineNozzle(0.04, 0.085, 0.15);
+    eng.position.y = -0.15;
+    root.add(eng);
+    return { model: root, plume, parts: {} };
+  }
+  // Vikram Lander: gold-foil tapered trapezoidal lander + 4 landing legs + side solar panels
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 0.3, 4), MAT.goldFoil);
+  body.rotation.y = Math.PI / 4;
+  root.add(body);
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.02), MAT.solarCell);
+  panel.position.set(0, 0.01, 0.21);
+  root.add(panel);
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2 + Math.PI / 4;
+    addStrut(root, new THREE.Vector3(Math.cos(a) * 0.22, -0.12, Math.sin(a) * 0.22),
+      new THREE.Vector3(Math.cos(a) * 0.38, -0.34, Math.sin(a) * 0.38), 0.012, MAT.silverMetal);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.015, 10), MAT.titanium);
+    pad.position.set(Math.cos(a) * 0.38, -0.34, Math.sin(a) * 0.38);
+    root.add(pad);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.045, 0.09, 0.15);
+  eng.position.y = -0.16;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildSLIMModel() {
+  const root = new THREE.Group();
+  // Compact golden box-like SLIM lander with wrap-around solar cell sheet & twin 500 N OME nozzles
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 0.22), MAT.goldFoil);
+  root.add(body);
+  const solarWrap = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.22, 0.03), MAT.solarCell);
+  solarWrap.position.set(0, 0.02, 0.115);
+  root.add(solarWrap);
+  // 5 spherical 3D-printed crushable aluminum landing pads
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2 + Math.PI / 4;
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), MAT.silverMetal);
+    pad.position.set(Math.cos(a) * 0.18, -0.15, Math.sin(a) * 0.16);
+    root.add(pad);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.038, 0.075, 0.13);
+  eng.position.y = -0.14;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildSMART1Model() {
+  const root = new THREE.Group();
+  // Compact 1 m cube ESA bus + iconic 14 m wide dual solar wings + glowing blue-cyan PPS-1350 Hall thruster
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22), MAT.goldFoil);
+  root.add(bus);
+  const wL = createSolarWing(-1, 4, 0.3, 0.16, { yokeLen: 0.1 });
+  wL.position.set(-0.11, 0, 0);
+  const wR = createSolarWing(1, 4, 0.3, 0.16, { yokeLen: 0.1 });
+  wR.position.set(0.11, 0, 0);
+  root.add(wL, wR);
+  const { group: eng, plume } = createEngineNozzle(0.025, 0.048, 0.07);
+  eng.position.y = -0.12;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -1817,6 +1972,21 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (branchId === "GRAIL_Flow") {
     return buildGRAILModel(true);
+  }
+  if (branchId === "ARTEMIS_P2") {
+    return buildArtemisThemisModel(true);
+  }
+  if (branchId === "HITEN_Hagoromo") {
+    return buildHitenModel(true);
+  }
+  if (branchId === "KAGUYA_Okina") {
+    return buildKaguyaModel("okina");
+  }
+  if (branchId === "KAGUYA_Ouna") {
+    return buildKaguyaModel("ouna");
+  }
+  if (branchId === "CHANDRAYAAN_3_PM") {
+    return buildChandrayaan3Model(true);
   }
 
   // --- Mission-Specific Primary Spacecraft ---
@@ -1861,6 +2031,24 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "LADEE") {
     return buildLADEEModel();
+  }
+  if (id === "ARTEMIS_P1") {
+    return buildArtemisThemisModel(false);
+  }
+  if (id === "HITEN") {
+    return buildHitenModel(false);
+  }
+  if (id === "KAGUYA") {
+    return buildKaguyaModel("");
+  }
+  if (id === "CHANDRAYAAN_3") {
+    return buildChandrayaan3Model(false);
+  }
+  if (id === "SLIM") {
+    return buildSLIMModel();
+  }
+  if (id === "SMART_1") {
+    return buildSMART1Model();
   }
   if (id === "CAPSTONE") {
     return buildCapstoneModel();

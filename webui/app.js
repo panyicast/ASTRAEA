@@ -2032,6 +2032,6 @@ async function init() {
 }
 
 init().catch((err) => {
-  console.error("Failed to initialize Deep-Space HPOP WebUI:", err);
+  console.error("Failed to initialize ASTRAEA (星轨志) 3D WebUI:", err);
   document.getElementById("hdr-mission-badge").textContent = "数据加载失败，请先运行 webui/build_data.py";
 });
