@@ -8,8 +8,13 @@ import numpy as np
 
 from .constants import JD_J2000, SECONDS_PER_DAY, TT_MINUS_TAI
 
-# Leap seconds (TAI - UTC) table valid across 2006–2026+
+# Leap seconds (TAI - UTC) table valid across 1993–2026+
 _LEAP_SECOND_EPOCHS: list[tuple[datetime, int]] = [
+    (datetime(1993, 7, 1, tzinfo=timezone.utc), 28),
+    (datetime(1994, 7, 1, tzinfo=timezone.utc), 29),
+    (datetime(1996, 1, 1, tzinfo=timezone.utc), 30),
+    (datetime(1997, 7, 1, tzinfo=timezone.utc), 31),
+    (datetime(1999, 1, 1, tzinfo=timezone.utc), 32),
     (datetime(2006, 1, 1, tzinfo=timezone.utc), 33),
     (datetime(2009, 1, 1, tzinfo=timezone.utc), 34),
     (datetime(2012, 7, 1, tzinfo=timezone.utc), 35),
@@ -31,7 +36,7 @@ def parse_utc(iso_utc: str) -> datetime:
 
 def tai_minus_utc(dt_utc: datetime) -> int:
     """Return TAI - UTC (leap seconds) for a UTC datetime."""
-    val = 32
+    val = 27
     for epoch, ls in _LEAP_SECOND_EPOCHS:
         if dt_utc >= epoch:
             val = ls

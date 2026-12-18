@@ -1694,6 +1694,103 @@ function buildOrionModel(isArtemis2 = false) {
   return { model: root, plume, parts: {} };
 }
 
+// ==================== US LUNAR ORBITERS (CLEMENTINE, LP, GRAIL, LADEE) ====================
+function buildClementineModel() {
+  const root = new THREE.Group();
+  // Octagonal prism bus (1.88 m tall x 1.14 m wide) with silver/gold MLI
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.42, 8), MAT.goldFoil);
+  root.add(bus);
+  // Top high-gain parabolic dish (1.1 m)
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.03, 0.06, 20, 1, true), MAT.whiteCeramic);
+  dish.position.y = 0.24;
+  root.add(dish);
+  // Dual single-axis gimbaled GaAs solar arrays
+  for (const s of [-1, 1]) {
+    const wing = createSolarWing(1, 2, 0.24, 0.15, { yokeLen: 0.12 });
+    wing.position.set(s * 0.20, 0.0, 0);
+    if (s < 0) wing.rotation.y = Math.PI;
+    root.add(wing);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.035, 0.08, 0.14);
+  eng.position.y = -0.22;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildLunarProspectorModel() {
+  const root = new THREE.Group();
+  // Spin-stabilized graphite-epoxy drum (1.36 m diameter x 1.28 m tall) covered with solar cells
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.28, 24), MAT.solarCell || MAT.darkMetal);
+  root.add(drum);
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.02, 24), MAT.goldFoil);
+  topCap.position.y = 0.145;
+  root.add(topCap);
+  // Tall helical S-band mast antenna on top
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.26, 10), MAT.whiteCeramic);
+  mast.position.y = 0.28;
+  root.add(mast);
+  // Three iconic 2.5 m radial science booms (120 deg apart)
+  for (let k = 0; k < 3; k++) {
+    const a = (k * 2 * Math.PI) / 3;
+    const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.52, 8), MAT.silverMetal || MAT.whiteCeramic);
+    boom.rotation.z = Math.PI / 2;
+    boom.rotation.y = a;
+    boom.position.set(Math.cos(a) * 0.48, 0.02, Math.sin(a) * 0.48);
+    root.add(boom);
+    const tip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), MAT.goldFoil);
+    tip.position.set(Math.cos(a) * 0.74, 0.02, Math.sin(a) * 0.74);
+    root.add(tip);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.025, 0.055, 0.10);
+  eng.position.y = -0.15;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildGRAILModel(isFlow = false) {
+  const root = new THREE.Group();
+  // Compact washing-machine-sized rectangular bus (Ebb & Flow twin)
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.30, 0.24), MAT.goldFoil);
+  root.add(bus);
+  // Distinct Ka-band LGRS horn on forward face (amber accent on Flow)
+  const horn = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.10, 12), isFlow ? MAT.goldFoil : MAT.whiteCeramic);
+  horn.rotation.x = Math.PI / 2;
+  horn.position.set(0, 0.06, 0.16);
+  root.add(horn);
+  // Two fixed solar array wings
+  for (const s of [-1, 1]) {
+    const wing = createSolarWing(1, 2, 0.26, 0.16, { yokeLen: 0.09 });
+    wing.position.set(s * 0.14, 0.02, 0);
+    if (s < 0) wing.rotation.y = Math.PI;
+    root.add(wing);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.02, 0.045, 0.08);
+  eng.position.y = -0.16;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildLADEEModel() {
+  const root = new THREE.Group();
+  // Modular Common Spacecraft Bus (octagonal body-mounted solar panels, 2.37 m x 1.85 m)
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.44, 8), MAT.solarCell || MAT.darkMetal);
+  root.add(bus);
+  const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 8), MAT.goldFoil);
+  topDeck.position.y = 0.23;
+  root.add(topDeck);
+  // LLCD optical laser terminal telescope + LDEX dust collector on top deck
+  const llcd = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.11, 12), MAT.whiteCeramic);
+  llcd.position.set(0.08, 0.29, 0.04);
+  root.add(llcd);
+  const ldex = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.04, 0.08, 12), MAT.goldFoil);
+  ldex.position.set(-0.08, 0.28, -0.04);
+  root.add(ldex);
+  const { group: eng, plume } = createEngineNozzle(0.035, 0.075, 0.13);
+  eng.position.y = -0.23;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -1717,6 +1814,9 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (branchId === "dro_b_resonant") {
     return buildDROBModel();
+  }
+  if (branchId === "GRAIL_Flow") {
+    return buildGRAILModel(true);
   }
 
   // --- Mission-Specific Primary Spacecraft ---
@@ -1749,6 +1849,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "10_CE6") {
     return buildCE56StackModel(true);
+  }
+  if (id === "CLEMENTINE") {
+    return buildClementineModel();
+  }
+  if (id === "LUNAR_PROSPECTOR") {
+    return buildLunarProspectorModel();
+  }
+  if (id === "GRAIL") {
+    return buildGRAILModel(false);
+  }
+  if (id === "LADEE") {
+    return buildLADEEModel();
   }
   if (id === "CAPSTONE") {
     return buildCapstoneModel();

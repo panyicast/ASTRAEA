@@ -231,6 +231,38 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "NASA Ames · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:LCROSS_-_Shepherding_Spacecraft.jpg",
     },
+    "CLEMENTINE": {
+        "file": "CLEMENTINE.jpg",
+        "tag_cn": "深空成像",
+        "caption_cn": "克莱门汀号 (Clementine / DSPSE) 环月极轨任务官方影像 (NASA PIA00304)",
+        "caption_en": "Clementine (DSPSE) Lunar Polar Mapping Mission Imagery (PIA00304)",
+        "credit": "NASA / BMDO / NRL · Public Domain",
+        "source_url": "https://images.nasa.gov/details/PIA00304",
+    },
+    "LUNAR_PROSPECTOR": {
+        "file": "LUNAR_PROSPECTOR.jpg",
+        "tag_cn": "官方概念图",
+        "caption_cn": "月球勘探者号 (Lunar Prospector) 100 km 极轨自旋稳定探测概念图 (NASA PIA18162)",
+        "caption_en": "Lunar Prospector Spin-Stabilized Polar Orbiter Concept (PIA18162)",
+        "credit": "NASA Ames · Public Domain",
+        "source_url": "https://images.nasa.gov/details/PIA18162",
+    },
+    "GRAIL": {
+        "file": "GRAIL.jpg",
+        "tag_cn": "官方概念图",
+        "caption_cn": "圣杯号双星 (GRAIL Ebb & Flow) 55 km 编队重力场测绘概念图 (NASA PIA13966)",
+        "caption_en": "GRAIL Twin Spacecraft (Ebb & Flow) Science Formation Concept (PIA13966)",
+        "credit": "NASA / JPL-Caltech · Public Domain",
+        "source_url": "https://images.nasa.gov/details/PIA13966",
+    },
+    "LADEE": {
+        "file": "LADEE.jpg",
+        "tag_cn": "官方概念图",
+        "caption_cn": "月球大气与尘埃环境探测器 (LADEE) 环月逆行超低轨官方概念图",
+        "caption_en": "Lunar Atmosphere and Dust Environment Explorer (LADEE) in Lunar Orbit",
+        "credit": "NASA Ames · Public Domain",
+        "source_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001394",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -2239,6 +2271,110 @@ def build_all() -> None:
                     "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
                     "phase_count": len(tr["phases"]),
                     "converged": bool(item["converged"]),
+                })
+                print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+
+        # --- Part F: Classic US Lunar Missions (Clementine, Lunar Prospector, GRAIL, LADEE) ---
+        us_sum_path = HPOP_ROOT / "outputs" / "us_lunar_summary.json"
+        if us_sum_path.exists():
+            print("7) Building Clementine, Lunar Prospector, GRAIL & LADEE mission packages ...")
+            us_list = json.loads(us_sum_path.read_text(encoding="utf-8"))
+            us_meta_map = {
+                "CLEMENTINE": {
+                    "agency": "BMDO / NASA", "cospar_id": "1994-004A", "year": 1994,
+                    "launch_vehicle": "大力神 II(23)G (Titan II 23G) + Star 37FM", "launch_site": "范登堡空军基地 SLC-4W",
+                    "p_cn": "克莱门汀号 (Clementine)", "p_en": "Clementine (DSPSE)",
+                    "orbit_cn": "2 圈地球调相转移 + 两级近月制动 + 5h 椭圆极轨测绘 (400×2,940 km) + 离月 19 天地心大椭圆",
+                    "orbit_en": "2-Rev Earth Phasing + 2-Burn LOI + 5-hr Elliptical Polar Mapping + LOD",
+                    "desc_cn": "美国国防部弹道导弹防御局 (BMDO) 与 NASA 联合实施的深空科学实验任务 (DSPSE)，采用 2 圈高椭圆地球调相转移与 489 N 双组元两级近月制动进入 5 小时椭圆极轨（400×2,940 km, i≈90°），随后执行离月变轨进入 19 天地心大椭圆。",
+                    "sc": {"initial_mass_kg": 424.0, "dry_mass_kg": 227.0, "area_m2": 3.5, "cr": 1.3, "cd": 2.2, "engine_name": "Aerojet 489 N Bipropellant (Isp 308 s)", "main_thrust_n": 489.0, "isp_s": 308.0},
+                    "refs": [{"title": "ResearchGate: Maneuver Planning and Results for Clementine (DSPSE)", "url": "https://www.researchgate.net/publication/327050611_Maneuver_Planning_and_Results_for_Clementine_The_Deep_Space_Program_Science_Experiment"}, {"title": "NASA PDS: Clementine Mission Catalog", "url": "https://pds.nasa.gov/data/pds3/backup/201603-spiceLroMro-old/clsp/mission.cat"}],
+                },
+                "LUNAR_PROSPECTOR": {
+                    "agency": "NASA Ames", "cospar_id": "1998-001A", "year": 1998,
+                    "launch_vehicle": "雅典娜 II (Athena II) + Star 37FM", "launch_site": "卡纳维拉尔角 SLC-46",
+                    "p_cn": "月球勘探者号 (Lunar Prospector)", "p_en": "Lunar Prospector",
+                    "orbit_cn": "105h 直接地月转移 + 三级近月制动 + 100 km / 40 km / 30 km 极轨测绘 + 南极受控撞击",
+                    "orbit_en": "105-h Direct Transfer + 3-Burn LOI + 100/40/30 km Polar Mapping + South-Pole Impact",
+                    "desc_cn": "NASA 发现级首项月球探测任务，采用自旋稳定构型与 2×22 N 轴向联氨推进。经 105 小时直接转移与三级近月制动进入 100 km 极轨，拓展任务降轨至 40 km 与 30 km 后受控撞击月球南极区。",
+                    "sc": {"initial_mass_kg": 296.4, "dry_mass_kg": 158.7, "area_m2": 2.2, "cr": 1.3, "cd": 2.2, "engine_name": "2×22 N Axial Hydrazine Thrusters (44 N, Isp 220 s)", "main_thrust_n": 44.0, "isp_s": 220.0},
+                    "refs": [{"title": "NASA AAS 98-323: Lunar Prospector Mission Design", "url": "https://ntrs.nasa.gov/api/citations/19980203799/downloads/19980203799.pdf"}, {"title": "Wikipedia: Lunar Prospector", "url": "https://en.wikipedia.org/wiki/Lunar_Prospector"}],
+                },
+                "GRAIL": {
+                    "agency": "NASA JPL", "cospar_id": "2011-046A / 2011-046B", "year": 2011,
+                    "launch_vehicle": "德尔塔 II 7920H-10 (Delta II Heavy)", "launch_site": "卡纳维拉尔角 SLC-17B",
+                    "p_cn": "GRAIL-A (Ebb 主星)", "p_en": "GRAIL-A (Ebb)",
+                    "orbit_cn": "日地 L1 弱稳定边界低能弹道转移 (112 d) + 双星交错 22 N 近月制动 + 55/23 km 编队测绘 + 北极双星撞月",
+                    "orbit_en": "Sun-Earth L1 WSB Ballistic Lunar Transfer + Staggered Twin LOI + 55/23 km Formation + North-Pole Impact",
+                    "desc_cn": "NASA 发现级双星月球重力场测绘任务（Ebb & Flow）。双星奔赴距地约 149 万公里的日地 L1 弱稳定边界低能弹道返月，间隔约 25 小时交错完成 22 N 有限推力近月捕获，进入 55 km 与 23 km 极轨编队测绘并最终受控撞击月球北极区。",
+                    "sc": {"initial_mass_kg": 307.0, "dry_mass_kg": 202.0, "area_m2": 3.2, "cr": 1.3, "cd": 2.2, "engine_name": "Aerojet MR-106L 22 N Hydrazine (Isp 225 s)", "main_thrust_n": 22.0, "isp_s": 225.0},
+                    "refs": [{"title": "eoPortal: GRAIL Mission Overview", "url": "https://www.eoportal.org/satellite-missions/grail"}, {"title": "ISSFD 2012: GRAIL Flight Dynamics Operations", "url": "https://www.issfd.org/ISSFD_2012/ISSFD23_FDOP1_1.pdf"}],
+                },
+                "LADEE": {
+                    "agency": "NASA Ames", "cospar_id": "2013-047A", "year": 2013,
+                    "launch_vehicle": "米诺陶 V (Minotaur V)", "launch_site": "瓦勒普斯飞行基地 MARS Pad 0B",
+                    "p_cn": "LADEE 探测器", "p_en": "LADEE Orbiter",
+                    "orbit_cn": "3.5 圈地球调相转移 + 三级逆行近月制动 (i≈158°) + 240 km 调试轨 + 20×60 km 超低科学轨 + 月背撞击",
+                    "orbit_en": "3.5-Rev Earth Phasing + 3-Burn Retrograde LOI (i≈158°) + 20×60 km Ultra-Low Science Orbit + Far-Side Impact",
+                    "desc_cn": "NASA 月球大气与尘埃环境探测器，搭载月球激光通信演示载荷 (LLCD)。经 3.5 圈高椭圆地球调相轨道与 455 N 主发三级逆行近月制动进入 240 km 调试轨，随后降轨至 20×60 km 赤道逆行超低轨并在末期受控撞击月背。",
+                    "sc": {"initial_mass_kg": 383.0, "dry_mass_kg": 248.2, "area_m2": 3.4, "cr": 1.3, "cd": 2.2, "engine_name": "455 N Bipropellant OCS (Isp 315 s) + 4×22 N RCS", "main_thrust_n": 455.0, "isp_s": 315.0},
+                    "refs": [{"title": "NASA Science: LADEE Mission In Depth", "url": "https://science.nasa.gov/mission/ladee/in-depth/"}, {"title": "ResearchGate: LADEE Maneuver Planning", "url": "https://www.researchgate.net/publication/327050814_LADEE_Maneuver_Planning_and_Performance"}],
+                },
+            }
+            for item in us_list:
+                mid = item["mission_id"]
+                csv_path = traj_dir / f"{mid}_full.csv"
+                if not csv_path.exists() or mid not in us_meta_map:
+                    continue
+                um = us_meta_map[mid]
+                tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+                burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+                mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+                sun_dir = sun_unit_vec(ephem, mid_jd)
+                branches = _discover_branches(traj_dir, mid, ephem, um["p_cn"], um["p_en"])
+                u_min_jd, u_max_jd = _jd_span_with_branches(tr, branches)
+                us_pkg = {
+                    "mission_id": mid, "category": "us_lunar", "category_cn": "美国探月",
+                    "name_cn": item["name_cn"], "name_en": item["name_en"],
+                    "country": "美国", "agency": um["agency"], "cospar_id": um["cospar_id"],
+                    "year": um["year"], "launch_utc": item["launch_utc"],
+                    "launch_vehicle": um["launch_vehicle"], "launch_site": um["launch_site"],
+                    "orbit_type_cn": um["orbit_cn"], "orbit_type_en": um["orbit_en"],
+                    "description_cn": um["desc_cn"], "converged": bool(item["converged"]),
+                    "sun_dir_eme2000": sun_dir, "solar_ephem": build_solar_ephem(ephem, u_min_jd, u_max_jd),
+                    "spacecraft": um["sc"], "spacecraft_image": get_spacecraft_image_meta(mid),
+                    "metrics": {
+                        "tof_days": item["total_tof_days"],
+                        "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "propellant_used_kg": round(item["propellant_used_kg"], 2),
+                        "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                        "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                        "mass_initial_kg": um["sc"]["initial_mass_kg"],
+                        "mass_final_kg": item["final_mass_kg"],
+                    },
+                    "benchmarks": [], "maneuvers": burns, "phases": tr["phases"],
+                    "references": um["refs"],
+                    "hpop_model": {
+                        "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                        "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                        "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                        "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                        "non_gravitational": "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+                        "integrator": "SciPy DOP853 (7D 变质量有限推力)",
+                    },
+                    "trajectory": tr["series"], "branches": branches,
+                }
+                (MISSIONS_OUT / f"{mid}.json").write_text(
+                    json.dumps(us_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                catalog.append({
+                    "mission_id": mid, "category": "us_lunar", "category_cn": "美国探月",
+                    "name_cn": item["name_cn"], "name_en": item["name_en"],
+                    "agency": um["agency"], "year": um["year"], "launch_utc": item["launch_utc"],
+                    "orbit_type_cn": um["orbit_cn"], "tof_days": item["total_tof_days"],
+                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "phase_count": len(tr["phases"]), "converged": bool(item["converged"]),
                 })
                 print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
 
