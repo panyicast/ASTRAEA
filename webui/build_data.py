@@ -23,6 +23,9 @@ HPOP_ROOT = ROOT / "hpop"
 HPOP_SRC = HPOP_ROOT / "src"
 if str(HPOP_SRC) not in sys.path:
     sys.path.insert(0, str(HPOP_SRC))
+_VENV_SP = HPOP_ROOT / ".venv" / "Lib" / "site-packages"
+if _VENV_SP.exists() and str(_VENV_SP) not in sys.path:
+    sys.path.insert(1, str(_VENV_SP))
 
 from lunar_hpop.constants import GM_EARTH, GM_MOON, R_EARTH, R_MOON, SECONDS_PER_DAY
 from lunar_hpop.elements import rv_to_coe
@@ -65,9 +68,39 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("phasing_16h", "16h 调相轨道", "16-h Phasing Orbit", "#38bdf8"),
     ("phasing_24h", "24h 调相轨道", "24-h Phasing Orbit", "#0ea5e9"),
     ("phasing_48h", "48h 调相轨道", "48-h Phasing Orbit", "#0284c7"),
+    ("high_earth_orbit", "高地球停泊轨道 (HEO)", "High Earth Orbit (HEO)", "#38bdf8"),
     ("stranded", "异常停泊初始轨", "Stranded Initial Orbit", "#f43f5e"),
     ("rescue", "轨道抢救变轨段", "Orbit Rescue Transfer", "#fb7185"),
+    ("tli_icps", "ICPS 地月转移点火 (TLI)", "ICPS Trans-Lunar Injection", "#f97316"),
+    ("tli_orion_omse", "Orion OMS-E 地月转移点火 (TLI)", "Orion OMS-E TLI", "#f97316"),
+    ("tli_centaur", "半人马座地月转移点火 (TLI)", "Centaur Trans-Lunar Injection", "#f97316"),
     ("tli", "地月转移点火 (TLI)", "Trans-Lunar Injection", "#f97316"),
+    ("finite_burn_mcc1", "去程中途修正 (MCC-1)", "Mid-Course Correction 1 (MCC-1)", "#f59e0b"),
+    ("commissioning_orbit_30x216", "30×216 km 准冻结调试轨", "30×216 km Commissioning Orbit", "#a78bfa"),
+    ("finite_burn_moi1", "测绘轨近月点调整 (MOI-1)", "Mapping Perilune Adjust (MOI-1)", "#f59e0b"),
+    ("mapping_insertion_transfer", "测绘轨过渡半圈", "Mapping Insertion Transfer", "#38bdf8"),
+    ("finite_burn_moi2", "测绘轨圆化机动 (MOI-2)", "Mapping Circularization (MOI-2)", "#f97316"),
+    ("mapping_orbit_50x50", "50×50 km 极轨科学测绘轨", "50×50 km Polar Mapping Orbit", "#34d399"),
+    ("finite_burn_lcm1", "飞越前轨道修正 (LCM-1)", "Pre-Swingby Correction (LCM-1)", "#f59e0b"),
+    ("lunar_swingby", "月球引力借力飞越段", "Lunar Gravity-Assist Swingby", "#a78bfa"),
+    ("lgalro_rev1_3", "三圈高倾角 LGALRO 驻留轨", "3-Rev High-Inclination LGALRO", "#2dd4bf"),
+    ("finite_burn_lcm2", "远地点南极凯布斯瞄准 (LCM-2)", "Apogee Cabeus Targeting (LCM-2)", "#f97316"),
+    ("lunar_impact_approach", "月球南极撞击进近段", "Lunar South-Pole Impact Approach", "#38bdf8"),
+    ("finite_burn_braking", "牧羊犬号分离制动点火", "S-S/C Post-Sep Braking Burn", "#f43f5e"),
+    ("ssc_plume_impact", "牧羊犬号穿越羽流撞击段", "S-S/C Ejecta Plume Impact", "#fb7185"),
+    ("centaur_ballistic_impact", "半人马座末级弹道撞击段", "Centaur Ballistic Impact", "#f97316"),
+    ("finite_burn_otc1", "去程轨道修正 OTC-1", "Outbound Trajectory Correction 1", "#f59e0b"),
+    ("finite_burn_otc4", "DRO 转移途中修正 OTC-4", "DRO Transit Correction (OTC-4)", "#f59e0b"),
+    ("finite_burn_opf", "去程动力飞越点火 (OPF)", "Outbound Powered Flyby (OPF)", "#f97316"),
+    ("dro_transfer_inbound", "OPF 至 DRO 转移段", "OPF-to-DRO Transfer", "#38bdf8"),
+    ("finite_burn_dri", "DRO 入轨点火 (DRI)", "DRO Insertion (DRI)", "#f97316"),
+    ("dro_lunar_orbit", "月球远距离逆行轨道 (DRO)", "Lunar Distant Retrograde Orbit", "#2dd4bf"),
+    ("finite_burn_drd", "DRO 离轨点火 (DRD)", "DRO Departure (DRD)", "#fb7185"),
+    ("dro_departure_transit", "DRO 离轨返月段", "DRO Departure Transit", "#a78bfa"),
+    ("finite_burn_rpf", "返程动力飞越点火 (RPF)", "Return Powered Flyby (RPF)", "#e11d48"),
+    ("lunar_flyby_free_return", "月背自由返回飞越段", "Far-Side Free-Return Flyby", "#a78bfa"),
+    ("finite_burn_rtc", "返程轨道修正 (RTC)", "Return Trajectory Correction", "#f59e0b"),
+    ("entry_approach", "再入走廊进近段", "Earth Entry Approach", "#f43f5e"),
     ("translunar", "地月转移滑行段", "Translunar Coast", "#60a5fa"),
     ("blt_outbound", "BLT 出发远地点段", "BLT Outbound to Apogee", "#60a5fa"),
     ("blt_wsb", "弱稳定边界 WSB 滑行段", "WSB Coast", "#a78bfa"),
@@ -1643,6 +1676,283 @@ def build_all() -> None:
                 "converged": bool(cap_sum["converged"]),
             })
             print(f"  [OK] CAPSTONE: {cap_tr['sampled_count']} pts, {len(cap_tr['phases'])} phases, {len(cap_burns)} burns")
+
+        # --- Part D: Artemis I & Artemis II (Orion MPCV) ---
+        art_sum_path = HPOP_ROOT / "outputs" / "artemis_summary.json"
+        if art_sum_path.exists():
+            print("5) Building Artemis I / II mission packages ...")
+            art_list = json.loads(art_sum_path.read_text(encoding="utf-8"))
+            for item in art_list:
+                mid = item["mission_id"]
+                csv_path = traj_dir / f"{mid}_full.csv"
+                if not csv_path.exists():
+                    print(f"[SKIP] Missing {csv_path}")
+                    continue
+                tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+                burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+                mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+                sun_dir = sun_unit_vec(ephem, mid_jd)
+                branches = _discover_branches(traj_dir, mid, ephem, "猎户座飞船 (Orion)", "Orion MPCV")
+                a_min_jd, a_max_jd = _jd_span_with_branches(tr, branches)
+
+                is_a1 = mid == "ARTEMIS_1"
+                if is_a1:
+                    cospar_id = "2022-156A"
+                    year = 2022
+                    orbit_cn = "SLS ICPS 转移 + 近月动力飞越 + 6 天月球 DRO + 跳跃再入"
+                    orbit_en = "SLS TLI + OPF + 6-Day Lunar DRO + RPF & Skip Entry"
+                    desc_cn = (
+                        "NASA 阿尔忒弥斯计划首次无人绕月综合飞行测试（SLS Block 1 + 猎户座 CM-002 / ESM-1）。"
+                        "由 ICPS 上面级 RL10B-2 推入地月转移轨道，经 130 km 去程近月动力飞越（OPF）与 DRO 入轨（DRI）"
+                        "进入约 6.7 万公里月球远距离逆行轨道（DRO）驻留 6 天，最远距地约 43.2 万公里，随后经 DRD 与 128 km 返程动力飞越（RPF）"
+                        "以约 11 km/s 高速再入太平洋回收，总历时 25.45 天。"
+                    )
+                    benchmarks = [
+                        {"metric": "去程近月动力飞越 (OPF)", "historical": "2022-11-21 12:57 UTC (130 km)", "reconstructed": f"{item['opf_utc']} ({item['opf_alt_km']:.1f} km)"},
+                        {"metric": "月球 DRO 驻留与最远地心距", "historical": "6 天 DRO (~64–70k km), 最远 432,210 km", "reconstructed": f"月心距 {item['dro_min_r_moon_km']:,.0f}–{item['dro_max_r_moon_km']:,.0f} km, 最远 {item['max_earth_dist_km']:,.0f} km"},
+                        {"metric": "返程近月动力飞越 (RPF)", "historical": "2022-12-05 16:43 UTC (128 km)", "reconstructed": f"{item['rpf_utc']} ({item['rpf_alt_km']:.1f} km)"},
+                        {"metric": "再入界面 (EI) 与速度/航迹角", "historical": "121.92 km, ~11.0 km/s, -6.1° (2022-12-11)", "reconstructed": f"{item['ei_alt_km']:.2f} km, {item['ei_speed_kms']:.3f} km/s, {item['ei_fpa_deg']:.2f}° (偏差 {item['ei_epoch_offset_h']:+.2f} h)"},
+                    ]
+                    refs = [
+                        {"title": "NASA AAS 20-649: Artemis I Trajectory Design and Optimization", "url": "https://ntrs.nasa.gov/citations/20205005150"},
+                        {"title": "NASA AAS 23-363: Trajectory Operations of the Artemis I Mission", "url": "https://ntrs.nasa.gov/citations/20230010480"},
+                    ]
+                    sc_info = {
+                        "initial_mass_kg": 26520.0,
+                        "dry_mass_kg": 17500.0,
+                        "area_m2": 35.0,
+                        "cr": 1.3,
+                        "cd": 2.2,
+                        "engine_name": "SLS ICPS RL10B-2 + Orion ESM OMS-E (26.7 kN)",
+                        "main_thrust_n": 26689.0,
+                        "isp_s": 316.0,
+                        "tcm_thrust_n": 3920.0,
+                        "tcm_isp_s": 312.0,
+                    }
+                else:
+                    cospar_id = "2026-069A"
+                    year = 2026
+                    orbit_cn = "24h 高地球停泊轨 (HEO) + Orion 自主 TLI + 6,545 km 月背自由返回"
+                    orbit_en = "24-h HEO + Orion OMS-E TLI + 6,545 km Far-Side Free-Return"
+                    desc_cn = (
+                        "人类自 1972 年阿波罗 17 号以来首次载人绕月飞行任务（4 名宇航员乘坐猎户座 CM-003 诚信号 Integrity / ESM-2）。"
+                        "2026 年 4 月 1 日发射进入 192 × 70,174 km 高地球椭圆停泊轨完成 1 圈系统验证后，由猎户座服务舱 OMS-E 主发动机自主点火完成 TLI，"
+                        "于 4 月 6 日 23:00 UTC 在月背上空 6,545 km 处实施自由返回飞越并创下距地 406,771 km 的人类载人最远飞行纪录，"
+                        "4 月 11 日 00:07 UTC 安全溅落圣迭戈外海太平洋，总历时 9 天 1 小时 32 分。"
+                    )
+                    benchmarks = [
+                        {"metric": "高地球停泊轨 (HEO)", "historical": "192 × 70,174 km, i = 28.5° (1 圈 ~23.5 h)", "reconstructed": f"192 × {item['heo_apogee_km']:,.0f} km (Orion 自主 TLI {item['tli_dv_ms']:.1f} m/s, {item['tli_duration_s']:.0f} s)"},
+                        {"metric": "月背自由返回最近点", "historical": "2026-04-06 23:00 UTC (6,545 km)", "reconstructed": f"{item['flyby_utc']} ({item['flyby_alt_km']:,.1f} km)"},
+                        {"metric": "人类载人最远地心距纪录", "historical": "406,771 km (超越阿波罗 13 号)", "reconstructed": f"{item['max_earth_dist_km']:,.1f} km"},
+                        {"metric": "再入界面 (EI) 与直接再入", "historical": "121.92 km, ~11.0 km/s, -6.5° (2026-04-11 00:07 UTC 溅落)", "reconstructed": f"{item['ei_alt_km']:.2f} km, {item['ei_speed_kms']:.3f} km/s, {item['ei_fpa_deg']:.2f}° (偏差 {item['ei_epoch_offset_h']:+.2f} h)"},
+                    ]
+                    refs = [
+                        {"title": "NASA Artemis II Mission Overview & April 2026 Flight Telemetry", "url": "https://www.nasa.gov/mission/artemis-ii/"},
+                        {"title": "NASA Artemis II Overview Timeline (Public Release, Jan 2026)", "url": "https://www.nasa.gov/wp-content/uploads/2026/01/artemis-ii-overview-timeline-public-final.pdf"},
+                    ]
+                    sc_info = {
+                        "initial_mass_kg": 26308.0,
+                        "dry_mass_kg": 17500.0,
+                        "area_m2": 35.0,
+                        "cr": 1.3,
+                        "cd": 2.2,
+                        "engine_name": "Orion ESM OMS-E (AJ10-190, 26.7 kN) + 8×R-4D-11 AUX",
+                        "main_thrust_n": 26689.0,
+                        "isp_s": 316.0,
+                        "tcm_thrust_n": 3920.0,
+                        "tcm_isp_s": 312.0,
+                    }
+
+                art_pkg = {
+                    "mission_id": mid,
+                    "category": "artemis_cislunar",
+                    "category_cn": "阿尔忒弥斯 / 深空",
+                    "name_cn": item["name_cn"],
+                    "name_en": item["name_en"],
+                    "country": "美国",
+                    "agency": "NASA / ESA",
+                    "cospar_id": cospar_id,
+                    "year": year,
+                    "launch_utc": item["launch_utc"],
+                    "launch_vehicle": "太空发射系统 SLS Block 1",
+                    "launch_site": "肯尼迪航天中心 LC-39B",
+                    "orbit_type_cn": orbit_cn,
+                    "orbit_type_en": orbit_en,
+                    "description_cn": desc_cn,
+                    "converged": bool(item["converged"]),
+                    "sun_dir_eme2000": sun_dir,
+                    "solar_ephem": build_solar_ephem(ephem, a_min_jd, a_max_jd),
+                    "spacecraft": sc_info,
+                    "metrics": {
+                        "tof_days": item["total_tof_days"],
+                        "total_dv_ms": round(item["total_dv_ms"], 1),
+                        "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "propellant_used_kg": round(item["propellant_used_kg"], 1),
+                        "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                        "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                        "mass_initial_kg": item["initial_mass_kg"],
+                        "mass_final_kg": item["final_mass_kg"],
+                        "ei_speed_kms": item["ei_speed_kms"],
+                        "ei_fpa_deg": item["ei_fpa_deg"],
+                    },
+                    "benchmarks": benchmarks,
+                    "maneuvers": burns,
+                    "phases": tr["phases"],
+                    "references": refs,
+                    "hpop_model": {
+                        "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                        "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                        "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                        "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                        "non_gravitational": "双锥形本影/半影太阳光压 (A=35 m², Cr=1.3) + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+                        "integrator": "SciPy DOP853 (7D 变质量有限推力: OMS-E 26.7 kN / 8×R-4D-11 AUX)",
+                    },
+                    "trajectory": tr["series"],
+                    "branches": branches,
+                }
+
+                (MISSIONS_OUT / f"{mid}.json").write_text(
+                    json.dumps(art_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                catalog.append({
+                    "mission_id": mid,
+                    "category": "artemis_cislunar",
+                    "category_cn": "阿尔忒弥斯",
+                    "name_cn": item["name_cn"],
+                    "name_en": item["name_en"],
+                    "agency": "NASA / ESA",
+                    "year": year,
+                    "launch_utc": item["launch_utc"],
+                    "orbit_type_cn": orbit_cn,
+                    "tof_days": item["total_tof_days"],
+                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "phase_count": len(tr["phases"]),
+                    "converged": bool(item["converged"]),
+                })
+                print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+
+        # --- Part E: LRO & LCROSS (2009 NASA Co-Launched Lunar Pair) ---
+        ll_sum_path = HPOP_ROOT / "outputs" / "lro_lcross_summary.json"
+        if ll_sum_path.exists():
+            print("6) Building LRO & LCROSS mission packages ...")
+            ll_list = json.loads(ll_sum_path.read_text(encoding="utf-8"))
+            for item in ll_list:
+                mid = item["mission_id"]
+                csv_path = traj_dir / f"{mid}_full.csv"
+                if not csv_path.exists():
+                    print(f"[SKIP] Missing {csv_path}")
+                    continue
+                tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+                burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+                mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+                sun_dir = sun_unit_vec(ephem, mid_jd)
+                is_lro = mid == "LRO"
+                branches = _discover_branches(
+                    traj_dir, mid, ephem,
+                    "月球勘测轨道器 (LRO)" if is_lro else "牧羊犬航天器 (S-S/C)",
+                    "LRO" if is_lro else "Shepherding S/C",
+                )
+                l_min_jd, l_max_jd = _jd_span_with_branches(tr, branches)
+                if is_lro:
+                    cospar_id, agency = "2009-031A", "NASA GSFC"
+                    orbit_cn = "4.5天直奔地月转移 + 五级近月制动 + 30×216 km 准冻结调试轨 + 50 km 极轨测绘轨"
+                    orbit_en = "Direct Transfer + 5-Burn LOI + 30x216 km Commissioning + 50 km Polar Mapping"
+                    desc_cn = (
+                        "NASA 迄今最成功、服役时间最长的月球高精度测绘轨道器，与 LCROSS 同箭发射。经 4.5 天直奔地月转移与五级 356 N 肼类单组元有限推力近月制动 (LOI-1~5)，"
+                        "先入轨 30×216 km 极轨准冻结调试轨道，再经 MOI-1/2 变轨进入 50×50 km 极轨科学测绘轨道（周期 113 min）。"
+                    )
+                    benchmarks = [
+                        {"metric": "近月捕获 LOI-1", "historical": "2009-06-23 09:47 UTC (~40 min 点火)", "reconstructed": f"{item['loi1_utc']} ({item['loi1_burn_s']:.1f} s)"},
+                        {"metric": "准冻结调试轨 (LOI-5 后)", "historical": "30 × 216 km, i ≈ 90°", "reconstructed": f"{item['comm_hp_km']:.1f} × {item['comm_ha_km']:.1f} km, i = {item['comm_inc_deg']:.2f}°"},
+                        {"metric": "极轨科学测绘轨", "historical": "50 × 50 km, i = 89.7°, T ≈ 113 min", "reconstructed": f"{item['map_hp_km']:.1f} × {item['map_ha_km']:.1f} km, i = {item['map_inc_deg']:.2f}°, T = {item['map_period_min']:.1f} min"},
+                    ]
+                    refs = [
+                        {"title": "eoPortal: LRO (Lunar Reconnaissance Orbiter)", "url": "https://www.eoportal.org/satellite-missions/lro"},
+                        {"title": "NASA GSFC AIAA 2010-2328: LRO Flight Operations", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.2010-2328"},
+                    ]
+                    sc_info = {"initial_mass_kg": 1846.0, "dry_mass_kg": 949.0, "area_m2": 12.0, "cr": 1.3, "cd": 2.2, "engine_name": "LRO 4x89 N Hydrazine Insertion Thrusters (356 N)", "main_thrust_n": 356.0, "isp_s": 220.0, "tcm_thrust_n": 88.0, "tcm_isp_s": 215.0}
+                else:
+                    cospar_id, agency = "2009-031B", "NASA ARC"
+                    orbit_cn = "月球引力借力 + 三圈高倾角 LGALRO (112.5 d) + 南极双体先后撞击"
+                    orbit_en = "Lunar Swingby + 3-Rev High-Inclination LGALRO + Dual South-Pole Impact"
+                    desc_cn = (
+                        "NASA 低成本月球南极水冰撞击探测任务。牧羊犬航天器 (621 kg) 与半人马座末级 (2,249 kg) 组合飞行，"
+                        "经 2009-06-23 近月引力借力注入三圈高倾角 LGALRO (112.5 d)，撞击前分离并由半人马座末级与牧羊犬号间隔 4.00 min 先后撞击月球南极。"
+                    )
+                    benchmarks = [
+                        {"metric": "月球引力借力与 LGALRO", "historical": "2009-06-23 借力 → 3 圈高倾角 LGALRO (~37 d/圈)", "reconstructed": f"{item['swingby_utc']} ({item['swingby_alt_km']:.0f} km), i = {item['lgalro_inc_deg']:.1f}°, T = {item['lgalro_period_days']:.1f} d"},
+                        {"metric": "半人马座末级南极撞击", "historical": "2009-10-09 凯布斯南极坑 (~2.5 km/s)", "reconstructed": f"{item['centaur_impact_utc']} (alt 0.0 km, lat {item['centaur_impact_lat_deg']:.2f}°, v = {item['centaur_impact_speed_kms']:.3f} km/s)"},
+                        {"metric": "牧羊犬号滞后穿越羽流", "historical": "滞后约 4 分钟撞击同一羽流区", "reconstructed": f"{item['ssc_impact_utc']} (精确滞后 {item['impact_lag_min']:.2f} min, lat {item['ssc_impact_lat_deg']:.2f}°)"},
+                    ]
+                    refs = [
+                        {"title": "NASA Science: LCROSS Mission Overview", "url": "https://science.nasa.gov/mission/lcross/"},
+                        {"title": "NASA NTRS 20100026403: LCROSS Flight Dynamics", "url": "https://ntrs.nasa.gov/citations/20100026403"},
+                    ]
+                    sc_info = {"initial_mass_kg": 2870.0, "dry_mass_kg": 315.0, "area_m2": 20.0, "cr": 1.3, "cd": 2.2, "engine_name": "LCROSS S-S/C 2x22 N Hydrazine Thrusters (44 N)", "main_thrust_n": 44.0, "isp_s": 220.0, "tcm_thrust_n": 44.0, "tcm_isp_s": 220.0}
+                ll_pkg = {
+                    "mission_id": mid,
+                    "category": "us_lunar",
+                    "category_cn": "美国探月",
+                    "name_cn": item["name_cn"],
+                    "name_en": item["name_en"],
+                    "country": "美国",
+                    "agency": agency,
+                    "cospar_id": cospar_id,
+                    "year": 2009,
+                    "launch_utc": item["launch_utc"],
+                    "launch_vehicle": "宇宙神 V 401 (Atlas V 401 AV-020)",
+                    "launch_site": "卡纳维拉尔角 SLC-41",
+                    "orbit_type_cn": orbit_cn,
+                    "orbit_type_en": orbit_en,
+                    "description_cn": desc_cn,
+                    "converged": bool(item["converged"]),
+                    "sun_dir_eme2000": sun_dir,
+                    "solar_ephem": build_solar_ephem(ephem, l_min_jd, l_max_jd),
+                    "spacecraft": sc_info,
+                    "metrics": {
+                        "tof_days": item["total_tof_days"],
+                        "total_dv_ms": round(sum(m["dv_mag_ms"] for m in burns), 1),
+                        "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                        "propellant_used_kg": round(item["propellant_used_kg"], 1),
+                        "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                        "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                        "mass_initial_kg": sc_info["initial_mass_kg"],
+                        "mass_final_kg": item["final_mass_kg"],
+                    },
+                    "benchmarks": benchmarks,
+                    "maneuvers": burns,
+                    "phases": tr["phases"],
+                    "references": refs,
+                    "hpop_model": {
+                        "ephemeris": "JPL DE440s (EME2000/ICRF)",
+                        "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+                        "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+                        "third_bodies": "太阳、月球、金星、火星、木星、土星",
+                        "non_gravitational": "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+                        "integrator": "SciPy DOP853 (7D 变质量有限推力)",
+                    },
+                    "trajectory": tr["series"],
+                    "branches": branches,
+                }
+                (MISSIONS_OUT / f"{mid}.json").write_text(
+                    json.dumps(ll_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                catalog.append({
+                    "mission_id": mid,
+                    "category": "us_lunar",
+                    "category_cn": "美国探月",
+                    "name_cn": item["name_cn"],
+                    "name_en": item["name_en"],
+                    "agency": agency,
+                    "year": 2009,
+                    "launch_utc": item["launch_utc"],
+                    "orbit_type_cn": orbit_cn,
+                    "tof_days": item["total_tof_days"],
+                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "phase_count": len(tr["phases"]),
+                    "converged": bool(item["converged"]),
+                })
+                print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
 
         catalog_payload = {
             "generated_by": "webui/build_data.py",

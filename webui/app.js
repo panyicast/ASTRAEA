@@ -296,6 +296,7 @@ function disposeObjectTree(root) {
       if (node.material) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
         mats.forEach((mat) => {
+          if (mat.userData?.shared) return;
           if (mat.userData?.ownMap && mat.map) mat.map.dispose();
           mat.dispose();
         });
@@ -826,7 +827,7 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
     craftState.modelSlot.quaternion.setFromUnitVectors(_upVec, _dirVec);
   }
 
-  // Dynamic Apollo 3-module -> 2-module separation & LM descent-stage staging
+  // Dynamic multi-module separation & staging (Apollo CSM/LM, CE-5T1, DRO-A/B, CE-5, CE-6)
   const parts = craftState.parts;
   if (parts) {
     if (branchId === "primary" && parts.lmGroup) {
@@ -838,6 +839,34 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
     if (branchId === "lm_ops" && parts.descentGroup) {
       const ascentOnly = /ascent|lor|asc_deorbit|impact|交会|上升|撞月/.test(phKey);
       parts.descentGroup.visible = !ascentOnly;
+      if (parts.descentPlume) parts.descentPlume.visible = isBurn && !ascentOnly;
+      if (parts.ascentPlume) parts.ascentPlume.visible = isBurn && ascentOnly;
+      craftState.plume = ascentOnly ? parts.ascentPlume : parts.descentPlume;
+    }
+    if (branchId === "primary" && parts.serviceModuleGroup) {
+      const smBranch = mission.branches?.find((b) => b.branch_id === "service_module_ext" && b.trajectory);
+      const smSep = smBranch ? jd >= smBranch.trajectory.jd[0] : /entry|再入/.test(phKey);
+      parts.serviceModuleGroup.visible = !smSep;
+    }
+    if (branchId === "primary" && parts.droBGroup) {
+      const droBBranch = mission.branches?.find((b) => b.branch_id === "dro_b_resonant" && b.trajectory);
+      const droBSep = droBBranch ? jd >= droBBranch.trajectory.jd[0] : false;
+      parts.droBGroup.visible = !droBSep;
+    }
+    if (branchId === "primary" && parts.landerAscenderGroup) {
+      const laBranch = mission.branches?.find((b) => b.branch_id === "lander_ascender" && b.trajectory);
+      const laSep = laBranch
+        ? jd >= laBranch.trajectory.jd[0]
+        : /rendezvous|tei|transearth|ret_tcm|avoidance|sel1|dro|flyby_trim|交会|返回|日地|拓展/.test(phKey);
+      parts.landerAscenderGroup.visible = !laSep;
+      if (parts.returnerGroup) {
+        const retSep = /avoidance|sel1|cislunar_dro|dro_tcm|droi|dro_extended|flyby_trim|规避|日地|拓展/.test(phKey);
+        parts.returnerGroup.visible = !retSep;
+      }
+    }
+    if (branchId === "lander_ascender" && parts.landerGroup) {
+      const ascentOnly = /ascent|lor|rendezvous|impact|起飞|上升|交会|撞月/.test(phKey);
+      parts.landerGroup.visible = !ascentOnly;
       if (parts.descentPlume) parts.descentPlume.visible = isBurn && !ascentOnly;
       if (parts.ascentPlume) parts.ascentPlume.visible = isBurn && ascentOnly;
       craftState.plume = ascentOnly ? parts.ascentPlume : parts.descentPlume;
