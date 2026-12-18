@@ -300,37 +300,141 @@ function buildApolloModel(includeLM) {
   root.add(rim);
 
   // Docking probe / Lunar Module (LM) docked nose-to-nose
+  const probe = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.03, 0.14, 10), MAT.titanium);
+  probe.position.y = 0.58;
+  root.add(probe);
+
+  let lmGroup = null;
   if (includeLM) {
-    const lmGroup = new THREE.Group();
+    lmGroup = buildApolloLMSubAssembly();
     lmGroup.position.y = 0.72;
-    // Ascent Stage (faceted dark titanium)
-    const ascent = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), MAT.titanium);
-    ascent.position.y = -0.04;
-    lmGroup.add(ascent);
-    // Descent Stage (Gold Kapton octagonal)
-    const descent = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.18, 8), MAT.goldFoil);
-    descent.position.y = 0.14;
-    lmGroup.add(descent);
-    // 4 Deployed/Folded Landing Struts
-    for (let k = 0; k < 4; k++) {
-      const a = (k * Math.PI) / 2;
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.28, 6), MAT.goldFoil);
-      leg.position.set(Math.cos(a) * 0.26, 0.24, Math.sin(a) * 0.26);
-      leg.rotation.z = -Math.cos(a) * 0.55;
-      leg.rotation.x = Math.sin(a) * 0.55;
-      lmGroup.add(leg);
-      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.015, 10), MAT.goldFoil);
-      pad.position.set(Math.cos(a) * 0.34, 0.34, Math.sin(a) * 0.34);
-      lmGroup.add(pad);
-    }
     root.add(lmGroup);
-  } else {
-    const probe = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.03, 0.14, 10), MAT.titanium);
-    probe.position.y = 0.58;
-    root.add(probe);
+    probe.visible = false;
   }
 
-  return { model: root, plume };
+  return { model: root, plume, parts: { lmGroup, probeGroup: probe } };
+}
+
+function buildApolloLMSubAssembly() {
+  const lmGroup = new THREE.Group();
+  // Ascent Stage (faceted dark titanium)
+  const ascent = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), MAT.titanium);
+  ascent.position.y = -0.04;
+  lmGroup.add(ascent);
+  // Descent Stage (Gold Kapton octagonal)
+  const descent = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.18, 8), MAT.goldFoil);
+  descent.position.y = 0.14;
+  lmGroup.add(descent);
+  // 4 Deployed/Folded Landing Struts
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.28, 6), MAT.goldFoil);
+    leg.position.set(Math.cos(a) * 0.26, 0.24, Math.sin(a) * 0.26);
+    leg.rotation.z = -Math.cos(a) * 0.55;
+    leg.rotation.x = Math.sin(a) * 0.55;
+    lmGroup.add(leg);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.015, 10), MAT.goldFoil);
+    pad.position.set(Math.cos(a) * 0.34, 0.34, Math.sin(a) * 0.34);
+    lmGroup.add(pad);
+  }
+  return lmGroup;
+}
+
+// Standalone Lunar Module (+Y = Ascent cabin up, -Y = Descent stage & LMDE nozzle down)
+function buildApolloLMModel() {
+  const root = new THREE.Group();
+
+  const ascentGroup = new THREE.Group();
+  const cabin = new THREE.Mesh(new THREE.DodecahedronGeometry(0.17, 0), MAT.titanium);
+  cabin.position.y = 0.14;
+  ascentGroup.add(cabin);
+
+  const hatch = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.08, 12), MAT.silverMetal);
+  hatch.position.y = 0.29;
+  ascentGroup.add(hatch);
+
+  const radar = createParabolicDish(0.075, 0.025, MAT.whiteThermal);
+  radar.position.set(0, 0.25, 0.12);
+  radar.rotation.x = Math.PI / 4;
+  ascentGroup.add(radar);
+
+  const { group: apsEng, plume: ascentPlume } = createEngineNozzle(0.03, 0.065, 0.12);
+  apsEng.position.y = 0.0;
+  ascentGroup.add(apsEng);
+  root.add(ascentGroup);
+
+  const descentGroup = new THREE.Group();
+  const descentBus = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.19, 8), MAT.goldFoil);
+  descentBus.position.y = -0.07;
+  descentGroup.add(descentBus);
+
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 6), MAT.goldFoil);
+    leg.position.set(Math.cos(a) * 0.26, -0.19, Math.sin(a) * 0.26);
+    leg.rotation.z = Math.cos(a) * 0.55;
+    leg.rotation.x = -Math.sin(a) * 0.55;
+    descentGroup.add(leg);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.015, 10), MAT.goldFoil);
+    pad.position.set(Math.cos(a) * 0.34, -0.3, Math.sin(a) * 0.34);
+    descentGroup.add(pad);
+  }
+
+  const { group: lmdeEng, plume: descentPlume } = createEngineNozzle(0.05, 0.11, 0.2);
+  lmdeEng.position.y = -0.165;
+  descentGroup.add(lmdeEng);
+  root.add(descentGroup);
+
+  return {
+    model: root,
+    plume: descentPlume,
+    parts: { descentGroup, descentPlume, ascentPlume },
+  };
+}
+
+// Compact Subsatellite / CubeSat (PFS-1 / PFS-2 / ICUBE-Q)
+function buildSubsatelliteModel() {
+  const root = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 6), MAT.goldFoil);
+  root.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.05, 6), MAT.silverMetal);
+  cap.position.y = 0.135;
+  root.add(cap);
+  const wL = createSolarWing(-1, 1, 0.24, 0.16);
+  wL.position.x = -0.13;
+  const wR = createSolarWing(1, 1, 0.24, 0.16);
+  wR.position.x = 0.13;
+  root.add(wL, wR);
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.32, 6), MAT.titanium);
+  boom.position.y = -0.25;
+  root.add(boom);
+  return { model: root, plume: null, parts: {} };
+}
+
+// CE-6 Detached Lander + Ascender Stack
+function buildCE6LanderAscenderModel() {
+  const root = new THREE.Group();
+  const lander = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.24, 8), MAT.goldFoil);
+  lander.position.y = -0.04;
+  root.add(lander);
+  const asc = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.21, 0.2, 8), MAT.silverMetal);
+  asc.position.y = 0.18;
+  root.add(asc);
+  for (let k = 0; k < 4; k++) {
+    const a = (k * Math.PI) / 2 + Math.PI / 4;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6), MAT.silverMetal);
+    leg.position.set(Math.cos(a) * 0.31, -0.17, Math.sin(a) * 0.31);
+    leg.rotation.z = Math.cos(a) * 0.45;
+    leg.rotation.x = -Math.sin(a) * 0.45;
+    root.add(leg);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.016, 10), MAT.titanium);
+    pad.position.set(Math.cos(a) * 0.38, -0.3, Math.sin(a) * 0.38);
+    root.add(pad);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.055, 0.11, 0.2);
+  eng.position.y = -0.16;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
 }
 
 // ==================== 2. RELAY SATELLITE (QUEQIAO / QUEQIAO-2) ====================
@@ -456,8 +560,20 @@ function buildOrbiterModel() {
 }
 
 // ==================== PUBLIC FACTORY ====================
-export function createSpacecraftAssembly(mission) {
+export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
+  if (branchId === "lm_ops") {
+    return buildApolloLMModel();
+  }
+  if (branchId === "pfs1" || branchId === "pfs2" || branchId === "icube_q") {
+    return buildSubsatelliteModel();
+  }
+  if (branchId === "lander_ascender") {
+    return buildCE6LanderAscenderModel();
+  }
+  if (branchId === "service_module_ext" || branchId === "dro_b_resonant") {
+    return buildOrbiterModel();
+  }
   if (mission?.category === "apollo_lunar" || id.startsWith("APOLLO")) {
     return buildApolloModel(id !== "APOLLO_08");
   }

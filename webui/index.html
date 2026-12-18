@@ -150,7 +150,7 @@
             <button id="btn-play" class="play-btn" title="播放 / 暂停">▶</button>
             <div class="scrubber-wrap">
               <div id="timeline-markers" class="timeline-markers"></div>
-              <input id="time-scrubber" type="range" min="0" max="1000" value="0" step="1" />
+              <input id="time-scrubber" type="range" min="0" max="10000" value="0" step="1" />
               <div class="scrubber-meta">
                 <span id="pb-start" class="mono">—</span>
                 <span id="pb-met" class="mono accent">MET 0.00 d</span>
@@ -159,12 +159,25 @@
             </div>
             <div class="speed-wrap">
               <label for="speed-select">倍速</label>
-              <select id="speed-select">
-                <option value="0.25">0.25×</option>
-                <option value="0.5">0.5×</option>
-                <option value="1" selected>1×</option>
-                <option value="2.5">2.5×</option>
-                <option value="6">6×</option>
+              <select id="speed-select" title="物理时间等速播放基准：1× = 1 天/秒">
+                <option value="0.000011574074">实时 (1s/s)</option>
+                <option value="0.0001">0.0001× (8.6s/s)</option>
+                <option value="0.0005">0.0005× (43s/s)</option>
+                <option value="0.001">0.001× (1.4m/s)</option>
+                <option value="0.005">0.005× (7.2m/s)</option>
+                <option value="0.01">0.01× (14m/s)</option>
+                <option value="0.05">0.05× (1.2h/s)</option>
+                <option value="0.1">0.1× (2.4h/s)</option>
+                <option value="0.25">0.25× (6h/s)</option>
+                <option value="0.5">0.5× (12h/s)</option>
+                <option value="1" selected>1× (1d/s)</option>
+                <option value="2">2× (2d/s)</option>
+                <option value="5">5× (5d/s)</option>
+                <option value="10">10× (10d/s)</option>
+                <option value="25">25× (25d/s)</option>
+                <option value="50">50× (50d/s)</option>
+                <option value="100">100× (100d/s)</option>
+                <option value="200">200× (200d/s)</option>
               </select>
             </div>
           </div>

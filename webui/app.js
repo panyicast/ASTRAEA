@@ -30,8 +30,8 @@ const state = {
   showAtmosphere: true,
   showPhasePanel: true,
   playing: true,
-  speed: 1.0,
-  progress: 0.0, // [0, 1] along trajectory samples
+  speed: 1.0, // physical mission days per wall-clock second (1x = 1 d/s)
+  progress: 0.0, // [0, 1] normalized physical mission elapsed time
   hiddenPhases: new Set(),
   trackSpacecraft: false,
 };
@@ -269,6 +269,8 @@ const scGroup = new THREE.Group();
 const scModelSlot = new THREE.Group();
 scGroup.add(scModelSlot);
 let activePlume = null;
+let activeParts = null;
+let activeCraftLabel = null;
 const _upVec = new THREE.Vector3(0, 1, 0);
 const _dirVec = new THREE.Vector3();
 const _sunDirThree = new THREE.Vector3(1, 0, 0);
@@ -282,26 +284,188 @@ const scRing = new THREE.Mesh(
 scGroup.add(scRing);
 scene.add(scGroup);
 
+const companionGroup = new THREE.Group();
+scene.add(companionGroup);
+let companionCrafts = [];
+
 function disposeObjectTree(root) {
   while (root.children.length > 0) {
     const child = root.children.pop();
     child.traverse((node) => {
       if (node.geometry) node.geometry.dispose();
       if (node.material) {
-        if (Array.isArray(node.material)) node.material.forEach((m) => m.dispose());
-        else node.material.dispose();
+        const mats = Array.isArray(node.material) ? node.material : [node.material];
+        mats.forEach((mat) => {
+          if (mat.userData?.ownMap && mat.map) mat.map.dispose();
+          mat.dispose();
+        });
       }
     });
   }
 }
 
-function rebuildSpacecraftForMission(mission) {
+function getBranchDisplayName(mission, branch) {
+  const bid = branch?.branch_id || "primary";
+  if (bid === "primary") {
+    if (branch?.name_cn && branch.name_cn !== "primary") return branch.name_cn;
+    return mission?.category === "apollo_lunar" ? "指令服务舱 (CSM)" : "主航天器";
+  }
+  const map = {
+    lm_ops: "登月舱 (LM)",
+    pfs1: "子卫星 PFS-1",
+    pfs2: "子卫星 PFS-2",
+    icube_q: "ICUBE-Q 立方星",
+    lander_ascender: "着陆器+上升器",
+    dro_b_resonant: "DRO-B 共振星",
+    service_module_ext: "服务舱拓展",
+  };
+  if (map[bid]) return map[bid];
+  return branch?.name_cn || branch?.name_en || bid;
+}
+
+function getBranchShortTag(mission, branch) {
+  const bid = branch?.branch_id || "primary";
+  if (bid === "primary") {
+    if (mission?.category === "apollo_lunar") return "CSM";
+    if (mission?.mission_id === "08_DRO_AB") return "DRO-A";
+    if (mission?.mission_id === "04_CE5T1") return "返回器";
+    if (mission?.mission_id === "10_CE6") return "轨返组合体";
+    return "主星";
+  }
+  const map = {
+    lm_ops: "LM",
+    pfs1: "PFS-1",
+    pfs2: "PFS-2",
+    icube_q: "ICUBE-Q",
+    lander_ascender: "着陆上升器",
+    dro_b_resonant: "DRO-B",
+    service_module_ext: "服务舱",
+  };
+  return map[bid] || bid.toUpperCase();
+}
+
+function createCraftTagSprite(text, colorHex = "#38bdf8") {
+  const canvas = document.createElement("canvas");
+  canvas.width = 224;
+  canvas.height = 56;
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const padX = 10;
+  const padY = 8;
+  const w = canvas.width - padX * 2;
+  const h = canvas.height - padY * 2;
+  const r = h / 2;
+
+  ctx.beginPath();
+  ctx.moveTo(padX + r, padY);
+  ctx.arcTo(padX + w, padY, padX + w, padY + h, r);
+  ctx.arcTo(padX + w, padY + h, padX, padY + h, r);
+  ctx.arcTo(padX, padY + h, padX, padY, r);
+  ctx.arcTo(padX, padY, padX + w, padY, r);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(5, 8, 17, 0.82)";
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = colorHex;
+  ctx.stroke();
+
+  ctx.font = "600 22px Consolas, 'Courier New', sans-serif";
+  ctx.fillStyle = "#f8fafc";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  mat.userData.ownMap = true;
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(2.1, 0.525, 1);
+  sprite.renderOrder = 50;
+  return sprite;
+}
+
+function rebuildSpacecraftForMission(mission, activeBranch) {
   disposeObjectTree(scModelSlot);
+  if (activeCraftLabel) {
+    scGroup.remove(activeCraftLabel);
+    if (activeCraftLabel.material?.userData?.ownMap && activeCraftLabel.material.map) {
+      activeCraftLabel.material.map.dispose();
+    }
+    activeCraftLabel.material?.dispose();
+    activeCraftLabel = null;
+  }
   activePlume = null;
+  activeParts = null;
   if (!mission) return;
-  const { model, plume } = createSpacecraftAssembly(mission);
+
+  const branchId = activeBranch?.branch_id || "primary";
+  const { model, plume, parts } = createSpacecraftAssembly(mission, branchId);
   scModelSlot.add(model);
   activePlume = plume || null;
+  activeParts = parts || null;
+
+  if (Array.isArray(mission.branches) && mission.branches.length > 1) {
+    const tag = getBranchShortTag(mission, activeBranch);
+    activeCraftLabel = createCraftTagSprite(tag, activeBranch?.color || "#38bdf8");
+    activeCraftLabel.position.set(0, 1.35, 0);
+    scGroup.add(activeCraftLabel);
+  }
+}
+
+function rebuildCompanionCrafts(mission, activeBranch) {
+  disposeObjectTree(companionGroup);
+  companionCrafts = [];
+  if (!mission || !Array.isArray(mission.branches) || mission.branches.length <= 1) return;
+
+  for (const b of mission.branches) {
+    if (b.branch_id === activeBranch.branch_id) continue;
+    const bTraj = b.is_primary ? mission.trajectory : b.trajectory;
+    if (!bTraj || !bTraj.jd || bTraj.jd.length < 2) continue;
+
+    const group = new THREE.Group();
+    const modelSlot = new THREE.Group();
+    group.add(modelSlot);
+
+    const { model, plume, parts } = createSpacecraftAssembly(mission, b.branch_id);
+    modelSlot.add(model);
+
+    const colorHex = b.color || "#f472b6";
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 1.04, 36),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(colorHex), side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+    );
+    group.add(ring);
+
+    const labelSprite = createCraftTagSprite(getBranchShortTag(mission, b), colorHex);
+    labelSprite.position.set(0, 1.35, 0);
+    group.add(labelSprite);
+
+    group.visible = false;
+    companionGroup.add(group);
+
+    companionCrafts.push({
+      branch: b,
+      branchId: b.branch_id,
+      traj: bTraj,
+      phases: b.is_primary ? mission.phases : (b.phases || mission.phases),
+      jdStart: bTraj.jd[0],
+      jdEnd: bTraj.jd[bTraj.jd.length - 1],
+      group,
+      modelSlot,
+      ring,
+      labelSprite,
+      plume: plume || null,
+      parts: parts || null,
+      isSubsat: b.branch_id === "pfs1" || b.branch_id === "pfs2" || b.branch_id === "icube_q",
+    });
+  }
 }
 
 // Dynamic Groups for Orbit Segments, Moon Path, Burn Markers & L-Points
@@ -397,9 +561,9 @@ function rebuildOrbitScene() {
   clearGroup(auxGroup);
   phaseLineMap.clear();
   burnMeshes = [];
-  rebuildSpacecraftForMission(m);
-
   const activeBranch = getActiveBranchData();
+  rebuildSpacecraftForMission(m, activeBranch);
+  rebuildCompanionCrafts(m, activeBranch);
   const traj = activeBranch.trajectory;
   const n = traj.jd.length;
 
@@ -444,7 +608,7 @@ function rebuildOrbitScene() {
       const bMat = new THREE.LineBasicMaterial({
         color: new THREE.Color(b.color || "#94a3b8"),
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.58,
       });
       auxGroup.add(new THREE.Line(bGeom, bMat));
     });
@@ -540,6 +704,16 @@ function updateViewDependentScales() {
   scRing.lookAt(camera.position);
   scRing.material.opacity = Math.max(0, Math.min(0.55, (camDist - 0.7) / 2.2));
 
+  for (const c of companionCrafts) {
+    if (!c.group.visible) continue;
+    const cDist = camera.position.distanceTo(c.group.position);
+    const mult = c.isSubsat ? 0.72 : 1.0;
+    const cScale = Math.max(0.014, Math.min(1.25, cDist * 0.022 * mult));
+    c.group.scale.setScalar(cScale);
+    c.ring.lookAt(camera.position);
+    c.ring.material.opacity = Math.max(0, Math.min(0.65, (cDist - 0.5) / 2.0));
+  }
+
   // Burn markers: constant ~4.5px screen-space radius so they stay crisp & never swallow the Moon
   for (const bm of burnMeshes) {
     const bd = camera.position.distanceTo(bm.position);
@@ -548,26 +722,144 @@ function updateViewDependentScales() {
   }
 }
 
+const branchTimeCache = new WeakMap();
+
+function getBranchTimeInfo(traj) {
+  if (!traj || !traj.jd || traj.jd.length === 0) {
+    return { cumJd: [0], totalDays: 1 };
+  }
+  let cached = branchTimeCache.get(traj);
+  if (cached) return cached;
+  const n = traj.jd.length;
+  const cumJd = new Float64Array(n);
+  cumJd[0] = traj.jd[0];
+  for (let i = 1; i < n; i++) {
+    cumJd[i] = Math.max(cumJd[i - 1], traj.jd[i]);
+  }
+  const totalDays = Math.max(1e-9, cumJd[n - 1] - cumJd[0]);
+  cached = { cumJd, totalDays };
+  branchTimeCache.set(traj, cached);
+  return cached;
+}
+
+function jdToSample(traj, targetJd) {
+  const n = traj.jd.length;
+  if (n <= 1) return { i0: 0, i1: 0, t: 0 };
+  const { cumJd } = getBranchTimeInfo(traj);
+  if (targetJd <= cumJd[0]) return { i0: 0, i1: 1, t: 0 };
+  if (targetJd >= cumJd[n - 1]) return { i0: n - 1, i1: n - 1, t: 0 };
+  let lo = 0;
+  let hi = n - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cumJd[mid] <= targetJd) lo = mid;
+    else hi = mid;
+  }
+  const span = cumJd[hi] - cumJd[lo];
+  const t = span > 1e-12 ? (targetJd - cumJd[lo]) / span : 0;
+  return { i0: lo, i1: hi, t: Math.max(0, Math.min(1, t)) };
+}
+
+function progressToSample(traj, progress) {
+  const n = traj.jd.length;
+  if (n <= 1) return { i0: 0, i1: 0, t: 0 };
+  const { cumJd, totalDays } = getBranchTimeInfo(traj);
+  const p = Math.max(0, Math.min(1, progress));
+  return jdToSample(traj, cumJd[0] + p * totalDays);
+}
+
+function indexToProgress(traj, idx) {
+  const n = traj.jd.length;
+  if (n <= 1) return 0;
+  const { cumJd, totalDays } = getBranchTimeInfo(traj);
+  const clampedIdx = Math.max(0, Math.min(n - 1, idx));
+  return Math.max(0, Math.min(1, (cumJd[clampedIdx] - cumJd[0]) / totalDays));
+}
+
+function jdToProgress(traj, jd) {
+  const n = traj.jd.length;
+  if (n <= 1) return 0;
+  const { cumJd, totalDays } = getBranchTimeInfo(traj);
+  return Math.max(0, Math.min(1, (jd - cumJd[0]) / totalDays));
+}
+
+function formatInterpolatedUtc(baseUtcStr, deltaDays) {
+  const ms = Date.parse(baseUtcStr);
+  if (!Number.isFinite(ms)) return baseUtcStr.replace("T", " ").slice(0, 19) + "Z";
+  return new Date(ms + deltaDays * 86400000).toISOString().replace("T", " ").slice(0, 19) + "Z";
+}
+
+function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i1, t, jd) {
+  const n = traj.jd.length;
+  const p0 = getPointPos(traj, i0, state.frame);
+  const p1 = getPointPos(traj, i1, state.frame);
+  const posKm = [
+    p0[0] + (p1[0] - p0[0]) * t,
+    p0[1] + (p1[1] - p0[1]) * t,
+    p0[2] + (p1[2] - p0[2]) * t,
+  ];
+  const worldPos = astroToThree(posKm);
+  craftState.group.position.copy(worldPos);
+
+  const pIdx = traj.phase_idx[i0];
+  const ph = (phases || mission.phases)[pIdx] || { name_cn: "—", color: "#94a3b8", phase: "" };
+  const ve = traj.v_eme2000[i0];
+  const vl = traj.v_lci[i0];
+
+  if (state.frame === "LCI") {
+    _dirVec.copy(astroToThree(vl));
+  } else if (state.frame === "SYNODIC" || state.frame === "SE_SYNODIC") {
+    const j0 = Math.max(0, i0 - 1);
+    const j1 = Math.min(n - 1, i0 + 1);
+    _dirVec.copy(astroToThree(getPointPos(traj, j1, state.frame))).sub(astroToThree(getPointPos(traj, j0, state.frame)));
+  } else {
+    _dirVec.copy(astroToThree(ve));
+  }
+
+  const phKey = (ph.phase || ph.name_cn || "").toLowerCase();
+  const isRetroBurn = /loi|descent|brake|deorbit|制动|捕获|降落|离轨/.test(phKey);
+  const isBurn = /tli|loi|tei|hoi|pc2|tcm|rescue|descent|ascent|doi|lor_circ|deorbit|burn|机动|制动|加速|捕获|变轨|起飞|降轨/.test(phKey);
+
+  if (_dirVec.lengthSq() > 1e-12) {
+    _dirVec.normalize();
+    if (isRetroBurn) _dirVec.negate();
+    craftState.modelSlot.quaternion.setFromUnitVectors(_upVec, _dirVec);
+  }
+
+  // Dynamic Apollo 3-module -> 2-module separation & LM descent-stage staging
+  const parts = craftState.parts;
+  if (parts) {
+    if (branchId === "primary" && parts.lmGroup) {
+      const lmBranch = mission.branches?.find((b) => b.branch_id === "lm_ops" && b.trajectory);
+      const separated = lmBranch ? jd >= lmBranch.trajectory.jd[0] : false;
+      parts.lmGroup.visible = !separated;
+      if (parts.probeGroup) parts.probeGroup.visible = separated;
+    }
+    if (branchId === "lm_ops" && parts.descentGroup) {
+      const ascentOnly = /ascent|lor|asc_deorbit|impact|交会|上升|撞月/.test(phKey);
+      parts.descentGroup.visible = !ascentOnly;
+      if (parts.descentPlume) parts.descentPlume.visible = isBurn && !ascentOnly;
+      if (parts.ascentPlume) parts.ascentPlume.visible = isBurn && ascentOnly;
+      craftState.plume = ascentOnly ? parts.ascentPlume : parts.descentPlume;
+    }
+  }
+
+  if (craftState.plume) craftState.plume.visible = isBurn;
+  return { worldPos, pIdx, ph, ve, vl };
+}
+
 function updateAtProgress() {
   const m = state.missionData;
   if (!m) return;
   const activeBranch = getActiveBranchData();
   const traj = activeBranch.trajectory;
-  const n = traj.jd.length;
-  const fIdx = Math.max(0, Math.min(n - 1, state.progress * (n - 1)));
-  const i0 = Math.floor(fIdx);
-  const i1 = Math.min(n - 1, i0 + 1);
-  const t = fIdx - i0;
+  const { i0, i1, t } = progressToSample(traj, state.progress);
 
   const lerp3 = (a, b) => [
     a[0] + (b[0] - a[0]) * t,
     a[1] + (b[1] - a[1]) * t,
     a[2] + (b[2] - a[2]) * t,
   ];
-
-  const scPosKm = lerp3(getPointPos(traj, i0, state.frame), getPointPos(traj, i1, state.frame));
-  const scPos = astroToThree(scPosKm);
-  scGroup.position.copy(scPos);
 
   const em0 = getEarthMoonPos(traj, i0, state.frame);
   const em1 = getEarthMoonPos(traj, i1, state.frame);
@@ -600,6 +892,26 @@ function updateAtProgress() {
   _moonMat4.set(...astroMat3ToThreeElements(rMoonToFrame));
   moonGroup.quaternion.setFromRotationMatrix(_moonMat4);
 
+  const activeState = {
+    group: scGroup,
+    modelSlot: scModelSlot,
+    plume: activePlume,
+    parts: activeParts,
+  };
+  const { worldPos: scPos, pIdx, ph, ve, vl } = applyCraftKinematics(
+    activeState, m, activeBranch.branch_id, traj, activeBranch.phases || m.phases, i0, i1, t, jd
+  );
+  activePlume = activeState.plume;
+
+  // Simultaneously update all companion spacecraft flying on separate orbits
+  for (const c of companionCrafts) {
+    const inFlight = jd >= c.jdStart && jd <= c.jdEnd;
+    c.group.visible = inFlight;
+    if (!inFlight) continue;
+    const { i0: ci0, i1: ci1, t: ct } = jdToSample(c.traj, jd);
+    applyCraftKinematics(c, m, c.branchId, c.traj, c.phases, ci0, ci1, ct, jd);
+  }
+
   updateViewDependentScales();
 
   if (state.trackSpacecraft) {
@@ -607,47 +919,24 @@ function updateAtProgress() {
   }
 
   // Update Live Telemetry HUD
-  const pIdx = traj.phase_idx[i0];
-  const ph = (activeBranch.phases || m.phases)[pIdx] || { name_cn: "—", color: "#94a3b8", phase: "" };
   const rEarth = traj.r_earth_km[i0] + (traj.r_earth_km[i1] - traj.r_earth_km[i0]) * t;
   const rMoon = traj.r_moon_km[i0] + (traj.r_moon_km[i1] - traj.r_moon_km[i0]) * t;
   const mass = traj.mass_kg[i0] + (traj.mass_kg[i1] - traj.mass_kg[i0]) * t;
-  const ve = traj.v_eme2000[i0];
-  const vl = traj.v_lci[i0];
-
-  // Orient spacecraft longitudinal (+Y) axis along velocity vector (retrograde on braking burns)
-  if (state.frame === "LCI") {
-    _dirVec.copy(astroToThree(vl));
-  } else if (state.frame === "SYNODIC" || state.frame === "SE_SYNODIC") {
-    const j0 = Math.max(0, i0 - 1);
-    const j1 = Math.min(n - 1, i0 + 1);
-    _dirVec.copy(astroToThree(getPointPos(traj, j1, state.frame))).sub(astroToThree(getPointPos(traj, j0, state.frame)));
-  } else {
-    _dirVec.copy(astroToThree(ve));
-  }
-  const phKey = (ph.phase || ph.name_cn || "").toLowerCase();
-  const isRetroBurn = /loi|descent|brake|制动|捕获|降落/.test(phKey);
-  const isBurn = /tli|loi|tei|hoi|pc2|tcm|rescue|descent|burn|机动|制动|加速|捕获|变轨/.test(phKey);
-  if (_dirVec.lengthSq() > 1e-12) {
-    _dirVec.normalize();
-    if (isRetroBurn) _dirVec.negate();
-    scModelSlot.quaternion.setFromUnitVectors(_upVec, _dirVec);
-  }
-  if (activePlume) activePlume.visible = isBurn;
   const vEci = Math.hypot(ve[0], ve[1], ve[2]);
   const vLci = Math.hypot(vl[0], vl[1], vl[2]);
-  const metDays = traj.jd[i0] - traj.jd[0];
+  const metDays = jd - traj.jd[0];
+  const metDigits = state.speed < 0.1 ? 3 : 2;
 
-  document.getElementById("t-utc").textContent = traj.utc[i0].replace("T", " ").slice(0, 19) + "Z";
+  document.getElementById("t-utc").textContent = formatInterpolatedUtc(traj.utc[i0], jd - traj.jd[i0]);
   document.getElementById("t-phase").innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${ph.name_cn}`;
   document.getElementById("t-rearth").textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
   document.getElementById("t-rmoon").textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
   document.getElementById("t-vel").textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
   document.getElementById("t-mass").textContent = `${mass.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg`;
-  document.getElementById("pb-met").textContent = `MET +${metDays.toFixed(2)} d (${(state.progress * 100).toFixed(1)}%)`;
+  document.getElementById("pb-met").textContent = `MET +${metDays.toFixed(metDigits)} d (${(state.progress * 100).toFixed(1)}%)`;
 
   const scrubber = document.getElementById("time-scrubber");
-  scrubber.value = String(Math.round(state.progress * 1000));
+  scrubber.value = String(Math.round(state.progress * 10000));
 
   // Highlight active phase in legend & nearby timeline marker
   document.querySelectorAll(".phase-item").forEach((el) => {
@@ -663,28 +952,23 @@ function renderTimelineMarkers() {
   const host = document.getElementById("timeline-markers");
   const m = state.missionData;
   if (!host || !m) return;
-  const traj = m.trajectory;
+  const activeBranch = getActiveBranchData();
+  const traj = activeBranch.trajectory;
   const n = traj.jd.length;
   if (n < 2) {
     host.innerHTML = "";
     return;
   }
 
+  document.getElementById("pb-start").textContent = traj.utc[0].slice(0, 10);
+  document.getElementById("pb-end").textContent = traj.utc[n - 1].slice(0, 10);
+
   const events = [];
   // 1. All finite-burn maneuvers
-  (m.maneuvers || []).forEach((b) => {
-    let bestIdx = 0;
-    let bestDiff = Infinity;
-    for (let i = 0; i < n; i++) {
-      const diff = Math.abs(traj.jd[i] - b.jd);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        bestIdx = i;
-      }
-    }
+  (activeBranch.maneuvers || []).forEach((b) => {
     const shortName = (b.name || "Burn").split(/[\s(（]/)[0].slice(0, 10);
     events.push({
-      progress: bestIdx / (n - 1),
+      progress: jdToProgress(traj, b.jd),
       label: shortName,
       title: `🔥 ${b.name}\n${(b.ignition_utc || "").replace("T", " ").slice(0, 19)}Z\nΔv: ${b.dv_mag_ms} m/s · 时长: ${b.burn_duration_s} s · 耗油: ${b.propellant_used_kg} kg`,
       kind: "burn",
@@ -693,12 +977,13 @@ function renderTimelineMarkers() {
 
   // 2. Major phase transitions not already covered by a close burn marker
   const pArr = traj.phase_idx;
+  const phases = activeBranch.phases || m.phases;
   for (let i = 1; i < n; i++) {
     if (pArr[i] !== pArr[i - 1]) {
-      const prog = i / (n - 1);
+      const prog = indexToProgress(traj, i);
       const nearBurn = events.some((ev) => Math.abs(ev.progress - prog) < 0.018);
       if (!nearBurn) {
-        const ph = m.phases[pArr[i]];
+        const ph = phases[pArr[i]];
         if (ph) {
           const shortPh = (ph.name_cn || ph.phase || "").slice(0, 6);
           events.push({
@@ -710,6 +995,22 @@ function renderTimelineMarkers() {
         }
       }
     }
+  }
+
+  // 3. Companion spacecraft separation markers when viewing primary branch
+  if (activeBranch.branch_id === "primary" && Array.isArray(m.branches) && m.branches.length > 1) {
+    m.branches.forEach((b) => {
+      if (b.is_primary || !b.trajectory || !b.trajectory.jd || b.trajectory.jd.length < 2) return;
+      const splitJd = b.trajectory.jd[0];
+      const prog = jdToProgress(traj, splitJd);
+      const bName = getBranchDisplayName(m, b);
+      events.push({
+        progress: prog,
+        label: `分离:${getBranchShortTag(m, b)}`,
+        title: `▸ 分离事件：${bName}\n${(b.trajectory.utc[0] || "").replace("T", " ").slice(0, 19)}Z`,
+        kind: "phase",
+      });
+    });
   }
 
   events.sort((a, b) => a.progress - b.progress);
@@ -853,7 +1154,7 @@ function renderBranchSwitcher() {
   sw.innerHTML = m.branches
     .map(
       (b) =>
-        `<button class="seg-btn ${b.branch_id === state.activeBranchId ? "active" : ""}" data-branch="${b.branch_id}">${b.name_cn}</button>`
+        `<button class="seg-btn ${b.branch_id === state.activeBranchId ? "active" : ""}" data-branch="${b.branch_id}">${getBranchDisplayName(m, b)}</button>`
     )
     .join("");
   sw.querySelectorAll(".seg-btn").forEach((btn) => {
@@ -902,10 +1203,12 @@ function renderPhaseLegend() {
   el.querySelectorAll(".phase-item").forEach((row) => {
     row.addEventListener("click", () => {
       const idx = Number(row.dataset.phaseIdx);
-      const pArr = m.trajectory.phase_idx;
-      const firstI = pArr.indexOf(idx);
+      const activeBranch = getActiveBranchData();
+      const traj = activeBranch && activeBranch.trajectory;
+      if (!traj) return;
+      const firstI = traj.phase_idx.indexOf(idx);
       if (firstI >= 0) {
-        state.progress = firstI / Math.max(1, pArr.length - 1);
+        state.progress = indexToProgress(traj, firstI);
         updateAtProgress();
       }
     });
@@ -1333,12 +1636,13 @@ playBtn.addEventListener("click", () => {
 });
 
 document.getElementById("time-scrubber").addEventListener("input", (e) => {
-  state.progress = Number(e.target.value) / 1000;
+  state.progress = Number(e.target.value) / 10000;
   updateAtProgress();
 });
 
 document.getElementById("speed-select").addEventListener("change", (e) => {
   state.speed = Number(e.target.value);
+  updateAtProgress();
 });
 
 // ==================== ANIMATION LOOP ====================
@@ -1357,15 +1661,27 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
-  // Active engine plume flicker
+  // Active engine plume flicker (primary + companion crafts)
+  const flickerScale = 0.88 + Math.sin(now * 0.045) * 0.18 + Math.cos(now * 0.11) * 0.08;
   if (activePlume && activePlume.visible) {
-    activePlume.scale.y = 0.88 + Math.sin(now * 0.045) * 0.18 + Math.cos(now * 0.11) * 0.08;
+    activePlume.scale.y = flickerScale;
+  }
+  for (const c of companionCrafts) {
+    if (c.group.visible && c.plume && c.plume.visible) {
+      c.plume.scale.y = flickerScale;
+    }
   }
 
   if (state.playing && state.missionData && state.activeView === "3d") {
-    state.progress += dt * 0.045 * state.speed;
-    if (state.progress > 1.0) state.progress = 0.0;
-    updateAtProgress();
+    const activeBranch = getActiveBranchData();
+    const traj = activeBranch && activeBranch.trajectory;
+    if (traj && traj.jd && traj.jd.length >= 2) {
+      const { totalDays } = getBranchTimeInfo(traj);
+      // 1x = 1 day of physical mission time per wall-clock second
+      state.progress += (dt * state.speed) / totalDays;
+      if (state.progress >= 1.0) state.progress %= 1.0;
+      updateAtProgress();
+    }
   }
 
   controls.update();
