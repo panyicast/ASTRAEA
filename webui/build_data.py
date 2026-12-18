@@ -35,6 +35,203 @@ WEBUI_DIR = ROOT / "webui"
 DATA_OUT = WEBUI_DIR / "data"
 MISSIONS_OUT = DATA_OUT / "missions"
 TEX_OUT = WEBUI_DIR / "assets" / "textures"
+SPACECRAFT_OUT = WEBUI_DIR / "assets" / "spacecraft"
+
+# Authoritative spacecraft images for the Mission Data Dossier page
+SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
+    "01_CE1": {
+        "file": "01_CE1.jpg",
+        "tag_cn": "1:1 模型",
+        "caption_cn": "嫦娥一号卫星 1:1 工程展示模型（北京航天城）",
+        "caption_en": "Chang'e-1 Spacecraft 1:1 Mockup (BASM)",
+        "credit": "Wikimedia Commons · CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-1_mockup_at_BASM.jpg",
+    },
+    "02_CE2": {
+        "file": "02_CE2.jpg",
+        "tag_cn": "1:1 模型",
+        "caption_cn": "嫦娥二号探测器 1:1 工程展示模型（东方红二号平台）",
+        "caption_en": "Chang'e-2 Spacecraft 1:1 Mockup",
+        "credit": "Wikimedia Commons · CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-2_mockup_at_BASM.jpg",
+    },
+    "03_CE3": {
+        "file": "03_CE3.jpg",
+        "tag_cn": "月面实拍",
+        "caption_cn": "玉兔号月球车在虹湾月面行驶实拍（嫦娥三号着陆器拍摄）",
+        "caption_en": "Yutu Lunar Rover on Sinus Iridum (Imaged by Chang'e-3 Lander)",
+        "credit": "CNSA / Wikimedia Commons · CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg",
+    },
+    "04_CE5T1": {
+        "file": "04_CE5T1.jpg",
+        "tag_cn": "构型渲染",
+        "caption_cn": "嫦娥五号 T1 服务舱（DFH-3A）与“小飞”再入返回试验器构型",
+        "caption_en": "Chang'e-5T1 Service Module & Xiaofei Return Capsule Render",
+        "credit": "Deep-Space HPOP Technical Render",
+        "source_url": "",
+    },
+    "05_Queqiao": {
+        "file": "05_Queqiao.jpg",
+        "tag_cn": "在轨实拍",
+        "caption_cn": "鹊桥号中继星轨返分离监视相机实拍（金色隔热层与展开前构型）",
+        "caption_en": "Queqiao Relay Satellite Post-Separation Flight Imagery",
+        "credit": "CNSA / Wikimedia Commons · CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Separation_of_Queqiao.jpg",
+    },
+    "06_CE4": {
+        "file": "06_CE4.jpg",
+        "tag_cn": "月背实拍",
+        "caption_cn": "玉兔二号巡视器驶离嫦娥四号着陆器实拍（冯·卡门撞击坑）",
+        "caption_en": "Yutu-2 Rover Leaving Chang'e-4 Lander in Von Kármán Crater",
+        "credit": "CNSA / CLEP · CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yutu-2_leaving_Chang_e-4-iau1901a.jpg",
+    },
+    "07_CE5": {
+        "file": "07_CE5.jpg",
+        "tag_cn": "1:1 模型",
+        "caption_cn": "嫦娥五号四器组合体 1:1 全尺寸模型（轨/返/着/上串联构型）",
+        "caption_en": "Chang'e-5 Four-Module Stack 1:1 Mockup (Zhuhai Airshow)",
+        "credit": "Wikimedia Commons · CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-5_mockup_at_ZHAL_01.jpg",
+    },
+    "08_DRO_AB": {
+        "file": "08_DRO_AB.jpg",
+        "tag_cn": "构型渲染",
+        "caption_cn": "中科院 DRO-A / DRO-B 远距离逆行轨道双星编队构型",
+        "caption_en": "CAS DRO-A & DRO-B Twin Spacecraft Formation Render",
+        "credit": "Deep-Space HPOP Technical Render",
+        "source_url": "",
+    },
+    "09_Queqiao2": {
+        "file": "09_Queqiao2.png",
+        "tag_cn": "1:1 模型",
+        "caption_cn": "鹊桥二号中继星模型（4.2 米镀金钼丝网状抛物面天线）",
+        "caption_en": "Queqiao-2 Relay Satellite Model (4.2 m Mesh Parabolic Antenna)",
+        "credit": "Wikimedia Commons · CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Queqiao_2_relay_satellite_model.png",
+    },
+    "10_CE6": {
+        "file": "10_CE6.jpg",
+        "tag_cn": "工程模型",
+        "caption_cn": "嫦娥六号月球背面采样返回四器组合体模型（IAC 2024 展陈）",
+        "caption_en": "Chang'e-6 Lunar Far-Side Sample Return Stack Model (IAC 2024)",
+        "credit": "Wikimedia Commons · CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e_6_mockup_at_IAC_2024_02.jpg",
+    },
+    "APOLLO_08": {
+        "file": "APOLLO_08.jpg",
+        "tag_cn": "NASA 档案",
+        "caption_cn": "阿波罗8号指令/服务舱 (CSM-103) 与 S-IVB 第三级轨道构型 (S68-51304)",
+        "caption_en": "Apollo 8 CSM-103 & S-IVB Configuration Artwork (S68-51304)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/S68-51304",
+    },
+    "APOLLO_10": {
+        "file": "APOLLO_10.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗10号登月舱“史努比”(LM-4 Snoopy) 环月分离实拍 (AS10-34-5112)",
+        "caption_en": "Apollo 10 Lunar Module \"Snoopy\" in Lunar Orbit (AS10-34-5112)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as10-34-5112",
+    },
+    "APOLLO_11": {
+        "file": "APOLLO_11.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗11号登月舱“鹰号”(LM-5 Eagle) 月面起飞与地出实拍 (AS11-44-6642)",
+        "caption_en": "Apollo 11 LM \"Eagle\" Ascent Stage & Earthrise (AS11-44-6642)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as11-44-6642",
+    },
+    "APOLLO_12": {
+        "file": "APOLLO_12.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗12号登月舱“无畏号”(LM-6 Intrepid) 环月飞行实拍 (AS12-51-7507)",
+        "caption_en": "Apollo 12 LM \"Intrepid\" in Lunar Orbit (AS12-51-7507)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as12-51-7507",
+    },
+    "APOLLO_13": {
+        "file": "APOLLO_13.jpg",
+        "tag_cn": "在轨实拍",
+        "caption_cn": "阿波罗13号受损服务舱“奥德赛”(SM-109) 抛离后实拍（4 号面板炸裂）",
+        "caption_en": "Damaged Apollo 13 Service Module (SM-109) After Jettison",
+        "credit": "NASA / Wikimedia Commons · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as13-59-8500",
+    },
+    "APOLLO_14": {
+        "file": "APOLLO_14.jpg",
+        "tag_cn": "月面实拍",
+        "caption_cn": "阿波罗14号登月舱“心宿二”(LM-8 Antares) 弗拉·毛罗月面实拍 (AS14-66-9306)",
+        "caption_en": "Apollo 14 LM \"Antares\" at Fra Mauro Highlands (AS14-66-9306)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as14-66-9306",
+    },
+    "APOLLO_15": {
+        "file": "APOLLO_15.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗15号指令/服务舱“奋进号”(CSM-112) 环月实拍（含 SIM 科学舱）",
+        "caption_en": "Apollo 15 CSM \"Endeavour\" with SIM Bay in Lunar Orbit (AS15-88-11974)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as15-88-11974",
+    },
+    "APOLLO_16": {
+        "file": "APOLLO_16.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗16号指令/服务舱“卡斯珀号”(CSM-113) 环月对接视角实拍 (AS16-113-18282)",
+        "caption_en": "Apollo 16 CSM \"Casper\" in Lunar Orbit (AS16-113-18282)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as16-113-18282",
+    },
+    "APOLLO_17": {
+        "file": "APOLLO_17.jpg",
+        "tag_cn": "环月实拍",
+        "caption_cn": "阿波罗17号登月舱“挑战者号”(LM-12 Challenger) 环月实拍 (AS17-149-22857)",
+        "caption_en": "Apollo 17 LM \"Challenger\" in Lunar Orbit (AS17-149-22857)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/as17-149-22857",
+    },
+    "CAPSTONE": {
+        "file": "CAPSTONE.jpg",
+        "tag_cn": "官方概念图",
+        "caption_cn": "CAPSTONE 12U 深空立方星在 9:2 近直线晕轨道 (NRHO) 官方概念图",
+        "caption_en": "CAPSTONE 12U CubeSat in Near-Rectilinear Halo Orbit (ACD22-0003-003)",
+        "credit": "NASA Ames · Public Domain",
+        "source_url": "https://images.nasa.gov/details/ACD22-0003-003",
+    },
+    "ARTEMIS_1": {
+        "file": "ARTEMIS_1.jpg",
+        "tag_cn": "绕月实拍",
+        "caption_cn": "阿尔忒弥斯一号“猎户座”飞船与欧洲服务舱 (ESM-1) 绕月实拍",
+        "caption_en": "Artemis I Orion Spacecraft & ESM-1 with Crescent Moon (art001e000670)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://images.nasa.gov/details/art001e000670",
+    },
+    "ARTEMIS_2": {
+        "file": "ARTEMIS_2.jpg",
+        "tag_cn": "总装实拍",
+        "caption_cn": "阿尔忒弥斯二号“猎户座”飞船 (CM-003 Integrity / ESM-2) 太阳翼总装实拍",
+        "caption_en": "Artemis II Orion (CM-003 Integrity / ESM-2) Solar Array Wings Installed",
+        "credit": "NASA JSC · Public Domain",
+        "source_url": "https://images.nasa.gov/details/jsc2025e016293",
+    },
+    "LRO": {
+        "file": "LRO.jpg",
+        "tag_cn": "官方概念图",
+        "caption_cn": "月球勘测轨道器 (LRO) 环月极轨测绘官方概念图 (NASA PIA18163)",
+        "caption_en": "Lunar Reconnaissance Orbiter (LRO) Polar Mapping Concept (PIA18163)",
+        "credit": "NASA GSFC · Public Domain",
+        "source_url": "https://images.nasa.gov/details/PIA18163",
+    },
+    "LCROSS": {
+        "file": "LCROSS.jpg",
+        "tag_cn": "总装实拍",
+        "caption_cn": "LCROSS“牧羊犬”航天器（基于 ESPA 次级载荷适配器）总装实拍",
+        "caption_en": "LCROSS Shepherding Spacecraft (S-S/C) During Assembly",
+        "credit": "NASA Ames · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:LCROSS_-_Shepherding_Spacecraft.jpg",
+    },
+}
 
 # Reliable public NASA / Three.js planetary texture mirrors
 TEXTURE_SOURCES: dict[str, list[str]] = {
@@ -638,6 +835,24 @@ def download_textures() -> dict[str, bool]:
     return status
 
 
+def get_spacecraft_image_meta(mission_id: str) -> dict[str, str] | None:
+    """Return spacecraft image metadata if the local asset file exists in webui/assets/spacecraft/."""
+    info = SPACECRAFT_IMAGES.get(mission_id)
+    if not info:
+        return None
+    img_path = SPACECRAFT_OUT / info["file"]
+    if not img_path.exists():
+        return None
+    return {
+        "url": f"./assets/spacecraft/{info['file']}",
+        "tag_cn": info["tag_cn"],
+        "caption_cn": info["caption_cn"],
+        "caption_en": info["caption_en"],
+        "credit": info["credit"],
+        "source_url": info["source_url"],
+    }
+
+
 def parse_apollo_maneuvers_from_md(md_path: pathlib.Path) -> dict[str, list[dict[str, Any]]]:
     """Parse exact 7D finite-burn maneuver sequences from apollo_summary.md."""
     result: dict[str, list[dict[str, Any]]] = {}
@@ -739,16 +954,82 @@ def _densify_coarse_arcs(rows: list[dict[str, Any]], max_angle_deg: float = 4.5)
                     vm = (dh00 * rm0 + dh01 * rm1) / dt + dh10 * vm0 + dh11 * vm1
                     return rm, vm
 
-                # Forward 3-body RK4 across the interval
-                h = dt / n_sub
+                # Never run free-fall RK4 on lunar surface / stationary / landing phases
+                ph_lo = a["phase"].lower()
+                if any(w in ph_lo for w in ("surface", "sampling", "stay", "landed", "descent", "ascent")):
+                    out.append(b)
+                    continue
+
+                # Check local dynamical period to prevent RK4 instability on multi-orbit LLO steps
+                r_m_min = min(float(np.linalg.norm(rl0)), float(np.linalg.norm(rl1)))
+                r_e_min = min(float(np.linalg.norm(re0)), float(np.linalg.norm(re1)))
+                t_orb_m = 2.0 * math.pi * math.sqrt(max(r_m_min, 1737.4) ** 3 / GM_MOON)
+                t_orb_e = 2.0 * math.pi * math.sqrt(max(r_e_min, 6378.1) ** 3 / GM_EARTH)
+                t_local = t_orb_m if r_m_min < 66000.0 else t_orb_e
+
+                if r_m_min < 12000.0 and dt > 0.35 * t_local:
+                    # Multi-orbit aliased LLO step: interpolate cleanly along osculating lunar orbital plane
+                    # without unstable coarse RK4 (prevents 100,000 km radial spikes).
+                    r0_m = float(np.linalg.norm(rl0))
+                    r1_m = float(np.linalg.norm(rl1))
+                    h_vec = np.cross(rl0, vl0)
+                    h_norm = float(np.linalg.norm(h_vec))
+                    if h_norm > 1e-6 and r0_m > 1700.0 and r1_m > 1700.0:
+                        u_hat = rl0 / r0_m
+                        h_hat = h_vec / h_norm
+                        w_hat = np.cross(h_hat, u_hat)
+                        rl1_proj = rl1 - float(np.dot(rl1, h_hat)) * h_hat
+                        rp_n = float(np.linalg.norm(rl1_proj))
+                        if rp_n > 1e-6:
+                            cos_a = float(np.clip(np.dot(rl1_proj / rp_n, u_hat), -1.0, 1.0))
+                            sin_a = float(np.dot(rl1_proj / rp_n, w_hat))
+                            dth = math.atan2(sin_a, cos_a)
+                            n_arc = min(16, max(2, int(math.ceil(abs(math.degrees(dth)) / 10.0))))
+                            t0_dt = datetime.fromisoformat(a["utc"].replace("Z", ""))
+                            for k in range(1, n_arc):
+                                s = k / n_arc
+                                ang = s * dth
+                                rad = (1.0 - s) * r0_m + s * r1_m
+                                rlk = rad * (math.cos(ang) * u_hat + math.sin(ang) * w_hat)
+                                v_circ = math.sqrt(GM_MOON / max(rad, 1737.4))
+                                vlk = v_circ * (-math.sin(ang) * u_hat + math.cos(ang) * w_hat)
+                                rm_k, vm_k = _moon_rv(s)
+                                rk = rm_k + rlk
+                                vk = vm_k + vlk
+                                x_hat = rm_k / max(float(np.linalg.norm(rm_k)), 1e-9)
+                                h_m = np.cross(rm_k, vm_k)
+                                z_hat = h_m / max(float(np.linalg.norm(h_m)), 1e-9)
+                                y_hat = np.cross(z_hat, x_hat)
+                                rsk = [float(np.dot(rk, x_hat)), float(np.dot(rk, y_hat)), float(np.dot(rk, z_hat))]
+                                utc_k = (t0_dt + timedelta(seconds=s * dt)).isoformat(timespec="milliseconds") + "Z"
+                                out.append({
+                                    "utc": utc_k,
+                                    "jd": a["jd"] + s * (b["jd"] - a["jd"]),
+                                    "phase": a["phase"],
+                                    "mass": a["mass"] + s * (b["mass"] - a["mass"]),
+                                    "re": rk.tolist(),
+                                    "ve": vk.tolist(),
+                                    "rl": rlk.tolist(),
+                                    "vl": vlk.tolist(),
+                                    "rs": rsk,
+                                    "r_earth": float(np.linalg.norm(rk)),
+                                    "r_moon": float(np.linalg.norm(rlk)),
+                                })
+                    out.append(b)
+                    continue
+
+                # Forward 3-body RK4 with stability-guaranteed internal substeps (h_rk <= 60s near Moon)
+                rk_per_out = max(1, int(math.ceil((dt / n_sub) / min(60.0, 0.05 * t_local))))
+                rk_total = n_sub * rk_per_out
+                h = dt / rk_total
                 r = re0.copy()
                 v = ve0.copy()
                 r_fwd = [r.copy()]
                 v_fwd = [v.copy()]
-                for k in range(n_sub):
-                    s0 = k / n_sub
-                    sm = (k + 0.5) / n_sub
-                    s1 = (k + 1) / n_sub
+                for k in range(rk_total):
+                    s0 = k / rk_total
+                    sm = (k + 0.5) / rk_total
+                    s1 = (k + 1) / rk_total
                     rm_a, _ = _moon_rv(s0)
                     rm_m, _ = _moon_rv(sm)
                     rm_b, _ = _moon_rv(s1)
@@ -764,44 +1045,46 @@ def _densify_coarse_arcs(rows: list[dict[str, Any]], max_angle_deg: float = 4.5)
 
                     r = r + (h / 6.0) * (k1r + 2.0 * k2r + 2.0 * k3r + k4r)
                     v = v + (h / 6.0) * (k1v + 2.0 * k2v + 2.0 * k3v + k4v)
-                    r_fwd.append(r.copy())
-                    v_fwd.append(v.copy())
+                    if (k + 1) % rk_per_out == 0:
+                        r_fwd.append(r.copy())
+                        v_fwd.append(v.copy())
 
-                # Exact endpoint closure so sub-arc matches HPOP CSV endpoints cleanly
+                # Verify RK4 stayed physically bounded before emitting points
                 err_r = re1 - r_fwd[-1]
                 err_v = ve1 - v_fwd[-1]
-                t0_dt = datetime.fromisoformat(a["utc"].replace("Z", ""))
-
-                for k in range(1, n_sub):
-                    s = k / n_sub
-                    rk = r_fwd[k] + s * err_r
-                    vk = v_fwd[k] + s * err_v
-                    rm_k, vm_k = _moon_rv(s)
-                    rlk = rk - rm_k
-                    vlk = vk - vm_k
-                    x_hat = rm_k / max(float(np.linalg.norm(rm_k)), 1e-9)
-                    h_m = np.cross(rm_k, vm_k)
-                    z_hat = h_m / max(float(np.linalg.norm(h_m)), 1e-9)
-                    y_hat = np.cross(z_hat, x_hat)
-                    rsk = [
-                        float(np.dot(rk, x_hat)),
-                        float(np.dot(rk, y_hat)),
-                        float(np.dot(rk, z_hat)),
-                    ]
-                    utc_k = (t0_dt + timedelta(seconds=s * dt)).isoformat(timespec="milliseconds") + "Z"
-                    out.append({
-                        "utc": utc_k,
-                        "jd": a["jd"] + s * (b["jd"] - a["jd"]),
-                        "phase": a["phase"],
-                        "mass": a["mass"] + s * (b["mass"] - a["mass"]),
-                        "re": rk.tolist(),
-                        "ve": vk.tolist(),
-                        "rl": rlk.tolist(),
-                        "vl": vlk.tolist(),
-                        "rs": rsk,
-                        "r_earth": float(np.linalg.norm(rk)),
-                        "r_moon": float(np.linalg.norm(rlk)),
-                    })
+                chord = float(np.linalg.norm(re1 - re0))
+                if float(np.linalg.norm(err_r)) < 0.35 * chord + 500.0:
+                    t0_dt = datetime.fromisoformat(a["utc"].replace("Z", ""))
+                    for k in range(1, n_sub):
+                        s = k / n_sub
+                        rk = r_fwd[k] + s * err_r
+                        vk = v_fwd[k] + s * err_v
+                        rm_k, vm_k = _moon_rv(s)
+                        rlk = rk - rm_k
+                        vlk = vk - vm_k
+                        x_hat = rm_k / max(float(np.linalg.norm(rm_k)), 1e-9)
+                        h_m = np.cross(rm_k, vm_k)
+                        z_hat = h_m / max(float(np.linalg.norm(h_m)), 1e-9)
+                        y_hat = np.cross(z_hat, x_hat)
+                        rsk = [
+                            float(np.dot(rk, x_hat)),
+                            float(np.dot(rk, y_hat)),
+                            float(np.dot(rk, z_hat)),
+                        ]
+                        utc_k = (t0_dt + timedelta(seconds=s * dt)).isoformat(timespec="milliseconds") + "Z"
+                        out.append({
+                            "utc": utc_k,
+                            "jd": a["jd"] + s * (b["jd"] - a["jd"]),
+                            "phase": a["phase"],
+                            "mass": a["mass"] + s * (b["mass"] - a["mass"]),
+                            "re": rk.tolist(),
+                            "ve": vk.tolist(),
+                            "rl": rlk.tolist(),
+                            "vl": vlk.tolist(),
+                            "rs": rsk,
+                            "r_earth": float(np.linalg.norm(rk)),
+                            "r_moon": float(np.linalg.norm(rlk)),
+                        })
         out.append(b)
     return out
 
@@ -1328,6 +1611,7 @@ def build_all() -> None:
                 "sun_dir_eme2000": sun_dir,
                 "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
                 "spacecraft": sc,
+                "spacecraft_image": get_spacecraft_image_meta(mid),
                 "metrics": {
                     "tof_days": tr["tof_days"],
                     "total_dv_ms": round(total_dv_ms, 1),
@@ -1467,6 +1751,7 @@ def build_all() -> None:
                     "cr": 1.3,
                     "cd": 2.2,
                 },
+                "spacecraft_image": get_spacecraft_image_meta(mid),
                 "metrics": {
                     "tof_days": item["total_tof_days"],
                     "total_dv_ms": round(item["total_dv_ms"], 1),
@@ -1625,6 +1910,7 @@ def build_all() -> None:
                     "main_thrust_n": 1.0,
                     "isp_s": 220.0,
                 },
+                "spacecraft_image": get_spacecraft_image_meta("CAPSTONE"),
                 "metrics": {
                     "tof_days": cap_tr["tof_days"],
                     "total_dv_ms": round(cap_sum["total_dv_ms"], 1),
@@ -1783,6 +2069,7 @@ def build_all() -> None:
                     "sun_dir_eme2000": sun_dir,
                     "solar_ephem": build_solar_ephem(ephem, a_min_jd, a_max_jd),
                     "spacecraft": sc_info,
+                    "spacecraft_image": get_spacecraft_image_meta(mid),
                     "metrics": {
                         "tof_days": item["total_tof_days"],
                         "total_dv_ms": round(item["total_dv_ms"], 1),
@@ -1909,6 +2196,7 @@ def build_all() -> None:
                     "sun_dir_eme2000": sun_dir,
                     "solar_ephem": build_solar_ephem(ephem, l_min_jd, l_max_jd),
                     "spacecraft": sc_info,
+                    "spacecraft_image": get_spacecraft_image_meta(mid),
                     "metrics": {
                         "tof_days": item["total_tof_days"],
                         "total_dv_ms": round(sum(m["dv_mag_ms"] for m in burns), 1),

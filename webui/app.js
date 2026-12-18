@@ -34,6 +34,10 @@ const state = {
   progress: 0.0, // [0, 1] normalized physical mission elapsed time
   hiddenPhases: new Set(),
   trackSpacecraft: false,
+  dirty3D: false,
+  missionLoadToken: 0,
+  activeFetchController: null,
+  missionCache: new Map(),
 };
 
 // ==================== THREE.JS SCENE SETUP ====================
@@ -52,7 +56,7 @@ container.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
-controls.minDistance = 0.08;
+controls.minDistance = 0.04;
 controls.maxDistance = 600;
 
 // Physically-based Solar Lighting (true DE440s Sun vector updated per epoch)
@@ -276,6 +280,9 @@ const _dirVec = new THREE.Vector3();
 const _sunDirThree = new THREE.Vector3(1, 0, 0);
 const _rotMat4 = new THREE.Matrix4();
 const _moonMat4 = new THREE.Matrix4();
+const _lastTrackedPos = new THREE.Vector3();
+const _trackDelta = new THREE.Vector3();
+let hasLastTrackedPos = false;
 
 const scRing = new THREE.Mesh(
   new THREE.RingGeometry(0.95, 1.03, 40),
@@ -529,21 +536,31 @@ function getActiveBranchData() {
   };
 }
 
+const D_EM_MEAN_KM = 384400.0; // CR3BP pulsating-normalized Earth-Moon distance
+
 function getPointPos(traj, idx, frame) {
   if (frame === "LCI") return traj.r_lci[idx];
-  if (frame === "SYNODIC") return traj.r_synodic[idx];
+  if (frame === "SYNODIC") {
+    const p = traj.r_synodic[idx];
+    const rm = traj.r_moon_eme2000[idx];
+    const dEM = Math.hypot(rm[0], rm[1], rm[2]);
+    if (dEM > 1e-3) {
+      const scale = D_EM_MEAN_KM / dEM;
+      return [p[0] * scale, p[1] * scale, p[2] * scale];
+    }
+    return p;
+  }
   if (frame === "SE_SYNODIC") return (traj.r_se_synodic || traj.r_eme2000)[idx];
   return traj.r_eme2000[idx];
 }
 
 function getEarthMoonPos(traj, idx, frame) {
   const rm = traj.r_moon_eme2000[idx];
-  const dEM = Math.hypot(rm[0], rm[1], rm[2]);
   if (frame === "LCI") {
     return { earth: [-rm[0], -rm[1], -rm[2]], moon: [0, 0, 0] };
   }
   if (frame === "SYNODIC") {
-    return { earth: [0, 0, 0], moon: [dEM, 0, 0] };
+    return { earth: [0, 0, 0], moon: [D_EM_MEAN_KM, 0, 0] };
   }
   if (frame === "SE_SYNODIC") {
     const rmse = (traj.r_moon_se_synodic || traj.r_moon_eme2000)[idx];
@@ -631,13 +648,11 @@ function rebuildOrbitScene() {
     moonOrbitGroup.add(mLine);
   }
 
-  // In SYNODIC, mark Earth-Moon L1 & L2 approximate positions
+  // In SYNODIC, mark Earth-Moon L1 & L2 positions in pulsating-normalized frame
   if (state.frame === "SYNODIC") {
-    const rm0 = traj.r_moon_eme2000[Math.floor(n / 2)];
-    const dEM = Math.hypot(rm0[0], rm0[1], rm0[2]);
     const lPoints = [
-      { pos: [dEM * 0.849, 0, 0], color: 0x38bdf8 },
-      { pos: [dEM * 1.168, 0, 0], color: 0x34d399 },
+      { pos: [D_EM_MEAN_KM * 0.849, 0, 0], color: 0x38bdf8 },
+      { pos: [D_EM_MEAN_KM * 1.168, 0, 0], color: 0x34d399 },
     ];
     for (const lp of lPoints) {
       const mesh = new THREE.Mesh(
@@ -698,18 +713,27 @@ function updateViewDependentScales() {
   const viewH = Math.max(300, renderer.domElement.clientHeight || window.innerHeight);
   const pxToWorld = (2 * Math.tan(fovRad / 2)) / viewH;
 
-  // Spacecraft auto-scale + smooth reticle fade on close-up inspection
+  // Spacecraft auto-scale: lock to fixed close-up floor when tracking so zooming in enlarges the model
   const camDist = camera.position.distanceTo(scGroup.position);
-  const scScale = Math.max(0.018, Math.min(1.4, camDist * 0.022));
+  const minScScale = state.trackSpacecraft ? 0.08 : 0.035;
+  const scScale = Math.max(minScScale, Math.min(1.4, camDist * 0.022));
   scGroup.scale.setScalar(scScale);
   scRing.lookAt(camera.position);
   scRing.material.opacity = Math.max(0, Math.min(0.55, (camDist - 0.7) / 2.2));
+
+  // Adaptive near clip plane so close-up inspection never clips spacecraft geometry
+  const targetNear = camDist < 1.0 ? 0.002 : 0.01;
+  if (Math.abs(camera.near - targetNear) > 0.0005) {
+    camera.near = targetNear;
+    camera.updateProjectionMatrix();
+  }
 
   for (const c of companionCrafts) {
     if (!c.group.visible) continue;
     const cDist = camera.position.distanceTo(c.group.position);
     const mult = c.isSubsat ? 0.72 : 1.0;
-    const cScale = Math.max(0.014, Math.min(1.25, cDist * 0.022 * mult));
+    const minCScale = (state.trackSpacecraft ? 0.08 : 0.028) * mult;
+    const cScale = Math.max(minCScale, Math.min(1.25, cDist * 0.022 * mult));
     c.group.scale.setScalar(cScale);
     c.ring.lookAt(camera.position);
     c.ring.material.opacity = Math.max(0, Math.min(0.65, (cDist - 0.5) / 2.0));
@@ -944,7 +968,13 @@ function updateAtProgress() {
   updateViewDependentScales();
 
   if (state.trackSpacecraft) {
-    controls.target.lerp(scPos, 0.12);
+    if (hasLastTrackedPos) {
+      _trackDelta.copy(scPos).sub(_lastTrackedPos);
+      camera.position.add(_trackDelta);
+    }
+    controls.target.copy(scPos);
+    _lastTrackedPos.copy(scPos);
+    hasLastTrackedPos = true;
   }
 
   // Update Live Telemetry HUD
@@ -1069,6 +1099,7 @@ function renderTimelineMarkers() {
 
 function focusCamera(mode) {
   state.trackSpacecraft = mode === "sc";
+  hasLastTrackedPos = false;
   if (mode === "earth") {
     controls.target.copy(earthGroup.position);
     camera.position.copy(earthGroup.position).add(new THREE.Vector3(2.2, 1.5, 2.8));
@@ -1078,7 +1109,9 @@ function focusCamera(mode) {
     camera.position.copy(moonGroup.position).add(offset);
   } else if (mode === "sc") {
     controls.target.copy(scGroup.position);
-    camera.position.copy(scGroup.position).add(new THREE.Vector3(1.2, 0.9, 1.5));
+    camera.position.copy(scGroup.position).add(new THREE.Vector3(0.24, 0.16, 0.30));
+    _lastTrackedPos.copy(scGroup.position);
+    hasLastTrackedPos = true;
   } else {
     // Overview
     if (state.frame === "LCI") {
@@ -1163,9 +1196,13 @@ function renderMissionList() {
   `
     )
     .join("");
+}
 
+function updateMissionSelectionUI(missionId) {
+  const listEl = document.getElementById("mission-list");
+  if (!listEl) return;
   listEl.querySelectorAll(".mission-card").forEach((card) => {
-    card.addEventListener("click", () => selectMission(card.dataset.id));
+    card.classList.toggle("active", card.dataset.id === missionId);
   });
 }
 
@@ -1321,36 +1358,108 @@ function drawLineChart(canvas, xVals, seriesList, yUnit) {
   });
 }
 
+function fmtNum(v, digits = null) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+  if (digits !== null) return v.toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+  return v.toLocaleString();
+}
+
+function fmtInt(v) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+  return Math.round(v).toLocaleString();
+}
+
+function buildPhaseStatsFallback(m) {
+  const stats = new Map();
+  const tr = m && m.trajectory;
+  if (!tr || !Array.isArray(tr.phase_idx)) return stats;
+  const pArr = tr.phase_idx;
+  const rE = tr.r_earth_km || [];
+  const rM = tr.r_moon_km || [];
+  const mass = tr.mass_kg || [];
+  for (let i = 0; i < pArr.length; i++) {
+    const idx = pArr[i];
+    let st = stats.get(idx);
+    if (!st) {
+      st = {
+        min_r_earth_km: Infinity,
+        max_r_earth_km: -Infinity,
+        min_r_moon_km: Infinity,
+        max_r_moon_km: -Infinity,
+        mass_start_kg: mass[i],
+        mass_end_kg: mass[i],
+      };
+      stats.set(idx, st);
+    }
+    if (Number.isFinite(rE[i])) {
+      if (rE[i] < st.min_r_earth_km) st.min_r_earth_km = rE[i];
+      if (rE[i] > st.max_r_earth_km) st.max_r_earth_km = rE[i];
+    }
+    if (Number.isFinite(rM[i])) {
+      if (rM[i] < st.min_r_moon_km) st.min_r_moon_km = rM[i];
+      if (rM[i] > st.max_r_moon_km) st.max_r_moon_km = rM[i];
+    }
+    if (Number.isFinite(mass[i])) {
+      st.mass_end_kg = mass[i];
+    }
+  }
+  return stats;
+}
+
 function renderDossier() {
   const m = state.missionData;
   if (!m) return;
   const el = document.getElementById("dossier-content");
-  const sc = m.spacecraft;
-  const met = m.metrics;
+  const sc = m.spacecraft || {};
+  const met = m.metrics || {};
+  const phases = Array.isArray(m.phases) ? m.phases : [];
+  const phaseStatsFallback = buildPhaseStatsFallback(m);
 
   const lunarCoe = met.final_lunar_coe && met.final_lunar_coe.hp_km !== undefined
     ? `${met.final_lunar_coe.hp_km} × ${met.final_lunar_coe.ha_km} km (i=${met.final_lunar_coe.inc_deg}°, T=${met.final_lunar_coe.period_h}h)`
     : met.final_hp_moon_km !== undefined
-    ? `${met.final_hp_moon_km.toFixed(1)} × ${met.final_ha_moon_km.toFixed(1)} km (i=${met.final_inc_moon_deg.toFixed(2)}°)`
-    : `最小距月面 ${met.min_lunar_alt_km.toLocaleString()} km`;
+    ? `${Number(met.final_hp_moon_km).toFixed(1)} × ${Number(met.final_ha_moon_km).toFixed(1)} km (i=${Number(met.final_inc_moon_deg).toFixed(2)}°)`
+    : `最小距月面 ${fmtNum(met.min_lunar_alt_km)} km`;
 
   const massRows = [
-    ["初始 / 发射入轨质量", `${sc.initial_mass_kg.toLocaleString()} kg`],
-    ["结构干重 / 再入舱质量", `${sc.dry_mass_kg.toLocaleString()} kg`],
+    ["初始 / 发射入轨质量", `${fmtNum(sc.initial_mass_kg)} kg`],
+    ["结构干重 / 再入舱质量", `${fmtNum(sc.dry_mass_kg)} kg`],
   ];
-  if (sc.csm_lm_loi_mass_kg) massRows.push(["LOI 前组合体质量 (CSM+LM)", `${sc.csm_lm_loi_mass_kg.toLocaleString()} kg`]);
-  if (sc.csm_tei_mass_kg) massRows.push(["TEI / PC+2 前质量", `${sc.csm_tei_mass_kg.toLocaleString()} kg`]);
+  if (sc.csm_lm_loi_mass_kg) massRows.push(["LOI 前组合体质量 (CSM+LM)", `${fmtNum(sc.csm_lm_loi_mass_kg)} kg`]);
+  if (sc.csm_tei_mass_kg) massRows.push(["TEI / PC+2 前质量", `${fmtNum(sc.csm_tei_mass_kg)} kg`]);
   massRows.push(
-    ["主推进系统", sc.engine_name],
-    ["主发动机推力 / 比冲", `${sc.main_thrust_n.toLocaleString()} N / ${sc.isp_s} s`],
-    ["光压反射系数 Cr / 阻力系数 Cd", `${sc.cr} / ${sc.cd}（工程典型值）`]
+    ["主推进系统", sc.engine_name || "—"],
+    ["主发动机推力 / 比冲", `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`],
+    ["光压反射系数 Cr / 阻力系数 Cd", `${sc.cr ?? "—"} / ${sc.cd ?? "—"}（工程典型值）`]
   );
+
+  const scImgExt = m.mission_id === "09_Queqiao2" ? "png" : "jpg";
+  const scImg = m.spacecraft_image || {
+    url: `./assets/spacecraft/${m.mission_id}.${scImgExt}`,
+    tag_cn: "航天器构型",
+    caption_cn: `${m.name_cn} (${m.name_en})`,
+    caption_en: m.name_en,
+    credit: m.agency,
+    source_url: "",
+  };
+
+  const creditHtml = scImg.source_url
+    ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`
+    : `<span class="sc-cap-credit">${scImg.credit}</span>`;
 
   el.innerHTML = `
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
           <h1 class="hero-title">${m.name_cn}<span class="hero-en">${m.name_en}</span></h1>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? "HPOP 收敛 PASS" : "HPOP CHECK"}</span>
+          <button id="btn-back-3d" class="link-btn">← 返回 3D 轨道视图</button>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-info">
           <div class="hero-meta-row">
             <span>🏛 机构：<strong>${m.country} · ${m.agency}</strong></span>
             <span>🛰 COSPAR：<strong class="mono">${m.cospar_id}</strong></span>
@@ -1358,34 +1467,44 @@ function renderDossier() {
             <span>📍 发射场：<strong>${m.launch_site}</strong></span>
             <span>⏱ 发射历元：<strong class="mono">${m.launch_utc}</strong></span>
           </div>
+          <p class="hero-desc">${m.description_cn}</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? "HPOP 收敛 PASS" : "HPOP CHECK"}</span>
-          <button id="btn-back-3d" class="link-btn">← 返回 3D 轨道视图</button>
-        </div>
+        <figure class="spacecraft-figure-card">
+          <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="点击放大查看航天器高清图">
+            <img class="spacecraft-img" src="${scImg.url}" alt="${scImg.caption_cn}" loading="eager" />
+            <span class="sc-img-tag">${scImg.tag_cn}</span>
+            <button type="button" class="sc-zoom-btn" id="btn-sc-zoom">🔍 放大</button>
+          </div>
+          <figcaption class="spacecraft-caption">
+            <div class="sc-cap-cn">${scImg.caption_cn}</div>
+            <div class="sc-cap-meta">
+              <span>${scImg.caption_en}</span>
+              ${creditHtml}
+            </div>
+          </figcaption>
+        </figure>
       </div>
-      <p class="hero-desc">${m.description_cn}</p>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">重构总飞行时长 (TOF)</div>
-        <div class="kpi-val">${met.tof_days.toFixed(2)} d</div>
-        <div class="kpi-sub">${m.phases.length} 个连续任务分段</div>
+        <div class="kpi-val">${typeof met.tof_days === "number" ? met.tof_days.toFixed(2) : "—"} d</div>
+        <div class="kpi-sub">${phases.length} 个连续任务分段</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">总速度增量 (Total Δv)</div>
-        <div class="kpi-val">${met.total_dv_ms.toLocaleString()} m/s</div>
-        <div class="kpi-sub">航天器 Δv ${met.spacecraft_dv_ms.toLocaleString()} m/s</div>
+        <div class="kpi-val">${fmtNum(met.total_dv_ms)} m/s</div>
+        <div class="kpi-sub">航天器 Δv ${fmtNum(met.spacecraft_dv_ms)} m/s</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">推进剂总消耗</div>
-        <div class="kpi-val">${met.propellant_used_kg.toLocaleString()} kg</div>
+        <div class="kpi-val">${fmtNum(met.propellant_used_kg)} kg</div>
         <div class="kpi-sub">7D 变质量有限推力积分</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">最小近月面高度</div>
-        <div class="kpi-val">${met.min_lunar_alt_km.toLocaleString()} km</div>
+        <div class="kpi-val">${fmtNum(met.min_lunar_alt_km)} km</div>
         <div class="kpi-sub">${lunarCoe}</div>
       </div>
     </div>
@@ -1478,7 +1597,7 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">任务轨道分段工程统计 (${m.phases.length} 段)</div>
+      <div class="card-title">任务轨道分段工程统计 (${phases.length} 段)</div>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
@@ -1487,19 +1606,27 @@ function renderDossier() {
             </tr>
           </thead>
           <tbody>
-            ${m.phases
-              .map(
-                (p) => `
+            ${phases
+              .map((p, idx) => {
+                const fb = phaseStatsFallback.get(p.index !== undefined ? p.index : idx) || {};
+                const minE = p.min_r_earth_km ?? fb.min_r_earth_km;
+                const maxE = p.max_r_earth_km ?? fb.max_r_earth_km;
+                const minM = p.min_r_moon_km ?? fb.min_r_moon_km;
+                const maxM = p.max_r_moon_km ?? fb.max_r_moon_km;
+                const m0 = p.mass_start_kg ?? fb.mass_start_kg;
+                const m1 = p.mass_end_kg ?? fb.mass_end_kg;
+                const dur = typeof p.duration_h === "number" ? p.duration_h.toFixed(2) : "—";
+                return `
               <tr>
                 <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${p.color}"></span><strong>${p.name_cn}</strong></td>
-                <td class="mono">${p.start_utc.slice(0, 19)}Z</td>
-                <td class="mono">${p.end_utc.slice(0, 19)}Z</td>
-                <td class="mono">${p.duration_h.toFixed(2)}</td>
-                <td class="mono">${Math.round(p.min_r_earth_km).toLocaleString()} ~ ${Math.round(p.max_r_earth_km).toLocaleString()}</td>
-                <td class="mono">${Math.round(p.min_r_moon_km).toLocaleString()} ~ ${Math.round(p.max_r_moon_km).toLocaleString()}</td>
-                <td class="mono">${p.mass_start_kg.toLocaleString()} → ${p.mass_end_kg.toLocaleString()}</td>
-              </tr>`
-              )
+                <td class="mono">${(p.start_utc || "").slice(0, 19)}Z</td>
+                <td class="mono">${(p.end_utc || "").slice(0, 19)}Z</td>
+                <td class="mono">${dur}</td>
+                <td class="mono">${fmtInt(minE)} ~ ${fmtInt(maxE)}</td>
+                <td class="mono">${fmtInt(minM)} ~ ${fmtInt(maxM)}</td>
+                <td class="mono">${fmtNum(m0)} → ${fmtNum(m1)}</td>
+              </tr>`;
+              })
               .join("")}
           </tbody>
         </table>
@@ -1515,6 +1642,14 @@ function renderDossier() {
   `;
 
   document.getElementById("btn-back-3d").addEventListener("click", () => switchView("3d"));
+
+  const scImgWrap = document.getElementById("dossier-sc-img-wrap");
+  if (scImgWrap) {
+    scImgWrap.addEventListener("click", () => openSpacecraftLightbox(scImg));
+  }
+
+  const viewDossierEl = document.getElementById("view-dossier");
+  if (viewDossierEl) viewDossierEl.scrollTop = 0;
 
   // Draw 2D engineering charts after DOM paints
   requestAnimationFrame(() => {
@@ -1546,30 +1681,174 @@ function renderDossier() {
   });
 }
 
+function openSpacecraftLightbox(scImg) {
+  const modal = document.getElementById("sc-lightbox");
+  const img = document.getElementById("sc-lightbox-img");
+  const capCn = document.getElementById("sc-lightbox-cap-cn");
+  const capEn = document.getElementById("sc-lightbox-cap-en");
+  const creditEl = document.getElementById("sc-lightbox-credit");
+  if (!modal || !img) return;
+  img.src = scImg.url;
+  img.alt = scImg.caption_cn || "";
+  capCn.textContent = scImg.caption_cn || "";
+  capEn.textContent = scImg.caption_en || "";
+  if (scImg.source_url) {
+    creditEl.innerHTML = `<a href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`;
+  } else {
+    creditEl.textContent = scImg.credit || "";
+  }
+  modal.classList.remove("hidden");
+}
+
+function closeSpacecraftLightbox() {
+  const modal = document.getElementById("sc-lightbox");
+  if (modal) modal.classList.add("hidden");
+}
+
+document.getElementById("sc-lightbox-close")?.addEventListener("click", closeSpacecraftLightbox);
+document.getElementById("sc-lightbox-backdrop")?.addEventListener("click", closeSpacecraftLightbox);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSpacecraftLightbox();
+});
+
 // ==================== MISSION LOADING & VIEW SWITCH ====================
+function renderDossierLoading(catItem) {
+  const el = document.getElementById("dossier-content");
+  const viewDossierEl = document.getElementById("view-dossier");
+  if (viewDossierEl) viewDossierEl.scrollTop = 0;
+  if (!el) return;
+  const titleCn = catItem ? catItem.name_cn : "正在加载任务";
+  const titleEn = catItem ? catItem.name_en : "";
+  const sub = catItem ? `${catItem.agency} · ${catItem.year} · ${catItem.orbit_type_cn}` : "正在读取高精度 HPOP 轨道数据包...";
+  el.innerHTML = `
+    <div class="dossier-hero dossier-loading-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">${titleCn}<span class="hero-en">${titleEn}</span></h1>
+          <div class="hero-meta-row"><span>${sub}</span></div>
+        </div>
+        <span class="badge badge-cyan">正在加载轨道数据包...</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderDossierError(missionId, err) {
+  const el = document.getElementById("dossier-content");
+  if (!el) return;
+  el.innerHTML = `
+    <div class="dossier-hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">任务数据加载失败<span class="hero-en">${missionId}</span></h1>
+        </div>
+        <button id="btn-retry-mission" class="link-btn">重试加载</button>
+      </div>
+      <p class="hero-desc">无法加载或解析 <code>./data/missions/${missionId}.json</code>：${String(err && err.message ? err.message : err)}</p>
+    </div>
+  `;
+  document.getElementById("btn-retry-mission")?.addEventListener("click", () => selectMission(missionId));
+}
+
+function sync3DSceneFromMissionData() {
+  if (!state.missionData) return;
+  try {
+    renderBranchSwitcher();
+    renderPhaseLegend();
+    renderTimelineMarkers();
+    rebuildOrbitScene();
+    focusCamera("overview");
+  } catch (err) {
+    console.error("Failed to rebuild 3D orbit scene:", err);
+  }
+}
+
 async function selectMission(missionId) {
+  if (!missionId) return;
+  const token = ++state.missionLoadToken;
+
+  if (state.activeFetchController) {
+    state.activeFetchController.abort();
+    state.activeFetchController = null;
+  }
+
+  closeSpacecraftLightbox();
   state.activeMissionId = missionId;
   state.activeBranchId = "primary";
   state.hiddenPhases.clear();
   state.progress = 0.0;
-  renderMissionList();
+  updateMissionSelectionUI(missionId);
 
-  const resp = await fetch(`./data/missions/${missionId}.json`);
-  const data = await resp.json();
+  const catItem = state.catalog.find((m) => m.mission_id === missionId);
+  if (catItem) {
+    document.getElementById("hdr-mission-badge").textContent = `${catItem.name_cn} · ${catItem.year}`;
+  }
+
+  let data = state.missionCache.get(missionId);
+  if (data) {
+    // Refresh LRU order
+    state.missionCache.delete(missionId);
+    state.missionCache.set(missionId, data);
+  } else {
+    if (state.activeView === "dossier") {
+      renderDossierLoading(catItem);
+    }
+    const controller = new AbortController();
+    state.activeFetchController = controller;
+    try {
+      const resp = await fetch(`./data/missions/${missionId}.json`, { signal: controller.signal });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      data = await resp.json();
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      if (token === state.missionLoadToken) {
+        console.error(`Failed to load mission ${missionId}:`, err);
+        if (state.activeView === "dossier") {
+          renderDossierError(missionId, err);
+        }
+      }
+      return;
+    } finally {
+      if (state.activeFetchController === controller) {
+        state.activeFetchController = null;
+      }
+    }
+
+    if (token !== state.missionLoadToken || state.activeMissionId !== missionId) {
+      return;
+    }
+    state.missionCache.set(missionId, data);
+    if (state.missionCache.size > 12) {
+      const oldestKey = state.missionCache.keys().next().value;
+      if (oldestKey !== undefined) state.missionCache.delete(oldestKey);
+    }
+  }
+
+  if (token !== state.missionLoadToken || state.activeMissionId !== missionId) {
+    return;
+  }
+
   state.missionData = data;
-
   document.getElementById("hdr-mission-badge").textContent = `${data.name_cn} · ${data.year}`;
   document.getElementById("hud-mission-name").textContent = `${data.name_cn} (${data.name_en})`;
   document.getElementById("hud-mission-sub").textContent = data.orbit_type_cn;
   document.getElementById("pb-start").textContent = data.trajectory.utc[0].slice(0, 10);
   document.getElementById("pb-end").textContent = data.trajectory.utc[data.trajectory.utc.length - 1].slice(0, 10);
 
-  renderBranchSwitcher();
-  renderPhaseLegend();
-  renderTimelineMarkers();
-  rebuildOrbitScene();
-  focusCamera("overview");
-  if (state.activeView === "dossier") renderDossier();
+  if (state.activeView === "dossier") {
+    try {
+      renderDossier();
+    } catch (err) {
+      console.error(`Failed to render dossier for ${missionId}:`, err);
+      renderDossierError(missionId, err);
+    }
+    state.dirty3D = true;
+  } else {
+    state.dirty3D = false;
+    sync3DSceneFromMissionData();
+  }
 }
 
 function switchView(view) {
@@ -1579,13 +1858,28 @@ function switchView(view) {
   document.getElementById("view-3d").classList.toggle("active", view === "3d");
   document.getElementById("view-dossier").classList.toggle("active", view === "dossier");
   if (view === "dossier") {
-    renderDossier();
+    if (state.missionData && state.missionData.mission_id === state.activeMissionId) {
+      renderDossier();
+    } else if (state.activeMissionId) {
+      const catItem = state.catalog.find((m) => m.mission_id === state.activeMissionId);
+      renderDossierLoading(catItem);
+    }
   } else {
     onResize();
+    if (state.dirty3D && state.missionData) {
+      state.dirty3D = false;
+      sync3DSceneFromMissionData();
+    }
   }
 }
 
 // ==================== UI EVENT BINDINGS ====================
+document.getElementById("mission-list").addEventListener("click", (e) => {
+  const card = e.target.closest(".mission-card");
+  if (card && card.dataset.id) {
+    selectMission(card.dataset.id);
+  }
+});
 document.getElementById("tab-3d").addEventListener("click", () => switchView("3d"));
 document.getElementById("tab-dossier").addEventListener("click", () => switchView("dossier"));
 document.getElementById("btn-open-dossier").addEventListener("click", () => switchView("dossier"));

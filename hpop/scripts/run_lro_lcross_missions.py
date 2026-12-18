@@ -48,7 +48,7 @@ def main() -> None:
         oem_path = out_traj / f"{mid}_full.oem"
         fig_path = out_fig / f"{mid}_full.png"
 
-        export_trajectory_csv(res.segments, fm, csv_path, max_points_per_phase=360)
+        export_trajectory_csv(res.segments, fm, csv_path, max_points_per_phase=1200)
         export_ccsds_oem(res.segments, oem_path, res.mission_id, res.object_id)
         plot_lro_lcross_mission(res, ephem, fig_path)
 

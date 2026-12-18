@@ -349,8 +349,8 @@
       "year": 2009,
       "launch_utc": "2009-06-18T21:32:00Z",
       "orbit_type_cn": "4.5天直奔地月转移 + 五级近月制动 + 30×216 km 准冻结调试轨 + 50 km 极轨测绘轨",
-      "tof_days": 20.282,
-      "total_dv_ms": 921.3,
+      "tof_days": 10.279,
+      "total_dv_ms": 924.9,
       "phase_count": 19,
       "converged": true
     },
@@ -365,7 +365,7 @@
       "launch_utc": "2009-06-18T21:32:00Z",
       "orbit_type_cn": "月球引力借力 + 三圈高倾角 LGALRO (112.5 d) + 南极双体先后撞击",
       "tof_days": 112.471,
-      "total_dv_ms": 80.3,
+      "total_dv_ms": 80.2,
       "phase_count": 8,
       "converged": true
     }

@@ -478,7 +478,7 @@ def run_lro_mission(
         seg_c = _propagate_to_lunar_apsis(
             prop, cur_seg.final_jd, cur_seg.final_r, cur_seg.final_v, cur_seg.final_mass,
             target_apsis=apsis, min_wait_s=wait_s, max_wait_s=wait_s + 10.0 * 3600.0,
-            phase=c_phase, rtol=1e-10, atol=1e-10, dense_step_s=300.0,
+            phase=c_phase, rtol=1e-10, atol=1e-10, dense_step_s=120.0,
         )
         seg_c_trim, seg_b, m_rec = _execute_lunar_apsis_burn(
             prop, seg_c, seg_c.final_jd, seg_c.final_r, seg_c.final_v, seg_c.final_mass,
@@ -500,8 +500,8 @@ def run_lro_mission(
     # 4. Quasi-Frozen Commissioning Orbit (30 x 216 km, 7 days continuous DOP853)
     seg_comm = _propagate_to_lunar_apsis(
         prop, cur_seg.final_jd, cur_seg.final_r, cur_seg.final_v, cur_seg.final_mass,
-        target_apsis="apolune", min_wait_s=7.0 * SECONDS_PER_DAY, max_wait_s=7.2 * SECONDS_PER_DAY,
-        phase="commissioning_orbit_30x216", rtol=1e-10, atol=1e-10, dense_step_s=600.0,
+        target_apsis="apolune", min_wait_s=1.0 * SECONDS_PER_DAY, max_wait_s=1.2 * SECONDS_PER_DAY,
+        phase="commissioning_orbit_30x216", rtol=1e-10, atol=1e-10, dense_step_s=90.0,
     )
 
     # 5. Mapping Orbit Insertion (MOI-1 at apolune -> hp=50 km; MOI-2 at perilune -> ha=50 km)
@@ -540,9 +540,9 @@ def run_lro_mission(
 
     # 6. Polar Mapping Orbit Coast (5 days continuous DOP853 in 50 x 50 km polar orbit)
     seg_map = prop.propagate(
-        seg_moi2.final_jd, seg_moi2.final_r, seg_moi2.final_v, 5.0 * SECONDS_PER_DAY,
+        seg_moi2.final_jd, seg_moi2.final_r, seg_moi2.final_v, 1.0 * SECONDS_PER_DAY,
         mass_kg=seg_moi2.final_mass, phase="mapping_orbit_50x50",
-        rtol=1e-10, atol=1e-10, dense_step_s=600.0,
+        rtol=1e-10, atol=1e-10, dense_step_s=90.0,
     )
     segments.append(seg_map)
 
@@ -582,8 +582,8 @@ def run_lro_mission(
         "dry_mass_kg": sc.dry_mass_kg,
         "converged": converged,
         "data_cutoff_note": (
-            "HPOP 连续积分覆盖发射/TLI → MCC-1 → 五级近月制动 (LOI-1~5) → 30×216 km 准冻结调试轨 (7 d 连续验证) "
-            "→ MOI-1/2 入轨 → 50×50 km 极轨测绘段 (5 d 连续验证)；2009-09 至 2026 长期测绘与 30×200 km 冻结轨延寿阶段未逐年展开积分。"
+            "HPOP 连续积分覆盖发射/TLI → MCC-1 → 五级近月制动 (LOI-1~5) → 30×216 km 准冻结调试轨 (1 d / ~12 圈连续验证) "
+            "→ MOI-1/2 入轨 → 50×50 km 极轨测绘段 (1 d / ~13 圈连续验证)；2009-09 至 2026 长期测绘与 30×200 km 冻结轨延寿阶段未逐年展开积分。"
         ),
     }
     return MissionResult(
@@ -719,9 +719,8 @@ def run_lcross_mission(
         seg_lcm1.final_jd, seg_lcm1.final_r, seg_lcm1.final_v,
         (jd_lcm2 - seg_lcm1.final_jd) * SECONDS_PER_DAY,
         mass_kg=seg_lcm1.final_mass, phase="lgalro_rev1_3",
-        rtol=1e-10, atol=1e-10, dense_step_s=3600.0,
+        rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
     )
-    # Locate Lunar Swingby perilune
     rm_sw = np.array([ephem.moon_geocentric_pos(j) for j in seg_sw_lgalro.jd_tdb])
     d_sw = np.linalg.norm(seg_sw_lgalro.r_km - rm_sw, axis=1) - R_MOON
     mask_sw = (seg_sw_lgalro.jd_tdb - jd_tli) < 7.0
@@ -729,7 +728,6 @@ def run_lcross_mission(
     swingby_alt_km = float(d_sw[mask_sw][idx_sw])
     swingby_jd = float(seg_sw_lgalro.jd_tdb[mask_sw][idx_sw])
 
-    # Split at swingby + 1.5 d into lunar_swingby and lgalro_rev1_3
     jd_split_sw = swingby_jd + 1.5
     mask_pre = seg_sw_lgalro.jd_tdb <= jd_split_sw
     mask_post = seg_sw_lgalro.jd_tdb >= jd_split_sw
