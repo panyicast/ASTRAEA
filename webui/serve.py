@@ -14,6 +14,20 @@ class ReusableTCPServer(socketserver.TCPServer):
     allow_reuse_address = True
 
 
+class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
+    """Disable browser heuristic caching for code/data files while keeping textures cacheable."""
+
+    _NO_CACHE_SUFFIXES = (".html", ".js", ".mjs", ".css", ".json")
+
+    def end_headers(self) -> None:
+        clean_path = self.path.split("?", 1)[0].lower()
+        if clean_path in ("", "/") or clean_path.endswith(self._NO_CACHE_SUFFIXES):
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Expires", "0")
+        super().end_headers()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serve ASTRAEA (星轨志) — Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas 3D WebUI.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
@@ -22,7 +36,7 @@ def main() -> None:
     args = parser.parse_args()
 
     webui_dir = pathlib.Path(__file__).resolve().parent
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(webui_dir))
+    handler = functools.partial(NoCacheHTTPRequestHandler, directory=str(webui_dir))
     url = f"http://{args.host}:{args.port}/"
     print(f"Serving ASTRAEA (星轨志) 3D WebUI at {url} (dir: {webui_dir})")
     print("Press Ctrl+C to stop.")

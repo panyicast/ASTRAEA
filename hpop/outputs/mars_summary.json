@@ -1,0 +1,336 @@
+[
+  {
+    "mission_id": "TIANWEN_1",
+    "domain": "mars",
+    "name_cn": "天问一号 (Tianwen-1)",
+    "name_en": "Tianwen-1 Mars Orbiter & Zhurong Rover",
+    "agency": "CNSA / SAST / CAST",
+    "launch_year": 2020,
+    "launch_utc": "2020-07-23T04:41:15Z",
+    "separation_utc": "2020-07-23T05:17:00Z",
+    "arrival_utc": "2021-02-10T11:05:47.868Z",
+    "converged": true,
+    "c3_km2_s2": 11.946,
+    "v_inf_arrival_kms": 2.5031,
+    "dsm_earth_dist_mkm": 29.36,
+    "dsm_burn_s": 531.0,
+    "dsm_dv_ms": 337.66,
+    "moi_hp_km": 402.01,
+    "moi_inc_deg": 10.46,
+    "moi_burn_s": 899.6,
+    "moi_dv_ms": 677.0,
+    "capture_orbit": {
+      "hp_km": 376.7,
+      "ha_km": 180025.3,
+      "inc_deg": 10.48,
+      "period_days": 10.06
+    },
+    "polar_orbit_inc_deg": 87.3,
+    "parking_orbit": {
+      "hp_km": 294.3,
+      "ha_km": 57831.8,
+      "inc_deg": 87.52,
+      "period_hr": 49.32
+    },
+    "relay_orbit": {
+      "hp_km": 439.0,
+      "ha_km": 12429.4,
+      "inc_deg": 86.76,
+      "period_hr": 8.22
+    },
+    "science_orbit": {
+      "hp_km": 428.6,
+      "ha_km": 10577.3,
+      "inc_deg": 85.22,
+      "period_hr": 7.08
+    },
+    "total_dv_ms": 2204.95,
+    "total_propellant_kg": 2261.92,
+    "launch_mass_kg": 5000.0,
+    "orbiter_wet_mass_kg": 3715.0,
+    "orbiter_dry_mass_kg": 1215.0,
+    "edl_capsule_mass_kg": 1285.0,
+    "final_orbiter_mass_kg": 1453.08,
+    "propellant_margin_kg": 238.08,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (3000N Engine Calibration)",
+        "jd_tdb": 2459063.459134066,
+        "epoch_utc": "2020-08-01T23:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2020-08-01T22:59:49.936Z",
+        "cutoff_utc": "2020-08-01T23:00:10.063Z",
+        "burn_duration_s": 20.13,
+        "dv_mag_ms": 12.1,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 5000.0,
+        "mass_after_kg": 4980.453,
+        "propellant_used_kg": 19.5467
+      },
+      {
+        "name": "DSM (Deep Space Maneuver)",
+        "jd_tdb": 2459132.125800722,
+        "epoch_utc": "2020-10-09T15:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2020-10-09T14:55:34.492Z",
+        "cutoff_utc": "2020-10-09T15:04:25.507Z",
+        "burn_duration_s": 531.02,
+        "dv_mag_ms": 337.66,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 4980.453,
+        "mass_after_kg": 4464.753,
+        "propellant_used_kg": 515.7001
+      },
+      {
+        "name": "TCM-4 (Final Mars Approach Targeting)",
+        "jd_tdb": 2459251.000800751,
+        "epoch_utc": "2021-02-05T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "120 N TCM Thrusters",
+        "thrust_n": 120.0,
+        "isp_s": 295.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2021-02-05T11:54:52.531Z",
+        "cutoff_utc": "2021-02-05T12:05:07.468Z",
+        "burn_duration_s": 614.94,
+        "dv_mag_ms": 16.575,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 4464.753,
+        "mass_after_kg": 4439.246,
+        "propellant_used_kg": 25.5076
+      },
+      {
+        "name": "MOI (Mars Orbit Insertion)",
+        "jd_tdb": 2459255.96316034,
+        "epoch_utc": "2021-02-10T11:05:47.868Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-02-10T10:58:18.064Z",
+        "cutoff_utc": "2021-02-10T11:13:17.672Z",
+        "burn_duration_s": 899.61,
+        "dv_mag_ms": 676.995,
+        "gravity_loss_ms": 9.273,
+        "mass_before_kg": 4439.246,
+        "mass_after_kg": 3565.584,
+        "propellant_used_kg": 873.6616
+      },
+      {
+        "name": "Apoareion Plane Change (Polar Orbit)",
+        "jd_tdb": 2459260.854727168,
+        "epoch_utc": "2021-02-15T08:29:39.242Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2021-02-15T08:28:28.382Z",
+        "cutoff_utc": "2021-02-15T08:30:50.101Z",
+        "burn_duration_s": 141.72,
+        "dv_mag_ms": 121.602,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 3565.584,
+        "mass_after_kg": 3427.952,
+        "propellant_used_kg": 137.6321
+      },
+      {
+        "name": "POI (2-Sol Parking Orbit Insertion)",
+        "jd_tdb": 2459265.743205045,
+        "epoch_utc": "2021-02-20T05:49:03.730Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-02-20T05:48:12.755Z",
+        "cutoff_utc": "2021-02-20T05:49:54.706Z",
+        "burn_duration_s": 101.95,
+        "dv_mag_ms": 90.537,
+        "gravity_loss_ms": 0.346,
+        "mass_before_kg": 3427.952,
+        "mass_after_kg": 3328.941,
+        "propellant_used_kg": 99.0107
+      },
+      {
+        "name": "Deorbit Burn (EDL Entry Trajectory)",
+        "jd_tdb": 2459349.216078534,
+        "epoch_utc": "2021-05-14T17:10:00.000Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-05-14T17:08:33.879Z",
+        "cutoff_utc": "2021-05-14T17:11:26.120Z",
+        "burn_duration_s": 172.24,
+        "dv_mag_ms": 159.256,
+        "gravity_loss_ms": -0.004,
+        "mass_before_kg": 3328.941,
+        "mass_after_kg": 3161.668,
+        "propellant_used_kg": 167.2727
+      },
+      {
+        "name": "Orbiter Pull-Up Burn (Safe Orbit Raise)",
+        "jd_tdb": 2459349.827938458,
+        "epoch_utc": "2021-05-15T07:51:04.697Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2021-05-15T07:49:21.741Z",
+        "cutoff_utc": "2021-05-15T07:52:47.653Z",
+        "burn_duration_s": 205.91,
+        "dv_mag_ms": 348.059,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 1876.668,
+        "mass_after_kg": 1676.695,
+        "propellant_used_kg": 199.9735
+      },
+      {
+        "name": "ROI (8.2h Relay Orbit Insertion)",
+        "jd_tdb": 2459349.919114435,
+        "epoch_utc": "2021-05-15T10:02:22.301Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-05-15T10:00:40.105Z",
+        "cutoff_utc": "2021-05-15T10:04:04.498Z",
+        "burn_duration_s": 204.39,
+        "dv_mag_ms": 389.229,
+        "gravity_loss_ms": 0.798,
+        "mass_before_kg": 1676.695,
+        "mass_after_kg": 1478.197,
+        "propellant_used_kg": 198.4974
+      },
+      {
+        "name": "RSOI (7.08h Remote Sensing Orbit Insertion)",
+        "jd_tdb": 2459365.046575839,
+        "epoch_utc": "2021-05-30T13:05:54.967Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "3000 N Bipropellant Main Engine",
+        "thrust_n": 3000.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-05-30T13:05:42.038Z",
+        "cutoff_utc": "2021-05-30T13:06:07.897Z",
+        "burn_duration_s": 25.86,
+        "dv_mag_ms": 52.932,
+        "gravity_loss_ms": 0.074,
+        "mass_before_kg": 1478.197,
+        "mass_after_kg": 1453.084,
+        "propellant_used_kg": 25.1132
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射质量",
+        "metric_en": "Launch Wet Mass",
+        "historical": "5,000 kg (环绕器 3,715 kg + 着巡 1,285 kg)",
+        "reconstructed": "5000 kg (环绕器 3,715 + 着巡 1,285)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "深空机动 (DSM) 燃烧时长",
+        "metric_en": "DSM Burn Duration (2020-10-09)",
+        "historical": "~480 s (距地 ~2,940 万 km)",
+        "reconstructed": "531.0 s (距地 29.36M km)",
+        "error": "+51.0 s"
+      },
+      {
+        "metric_cn": "近火捕获制动 (MOI) 时刻",
+        "metric_en": "MOI Epoch (UTC)",
+        "historical": "2021-02-10T11:52Z (~15 min)",
+        "reconstructed": "2021-02-10T11:05Z (15.0 min)",
+        "error": "-46.2 min"
+      },
+      {
+        "metric_cn": "初始火星捕获轨道",
+        "metric_en": "Mars Capture Orbit",
+        "historical": "386×181,763 km, i≈10°–11°, T≈10 d",
+        "reconstructed": "377×180,025 km, i=10.5°, T=10.06 d",
+        "error": "Δhp -23.3 km"
+      },
+      {
+        "metric_cn": "远火点平面机动倾角",
+        "metric_en": "Polar Plane Change Inclination",
+        "historical": "87.3° (极轨大椭圆)",
+        "reconstructed": "87.30°",
+        "error": "+0.00°"
+      },
+      {
+        "metric_cn": "火星停泊轨道 (2 火星日)",
+        "metric_en": "2-Sol Mars Parking Orbit",
+        "historical": "280×59,000 km, T=49.24 h",
+        "reconstructed": "294×57,832 km, T=49.32 h",
+        "error": "ΔT +0.08 h"
+      },
+      {
+        "metric_cn": "中继通信轨道",
+        "metric_en": "Relay Communication Orbit",
+        "historical": "265×12,000 km, T≈8.2 h",
+        "reconstructed": "439×12,429 km, T=8.22 h",
+        "error": "ΔT -0.00 h"
+      },
+      {
+        "metric_cn": "全球遥感使命轨道",
+        "metric_en": "Remote Sensing Science Orbit",
+        "historical": "265×10,750 km, i≈86.3°, T≈7.08 h",
+        "reconstructed": "429×10,577 km, i=85.2°, T=7.08 h",
+        "error": "ΔT +0.00 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Li, C. et al. (2021). China's Mars Exploration Mission and Science Investigation. Space Science Reviews, 217(4), 57.",
+        "url": "https://doi.org/10.1007/s11214-021-00832-9"
+      },
+      {
+        "title": "Wu, B. et al. (2022). Landing site selection and characterization of Tianwen-1 (Zhurong rover) on Mars. JGR: Planets, 127(4).",
+        "url": "https://doi.org/10.1029/2021JE007137"
+      },
+      {
+        "title": "Genova, A. et al. (2016). Seasonal and static gravity field of Mars (GMM-3). Icarus, 272, 228-245.",
+        "url": "https://doi.org/10.1016/j.icarus.2016.02.050"
+      },
+      {
+        "title": "CNSA Official Tianwen-1 Flight Bulletins (2020-2022)",
+        "url": "https://www.cnsa.gov.cn/"
+      }
+    ],
+    "branches": [
+      {
+        "branch_id": "lander_zhurong",
+        "name_cn": "着陆巡视器 / 祝融号",
+        "name_en": "Tianwen-1 Lander & Zhurong Rover",
+        "role": "Mars EDL Entry & Surface Landing",
+        "parent_branch_id": "primary",
+        "split_utc": "2021-05-15T07:21:04.697Z",
+        "split_jd": 2459349.807105124,
+        "termination_reason": "Mars surface touchdown (Utopia Planitia, 47.33°N, 124.03°E)",
+        "color": "#f97316",
+        "maneuvers": [],
+        "summary": {
+          "initial_mass_kg": 1285.0,
+          "rover_mass_kg": 240.0,
+          "touchdown_utc": "2021-05-15T09:43:46.578Z",
+          "touchdown_lat_deg": 47.332,
+          "touchdown_lon_deg": 124.028,
+          "hist_landing_site": "Utopia Planitia (25.066°N, 109.925°E)"
+        }
+      }
+    ]
+  }
+]

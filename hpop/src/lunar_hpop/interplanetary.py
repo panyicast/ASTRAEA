@@ -134,11 +134,12 @@ def build_earth_hyperbolic_departure_state(
     q_hat = np.cross(h_hat, s_hat)
     q_hat = q_hat / float(np.linalg.norm(q_hat))
 
-    # For prograde motion, periapsis precedes outgoing asymptote by angle beta:
-    # r_p_hat = cos(beta) * s_hat - sin(beta) * q_hat
-    # v_p_hat = h_hat x r_p_hat = sin(beta) * s_hat + cos(beta) * q_hat
-    r_p_hat = math.cos(beta) * s_hat - math.sin(beta) * q_hat
-    v_p_hat = math.sin(beta) * s_hat + math.cos(beta) * q_hat
+    # Outgoing asymptote is at true anomaly +nu_inf = pi - beta (cos(nu_inf) = -1/e).
+    # Therefore periapsis is rotated by -nu_inf from s_hat in the prograde orbit plane:
+    # r_p_hat = cos(-nu_inf) * s_hat + sin(-nu_inf) * q_hat = -cos(beta) * s_hat - sin(beta) * q_hat
+    # v_p_hat = h_hat x r_p_hat = sin(beta) * s_hat - cos(beta) * q_hat
+    r_p_hat = -math.cos(beta) * s_hat - math.sin(beta) * q_hat
+    v_p_hat = math.sin(beta) * s_hat - math.cos(beta) * q_hat
     return r_p_mag * r_p_hat, v_p_mag * v_p_hat
 
 

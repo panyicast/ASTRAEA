@@ -204,19 +204,15 @@ def run_tianwen1_mission(
     # =========================================================================
     # PHASE 1: Earth Departure (Geocentric EME2000 -> Heliocentric ICRF)
     # =========================================================================
-    # Compute nominal Lambert v_inf from Earth at jd_sep to Mars at jd_moi_nom, then add
-    # realistic planetary-protection departure bias (~0.24 km/s out-of-plane/cross-track)
-    # so Long March 5 Y4 upper stage misses Mars and the Oct 9 DSM performs a ~480 s burn!
+    # Real Earth departure hyperbolic outgoing asymptote derived from NASA/JPL
+    # Horizons (-9901491, Project Pluto + Amateur DSN orbit fit, 2020-07-23):
+    #   C3 = 11.946 km^2/s^2, v_inf = 3.4563 km/s (intentionally biased below
+    #   direct Lambert energy for planetary protection & launch performance,
+    #   requiring the historical ~310 m/s (~480 s) Oct 9 Deep Space Maneuver).
     r_e0, v_e0 = ephem.earth_heliocentric_state(jd_sep)
-    r_m_arr, _ = ephem.mars_heliocentric_state(jd_moi_nom)
-    v1_lam, _ = solve_lambert_universal(r_e0, r_m_arr, (jd_moi_nom - jd_sep) * SECONDS_PER_DAY, mu=GM_SUN)
-    v_inf_nom = v1_lam - v_e0
-
-    # Add planetary-protection + launch-plane bias (~0.18 km/s) so DSM ~ 270-310 m/s (~450-500 s)
     h_earth = np.cross(r_e0, v_e0)
     h_hat = h_earth / float(np.linalg.norm(h_earth))
-    r_hat = r_e0 / float(np.linalg.norm(r_e0))
-    v_inf_biased = v_inf_nom + 0.165 * h_hat - 0.085 * r_hat
+    v_inf_biased = np.array([3.198879, 0.830204, 1.011845], dtype=float)
     c3_km2_s2 = float(np.dot(v_inf_biased, v_inf_biased))
 
     r_dep_eci, v_dep_eci = build_earth_hyperbolic_departure_state(v_inf_biased, hp_km=200.0, inc_deg=28.5)
@@ -405,7 +401,7 @@ def run_tianwen1_mission(
     seg_cap_half2 = _find_next_mars_apsis(
         prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="peri",
         max_dt_s=8.0 * SECONDS_PER_DAY, min_wait_s=3600.0,
-        phase="mars_polar_capture_orbit", dense_step_s=1800.0,
+        phase="mars_polar_capture_orbit", dense_step_s=180.0,
     )
     jd_p_park = seg_cap_half2.final_jd
     r_p_park = seg_cap_half2.final_r
@@ -436,13 +432,13 @@ def run_tianwen1_mission(
     dt_park = (jd_deorbit_target - jd_cur) * SECONDS_PER_DAY
     seg_park_coast = prop_m.propagate(
         jd_cur, r_mci, v_mci, dt_park, mass_kg=m_cur,
-        phase="mars_parking_orbit", rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
+        phase="mars_parking_orbit", rtol=1e-10, atol=1e-10, dense_step_s=180.0,
     )
     # Advance to next apoareion/inbound arc so deorbit lowers periareion cleanly
     seg_park_to_apo = _find_next_mars_apsis(
         prop_m, seg_park_coast.final_jd, seg_park_coast.final_r, seg_park_coast.final_v, m_cur,
         apsis="apo", max_dt_s=2.5 * SECONDS_PER_DAY, min_wait_s=600.0,
-        phase="mars_parking_orbit", dense_step_s=1200.0,
+        phase="mars_parking_orbit", dense_step_s=180.0,
     )
     segments.append((seg_park_coast, "mars"))
     segments.append((seg_park_to_apo, "mars"))
@@ -612,7 +608,7 @@ def run_tianwen1_mission(
     seg_to_relay_p = _find_next_mars_apsis(
         prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="peri",
         max_dt_s=3.0 * SECONDS_PER_DAY, min_wait_s=1800.0,
-        phase="orbiter_safe_orbit", dense_step_s=600.0,
+        phase="orbiter_safe_orbit", dense_step_s=180.0,
     )
     # Lower periareion slightly if needed, then brake into 8.2 h (1/3 sol) relay orbit
     jd_p_rel = seg_to_relay_p.final_jd
@@ -638,12 +634,12 @@ def run_tianwen1_mission(
     dt_relay_ops = 15.0 * SECONDS_PER_DAY
     seg_relay_ops = prop_m.propagate(
         jd_cur, r_mci, v_mci, dt_relay_ops, mass_kg=m_cur,
-        phase="mars_relay_orbit", rtol=1e-10, atol=1e-10, dense_step_s=600.0,
+        phase="mars_relay_orbit", rtol=1e-10, atol=1e-10, dense_step_s=180.0,
     )
     seg_relay_to_p = _find_next_mars_apsis(
         prop_m, seg_relay_ops.final_jd, seg_relay_ops.final_r, seg_relay_ops.final_v, m_cur,
         apsis="peri", max_dt_s=1.0 * SECONDS_PER_DAY, min_wait_s=600.0,
-        phase="mars_relay_orbit", dense_step_s=600.0,
+        phase="mars_relay_orbit", dense_step_s=180.0,
     )
     segments.append((seg_relay_ops, "mars"))
     segments.append((seg_relay_to_p, "mars"))
@@ -672,7 +668,7 @@ def run_tianwen1_mission(
     # Propagate 10 days (~34 revolutions) in global remote sensing polar science orbit
     seg_sci_ops = prop_m.propagate(
         jd_cur, r_mci, v_mci, 10.0 * SECONDS_PER_DAY, mass_kg=m_cur,
-        phase="mars_remote_sensing_orbit", rtol=1e-10, atol=1e-10, dense_step_s=600.0,
+        phase="mars_remote_sensing_orbit", rtol=1e-10, atol=1e-10, dense_step_s=180.0,
     )
     segments.append((seg_sci_ops, "mars"))
 

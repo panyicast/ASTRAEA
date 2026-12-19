@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 34,
+  "mission_count": 35,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -518,6 +518,22 @@
       "tof_days": 248.31,
       "total_dv_ms": 3574.3,
       "phase_count": 13,
+      "converged": true
+    },
+    {
+      "mission_id": "TIANWEN_1",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "天问一号",
+      "name_en": "Tianwen-1",
+      "agency": "CNSA",
+      "year": 2020,
+      "launch_utc": "2020-07-23T04:41:15Z",
+      "orbit_type_cn": "地火霍曼转移 + 深空机动 (DSM) + 火星捕获 + 祝融号 EDL 着陆 + 遥感极轨",
+      "tof_days": 321.326,
+      "total_dv_ms": 2204.9,
+      "phase_count": 23,
       "converged": true
     }
   ]

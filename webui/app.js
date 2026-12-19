@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createSpacecraftAssembly } from "./spacecraft.js";
+import { createSpacecraftAssembly } from "./spacecraft.js?v=5";
 import {
   astroMat3ToThreeElements,
   computeFrameRotation,
@@ -10,7 +10,7 @@ import {
   mat3MulVec,
   moonBodyToEmeMatrix,
   sampleSolarEphem,
-} from "./astro.js";
+} from "./astro.js?v=5";
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
@@ -2199,6 +2199,7 @@ document.getElementById("btn-atmo").addEventListener("click", (e) => {
   state.showAtmosphere = !state.showAtmosphere;
   e.target.classList.toggle("toggle-on", state.showAtmosphere);
   earthAtmoGroup.visible = state.showAtmosphere;
+  marsAtmoGroup.visible = state.showAtmosphere;
 });
 
 function setPhasePanelVisible(visible) {

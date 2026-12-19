@@ -795,7 +795,32 @@ def export_mars_trajectory_csv(
                 and (n_pts - start_i) > max_points_per_phase
                 and "burn" not in seg.phase.lower()
             ):
-                idxs = np.unique(np.linspace(start_i, n_pts - 1, max_points_per_phase, dtype=int))
+                if nf == "mars":
+                    # Angular-rate-aware thinning around Mars so periareion arcs never suffer chord clipping
+                    keep_list = [start_i]
+                    last_r = seg.r_km[start_i]
+                    last_rn = max(1e-9, float(np.linalg.norm(last_r)))
+                    # Compute total angular sweep to pick a smooth angular step budget
+                    r_sub = seg.r_km[start_i:]
+                    rn_sub = np.maximum(1e-9, np.linalg.norm(r_sub, axis=1))
+                    dots = np.sum(r_sub[:-1] * r_sub[1:], axis=1) / (rn_sub[:-1] * rn_sub[1:])
+                    dth_all = np.arccos(np.clip(dots, -1.0, 1.0))
+                    total_ang = float(np.sum(dth_all))
+                    target_ang = min(math.radians(12.0), max(math.radians(3.0), total_ang / max(1, max_points_per_phase - 2)))
+                    acc_ang = 0.0
+                    for idx_i in range(start_i + 1, n_pts - 1):
+                        cur_r = seg.r_km[idx_i]
+                        cur_rn = max(1e-9, float(np.linalg.norm(cur_r)))
+                        c_val = float(np.dot(last_r, cur_r) / (last_rn * cur_rn))
+                        acc_ang = math.acos(max(-1.0, min(1.0, c_val)))
+                        if acc_ang >= target_ang:
+                            keep_list.append(idx_i)
+                            last_r, last_rn = cur_r, cur_rn
+                    if keep_list[-1] != n_pts - 1:
+                        keep_list.append(n_pts - 1)
+                    idxs = keep_list
+                else:
+                    idxs = np.unique(np.linspace(start_i, n_pts - 1, max_points_per_phase, dtype=int))
             else:
                 idxs = range(start_i, n_pts)
             for i in idxs:
