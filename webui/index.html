@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASTRAEA · 星轨志 — 人类地外航天任务高精度 3D 轨道重构图谱</title>
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
   <script type="importmap">
     {
       "imports": {
@@ -19,6 +19,7 @@
     <!-- Top Command Bar -->
     <header class="topbar">
       <div class="brand">
+        <button type="button" id="btn-toggle-sidebar" class="icon-btn" data-i18n-title="sidebar_toggle_title" title="折叠 / 展开任务侧边栏 (B)" aria-label="Toggle Sidebar">☰</button>
         <div class="brand-dot"></div>
         <div>
           <div class="brand-title" data-i18n="brand_title">ASTRAEA · 星轨志</div>
@@ -38,6 +39,7 @@
       <div class="topbar-meta">
         <span id="hdr-mission-badge" class="badge badge-cyan" data-i18n="loading_short">加载中...</span>
         <span id="hdr-status-badge" class="badge badge-emerald">DE440s · HPOP</span>
+        <button type="button" id="btn-shortcuts" class="icon-btn" data-i18n-title="shortcuts_btn_title" title="键盘快捷键 (?)" aria-label="Keyboard Shortcuts">?</button>
         <div id="lang-switcher" class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" data-lang="zh">中</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -195,6 +197,16 @@
 
           <!-- Burn Tooltip -->
           <div id="scene-tooltip" class="scene-tooltip hidden"></div>
+
+          <!-- 3D Loading & Error Overlay -->
+          <div id="scene-loading" class="scene-loading hidden">
+            <span class="spinner"></span>
+            <span id="scene-loading-text" data-i18n="loading_3d_label">正在加载高精度 HPOP 轨道...</span>
+          </div>
+          <div id="scene-error" class="scene-error hidden">
+            <span id="scene-error-text"></span>
+            <button type="button" id="btn-scene-retry" class="link-btn" data-i18n="err_retry">重试加载</button>
+          </div>
         </section>
 
         <!-- ==================== VIEW 2: MISSION DATA DOSSIER ==================== -->
@@ -223,6 +235,28 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="sc-lightbox hidden" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="sc-lightbox-backdrop" id="shortcuts-backdrop"></div>
+    <div class="shortcuts-dialog">
+      <div class="shortcuts-header">
+        <span class="shortcuts-title" data-i18n="shortcuts_title">键盘快捷键</span>
+        <button type="button" id="shortcuts-close" class="icon-btn" data-i18n-title="lightbox_close" title="关闭 (ESC)">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>Space</kbd></span><span data-i18n="sc_play_pause">播放 / 暂停</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>←</kbd><kbd>→</kbd></span><span data-i18n="sc_step_time">快退 / 快进时间轴 (Shift 微调)</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>1</kbd>–<kbd>4</kbd></span><span data-i18n="sc_cam_focus">视角聚焦 (全景 / 地球 / 目标 / 追踪)</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>F</kbd></span><span data-i18n="sc_cycle_frame">切换轨道参考系</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>S</kbd></span><span data-i18n="sc_toggle_scale">切换 1:1 真实 / 全景尺度</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>V</kbd></span><span data-i18n="sc_toggle_view">切换 3D 视图 / 任务数据页</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>B</kbd></span><span data-i18n="sc_toggle_sidebar">折叠 / 展开左侧任务库</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>P</kbd></span><span data-i18n="sc_toggle_phases">显示 / 隐藏任务分段面板</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>[</kbd><kbd>]</kbd></span><span data-i18n="sc_prev_next_mission">上一个 / 下一个任务</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

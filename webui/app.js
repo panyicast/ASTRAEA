@@ -19,7 +19,7 @@ import {
   pick,
   setLang,
   t,
-} from "./i18n.js?v=1";
+} from "./i18n.js?v=3";
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
@@ -55,11 +55,52 @@ const state = {
   progress: 0.0, // [0, 1] normalized physical mission elapsed time
   hiddenPhases: new Set(),
   trackSpacecraft: false,
+  activeCamMode: "overview",
+  sidebarCollapsed: false,
   dirty3D: false,
   missionLoadToken: 0,
   activeFetchController: null,
   missionCache: new Map(),
 };
+
+// Cached DOM references for 60fps hot paths (eliminates per-frame getElementById/querySelectorAll)
+const dom = {
+  workspace: document.querySelector(".workspace"),
+  btnToggleSidebar: document.getElementById("btn-toggle-sidebar"),
+  btnShortcuts: document.getElementById("btn-shortcuts"),
+  shortcutsModal: document.getElementById("shortcuts-modal"),
+  hdrMissionBadge: document.getElementById("hdr-mission-badge"),
+  hudMissionName: document.getElementById("hud-mission-name"),
+  hudMissionSub: document.getElementById("hud-mission-sub"),
+  tUtc: document.getElementById("t-utc"),
+  tPhase: document.getElementById("t-phase"),
+  lblRearth: document.getElementById("lbl-rearth"),
+  lblRmoon: document.getElementById("lbl-rmoon"),
+  lblVel: document.getElementById("lbl-vel"),
+  tRearth: document.getElementById("t-rearth"),
+  tRmoon: document.getElementById("t-rmoon"),
+  tVel: document.getElementById("t-vel"),
+  tMass: document.getElementById("t-mass"),
+  pbStart: document.getElementById("pb-start"),
+  pbEnd: document.getElementById("pb-end"),
+  pbMet: document.getElementById("pb-met"),
+  scrubber: document.getElementById("time-scrubber"),
+  sceneLoading: document.getElementById("scene-loading"),
+  sceneLoadingText: document.getElementById("scene-loading-text"),
+  sceneError: document.getElementById("scene-error"),
+  sceneErrorText: document.getElementById("scene-error-text"),
+  btnSceneRetry: document.getElementById("btn-scene-retry"),
+};
+
+let lastTelemPhaseKey = "";
+let lastTelemLabelKey = "";
+let phaseItemNodes = [];
+let tlMarkerItems = [];
+let lastActivePhaseIdx = -1;
+let cameraTransition = null;
+const _tmpVecA = new THREE.Vector3();
+const _tmpVecB = new THREE.Vector3();
+const _tmpVecC = new THREE.Vector3();
 
 // ==================== THREE.JS SCENE SETUP ====================
 const container = document.getElementById("canvas-container");
@@ -79,6 +120,9 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 0.04;
 controls.maxDistance = 600;
+controls.addEventListener("start", () => {
+  cameraTransition = null;
+});
 
 // Physically-based Solar Lighting (true DE440s Sun vector updated per epoch)
 const ambientLight = new THREE.AmbientLight(0x24344d, 0.22);
@@ -583,6 +627,11 @@ function astroToThree(v) {
   return new THREE.Vector3(v[0] / s, v[2] / s, -v[1] / s);
 }
 
+function astroToThreeInto(v, out) {
+  const s = getKmPerUnit();
+  return out.set(v[0] / s, v[2] / s, -v[1] / s);
+}
+
 function clearGroup(group) {
   while (group.children.length > 0) {
     const child = group.children.pop();
@@ -983,8 +1032,7 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
     p0[1] + (p1[1] - p0[1]) * t,
     p0[2] + (p1[2] - p0[2]) * t,
   ];
-  const worldPos = astroToThree(posKm);
-  craftState.group.position.copy(worldPos);
+  const worldPos = astroToThreeInto(posKm, craftState.group.position);
 
   const pIdx = traj.phase_idx[i0];
   const ph = (phases || mission.phases)[pIdx] || { name_cn: "—", color: "#94a3b8", phase: "" };
@@ -994,17 +1042,18 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   const vm = (traj.v_mci || traj.v_lci)[i0];
 
   if (state.frame === "HELIO") {
-    _dirVec.copy(astroToThree(vh));
+    astroToThreeInto(vh, _dirVec);
   } else if (state.frame === "MCI") {
-    _dirVec.copy(astroToThree(vm));
+    astroToThreeInto(vm, _dirVec);
   } else if (state.frame === "LCI") {
-    _dirVec.copy(astroToThree(vl));
+    astroToThreeInto(vl, _dirVec);
   } else if (state.frame === "SYNODIC" || state.frame === "SE_SYNODIC") {
     const j0 = Math.max(0, i0 - 1);
     const j1 = Math.min(n - 1, i0 + 1);
-    _dirVec.copy(astroToThree(getPointPos(traj, j1, state.frame))).sub(astroToThree(getPointPos(traj, j0, state.frame)));
+    astroToThreeInto(getPointPos(traj, j1, state.frame), _dirVec)
+      .sub(astroToThreeInto(getPointPos(traj, j0, state.frame), _tmpVecA));
   } else {
-    _dirVec.copy(astroToThree(ve));
+    astroToThreeInto(ve, _dirVec);
   }
 
   const phKey = (ph.phase || ph.name_cn || "").toLowerCase();
@@ -1089,9 +1138,9 @@ function updateAtProgress() {
 
   const em0 = getEarthMoonPos(traj, i0, state.frame);
   const em1 = getEarthMoonPos(traj, i1, state.frame);
-  earthGroup.position.copy(astroToThree(lerp3(em0.earth, em1.earth)));
-  moonGroup.position.copy(astroToThree(lerp3(em0.moon, em1.moon)));
-  marsGroup.position.copy(astroToThree(lerp3(em0.mars, em1.mars)));
+  astroToThreeInto(lerp3(em0.earth, em1.earth), earthGroup.position);
+  astroToThreeInto(lerp3(em0.moon, em1.moon), moonGroup.position);
+  astroToThreeInto(lerp3(em0.mars, em1.mars), marsGroup.position);
 
   // Real instantaneous epoch, Sun lighting, Starfield alignment & Earth/Moon/Mars orientations
   const jd = traj.jd[i0] + (traj.jd[i1] - traj.jd[i0]) * t;
@@ -1105,7 +1154,7 @@ function updateAtProgress() {
     if (rmhN > 1e3) sunDirFrame = [-rmh[0] / rmhN, -rmh[1] / rmhN, -rmh[2] / rmhN];
   }
 
-  _sunDirThree.copy(astroToThree(sunDirFrame)).normalize();
+  astroToThreeInto(sunDirFrame, _sunDirThree).normalize();
   sunLight.position.copy(_sunDirThree).multiplyScalar(1500);
   sunSprite.position.copy(_sunDirThree).multiplyScalar(2500);
   atmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
@@ -1163,8 +1212,9 @@ function updateAtProgress() {
     hasLastTrackedPos = true;
   }
 
-  // Update Live Telemetry HUD
+  // Update Live Telemetry HUD (cached DOM refs + change detection to avoid 60fps thrashing)
   const marsMode = isMarsMission(m);
+  const isMarsTelem = !!(marsMode && traj.r_mars_km);
   const rEarth = traj.r_earth_km[i0] + (traj.r_earth_km[i1] - traj.r_earth_km[i0]) * t;
   const rMoon = traj.r_moon_km[i0] + (traj.r_moon_km[i1] - traj.r_moon_km[i0]) * t;
   const mass = traj.mass_kg[i0] + (traj.mass_kg[i1] - traj.mass_kg[i0]) * t;
@@ -1172,43 +1222,59 @@ function updateAtProgress() {
   const vLci = Math.hypot(vl[0], vl[1], vl[2]);
   const metDays = jd - traj.jd[0];
   const metDigits = state.speed < 0.1 ? 3 : 2;
+  const lang = getLang();
 
-  document.getElementById("t-utc").textContent = formatInterpolatedUtc(traj.utc[i0], jd - traj.jd[i0]);
-  document.getElementById("t-phase").innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
-  if (marsMode && traj.r_mars_km) {
+  dom.tUtc.textContent = formatInterpolatedUtc(traj.utc[i0], jd - traj.jd[i0]);
+
+  const phaseKey = `${state.activeMissionId}:${state.activeBranchId}:${pIdx}:${lang}`;
+  if (phaseKey !== lastTelemPhaseKey) {
+    lastTelemPhaseKey = phaseKey;
+    dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
+  }
+
+  const labelKey = `${isMarsTelem ? "mars" : "lunar"}:${lang}`;
+  if (labelKey !== lastTelemLabelKey) {
+    lastTelemLabelKey = labelKey;
+    dom.lblRearth.textContent = t(isMarsTelem ? "telem_rearth_mars" : "telem_rearth_lunar");
+    dom.lblRmoon.textContent = t(isMarsTelem ? "telem_rmoon_mars" : "telem_rmoon_lunar");
+    dom.lblVel.textContent = t(isMarsTelem ? "telem_vel_mars" : "telem_vel_lunar");
+  }
+
+  if (isMarsTelem) {
     const rMars = traj.r_mars_km[i0] + (traj.r_mars_km[i1] - traj.r_mars_km[i0]) * t;
     const rSun = traj.r_sun_km ? traj.r_sun_km[i0] + (traj.r_sun_km[i1] - traj.r_sun_km[i0]) * t : AU_KM;
     const vHelio = Math.hypot(vh[0], vh[1], vh[2]);
     const vMci = Math.hypot(vm[0], vm[1], vm[2]);
-    document.getElementById("lbl-rearth").textContent = t("telem_rearth_mars");
-    document.getElementById("lbl-rmoon").textContent = t("telem_rmoon_mars");
-    document.getElementById("lbl-vel").textContent = t("telem_vel_mars");
     const reTxt = rEarth >= 1e6 ? `${(rEarth / 1e6).toFixed(2)}M km` : `${Math.round(rEarth).toLocaleString()} km`;
-    document.getElementById("t-rearth").textContent = `${(rSun / AU_KM).toFixed(3)} AU / ${reTxt}`;
-    document.getElementById("t-rmoon").textContent = `${Math.round(rMars).toLocaleString()} / ${Math.round(rMars - R_MARS_KM).toLocaleString()} km`;
-    document.getElementById("t-vel").textContent = `${vHelio.toFixed(3)} / ${vMci.toFixed(3)} km/s`;
+    dom.tRearth.textContent = `${(rSun / AU_KM).toFixed(3)} AU / ${reTxt}`;
+    dom.tRmoon.textContent = `${Math.round(rMars).toLocaleString()} / ${Math.round(rMars - R_MARS_KM).toLocaleString()} km`;
+    dom.tVel.textContent = `${vHelio.toFixed(3)} / ${vMci.toFixed(3)} km/s`;
   } else {
-    document.getElementById("lbl-rearth").textContent = t("telem_rearth_lunar");
-    document.getElementById("lbl-rmoon").textContent = t("telem_rmoon_lunar");
-    document.getElementById("lbl-vel").textContent = t("telem_vel_lunar");
-    document.getElementById("t-rearth").textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
-    document.getElementById("t-rmoon").textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
-    document.getElementById("t-vel").textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
+    dom.tRearth.textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
+    dom.tRmoon.textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
+    dom.tVel.textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
   }
-  document.getElementById("t-mass").textContent = `${mass.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg`;
-  document.getElementById("pb-met").textContent = `MET +${metDays.toFixed(metDigits)} d (${(state.progress * 100).toFixed(1)}%)`;
+  dom.tMass.textContent = `${mass.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg`;
+  dom.pbMet.textContent = `MET +${metDays.toFixed(metDigits)} d (${(state.progress * 100).toFixed(1)}%)`;
 
-  const scrubber = document.getElementById("time-scrubber");
-  scrubber.value = String(Math.round(state.progress * 10000));
+  dom.scrubber.value = String(Math.round(state.progress * 10000));
 
-  // Highlight active phase in legend & nearby timeline marker
-  document.querySelectorAll(".phase-item").forEach((el) => {
-    el.classList.toggle("active-phase", Number(el.dataset.phaseIdx) === pIdx);
-  });
-  document.querySelectorAll(".tl-marker").forEach((el) => {
-    const mp = Number(el.dataset.progress);
-    el.classList.toggle("tl-active", Math.abs(mp - state.progress) < 0.015);
-  });
+  // Highlight active phase in legend only when phase index changes
+  if (pIdx !== lastActivePhaseIdx) {
+    lastActivePhaseIdx = pIdx;
+    for (let i = 0; i < phaseItemNodes.length; i++) {
+      const node = phaseItemNodes[i];
+      node.el.classList.toggle("active-phase", node.idx === pIdx);
+    }
+  }
+  for (let i = 0; i < tlMarkerItems.length; i++) {
+    const item = tlMarkerItems[i];
+    const active = Math.abs(item.progress - state.progress) < 0.015;
+    if (item.active !== active) {
+      item.active = active;
+      item.el.classList.toggle("tl-active", active);
+    }
+  }
 }
 
 function renderTimelineMarkers() {
@@ -1294,7 +1360,9 @@ function renderTimelineMarkers() {
     })
     .join("");
 
+  tlMarkerItems = [];
   host.querySelectorAll(".tl-marker").forEach((el) => {
+    tlMarkerItems.push({ el, progress: Number(el.dataset.progress), active: false });
     el.addEventListener("click", () => {
       state.progress = Number(el.dataset.progress);
       updateAtProgress();
@@ -1302,104 +1370,197 @@ function renderTimelineMarkers() {
   });
 }
 
-function focusCamera(mode) {
+function updateActiveCamButtons(mode) {
+  state.activeCamMode = mode;
+  document.querySelectorAll("[data-cam]").forEach((btn) => {
+    btn.classList.toggle("active-cam", btn.dataset.cam === mode);
+  });
+}
+
+function focusCamera(mode, instant = false) {
   state.trackSpacecraft = mode === "sc";
   hasLastTrackedPos = false;
+  updateActiveCamButtons(mode);
+
+  const dstTarget = new THREE.Vector3();
+  const dstPos = new THREE.Vector3();
+
   if (mode === "sun") {
-    controls.target.set(0, 0, 0);
-    camera.position.set(0, 26, 36);
+    dstTarget.set(0, 0, 0);
+    dstPos.set(0, 26, 36);
   } else if (mode === "earth") {
-    controls.target.copy(earthGroup.position);
-    const off = state.frame === "HELIO" ? new THREE.Vector3(3.5, 2.5, 4.5) : new THREE.Vector3(2.2, 1.5, 2.8);
-    camera.position.copy(earthGroup.position).add(off);
+    dstTarget.copy(earthGroup.position);
+    const off = state.frame === "HELIO" ? _tmpVecB.set(3.5, 2.5, 4.5) : _tmpVecB.set(2.2, 1.5, 2.8);
+    dstPos.copy(earthGroup.position).add(off);
   } else if (mode === "moon") {
-    controls.target.copy(moonGroup.position);
-    const offset = state.frame === "LCI" ? new THREE.Vector3(1.1, 0.8, 1.5) : new THREE.Vector3(1.6, 1.1, 2.0);
-    camera.position.copy(moonGroup.position).add(offset);
+    dstTarget.copy(moonGroup.position);
+    const offset = state.frame === "LCI" ? _tmpVecB.set(1.1, 0.8, 1.5) : _tmpVecB.set(1.6, 1.1, 2.0);
+    dstPos.copy(moonGroup.position).add(offset);
   } else if (mode === "mars") {
-    controls.target.copy(marsGroup.position);
-    const off = state.frame === "MCI" ? new THREE.Vector3(1.8, 1.3, 2.4) : new THREE.Vector3(3.5, 2.5, 4.5);
-    camera.position.copy(marsGroup.position).add(off);
+    dstTarget.copy(marsGroup.position);
+    const off = state.frame === "MCI" ? _tmpVecB.set(1.8, 1.3, 2.4) : _tmpVecB.set(3.5, 2.5, 4.5);
+    dstPos.copy(marsGroup.position).add(off);
   } else if (mode === "sc") {
-    controls.target.copy(scGroup.position);
-    camera.position.copy(scGroup.position).add(new THREE.Vector3(0.24, 0.16, 0.30));
+    dstTarget.copy(scGroup.position);
+    dstPos.copy(scGroup.position).add(_tmpVecB.set(0.24, 0.16, 0.30));
     _lastTrackedPos.copy(scGroup.position);
     hasLastTrackedPos = true;
   } else {
     // Overview
     if (state.frame === "HELIO") {
-      controls.target.set(0, 0, 0);
-      camera.position.set(0, 32, 46);
+      dstTarget.set(0, 0, 0);
+      dstPos.set(0, 32, 46);
     } else if (state.frame === "MCI") {
-      controls.target.set(0, 0, 0);
-      camera.position.set(6.5, 5.2, 9.5);
+      dstTarget.set(0, 0, 0);
+      dstPos.set(6.5, 5.2, 9.5);
     } else if (state.frame === "LCI") {
-      controls.target.set(0, 0, 0);
-      camera.position.set(2.4, 1.8, 3.2);
+      dstTarget.set(0, 0, 0);
+      dstPos.set(2.4, 1.8, 3.2);
     } else if (state.frame === "SYNODIC") {
-      controls.target.set(19, 0, 0);
-      camera.position.set(19, 36, 44);
+      dstTarget.set(19, 0, 0);
+      dstPos.set(19, 36, 44);
     } else if (state.frame === "SE_SYNODIC") {
-      controls.target.set(0, 0, 0);
-      camera.position.set(0, 140, 220);
+      dstTarget.set(0, 0, 0);
+      dstPos.set(0, 140, 220);
     } else {
-      controls.target.set(0, 0, 0);
-      camera.position.set(32, 26, 48);
+      dstTarget.set(0, 0, 0);
+      dstPos.set(32, 26, 48);
     }
   }
-  controls.update();
-  updateBodyScales();
+
+  if (instant || mode === "sc") {
+    cameraTransition = null;
+    controls.target.copy(dstTarget);
+    camera.position.copy(dstPos);
+    controls.update();
+    updateBodyScales();
+  } else {
+    cameraTransition = {
+      startTime: performance.now(),
+      duration: 420,
+      fromTarget: controls.target.clone(),
+      toTarget: dstTarget,
+      fromPos: camera.position.clone(),
+      toPos: dstPos,
+    };
+  }
 }
 
-// Raycaster for Burn Marker Hover Tooltip
+// Raycaster for Burn Marker Hover Tooltip & Click-to-Jump
 const raycaster = new THREE.Raycaster();
 const mouseNDC = new THREE.Vector2();
 const tooltip = document.getElementById("scene-tooltip");
+let pointerDownXY = null;
 
-renderer.domElement.addEventListener("pointermove", (ev) => {
-  if (!state.showBurns || burnMeshes.length === 0) {
-    tooltip.classList.add("hidden");
-    return;
-  }
+function raycastBurnMarker(ev) {
+  if (!state.showBurns || burnMeshes.length === 0) return null;
   const rect = renderer.domElement.getBoundingClientRect();
   mouseNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
   mouseNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouseNDC, camera);
   const hits = raycaster.intersectObjects(burnMeshes, false);
-  if (hits.length > 0) {
-    const b = hits[0].object.userData.burn;
+  return hits.length > 0 ? { hit: hits[0], rect } : null;
+}
+
+renderer.domElement.addEventListener("pointerdown", (ev) => {
+  pointerDownXY = { x: ev.clientX, y: ev.clientY };
+});
+
+renderer.domElement.addEventListener("pointerup", (ev) => {
+  if (!pointerDownXY) return;
+  const dist = Math.hypot(ev.clientX - pointerDownXY.x, ev.clientY - pointerDownXY.y);
+  pointerDownXY = null;
+  if (dist > 5) return;
+  const res = raycastBurnMarker(ev);
+  if (res && state.missionData) {
+    const b = res.hit.object.userData.burn;
+    const activeBranch = getActiveBranchData();
+    const traj = activeBranch && activeBranch.trajectory;
+    if (b && traj) {
+      state.progress = jdToProgress(traj, b.jd);
+      updateAtProgress();
+    }
+  }
+});
+
+renderer.domElement.addEventListener("pointermove", (ev) => {
+  const res = raycastBurnMarker(ev);
+  if (res) {
+    const { hit, rect } = res;
+    const b = hit.object.userData.burn;
+    renderer.domElement.style.cursor = "pointer";
     tooltip.innerHTML = `
       <div style="font-weight:700;color:#fbbf24;margin-bottom:3px;">🔥 ${b.name}</div>
       <div class="mono" style="font-size:11px;color:#cbd5e1;">${b.ignition_utc}</div>
       <div style="margin-top:4px;">${t("tt_engine")}${b.engine_name}</div>
       <div class="mono">Δv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg</div>
+      <div style="margin-top:4px;font-size:10.5px;color:#38bdf8;">↳ ${t("tt_click_jump")}</div>
     `;
-    tooltip.style.left = `${ev.clientX - rect.left + 14}px`;
-    tooltip.style.top = `${ev.clientY - rect.top + 14}px`;
     tooltip.classList.remove("hidden");
+    const tw = tooltip.offsetWidth || 260;
+    const th = tooltip.offsetHeight || 96;
+    let left = ev.clientX - rect.left + 14;
+    let top = ev.clientY - rect.top + 14;
+    if (left + tw + 12 > rect.width) left = Math.max(12, ev.clientX - rect.left - tw - 14);
+    if (top + th + 12 > rect.height) top = Math.max(12, ev.clientY - rect.top - th - 14);
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
   } else {
+    renderer.domElement.style.cursor = "";
     tooltip.classList.add("hidden");
   }
 });
 
+renderer.domElement.addEventListener("pointerleave", () => {
+  renderer.domElement.style.cursor = "";
+  tooltip.classList.add("hidden");
+});
+
 // ==================== SIDEBAR & PHASE LEGEND ====================
-function renderMissionList() {
-  const listEl = document.getElementById("mission-list");
+function getFilteredCatalog() {
   const q = state.search.trim().toLowerCase();
-  const filtered = state.catalog.filter((m) => {
+  return state.catalog.filter((m) => {
     if (state.filter !== "all" && m.category !== state.filter) return false;
     if (!q) return true;
     return (
       m.name_cn.toLowerCase().includes(q) ||
       m.name_en.toLowerCase().includes(q) ||
       String(m.year).includes(q) ||
+      (m.agency || "").toLowerCase().includes(q) ||
       (m.orbit_type_cn || "").toLowerCase().includes(q) ||
       (m.orbit_type_en || "").toLowerCase().includes(q)
     );
   });
+}
+
+function renderMissionList() {
+  const listEl = document.getElementById("mission-list");
+  const filtered = getFilteredCatalog();
 
   const isEn = getLang() === "en";
-  document.getElementById("mission-count").textContent = String(filtered.length);
+  const countEl = document.getElementById("mission-count");
+  countEl.textContent =
+    filtered.length === state.catalog.length
+      ? String(state.catalog.length)
+      : `${filtered.length} / ${state.catalog.length}`;
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <div>${t("empty_missions")}</div>
+        <button type="button" id="btn-reset-filters" class="link-btn">${t("reset_filters")}</button>
+      </div>
+    `;
+    document.getElementById("btn-reset-filters")?.addEventListener("click", () => {
+      state.filter = "all";
+      state.search = "";
+      document.getElementById("mission-search").value = "";
+      document.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderMissionList();
+    });
+    return;
+  }
+
   listEl.innerHTML = filtered
     .map(
       (m) => `
@@ -1487,9 +1648,12 @@ function renderPhaseLegend() {
     });
   });
 
+  phaseItemNodes = [];
+  lastActivePhaseIdx = -1;
   el.querySelectorAll(".phase-item").forEach((row) => {
+    const idx = Number(row.dataset.phaseIdx);
+    phaseItemNodes.push({ el: row, idx });
     row.addEventListener("click", () => {
-      const idx = Number(row.dataset.phaseIdx);
       const activeBranch = getActiveBranchData();
       const traj = activeBranch && activeBranch.trajectory;
       if (!traj) return;
@@ -1503,7 +1667,17 @@ function renderPhaseLegend() {
 }
 
 // ==================== MISSION DATA DOSSIER PAGE ====================
-function drawLineChart(canvas, xVals, seriesList, yUnit) {
+const chartStateMap = new WeakMap();
+
+function fmtAxisTick(val) {
+  if (Math.abs(val) >= 1e6) return (val / 1e6).toFixed(1) + "M";
+  if (Math.abs(val) >= 10000) return (val / 1000).toFixed(0) + "k";
+  if (Math.abs(val) >= 100) return val.toFixed(0);
+  if (Math.abs(val) >= 10) return val.toFixed(1);
+  return val.toFixed(2);
+}
+
+function drawLineChart(canvas, xVals, seriesList, yUnit, hoverIdx = -1) {
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = canvas.clientWidth || 320;
@@ -1512,29 +1686,40 @@ function drawLineChart(canvas, xVals, seriesList, yUnit) {
   canvas.height = h * dpr;
   ctx.scale(dpr, dpr);
 
-  ctx.clearRect(0, 0, w, h);
-  const padL = 52, padR = 14, padT = 14, padB = 26;
-  const pw = w - padL - padR;
-  const ph = h - padT - padB;
+  const hasRight = seriesList.some((s) => s.axis === "right");
+  const padL = 48, padR = hasRight ? 44 : 14, padT = 18, padB = 24;
+  const pw = Math.max(40, w - padL - padR);
+  const ph = Math.max(40, h - padT - padB);
 
-  let yMin = Infinity, yMax = -Infinity;
-  seriesList.forEach((s) => {
-    for (const v of s.data) {
-      if (v < yMin) yMin = v;
-      if (v > yMax) yMax = v;
-    }
-  });
-  if (yMax <= yMin) { yMax = yMin + 1; }
-  const yPad = (yMax - yMin) * 0.08;
-  yMin = Math.max(0, yMin - yPad);
-  yMax += yPad;
+  const computeRange = (list) => {
+    let lo = Infinity, hi = -Infinity;
+    list.forEach((s) => {
+      for (const v of s.data) {
+        if (Number.isFinite(v)) {
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        }
+      }
+    });
+    if (!Number.isFinite(lo)) return { min: 0, max: 1 };
+    if (hi <= lo) hi = lo + 1;
+    const pad = (hi - lo) * 0.08;
+    return { min: Math.max(0, lo - pad), max: hi + pad };
+  };
 
-  const xMin = xVals[0], xMax = xVals[xVals.length - 1] || 1;
+  const leftSeries = seriesList.filter((s) => s.axis !== "right");
+  const rightSeries = seriesList.filter((s) => s.axis === "right");
+  const leftRange = computeRange(leftSeries.length ? leftSeries : seriesList);
+  const rightRange = hasRight ? computeRange(rightSeries) : leftRange;
+
+  const xMin = xVals[0] ?? 0;
+  const xMax = xVals[xVals.length - 1] ?? 1;
   const xSpan = Math.max(xMax - xMin, 1e-6);
+
+  ctx.clearRect(0, 0, w, h);
 
   // Grid lines & Y labels
   ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-  ctx.fillStyle = "#94a3b8";
   ctx.font = "10px JetBrains Mono, Consolas, monospace";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
@@ -1544,39 +1729,139 @@ function drawLineChart(canvas, xVals, seriesList, yUnit) {
     ctx.moveTo(padL, y);
     ctx.lineTo(w - padR, y);
     ctx.stroke();
-    const val = yMin + (yMax - yMin) * frac;
-    const txt = val >= 10000 ? (val / 1000).toFixed(0) + "k" : val >= 100 ? val.toFixed(0) : val.toFixed(1);
-    ctx.fillText(txt, 4, y + 3);
+
+    const lVal = leftRange.min + (leftRange.max - leftRange.min) * frac;
+    ctx.fillStyle = hasRight ? (leftSeries[0]?.color || "#94a3b8") : "#94a3b8";
+    ctx.textAlign = "right";
+    ctx.fillText(fmtAxisTick(lVal), padL - 5, y + 3);
+
+    if (hasRight) {
+      const rVal = rightRange.min + (rightRange.max - rightRange.min) * frac;
+      ctx.fillStyle = rightSeries[0]?.color || "#38bdf8";
+      ctx.textAlign = "left";
+      ctx.fillText(fmtAxisTick(rVal), w - padR + 5, y + 3);
+    }
   }
+  ctx.textAlign = "left";
 
   // X labels
-  ctx.fillText(`0 d`, padL, h - 7);
-  ctx.fillText(`${(xSpan * 0.5).toFixed(1)} d`, padL + pw * 0.45, h - 7);
-  ctx.fillText(`${xSpan.toFixed(1)} d`, w - padR - 36, h - 7);
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillText("0 d", padL, h - 6);
+  ctx.textAlign = "center";
+  ctx.fillText(`${(xSpan * 0.5).toFixed(1)} d`, padL + pw * 0.5, h - 6);
+  ctx.textAlign = "right";
+  ctx.fillText(`${xSpan.toFixed(1)} d`, w - padR, h - 6);
+  ctx.textAlign = "left";
 
   // Plot series
   seriesList.forEach((s) => {
+    const rng = s.axis === "right" ? rightRange : leftRange;
+    const ySpan = Math.max(rng.max - rng.min, 1e-9);
     ctx.strokeStyle = s.color;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    s.data.forEach((v, idx) => {
+    let started = false;
+    for (let idx = 0; idx < s.data.length; idx++) {
+      const v = s.data[idx];
+      if (!Number.isFinite(v)) continue;
       const x = padL + ((xVals[idx] - xMin) / xSpan) * pw;
-      const y = padT + ph * (1 - (v - yMin) / (yMax - yMin));
-      if (idx === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
+      const y = padT + ph * (1 - (v - rng.min) / ySpan);
+      if (!started) {
+        ctx.moveTo(x, y);
+        started = true;
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
     ctx.stroke();
   });
 
-  // Legend top-right
-  let lx = padL + 6;
+  // Legend top-left (auto-measured spacing so labels never overlap)
+  let lx = padL + 4;
   seriesList.forEach((s) => {
+    const u = s.unit || yUnit;
+    const lbl = `${s.label} (${u})`;
     ctx.fillStyle = s.color;
-    ctx.fillRect(lx, 3, 9, 3);
+    ctx.fillRect(lx, 4, 9, 3);
     ctx.fillStyle = "#cbd5e1";
-    ctx.fillText(`${s.label} (${yUnit})`, lx + 13, 8);
-    lx += 110;
+    ctx.fillText(lbl, lx + 12, 9);
+    lx += ctx.measureText(lbl).width + 22;
   });
+
+  // Interactive hover crosshair + value readout
+  if (hoverIdx >= 0 && hoverIdx < xVals.length) {
+    const hx = padL + ((xVals[hoverIdx] - xMin) / xSpan) * pw;
+    ctx.save();
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(hx, padT);
+    ctx.lineTo(hx, padT + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const lines = [`MET ${(xVals[hoverIdx] - xMin).toFixed(2)} d`];
+    seriesList.forEach((s) => {
+      const v = s.data[hoverIdx];
+      if (!Number.isFinite(v)) return;
+      const rng = s.axis === "right" ? rightRange : leftRange;
+      const ySpan = Math.max(rng.max - rng.min, 1e-9);
+      const hy = padT + ph * (1 - (v - rng.min) / ySpan);
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      const u = s.unit || yUnit;
+      const valStr = Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : v.toFixed(3);
+      lines.push(`${s.label}: ${valStr} ${u}`);
+    });
+
+    const boxW = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 14;
+    const boxH = lines.length * 13 + 8;
+    const bx = hx + 8 + boxW > w - padR ? Math.max(padL, hx - boxW - 8) : hx + 8;
+    const by = padT + 4;
+    ctx.fillStyle = "rgba(5, 8, 17, 0.9)";
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, 5);
+    ctx.fill();
+    ctx.stroke();
+    lines.forEach((l, li) => {
+      ctx.fillStyle = li === 0 ? "#38bdf8" : "#f1f5f9";
+      ctx.fillText(l, bx + 7, by + 13 + li * 13);
+    });
+    ctx.restore();
+  }
+
+  if (!chartStateMap.has(canvas)) {
+    canvas.addEventListener("mousemove", (ev) => {
+      const st = chartStateMap.get(canvas);
+      if (!st) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left;
+      const frac = Math.max(0, Math.min(1, (mx - st.padL) / st.pw));
+      const targetX = st.xMin + frac * st.xSpan;
+      let lo = 0, hi = st.xVals.length - 1;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (st.xVals[mid] <= targetX) lo = mid;
+        else hi = mid;
+      }
+      const idx = Math.abs(st.xVals[hi] - targetX) < Math.abs(st.xVals[lo] - targetX) ? hi : lo;
+      if (idx !== st.hoverIdx) {
+        st.hoverIdx = idx;
+        drawLineChart(canvas, st.xVals, st.seriesList, st.yUnit, idx);
+      }
+    });
+    canvas.addEventListener("mouseleave", () => {
+      const st = chartStateMap.get(canvas);
+      if (!st || st.hoverIdx === -1) return;
+      st.hoverIdx = -1;
+      drawLineChart(canvas, st.xVals, st.seriesList, st.yUnit, -1);
+    });
+  }
+  chartStateMap.set(canvas, { xVals, seriesList, yUnit, padL, pw, xMin, xSpan, hoverIdx });
 }
 
 function fmtNum(v, digits = null) {
@@ -1588,6 +1873,133 @@ function fmtNum(v, digits = null) {
 function fmtInt(v) {
   if (typeof v !== "number" || !Number.isFinite(v)) return "—";
   return Math.round(v).toLocaleString();
+}
+
+const SVG_ICONS = {
+  clock: `<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>`,
+  flame: `<path d="M12 3c.5 3.5-2.5 5.2-2.5 8.5a4.5 4.5 0 0 0 9 0c0-3-2-5.5-3.5-7.5-.3 1.5-1.2 2.4-2.2 2.5C13.2 5 12.6 3.7 12 3z"/>`,
+  fuel: `<path d="M6 4h8a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><line x1="7" y1="9" x2="13" y2="9"/>`,
+  altitude: `<circle cx="12" cy="16" r="5"/><path d="M12 3v6"/><polyline points="9 6 12 3 15 6"/>`,
+  scale: `<path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-2.5 6h5L7 7z"/><path d="M17 7l-2.5 6h5L17 7z"/>`,
+  speed: `<path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><line x1="12" y1="13" x2="16.5" y2="8.5"/><circle cx="12" cy="13" r="1.5"/>`,
+  agency: `<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18"/>`,
+  sat: `<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M2 10h5v4H2zM17 10h5v4h-5zM12 15v5"/>`,
+  rocket: `<path d="M12 2c3.5 2.5 5 6.5 5 11l-5 3-5-3c0-4.5 1.5-8.5 5-11z"/><circle cx="12" cy="9" r="1.5"/><path d="M7 13l-3 3 3 1M17 13l3 3-3 1"/>`,
+  pin: `<path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>`,
+  calendar: `<rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/>`,
+  orbit: `<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/>`,
+  cpu: `<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>`,
+  chart: `<polyline points="3 17 9 11 13 15 21 7"/><polyline points="16 7 21 7 21 12"/>`,
+  check: `<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><polyline points="8.5 12.5 11 15 16 9.5"/>`,
+  layers: `<polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 16.5 12 21.5 21 16.5"/>`,
+  book: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="15" y2="11"/>`,
+  branches: `<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M6 12c0-2 3-4 9.5-4"/>`,
+};
+
+function ico(name) {
+  const body = SVG_ICONS[name] || "";
+  return `<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+const barChartStateMap = new WeakMap();
+
+function drawBurnBarChart(canvas, maneuvers) {
+  if (!canvas || !Array.isArray(maneuvers) || maneuvers.length === 0) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth || 640;
+  const h = canvas.clientHeight || 170;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 48, padR = 16, padT = 22, padB = 34;
+  const pw = Math.max(60, w - padL - padR);
+  const ph = Math.max(40, h - padT - padB);
+
+  const maxVal = Math.max(1, ...maneuvers.map((b) => Math.max(Number(b.dv_mag_ms) || 0, Number(b.gravity_loss_ms) || 0))) * 1.15;
+
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "10px JetBrains Mono, Consolas, monospace";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const frac = i / 4;
+    const y = padT + ph * (1 - frac);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(w - padR, y);
+    ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(fmtAxisTick(maxVal * frac), padL - 5, y + 3);
+  }
+  ctx.textAlign = "left";
+
+  // Legend
+  ctx.fillStyle = "#f59e0b";
+  ctx.fillRect(padL + 4, 5, 9, 6);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.fillText("Δv (m/s)", padL + 17, 11);
+  ctx.fillStyle = "#fb7185";
+  ctx.fillRect(padL + 84, 5, 9, 6);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.fillText("Gravity Loss (m/s)", padL + 97, 11);
+
+  const count = maneuvers.length;
+  const slotW = pw / count;
+  const barW = Math.max(6, Math.min(34, slotW * 0.52));
+  const glW = Math.max(3, Math.min(10, barW * 0.35));
+
+  maneuvers.forEach((b, i) => {
+    const dv = Math.max(0, Number(b.dv_mag_ms) || 0);
+    const gl = Math.max(0, Number(b.gravity_loss_ms) || 0);
+    const cx = padL + slotW * (i + 0.5);
+    const bh = (dv / maxVal) * ph;
+    const gh = (gl / maxVal) * ph;
+
+    // Δv bar
+    const x0 = cx - barW / 2;
+    const y0 = padT + ph - bh;
+    ctx.fillStyle = "rgba(245, 158, 11, 0.85)";
+    ctx.fillRect(x0, y0, barW, bh);
+
+    // Gravity loss overlay bar
+    if (gh > 0.5) {
+      ctx.fillStyle = "rgba(251, 113, 133, 0.9)";
+      ctx.fillRect(x0 + barW - glW, padT + ph - gh, glW, gh);
+    }
+
+    // Top numeric label
+    if (count <= 14) {
+      ctx.fillStyle = "#fde68a";
+      ctx.textAlign = "center";
+      ctx.fillText(dv >= 100 ? Math.round(dv).toString() : dv.toFixed(1), cx, Math.max(padT + 9, y0 - 3));
+    }
+
+    // X label
+    const shortLbl = (b.name || `#${i + 1}`).split(/[\s(（]/)[0].slice(0, count > 10 ? 5 : 9);
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "center";
+    ctx.fillText(shortLbl, cx, h - 10);
+  });
+  ctx.textAlign = "left";
+  barChartStateMap.set(canvas, maneuvers);
+}
+
+function jumpToDossierEpoch(jd, branchId = null) {
+  if (branchId && branchId !== state.activeBranchId) {
+    state.activeBranchId = branchId;
+    state.hiddenPhases.clear();
+    state.dirty3D = true;
+  }
+  switchView("3d");
+  const activeBranch = getActiveBranchData();
+  const traj = activeBranch && activeBranch.trajectory;
+  if (traj && Number.isFinite(jd)) {
+    state.progress = jdToProgress(traj, jd);
+    updateAtProgress();
+  }
 }
 
 function buildPhaseStatsFallback(m) {
@@ -1650,9 +2062,118 @@ function renderDossier() {
   if (sc.csm_tei_mass_kg) massRows.push([t("kv_csm_tei_mass"), `${fmtNum(sc.csm_tei_mass_kg)} kg`]);
   massRows.push(
     [t("kv_main_prop"), sc.engine_name || "—"],
-    [t("kv_thrust_isp"), `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`],
-    [t("kv_cr_cd"), `${sc.cr ?? "—"} / ${sc.cd ?? "—"}${t("kv_cr_cd_note")}`]
+    [t("kv_thrust_isp"), `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`]
   );
+  if (sc.tcm_thrust_n) {
+    massRows.push([t("kv_tcm_prop"), `${fmtNum(sc.tcm_thrust_n)} N / ${sc.tcm_isp_s ?? "—"} s`]);
+  }
+  if (typeof sc.main_thrust_n === "number" && typeof sc.initial_mass_kg === "number" && sc.initial_mass_kg > 0) {
+    const a0 = sc.main_thrust_n / sc.initial_mass_kg;
+    const ve = typeof sc.isp_s === "number" ? sc.isp_s * 9.80665 : null;
+    massRows.push([
+      t("kv_init_accel"),
+      `${a0.toFixed(3)} m/s² (${(a0 / 9.80665).toFixed(4)} g)${ve ? ` / ${Math.round(ve).toLocaleString()} m/s` : ""}`,
+    ]);
+  }
+  if (typeof sc.area_m2 === "number" && typeof sc.initial_mass_kg === "number" && sc.initial_mass_kg > 0) {
+    const amr = sc.area_m2 / sc.initial_mass_kg;
+    massRows.push([t("kv_area_amr"), `${sc.area_m2.toFixed(1)} m² / ${amr.toFixed(5)} m²/kg`]);
+  }
+  massRows.push([t("kv_cr_cd"), `${sc.cr ?? "—"} / ${sc.cd ?? "—"}${t("kv_cr_cd_note")}`]);
+
+  // Derived mission-level engineering stats from true HPOP outputs
+  const maneuvers = Array.isArray(m.maneuvers) ? m.maneuvers : [];
+  const totalBurnDur = maneuvers.reduce((acc, b) => acc + (Number(b.burn_duration_s) || 0), 0);
+  const totalGravLoss = maneuvers.reduce((acc, b) => acc + (Number(b.gravity_loss_ms) || 0), 0);
+  const tr = m.trajectory || {};
+  const primaryVArr = (isMarsMission(m) && tr.v_helio ? tr.v_helio : tr.v_eme2000) || [];
+  let maxPrimaryV = 0;
+  for (let i = 0; i < primaryVArr.length; i++) {
+    const v = primaryVArr[i];
+    const spd = Math.hypot(v[0], v[1], v[2]);
+    if (spd > maxPrimaryV) maxPrimaryV = spd;
+  }
+  const initMass = Number(met.mass_initial_kg ?? sc.initial_mass_kg) || 0;
+  const dryMass = Number(sc.dry_mass_kg) || 0;
+  const propUsed = Number(met.propellant_used_kg) || 0;
+  const finalMass = Number(met.mass_final_kg) || Math.max(0, initMass - propUsed);
+  const propFracPct = initMass > 0 ? ((propUsed / initMass) * 100).toFixed(1) : "0.0";
+  const marginKg = finalMass - dryMass;
+
+  // Mass budget bar segments
+  const mbSegs = [];
+  if (initMass > 0) {
+    const stagedKg = Math.max(0, initMass - propUsed - finalMass);
+    const effectiveDry = Math.min(dryMass, finalMass);
+    const residualProp = Math.max(0, finalMass - effectiveDry);
+    if (effectiveDry > 0.5) mbSegs.push({ label: t("mb_dry"), kg: effectiveDry, color: "#38bdf8" });
+    if (residualProp > 0.5) mbSegs.push({ label: t("mb_margin"), kg: residualProp, color: "#34d399" });
+    if (propUsed > 0.5) mbSegs.push({ label: t("mb_prop"), kg: propUsed, color: "#f59e0b" });
+    if (stagedKg > 1.0) mbSegs.push({ label: t("mb_staged"), kg: stagedKg, color: "#818cf8" });
+  }
+  const mbTotal = mbSegs.reduce((s, x) => s + x.kg, 0) || 1;
+  const massBudgetHtml = mbSegs.length
+    ? `
+      <div class="mass-budget">
+        <div class="mass-budget-label">${t("mass_budget_title")}</div>
+        <div class="stacked-bar">
+          ${mbSegs
+            .map((s) => `<div class="stacked-seg" style="width:${((s.kg / mbTotal) * 100).toFixed(2)}%;background:${s.color}" title="${s.label}: ${fmtNum(s.kg, 1)} kg (${((s.kg / mbTotal) * 100).toFixed(1)}%)"></div>`)
+            .join("")}
+        </div>
+        <div class="stacked-legend">
+          ${mbSegs
+            .map((s) => `<span class="stacked-legend-item"><span class="stacked-dot" style="background:${s.color}"></span>${s.label} <strong class="mono">${fmtNum(s.kg, 0)} kg</strong> (${((s.kg / mbTotal) * 100).toFixed(1)}%)</span>`)
+            .join("")}
+        </div>
+      </div>`
+    : "";
+
+  const totalPhaseHours = phases.reduce((acc, p) => acc + (Number(p.duration_h) || 0), 0) || 1;
+  const phaseTimelineHtml = phases.length
+    ? `
+      <div style="margin-bottom:14px;">
+        <div class="mass-budget-label">${t("phase_timeline_title")}</div>
+        <div class="stacked-bar" style="height:13px;">
+          ${phases
+            .map((p, idx) => {
+              const pct = Math.max(1.2, ((Number(p.duration_h) || 0) / totalPhaseHours) * 100);
+              const name = pick(p, "name_cn", "name_en");
+              const durTxt = p.duration_h >= 24 ? `${(p.duration_h / 24).toFixed(1)} d` : `${Number(p.duration_h || 0).toFixed(1)} h`;
+              return `<div class="stacked-seg clickable" data-jump-phase="${idx}" style="width:${pct.toFixed(2)}%;background:${p.color}" title="${name} · ${durTxt}"></div>`;
+            })
+            .join("")}
+        </div>
+      </div>`
+    : "";
+
+  const branchesList = Array.isArray(m.branches) && m.branches.length > 1 ? m.branches : [];
+  const branchesCardHtml = branchesList.length
+    ? `
+    <div class="card">
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("branches")}</span>${t("card_branches", { n: branchesList.length })}</span></div>
+      <div class="branch-grid">
+        ${branchesList
+          .map((b) => {
+            const bPhases = b.is_primary ? phases.length : (b.phases?.length || 0);
+            const bBurns = b.is_primary ? maneuvers.length : (b.maneuvers?.length || 0);
+            const bTof = b.is_primary ? met.tof_days : b.tof_days;
+            return `
+            <div class="branch-card">
+              <div class="branch-card-left">
+                <span class="branch-dot" style="background:${b.color || "#38bdf8"}"></span>
+                <div style="min-width:0;">
+                  <div class="branch-name">${getBranchDisplayName(m, b)} <span class="badge ${b.is_primary ? "badge-cyan" : "badge-emerald"}" style="padding:1px 6px;font-size:10px;margin-left:4px;">${b.is_primary ? t("branch_primary_tag") : t("branch_sub_tag")}</span></div>
+                  <div class="branch-meta">${typeof bTof === "number" ? bTof.toFixed(2) + " d" : "—"} · ${bPhases} ${t("unit_phases")} · ${bBurns} burns</div>
+                </div>
+              </div>
+              <button type="button" class="jump-3d-btn" data-jump-branch="${b.branch_id}">${t("branch_view_3d")}</button>
+            </div>`;
+          })
+          .join("")}
+      </div>
+    </div>`
+    : "";
 
   const scImgExt = m.mission_id === "09_Queqiao2" ? "png" : "jpg";
   const scImg = m.spacecraft_image || {
@@ -1671,6 +2192,15 @@ function renderDossier() {
   const scTag = isEn ? (scImg.tag_en || t("sc_img_tag_default")) : (scImg.tag_cn || t("sc_img_tag_default"));
   const scCapMain = isEn ? (scImg.caption_en || scImg.caption_cn) : (scImg.caption_cn || scImg.caption_en);
   const scCapSub = isEn ? (scImg.caption_cn || "") : (scImg.caption_en || "");
+  const marsOrbitSub =
+    met.science_orbit_label && !met.science_orbit_label.startsWith("0 × 0")
+      ? met.science_orbit_label
+      : met.science_orbit_label && met.science_orbit_label.startsWith("0 × 0")
+      ? t("mars_edl_label")
+      : t("kpi_mars_sci_fallback");
+  const trajStartUtc = tr.utc && tr.utc.length ? tr.utc[0].slice(0, 10) : "—";
+  const trajEndUtc = tr.utc && tr.utc.length ? tr.utc[tr.utc.length - 1].slice(0, 10) : "—";
+  const trajPts = tr.jd ? tr.jd.length : 0;
 
   const creditHtml = scImg.source_url
     ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`
@@ -1690,11 +2220,12 @@ function renderDossier() {
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-meta-row">
-            <span>🏛 ${t("meta_agency")}<strong>${m.country} · ${m.agency}</strong></span>
-            <span>🛰 COSPAR：<strong class="mono">${m.cospar_id}</strong></span>
-            <span>🚀 ${t("meta_lv")}<strong>${m.launch_vehicle}</strong></span>
-            <span>📍 ${t("meta_site")}<strong>${m.launch_site}</strong></span>
-            <span>⏱ ${t("meta_launch")}<strong class="mono">${m.launch_utc}</strong></span>
+            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${m.country} · ${m.agency}</strong></span>
+            <span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${m.cospar_id}</strong></span>
+            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${m.launch_vehicle}</strong></span>
+            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${m.launch_site}</strong></span>
+            <span class="meta-chip">${ico("calendar")}${t("meta_launch")}<strong class="mono">${m.launch_utc}</strong></span>
+            <span class="meta-chip">${ico("orbit")}${t("meta_orbit_type")}<strong>${pick(m, "orbit_type_cn", "orbit_type_en")}</strong></span>
           </div>
           <p class="hero-desc">${pick(m, "description_cn", "description_en")}</p>
         </div>
@@ -1717,37 +2248,66 @@ function renderDossier() {
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">${t("kpi_tof")}</div>
+        <div class="kpi-head">
+          <div class="kpi-label">${t("kpi_tof")}</div>
+          <span class="kpi-icon">${ico("clock")}</span>
+        </div>
         <div class="kpi-val">${typeof met.tof_days === "number" ? met.tof_days.toFixed(2) : "—"} d</div>
         <div class="kpi-sub">${t("kpi_tof_sub", { n: phases.length })}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${t("kpi_dv")}</div>
+        <div class="kpi-head">
+          <div class="kpi-label">${t("kpi_dv")}</div>
+          <span class="kpi-icon amber">${ico("flame")}</span>
+        </div>
         <div class="kpi-val">${fmtNum(met.total_dv_ms)} m/s</div>
-        <div class="kpi-sub">${t("kpi_dv_sub", { v: fmtNum(met.spacecraft_dv_ms) })}</div>
+        <div class="kpi-sub">${totalGravLoss > 0 ? t("kpi_gloss_sub", { g: fmtNum(totalGravLoss, 1) }) : t("kpi_dv_sub", { v: fmtNum(met.spacecraft_dv_ms) })}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${t("kpi_prop")}</div>
+        <div class="kpi-head">
+          <div class="kpi-label">${t("kpi_prop")}</div>
+          <span class="kpi-icon rose">${ico("fuel")}</span>
+        </div>
         <div class="kpi-val">${fmtNum(met.propellant_used_kg)} kg</div>
-        <div class="kpi-sub">${t("kpi_prop_sub")}</div>
+        <div class="kpi-sub">${t("kpi_prop_frac", { pct: propFracPct })}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${marsMode ? t("kpi_min_alt_mars") : t("kpi_min_alt_lunar")}</div>
+        <div class="kpi-head">
+          <div class="kpi-label">${marsMode ? t("kpi_min_alt_mars") : t("kpi_min_alt_lunar")}</div>
+          <span class="kpi-icon emerald">${ico("altitude")}</span>
+        </div>
         <div class="kpi-val">${fmtNum(marsMode ? met.min_mars_alt_km : met.min_lunar_alt_km)} km</div>
-        <div class="kpi-sub">${marsMode ? (met.science_orbit_label || t("kpi_mars_sci_fallback")) : lunarCoe}</div>
+        <div class="kpi-sub">${marsMode ? marsOrbitSub : lunarCoe}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <div class="kpi-label">${t("kpi_final_mass")}</div>
+          <span class="kpi-icon indigo">${ico("scale")}</span>
+        </div>
+        <div class="kpi-val">${fmtNum(finalMass, 1)} kg</div>
+        <div class="kpi-sub">${marginKg >= 0 ? t("kpi_margin_sub", { v: fmtNum(marginKg, 1) }) : t("kpi_dry_ref_sub", { v: fmtNum(dryMass) })}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <div class="kpi-label">${t("kpi_peak_vel")}</div>
+          <span class="kpi-icon">${ico("speed")}</span>
+        </div>
+        <div class="kpi-val">${maxPrimaryV > 0 ? maxPrimaryV.toFixed(2) : "—"} km/s</div>
+        <div class="kpi-sub">${t("kpi_burn_summary", { n: maneuvers.length, dur: Math.round(totalBurnDur).toLocaleString() })}</div>
       </div>
     </div>
 
     <div class="two-col">
       <div class="card">
-        <div class="card-title">${t("card_sc_params")}</div>
+        <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("sat")}</span>${t("card_sc_params")}</span></div>
         <table class="kv-table">
           ${massRows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}
         </table>
+        ${massBudgetHtml}
       </div>
 
       <div class="card">
-        <div class="card-title">${t("card_hpop")}</div>
+        <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("cpu")}</span>${t("card_hpop")}</span></div>
         <table class="kv-table">
           <tr><th>${t("hpop_ephem")}</th><td>${m.hpop_model.ephemeris}</td></tr>
           <tr><th>${t("hpop_earth_g")}</th><td>${m.hpop_model.earth_gravity}</td></tr>
@@ -1755,12 +2315,16 @@ function renderDossier() {
           <tr><th>${t("hpop_third")}</th><td>${m.hpop_model.third_bodies}</td></tr>
           <tr><th>${t("hpop_nongrav")}</th><td>${m.hpop_model.non_gravitational}</td></tr>
           <tr><th>${t("hpop_integ")}</th><td>${m.hpop_model.integrator}</td></tr>
+          <tr><th>${t("kv_burn_totals")}</th><td>${Math.round(totalBurnDur).toLocaleString()} s / ${totalGravLoss.toFixed(1)} m/s</td></tr>
+          <tr><th>${t("kv_traj_span")}</th><td>${trajStartUtc} → ${trajEndUtc} (${trajPts.toLocaleString()} pts)</td></tr>
         </table>
       </div>
     </div>
 
+    ${branchesCardHtml}
+
     <div class="card">
-      <div class="card-title">${t("card_charts")}</div>
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("chart")}</span>${t("card_charts")}</span></div>
       <div class="charts-grid">
         <div class="chart-box">
           <div class="chart-title">${marsMode ? t("chart_dist_mars") : t("chart_dist_lunar")}</div>
@@ -1771,14 +2335,23 @@ function renderDossier() {
           <canvas id="chart-vel" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
+          <div class="chart-title">${marsMode ? t("chart_alt_mars") : t("chart_alt_lunar")}</div>
+          <canvas id="chart-alt" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-box">
           <div class="chart-title">${t("chart_mass")}</div>
           <canvas id="chart-mass" class="chart-canvas"></canvas>
         </div>
+        ${maneuvers.length > 0 ? `
+        <div class="chart-box chart-wide">
+          <div class="chart-title">${t("chart_dv_bar")}</div>
+          <canvas id="chart-dv-bar" class="chart-canvas"></canvas>
+        </div>` : ""}
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">${t("card_benchmarks")}</div>
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("check")}</span>${t("card_benchmarks")}</span></div>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead><tr><th>${t("th_metric")}</th><th>${t("th_hist")}</th><th>${t("th_recon")}</th></tr></thead>
@@ -1792,18 +2365,18 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">${t("card_maneuvers", { n: m.maneuvers.length })}</div>
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("flame")}</span>${t("card_maneuvers", { n: maneuvers.length })}</span></div>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>#</th><th>${t("th_mv_name")}</th><th>${t("th_mv_engine")}</th><th>${t("th_mv_utc")}</th><th>${t("th_mv_dur")}</th><th>${t("th_mv_dv")}</th><th>${t("th_mv_gloss")}</th><th>${t("th_mv_prop")}</th>
+              <th>#</th><th>${t("th_mv_name")}</th><th>${t("th_mv_engine")}</th><th>${t("th_mv_utc")}</th><th>${t("th_mv_dur")}</th><th>${t("th_mv_dv")}</th><th>${t("th_mv_gloss")}</th><th>${t("th_mv_prop")}</th><th>${t("th_action")}</th>
             </tr>
           </thead>
           <tbody>
             ${
-              m.maneuvers.length > 0
-                ? m.maneuvers
+              maneuvers.length > 0
+                ? maneuvers
                     .map(
                       (b, i) => `
                 <tr>
@@ -1815,10 +2388,11 @@ function renderDossier() {
                   <td class="mono" style="color:var(--amber)">${b.dv_mag_ms}</td>
                   <td class="mono">${b.gravity_loss_ms}</td>
                   <td class="mono">${b.propellant_used_kg}</td>
+                  <td><button type="button" class="jump-3d-btn" data-jump-jd="${b.jd}">${t("btn_jump_3d")}</button></td>
                 </tr>`
                     )
                     .join("")
-                : `<tr><td colspan="8" style="text-align:center;color:var(--text-2);">${t("mv_empty")}</td></tr>`
+                : `<tr><td colspan="9" style="text-align:center;color:var(--text-2);">${t("mv_empty")}</td></tr>`
             }
           </tbody>
         </table>
@@ -1826,12 +2400,13 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">${t("card_phases", { n: phases.length })}</div>
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("layers")}</span>${t("card_phases", { n: phases.length })}</span></div>
+      ${phaseTimelineHtml}
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>${t("th_ph_name")}</th><th>${t("th_ph_start")}</th><th>${t("th_ph_end")}</th><th>${t("th_ph_dur")}</th><th>${t("th_ph_rearth")}</th><th>${marsMode ? t("th_ph_rmars") : t("th_ph_rmoon")}</th><th>${t("th_ph_mass")}</th>
+              <th>${t("th_ph_name")}</th><th>${t("th_ph_start")}</th><th>${t("th_ph_end")}</th><th>${t("th_ph_dur")}</th><th>${t("th_ph_rearth")}</th><th>${marsMode ? t("th_ph_rmars") : t("th_ph_rmoon")}</th><th>${t("th_ph_mass")}</th><th>${t("th_action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -1854,6 +2429,7 @@ function renderDossier() {
                 <td class="mono">${fmtInt(minE)} ~ ${fmtInt(maxE)}</td>
                 <td class="mono">${fmtInt(minM)} ~ ${fmtInt(maxM)}</td>
                 <td class="mono">${fmtNum(m0)} → ${fmtNum(m1)}</td>
+                <td><button type="button" class="jump-3d-btn" data-jump-phase="${idx}">${t("btn_jump_3d")}</button></td>
               </tr>`;
               })
               .join("")}
@@ -1863,9 +2439,9 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">${t("card_refs")}</div>
+      <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("book")}</span>${t("card_refs")}</span></div>
       <ul class="ref-list">
-        ${m.references.map((r) => `<li>📄 <a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></li>`).join("")}
+        ${m.references.map((r) => `<li>${ico("book")} <a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></li>`).join("")}
       </ul>
     </div>
   `;
@@ -1877,25 +2453,46 @@ function renderDossier() {
     scImgWrap.addEventListener("click", () => openSpacecraftLightbox(scImg));
   }
 
+  // Bind 3D jump buttons for branches, maneuvers, and phases
+  el.querySelectorAll("[data-jump-branch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      jumpToDossierEpoch(NaN, btn.dataset.jumpBranch);
+    });
+  });
+  el.querySelectorAll("[data-jump-jd]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      jumpToDossierEpoch(Number(btn.dataset.jumpJd), "primary");
+    });
+  });
+  el.querySelectorAll("[data-jump-phase]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.jumpPhase);
+      const firstI = tr.phase_idx ? tr.phase_idx.indexOf(idx) : -1;
+      const targetJd = firstI >= 0 && tr.jd ? tr.jd[firstI] : NaN;
+      jumpToDossierEpoch(targetJd, "primary");
+    });
+  });
+
   const viewDossierEl = document.getElementById("view-dossier");
   if (viewDossierEl) viewDossierEl.scrollTop = 0;
 
   // Draw 2D engineering charts after DOM paints
   requestAnimationFrame(() => {
-    const tr = m.trajectory;
     const tDays = tr.jd.map((j) => j - tr.jd[0]);
-    const marsMode = isMarsMission(m);
     const vEci = (marsMode && tr.v_helio ? tr.v_helio : tr.v_eme2000).map((v) => Math.hypot(v[0], v[1], v[2]));
     const vLci = (marsMode && tr.v_mci ? tr.v_mci : tr.v_lci).map((v) => Math.hypot(v[0], v[1], v[2]));
 
     const cDist = document.getElementById("chart-dist");
     const cVel = document.getElementById("chart-vel");
+    const cAlt = document.getElementById("chart-alt");
     const cMass = document.getElementById("chart-mass");
+    const cDvBar = document.getElementById("chart-dv-bar");
     if (cDist) {
       if (marsMode && tr.r_mars_km) {
+        const rSunAu = (tr.r_sun_km || tr.r_earth_km).map((v) => v / AU_KM);
         drawLineChart(cDist, tDays, [
-          { label: "r_Mars", color: "#f97316", data: tr.r_mars_km },
-          { label: "r_Sun", color: "#38bdf8", data: tr.r_sun_km || tr.r_earth_km },
+          { label: "r_Mars", color: "#f97316", data: tr.r_mars_km, unit: "km", axis: "left" },
+          { label: "r_Sun", color: "#38bdf8", data: rSunAu, unit: "AU", axis: "right" },
         ], "km");
       } else {
         drawLineChart(cDist, tDays, [
@@ -1910,10 +2507,26 @@ function renderDossier() {
         { label: marsMode ? "v_MCI" : "v_LCI", color: "#a78bfa", data: vLci },
       ], "km/s");
     }
+    if (cAlt) {
+      if (marsMode && tr.r_mars_km) {
+        const hMars = tr.r_mars_km.map((r) => Math.max(0, r - R_MARS_KM));
+        drawLineChart(cAlt, tDays, [
+          { label: "h_Mars", color: "#f97316", data: hMars },
+        ], "km");
+      } else {
+        const hMoon = tr.r_moon_km.map((r) => Math.max(0, r - R_MOON_KM));
+        drawLineChart(cAlt, tDays, [
+          { label: "h_Moon", color: "#38bdf8", data: hMoon },
+        ], "km");
+      }
+    }
     if (cMass) {
       drawLineChart(cMass, tDays, [
         { label: "Mass", color: "#fb7185", data: tr.mass_kg },
       ], "kg");
+    }
+    if (cDvBar && maneuvers.length > 0) {
+      drawBurnBarChart(cDvBar, maneuvers);
     }
   });
 }
@@ -1942,10 +2555,120 @@ function closeSpacecraftLightbox() {
   if (modal) modal.classList.add("hidden");
 }
 
+function closeShortcutsModal() {
+  dom.shortcutsModal?.classList.add("hidden");
+}
+
+function toggleShortcutsModal() {
+  if (!dom.shortcutsModal) return;
+  dom.shortcutsModal.classList.toggle("hidden");
+}
+
 document.getElementById("sc-lightbox-close")?.addEventListener("click", closeSpacecraftLightbox);
 document.getElementById("sc-lightbox-backdrop")?.addEventListener("click", closeSpacecraftLightbox);
+document.getElementById("shortcuts-close")?.addEventListener("click", closeShortcutsModal);
+document.getElementById("shortcuts-backdrop")?.addEventListener("click", closeShortcutsModal);
+dom.btnShortcuts?.addEventListener("click", toggleShortcutsModal);
+
+function setSceneLoading(visible, label = null) {
+  if (!dom.sceneLoading) return;
+  if (label && dom.sceneLoadingText) dom.sceneLoadingText.textContent = label;
+  dom.sceneLoading.classList.toggle("hidden", !visible);
+}
+
+function showSceneError(missionId, err) {
+  if (!dom.sceneError || !dom.sceneErrorText) return;
+  dom.sceneErrorText.textContent = `${t("err_title")} (${missionId}): ${String(err && err.message ? err.message : err)}`;
+  dom.sceneError.classList.remove("hidden");
+  if (dom.btnSceneRetry) {
+    dom.btnSceneRetry.onclick = () => selectMission(missionId);
+  }
+}
+
+function hideSceneError() {
+  dom.sceneError?.classList.add("hidden");
+}
+
+function syncUrlParams() {
+  try {
+    const url = new URL(window.location.href);
+    if (state.activeMissionId) url.searchParams.set("mission", state.activeMissionId);
+    url.searchParams.set("view", state.activeView);
+    url.searchParams.set("lang", getLang());
+    history.replaceState(null, "", url.toString());
+  } catch {
+    // Ignore history API errors in restricted contexts
+  }
+}
+
+function setSidebarCollapsed(collapsed, persist = true) {
+  state.sidebarCollapsed = collapsed;
+  dom.workspace?.classList.toggle("sidebar-collapsed", collapsed);
+  dom.btnToggleSidebar?.classList.toggle("active", !collapsed);
+  if (persist) {
+    try {
+      localStorage.setItem("astraea_sidebar_collapsed", collapsed ? "1" : "0");
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  onResize();
+  setTimeout(onResize, 240);
+}
+
+dom.btnToggleSidebar?.addEventListener("click", () => {
+  setSidebarCollapsed(!state.sidebarCollapsed);
+});
+
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeSpacecraftLightbox();
+  if (e.key === "Escape") {
+    closeSpacecraftLightbox();
+    closeShortcutsModal();
+    return;
+  }
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) {
+    return;
+  }
+  const key = e.key;
+  if (key === "?" || key.toLowerCase() === "h") {
+    e.preventDefault();
+    toggleShortcutsModal();
+  } else if (key === " ") {
+    e.preventDefault();
+    state.playing = !state.playing;
+    playBtn.textContent = state.playing ? "❚❚" : "▶";
+  } else if (key === "ArrowLeft" || key === "ArrowRight") {
+    e.preventDefault();
+    const step = e.shiftKey ? 0.002 : 0.015;
+    state.progress = Math.max(0, Math.min(1, state.progress + (key === "ArrowRight" ? step : -step)));
+    updateAtProgress();
+  } else if (key.toLowerCase() === "v") {
+    switchView(state.activeView === "3d" ? "dossier" : "3d");
+  } else if (key.toLowerCase() === "b") {
+    setSidebarCollapsed(!state.sidebarCollapsed);
+  } else if (key.toLowerCase() === "p" && state.activeView === "3d") {
+    setPhasePanelVisible(!state.showPhasePanel);
+  } else if (key.toLowerCase() === "s" && state.activeView === "3d") {
+    document.getElementById("btn-scale")?.click();
+  } else if (key.toLowerCase() === "f" && state.activeView === "3d") {
+    const visibleBtns = [...document.querySelectorAll("#frame-switcher .seg-btn")].filter((b) => b.style.display !== "none");
+    if (visibleBtns.length > 1) {
+      const idx = visibleBtns.findIndex((b) => b.dataset.frame === state.frame);
+      visibleBtns[(idx + 1) % visibleBtns.length].click();
+    }
+  } else if (key === "[" || key === "]") {
+    const list = getFilteredCatalog();
+    if (list.length > 1) {
+      const idx = list.findIndex((m) => m.mission_id === state.activeMissionId);
+      const nextIdx = (idx + (key === "]" ? 1 : -1) + list.length) % list.length;
+      selectMission(list[nextIdx].mission_id);
+    }
+  } else if (state.activeView === "3d" && ["1", "2", "3", "4"].includes(key)) {
+    const marsMode = isMarsMission(state.missionData);
+    const map = { "1": "overview", "2": "earth", "3": marsMode ? "mars" : "moon", "4": "sc" };
+    focusCamera(map[key]);
+  }
 });
 
 // ==================== MISSION LOADING & VIEW SWITCH ====================
@@ -1996,13 +2719,13 @@ function sync3DSceneFromMissionData() {
     renderPhaseLegend();
     renderTimelineMarkers();
     rebuildOrbitScene();
-    focusCamera("overview");
+    focusCamera("overview", true);
   } catch (err) {
     console.error("Failed to rebuild 3D orbit scene:", err);
   }
 }
 
-async function selectMission(missionId) {
+async function selectMission(missionId, opts = {}) {
   if (!missionId) return;
   const token = ++state.missionLoadToken;
 
@@ -2012,15 +2735,19 @@ async function selectMission(missionId) {
   }
 
   closeSpacecraftLightbox();
+  hideSceneError();
   state.activeMissionId = missionId;
   state.activeBranchId = "primary";
   state.hiddenPhases.clear();
   state.progress = 0.0;
+  lastTelemPhaseKey = "";
+  lastTelemLabelKey = "";
   updateMissionSelectionUI(missionId);
+  syncUrlParams();
 
   const catItem = state.catalog.find((m) => m.mission_id === missionId);
   if (catItem) {
-    document.getElementById("hdr-mission-badge").textContent = `${pick(catItem, "name_cn", "name_en")} · ${catItem.year}`;
+    dom.hdrMissionBadge.textContent = `${pick(catItem, "name_cn", "name_en")} · ${catItem.year}`;
   }
 
   let data = state.missionCache.get(missionId);
@@ -2031,6 +2758,8 @@ async function selectMission(missionId) {
   } else {
     if (state.activeView === "dossier") {
       renderDossierLoading(catItem);
+    } else {
+      setSceneLoading(true, `${t("loading_3d_label")} ${catItem ? pick(catItem, "name_cn", "name_en") : missionId}`);
     }
     const controller = new AbortController();
     state.activeFetchController = controller;
@@ -2043,9 +2772,12 @@ async function selectMission(missionId) {
     } catch (err) {
       if (err && err.name === "AbortError") return;
       if (token === state.missionLoadToken) {
+        setSceneLoading(false);
         console.error(`Failed to load mission ${missionId}:`, err);
         if (state.activeView === "dossier") {
           renderDossierError(missionId, err);
+        } else {
+          showSceneError(missionId, err);
         }
       }
       return;
@@ -2058,8 +2790,9 @@ async function selectMission(missionId) {
     if (token !== state.missionLoadToken || state.activeMissionId !== missionId) {
       return;
     }
+    setSceneLoading(false);
     state.missionCache.set(missionId, data);
-    if (state.missionCache.size > 12) {
+    if (state.missionCache.size > 16) {
       const oldestKey = state.missionCache.keys().next().value;
       if (oldestKey !== undefined) state.missionCache.delete(oldestKey);
     }
@@ -2082,15 +2815,19 @@ async function selectMission(missionId) {
     if (c === "sun" || c === "mars") btn.style.display = marsMode ? "" : "none";
     if (c === "moon") btn.style.display = marsMode ? "none" : "";
   });
-  if (marsMode && !marsFrames.has(state.frame)) state.frame = "HELIO";
-  if (marsMode && state.frame === "EME2000") state.frame = "HELIO";
-  if (!marsMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
+  if (opts.preferredFrame && (marsMode ? marsFrames.has(opts.preferredFrame) : lunarFrames.has(opts.preferredFrame))) {
+    state.frame = opts.preferredFrame;
+  } else {
+    if (marsMode && !marsFrames.has(state.frame)) state.frame = "HELIO";
+    if (marsMode && state.frame === "EME2000") state.frame = "HELIO";
+    if (!marsMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
+  }
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.frame === state.frame);
   });
   updateMissionHeaderUI(data);
-  document.getElementById("pb-start").textContent = data.trajectory.utc[0].slice(0, 10);
-  document.getElementById("pb-end").textContent = data.trajectory.utc[data.trajectory.utc.length - 1].slice(0, 10);
+  dom.pbStart.textContent = data.trajectory.utc[0].slice(0, 10);
+  dom.pbEnd.textContent = data.trajectory.utc[data.trajectory.utc.length - 1].slice(0, 10);
 
   if (state.activeView === "dossier") {
     try {
@@ -2112,6 +2849,7 @@ function switchView(view) {
   document.getElementById("tab-dossier").classList.toggle("active", view === "dossier");
   document.getElementById("view-3d").classList.toggle("active", view === "3d");
   document.getElementById("view-dossier").classList.toggle("active", view === "dossier");
+  syncUrlParams();
   if (view === "dossier") {
     if (state.missionData && state.missionData.mission_id === state.activeMissionId) {
       renderDossier();
@@ -2225,12 +2963,26 @@ document.getElementById("speed-select").addEventListener("change", (e) => {
 });
 
 // ==================== ANIMATION LOOP ====================
+let resizeChartTimer = null;
 function onResize() {
-  const w = container.clientWidth || window.innerWidth - 288;
+  const w = container.clientWidth || window.innerWidth - (state.sidebarCollapsed ? 0 : 296);
   const h = container.clientHeight || window.innerHeight - 56;
-  camera.aspect = w / h;
+  camera.aspect = Math.max(0.1, w / Math.max(1, h));
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
+  if (state.activeView === "dossier") {
+    clearTimeout(resizeChartTimer);
+    resizeChartTimer = setTimeout(() => {
+      ["chart-dist", "chart-vel", "chart-alt", "chart-mass"].forEach((id) => {
+        const c = document.getElementById(id);
+        const st = c && chartStateMap.get(c);
+        if (st) drawLineChart(c, st.xVals, st.seriesList, st.yUnit, -1);
+      });
+      const cBar = document.getElementById("chart-dv-bar");
+      const mvs = cBar && barChartStateMap.get(cBar);
+      if (mvs) drawBurnBarChart(cBar, mvs);
+    }, 120);
+  }
 }
 window.addEventListener("resize", onResize);
 
@@ -2239,6 +2991,17 @@ function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
+
+  if (document.hidden) return;
+
+  // Smooth ease-out cubic camera transition
+  if (cameraTransition) {
+    const u = Math.min(1, (now - cameraTransition.startTime) / cameraTransition.duration);
+    const ease = 1 - Math.pow(1 - u, 3);
+    controls.target.lerpVectors(cameraTransition.fromTarget, cameraTransition.toTarget, ease);
+    camera.position.lerpVectors(cameraTransition.fromPos, cameraTransition.toPos, ease);
+    if (u >= 1) cameraTransition = null;
+  }
 
   // Active engine plume flicker (primary + companion crafts)
   const flickerScale = 0.88 + Math.sin(now * 0.045) * 0.18 + Math.cos(now * 0.11) * 0.08;
@@ -2275,15 +3038,18 @@ function animate(now) {
 function updateMissionHeaderUI(data) {
   if (!data) return;
   const isEn = getLang() === "en";
-  document.getElementById("hdr-mission-badge").textContent = `${isEn ? data.name_en : data.name_cn} · ${data.year}`;
-  document.getElementById("hud-mission-name").textContent = isEn
+  dom.hdrMissionBadge.textContent = `${isEn ? data.name_en : data.name_cn} · ${data.year}`;
+  dom.hudMissionName.textContent = isEn
     ? `${data.name_en} (${data.name_cn})`
     : `${data.name_cn} (${data.name_en})`;
-  document.getElementById("hud-mission-sub").textContent = pick(data, "orbit_type_cn", "orbit_type_en");
+  dom.hudMissionSub.textContent = pick(data, "orbit_type_cn", "orbit_type_en");
 }
 
 function refreshLanguageUI() {
   applyStaticI18n();
+  syncUrlParams();
+  lastTelemPhaseKey = "";
+  lastTelemLabelKey = "";
   const scaleBtn = document.getElementById("btn-scale");
   if (scaleBtn) scaleBtn.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   renderMissionList();
@@ -2312,6 +3078,15 @@ document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
 // ==================== BOOTSTRAP ====================
 async function init() {
   applyStaticI18n();
+  try {
+    if (localStorage.getItem("astraea_sidebar_collapsed") === "1") {
+      setSidebarCollapsed(true, false);
+    } else {
+      dom.btnToggleSidebar?.classList.add("active");
+    }
+  } catch {
+    dom.btnToggleSidebar?.classList.add("active");
+  }
   const scaleBtn = document.getElementById("btn-scale");
   if (scaleBtn) scaleBtn.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   onResize();
@@ -2319,10 +3094,26 @@ async function init() {
   const payload = await resp.json();
   state.catalog = payload.missions || [];
   renderMissionList();
+
+  const params = new URLSearchParams(window.location.search);
+  const qMission = params.get("mission");
+  const qView = params.get("view");
+  const qFrame = (params.get("frame") || "").toUpperCase();
+
+  if (qView === "dossier") {
+    state.activeView = "dossier";
+    document.getElementById("tab-3d").classList.remove("active");
+    document.getElementById("tab-dossier").classList.add("active");
+    document.getElementById("view-3d").classList.remove("active");
+    document.getElementById("view-dossier").classList.add("active");
+  }
+
   if (state.catalog.length > 0) {
-    // Default to Apollo 11 or Chang'e-1
-    const preferred = state.catalog.find((m) => m.mission_id === "APOLLO_11") || state.catalog[0];
-    await selectMission(preferred.mission_id);
+    const preferred =
+      (qMission && state.catalog.find((m) => m.mission_id.toLowerCase() === qMission.toLowerCase())) ||
+      state.catalog.find((m) => m.mission_id === "APOLLO_11") ||
+      state.catalog[0];
+    await selectMission(preferred.mission_id, { preferredFrame: qFrame || null });
   }
   animate(performance.now());
 }
