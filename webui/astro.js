@@ -307,3 +307,21 @@ export function moonBodyToEmeMatrix(jdTdb) {
   );
   return mat3Transpose(emeToMoon);
 }
+
+/**
+ * IAU 2015 Mars body-fixed -> EME2000/ICRF rotation matrix (3x3).
+ * Exact transpose of mars_rotation_matrix(jd_tdb) in lunar_hpop/time_frames.py.
+ */
+export function marsBodyToEmeMatrix(jdTdb) {
+  const d = jdTdb - JD_J2000;
+  const t = d / 36525.0;
+  const alpha0 = (317.68143 - 0.1061 * t) * DEG2RAD;
+  const delta0 = (52.88650 - 0.0609 * t) * DEG2RAD;
+  const w = mod360(176.630 + 350.89198226 * d) * DEG2RAD;
+
+  const emeToMars = mat3MulMat3(
+    rotZ(w),
+    mat3MulMat3(rotX(Math.PI / 2.0 - delta0), rotZ(Math.PI / 2.0 + alpha0))
+  );
+  return mat3Transpose(emeToMars);
+}

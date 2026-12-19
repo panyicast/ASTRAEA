@@ -1946,12 +1946,98 @@ function buildSMART1Model() {
   return { model: root, plume, parts: {} };
 }
 
+// ==================== 5. MARS EXPLORATION MISSIONS ====================
+
+// 5.1 Tianwen-1 Orbiter + Detachable EDL Aeroshell Capsule (TIANWEN_1)
+function buildTianwen1OrbiterModel() {
+  const root = new THREE.Group();
+
+  // Hexagonal gold-foil orbiter bus (SAST 509 Institute)
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.34, 6), MAT.goldFoil);
+  bus.position.y = -0.14;
+  root.add(bus);
+
+  const silverBand = new THREE.Mesh(new THREE.CylinderGeometry(0.256, 0.256, 0.14, 6), MAT.silverMetal);
+  silverBand.position.y = -0.14;
+  root.add(silverBand);
+
+  // 2.5 m Steerable High-Gain Parabolic Antenna on +Z side
+  const hgaBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 8), MAT.titanium);
+  hgaBoom.rotation.x = Math.PI / 2;
+  hgaBoom.position.set(0, -0.1, 0.28);
+  root.add(hgaBoom);
+
+  const hgaDish = createParabolicDish(0.26, 0.075, MAT.whiteThermal);
+  hgaDish.position.set(0, -0.1, 0.36);
+  hgaDish.rotation.x = Math.PI / 2 + 0.15;
+  root.add(hgaDish);
+
+  // Twin large 3-panel deep-space solar wings
+  const wL = createSolarWing(-1, 3, 0.38, 0.26, { yokeLen: 0.18 });
+  wL.position.set(-0.25, -0.14, 0);
+  const wR = createSolarWing(1, 3, 0.38, 0.26, { yokeLen: 0.18 });
+  wR.position.set(0.25, -0.14, 0);
+  root.add(wL, wR);
+
+  // 3000 N Main Bipropellant Engine Nozzle at -Y
+  const { group: eng, plume } = createEngineNozzle(0.058, 0.118, 0.22);
+  eng.position.y = -0.32;
+  root.add(eng);
+
+  // Detachable EDL Aeroshell Entry Capsule (contains Lander + Zhurong Rover) on +Y
+  const edlCapsuleGroup = new THREE.Group();
+  const sepRing = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.016, 8, 24), MAT.titanium);
+  sepRing.rotation.x = Math.PI / 2;
+  sepRing.position.y = 0.04;
+  edlCapsuleGroup.add(sepRing);
+
+  // 3.4 m blunt-cone heatshield (dark carbon) + white backshell
+  const heatshield = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.08, 0.12, 28), MAT.darkCarbon);
+  heatshield.position.y = 0.11;
+  edlCapsuleGroup.add(heatshield);
+
+  const backshell = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.32, 0.18, 28), MAT.whiteThermal);
+  backshell.position.y = 0.26;
+  edlCapsuleGroup.add(backshell);
+
+  root.add(edlCapsuleGroup);
+
+  return { model: root, plume, parts: { edlCapsuleGroup } };
+}
+
+// 5.2 Tianwen-1 Detached EDL Capsule / Zhurong Lander (lander_zhurong branch)
+function buildTianwen1LanderModel() {
+  const root = new THREE.Group();
+  // Blunt-cone aeroshell + internal gold lander deck + 7500 N landing engine
+  const heatshield = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.07, 0.11, 28), MAT.darkCarbon);
+  heatshield.position.y = -0.05;
+  root.add(heatshield);
+
+  const backshell = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.30, 0.17, 28), MAT.whiteThermal);
+  backshell.position.y = 0.09;
+  root.add(backshell);
+
+  const goldRing = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.014, 8, 24), MAT.goldFoil);
+  goldRing.rotation.x = Math.PI / 2;
+  goldRing.position.y = 0.005;
+  root.add(goldRing);
+
+  const { group: eng, plume } = createEngineNozzle(0.042, 0.085, 0.14);
+  eng.position.y = -0.11;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
   const isJMission = id === "APOLLO_15" || id === "APOLLO_16" || id === "APOLLO_17";
 
   // --- Companion / Separated Branches ---
+  if (branchId === "lander_zhurong") {
+    return buildTianwen1LanderModel();
+  }
   if (branchId === "lm_ops") {
     return buildApolloLMModel(isJMission);
   }
@@ -1990,6 +2076,9 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
 
   // --- Mission-Specific Primary Spacecraft ---
+  if (id === "TIANWEN_1") {
+    return buildTianwen1OrbiterModel();
+  }
   if (id === "01_CE1") {
     return buildCE1Model();
   }

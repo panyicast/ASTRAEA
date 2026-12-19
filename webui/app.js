@@ -5,6 +5,7 @@ import {
   astroMat3ToThreeElements,
   computeFrameRotation,
   earthRotationAngleRad,
+  marsBodyToEmeMatrix,
   mat3MulMat3,
   mat3MulVec,
   moonBodyToEmeMatrix,
@@ -13,7 +14,18 @@ import {
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
-const KM_PER_UNIT = 10000.0; // 1 scene unit = 10,000 km
+const R_MARS_KM = 3396.19;
+const AU_KM = 149597870.7;
+const KM_PER_UNIT = 10000.0; // 1 scene unit = 10,000 km (Earth/Moon/Mars-centered)
+const KM_PER_UNIT_HELIO = 10000000.0; // 1 scene unit = 10,000,000 km in Heliocentric ICRF
+
+function isMarsMission(m) {
+  return !!(m && (m.domain === "mars" || m.category === "mars"));
+}
+
+function getKmPerUnit() {
+  return state.frame === "HELIO" ? KM_PER_UNIT_HELIO : KM_PER_UNIT;
+}
 
 // ==================== APPLICATION STATE ====================
 const state = {
@@ -268,6 +280,110 @@ const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), moonMat);
 moonGroup.add(moonMesh);
 scene.add(moonGroup);
 
+// Mars Group (Surface Texture + Dusty Orange Martian Atmosphere Rim + IAU 2015 Rotation)
+function createFallbackMarsTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0.0, "#e8e0d8");
+  grad.addColorStop(0.09, "#b85d38");
+  grad.addColorStop(0.45, "#c8683c");
+  grad.addColorStop(0.55, "#9c4a2a");
+  grad.addColorStop(0.91, "#b45935");
+  grad.addColorStop(1.0, "#e6ded6");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 256);
+  ctx.fillStyle = "rgba(72, 32, 20, 0.42)";
+  ctx.beginPath(); ctx.ellipse(295, 130, 55, 28, -0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(140, 135, 65, 14, 0.05, 0, Math.PI * 2); ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const marsGroup = new THREE.Group();
+const marsFallbackTex = createFallbackMarsTexture();
+const marsMat = new THREE.MeshStandardMaterial({
+  map: marsFallbackTex,
+  bumpMap: marsFallbackTex,
+  bumpScale: 0.02,
+  roughness: 0.88,
+  metalness: 0.03,
+});
+texLoader.load(
+  "./assets/textures/mars_color.jpg",
+  (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    marsMat.map = t;
+    marsMat.bumpMap = t;
+    marsMat.needsUpdate = true;
+  },
+  undefined,
+  () => {}
+);
+const marsMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), marsMat);
+marsGroup.add(marsMesh);
+
+const marsAtmoGroup = new THREE.Group();
+marsAtmoGroup.visible = state.showAtmosphere;
+marsGroup.add(marsAtmoGroup);
+const marsAtmoMat = new THREE.ShaderMaterial({
+  uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) } },
+  vertexShader: `
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPos = worldPos.xyz;
+      vWorldNormal = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uSunDir;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec3 N = normalize(vWorldNormal);
+      vec3 V = normalize(cameraPosition - vWorldPos);
+      float limb = clamp(-dot(N, V) / 0.42, 0.0, 1.0);
+      float dayFactor = smoothstep(-0.22, 0.40, dot(N, normalize(uSunDir)));
+      vec3 col = vec3(0.95, 0.56, 0.34);
+      float alpha = pow(limb, 2.4) * 0.62 * dayFactor;
+      gl_FragColor = vec4(col * alpha, alpha);
+    }
+  `,
+  blending: THREE.AdditiveBlending,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false,
+});
+marsAtmoGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.065, 48, 36), marsAtmoMat));
+marsGroup.visible = false;
+scene.add(marsGroup);
+
+// Heliocentric Central Sun Visual (shown only in HELIO frame)
+const sunBodyGroup = new THREE.Group();
+const sunCoreMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(0.85, 32, 24),
+  new THREE.MeshBasicMaterial({ color: 0xfff5d6, toneMapped: false })
+);
+const sunCoronaSprite = new THREE.Sprite(
+  new THREE.SpriteMaterial({
+    map: createSunGlowTexture(),
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    transparent: true,
+    toneMapped: false,
+  })
+);
+sunCoronaSprite.scale.setScalar(5.8);
+sunBodyGroup.add(sunCoreMesh, sunCoronaSprite);
+sunBodyGroup.visible = false;
+scene.add(sunBodyGroup);
+
 // Spacecraft 3D Assembly (Mission-specific high-detail PBR model + Attitude + Plume)
 const scGroup = new THREE.Group();
 const scModelSlot = new THREE.Group();
@@ -280,6 +396,7 @@ const _dirVec = new THREE.Vector3();
 const _sunDirThree = new THREE.Vector3(1, 0, 0);
 const _rotMat4 = new THREE.Matrix4();
 const _moonMat4 = new THREE.Matrix4();
+const _marsMat4 = new THREE.Matrix4();
 const _lastTrackedPos = new THREE.Vector3();
 const _trackDelta = new THREE.Vector3();
 let hasLastTrackedPos = false;
@@ -326,6 +443,7 @@ function getBranchDisplayName(mission, branch) {
     lander_ascender: "着陆器+上升器",
     dro_b_resonant: "DRO-B 共振星",
     service_module_ext: "服务舱拓展",
+    lander_zhurong: "着陆巡视器 / 祝融号",
   };
   if (map[bid]) return map[bid];
   return branch?.name_cn || branch?.name_en || bid;
@@ -338,6 +456,7 @@ function getBranchShortTag(mission, branch) {
     if (mission?.mission_id === "08_DRO_AB") return "DRO-A";
     if (mission?.mission_id === "04_CE5T1") return "返回器";
     if (mission?.mission_id === "10_CE6") return "轨返组合体";
+    if (mission?.mission_id === "TIANWEN_1") return "环绕器";
     return "主星";
   }
   const map = {
@@ -348,6 +467,7 @@ function getBranchShortTag(mission, branch) {
     lander_ascender: "着陆上升器",
     dro_b_resonant: "DRO-B",
     service_module_ext: "服务舱",
+    lander_zhurong: "祝融号",
   };
   return map[bid] || bid.toUpperCase();
 }
@@ -485,7 +605,8 @@ scene.add(orbitGroup, moonOrbitGroup, burnGroup, auxGroup);
 
 // Coordinate mapping: Astro (X, Y, Z) -> Three.js (X, Z, -Y) so +Z is Up
 function astroToThree(v) {
-  return new THREE.Vector3(v[0] / KM_PER_UNIT, v[2] / KM_PER_UNIT, -v[1] / KM_PER_UNIT);
+  const s = getKmPerUnit();
+  return new THREE.Vector3(v[0] / s, v[2] / s, -v[1] / s);
 }
 
 function clearGroup(group) {
@@ -500,11 +621,44 @@ function clearGroup(group) {
 }
 
 function updateBodyScales() {
+  const marsMode = isMarsMission(state.missionData);
   const trueRE = R_EARTH_KM / KM_PER_UNIT; // 0.6378137
   const trueRM = R_MOON_KM / KM_PER_UNIT;  // 0.17374
+  const trueRMars = R_MARS_KM / KM_PER_UNIT; // 0.339619
+
+  if (state.frame === "HELIO") {
+    sunBodyGroup.visible = true;
+    sunSprite.visible = false;
+    earthGroup.visible = true;
+    moonGroup.visible = false;
+    marsGroup.visible = true;
+    earthGroup.scale.setScalar(0.55);
+    marsGroup.scale.setScalar(0.45);
+    return;
+  }
+
+  sunBodyGroup.visible = false;
+  sunSprite.visible = true;
+
+  if (marsMode && state.frame === "MCI") {
+    earthGroup.visible = false;
+    moonGroup.visible = false;
+    marsGroup.visible = true;
+    if (state.visualScale) {
+      const dMars = camera.position.distanceTo(marsGroup.position);
+      const blendMars = Math.max(0, Math.min(1, (dMars - 4.0) / 14.0));
+      marsGroup.scale.setScalar(trueRMars + (1.2 - trueRMars) * blendMars);
+    } else {
+      marsGroup.scale.setScalar(trueRMars);
+    }
+    return;
+  }
+
+  earthGroup.visible = true;
+  moonGroup.visible = !marsMode;
+  marsGroup.visible = false;
+
   if (state.visualScale && state.frame !== "LCI") {
-    // Distance-aware overview boost: smoothly returns to exact 1:1 radius when zoomed in
-    // so enlarged planets never clip or swallow low-altitude orbits.
     const dE = camera.position.distanceTo(earthGroup.position);
     const dM = camera.position.distanceTo(moonGroup.position);
     const blendE = Math.max(0, Math.min(1, (dE - 6.0) / 18.0));
@@ -539,6 +693,8 @@ function getActiveBranchData() {
 const D_EM_MEAN_KM = 384400.0; // CR3BP pulsating-normalized Earth-Moon distance
 
 function getPointPos(traj, idx, frame) {
+  if (frame === "HELIO") return (traj.r_helio || traj.r_eme2000)[idx];
+  if (frame === "MCI") return (traj.r_mci || traj.r_eme2000)[idx];
   if (frame === "LCI") return traj.r_lci[idx];
   if (frame === "SYNODIC") {
     const p = traj.r_synodic[idx];
@@ -555,18 +711,26 @@ function getPointPos(traj, idx, frame) {
 }
 
 function getEarthMoonPos(traj, idx, frame) {
+  if (frame === "HELIO") {
+    const re = (traj.r_earth_helio || [[AU_KM, 0, 0]])[idx] || [AU_KM, 0, 0];
+    const rma = (traj.r_mars_helio || [[1.524 * AU_KM, 0, 0]])[idx] || [1.524 * AU_KM, 0, 0];
+    return { earth: re, moon: re, mars: rma };
+  }
+  if (frame === "MCI") {
+    return { earth: [0, 0, 0], moon: [0, 0, 0], mars: [0, 0, 0] };
+  }
   const rm = traj.r_moon_eme2000[idx];
   if (frame === "LCI") {
-    return { earth: [-rm[0], -rm[1], -rm[2]], moon: [0, 0, 0] };
+    return { earth: [-rm[0], -rm[1], -rm[2]], moon: [0, 0, 0], mars: [0, 0, 0] };
   }
   if (frame === "SYNODIC") {
-    return { earth: [0, 0, 0], moon: [D_EM_MEAN_KM, 0, 0] };
+    return { earth: [0, 0, 0], moon: [D_EM_MEAN_KM, 0, 0], mars: [0, 0, 0] };
   }
   if (frame === "SE_SYNODIC") {
     const rmse = (traj.r_moon_se_synodic || traj.r_moon_eme2000)[idx];
-    return { earth: [0, 0, 0], moon: rmse };
+    return { earth: [0, 0, 0], moon: rmse, mars: [0, 0, 0] };
   }
-  return { earth: [0, 0, 0], moon: rm };
+  return { earth: [0, 0, 0], moon: rm, mars: [0, 0, 0] };
 }
 
 function rebuildOrbitScene() {
@@ -632,8 +796,8 @@ function rebuildOrbitScene() {
     });
   }
 
-  // In EME2000, draw Moon's real DE440 orbital path during mission
-  if (state.frame === "EME2000") {
+  // In EME2000 (lunar), draw Moon's real DE440 orbital path during mission
+  if (state.frame === "EME2000" && !isMarsMission(m)) {
     const moonPts = traj.r_moon_eme2000.map((v) => astroToThree(v));
     const mGeom = new THREE.BufferGeometry().setFromPoints(moonPts);
     const mMat = new THREE.LineDashedMaterial({
@@ -646,6 +810,28 @@ function rebuildOrbitScene() {
     const mLine = new THREE.Line(mGeom, mMat);
     mLine.computeLineDistances();
     moonOrbitGroup.add(mLine);
+  }
+
+  // In HELIO, draw Earth & Mars real DE440s heliocentric orbit rings
+  if (state.frame === "HELIO") {
+    const earthRingPts = (m.helio_orbits?.earth || traj.r_earth_helio || []).map((v) => astroToThree(v));
+    const marsRingPts = (m.helio_orbits?.mars || traj.r_mars_helio || []).map((v) => astroToThree(v));
+    if (earthRingPts.length >= 2) {
+      const eLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(earthRingPts),
+        new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.8, gapSize: 0.5, transparent: true, opacity: 0.45 })
+      );
+      eLine.computeLineDistances();
+      moonOrbitGroup.add(eLine);
+    }
+    if (marsRingPts.length >= 2) {
+      const maLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(marsRingPts),
+        new THREE.LineDashedMaterial({ color: 0xf97316, dashSize: 0.9, gapSize: 0.5, transparent: true, opacity: 0.52 })
+      );
+      maLine.computeLineDistances();
+      moonOrbitGroup.add(maLine);
+    }
   }
 
   // In SYNODIC, mark Earth-Moon L1 & L2 positions in pulsating-normalized frame
@@ -830,8 +1016,14 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   const ph = (phases || mission.phases)[pIdx] || { name_cn: "—", color: "#94a3b8", phase: "" };
   const ve = traj.v_eme2000[i0];
   const vl = traj.v_lci[i0];
+  const vh = (traj.v_helio || traj.v_eme2000)[i0];
+  const vm = (traj.v_mci || traj.v_lci)[i0];
 
-  if (state.frame === "LCI") {
+  if (state.frame === "HELIO") {
+    _dirVec.copy(astroToThree(vh));
+  } else if (state.frame === "MCI") {
+    _dirVec.copy(astroToThree(vm));
+  } else if (state.frame === "LCI") {
     _dirVec.copy(astroToThree(vl));
   } else if (state.frame === "SYNODIC" || state.frame === "SE_SYNODIC") {
     const j0 = Math.max(0, i0 - 1);
@@ -842,8 +1034,8 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   }
 
   const phKey = (ph.phase || ph.name_cn || "").toLowerCase();
-  const isRetroBurn = /loi|descent|brake|deorbit|制动|捕获|降落|离轨/.test(phKey);
-  const isBurn = /tli|loi|tei|hoi|pc2|tcm|rescue|descent|ascent|doi|lor_circ|deorbit|burn|机动|制动|加速|捕获|变轨|起飞|降轨/.test(phKey);
+  const isRetroBurn = /loi|moi|poi|roi|rsoi|descent|brake|deorbit|制动|捕获|降落|离轨|进入/.test(phKey);
+  const isBurn = /tli|loi|moi|dsm|poi|roi|rsoi|pullup|plane_change|tei|hoi|pc2|tcm|rescue|descent|ascent|doi|lor_circ|deorbit|burn|机动|制动|加速|捕获|变轨|起飞|降轨|抬升|离轨/.test(phKey);
 
   if (_dirVec.lengthSq() > 1e-12) {
     _dirVec.normalize();
@@ -895,10 +1087,17 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
       if (parts.ascentPlume) parts.ascentPlume.visible = isBurn && ascentOnly;
       craftState.plume = ascentOnly ? parts.ascentPlume : parts.descentPlume;
     }
+    if (branchId === "primary" && parts.edlCapsuleGroup) {
+      const edlBranch = mission.branches?.find((b) => b.branch_id === "lander_zhurong" && b.trajectory);
+      const edlSep = edlBranch
+        ? jd >= edlBranch.trajectory.jd[0]
+        : /pullup|post_sep|safe_orbit|relay|remote_sensing|抬升|中继|遥感/.test(phKey);
+      parts.edlCapsuleGroup.visible = !edlSep;
+    }
   }
 
   if (craftState.plume) craftState.plume.visible = isBurn;
-  return { worldPos, pIdx, ph, ve, vl };
+  return { worldPos, pIdx, ph, ve, vl, vh, vm };
 }
 
 function updateAtProgress() {
@@ -918,19 +1117,27 @@ function updateAtProgress() {
   const em1 = getEarthMoonPos(traj, i1, state.frame);
   earthGroup.position.copy(astroToThree(lerp3(em0.earth, em1.earth)));
   moonGroup.position.copy(astroToThree(lerp3(em0.moon, em1.moon)));
+  marsGroup.position.copy(astroToThree(lerp3(em0.mars, em1.mars)));
 
-  // Real instantaneous epoch, Sun lighting, Starfield alignment & Earth/Moon orientations
+  // Real instantaneous epoch, Sun lighting, Starfield alignment & Earth/Moon/Mars orientations
   const jd = traj.jd[i0] + (traj.jd[i1] - traj.jd[i0]) * t;
   const rMoonEme = lerp3(traj.r_moon_eme2000[i0], traj.r_moon_eme2000[i1]);
   const { sunDirEme, moonHEme, seZEme } = sampleSolarEphem(m, jd);
   const rFrame = computeFrameRotation(state.frame, rMoonEme, sunDirEme, moonHEme, seZEme);
-  const sunDirFrame = mat3MulVec(rFrame, sunDirEme);
+  let sunDirFrame = mat3MulVec(rFrame, sunDirEme);
+  if (state.frame === "MCI" && traj.r_mars_helio) {
+    const rmh = lerp3(traj.r_mars_helio[i0], traj.r_mars_helio[i1]);
+    const rmhN = Math.hypot(rmh[0], rmh[1], rmh[2]);
+    if (rmhN > 1e3) sunDirFrame = [-rmh[0] / rmhN, -rmh[1] / rmhN, -rmh[2] / rmhN];
+  }
 
   _sunDirThree.copy(astroToThree(sunDirFrame)).normalize();
   sunLight.position.copy(_sunDirThree).multiplyScalar(1500);
   sunSprite.position.copy(_sunDirThree).multiplyScalar(2500);
   atmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
   atmoRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  marsAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  marsAtmoGroup.visible = state.showAtmosphere;
 
   _rotMat4.set(...astroMat3ToThreeElements(rFrame));
   skyMesh.quaternion.setFromRotationMatrix(_rotMat4);
@@ -945,13 +1152,18 @@ function updateAtProgress() {
   _moonMat4.set(...astroMat3ToThreeElements(rMoonToFrame));
   moonGroup.quaternion.setFromRotationMatrix(_moonMat4);
 
+  const rMarsToEme = marsBodyToEmeMatrix(jd);
+  const rMarsToFrame = mat3MulMat3(rFrame, rMarsToEme);
+  _marsMat4.set(...astroMat3ToThreeElements(rMarsToFrame));
+  marsGroup.quaternion.setFromRotationMatrix(_marsMat4);
+
   const activeState = {
     group: scGroup,
     modelSlot: scModelSlot,
     plume: activePlume,
     parts: activeParts,
   };
-  const { worldPos: scPos, pIdx, ph, ve, vl } = applyCraftKinematics(
+  const { worldPos: scPos, pIdx, ph, ve, vl, vh, vm } = applyCraftKinematics(
     activeState, m, activeBranch.branch_id, traj, activeBranch.phases || m.phases, i0, i1, t, jd
   );
   activePlume = activeState.plume;
@@ -978,6 +1190,7 @@ function updateAtProgress() {
   }
 
   // Update Live Telemetry HUD
+  const marsMode = isMarsMission(m);
   const rEarth = traj.r_earth_km[i0] + (traj.r_earth_km[i1] - traj.r_earth_km[i0]) * t;
   const rMoon = traj.r_moon_km[i0] + (traj.r_moon_km[i1] - traj.r_moon_km[i0]) * t;
   const mass = traj.mass_kg[i0] + (traj.mass_kg[i1] - traj.mass_kg[i0]) * t;
@@ -988,9 +1201,26 @@ function updateAtProgress() {
 
   document.getElementById("t-utc").textContent = formatInterpolatedUtc(traj.utc[i0], jd - traj.jd[i0]);
   document.getElementById("t-phase").innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${ph.name_cn}`;
-  document.getElementById("t-rearth").textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
-  document.getElementById("t-rmoon").textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
-  document.getElementById("t-vel").textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
+  if (marsMode && traj.r_mars_km) {
+    const rMars = traj.r_mars_km[i0] + (traj.r_mars_km[i1] - traj.r_mars_km[i0]) * t;
+    const rSun = traj.r_sun_km ? traj.r_sun_km[i0] + (traj.r_sun_km[i1] - traj.r_sun_km[i0]) * t : AU_KM;
+    const vHelio = Math.hypot(vh[0], vh[1], vh[2]);
+    const vMci = Math.hypot(vm[0], vm[1], vm[2]);
+    document.getElementById("lbl-rearth").textContent = "距日心 / 距地心";
+    document.getElementById("lbl-rmoon").textContent = "距火心 / 距火面";
+    document.getElementById("lbl-vel").textContent = "速度 (HELIO / MCI)";
+    const reTxt = rEarth >= 1e6 ? `${(rEarth / 1e6).toFixed(2)}M km` : `${Math.round(rEarth).toLocaleString()} km`;
+    document.getElementById("t-rearth").textContent = `${(rSun / AU_KM).toFixed(3)} AU / ${reTxt}`;
+    document.getElementById("t-rmoon").textContent = `${Math.round(rMars).toLocaleString()} / ${Math.round(rMars - R_MARS_KM).toLocaleString()} km`;
+    document.getElementById("t-vel").textContent = `${vHelio.toFixed(3)} / ${vMci.toFixed(3)} km/s`;
+  } else {
+    document.getElementById("lbl-rearth").textContent = "距地心 / 距地表";
+    document.getElementById("lbl-rmoon").textContent = "距月心 / 距月面";
+    document.getElementById("lbl-vel").textContent = "速度 (ECI / LCI)";
+    document.getElementById("t-rearth").textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
+    document.getElementById("t-rmoon").textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
+    document.getElementById("t-vel").textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
+  }
   document.getElementById("t-mass").textContent = `${mass.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg`;
   document.getElementById("pb-met").textContent = `MET +${metDays.toFixed(metDigits)} d (${(state.progress * 100).toFixed(1)}%)`;
 
@@ -1100,13 +1330,21 @@ function renderTimelineMarkers() {
 function focusCamera(mode) {
   state.trackSpacecraft = mode === "sc";
   hasLastTrackedPos = false;
-  if (mode === "earth") {
+  if (mode === "sun") {
+    controls.target.set(0, 0, 0);
+    camera.position.set(0, 26, 36);
+  } else if (mode === "earth") {
     controls.target.copy(earthGroup.position);
-    camera.position.copy(earthGroup.position).add(new THREE.Vector3(2.2, 1.5, 2.8));
+    const off = state.frame === "HELIO" ? new THREE.Vector3(3.5, 2.5, 4.5) : new THREE.Vector3(2.2, 1.5, 2.8);
+    camera.position.copy(earthGroup.position).add(off);
   } else if (mode === "moon") {
     controls.target.copy(moonGroup.position);
     const offset = state.frame === "LCI" ? new THREE.Vector3(1.1, 0.8, 1.5) : new THREE.Vector3(1.6, 1.1, 2.0);
     camera.position.copy(moonGroup.position).add(offset);
+  } else if (mode === "mars") {
+    controls.target.copy(marsGroup.position);
+    const off = state.frame === "MCI" ? new THREE.Vector3(1.8, 1.3, 2.4) : new THREE.Vector3(3.5, 2.5, 4.5);
+    camera.position.copy(marsGroup.position).add(off);
   } else if (mode === "sc") {
     controls.target.copy(scGroup.position);
     camera.position.copy(scGroup.position).add(new THREE.Vector3(0.24, 0.16, 0.30));
@@ -1114,7 +1352,13 @@ function focusCamera(mode) {
     hasLastTrackedPos = true;
   } else {
     // Overview
-    if (state.frame === "LCI") {
+    if (state.frame === "HELIO") {
+      controls.target.set(0, 0, 0);
+      camera.position.set(0, 32, 46);
+    } else if (state.frame === "MCI") {
+      controls.target.set(0, 0, 0);
+      camera.position.set(6.5, 5.2, 9.5);
+    } else if (state.frame === "LCI") {
       controls.target.set(0, 0, 0);
       camera.position.set(2.4, 1.8, 3.2);
     } else if (state.frame === "SYNODIC") {
@@ -1503,9 +1747,9 @@ function renderDossier() {
         <div class="kpi-sub">7D 变质量有限推力积分</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">最小近月面高度</div>
-        <div class="kpi-val">${fmtNum(met.min_lunar_alt_km)} km</div>
-        <div class="kpi-sub">${lunarCoe}</div>
+        <div class="kpi-label">${isMarsMission(m) ? "最小近火面高度" : "最小近月面高度"}</div>
+        <div class="kpi-val">${fmtNum(isMarsMission(m) ? met.min_mars_alt_km : met.min_lunar_alt_km)} km</div>
+        <div class="kpi-sub">${isMarsMission(m) ? (met.science_orbit_label || "火星科学使命轨") : lunarCoe}</div>
       </div>
     </div>
 
@@ -1522,7 +1766,7 @@ function renderDossier() {
         <table class="kv-table">
           <tr><th>精密星历源</th><td>${m.hpop_model.ephemeris}</td></tr>
           <tr><th>地球非球形引力</th><td>${m.hpop_model.earth_gravity}</td></tr>
-          <tr><th>月球非球形引力</th><td>${m.hpop_model.moon_gravity}</td></tr>
+          <tr><th>${isMarsMission(m) ? "火星非球形引力" : "月球非球形引力"}</th><td>${isMarsMission(m) ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity}</td></tr>
           <tr><th>多体三体摄动</th><td>${m.hpop_model.third_bodies}</td></tr>
           <tr><th>非保守力与相对论</th><td>${m.hpop_model.non_gravitational}</td></tr>
           <tr><th>数值积分与机动</th><td>${m.hpop_model.integrator}</td></tr>
@@ -1534,11 +1778,11 @@ function renderDossier() {
       <div class="card-title">轨道飞行剖面曲线（真实 HPOP 仿真时序）</div>
       <div class="charts-grid">
         <div class="chart-box">
-          <div class="chart-title">地心距 / 月心距剖面</div>
+          <div class="chart-title">${isMarsMission(m) ? "火心距 / 日心距剖面" : "地心距 / 月心距剖面"}</div>
           <canvas id="chart-dist" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">地心惯性速度 / 月心惯性速度</div>
+          <div class="chart-title">${isMarsMission(m) ? "日心惯性速度 / 火心惯性速度" : "地心惯性速度 / 月心惯性速度"}</div>
           <canvas id="chart-vel" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
@@ -1655,22 +1899,30 @@ function renderDossier() {
   requestAnimationFrame(() => {
     const tr = m.trajectory;
     const tDays = tr.jd.map((j) => j - tr.jd[0]);
-    const vEci = tr.v_eme2000.map((v) => Math.hypot(v[0], v[1], v[2]));
-    const vLci = tr.v_lci.map((v) => Math.hypot(v[0], v[1], v[2]));
+    const marsMode = isMarsMission(m);
+    const vEci = (marsMode && tr.v_helio ? tr.v_helio : tr.v_eme2000).map((v) => Math.hypot(v[0], v[1], v[2]));
+    const vLci = (marsMode && tr.v_mci ? tr.v_mci : tr.v_lci).map((v) => Math.hypot(v[0], v[1], v[2]));
 
     const cDist = document.getElementById("chart-dist");
     const cVel = document.getElementById("chart-vel");
     const cMass = document.getElementById("chart-mass");
     if (cDist) {
-      drawLineChart(cDist, tDays, [
-        { label: "r_Earth", color: "#38bdf8", data: tr.r_earth_km },
-        { label: "r_Moon", color: "#f59e0b", data: tr.r_moon_km },
-      ], "km");
+      if (marsMode && tr.r_mars_km) {
+        drawLineChart(cDist, tDays, [
+          { label: "r_Mars", color: "#f97316", data: tr.r_mars_km },
+          { label: "r_Sun", color: "#38bdf8", data: tr.r_sun_km || tr.r_earth_km },
+        ], "km");
+      } else {
+        drawLineChart(cDist, tDays, [
+          { label: "r_Earth", color: "#38bdf8", data: tr.r_earth_km },
+          { label: "r_Moon", color: "#f59e0b", data: tr.r_moon_km },
+        ], "km");
+      }
     }
     if (cVel) {
       drawLineChart(cVel, tDays, [
-        { label: "v_ECI", color: "#34d399", data: vEci },
-        { label: "v_LCI", color: "#a78bfa", data: vLci },
+        { label: marsMode ? "v_HELIO" : "v_ECI", color: "#34d399", data: vEci },
+        { label: marsMode ? "v_MCI" : "v_LCI", color: "#a78bfa", data: vLci },
       ], "km/s");
     }
     if (cMass) {
@@ -1831,6 +2083,24 @@ async function selectMission(missionId) {
   }
 
   state.missionData = data;
+  const marsMode = isMarsMission(data);
+  const marsFrames = new Set(["HELIO", "MCI", "EME2000"]);
+  const lunarFrames = new Set(["EME2000", "LCI", "SYNODIC", "SE_SYNODIC"]);
+  document.querySelectorAll("#frame-switcher .seg-btn").forEach((btn) => {
+    const f = btn.dataset.frame;
+    btn.style.display = (marsMode ? marsFrames.has(f) : lunarFrames.has(f)) ? "" : "none";
+  });
+  document.querySelectorAll("[data-cam]").forEach((btn) => {
+    const c = btn.dataset.cam;
+    if (c === "sun" || c === "mars") btn.style.display = marsMode ? "" : "none";
+    if (c === "moon") btn.style.display = marsMode ? "none" : "";
+  });
+  if (marsMode && !marsFrames.has(state.frame)) state.frame = "HELIO";
+  if (marsMode && state.frame === "EME2000") state.frame = "HELIO";
+  if (!marsMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
+  document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.frame === state.frame);
+  });
   document.getElementById("hdr-mission-badge").textContent = `${data.name_cn} · ${data.year}`;
   document.getElementById("hud-mission-name").textContent = `${data.name_cn} (${data.name_en})`;
   document.getElementById("hud-mission-sub").textContent = data.orbit_type_cn;

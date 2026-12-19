@@ -220,6 +220,23 @@ def moon_rotation_matrix(jd_tdb: float) -> np.ndarray:
     return _rot_z(w) @ _rot_x(math.pi / 2.0 - delta0) @ _rot_z(math.pi / 2.0 + alpha0)
 
 
+def mars_rotation_matrix(jd_tdb: float) -> np.ndarray:
+    """Return 3x3 rotation matrix from EME2000/ICRF to IAU 2015 Mars body-fixed frame.
+
+    Implements IAU 2015 Working Group on Cartographic Coordinates and Rotational Elements
+    for Mars (Archinal et al., 2018, Celestial Mechanics & Dynamical Astronomy 130:22).
+    """
+    d = jd_tdb - JD_J2000
+    t = d / 36525.0
+    alpha0_deg = 317.68143 - 0.1061 * t
+    delta0_deg = 52.88650 - 0.0609 * t
+    w_deg = (176.630 + 350.89198226 * d) % 360.0
+    alpha0 = math.radians(alpha0_deg)
+    delta0 = math.radians(delta0_deg)
+    w = math.radians(w_deg)
+    return _rot_z(w) @ _rot_x(math.pi / 2.0 - delta0) @ _rot_z(math.pi / 2.0 + alpha0)
+
+
 def vnb_frame(r: np.ndarray, v: np.ndarray) -> np.ndarray:
     """Return 3x3 matrix whose columns are [V_hat, N_hat, B_hat] in inertial frame.
 

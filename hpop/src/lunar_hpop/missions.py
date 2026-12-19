@@ -930,26 +930,32 @@ def _shoot_4body_transfer(
     imp_evs = make_impact_events(prop.fm.ephem, jd0)
 
     def _res_fast(dv: np.ndarray) -> np.ndarray:
-        s = fast_prop.propagate(
-            jd0, r0, v0_guess + dv, dt_s, mass_kg=mass_kg,
-            phase="shoot4b_fast", rtol=1e-6, atol=1e-6, events=imp_evs, method="RK45", save_dense=False,
-        )
-        return (s.final_r - r_target) / 1000.0
+        try:
+            s = fast_prop.propagate(
+                jd0, r0, v0_guess + dv, dt_s, mass_kg=mass_kg,
+                phase="shoot4b_fast", rtol=1e-6, atol=1e-6, events=imp_evs, method="RK45", save_dense=False,
+            )
+            return (s.final_r - r_target) / 1000.0
+        except RuntimeError:
+            return np.full(3, 1e4)
 
     sol_f = least_squares(_res_fast, np.zeros(3), x_scale=0.1, diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=18)
 
     def _res_full(dv: np.ndarray) -> np.ndarray:
-        s = prop.propagate(
-            jd0, r0, v0_guess + dv, dt_s, mass_kg=mass_kg,
-            phase="shoot4b_full", rtol=1e-8, atol=1e-8, events=imp_evs, method="RK45", save_dense=False,
-        )
-        return (s.final_r - r_target) / 100.0
+        try:
+            s = prop.propagate(
+                jd0, r0, v0_guess + dv, dt_s, mass_kg=mass_kg,
+                phase="shoot4b_full", rtol=1e-8, atol=1e-8, events=imp_evs, method="RK45", save_dense=False,
+            )
+            return (s.final_r - r_target) / 100.0
+        except RuntimeError:
+            return np.full(3, 1e4)
 
     sol = least_squares(_res_full, sol_f.x, x_scale=0.05, diff_step=1e-5, ftol=1e-7, xtol=1e-7, max_nfev=10)
     v_opt = v0_guess + sol.x
     s_chk = prop.propagate(
         jd0, r0, v_opt, dt_s, mass_kg=mass_kg,
-        phase="shoot4b_chk", rtol=1e-9, atol=1e-9, save_dense=False,
+        phase="shoot4b_chk", rtol=1e-9, atol=1e-9, events=imp_evs, save_dense=False,
     )
     err_km = float(np.linalg.norm(s_chk.final_r - r_target))
     return v_opt, s_chk.final_v, err_km
@@ -1173,7 +1179,7 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
         segments[-1].final_jd, segments[-1].final_r, segments[-1].final_v,
         (jd_iridum - segments[-1].final_jd) * SECONDS_PER_DAY,
         mass_kg=segments[-1].final_mass, phase="operational_lunar_orbit",
-        rtol=1e-6, atol=1e-6, dense_step_s=21600.0, method="RK45",
+        rtol=1e-9, atol=1e-9, dense_step_s=21600.0, method="DOP853",
     )
     segments.append(seg_pre_ir)
 
@@ -1202,7 +1208,7 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
     seg_img = prop_cruise.propagate(
         seg_dip_b.final_jd, seg_dip_b.final_r, seg_dip_b.final_v, 2.5 * SECONDS_PER_DAY,
         mass_kg=seg_dip_b.final_mass, phase="sinus_iridum_imaging_orbit",
-        rtol=1e-8, atol=1e-8, dense_step_s=1800.0, method="RK45",
+        rtol=1e-9, atol=1e-9, dense_step_s=1800.0, method="DOP853",
     )
     segments.append(seg_img)
     rm_im, vm_im = ephem.moon_geocentric_state(seg_img.final_jd)
@@ -1240,7 +1246,7 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
         seg_op = prop_cruise.propagate(
             prev_jd, segments[-1].final_r, segments[-1].final_v, dt_chunk,
             mass_kg=segments[-1].final_mass, phase="operational_lunar_orbit",
-            rtol=1e-6, atol=1e-6, dense_step_s=21600.0, method="RK45",
+            rtol=1e-9, atol=1e-9, dense_step_s=21600.0, method="DOP853",
             events=make_impact_events(ephem, prev_jd),
         )
         segments.append(seg_op)
@@ -1249,7 +1255,7 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
         rm_c, vm_c = ephem.moon_geocentric_state(seg_op.final_jd)
         c_chk = rv_to_coe(seg_op.final_r - rm_c, seg_op.final_v - vm_c, GM_MOON)
         hp_c = c_chk["rp_km"] - R_MOON
-        if hp_c < 40.0 and seg_op.final_jd < jd_dep - 3.0 and om_trims < 10:
+        if hp_c < 55.0 and seg_op.final_jd < jd_dep - 3.0 and om_trims < 12:
             om_trims += 1
             p_c = abs(c_chk["period_s"]) if c_chk["a_km"] > 0 else 7065.0
             seg_ta = _propagate_to_next_apolune(prop, seg_op.final_jd, seg_op.final_r, seg_op.final_v, seg_op.final_mass, p_c, phase="operational_lunar_orbit")
@@ -1275,6 +1281,9 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
     jd_l2_arr = utc_to_jd_tdb("2011-08-25T15:27:00Z")
     r_l2_arr, v_l2_arr = _solve_sel2_orbit(fast4, jd_l2_arr, segments[-1].final_mass - 300.0)
     u_l2_dir = r_l2_arr / float(np.linalg.norm(r_l2_arr))
+    seg_l2_back = _find_sel2_backward_manifold(
+        fast4, jd_l2_arr, r_l2_arr, v_l2_arr, segments[-1].final_jd + 5.0, segments[-1].final_mass - 450.0
+    )
 
     # Scan 1 lunar rev (~2h) for optimal hyperbolic escape phase toward anti-Sun / SEL2
     t_rev = 2.0 * math.pi * math.sqrt((R_MOON + 100.0) ** 3 / GM_MOON)
@@ -1283,7 +1292,7 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
         mass_kg=segments[-1].final_mass, phase="operational_lunar_orbit",
         rtol=1e-9, atol=1e-9, dense_step_s=180.0,
     )
-    dv_esc_ms = 900.0
+    dv_esc_ms = 760.0
     mdot_esc = sc.main_thrust_n / (sc.isp_s * 9.80665)
     m_after_est = segments[-1].final_mass * math.exp(-dv_esc_ms / (sc.isp_s * 9.80665))
     burn_sec_esc = (segments[-1].final_mass - m_after_est) / mdot_esc
@@ -1303,10 +1312,19 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
             events=make_impact_events(ephem, sb_try.final_jd), save_dense=False,
         )
         r_m_end = float(np.linalg.norm(s_t.final_r - ephem.moon_geocentric_pos(s_t.final_jd)))
-        if (s_t.final_jd - sb_try.final_jd) < 4.5 or r_m_end < 120000.0:
-            score = -1e12 + r_m_end
+        r_e_end = float(np.linalg.norm(s_t.final_r))
+        if (s_t.final_jd - sb_try.final_jd) < 4.5 or r_m_end < 120000.0 or r_e_end < 420000.0:
+            score = -1e12 + r_e_end
         else:
-            score = float(np.linalg.norm(s_t.final_r))
+            best_c = 1e18
+            for k in range(len(seg_l2_back.jd_tdb)):
+                tk = float(seg_l2_back.jd_tdb[k])
+                if s_t.final_jd + 15.0 <= tk <= jd_l2_arr - 20.0:
+                    v_ch = (seg_l2_back.r_km[k] - s_t.final_r) / ((tk - s_t.final_jd) * SECONDS_PER_DAY)
+                    c_k = float(np.linalg.norm(v_ch - s_t.final_v)) + float(np.linalg.norm(seg_l2_back.v_kms[k] - v_ch))
+                    if c_k < best_c:
+                        best_c = c_k
+            score = -best_c
         if score > best_score:
             best_score = score
             best_i = i
@@ -1357,7 +1375,6 @@ def run_ce2(ephem, eg, mg) -> MissionResult:
     )
     segments.append(seg_esc_out)
 
-    seg_l2_back = _find_sel2_backward_manifold(fast4, jd_l2_arr, r_l2_arr, v_l2_arr, seg_esc_out.final_jd, seg_esc_out.final_mass)
     idx_j, best_j_cost = int(np.argmin(np.abs(seg_l2_back.jd_tdb - (seg_esc_out.final_jd + 25.0)))), 1e18
     for k in range(len(seg_l2_back.jd_tdb)):
         tk = float(seg_l2_back.jd_tdb[k])
@@ -1795,11 +1812,17 @@ def run_ce5t1(ephem, eg, mg) -> MissionResult:
     if jd_lun_ret < seg_sp.final_jd + 4.0:
         jd_lun_ret = seg_sp.final_jd + 6.5
     rm_lr, vm_lr = ephem.moon_geocentric_state(jd_lun_ret)
-    r_lr_tgt = rm_lr + np.array([0.0, 0.0, R_MOON + 200.0])
-    v_dep_imp, _, _ = shoot_two_point_transfer(fast_sm, seg_sp.final_jd, seg_sp.final_r, seg_sp.final_v, jd_lun_ret, r_lr_tgt, seg_sp.final_mass)
+    # 1. Direct EML2 departure aiming 2,000 km below Moon south pole (-z hemisphere)
+    hp_sm_tgt = 220.0
+    r_dep_aim = rm_lr + np.array([0.0, 0.0, -(R_MOON + 2000.0)])
+    best_v_dep, _, _ = shoot_two_point_transfer(
+        fast_sm, seg_sp.final_jd, seg_sp.final_r, seg_sp.final_v, jd_lun_ret, r_dep_aim, seg_sp.final_mass
+    )
+
+    # 2. Departure burn & first return leg (65% coast)
     seg_dep_b, rec_dep_b, tr_dep = prop.execute_targeted_finite_burn(
         "SM EML2 Departure -> Moon (Jan 2015)", seg_sp.final_jd, seg_sp.final_r, seg_sp.final_v, seg_sp.final_mass,
-        v_dep_imp - seg_sp.final_v, "EME2000", sc.main_thrust_n, sc.isp_s, sc.engine_name,
+        best_v_dep - seg_sp.final_v, "EME2000", sc.main_thrust_n, sc.isp_s, sc.engine_name,
         prev_segment=sm_segments[-1], phase="finite_burn_eml2_dep",
     )
     if tr_dep is not None:
@@ -1808,33 +1831,79 @@ def run_ce5t1(ephem, eg, mg) -> MissionResult:
     sm_maneuvers.append(rec_dep_b)
     dt_to_moon = (jd_lun_ret - seg_dep_b.final_jd) * SECONDS_PER_DAY
     seg_to_moon1 = prop.propagate(
-        seg_dep_b.final_jd, seg_dep_b.final_r, seg_dep_b.final_v, 0.7 * dt_to_moon,
+        seg_dep_b.final_jd, seg_dep_b.final_r, seg_dep_b.final_v, 0.65 * dt_to_moon,
         mass_kg=seg_dep_b.final_mass, phase="eml2_to_moon_return", rtol=1e-9, atol=1e-9, dense_step_s=3600.0,
         events=make_impact_events(ephem, seg_dep_b.final_jd),
     )
     sm_segments.append(seg_to_moon1)
-    v_tcm_lr, _, _ = shoot_two_point_transfer(fast_sm, seg_to_moon1.final_jd, seg_to_moon1.final_r, seg_to_moon1.final_v, jd_lun_ret, r_lr_tgt, seg_to_moon1.final_mass)
+
+    # 3. Warm-start south-pole aimpoint + 2-stage true perilune targeting at SM Lunar Return TCM
+    rem_d = max(0.5, jd_lun_ret - seg_to_moon1.final_jd)
+    r_tcm_aim = rm_lr + np.array([0.0, 0.0, -(R_MOON + 800.0)])
+    v_tcm0, _, _ = shoot_two_point_transfer(
+        fast_sm, seg_to_moon1.final_jd, seg_to_moon1.final_r, seg_to_moon1.final_v,
+        jd_lun_ret, r_tcm_aim, seg_to_moon1.final_mass,
+    )
+
+    def _make_sm_peri_res(p_obj: HPOPPropagator, rtol_v: float):
+        def _res(dv_r: np.ndarray) -> np.ndarray:
+            try:
+                _, jd_pc, rp_c, _ = propagate_to_perilune(
+                    p_obj, seg_to_moon1.final_jd, seg_to_moon1.final_r, v_tcm0 + dv_r, seg_to_moon1.final_mass,
+                    max_days=rem_d + 1.5, min_days=0.4, rtol=rtol_v, atol=rtol_v,
+                    dense_step_s=1800.0, method="RK45", save_dense=False,
+                )
+                hp_c = float(np.linalg.norm(rp_c - ephem.moon_geocentric_pos(jd_pc))) - R_MOON
+                dv_from_coast = (v_tcm0 + dv_r) - seg_to_moon1.final_v
+                return np.array([
+                    (hp_c - hp_sm_tgt) / 1.0,
+                    (jd_pc - jd_lun_ret) * 24.0 / 0.5,
+                    float(dv_from_coast[0]) * 0.2,
+                    float(dv_from_coast[1]) * 0.2,
+                    float(dv_from_coast[2]) * 0.2,
+                ])
+            except RuntimeError:
+                return np.full(5, 1e4)
+        return _res
+
+    sol_tcm_fast = least_squares(
+        _make_sm_peri_res(fast_sm, 1e-7), np.zeros(3), bounds=(-0.5, 0.5),
+        diff_step=1e-5, ftol=1e-6, xtol=1e-6, max_nfev=25,
+    )
+    sol_tcm = least_squares(
+        _make_sm_peri_res(prop, 1e-8), sol_tcm_fast.x, bounds=(-0.5, 0.5),
+        diff_step=1e-5, ftol=1e-6, xtol=1e-6, max_nfev=8,
+    )
+    dv_tcm = (v_tcm0 + sol_tcm.x) - seg_to_moon1.final_v
+    use_main_tcm = float(np.linalg.norm(dv_tcm)) > 0.005
+    tcm_f_n = sc.main_thrust_n if use_main_tcm else sc.tcm_thrust_n
+    tcm_isp = sc.isp_s if use_main_tcm else sc.tcm_isp_s
     seg_tcm_lr, rec_tcm_lr, tr_lr = prop.execute_targeted_finite_burn(
         "SM Lunar Return TCM (Jan 2015)", seg_to_moon1.final_jd, seg_to_moon1.final_r, seg_to_moon1.final_v, seg_to_moon1.final_mass,
-        v_tcm_lr - seg_to_moon1.final_v, "EME2000", sc.tcm_thrust_n, sc.tcm_isp_s, sc.engine_name,
+        dv_tcm, "EME2000", tcm_f_n, tcm_isp, sc.engine_name,
         prev_segment=sm_segments[-1], phase="finite_burn_eml2_dep",
     )
     if tr_lr is not None:
         sm_segments[-1] = tr_lr
     sm_segments.append(seg_tcm_lr)
     sm_maneuvers.append(rec_tcm_lr)
-    seg_to_moon = prop.propagate(
-        seg_tcm_lr.final_jd, seg_tcm_lr.final_r, seg_tcm_lr.final_v, (jd_lun_ret - seg_tcm_lr.final_jd) * SECONDS_PER_DAY,
-        mass_kg=seg_tcm_lr.final_mass, phase="eml2_to_moon_return", rtol=1e-9, atol=1e-9, dense_step_s=1800.0,
-        events=make_impact_events(ephem, seg_tcm_lr.final_jd),
+
+    # 4. Final approach to exact perilune, centered LOI, and 14-day lunar orbit
+    rem_d_post = max(0.5, jd_lun_ret - seg_tcm_lr.final_jd)
+    seg_to_moon, jd_p_sm, r_p_sm, v_p_sm = propagate_to_perilune(
+        prop, seg_tcm_lr.final_jd, seg_tcm_lr.final_r, seg_tcm_lr.final_v, seg_tcm_lr.final_mass,
+        max_days=rem_d_post + 1.5, min_days=0.4, rtol=1e-10, atol=1e-10,
+        dense_step_s=600.0, method="DOP853", save_dense=True,
     )
+    seg_to_moon.phase = "eml2_to_moon_return"
     sm_segments.append(seg_to_moon)
-    err_lun_ret = float(np.linalg.norm(seg_to_moon.final_r - r_lr_tgt))
+    hp_arr_sm = float(np.linalg.norm(r_p_sm - ephem.moon_geocentric_pos(jd_p_sm))) - R_MOON
+    err_lun_ret = abs(hp_arr_sm - hp_sm_tgt)
 
     # Lunar Orbit Insertion into 200 km circular orbit
     seg_loi_sm, rec_loi_sm, tr_tm = prop.execute_centered_lunar_brake(
-        "SM Lunar Capture LOI (200 km, Jan 11)", seg_to_moon.final_jd, seg_to_moon.final_r,
-        seg_to_moon.final_v, seg_to_moon.final_mass, R_MOON + 200.0,
+        "SM Lunar Capture LOI (200 km, Jan 11)", jd_p_sm, r_p_sm,
+        v_p_sm, seg_to_moon.final_mass, R_MOON + 200.0,
         sc.main_thrust_n, sc.isp_s, sc.engine_name, prev_segment=sm_segments[-1], phase="finite_burn_sm_loi",
     )
     if tr_tm is not None:
@@ -1846,14 +1915,19 @@ def run_ce5t1(ephem, eg, mg) -> MissionResult:
     prop_sm_cruise = HPOPPropagator(HPOPForceModel(ephem, eg, mg, sc, cfg_sm_cruise))
     seg_sm_lun = prop_sm_cruise.propagate(
         seg_loi_sm.final_jd, seg_loi_sm.final_r, seg_loi_sm.final_v, 14.0 * SECONDS_PER_DAY,
-        mass_kg=seg_loi_sm.final_mass, phase="extended_lunar_orbit", rtol=1e-8, atol=1e-8,
-        dense_step_s=3600.0, method="RK45",
+        mass_kg=seg_loi_sm.final_mass, phase="extended_lunar_orbit", rtol=1e-9, atol=1e-9,
+        dense_step_s=1200.0, method="DOP853",
     )
     sm_segments.append(seg_sm_lun)
     rm_smf, vm_smf = ephem.moon_geocentric_state(seg_sm_lun.final_jd)
     coe_smf = rv_to_coe(seg_sm_lun.final_r - rm_smf, seg_sm_lun.final_v - vm_smf, GM_MOON)
     sm_dv_ms = sum(m.dv_mag_ms for m in sm_maneuvers if m.thrust_n > 0)
-    sm_ok = pos_err_eml2 < 50.0 and err_lun_ret < 50.0 and seg_sm_lun.final_mass >= sc_sm.dry_mass_kg
+    sm_ok = (
+        pos_err_eml2 < 50.0
+        and err_lun_ret < 30.0
+        and coe_smf["rp_km"] > R_MOON + 50.0
+        and seg_sm_lun.final_mass >= sc_sm.dry_mass_kg
+    )
     converged = converged and sm_ok
 
     sm_branch = SpacecraftBranch(
@@ -3123,11 +3197,13 @@ def run_ce6(ephem, eg, mg) -> MissionResult:
             dv_av_mag = float(cand_dv)
             break
 
-    seg_b_av, rec_av, _ = prop_or.execute_targeted_finite_burn(
+    seg_b_av, rec_av, tr_av = prop_or.execute_targeted_finite_burn(
         "Orbiter Avoidance Burn (Post-Separation)", seg_ret2.final_jd, seg_ret2.final_r, seg_ret2.final_v, m_orb,
         dv_av_mag * u_t_sep, "EME2000", sc_orb_ret.main_thrust_n, sc_orb_ret.isp_s, sc_orb_ret.engine_name,
-        prev_segment=None, phase="finite_burn_avoidance_sel2",
+        prev_segment=segments[-1], phase="finite_burn_avoidance_sel2",
     )
+    if tr_av is not None:
+        segments[-1] = tr_av
     segments.append(seg_b_av)
     maneuvers.append(rec_av)
 

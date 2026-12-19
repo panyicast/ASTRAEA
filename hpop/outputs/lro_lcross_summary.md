@@ -2,23 +2,23 @@
 
 ## LRO — 月球勘测轨道器 (LRO) (Lunar Reconnaissance Orbiter (LRO))
 - **发射 UTC**：`2009-06-18T21:32:00Z`
-- **仿真总飞行时间**：`10.279 d`
-- **近月捕获 LOI-1**：`2009-06-23T09:24:05.489Z`（有限推力点火 `2477.3 s`）
-- **准冻结调试轨**：`29.7 × 216.2 km`（倾角 `90.48°`）
-- **极轨科学测绘轨**：`50.0 × 50.4 km`（倾角 `90.62°`，周期 `113.0 min`）
-- **星上总 $\Delta v$**：`924.94 m/s`（耗油 `643.70 kg`，末质量 `1202.30 kg` / 干重 `949.0 kg`）
+- **仿真总飞行时间**：`10.305 d`
+- **近月捕获 LOI-1**：`2009-06-23T09:23:44.472Z`（有限推力点火 `2519.0 s`）
+- **准冻结调试轨**：`29.5 × 216.2 km`（倾角 `90.42°`）
+- **极轨科学测绘轨**：`50.0 × 50.4 km`（倾角 `90.55°`，周期 `113.0 min`）
+- **星上总 $\Delta v$**：`925.47 m/s`（耗油 `643.99 kg`，末质量 `1202.01 kg` / 干重 `949.0 kg`）
 - **状态**：**PASS**
 
 ### 7D 变质量有限推力机动序列
-- **TLI (Centaur RL10A-4-2)** | `Atlas V Centaur RL10A-4-2 (99.2 kN)` | `2009-06-18T22:02:34.793Z` → `2009-06-18T22:11:59.999Z` (**565.2 s**) | $\Delta v = 3130.36\text{ m/s}$ | 耗油 `12691.22 kg`
+- **TLI (Centaur RL10A-4-2)** | `Atlas V Centaur RL10A-4-2 (99.2 kN)` | `2009-06-18T22:02:34.790Z` → `2009-06-18T22:11:59.999Z` (**565.2 s**) | $\Delta v = 3130.38\text{ m/s}$ | 耗油 `12691.28 kg`
 - **MCC-1** | `LRO 4x22 N ACS/TCM Thrusters (88 N)` | `2009-06-19T22:16:54.756Z` → `2009-06-19T22:17:05.243Z` (**10.5 s**) | $\Delta v = 0.50\text{ m/s}$ | 耗油 `0.44 kg`
-- **LOI-1** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-23T09:24:05.489Z` → `2009-06-23T10:05:22.763Z` (**2477.3 s**) | $\Delta v = 540.17\text{ m/s}$ | 耗油 `408.77 kg`
-- **LOI-2** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-24T09:32:29.435Z` → `2009-06-24T09:43:03.474Z` (**634.0 s**) | $\Delta v = 163.11\text{ m/s}$ | 耗油 `104.62 kg`
-- **LOI-3** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-25T07:36:09.564Z` → `2009-06-25T07:41:50.165Z` (**340.6 s**) | $\Delta v = 93.00\text{ m/s}$ | 耗油 `56.20 kg`
-- **LOI-4** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-26T04:25:25.463Z` → `2009-06-26T04:26:49.393Z` (**83.9 s**) | $\Delta v = 23.55\text{ m/s}$ | 耗油 `13.85 kg`
-- **LOI-5** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-27T02:01:04.866Z` → `2009-06-27T02:04:42.897Z` (**218.0 s**) | $\Delta v = 62.39\text{ m/s}$ | 耗油 `35.98 kg`
-- **MOI-1 (Mapping Perilune Adjust)** | `LRO 4x22 N ACS/TCM Thrusters (88 N)` | `2009-06-28T03:01:33.203Z` → `2009-06-28T03:02:47.292Z` (**74.1 s**) | $\Delta v = 5.32\text{ m/s}$ | 耗油 `3.09 kg`
-- **MOI-2 (Mapping Circularization)** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-28T04:01:37.599Z` → `2009-06-28T04:03:43.315Z` (**125.7 s**) | $\Delta v = 36.91\text{ m/s}$ | 耗油 `20.74 kg`
+- **LOI-1** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-23T09:23:44.472Z` → `2009-06-23T10:05:43.521Z` (**2519.1 s**) | $\Delta v = 550.54\text{ m/s}$ | 耗油 `415.66 kg`
+- **LOI-2** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-24T10:27:10.202Z` → `2009-06-24T10:37:41.038Z` (**630.8 s**) | $\Delta v = 163.07\text{ m/s}$ | 耗油 `104.09 kg`
+- **LOI-3** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-25T06:51:24.390Z` → `2009-06-25T06:56:59.901Z` (**335.5 s**) | $\Delta v = 92.03\text{ m/s}$ | 耗油 `55.36 kg`
+- **LOI-4** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-26T05:03:30.411Z` → `2009-06-26T05:04:21.834Z` (**51.4 s**) | $\Delta v = 14.46\text{ m/s}$ | 耗油 `8.49 kg`
+- **LOI-5** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-27T02:39:14.140Z` → `2009-06-27T02:42:52.620Z` (**218.5 s**) | $\Delta v = 62.53\text{ m/s}$ | 耗油 `36.05 kg`
+- **MOI-1 (Mapping Perilune Adjust)** | `LRO 4x22 N ACS/TCM Thrusters (88 N)` | `2009-06-28T03:39:40.128Z` → `2009-06-28T03:40:55.252Z` (**75.1 s**) | $\Delta v = 5.40\text{ m/s}$ | 耗油 `3.14 kg`
+- **MOI-2 (Mapping Circularization)** | `LRO 4x89 N Hydrazine Insertion Thrusters (356 N)` | `2009-06-28T04:39:45.633Z` → `2009-06-28T04:41:51.438Z` (**125.8 s**) | $\Delta v = 36.94\text{ m/s}$ | 耗油 `20.76 kg`
 
 ## LCROSS — 月球陨石坑观测与传感卫星 (LCROSS) (Lunar Crater Observation and Sensing Satellite (LCROSS))
 - **发射 UTC**：`2009-06-18T21:32:00Z`

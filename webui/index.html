@@ -53,6 +53,7 @@
             <button class="pill" data-filter="us_lunar">美国探月</button>
             <button class="pill" data-filter="intl_lunar">国际探月</button>
             <button class="pill" data-filter="artemis_cislunar">深空 / NRHO</button>
+            <button class="pill" data-filter="mars">火星探测</button>
           </div>
           <input id="mission-search" class="search-input" type="search" placeholder="搜索任务名 / 年份 / 轨道..." />
         </div>
@@ -74,6 +75,8 @@
                 <button class="seg-btn" data-frame="LCI" title="月心惯性系 LCI">月心 LCI</button>
                 <button class="seg-btn" data-frame="SYNODIC" title="地月旋转会合系">地月旋转系</button>
                 <button class="seg-btn" data-frame="SE_SYNODIC" title="日地旋转会合系 (Sun-Earth L1/L2)">日地旋转系</button>
+                <button class="seg-btn" data-frame="HELIO" title="日心惯性系 ICRF (行星际转移)" style="display:none">日心 ICRF</button>
+                <button class="seg-btn" data-frame="MCI" title="火心惯性系 MCI (环火轨道)" style="display:none">火心 MCI</button>
               </div>
             </div>
 
@@ -86,12 +89,14 @@
               <div class="hud-label">视角聚焦与天体尺度</div>
               <div class="btn-row">
                 <button class="mini-btn" data-cam="overview">全景</button>
+                <button class="mini-btn" data-cam="sun" style="display:none">太阳</button>
                 <button class="mini-btn" data-cam="earth">地球</button>
                 <button class="mini-btn" data-cam="moon">月球</button>
+                <button class="mini-btn" data-cam="mars" style="display:none">火星</button>
                 <button class="mini-btn" data-cam="sc">追踪探测器</button>
                 <button class="mini-btn toggle-on" id="btn-scale">1:1 真实尺度</button>
                 <button class="mini-btn toggle-on" id="btn-burns">点火点</button>
-                <button class="mini-btn toggle-on" id="btn-atmo" title="开关地球大气层（散射光晕与云层）">地球大气层</button>
+                <button class="mini-btn toggle-on" id="btn-atmo" title="开关行星大气层（散射光晕与云层）">行星大气层</button>
                 <button class="mini-btn toggle-on" id="btn-phase-panel" title="一键切换显示或隐藏左下角任务分段轨道面板">分段列表</button>
               </div>
             </div>
@@ -117,15 +122,15 @@
                 <span id="t-phase" class="telem-v phase-tag">—</span>
               </div>
               <div class="telem-cell">
-                <span class="telem-k">距地心 / 距地表</span>
+                <span id="lbl-rearth" class="telem-k">距地心 / 距地表</span>
                 <span id="t-rearth" class="telem-v mono">—</span>
               </div>
               <div class="telem-cell">
-                <span class="telem-k">距月心 / 距月面</span>
+                <span id="lbl-rmoon" class="telem-k">距月心 / 距月面</span>
                 <span id="t-rmoon" class="telem-v mono">—</span>
               </div>
               <div class="telem-cell">
-                <span class="telem-k">速度 (ECI / LCI)</span>
+                <span id="lbl-vel" class="telem-k">速度 (ECI / LCI)</span>
                 <span id="t-vel" class="telem-v mono">—</span>
               </div>
               <div class="telem-cell">

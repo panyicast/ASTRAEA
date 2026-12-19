@@ -361,10 +361,11 @@ def run_lro_mission(
     jd_loi1_nom = utc_to_jd_tdb("2009-06-23T09:47:00Z")
     tof_days = jd_loi1_nom - jd_tli
 
-    # 1. Direct lunar transfer targeting polar 100 km perilune at 2009-06-23T09:47Z
+    # 1. Direct lunar transfer targeting polar 270 km vacuum pre-LOI-1 perilune at 2009-06-23T09:47Z
+    # (compensates for ~40-min 356 N finite-burn gravity loss so post-LOI-1 perilune sits at ~100 km)
     sol_tli = shoot_direct_lunar_arrival(
         prop, jd_tli, hp_earth_km=185.0, inc_earth_deg=28.5,
-        tof_days=tof_days, target_hp_moon_km=100.0,
+        tof_days=tof_days, target_hp_moon_km=270.0,
         target_inc_moon_deg=90.0, mass_kg=sc.mass_kg,
     )
     r_tli_post = sol_tli["r0_km"]
@@ -410,7 +411,7 @@ def run_lro_mission(
         rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
     )
 
-    # Shoot MCC-1 (88 N hydrazine) to refine polar perilune to hp=100 km, i=90.0 deg at LOI-1
+    # Shoot MCC-1 (88 N hydrazine) to refine polar perilune to hp=270 km, i=90.0 deg at LOI-1
     fast_prop = _make_fast_propagator(prop)
     r_m1, v_m1, m_m1 = seg_tl1.final_r, seg_tl1.final_v, seg_tl1.final_mass
     rem_days = jd_loi1_nom - jd_mcc1
@@ -426,7 +427,7 @@ def run_lro_mission(
         hp = float(np.linalg.norm(r_l)) - R_MOON
         coe = rv_to_coe(r_l, v_l, GM_MOON)
         return np.array([
-            (hp - 100.0) / 5.0,
+            (hp - 270.0) / 5.0,
             (coe["inc_deg"] - 90.0) / 0.2,
             (jd_p - jd_loi1_nom) * 24.0 / 0.5,
         ])

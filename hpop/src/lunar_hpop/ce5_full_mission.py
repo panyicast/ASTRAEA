@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .constants import GM_EARTH, GM_MOON, R_EARTH, R_MOON, SECONDS_PER_DAY
+from .constants import G0_KM_S2, GM_EARTH, GM_MOON, R_EARTH, R_MOON, SECONDS_PER_DAY
 from .ephemeris import DE440Ephemeris
 from .forces import ForceModelConfig, HPOPForceModel, SpacecraftConfig
 from .gravity import SphericalHarmonicsGravity
@@ -191,7 +191,7 @@ def run_ce5_full_mission(
     m_or = 2300.0
     seg_wait = prop.propagate(
         seg_last.final_jd, seg_last.final_r, seg_last.final_v, dt_wait,
-        mass_kg=m_or, phase="lunar_orbit_rendezvous_wait", rtol=1e-9, atol=1e-9, dense_step_s=3600.0,
+        mass_kg=m_or, phase="lunar_orbit_rendezvous_wait", rtol=1e-9, atol=1e-9, dense_step_s=1200.0,
     )
     segments.append(seg_wait)
 
@@ -246,44 +246,113 @@ def run_ce5_full_mission(
     maneuvers.append(rec_t1)
     print(f"    [TEI-1] dV={rec_t1.dv_mag_ms:.1f} m/s, dur={rec_t1.burn_duration_s:.1f} s", flush=True)
 
-    seg_ph = _propagate_lunar_revs_to_perilune(
-        prop, seg_b_t1.final_jd, seg_b_t1.final_r, seg_b_t1.final_v, seg_b_t1.final_mass,
-        t_phasing, 2, phase="tei1_phasing_orbit", dense_step_s=1200.0,
+    def _tei2_perilune_ev(t_s: float, y: np.ndarray) -> float:
+        if t_s < 8.5 * 3600.0:
+            return -1e4
+        rm_c, vm_c = ephem.moon_geocentric_state(seg_b_t1.final_jd + t_s / SECONDS_PER_DAY)
+        return float(np.dot(y[:3] - rm_c, y[3:6] - vm_c))
+
+    _tei2_perilune_ev.terminal = True
+    _tei2_perilune_ev.direction = 1.0
+    seg_ph = prop.propagate(
+        seg_b_t1.final_jd, seg_b_t1.final_r, seg_b_t1.final_v, 18.0 * 3600.0,
+        mass_kg=seg_b_t1.final_mass, phase="tei1_phasing_orbit",
+        rtol=1e-9, atol=1e-9, dense_step_s=600.0, events=[_tei2_perilune_ev],
     )
     segments.append(seg_ph)
 
-    # Target Earth 5,000 km altitude separation point on the inbound side at RET_SEP_UTC
+    # Centered PROGRADE_LCI TEI-2 finite burn (~460 m/s, ~23 min) tracks lunar velocity vector
+    # cleanly around perilune (prevents straight-line INERTIAL_VEC chord from piercing the Moon).
     jd_sep_tgt = utc_to_jd_tdb(RET_SEP_UTC)
     jd_ret_tcm = utc_to_jd_tdb(RET_TCM_UTC)
+    dv_tei2_kms = 0.46
+    ve_orb = sc_orb_ret.isp_s * G0_KM_S2
+    mdot_orb = sc_orb_ret.main_thrust_n / (sc_orb_ret.isp_s * 9.80665)
+    t_burn_t2 = seg_ph.final_mass * (1.0 - math.exp(-dv_tei2_kms / ve_orb)) / mdot_orb
+    seg_back_t2 = prop.propagate(
+        seg_ph.final_jd, seg_ph.final_r, seg_ph.final_v, -0.5 * t_burn_t2,
+        mass_kg=seg_ph.final_mass, phase="back_tei2", rtol=1e-10, atol=1e-10,
+        dense_step_s=max(30.0, t_burn_t2 / 4.0), save_dense=False,
+    )
+    jd_ign_t2, r_ign_t2, v_ign_t2 = seg_back_t2.final_jd, seg_back_t2.final_r, seg_back_t2.final_v
+    seg_b_t2 = prop.propagate_finite_burn(
+        jd_ign_t2, r_ign_t2, v_ign_t2, seg_ph.final_mass,
+        sc_orb_ret.main_thrust_n, sc_orb_ret.isp_s, t_burn_t2,
+        attitude_law="PROGRADE_LCI", phase="finite_burn_tei2",
+        rtol=1e-11, atol=1e-11, dense_step_s=max(10.0, t_burn_t2 / 40.0),
+    )
+    segments[-1] = trim_segment_before_epoch(segments[-1], jd_ign_t2, r_ign_t2, v_ign_t2, seg_ph.final_mass)
+    segments.append(seg_b_t2)
+    m_after_t2 = seg_b_t2.final_mass
+    dv_actual_t2_ms = sc_orb_ret.isp_s * 9.80665 * math.log(seg_ph.final_mass / m_after_t2)
+    rec_t2 = ManeuverRecord(
+        name="TEI-2 (Second Trans-Earth Injection, 4×150 N)",
+        jd_tdb=seg_ph.final_jd,
+        epoch_utc=jd_tdb_to_utc_iso(seg_ph.final_jd),
+        frame="PROGRADE_LCI",
+        dv_vec_kms=np.array([dv_actual_t2_ms / 1000.0, 0.0, 0.0]),
+        dv_mag_ms=dv_actual_t2_ms,
+        mass_before_kg=seg_ph.final_mass,
+        mass_after_kg=m_after_t2,
+        r_km=seg_ph.final_r.copy(),
+        v_before_kms=v_ign_t2.copy(),
+        v_after_kms=seg_b_t2.final_v.copy(),
+        engine_name=sc_orb_ret.engine_name,
+        thrust_n=sc_orb_ret.main_thrust_n,
+        isp_s=sc_orb_ret.isp_s,
+        attitude_law="PROGRADE_LCI",
+        ignition_utc=jd_tdb_to_utc_iso(jd_ign_t2),
+        cutoff_utc=jd_tdb_to_utc_iso(seg_b_t2.final_jd),
+        burn_duration_s=t_burn_t2,
+        propellant_used_kg=seg_ph.final_mass - m_after_t2,
+        gravity_loss_ms=dv_actual_t2_ms - dv_tei2_kms * 1000.0,
+    )
+    maneuvers.append(rec_t2)
+    min_rm_t2 = min(
+        float(np.linalg.norm(seg_b_t2.r_km[k] - ephem.moon_geocentric_pos(float(seg_b_t2.jd_tdb[k]))))
+        for k in range(len(seg_b_t2.jd_tdb))
+    )
+    print(f"    [TEI-2] dV={rec_t2.dv_mag_ms:.1f} m/s, dur={rec_t2.burn_duration_s:.1f} s, min_rm={min_rm_t2:.1f} km", flush=True)
+
+    # Target Earth 5,000 km altitude separation point on the inbound side at RET_SEP_UTC
+    # (aligned with the verified post-separation SEL1 transfer & backward manifold geometry).
     rm_sep, _ = ephem.moon_geocentric_state(jd_sep_tgt)
     u_em = rm_sep / float(np.linalg.norm(rm_sep))
-    # Inbound separation point at 5,000 km altitude (R = 11,378 km) facing the incoming return direction
     r_sep_tgt = (R_EARTH + 5000.0) * (0.25 * u_em + 0.9682 * np.array([0.0, 0.0, 1.0]))
     r_sep_tgt = r_sep_tgt / float(np.linalg.norm(r_sep_tgt)) * (R_EARTH + 5000.0)
 
-    rm_2, vm_2 = ephem.moon_geocentric_state(seg_ph.final_jd)
-    V2, _, _ = vnb_frame(seg_ph.final_r - rm_2, seg_ph.final_v - vm_2)
-    v_tei2_guess = seg_ph.final_v + 0.43 * V2
-    v_tei2_imp, _, err_t2_imp = _shoot_4body(
-        prop, fast4, seg_ph.final_jd, seg_ph.final_r, v_tei2_guess, jd_sep_tgt, r_sep_tgt, seg_ph.final_mass
+    # Coast 4 h outside the Moon's inner gravity well (rm ~ 19,400 km), then perform targeted
+    # TEI-2b departure trim to hit r_sep_tgt cleanly without piercing the lunar surface.
+    seg_esc_w = prop.propagate(
+        seg_b_t2.final_jd, seg_b_t2.final_r, seg_b_t2.final_v, 4.0 * 3600.0,
+        mass_kg=seg_b_t2.final_mass, phase="transearth_coast", rtol=1e-10, atol=1e-10, dense_step_s=600.0,
     )
-    seg_b_t2, rec_t2, tr_t2 = prop.execute_targeted_finite_burn(
-        "TEI-2 (Second Trans-Earth Injection, 4×150 N)",
-        seg_ph.final_jd, seg_ph.final_r, seg_ph.final_v, seg_ph.final_mass,
-        v_tei2_imp - seg_ph.final_v, "EME2000", sc_orb_ret.main_thrust_n, sc_orb_ret.isp_s, sc_orb_ret.engine_name,
-        prev_segment=segments[-1], phase="finite_burn_tei2",
+    segments.append(seg_esc_w)
+    v_tei2b_imp, _, err_t2b_imp = _shoot_4body(
+        prop, fast4, seg_esc_w.final_jd, seg_esc_w.final_r, seg_esc_w.final_v,
+        jd_sep_tgt, r_sep_tgt, seg_esc_w.final_mass,
     )
-    if tr_t2 is not None:
-        segments[-1] = tr_t2
-    segments.append(seg_b_t2)
-    maneuvers.append(rec_t2)
-    print(f"    [TEI-2] dV={rec_t2.dv_mag_ms:.1f} m/s, dur={rec_t2.burn_duration_s:.1f} s (imp_err={err_t2_imp:.1f} km)", flush=True)
+    seg_b_t2b, rec_t2b, tr_t2b = prop.execute_targeted_finite_burn(
+        "TEI-2b (Transearth Departure Trim, 4×150 N)",
+        seg_esc_w.final_jd, seg_esc_w.final_r, seg_esc_w.final_v, seg_esc_w.final_mass,
+        v_tei2b_imp - seg_esc_w.final_v, "EME2000", sc_orb_ret.main_thrust_n, sc_orb_ret.isp_s, sc_orb_ret.engine_name,
+        prev_segment=segments[-1], phase="finite_burn_tei2b",
+    )
+    if tr_t2b is not None:
+        segments[-1] = tr_t2b
+    segments.append(seg_b_t2b)
+    maneuvers.append(rec_t2b)
+    min_rm_t2b = min(
+        float(np.linalg.norm(seg_b_t2b.r_km[k] - ephem.moon_geocentric_pos(float(seg_b_t2b.jd_tdb[k]))))
+        for k in range(len(seg_b_t2b.jd_tdb))
+    )
+    print(f"    [TEI-2b] dV={rec_t2b.dv_mag_ms:.1f} m/s, dur={rec_t2b.burn_duration_s:.1f} s, min_rm={min_rm_t2b:.1f} km (imp_err={err_t2b_imp:.1f} km)", flush=True)
 
     # Coast to Return TCM-1 (2020-12-14T03:13Z)
-    dt_to_rtcm = max(3600.0, (jd_ret_tcm - seg_b_t2.final_jd) * SECONDS_PER_DAY)
+    dt_to_rtcm = max(3600.0, (jd_ret_tcm - seg_b_t2b.final_jd) * SECONDS_PER_DAY)
     seg_ret1 = prop.propagate(
-        seg_b_t2.final_jd, seg_b_t2.final_r, seg_b_t2.final_v, dt_to_rtcm,
-        mass_kg=seg_b_t2.final_mass, phase="transearth_coast", rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
+        seg_b_t2b.final_jd, seg_b_t2b.final_r, seg_b_t2b.final_v, dt_to_rtcm,
+        mass_kg=seg_b_t2b.final_mass, phase="transearth_coast", rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
     )
     segments.append(seg_ret1)
 
@@ -310,7 +379,7 @@ def run_ce5_full_mission(
 
     # 4. Extended Mission Phase 1: Returner Separation (300 kg) -> Avoidance & SEL1 Transfer (~88.5 d)
     print("  [4/6] Propagating backward SEL1 manifold & solving Avoidance -> SEL1 Transfer...", flush=True)
-    m_orb = max(1250.0, seg_ret2.final_mass - 300.0)
+    m_orb = max(100.0, seg_ret2.final_mass - 300.0)
     jd_l1_arr = utc_to_jd_tdb(SEL1_ARR_UTC)
     jd_l1_tcm = utc_to_jd_tdb(SEL1_TCM_UTC)
     r_l1_arr, v_l1_arr = _solve_sel1_orbit(fast4, jd_l1_arr, m_orb - 100.0)
@@ -350,17 +419,19 @@ def run_ce5_full_mission(
             dv_av_mag = float(cand_dv)
             break
 
-    seg_b_av, rec_av, _ = prop.execute_targeted_finite_burn(
+    seg_b_av, rec_av, tr_av = prop.execute_targeted_finite_burn(
         "Orbiter Avoidance Burn (Post-Separation)",
         seg_ret2.final_jd, seg_ret2.final_r, seg_ret2.final_v, m_orb,
         dv_av_mag * u_t_sep, "EME2000", sc_orb_ret.main_thrust_n, sc_orb_ret.isp_s, sc_orb_ret.engine_name,
-        prev_segment=None, phase="finite_burn_avoidance_sel1",
+        prev_segment=segments[-1], phase="finite_burn_avoidance_sel1",
     )
+    if tr_av is not None:
+        segments[-1] = tr_av
     segments.append(seg_b_av)
     maneuvers.append(rec_av)
     seg_swing = prop.propagate(
         seg_b_av.final_jd, seg_b_av.final_r, seg_b_av.final_v, 3.5 * SECONDS_PER_DAY,
-        mass_kg=seg_b_av.final_mass, phase="sel1_transfer", rtol=1e-9, atol=1e-9, dense_step_s=3600.0,
+        mass_kg=seg_b_av.final_mass, phase="sel1_transfer", rtol=1e-9, atol=1e-9, dense_step_s=1200.0,
         events=make_impact_events(ephem, seg_b_av.final_jd),
     )
     segments.append(seg_swing)
@@ -373,6 +444,8 @@ def run_ce5_full_mission(
     v_inj_imp, _, err_l1a_imp = _shoot_4body(
         prop, fast4, seg_swing.final_jd, seg_swing.final_r, v_inj_guess, jd_l1_tcm, r_l1_tcm_tgt, seg_swing.final_mass
     )
+    if err_l1a_imp > 10000.0:
+        raise RuntimeError(f"SEL1-Inj shooting failed to converge: imp_err={err_l1a_imp:.1f} km")
     seg_b_inj, rec_inj, tr_inj = prop.execute_targeted_finite_burn(
         "SEL1 Transfer Injection",
         seg_swing.final_jd, seg_swing.final_r, seg_swing.final_v, seg_swing.final_mass,
@@ -386,10 +459,13 @@ def run_ce5_full_mission(
     seg_sel1_a = prop.propagate(
         seg_b_inj.final_jd, seg_b_inj.final_r, seg_b_inj.final_v, (jd_l1_tcm - seg_b_inj.final_jd) * SECONDS_PER_DAY,
         mass_kg=seg_b_inj.final_mass, phase="sel1_transfer", rtol=1e-9, atol=1e-9, dense_step_s=21600.0,
+        events=make_impact_events(ephem, seg_b_inj.final_jd),
     )
     segments.append(seg_sel1_a)
     err_l1a = float(np.linalg.norm(seg_sel1_a.final_r - r_l1_tcm_tgt))
     print(f"    [SEL1-Inj] dV={rec_inj.dv_mag_ms:.1f} m/s, err_at_apogee={err_l1a:.1f} km (imp={err_l1a_imp:.1f} km)", flush=True)
+    if err_l1a > 25000.0:
+        raise RuntimeError(f"SEL1-Inj finite burn drifted off manifold apogee: err={err_l1a:.1f} km")
 
     # At d=20d (r~945k km), match verified SEL1 manifold velocity and coast 40d (through d=40 Earth swingby) to d=60d
     jd_l1_tcm2 = utc_to_jd_tdb(SEL1_TCM2_UTC)
@@ -411,6 +487,7 @@ def run_ce5_full_mission(
     seg_sel1_mid = prop.propagate(
         seg_b_man.final_jd, seg_b_man.final_r, seg_b_man.final_v, (jd_l1_tcm2 - seg_b_man.final_jd) * SECONDS_PER_DAY,
         mass_kg=seg_b_man.final_mass, phase="sel1_transfer", rtol=1e-9, atol=1e-9, dense_step_s=21600.0,
+        events=make_impact_events(ephem, seg_b_man.final_jd),
     )
     segments.append(seg_sel1_mid)
     err_mid = float(np.linalg.norm(seg_sel1_mid.final_r - r_l1_tcm2_tgt))

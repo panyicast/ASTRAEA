@@ -23,6 +23,10 @@
 .
 ├── AGENTS.md                         # 本指南
 ├── MISSIONS_TODO.md                  # 人类已发射地外航天任务重构总表与平台待办清单（实时维护）
+├── .agents/skills/spacecraft-trajectory-reconstruction/  # 航天器高精度轨道动力学重构 Skill（求解器配方、避坑手册与质检脚本）
+│   ├── SKILL.md                      # 端到端重构流程、任务架构→求解器决策表与高频避坑速查
+│   ├── references/                   # 力学数值、8类打靶配方、15条踩坑诊断与导出校验规范
+│   └── scripts/audit_trajectory.py   # 轨迹 CSV 质检脚本（单调性/NaN/质量/穿地/LLO混叠/跳变）
 ├── hpop/                             # 核心 Python 高精度轨道动力学包 (lunar-hpop, Python >= 3.12, uv 管理)
 │   ├── pyproject.toml                # 依赖与构建配置 (numpy, scipy, jplephem, matplotlib, pypdf)
 │   ├── src/lunar_hpop/
@@ -87,12 +91,14 @@
 
 ## 4. 新增航天任务的标准工作流
 
+> **推荐先读项目 Skill**：在新增航天任务重构、设计/调试打靶求解器，或排查 `DOP853`、有限推力拼接、星历与采样混叠问题前，先阅读并遵循 `.agents/skills/spacecraft-trajectory-reconstruction/SKILL.md`（及其 `references/` 下的专题手册）。
+
 每接入一个新的地外航天任务，按以下 6 步闭环推进：
 
 1. **文献与工程参数调研**：检索并核验权威资料，在 `papers/` 对应索引中登记文献与 DOI，将核验后的工程参数写入任务规范结构（`dataclass`），注明来源。
 2. **HPOP 全生命周期轨迹与机动重构**：在 `hpop/src/lunar_hpop/`（或未来按天体域拆分的任务模块）实现有文献/官方报告/实测数据支撑的**全生命周期真实时间线**（发射、转移、捕获/飞越、长期工作轨道驻留、多星分离/交会对接、拓展任务、返回/再入、受控撞月或任务终结），在每个任务分段与元数据中注明数据截止依据，并确保与历史关键节点偏差可控且 `converged == True`。
 3. **标准化产物导出**：输出完整轨迹 `.csv`、标准 `CCSDS OEM v2.0` (`.oem`)、验证图件 `.png` 以及包含“历史值 vs 复现值”对照的 `summary.json` / `summary.md`。
-4. **物理与回归校验**：运行 `verify_hpop.py` 及对应任务脚本，确认无回归、无数值发散、质量与推进剂消耗物理自洽（剩余质量严格大于干重）。
+4. **物理与回归校验**：运行 `verify_hpop.py` 及对应任务脚本，并对每条导出的轨迹 CSV 运行 `.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py`，确认无回归、无数值发散、时间戳严格单调、质量与推进剂消耗物理自洽（剩余质量严格大于干重）。
 5. **接入 3D WebUI 目录**：生成面向前端的轻量化轨迹与工程数据 JSON，在 WebUI 中验证 3D 轨道渲染、时间轴播放、机动弧段高亮与工程参数面板展示无误。
 6. **同步更新 `MISSIONS_TODO.md`**：在同一次变更中将对应任务勾选为 `[x]`、补全任务 ID（如 ``(`MISSION_ID`)``），并同步更新顶部“进度总览”表格中的已完成/待重构计数。
 
@@ -148,6 +154,9 @@ uv run python scripts/run_all_missions.py
 
 # 5. 运行阿波罗 9 次载人登月任务全流程重构
 uv run python scripts/run_apollo_missions.py
+
+# 6. 运行轨迹 CSV 自动化质检（新增或修改任务后必跑）
+uv run python ../.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py outputs/trajectories/<MISSION>_full.csv --dry-mass <DRY_KG>
 ```
 
 ---

@@ -373,14 +373,24 @@ def shoot_free_return(
                     t_ret_d = float(t_ev) / SECONDS_PER_DAY
                     break
         if hp_e_ret is None:
-            mask_ret = (seg.jd_tdb - jd_tli) > 5.0
-            if np.any(mask_ret):
-                r_ret = np.linalg.norm(seg.r_km[mask_ret], axis=1)
-                idx_r = int(np.argmin(r_ret))
-                hp_e_ret = float(r_ret[idx_r]) - R_EARTH
-                t_ret_d = float(seg.jd_tdb[mask_ret][idx_r] - jd_tli)
+            # If Earth impact guard fired while plunging inward (dot(r, v) < 0), use smooth analytical vacuum perigee
+            if (
+                (seg.final_jd - jd_tli) > 5.0
+                and float(np.dot(seg.final_r, seg.final_v)) < 0.0
+                and float(np.linalg.norm(seg.final_r)) < 80000.0
+            ):
+                coe_imp = rv_to_coe(seg.final_r, seg.final_v, GM_EARTH)
+                hp_e_ret = float(coe_imp["rp_km"]) - R_EARTH
+                t_ret_d = float(seg.final_jd - jd_tli)
             else:
-                hp_e_ret = float(np.linalg.norm(seg.final_r)) - R_EARTH
+                mask_ret = (seg.jd_tdb - jd_tli) > 5.0
+                if np.any(mask_ret):
+                    r_ret = np.linalg.norm(seg.r_km[mask_ret], axis=1)
+                    idx_r = int(np.argmin(r_ret))
+                    hp_e_ret = float(r_ret[idx_r]) - R_EARTH
+                    t_ret_d = float(seg.jd_tdb[mask_ret][idx_r] - jd_tli)
+                else:
+                    hp_e_ret = float(np.linalg.norm(seg.final_r)) - R_EARTH
         return hp_m_min, hp_e_ret, t_flyby_d, t_ret_d
 
     best_inc_saved = cands[0][0]

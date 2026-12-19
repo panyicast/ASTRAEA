@@ -5,7 +5,7 @@ from __future__ import annotations
 import pathlib
 import numpy as np
 
-from lunar_hpop.constants import GM_EARTH, R_EARTH, R_MOON
+from lunar_hpop.constants import GM_EARTH, GM_MARS, R_EARTH, R_MARS, R_MOON
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import (
@@ -14,10 +14,11 @@ from lunar_hpop.forces import (
     SpacecraftConfig,
     conical_shadow_factor,
     exponential_atmosphere_density,
+    mars_atmosphere_density,
 )
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.propagator import HPOPPropagator
-from lunar_hpop.time_frames import utc_to_jd_tdb
+from lunar_hpop.time_frames import mars_rotation_matrix, utc_to_jd_tdb
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -133,10 +134,60 @@ def check_shadow_and_drag() -> None:
     print(f"[PASS] Shadow & drag checks: nu_umbra={nu_umbra}, nu_pen={nu_pen:.4f}, nu_lit={nu_lit}, rho200={rho_200:.3e}")
 
 
+def check_mars_and_interplanetary(
+    ephem: DE440Ephemeris,
+    eg: SphericalHarmonicsGravity,
+    mg: SphericalHarmonicsGravity,
+    mars_g: SphericalHarmonicsGravity,
+) -> None:
+    jd = utc_to_jd_tdb("2021-02-10T11:52:00Z")
+    r_mh, v_mh = ephem.mars_heliocentric_state(jd)
+    r_eh, v_eh = ephem.earth_heliocentric_state(jd)
+    d_mars_sun = float(np.linalg.norm(r_mh))
+    d_earth_sun = float(np.linalg.norm(r_eh))
+    assert 2.0e8 <= d_mars_sun <= 2.6e8, f"Unexpected Mars-Sun distance: {d_mars_sun}"
+    assert 1.45e8 <= d_earth_sun <= 1.55e8, f"Unexpected Earth-Sun distance: {d_earth_sun}"
+
+    rot_m = mars_rotation_matrix(jd)
+    ortho_err = float(np.linalg.norm(rot_m.T @ rot_m - np.eye(3)))
+    assert ortho_err < 1e-14, f"Mars rotation matrix orthogonality err={ortho_err}"
+
+    check_pines_gradient(mars_g, "Mars_GMM3_8x8", R_MARS + 300.0)
+
+    # Mars-centered 5-day reversibility with full Mars 8x8 + N-body + SRP + 1PN
+    cfg_m = ForceModelConfig(
+        central_body="mars",
+        mars_degree=8,
+        use_mars_harmonics=True,
+        use_sun_and_planets=True,
+        use_srp=True,
+        use_mars_drag=False,
+        use_relativity=True,
+        adaptive_harmonics=False,
+    )
+    fm_m = HPOPForceModel(ephem, eg, mg, SpacecraftConfig(mass_kg=3000.0, area_m2=18.0), cfg_m, mars_gravity=mars_g)
+    prop_m = HPOPPropagator(fm_m)
+    r0 = np.array([R_MARS + 400.0, 0.0, 0.0])
+    v0 = np.array([0.0, 4.15, 0.4])
+    dt = 2.0 * 86400.0
+    fwd = prop_m.propagate(jd, r0, v0, dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+    bwd = prop_m.propagate(fwd.final_jd, fwd.final_r, fwd.final_v, -dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+    pos_err = float(np.linalg.norm(bwd.final_r - r0))
+    assert pos_err < 5e-2, f"Mars-centered reversibility err={pos_err:.3e} km"
+    rho_m100 = mars_atmosphere_density(100.0)
+    assert rho_m100 > 1e-8 and mars_atmosphere_density(350.0) == 0.0
+    print(
+        f"[PASS] Mars & Interplanetary checks: d_MarsSun={d_mars_sun/1e6:.2f}M km, "
+        f"MCI 2-day rev_err={pos_err:.3e} km, rho_Mars(100km)={rho_m100:.3e}"
+    )
+
+
 def main() -> None:
     ephem = DE440Ephemeris(ROOT / "data" / "ephemeris" / "de440s.bsp")
     eg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "earth_gravity.json")
     mg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "moon_gravity.json")
+    mars_grav_path = ROOT / "data" / "gravity" / "mars_gravity.json"
+    mars_g = SphericalHarmonicsGravity.from_json(mars_grav_path) if mars_grav_path.exists() else None
     try:
         check_de440(ephem)
         check_pines_gradient(eg, "Earth_8x8", R_EARTH + 500.0)
@@ -144,6 +195,8 @@ def main() -> None:
         check_two_body_conservation(ephem, eg, mg)
         check_full_hpop_reversibility(ephem, eg, mg)
         check_shadow_and_drag()
+        if mars_g is not None:
+            check_mars_and_interplanetary(ephem, eg, mg, mars_g)
         print("ALL HPOP PHYSICS & NUMERICAL CHECKS PASSED.")
     finally:
         ephem.close()

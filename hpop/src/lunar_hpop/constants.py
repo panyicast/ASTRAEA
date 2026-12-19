@@ -14,6 +14,8 @@ GM_SATURN = 37940584.841800
 # Reference radii (km)
 R_EARTH = 6378.1363
 R_MOON = 1737.4
+R_MARS = 3396.19
+R_MARS_MEAN = 3389.5
 R_SUN = 695700.0
 
 # Speed of light (km/s), Astronomical Unit (km), standard gravity (km/s^2)
@@ -24,13 +26,16 @@ G0_KM_S2 = 9.80665e-3
 # Solar radiation pressure at 1 AU (N/m^2 = kg / (m * s^2))
 P_SRP_1AU = 4.56e-6
 
-# Earth sidereal rotation rate (rad/s)
+# Sidereal rotation rates (rad/s)
 OMEGA_EARTH = 7.292115146706979e-5
+OMEGA_MARS = 7.088218127178316e-5
 
 # Time constants
 SECONDS_PER_DAY = 86400.0
+MARS_SOL_SEC = 88775.244
 JD_J2000 = 2451545.0
 TT_MINUS_TAI = 32.184
 
-# Earth-Moon system characteristic values
+# System characteristic values
 MOON_SOI_APPROX_KM = 66183.0
+MARS_SOI_APPROX_KM = 577000.0

@@ -18,14 +18,16 @@ from .constants import (
     GM_SUN,
     GM_VENUS,
     OMEGA_EARTH,
+    OMEGA_MARS,
     P_SRP_1AU,
     R_EARTH,
+    R_MARS,
     R_MOON,
     R_SUN,
 )
 from .ephemeris import DE440Ephemeris
 from .gravity import SphericalHarmonicsGravity
-from .time_frames import earth_rotation_matrix, moon_rotation_matrix
+from .time_frames import earth_rotation_matrix, mars_rotation_matrix, moon_rotation_matrix
 
 # Piecewise exponential US76 / Vallado atmospheric density table (h0 km, rho0 kg/m^3, H km)
 _ATMOS_TABLE: list[tuple[float, float, float]] = [
@@ -59,6 +61,24 @@ def exponential_atmosphere_density(alt_km: float) -> float:
     if alt_km < 100.0:
         alt_km = 100.0 - 10.0 * math.tanh((100.0 - alt_km) / 10.0)
     return float(math.exp(float(_LOG_RHO_INTERP(alt_km))))
+
+
+# Mars-GRAM / NASA Mars reference atmosphere density knots (h_km, rho kg/m^3)
+_MARS_ATMOS_H = np.array([0.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0, 200.0, 250.0, 300.0], dtype=float)
+_MARS_ATMOS_RHO = np.array([
+    2.0e-2, 3.2e-3, 4.5e-4, 5.2e-5, 5.1e-6, 4.8e-7,
+    4.2e-8, 3.8e-9, 4.5e-10, 1.5e-11, 5.0e-13, 3.0e-14,
+], dtype=float)
+_MARS_LOG_RHO_INTERP = PchipInterpolator(_MARS_ATMOS_H, np.log(_MARS_ATMOS_RHO), extrapolate=True)
+
+
+def mars_atmosphere_density(alt_km: float) -> float:
+    """Return smooth C1 Mars atmospheric density (kg/m^3) for altitude alt_km (< 300 km)."""
+    if alt_km >= 300.0:
+        return 0.0
+    if alt_km < 0.0:
+        alt_km = -5.0 * math.tanh(-alt_km / 5.0)
+    return float(math.exp(float(_MARS_LOG_RHO_INTERP(alt_km))))
 
 
 def _norm3(v: np.ndarray) -> float:
@@ -127,20 +147,24 @@ class SpacecraftConfig:
 
 @dataclass
 class ForceModelConfig:
+    central_body: str = "earth"  # "earth" | "sun" | "mars"
     earth_degree: int = 8
     moon_degree: int = 8
+    mars_degree: int = 8
     use_earth_harmonics: bool = True
     use_moon: bool = True
     use_moon_harmonics: bool = True
+    use_mars_harmonics: bool = True
     use_sun_and_planets: bool = True
     use_srp: bool = True
     use_drag: bool = True
+    use_mars_drag: bool = False
     use_relativity: bool = True
     adaptive_harmonics: bool = False
 
 
 class HPOPForceModel:
-    """Unified geocentric EME2000 high-precision force model for all lunar missions."""
+    """Unified ICRF high-precision force model supporting Earth-, Sun-, and Mars-centered frames."""
 
     def __init__(
         self,
@@ -149,10 +173,12 @@ class HPOPForceModel:
         moon_gravity: SphericalHarmonicsGravity,
         sc_config: SpacecraftConfig | None = None,
         force_config: ForceModelConfig | None = None,
+        mars_gravity: SphericalHarmonicsGravity | None = None,
     ) -> None:
         self.ephem = ephemeris
         self.earth_grav = earth_gravity
         self.moon_grav = moon_gravity
+        self.mars_grav = mars_gravity
         self.sc = sc_config or SpacecraftConfig()
         self.cfg = force_config or ForceModelConfig()
 
@@ -163,8 +189,14 @@ class HPOPForceModel:
         v_kms: np.ndarray,
         mass_kg: float | None = None,
     ) -> np.ndarray:
-        """Compute total geocentric EME2000 acceleration in km/s^2."""
+        """Compute total inertial ICRF acceleration in km/s^2 in the configured central_body frame."""
         m_kg = self.sc.mass_kg if mass_kg is None else float(mass_kg)
+        cb = self.cfg.central_body.lower()
+        if cb == "sun":
+            return self._acceleration_sun_centered(jd_tdb, r_km, v_kms, m_kg)
+        if cb == "mars":
+            return self._acceleration_mars_centered(jd_tdb, r_km, v_kms, m_kg)
+
         r_mag = _norm3(r_km)
         inv_r3 = 1.0 / (r_mag * r_mag * r_mag)
 
@@ -268,5 +300,162 @@ class HPOPForceModel:
             rv = float(np.dot(r_km, v_kms))
             coef = GM_EARTH / (C_LIGHT * C_LIGHT * (r_mag**3))
             acc = acc + coef * ((4.0 * GM_EARTH / r_mag - v2) * r_km + 4.0 * rv * v_kms)
+
+        return acc
+
+    def _acceleration_sun_centered(
+        self,
+        jd_tdb: float,
+        r_km: np.ndarray,
+        v_kms: np.ndarray,
+        m_kg: float,
+    ) -> np.ndarray:
+        """Heliocentric ICRF acceleration (Sun central + N-body planets + harmonics near Earth/Mars + SRP + 1PN)."""
+        r_mag = _norm3(r_km)
+        acc = -GM_SUN / (r_mag * r_mag * r_mag) * r_km
+
+        if self.cfg.use_sun_and_planets:
+            bodies = self.ephem.all_perturbing_positions_heliocentric(jd_tdb)
+            for name, gm in (
+                ("earth", GM_EARTH),
+                ("moon", GM_MOON),
+                ("venus", GM_VENUS),
+                ("mars", GM_MARS),
+                ("jupiter", GM_JUPITER),
+                ("saturn", GM_SATURN),
+            ):
+                r_b = bodies[name]
+                r_rel = r_km - r_b
+                d_sc_b = _norm3(r_rel)
+                d_b = _norm3(r_b)
+                acc = acc - gm * (r_rel / (d_sc_b * d_sc_b * d_sc_b) + r_b / (d_b * d_b * d_b))
+
+            # Earth nonspherical harmonics when within 30 Earth radii
+            if self.cfg.use_earth_harmonics and self.cfg.earth_degree >= 2:
+                r_rel_e = r_km - bodies["earth"]
+                if _norm3(r_rel_e) <= 30.0 * R_EARTH:
+                    r_mat_e = earth_rotation_matrix(jd_tdb)
+                    a_ecef = self.earth_grav.accel_perturbation(
+                        r_mat_e @ r_rel_e, degree_limit=self.cfg.earth_degree, adaptive=True
+                    )
+                    acc = acc + (r_mat_e.T @ a_ecef)
+
+            # Mars nonspherical harmonics when within 30 Mars radii
+            if self.cfg.use_mars_harmonics and self.mars_grav is not None and self.cfg.mars_degree >= 2:
+                r_rel_m = r_km - bodies["mars"]
+                if _norm3(r_rel_m) <= 30.0 * R_MARS:
+                    r_mat_m = mars_rotation_matrix(jd_tdb)
+                    a_mbf = self.mars_grav.accel_perturbation(
+                        r_mat_m @ r_rel_m, degree_limit=self.cfg.mars_degree, adaptive=True
+                    )
+                    acc = acc + (r_mat_m.T @ a_mbf)
+        else:
+            bodies = {}
+
+        # Solar Radiation Pressure (points radially away from Sun at origin)
+        if self.cfg.use_srp and m_kg > 0.0:
+            nu = 1.0
+            if bodies:
+                r_e = bodies["earth"]
+                if _norm3(r_km - r_e) < 50.0 * R_EARTH:
+                    nu = min(nu, conical_shadow_factor(r_km - r_e, -r_e, R_EARTH))
+                r_m = bodies["mars"]
+                if _norm3(r_km - r_m) < 50.0 * R_MARS:
+                    nu = min(nu, conical_shadow_factor(r_km - r_m, -r_m, R_MARS))
+            if nu > 0.0:
+                p_mag_kms2 = (
+                    nu
+                    * P_SRP_1AU
+                    * ((AU_KM / r_mag) ** 2)
+                    * self.sc.cr
+                    * (self.sc.area_m2 / m_kg)
+                    * 1e-3
+                )
+                acc = acc + p_mag_kms2 * (r_km / r_mag)
+
+        # 1PN Solar Schwarzschild general relativity
+        if self.cfg.use_relativity:
+            v2 = float(np.dot(v_kms, v_kms))
+            rv = float(np.dot(r_km, v_kms))
+            coef = GM_SUN / (C_LIGHT * C_LIGHT * (r_mag**3))
+            acc = acc + coef * ((4.0 * GM_SUN / r_mag - v2) * r_km + 4.0 * rv * v_kms)
+
+        return acc
+
+    def _acceleration_mars_centered(
+        self,
+        jd_tdb: float,
+        r_km: np.ndarray,
+        v_kms: np.ndarray,
+        m_kg: float,
+    ) -> np.ndarray:
+        """Mars-centered ICRF (MCI) acceleration (Mars central + GMM-3 harmonics + N-body + SRP + Mars drag + 1PN)."""
+        r_mag = _norm3(r_km)
+        acc = -GM_MARS / (r_mag * r_mag * r_mag) * r_km
+
+        # Mars nonspherical spherical harmonics (Pines)
+        if self.cfg.use_mars_harmonics and self.mars_grav is not None and self.cfg.mars_degree >= 2 and (
+            (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_MARS)
+        ):
+            r_mat_m = mars_rotation_matrix(jd_tdb)
+            r_mbf = r_mat_m @ r_km
+            a_mbf = self.mars_grav.accel_perturbation(
+                r_mbf, degree_limit=self.cfg.mars_degree, adaptive=self.cfg.adaptive_harmonics
+            )
+            acc = acc + (r_mat_m.T @ a_mbf)
+
+        if self.cfg.use_sun_and_planets or self.cfg.use_srp:
+            bodies = self.ephem.all_perturbing_positions_mars_centered(jd_tdb)
+        else:
+            bodies = {}
+
+        if self.cfg.use_sun_and_planets:
+            for name, gm in (
+                ("sun", GM_SUN),
+                ("earth", GM_EARTH),
+                ("venus", GM_VENUS),
+                ("jupiter", GM_JUPITER),
+                ("saturn", GM_SATURN),
+            ):
+                r_b = bodies[name]
+                r_rel = r_km - r_b
+                d_sc_b = _norm3(r_rel)
+                d_b = _norm3(r_b)
+                acc = acc - gm * (r_rel / (d_sc_b * d_sc_b * d_sc_b) + r_b / (d_b * d_b * d_b))
+
+        if self.cfg.use_srp and m_kg > 0.0:
+            r_sun = bodies["sun"]
+            r_sc_to_sun = r_sun - r_km
+            d_sc_sun = _norm3(r_sc_to_sun)
+            nu_mars = conical_shadow_factor(r_km, r_sun, R_MARS)
+            if nu_mars > 0.0:
+                p_mag_kms2 = (
+                    nu_mars
+                    * P_SRP_1AU
+                    * ((AU_KM / d_sc_sun) ** 2)
+                    * self.sc.cr
+                    * (self.sc.area_m2 / m_kg)
+                    * 1e-3
+                )
+                acc = acc - p_mag_kms2 * (r_sc_to_sun / d_sc_sun)
+
+        if self.cfg.use_mars_drag and m_kg > 0.0:
+            alt_km = r_mag - R_MARS
+            if alt_km < 300.0:
+                rho = mars_atmosphere_density(alt_km)
+                if rho > 0.0:
+                    r_mat_m = mars_rotation_matrix(jd_tdb)
+                    omega_vec = r_mat_m.T @ np.array([0.0, 0.0, OMEGA_MARS], dtype=float)
+                    v_atm = np.cross(omega_vec, r_km)
+                    v_rel = v_kms - v_atm
+                    v_rel_mag_ms = _norm3(v_rel) * 1000.0
+                    factor = -0.5 * rho * self.sc.cd * (self.sc.area_m2 / m_kg) * v_rel_mag_ms
+                    acc = acc + factor * v_rel
+
+        if self.cfg.use_relativity:
+            v2 = float(np.dot(v_kms, v_kms))
+            rv = float(np.dot(r_km, v_kms))
+            coef = GM_MARS / (C_LIGHT * C_LIGHT * (r_mag**3))
+            acc = acc + coef * ((4.0 * GM_MARS / r_mag - v2) * r_km + 4.0 * rv * v_kms)
 
         return acc

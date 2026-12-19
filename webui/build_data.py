@@ -27,7 +27,7 @@ _VENV_SP = HPOP_ROOT / ".venv" / "Lib" / "site-packages"
 if _VENV_SP.exists() and str(_VENV_SP) not in sys.path:
     sys.path.insert(1, str(_VENV_SP))
 
-from lunar_hpop.constants import GM_EARTH, GM_MOON, R_EARTH, R_MOON, SECONDS_PER_DAY
+from lunar_hpop.constants import GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, R_MOON, SECONDS_PER_DAY
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
 
@@ -292,6 +292,30 @@ TEXTURE_SOURCES: dict[str, list[str]] = {
 
 # Human-readable phase labels and colors
 PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
+    # Mars & Interplanetary Phases (checked first to avoid generic lunar rule collisions)
+    ("earth_departure", "地球逃逸离地段", "Earth Hyperbolic Departure", "#38bdf8"),
+    ("interplanetary_cruise_pre_dsm", "地火巡航段 (DSM 前)", "Interplanetary Cruise (Pre-DSM)", "#60a5fa"),
+    ("finite_burn_tcm1", "首次中途修正 (TCM-1)", "TCM-1 Calibration Burn", "#f59e0b"),
+    ("finite_burn_dsm", "深空机动 (DSM)", "Deep Space Maneuver (DSM)", "#f97316"),
+    ("interplanetary_cruise_post_dsm", "地火巡航段 (DSM 后)", "Interplanetary Cruise (Post-DSM)", "#818cf8"),
+    ("finite_burn_tcm4", "火星进近瞄准修正 (TCM-4)", "TCM-4 Approach Targeting", "#f59e0b"),
+    ("mars_approach", "火星捕获进近段", "Mars Approach", "#c084fc"),
+    ("finite_burn_moi", "近火制动捕获 (MOI)", "Mars Orbit Insertion (MOI)", "#ef4444"),
+    ("mars_capture_orbit", "火星大椭圆捕获轨 (10 天)", "Mars Capture Orbit (10 d)", "#a78bfa"),
+    ("finite_burn_plane_change", "远火点极轨变倾角机动", "Apoareion Polar Plane Change", "#ec4899"),
+    ("mars_polar_capture_orbit", "火星大椭圆极轨过渡段", "Mars Polar Capture Orbit", "#c084fc"),
+    ("finite_burn_poi", "停泊轨道近火制动 (POI)", "2-Sol Parking Orbit Insertion", "#f97316"),
+    ("mars_parking_orbit", "2 Sol 极轨停泊侦察轨", "2-Sol Polar Parking Orbit", "#2dd4bf"),
+    ("edl_approach_combined", "离轨着陆进近组合段", "EDL Approach (Combined)", "#fb923c"),
+    ("edl_entry_descent", "火星大气进入与下降段 (EDL)", "Mars Atmospheric Entry & Descent", "#f97316"),
+    ("edl_landing_touchdown", "开伞与动力着陆乌托邦平原", "Parachute & Powered Touchdown", "#ef4444"),
+    ("orbiter_post_sep_coast", "环绕器器箭分离后滑行", "Orbiter Post-Separation Coast", "#38bdf8"),
+    ("finite_burn_pullup", "环绕器安全升轨机动", "Orbiter Pull-Up Burn", "#f59e0b"),
+    ("orbiter_safe_orbit", "环绕器安全过渡轨", "Orbiter Safe Orbit", "#60a5fa"),
+    ("finite_burn_roi", "中继轨道制动 (ROI)", "Relay Orbit Insertion (ROI)", "#f97316"),
+    ("mars_relay_orbit", "8.2 h 火星中继通信轨", "8.2-h Mars Relay Orbit", "#38bdf8"),
+    ("finite_burn_rsoi", "遥感科学轨道制动 (RSOI)", "Remote Sensing Orbit Insertion", "#f97316"),
+    ("mars_remote_sensing_orbit", "7.08 h 全球遥感科学轨", "7.08-h Remote Sensing Orbit", "#34d399"),
     ("earth_parking", "地球停泊轨道", "Earth Parking Orbit", "#38bdf8"),
     ("photon_phasing", "Lunar Photon 抬轨调相", "Lunar Photon Apogee Raising", "#0ea5e9"),
     ("phasing_16h", "16h 调相轨道", "16-h Phasing Orbit", "#38bdf8"),
@@ -343,6 +367,7 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("lunar_orbit_rendezvous_wait", "环月等待与交会对接轨", "Lunar Orbit Wait & Rendezvous", "#34d399"),
     ("tei1_phasing_orbit", "月地入射调相椭圆轨", "TEI-1 Phasing Orbit", "#f472b6"),
     ("finite_burn_tei1", "首次月地入射 (TEI-1)", "Trans-Earth Injection 1 (TEI-1)", "#f43f5e"),
+    ("finite_burn_tei2b", "月地离月修正 (TEI-2b)", "Transearth Departure Trim (TEI-2b)", "#e11d48"),
     ("finite_burn_tei2", "二次月地入射 (TEI-2)", "Trans-Earth Injection 2 (TEI-2)", "#e11d48"),
     ("finite_burn_ret_tcm", "月地返回中途修正 (TCM)", "Transearth Return TCM", "#f59e0b"),
     ("finite_burn_avoidance_sel1", "轨返分离规避点火", "Post-Sep Avoidance Burn", "#fb923c"),
@@ -864,7 +889,53 @@ def download_textures() -> dict[str, bool]:
             except Exception as exc:
                 print(f"[TEX RETRY] {fname} failed from {url}: {exc}")
         status[fname] = ok
+    status["mars_color.jpg"] = ensure_mars_texture()
     return status
+
+
+def ensure_mars_texture() -> bool:
+    """Generate a realistic equirectangular Mars albedo texture locally if missing."""
+    dst = TEX_OUT / "mars_color.jpg"
+    if dst.exists() and dst.stat().st_size > 15_000:
+        return True
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    w, h = 1024, 512
+    lon = np.linspace(-np.pi, np.pi, w, endpoint=False)[None, :]
+    lat = np.linspace(0.5 * np.pi, -0.5 * np.pi, h)[:, None]
+    # Multi-octave deterministic Mars terrain & albedo synthesis
+    n1 = np.sin(2.0 * lon + 0.4) * np.cos(2.0 * lat) * 0.5
+    n2 = np.sin(5.0 * lon - 1.1) * np.cos(4.0 * lat + 0.5) * 0.28
+    n3 = np.sin(11.0 * lon + 2.3) * np.cos(9.0 * lat - 0.8) * 0.14
+    n4 = np.sin(23.0 * lon - 0.7) * np.sin(19.0 * lat + 1.4) * 0.08
+    detail = n1 + n2 + n3 + n4
+    # Real major Martian albedo landmarks (lon in rad, lat in rad)
+    # Syrtis Major dark basalt (~68°E, 9°N)
+    syrtis = np.exp(-(((lon - np.radians(68.0)) / 0.35) ** 2 + ((lat - np.radians(9.0)) / 0.25) ** 2))
+    # Acidalia Planitia dark northern plain (~-25°E, 46°N)
+    acidalia = np.exp(-(((lon - np.radians(-25.0)) / 0.48) ** 2 + ((lat - np.radians(46.0)) / 0.24) ** 2))
+    # Valles Marineris equatorial canyon (~-65°E, -12°N)
+    valles = np.exp(-(((lon - np.radians(-65.0)) / 0.42) ** 2 + ((lat - np.radians(-12.0)) / 0.06) ** 2))
+    # Tharsis bright dusty volcanic plateau (~-108°E, 4°N)
+    tharsis = np.exp(-(((lon - np.radians(-108.0)) / 0.45) ** 2 + ((lat - np.radians(4.0)) / 0.35) ** 2))
+    # Hellas bright dusty basin (~70°E, -42°N)
+    hellas = np.exp(-(((lon - np.radians(70.0)) / 0.32) ** 2 + ((lat - np.radians(-42.0)) / 0.22) ** 2))
+    # Polar CO2/water ice caps
+    polar = np.clip((np.abs(lat) - np.radians(79.0)) / np.radians(7.0), 0.0, 1.0)
+    dark = np.clip(0.45 * syrtis + 0.36 * acidalia + 0.42 * valles, 0.0, 0.72)
+    bright = np.clip(0.24 * tharsis + 0.22 * hellas, 0.0, 0.35)
+    r = np.clip(188.0 + 28.0 * detail + 42.0 * bright - 78.0 * dark, 45, 245)
+    g = np.clip(102.0 + 18.0 * detail + 30.0 * bright - 52.0 * dark, 25, 238)
+    b = np.clip(64.0 + 12.0 * detail + 20.0 * bright - 36.0 * dark, 18, 232)
+    r = r * (1.0 - polar) + 236.0 * polar
+    g = g * (1.0 - polar) + 230.0 * polar
+    b = b * (1.0 - polar) + 224.0 * polar
+    rgb = np.stack((r, g, b), axis=-1).astype(np.uint8)
+    Image.fromarray(rgb, mode="RGB").save(dst, quality=92)
+    print(f"[TEX OK] mars_color.jpg ({dst.stat().st_size / 1024:.1f} KB) <- procedural Martian albedo map")
+    return True
 
 
 def get_spacecraft_image_meta(mission_id: str) -> dict[str, str] | None:
@@ -1383,6 +1454,229 @@ def read_csv_trajectory(
             "r_moon_se_synodic": r_moon_se_syn if r_moon_se_syn else r_moon_eme,
             "r_earth_km": r_earth_arr,
             "r_moon_km": r_moon_arr,
+        },
+    }
+
+
+def _adaptive_downsample_mars(rows: list[dict[str, Any]], max_points: int = 4200) -> list[dict[str, Any]]:
+    """Curvature-aware adaptive downsampling for multi-scale interplanetary + Mars-centered trajectories."""
+    n = len(rows)
+    if n <= max_points:
+        return rows
+
+    keep: set[int] = {0, n - 1}
+    # Preserve all phase boundaries and burn intervals
+    for i in range(1, n):
+        if rows[i]["phase"] != rows[i - 1]["phase"]:
+            keep.add(i - 1)
+            keep.add(i)
+        if abs(rows[i]["mass"] - rows[i - 1]["mass"]) > 0.05:
+            keep.add(i - 1)
+            keep.add(i)
+
+    # Compute local turning-angle weight in MCI near Mars (< 600,000 km) or Heliocentric ICRF in cruise
+    weights = np.ones(n, dtype=float)
+    for i in range(1, n - 1):
+        key = "rmci" if rows[i]["r_mars"] < 600_000.0 else "rh"
+        p0 = np.array(rows[i - 1][key], dtype=float)
+        p1 = np.array(rows[i][key], dtype=float)
+        p2 = np.array(rows[i + 1][key], dtype=float)
+        v1 = p1 - p0
+        v2 = p2 - p1
+        n1 = float(np.linalg.norm(v1))
+        n2 = float(np.linalg.norm(v2))
+        if n1 > 1e-6 and n2 > 1e-6:
+            cos_a = max(-1.0, min(1.0, float(np.dot(v1, v2) / (n1 * n2))))
+            ang = math.acos(cos_a)
+            weights[i] = 1.0 + 18.0 * ang
+        if rows[i]["r_mars"] < 200_000.0:
+            weights[i] *= 1.5
+
+    budget = max(0, max_points - len(keep))
+    if budget > 0:
+        cdf = np.cumsum(weights)
+        targets = np.linspace(0.0, float(cdf[-1]), budget + 2)[1:-1]
+        picks = np.searchsorted(cdf, targets)
+        for idx in picks:
+            keep.add(min(max(int(idx), 0), n - 1))
+
+    return [rows[i] for i in sorted(keep)]
+
+
+def read_mars_csv_trajectory(
+    csv_path: pathlib.Path,
+    max_points: int = 4200,
+    ephem: Any = None,
+) -> dict[str, Any]:
+    """Read multi-frame Mars/interplanetary CSV exported by export_mars_trajectory_csv."""
+    rows: list[dict[str, Any]] = []
+    with csv_path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for r in reader:
+            rows.append({
+                "utc": r["epoch_utc"],
+                "jd": float(r["jd_tdb"]),
+                "phase": r["phase"],
+                "mass": float(r["mass_kg"]),
+                "re": [float(r["x_eme2000_km"]), float(r["y_eme2000_km"]), float(r["z_eme2000_km"])],
+                "ve": [float(r["vx_eme2000_kms"]), float(r["vy_eme2000_kms"]), float(r["vz_eme2000_kms"])],
+                "rh": [float(r["x_helio_km"]), float(r["y_helio_km"]), float(r["z_helio_km"])],
+                "vh": [float(r["vx_helio_kms"]), float(r["vy_helio_kms"]), float(r["vz_helio_kms"])],
+                "rmci": [float(r["x_mci_km"]), float(r["y_mci_km"]), float(r["z_mci_km"])],
+                "vmci": [float(r["vx_mci_kms"]), float(r["vy_mci_kms"]), float(r["vz_mci_kms"])],
+                "r_sun": float(r["r_sun_km"]),
+                "r_earth": float(r["r_earth_km"]),
+                "r_moon": float(r["r_moon_km"]),
+                "r_mars": float(r["r_mars_km"]),
+            })
+
+    if not rows:
+        raise ValueError(f"Empty Mars trajectory CSV: {csv_path}")
+
+    # Group contiguous phase segments
+    segments_raw: list[tuple[str, list[dict[str, Any]]]] = []
+    for row in rows:
+        if not segments_raw or segments_raw[-1][0] != row["phase"]:
+            segments_raw.append((row["phase"], [row]))
+        else:
+            segments_raw[-1][1].append(row)
+
+    phases_summary: list[dict[str, Any]] = []
+    inferred_burns: list[dict[str, Any]] = []
+    for seg_idx, (phase_name, seg_rows) in enumerate(segments_raw):
+        pm = phase_meta(phase_name)
+        dur_h = (seg_rows[-1]["jd"] - seg_rows[0]["jd"]) * 24.0
+        dm = seg_rows[0]["mass"] - seg_rows[-1]["mass"]
+        r_e_vals = [r["r_earth"] for r in seg_rows]
+        r_m_vals = [r["r_moon"] for r in seg_rows]
+        r_mars_vals = [r["r_mars"] for r in seg_rows]
+        v_e_vals = [math.sqrt(r["ve"][0] ** 2 + r["ve"][1] ** 2 + r["ve"][2] ** 2) for r in seg_rows]
+        v_mci_vals = [math.sqrt(r["vmci"][0] ** 2 + r["vmci"][1] ** 2 + r["vmci"][2] ** 2) for r in seg_rows]
+        phases_summary.append({
+            "index": seg_idx,
+            "phase": phase_name,
+            "name_cn": pm["name_cn"],
+            "name_en": pm["name_en"],
+            "color": pm["color"],
+            "start_utc": seg_rows[0]["utc"],
+            "end_utc": seg_rows[-1]["utc"],
+            "duration_h": round(dur_h, 3),
+            "min_r_earth_km": round(min(r_e_vals), 2),
+            "max_r_earth_km": round(max(r_e_vals), 2),
+            "min_r_moon_km": round(min(r_m_vals), 2),
+            "max_r_moon_km": round(max(r_m_vals), 2),
+            "min_r_mars_km": round(min(r_mars_vals), 2),
+            "max_r_mars_km": round(max(r_mars_vals), 2),
+            "max_v_eci_kms": round(max(v_e_vals), 4),
+            "max_v_lci_kms": round(max(v_mci_vals), 4),
+            "mass_start_kg": round(seg_rows[0]["mass"], 2),
+            "mass_end_kg": round(seg_rows[-1]["mass"], 2),
+            "delta_mass_kg": round(dm, 2),
+            "sample_count": len(seg_rows),
+        })
+
+        if dm > 0.5:
+            inferred_burns.append({
+                "name": pm["name_cn"],
+                "phase": phase_name,
+                "ignition_utc": seg_rows[0]["utc"],
+                "cutoff_utc": seg_rows[-1]["utc"],
+                "burn_duration_s": round(max(dur_h * 3600.0, 0.1), 1),
+                "propellant_used_kg": round(dm, 2),
+                "mass_before_kg": round(seg_rows[0]["mass"], 2),
+                "mass_after_kg": round(seg_rows[-1]["mass"], 2),
+                "jd": seg_rows[0]["jd"],
+            })
+
+    n_total = len(rows)
+    sampled = _adaptive_downsample_mars(rows, max_points=max_points)
+
+    jd_arr = []
+    utc_arr = []
+    phase_idx_arr = []
+    mass_arr = []
+    r_eme = []
+    v_eme = []
+    r_helio = []
+    v_helio = []
+    r_mci = []
+    v_mci = []
+    r_earth_helio = []
+    r_mars_helio = []
+    r_moon_eme = []
+    r_sun_arr = []
+    r_earth_arr = []
+    r_moon_arr = []
+    r_mars_arr = []
+
+    cur_seg = 0
+    for i, row in enumerate(sampled):
+        if i > 0 and row["phase"] != sampled[i - 1]["phase"]:
+            while cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg]["phase"] != row["phase"]:
+                cur_seg += 1
+            if cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg + 1]["phase"] == row["phase"]:
+                if row["jd"] >= (segments_raw[cur_seg + 1][1][0]["jd"] - 1e-9):
+                    cur_seg += 1
+
+        jd_arr.append(round(row["jd"], 7))
+        utc_arr.append(row["utc"])
+        phase_idx_arr.append(cur_seg)
+        mass_arr.append(round(row["mass"], 2))
+        r_eme.append([round(c, 2) for c in row["re"]])
+        v_eme.append([round(c, 4) for c in row["ve"]])
+        r_helio.append([round(c, 1) for c in row["rh"]])
+        v_helio.append([round(c, 4) for c in row["vh"]])
+        r_mci.append([round(c, 2) for c in row["rmci"]])
+        v_mci.append([round(c, 4) for c in row["vmci"]])
+        # Exact heliocentric Earth and Mars positions: r_body = r_sc_helio - r_sc_body
+        r_earth_helio.append([round(row["rh"][k] - row["re"][k], 1) for k in range(3)])
+        r_mars_helio.append([round(row["rh"][k] - row["rmci"][k], 1) for k in range(3)])
+        if ephem is not None:
+            rm_pos = ephem.moon_geocentric_pos(row["jd"])
+            r_moon_eme.append([round(float(rm_pos[0]), 2), round(float(rm_pos[1]), 2), round(float(rm_pos[2]), 2)])
+        else:
+            r_moon_eme.append([384400.0, 0.0, 0.0])
+        r_sun_arr.append(round(row["r_sun"], 1))
+        r_earth_arr.append(round(row["r_earth"], 2))
+        r_moon_arr.append(round(row["r_moon"], 2))
+        r_mars_arr.append(round(row["r_mars"], 2))
+
+    return {
+        "raw_count": n_total,
+        "sampled_count": len(sampled),
+        "start_utc": rows[0]["utc"],
+        "end_utc": rows[-1]["utc"],
+        "start_jd": rows[0]["jd"],
+        "end_jd": rows[-1]["jd"],
+        "tof_days": round(rows[-1]["jd"] - rows[0]["jd"], 3),
+        "min_r_mars_km": round(min(r["r_mars"] for r in rows), 2),
+        "min_r_moon_km": round(min(r["r_moon"] for r in rows), 2),
+        "min_r_earth_km": round(min(r["r_earth"] for r in rows), 2),
+        "mass_initial_kg": round(rows[0]["mass"], 2),
+        "mass_final_kg": round(rows[-1]["mass"], 2),
+        "phases": phases_summary,
+        "inferred_burns": inferred_burns,
+        "series": {
+            "jd": jd_arr,
+            "utc": utc_arr,
+            "phase_idx": phase_idx_arr,
+            "mass_kg": mass_arr,
+            "r_eme2000": r_eme,
+            "v_eme2000": v_eme,
+            "r_lci": r_mci,
+            "v_lci": v_mci,
+            "r_synodic": r_eme,
+            "r_helio": r_helio,
+            "v_helio": v_helio,
+            "r_mci": r_mci,
+            "v_mci": v_mci,
+            "r_earth_helio": r_earth_helio,
+            "r_mars_helio": r_mars_helio,
+            "r_moon_eme2000": r_moon_eme,
+            "r_sun_km": r_sun_arr,
+            "r_earth_km": r_earth_arr,
+            "r_moon_km": r_moon_arr,
+            "r_mars_km": r_mars_arr,
         },
     }
 
@@ -2507,6 +2801,152 @@ def build_all() -> None:
                     "phase_count": len(tr["phases"]), "converged": bool(item["converged"]),
                 })
                 print(f"  [OK] {mid} ({item['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+
+        # --- Part H: Mars Exploration Missions (Tianwen-1) ---
+        mars_sum_path = HPOP_ROOT / "outputs" / "mars_summary.json"
+        if mars_sum_path.exists():
+            print("8) Building Mars exploration mission packages ...")
+            mars_list = json.loads(mars_sum_path.read_text(encoding="utf-8"))
+            for item in mars_list:
+                mid = item["mission_id"]
+                csv_path = traj_dir / f"{mid}_full.csv"
+                if not csv_path.exists():
+                    print(f"[SKIP] Missing {csv_path}")
+                    continue
+                tr = read_mars_csv_trajectory(csv_path, max_points=4200, ephem=ephem)
+                burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+                branches: list[dict[str, Any]] = [
+                    {
+                        "branch_id": "primary",
+                        "name_cn": "天问一号环绕器",
+                        "name_en": "Tianwen-1 Orbiter",
+                        "is_primary": True,
+                        "color": "#38bdf8",
+                    }
+                ]
+                for b_meta in item.get("branches", []):
+                    bid = b_meta["branch_id"]
+                    b_csv = traj_dir / f"{mid}__{bid}.csv"
+                    if b_csv.exists():
+                        b_tr = read_mars_csv_trajectory(b_csv, max_points=1200, ephem=ephem)
+                        branches.append({
+                            "branch_id": bid,
+                            "name_cn": b_meta.get("name_cn", bid),
+                            "name_en": b_meta.get("name_en", bid),
+                            "is_primary": False,
+                            "color": b_meta.get("color", "#f97316"),
+                            "tof_days": b_tr["tof_days"],
+                            "phases": b_tr["phases"],
+                            "maneuvers": [],
+                            "trajectory": b_tr["series"],
+                        })
+                min_jd, max_jd = _jd_span_with_branches(tr, branches)
+                # Full Earth (365.25d) and Mars (687d) heliocentric reference rings from DE440s
+                e_ring_jds = np.linspace(min_jd, min_jd + 365.25, 180)
+                m_ring_jds = np.linspace(min_jd, min_jd + 687.0, 240)
+                helio_orbits = {
+                    "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_ring_jds],
+                    "mars": [[round(float(c), 1) for c in ephem.mars_heliocentric_state(float(j))[0]] for j in m_ring_jds],
+                }
+                cap = item.get("capture_orbit", {})
+                park = item.get("parking_orbit", {})
+                rel = item.get("relay_orbit", {})
+                sci = item.get("science_orbit", {})
+                benchmarks = [
+                    {"metric": "地球逃逸能量 (C3)", "historical": "~12.1 km²/s² (2020-07-23 04:41 UTC)", "reconstructed": f"{item['c3_km2_s2']:.2f} km²/s² (LM-5 Y4 离地)"},
+                    {"metric": "深空机动 (DSM)", "historical": "2020-10-09 15:00 UTC (~480 s, 距地 2940 万 km)", "reconstructed": f"Δv = {item['dsm_dv_ms']:.1f} m/s ({item['dsm_burn_s']:.1f} s, 距地 {item['dsm_earth_dist_mkm']:.2f}M km)"},
+                    {"metric": "近火捕获制动 (MOI)", "historical": "2021-02-10 11:52 UTC (~400 × 180,000 km, i≈10.5°)", "reconstructed": f"{item['arrival_utc'][:16]}Z ({cap.get('hp_km', 0):.0f} × {cap.get('ha_km', 0):,.0f} km, Δv={item['moi_dv_ms']:.1f} m/s)"},
+                    {"metric": "远火点变倾角与 2-Sol 停泊轨", "historical": "280 × 59,000 km, i = 87.3°, T = 49.24 h", "reconstructed": f"{park.get('hp_km', 0):.0f} × {park.get('ha_km', 0):,.0f} km, i = {park.get('inc_deg', 0):.1f}°, T = {park.get('period_hr', 0):.2f} h"},
+                    {"metric": "中继轨与全球遥感科学轨", "historical": "8.2 h (265×12,000 km) → 7.08 h (265×10,750 km)", "reconstructed": f"{rel.get('period_hr', 0):.2f} h ({rel.get('hp_km', 0):.0f}×{rel.get('ha_km', 0):,.0f} km) → {sci.get('period_hr', 0):.2f} h ({sci.get('hp_km', 0):.0f}×{sci.get('ha_km', 0):,.0f} km)"},
+                ]
+                mars_pkg = {
+                    "mission_id": mid,
+                    "domain": "mars",
+                    "category": "mars",
+                    "category_cn": "火星探测",
+                    "name_cn": "天问一号",
+                    "name_en": "Tianwen-1",
+                    "country": "中国",
+                    "agency": "CNSA / SAST / CAST",
+                    "cospar_id": "2020-049A",
+                    "year": 2020,
+                    "launch_utc": item["launch_utc"],
+                    "launch_vehicle": "长征五号遥四 (LM-5 Y4)",
+                    "launch_site": "文昌航天发射场 LC-101",
+                    "orbit_type_cn": "地火霍曼转移 + 深空机动 (DSM) + 火星捕获 + 祝融号 EDL 着陆 + 遥感极轨",
+                    "orbit_type_en": "Earth-Mars Transfer + DSM + MOI + Zhurong EDL + Polar Science Orbit",
+                    "description_cn": (
+                        "中国首次自主火星探测任务，一次发射实现“绕、着、巡”三大工程目标。长征五号遥四将总重 5,000 kg 的组合体送入地火转移轨道，"
+                        "经 2020 年 10 月 9 日深空机动（DSM）修正并经过 202 天星际巡航后，于 2021 年 2 月 10 日由 3,000 N 主发动机实施近火制动捕获（MOI）；"
+                        "随后经远火点极轨变倾角与 2-Sol 停泊轨道侦察，于 2021 年 5 月 14 日释放 1,285 kg 着陆巡视器（祝融号）进入火星大气并软着陆于乌托邦平原，"
+                        "环绕器实施安全升轨后先后进入 8.2 h 中继通信轨与 7.08 h 全球遥感科学轨。"
+                    ),
+                    "converged": bool(item.get("converged", True)),
+                    "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
+                    "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+                    "helio_orbits": helio_orbits,
+                    "spacecraft": {
+                        "initial_mass_kg": 5000.0,
+                        "dry_mass_kg": 1215.0,
+                        "area_m2": 18.0,
+                        "cr": 1.3,
+                        "cd": 2.2,
+                        "engine_name": "3000 N 双组元主发动机 (Isp 315 s)",
+                        "main_thrust_n": 3000.0,
+                        "isp_s": 315.0,
+                    },
+                    "spacecraft_image": get_spacecraft_image_meta(mid),
+                    "metrics": {
+                        "tof_days": tr["tof_days"],
+                        "total_dv_ms": round(item["total_dv_ms"], 1),
+                        "spacecraft_dv_ms": round(item["total_dv_ms"], 1),
+                        "propellant_used_kg": round(item.get("total_propellant_kg", item.get("propellant_used_kg", 0.0)), 1),
+                        "min_mars_alt_km": round(tr["min_r_mars_km"] - R_MARS, 2),
+                        "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+                        "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+                        "mass_initial_kg": tr["mass_initial_kg"],
+                        "mass_final_kg": tr["mass_final_kg"],
+                        "science_orbit_label": f"{sci.get('hp_km', 0):.0f} × {sci.get('ha_km', 0):,.0f} km (i={sci.get('inc_deg', 0):.1f}°, T={sci.get('period_hr', 0):.2f}h)",
+                    },
+                    "benchmarks": benchmarks,
+                    "maneuvers": burns,
+                    "phases": tr["phases"],
+                    "references": [
+                        {"title": "Li et al. (2021), China's Mars Exploration Mission and Science Investigation (Space Science Reviews 217:57)", "url": "https://doi.org/10.1007/s11214-021-00832-9"},
+                        {"title": "Wu et al. (2022), Landing site selection and characterization of Tianwen-1 / Zhurong (JGR Planets 127)", "url": "https://doi.org/10.1029/2021JE007137"},
+                        {"title": "Genova et al. (2016), GMM-3 Mars Gravity Field (Icarus 272:228-245)", "url": "https://doi.org/10.1016/j.icarus.2016.02.050"},
+                    ],
+                    "hpop_model": {
+                        "ephemeris": "JPL DE440s (日心 ICRF / 火心 MCI / 地心 EME2000 精确无缝交接)",
+                        "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐，离地阶段)",
+                        "mars_gravity": "GMM-3 8×8 (Pines 非奇异球谐 + IAU 2015 火星自转)",
+                        "third_bodies": "太阳、地球、月球、金星、火星、木星、土星全多体摄动",
+                        "non_gravitational": "1/r² 太阳光压 + 火星平滑大气阻力 (EDL 分支 <300 km) + 广义相对论 1PN",
+                        "integrator": "SciPy DOP853 (7D 变质量有限推力: 3000 N 主发 / 120 N TCM / 7500 N 着陆发)",
+                    },
+                    "trajectory": tr["series"],
+                    "branches": branches,
+                }
+                (MISSIONS_OUT / f"{mid}.json").write_text(
+                    json.dumps(mars_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                catalog.append({
+                    "mission_id": mid,
+                    "domain": "mars",
+                    "category": "mars",
+                    "category_cn": "火星探测",
+                    "name_cn": "天问一号",
+                    "name_en": "Tianwen-1",
+                    "agency": "CNSA",
+                    "year": 2020,
+                    "launch_utc": item["launch_utc"],
+                    "orbit_type_cn": mars_pkg["orbit_type_cn"],
+                    "tof_days": tr["tof_days"],
+                    "total_dv_ms": round(item["total_dv_ms"], 1),
+                    "phase_count": len(tr["phases"]),
+                    "converged": bool(item.get("converged", True)),
+                })
+                print(f"  [OK] {mid} (天问一号): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
 
         catalog_payload = {
             "generated_by": "webui/build_data.py",

@@ -13,6 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 EPHEM_PATH = ROOT / "data" / "ephemeris" / "de440s.bsp"
 EARTH_GRAV_PATH = ROOT / "data" / "gravity" / "earth_gravity.json"
 MOON_GRAV_PATH = ROOT / "data" / "gravity" / "moon_gravity.json"
+MARS_GRAV_PATH = ROOT / "data" / "gravity" / "mars_gravity.json"
+PDS_MARS_GMM3_URL = "https://pds-geosciences.wustl.edu/mro/mro-m-rss-5-sdp-v1/mrors_1xxx/data/shadr/gmm3_120_sha.tab"
 
 DE440S_URLS = [
     "https://huggingface.co/datasets/phanerozoic/JPL-DE440-DE441/resolve/main/de440s.bsp",
@@ -215,6 +217,102 @@ BUILTIN_MOON_LP165P_8X8: dict[str, object] = {
     },
 }
 
+# Verified normalized Mars GMM-3 / MRO120D Stokes coefficients up to 8x8 (Genova et al., Icarus 2016)
+BUILTIN_MARS_GMM3_8X8: dict[str, object] = {
+    "source": "GMM-3/MRO120D (built-in verified 8x8 normalized, Genova et al. 2016)",
+    "gm_km3_s2": 42828.375816,
+    "r_ref_km": 3396.0,
+    "max_degree": 8,
+    "C": {
+        "2,0": -8.74505460e-04,
+        "2,1": 4.21000000e-10,
+        "2,2": -8.46359040e-05,
+        "3,0": -1.18970800e-05,
+        "3,1": 3.80586000e-06,
+        "3,2": -1.59479000e-05,
+        "3,3": 3.50554000e-05,
+        "4,0": 5.12880000e-06,
+        "4,1": 4.20540000e-06,
+        "4,2": -9.49500000e-07,
+        "4,3": 6.45350000e-06,
+        "4,4": 3.05810000e-06,
+        "5,0": -1.72790000e-06,
+        "5,1": 4.74900000e-07,
+        "5,2": -4.25910000e-06,
+        "5,3": 3.43370000e-06,
+        "5,4": -4.60250000e-06,
+        "5,5": -4.44720000e-06,
+        "6,0": 1.35180000e-06,
+        "6,1": 1.72590000e-06,
+        "6,2": 9.10300000e-07,
+        "6,3": 8.60900000e-07,
+        "6,4": 1.07360000e-06,
+        "6,5": 1.80580000e-06,
+        "6,6": 2.60120000e-06,
+        "7,0": 1.15860000e-06,
+        "7,1": 1.36350000e-06,
+        "7,2": 1.56370000e-06,
+        "7,3": 4.44200000e-07,
+        "7,4": 1.01890000e-06,
+        "7,5": -9.71900000e-07,
+        "7,6": -1.27680000e-06,
+        "7,7": 1.24350000e-06,
+        "8,0": -3.02700000e-07,
+        "8,1": 5.21100000e-07,
+        "8,2": 8.07500000e-07,
+        "8,3": -6.99300000e-07,
+        "8,4": 6.48900000e-07,
+        "8,5": -5.54700000e-07,
+        "8,6": -5.29100000e-07,
+        "8,7": 5.01900000e-07,
+        "8,8": 2.13200000e-07,
+    },
+    "S": {
+        "2,0": 0.0,
+        "2,1": -3.14000000e-10,
+        "2,2": 4.89346260e-05,
+        "3,0": 0.0,
+        "3,1": 2.51773000e-05,
+        "3,2": 8.36270000e-06,
+        "3,3": 2.55712000e-05,
+        "4,0": 0.0,
+        "4,1": 3.74950000e-06,
+        "4,2": -8.97620000e-06,
+        "4,3": -1.96600000e-07,
+        "4,4": -1.28695000e-05,
+        "5,0": 0.0,
+        "5,1": 2.28800000e-07,
+        "5,2": -1.19040000e-06,
+        "5,3": 3.04000000e-07,
+        "5,4": -3.45730000e-06,
+        "5,5": 3.81650000e-06,
+        "6,0": 0.0,
+        "6,1": -1.56460000e-06,
+        "6,2": 1.15830000e-06,
+        "6,3": 6.72700000e-07,
+        "6,4": 2.27750000e-06,
+        "6,5": 1.56510000e-06,
+        "6,6": 6.45300000e-07,
+        "7,0": 0.0,
+        "7,1": 4.21200000e-07,
+        "7,2": -5.31600000e-07,
+        "7,3": -1.20160000e-06,
+        "7,4": 2.71200000e-07,
+        "7,5": 1.37600000e-06,
+        "7,6": -7.30200000e-07,
+        "7,7": -3.26100000e-07,
+        "8,0": 0.0,
+        "8,1": 4.30200000e-07,
+        "8,2": -4.41600000e-07,
+        "8,3": 3.09500000e-07,
+        "8,4": -1.16360000e-06,
+        "8,5": -3.17500000e-07,
+        "8,6": -1.14200000e-06,
+        "8,7": 6.08600000e-07,
+        "8,8": 6.32200000e-07,
+    },
+}
+
 
 def download_file(url: str, dest: pathlib.Path, timeout: int = 120) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -337,10 +435,26 @@ def setup_gravity(path: pathlib.Path, url: str, name: str, fallback: dict, max_d
         print(f"Saved {name}: {out['source']}")
 
 
+def setup_mars_gravity(path: pathlib.Path, fallback: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            if existing.get("max_degree", 0) >= 8 and len(existing.get("C", [])) >= 9:
+                print(f"Mars GMM-3 already present: {existing['source']} ({existing['max_degree']}x{existing['max_degree']})")
+                return
+        except Exception:
+            pass
+    out = coeffs_to_matrix_json(fallback)
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print(f"Saved Mars GMM-3: {out['source']}")
+
+
 def main() -> None:
     setup_ephemeris()
     setup_gravity(EARTH_GRAV_PATH, ICGEM_EGM96_URL, "Earth EGM96", BUILTIN_EARTH_EGM96_8X8, max_deg=20)
     setup_gravity(MOON_GRAV_PATH, ICGEM_GLGM3_URL, "Moon GLGM-3", BUILTIN_MOON_LP165P_8X8, max_deg=20)
+    setup_mars_gravity(MARS_GRAV_PATH, BUILTIN_MARS_GMM3_8X8)
 
 
 if __name__ == "__main__":

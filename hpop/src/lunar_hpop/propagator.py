@@ -11,7 +11,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
 
-from .constants import G0_KM_S2, GM_EARTH, GM_MOON, R_EARTH, SECONDS_PER_DAY
+from .constants import G0_KM_S2, GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, SECONDS_PER_DAY
 from .forces import HPOPForceModel
 from .time_frames import eme2000_to_synodic, jd_tdb_to_utc_iso, vnb_frame
 
@@ -127,6 +127,18 @@ def make_impact_events(ephem, jd0_tdb: float) -> list[Callable]:
     earth_impact.terminal = True
     earth_impact.direction = -1.0
     return [moon_impact, earth_impact]
+
+
+def make_mars_impact_events(min_alt_km: float = 0.0) -> list[Callable]:
+    """Return terminal Mars surface/altitude guard event in Mars-centered ICRF (MCI)."""
+    r_guard = R_MARS + min_alt_km
+
+    def mars_impact(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - r_guard)
+
+    mars_impact.terminal = True
+    mars_impact.direction = -1.0
+    return [mars_impact]
 
 
 def trim_segment_before_epoch(
@@ -316,6 +328,8 @@ class HPOPPropagator:
             acc = self.fm.acceleration(jd_cur, r_cur, v_cur, mass_kg=m_cur)
             if law == "PROGRADE_VNB":
                 t_hat = v_cur / float(np.linalg.norm(v_cur))
+            elif law == "RETROGRADE_VNB":
+                t_hat = -v_cur / float(np.linalg.norm(v_cur))
             elif law == "RETROGRADE_LCI":
                 _, vm = self.fm.ephem.moon_geocentric_state(jd_cur)
                 v_lci = v_cur - vm
@@ -324,6 +338,26 @@ class HPOPPropagator:
                 _, vm = self.fm.ephem.moon_geocentric_state(jd_cur)
                 v_lci = v_cur - vm
                 t_hat = v_lci / float(np.linalg.norm(v_lci))
+            elif law == "RETROGRADE_MCI":
+                if self.fm.cfg.central_body.lower() == "mars":
+                    v_mci = v_cur
+                elif self.fm.cfg.central_body.lower() == "sun":
+                    _, vm = self.fm.ephem.mars_heliocentric_state(jd_cur)
+                    v_mci = v_cur - vm
+                else:
+                    _, vm = self.fm.ephem.mars_geocentric_state(jd_cur)
+                    v_mci = v_cur - vm
+                t_hat = -v_mci / float(np.linalg.norm(v_mci))
+            elif law == "PROGRADE_MCI":
+                if self.fm.cfg.central_body.lower() == "mars":
+                    v_mci = v_cur
+                elif self.fm.cfg.central_body.lower() == "sun":
+                    _, vm = self.fm.ephem.mars_heliocentric_state(jd_cur)
+                    v_mci = v_cur - vm
+                else:
+                    _, vm = self.fm.ephem.mars_geocentric_state(jd_cur)
+                    v_mci = v_cur - vm
+                t_hat = v_mci / float(np.linalg.norm(v_mci))
             elif law == "VNB_VEC":
                 t_hat = vnb_frame(r_cur, v_cur) @ u_dir
             elif law == "INERTIAL_VEC":
@@ -594,6 +628,94 @@ class HPOPPropagator:
         trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
         return seg_burn, rec, trimmed_prev
 
+    def execute_centered_mars_brake(
+        self,
+        name: str,
+        jd_p: float,
+        r_p: np.ndarray,
+        v_p: np.ndarray,
+        mass_kg: float,
+        a_target_km: float,
+        thrust_n: float,
+        isp_s: float,
+        engine_name: str,
+        prev_segment: PropagationSegment | None = None,
+        phase: str = "finite_burn_moi",
+        max_burn_s: float = 5000.0,
+    ) -> tuple[PropagationSegment, ManeuverRecord, PropagationSegment | None]:
+        """Execute a center-aligned RETROGRADE/PROGRADE_MCI finite burn straddling Mars periareion/apoareion."""
+        r_m = float(np.linalg.norm(r_p))
+        v_m = float(np.linalg.norm(v_p))
+        v_tgt = math.sqrt(max(0.01, GM_MARS * max(1e-9, 2.0 / r_m - 1.0 / a_target_km)))
+        is_prograde = v_tgt > v_m
+        law = "PROGRADE_MCI" if is_prograde else "RETROGRADE_MCI"
+        dv_imp_kms = max(0.001, abs(v_m - v_tgt))
+
+        ve = isp_s * G0_KM_S2
+        mdot = thrust_n / (isp_s * 9.80665)
+        m_prop0 = mass_kg * (1.0 - math.exp(-dv_imp_kms / ve))
+        t_burn0 = max(1.0, m_prop0 / mdot)
+
+        def eval_burn(t_b: float, rtol: float = 1e-8, method: str = "RK45") -> tuple[PropagationSegment, float, np.ndarray, np.ndarray, float]:
+            seg_back = self.propagate(
+                jd_p, r_p, v_p, -0.5 * t_b, mass_kg=mass_kg, phase="back_ign_m", rtol=rtol, atol=rtol,
+                dense_step_s=max(30.0, t_b / 4.0), method=method, save_dense=False,
+            )
+            jd_ign, r_ign, v_ign = seg_back.final_jd, seg_back.final_r, seg_back.final_v
+            seg_burn = self.propagate_finite_burn(
+                jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
+                attitude_law=law, phase=phase, rtol=rtol, atol=rtol,
+                dense_step_s=max(10.0, t_b / 40.0), method=method,
+            )
+            re, ve_v = seg_burn.final_r, seg_burn.final_v
+            inv_a_post = 2.0 / float(np.linalg.norm(re)) - float(np.dot(ve_v, ve_v)) / GM_MARS
+            return seg_burn, jd_ign, r_ign, v_ign, inv_a_post
+
+        target_inv_a = 1.0 / a_target_km
+        t0_b = t_burn0
+        t1_b = t_burn0 * 1.02
+        f0 = eval_burn(t0_b, rtol=1e-8, method="RK45")[4] - target_inv_a
+        f1 = eval_burn(t1_b, rtol=1e-8, method="RK45")[4] - target_inv_a
+        t_burn_f = t1_b
+        for _ in range(7):
+            if abs(f1) < 1e-10 or abs(f1 - f0) < 1e-15:
+                break
+            t_next = max(0.5, min(max_burn_s, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            f_next = eval_burn(t_next, rtol=1e-8, method="RK45")[4] - target_inv_a
+            t0_b, f0 = t1_b, f1
+            t1_b, f1 = t_next, f_next
+            t_burn_f = t1_b
+
+        seg_burn, jd_ign, r_ign, v_ign, _ = eval_burn(t_burn_f, rtol=1e-11, method="DOP853")
+        m_after = seg_burn.final_mass
+        dv_actual_ms = isp_s * 9.80665 * math.log(mass_kg / m_after)
+        grav_loss_ms = dv_actual_ms - dv_imp_kms * 1000.0
+
+        rec = ManeuverRecord(
+            name=name,
+            jd_tdb=jd_p,
+            epoch_utc=jd_tdb_to_utc_iso(jd_p),
+            frame=law,
+            dv_vec_kms=np.array([(1.0 if is_prograde else -1.0) * dv_actual_ms / 1000.0, 0.0, 0.0]),
+            dv_mag_ms=dv_actual_ms,
+            mass_before_kg=mass_kg,
+            mass_after_kg=m_after,
+            r_km=r_p.copy(),
+            v_before_kms=v_ign.copy(),
+            v_after_kms=seg_burn.final_v.copy(),
+            engine_name=engine_name,
+            thrust_n=thrust_n,
+            isp_s=isp_s,
+            attitude_law=law,
+            ignition_utc=jd_tdb_to_utc_iso(jd_ign),
+            cutoff_utc=jd_tdb_to_utc_iso(seg_burn.final_jd),
+            burn_duration_s=t_burn_f,
+            propellant_used_kg=mass_kg - m_after,
+            gravity_loss_ms=grav_loss_ms,
+        )
+        trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
+        return seg_burn, rec, trimmed_prev
+
 
 def export_trajectory_csv(
     segments: list[PropagationSegment],
@@ -639,28 +761,102 @@ def export_trajectory_csv(
                 )
 
 
+def export_mars_trajectory_csv(
+    segments: list[tuple[PropagationSegment, str]],
+    fm: HPOPForceModel,
+    out_path: str | pathlib.Path,
+    max_points_per_phase: int | None = None,
+) -> None:
+    """Export multi-frame interplanetary/Mars trajectory to CSV.
+
+    Each entry in `segments` is `(segment, native_frame)` where `native_frame` is
+    one of `"earth"`, `"sun"`, or `"mars"`. Every exported row contains exact
+    EME2000 (geocentric), Heliocentric ICRF, and Mars-centered ICRF (MCI) states.
+    """
+    path = pathlib.Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = (
+        "epoch_utc,jd_tdb,phase,mass_kg,"
+        "x_eme2000_km,y_eme2000_km,z_eme2000_km,vx_eme2000_kms,vy_eme2000_kms,vz_eme2000_kms,"
+        "x_helio_km,y_helio_km,z_helio_km,vx_helio_kms,vy_helio_kms,vz_helio_kms,"
+        "x_mci_km,y_mci_km,z_mci_km,vx_mci_kms,vy_mci_kms,vz_mci_kms,"
+        "r_sun_km,r_earth_km,r_moon_km,r_mars_km\n"
+    )
+    ephem = fm.ephem
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(header)
+        last_jd = -1e18
+        for seg_idx, (seg, native_frame) in enumerate(segments):
+            nf = native_frame.lower()
+            start_i = 0 if seg_idx == 0 else 1
+            n_pts = len(seg.jd_tdb)
+            if (
+                max_points_per_phase is not None
+                and (n_pts - start_i) > max_points_per_phase
+                and "burn" not in seg.phase.lower()
+            ):
+                idxs = np.unique(np.linspace(start_i, n_pts - 1, max_points_per_phase, dtype=int))
+            else:
+                idxs = range(start_i, n_pts)
+            for i in idxs:
+                jd = float(seg.jd_tdb[i])
+                if jd <= last_jd + 1e-11:
+                    continue
+                last_jd = jd
+                r = seg.r_km[i]
+                v = seg.v_kms[i]
+                m = float(seg.mass_kg[i])
+
+                re_h, ve_h = ephem.earth_heliocentric_state(jd)
+                rm_h, vm_h = ephem.mars_heliocentric_state(jd)
+                if nf == "sun":
+                    r_helio, v_helio = r, v
+                elif nf == "mars":
+                    r_helio, v_helio = r + rm_h, v + vm_h
+                else:  # "earth"
+                    r_helio, v_helio = r + re_h, v + ve_h
+
+                r_eme, v_eme = r_helio - re_h, v_helio - ve_h
+                r_mci, v_mci = r_helio - rm_h, v_helio - vm_h
+                r_moon_eme = ephem.moon_geocentric_pos(jd)
+
+                utc = jd_tdb_to_utc_iso(jd)
+                r_sun_mag = float(np.linalg.norm(r_helio))
+                r_earth_mag = float(np.linalg.norm(r_eme))
+                r_moon_mag = float(np.linalg.norm(r_eme - r_moon_eme))
+                r_mars_mag = float(np.linalg.norm(r_mci))
+                f.write(
+                    f"{utc},{jd:.9f},{seg.phase},{m:.3f},"
+                    f"{r_eme[0]:.6f},{r_eme[1]:.6f},{r_eme[2]:.6f},{v_eme[0]:.9f},{v_eme[1]:.9f},{v_eme[2]:.9f},"
+                    f"{r_helio[0]:.6f},{r_helio[1]:.6f},{r_helio[2]:.6f},{v_helio[0]:.9f},{v_helio[1]:.9f},{v_helio[2]:.9f},"
+                    f"{r_mci[0]:.6f},{r_mci[1]:.6f},{r_mci[2]:.6f},{v_mci[0]:.9f},{v_mci[1]:.9f},{v_mci[2]:.9f},"
+                    f"{r_sun_mag:.6f},{r_earth_mag:.6f},{r_moon_mag:.6f},{r_mars_mag:.6f}\n"
+                )
+
+
 def export_ccsds_oem(
     segments: list[PropagationSegment],
     out_path: str | pathlib.Path,
     object_name: str,
     object_id: str,
+    center_name: str = "EARTH",
 ) -> None:
-    """Export trajectory in CCSDS OEM v2.0 format (EME2000, UTC)."""
+    """Export trajectory in CCSDS OEM v2.0 format (ICRF/EME2000, UTC)."""
     path = pathlib.Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     t_start = jd_tdb_to_utc_iso(float(segments[0].jd_tdb[0]))
     t_stop = jd_tdb_to_utc_iso(float(segments[-1].jd_tdb[-1]))
-    creation = "2026-12-16T12:00:00.000Z"
+    creation = "2026-12-19T12:00:00.000Z"
 
     lines = [
         "CCSDS_OEM_VERS = 2.0",
         f"CREATION_DATE = {creation}",
-        "ORIGINATOR = LUNAR-HPOP-PYTHON",
+        "ORIGINATOR = ASTRAEA-HPOP-PYTHON",
         "",
         "META_START",
         f"OBJECT_NAME = {object_name}",
         f"OBJECT_ID = {object_id}",
-        "CENTER_NAME = EARTH",
+        f"CENTER_NAME = {center_name}",
         "REF_FRAME = EME2000",
         "TIME_SYSTEM = UTC",
         f"START_TIME = {t_start}",

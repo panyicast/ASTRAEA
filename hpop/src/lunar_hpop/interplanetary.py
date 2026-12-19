@@ -1,0 +1,245 @@
+"""Interplanetary trajectory solvers: Universal-variable Lambert & N-body Mars targeting."""
+
+from __future__ import annotations
+
+import math
+import numpy as np
+from scipy.optimize import least_squares
+
+from .constants import GM_EARTH, GM_MARS, GM_SUN, R_EARTH, R_MARS, SECONDS_PER_DAY
+from .elements import rv_to_coe
+from .propagator import HPOPPropagator
+
+
+def _stumpff_c(z: float) -> float:
+    if z > 1e-6:
+        s = math.sqrt(z)
+        return (1.0 - math.cos(s)) / z
+    if z < -1e-6:
+        s = math.sqrt(-z)
+        return (math.cosh(s) - 1.0) / (-z)
+    return 0.5 - z / 24.0 + (z * z) / 720.0
+
+
+def _stumpff_s(z: float) -> float:
+    if z > 1e-6:
+        s = math.sqrt(z)
+        return (s - math.sin(s)) / (s * s * s)
+    if z < -1e-6:
+        s = math.sqrt(-z)
+        return (math.sinh(s) - s) / (s * s * s)
+    return 1.0 / 6.0 - z / 120.0 + (z * z) / 5040.0
+
+
+def solve_lambert_universal(
+    r1: np.ndarray,
+    r2: np.ndarray,
+    tof_s: float,
+    mu: float = GM_SUN,
+    prograde: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Solve the 0-revolution Lambert problem using Bate-Mueller-White universal variables.
+
+    Returns (v1_kms, v2_kms) in the same inertial frame as r1, r2.
+    """
+    r1 = np.asarray(r1, dtype=float)
+    r2 = np.asarray(r2, dtype=float)
+    r1_mag = float(np.linalg.norm(r1))
+    r2_mag = float(np.linalg.norm(r2))
+    cross_z = float(r1[0] * r2[1] - r1[1] * r2[0])
+    cos_dnu = max(-1.0, min(1.0, float(np.dot(r1, r2)) / (r1_mag * r2_mag)))
+    if prograde:
+        dnu = math.acos(cos_dnu) if cross_z >= 0.0 else 2.0 * math.pi - math.acos(cos_dnu)
+    else:
+        dnu = 2.0 * math.pi - math.acos(cos_dnu) if cross_z >= 0.0 else math.acos(cos_dnu)
+
+    A = math.sin(dnu) * math.sqrt(r1_mag * r2_mag / (1.0 - cos_dnu))
+    if abs(A) < 1e-12:
+        raise ValueError("Lambert transfer angle is singular (0 or pi)")
+
+    def tof_of_z(z: float) -> tuple[float, float, float, float]:
+        C = _stumpff_c(z)
+        S = _stumpff_s(z)
+        y = r1_mag + r2_mag + A * (z * S - 1.0) / math.sqrt(max(1e-18, C))
+        if y < 0.0:
+            return -1.0, y, C, S
+        chi = math.sqrt(y / C)
+        t = (chi * chi * chi * S + A * math.sqrt(y)) / math.sqrt(mu)
+        return t, y, C, S
+
+    # Bracket z where y(z) > 0 and tof(z) crosses tof_s
+    z_low = -4.0 * math.pi * math.pi
+    z_high = 4.0 * math.pi * math.pi - 1e-3
+    # Ensure y(z_low) > 0
+    while tof_of_z(z_low)[1] <= 0.0 and z_low < z_high:
+        z_low = 0.5 * (z_low + z_high)
+    # Bracket strictly
+    t_lo, _, _, _ = tof_of_z(z_low)
+    t_hi, _, _, _ = tof_of_z(z_high)
+    while t_hi < tof_s and z_high < (2.0 * math.pi) ** 2 - 1e-7:
+        z_high = 0.5 * (z_high + (2.0 * math.pi) ** 2)
+        t_hi, _, _, _ = tof_of_z(z_high)
+
+    # Bisection + secant polish for rock-solid convergence
+    z = 0.5 * (z_low + z_high)
+    for _ in range(100):
+        t_cur, y_cur, C, S = tof_of_z(z)
+        if y_cur <= 0.0 or t_cur < tof_s:
+            z_low = z
+        else:
+            z_high = z
+        z = 0.5 * (z_low + z_high)
+        if abs(t_cur - tof_s) < 1e-6 or (z_high - z_low) < 1e-13:
+            break
+
+    _, y, C, S = tof_of_z(z)
+    f = 1.0 - y / r1_mag
+    g = A * math.sqrt(y / mu)
+    g_dot = 1.0 - y / r2_mag
+    v1 = (r2 - f * r1) / g
+    v2 = (g_dot * r2 - r1) / g
+    return v1, v2
+
+
+def build_earth_hyperbolic_departure_state(
+    v_inf_kms: np.ndarray,
+    hp_km: float = 200.0,
+    inc_deg: float = 28.5,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Construct geocentric EME2000 periapsis state (r_p, v_p) of an Earth escape hyperbola
+    whose outgoing asymptote matches v_inf_kms.
+
+    Uses standard patched-conic turning angle delta so that r_p is at altitude hp_km
+    in the orbit plane containing v_inf_kms and chosen to be prograde near inc_deg.
+    """
+    v_inf_vec = np.asarray(v_inf_kms, dtype=float)
+    v_inf = float(np.linalg.norm(v_inf_vec))
+    s_hat = v_inf_vec / v_inf  # outgoing asymptote unit vector
+
+    r_p_mag = R_EARTH + hp_km
+    v_p_mag = math.sqrt(v_inf * v_inf + 2.0 * GM_EARTH / r_p_mag)
+    e = 1.0 + r_p_mag * v_inf * v_inf / GM_EARTH
+    beta = math.acos(max(-1.0, min(1.0, 1.0 / e)))  # angle between r_p_hat and s_hat
+
+    # Choose orbital angular momentum unit vector h_hat perpendicular to s_hat
+    # and close to a prograde inclination near inc_deg
+    z_axis = np.array([0.0, 0.0, 1.0])
+    # Project z_axis onto plane perpendicular to s_hat
+    h_proj = z_axis - float(np.dot(z_axis, s_hat)) * s_hat
+    if float(np.linalg.norm(h_proj)) < 1e-6:
+        h_proj = np.array([0.0, 1.0, 0.0]) - s_hat[1] * s_hat
+    h_hat = h_proj / float(np.linalg.norm(h_proj))
+
+    # Build orthonormal basis in orbit plane: s_hat and q_hat = h_hat x s_hat
+    q_hat = np.cross(h_hat, s_hat)
+    q_hat = q_hat / float(np.linalg.norm(q_hat))
+
+    # For prograde motion, periapsis precedes outgoing asymptote by angle beta:
+    # r_p_hat = cos(beta) * s_hat - sin(beta) * q_hat
+    # v_p_hat = h_hat x r_p_hat = sin(beta) * s_hat + cos(beta) * q_hat
+    r_p_hat = math.cos(beta) * s_hat - math.sin(beta) * q_hat
+    v_p_hat = math.sin(beta) * s_hat + math.cos(beta) * q_hat
+    return r_p_mag * r_p_hat, v_p_mag * v_p_hat
+
+
+def solve_heliocentric_dsm_to_mars(
+    prop_sun: HPOPPropagator,
+    jd_dsm: float,
+    r_dsm_h: np.ndarray,
+    v_dsm_h_before: np.ndarray,
+    jd_moi_nom: float,
+    target_hp_km: float = 400.0,
+    target_inc_deg: float = 10.5,
+    mass_kg: float = 4980.0,
+) -> tuple[np.ndarray, float]:
+    """Solve for the 3D heliocentric DSM delta-V vector (km/s) at jd_dsm that targets
+    Mars periareion altitude target_hp_km and Mars-centered inclination target_inc_deg
+    around jd_moi_nom in full N-body heliocentric HPOP.
+
+    Returns (dv_dsm_kms, jd_periareion).
+    """
+    ephem = prop_sun.fm.ephem
+    r_mars_nom, _ = ephem.mars_heliocentric_state(jd_moi_nom)
+    tof_nom = (jd_moi_nom - jd_dsm) * SECONDS_PER_DAY
+
+    # Stage 1: Lambert initial guess from r_dsm_h to Mars at jd_moi_nom
+    v1_lam, v2_lam = solve_lambert_universal(r_dsm_h, r_mars_nom, tof_nom, mu=GM_SUN, prograde=True)
+    dv0 = v1_lam - v_dsm_h_before
+    _, v_mars_nom = ephem.mars_heliocentric_state(jd_moi_nom)
+    v_inf_est = v2_lam - v_mars_nom
+    v_inf_hat = v_inf_est / max(1e-9, float(np.linalg.norm(v_inf_est)))
+    # Equatorial aiming direction perpendicular to incoming v_inf (prograde equatorial B-vector)
+    b_eq = np.cross(np.array([0.0, 0.0, 1.0]), v_inf_hat)
+    b_eq = b_eq / max(1e-9, float(np.linalg.norm(b_eq)))
+
+    def _mars_guard_ev(t_s: float, y: np.ndarray) -> float:
+        if t_s < tof_nom - 5.0 * SECONDS_PER_DAY:
+            return 1e5
+        jd_c = jd_dsm + t_s / SECONDS_PER_DAY
+        rm, _ = ephem.mars_heliocentric_state(jd_c)
+        return float(np.linalg.norm(y[:3] - rm) - 2000.0)
+
+    _mars_guard_ev.terminal = True
+    _mars_guard_ev.direction = -1.0
+
+    # Stage 2: 3D Mars B-plane offset hit (aim 20,000 km off Mars center to avoid r->0 singularity)
+    r_offset_km = 20000.0 * b_eq
+
+    def res_hit(dv: np.ndarray) -> np.ndarray:
+        try:
+            seg = prop_sun.propagate(
+                jd_dsm, r_dsm_h, v_dsm_h_before + dv, tof_nom,
+                mass_kg=mass_kg, phase="shoot_hit", rtol=1e-7, atol=1e-7,
+                events=[_mars_guard_ev], method="RK45", save_dense=False,
+            )
+            rm, _ = ephem.mars_heliocentric_state(seg.final_jd)
+            return (seg.final_r - (rm + r_offset_km)) / 1e4  # scale to 10,000 km units
+        except RuntimeError:
+            return np.full(3, 1e4)
+
+    sol_hit = least_squares(res_hit, dv0, xtol=1e-9, ftol=1e-9, max_nfev=25)
+    dv_seed = sol_hit.x
+
+    # Stage 3: Exact Mars periareion targeting (hp, inc, arrival epoch)
+    def eval_mars_arrival(dv: np.ndarray, rtol: float = 1e-8, method: str = "RK45") -> tuple[float, float, float, float]:
+        def periareion_ev(t_s: float, y: np.ndarray) -> float:
+            if t_s < tof_nom - 3.0 * SECONDS_PER_DAY:
+                return -1.0
+            jd_c = jd_dsm + t_s / SECONDS_PER_DAY
+            rm, vm = ephem.mars_heliocentric_state(jd_c)
+            dr = y[:3] - rm
+            dv_rel = y[3:6] - vm
+            return float(np.dot(dr, dv_rel))
+
+        periareion_ev.terminal = True
+        periareion_ev.direction = 1.0
+
+        seg = prop_sun.propagate(
+            jd_dsm, r_dsm_h, v_dsm_h_before + dv, tof_nom + 2.0 * SECONDS_PER_DAY,
+            mass_kg=mass_kg, phase="shoot_arr", rtol=rtol, atol=rtol,
+            events=[periareion_ev, _mars_guard_ev], method=method, save_dense=False,
+        )
+        jd_p = seg.final_jd
+        rm, vm = ephem.mars_heliocentric_state(jd_p)
+        r_mci = seg.final_r - rm
+        v_mci = seg.final_v - vm
+        hp_km = float(np.linalg.norm(r_mci)) - R_MARS
+        coe = rv_to_coe(r_mci, v_mci, GM_MARS)
+        inc_deg = coe["inc_deg"]
+        dt_hr = (jd_p - jd_moi_nom) * 24.0
+        return hp_km, inc_deg, dt_hr, jd_p
+
+    def res_arr(dv: np.ndarray) -> np.ndarray:
+        try:
+            hp, inc, dt_hr, _ = eval_mars_arrival(dv, rtol=1e-8, method="RK45")
+            return np.array([
+                (hp - target_hp_km) / 50.0,
+                (inc - target_inc_deg) / 2.0,
+                dt_hr / 0.5,
+            ], dtype=float)
+        except RuntimeError:
+            return np.full(3, 1e4)
+
+    sol_arr = least_squares(res_arr, dv_seed, xtol=1e-10, ftol=1e-10, diff_step=1e-6, max_nfev=45)
+    hp_f, inc_f, dt_f, jd_p_f = eval_mars_arrival(sol_arr.x, rtol=1e-11, method="DOP853")
+    return sol_arr.x, jd_p_f

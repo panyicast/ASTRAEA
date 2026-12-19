@@ -5,7 +5,8 @@
     "earth_specular.jpg": true,
     "earth_clouds.png": true,
     "moon_color.jpg": true,
-    "starfield_j2000.jpg": true
+    "starfield_j2000.jpg": true,
+    "mars_color.jpg": true
   },
   "mission_count": 34,
   "missions": [
@@ -35,8 +36,8 @@
       "launch_utc": "2010-10-01T10:59:57Z",
       "orbit_type_cn": "直接地月转移 + 100 km 环月极轨（后续拓展日地 L2 与图塔蒂斯飞越）",
       "tof_days": 853.542,
-      "total_dv_ms": 2511.9,
-      "phase_count": 50,
+      "total_dv_ms": 2115.3,
+      "phase_count": 30,
       "converged": true
     },
     {
@@ -64,7 +65,7 @@
       "year": 2014,
       "launch_utc": "2014-10-23T18:00:04Z",
       "orbit_type_cn": "地月自由返回轨道 + 第二宇宙速度跳跃式再入",
-      "tof_days": 8.201,
+      "tof_days": 8.237,
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true
@@ -109,9 +110,9 @@
       "year": 2020,
       "launch_utc": "2020-11-23T20:30:00Z",
       "orbit_type_cn": "全周期采样返回 + 日地 L1 周期轨 + 月球飞越 + 地月 DRO 拓展",
-      "tof_days": 442.149,
-      "total_dv_ms": 9578.3,
-      "phase_count": 37,
+      "tof_days": 442.147,
+      "total_dv_ms": 11712.6,
+      "phase_count": 39,
       "converged": true
     },
     {
@@ -155,7 +156,7 @@
       "launch_utc": "2024-05-03T09:27:00Z",
       "orbit_type_cn": "重型直接地月转移 + 200 km 逆行环月轨道 (i = 136.5°)",
       "tof_days": 210.606,
-      "total_dv_ms": 5622.2,
+      "total_dv_ms": 6242.9,
       "phase_count": 28,
       "converged": true
     },
@@ -349,8 +350,8 @@
       "year": 2009,
       "launch_utc": "2009-06-18T21:32:00Z",
       "orbit_type_cn": "4.5天直奔地月转移 + 五级近月制动 + 30×216 km 准冻结调试轨 + 50 km 极轨测绘轨",
-      "tof_days": 10.279,
-      "total_dv_ms": 924.9,
+      "tof_days": 10.305,
+      "total_dv_ms": 925.5,
       "phase_count": 19,
       "converged": true
     },
