@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lunar-hpop"
-version = "0.5.0"
+version = "0.5.1"
 description = "ASTRAEA Unified High-Precision Orbit Propagator (HPOP) for Extraterrestrial Spacecraft Trajectory Reconstruction"
 readme = "../README.md"
 license = { text = "Apache-2.0" }
