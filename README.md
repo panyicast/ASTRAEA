@@ -3,6 +3,8 @@
 **Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas**  
 **人类地外航天任务高精度轨道重构图谱**
 
+> **在线体验 3D WebUI**：[https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
+
 ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球、行星际、拉格朗日点与深空探测）的**统一高精度轨道动力学重构平台与 3D 交互可视化系统**。
 
 项目坚持**全真实权威工程参数**、**全生命周期 7D 变质量有限推力动力学积分**、**真实飞行星历/历史基准定量对账**以及**零前端假算的 3D 航天控制室风格 WebUI**，将每一段深空飞行还原为可复现、可校验、可交互的工程数据图谱。
@@ -55,7 +57,9 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 ### 1. 启动 3D 交互 WebUI（开箱即用）
 
-仓库已包含全部 35 项任务的轻量化前端数据包（`webui/data/missions/`），可直接启动本地服务浏览：
+- **在线访问（GitHub Pages）**：直接打开 [https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
+
+仓库已包含全部 35 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
 
 - **Windows**：双击根目录 [`start_webui.bat`](start_webui.bat)
 - **命令行**（Python 3.12+）：
