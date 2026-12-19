@@ -1,4 +1,5 @@
 // ASTRAEA (星轨志) — Bilingual i18n module (zh-CN / en-US)
+import { MISSION_DESC_EN, translateDataStringToEn } from "./i18n_data_en.js?v=9";
 
 const STORAGE_KEY = "astraea_lang";
 
@@ -469,6 +470,21 @@ export function pick(obj, cnKey, enKey, fallback = "") {
     return obj[enKey] || obj[cnKey] || fallback;
   }
   return obj[cnKey] || obj[enKey] || fallback;
+}
+
+export function localizeDataText(raw) {
+  if (raw === null || raw === undefined) return "";
+  const str = String(raw);
+  if (currentLang !== "en") return str;
+  return translateDataStringToEn(str);
+}
+
+export function localizeDescription(mission) {
+  if (!mission) return "";
+  if (currentLang === "en") {
+    return mission.description_en || MISSION_DESC_EN[mission.mission_id] || mission.description_cn || "";
+  }
+  return mission.description_cn || mission.description_en || "";
 }
 
 export function branchDisplayName(mission, branch) {

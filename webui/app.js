@@ -16,10 +16,12 @@ import {
   branchDisplayName,
   branchShortTag,
   getLang,
+  localizeDataText,
+  localizeDescription,
   pick,
   setLang,
   t,
-} from "./i18n.js?v=3";
+} from "./i18n.js?v=9";
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
@@ -1295,11 +1297,12 @@ function renderTimelineMarkers() {
   const events = [];
   // 1. All finite-burn maneuvers
   (activeBranch.maneuvers || []).forEach((b) => {
-    const shortName = (b.name || "Burn").split(/[\s(（]/)[0].slice(0, 10);
+    const locName = localizeDataText(b.name || "Burn");
+    const shortName = locName.split(/[\s(（]/)[0].slice(0, 10);
     events.push({
       progress: jdToProgress(traj, b.jd),
       label: shortName,
-      title: `🔥 ${b.name}\n${(b.ignition_utc || "").replace("T", " ").slice(0, 19)}Z\nΔv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg`,
+      title: `🔥 ${locName}\n${(b.ignition_utc || "").replace("T", " ").slice(0, 19)}Z\nΔv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg`,
       kind: "burn",
     });
   });
@@ -1490,9 +1493,9 @@ renderer.domElement.addEventListener("pointermove", (ev) => {
     const b = hit.object.userData.burn;
     renderer.domElement.style.cursor = "pointer";
     tooltip.innerHTML = `
-      <div style="font-weight:700;color:#fbbf24;margin-bottom:3px;">🔥 ${b.name}</div>
+      <div style="font-weight:700;color:#fbbf24;margin-bottom:3px;">🔥 ${localizeDataText(b.name)}</div>
       <div class="mono" style="font-size:11px;color:#cbd5e1;">${b.ignition_utc}</div>
-      <div style="margin-top:4px;">${t("tt_engine")}${b.engine_name}</div>
+      <div style="margin-top:4px;">${t("tt_engine")}${localizeDataText(b.engine_name)}</div>
       <div class="mono">Δv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg</div>
       <div style="margin-top:4px;font-size:10.5px;color:#38bdf8;">↳ ${t("tt_click_jump")}</div>
     `;
@@ -1978,7 +1981,7 @@ function drawBurnBarChart(canvas, maneuvers) {
     }
 
     // X label
-    const shortLbl = (b.name || `#${i + 1}`).split(/[\s(（]/)[0].slice(0, count > 10 ? 5 : 9);
+    const shortLbl = localizeDataText(b.name || `#${i + 1}`).split(/[\s(（]/)[0].slice(0, count > 10 ? 5 : 9);
     ctx.fillStyle = "#94a3b8";
     ctx.textAlign = "center";
     ctx.fillText(shortLbl, cx, h - 10);
@@ -2061,7 +2064,7 @@ function renderDossier() {
   if (sc.csm_lm_loi_mass_kg) massRows.push([t("kv_csm_lm_mass"), `${fmtNum(sc.csm_lm_loi_mass_kg)} kg`]);
   if (sc.csm_tei_mass_kg) massRows.push([t("kv_csm_tei_mass"), `${fmtNum(sc.csm_tei_mass_kg)} kg`]);
   massRows.push(
-    [t("kv_main_prop"), sc.engine_name || "—"],
+    [t("kv_main_prop"), localizeDataText(sc.engine_name) || "—"],
     [t("kv_thrust_isp"), `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`]
   );
   if (sc.tcm_thrust_n) {
@@ -2188,10 +2191,11 @@ function renderDossier() {
   const isEn = getLang() === "en";
   const marsMode = isMarsMission(m);
   const heroPrimary = isEn ? m.name_en : m.name_cn;
-  const heroSecondary = isEn ? m.name_cn : m.name_en;
+  const heroSecondary = isEn ? "" : m.name_en;
   const scTag = isEn ? (scImg.tag_en || t("sc_img_tag_default")) : (scImg.tag_cn || t("sc_img_tag_default"));
   const scCapMain = isEn ? (scImg.caption_en || scImg.caption_cn) : (scImg.caption_cn || scImg.caption_en);
-  const scCapSub = isEn ? (scImg.caption_cn || "") : (scImg.caption_en || "");
+  const scCapSub = isEn ? "" : (scImg.caption_en || "");
+  const scCreditText = localizeDataText(scImg.credit);
   const marsOrbitSub =
     met.science_orbit_label && !met.science_orbit_label.startsWith("0 × 0")
       ? met.science_orbit_label
@@ -2203,14 +2207,14 @@ function renderDossier() {
   const trajPts = tr.jd ? tr.jd.length : 0;
 
   const creditHtml = scImg.source_url
-    ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`
-    : `<span class="sc-cap-credit">${scImg.credit}</span>`;
+    ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scCreditText} ↗</a>`
+    : `<span class="sc-cap-credit">${scCreditText}</span>`;
 
   el.innerHTML = `
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${heroPrimary}<span class="hero-en">${heroSecondary}</span></h1>
+          <h1 class="hero-title">${heroPrimary}${heroSecondary ? `<span class="hero-en">${heroSecondary}</span>` : ""}</h1>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? t("dossier_pass") : t("dossier_check")}</span>
@@ -2220,14 +2224,14 @@ function renderDossier() {
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-meta-row">
-            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${m.country} · ${m.agency}</strong></span>
+            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${localizeDataText(m.country)} · ${localizeDataText(m.agency)}</strong></span>
             <span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${m.cospar_id}</strong></span>
-            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${m.launch_vehicle}</strong></span>
-            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${m.launch_site}</strong></span>
+            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${localizeDataText(m.launch_vehicle)}</strong></span>
+            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${localizeDataText(m.launch_site)}</strong></span>
             <span class="meta-chip">${ico("calendar")}${t("meta_launch")}<strong class="mono">${m.launch_utc}</strong></span>
             <span class="meta-chip">${ico("orbit")}${t("meta_orbit_type")}<strong>${pick(m, "orbit_type_cn", "orbit_type_en")}</strong></span>
           </div>
-          <p class="hero-desc">${pick(m, "description_cn", "description_en")}</p>
+          <p class="hero-desc">${localizeDescription(m)}</p>
         </div>
         <figure class="spacecraft-figure-card">
           <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="${t("sc_zoom_title")}">
@@ -2309,12 +2313,12 @@ function renderDossier() {
       <div class="card">
         <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("cpu")}</span>${t("card_hpop")}</span></div>
         <table class="kv-table">
-          <tr><th>${t("hpop_ephem")}</th><td>${m.hpop_model.ephemeris}</td></tr>
-          <tr><th>${t("hpop_earth_g")}</th><td>${m.hpop_model.earth_gravity}</td></tr>
-          <tr><th>${marsMode ? t("hpop_mars_g") : t("hpop_moon_g")}</th><td>${marsMode ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity}</td></tr>
-          <tr><th>${t("hpop_third")}</th><td>${m.hpop_model.third_bodies}</td></tr>
-          <tr><th>${t("hpop_nongrav")}</th><td>${m.hpop_model.non_gravitational}</td></tr>
-          <tr><th>${t("hpop_integ")}</th><td>${m.hpop_model.integrator}</td></tr>
+          <tr><th>${t("hpop_ephem")}</th><td>${localizeDataText(m.hpop_model.ephemeris)}</td></tr>
+          <tr><th>${t("hpop_earth_g")}</th><td>${localizeDataText(m.hpop_model.earth_gravity)}</td></tr>
+          <tr><th>${marsMode ? t("hpop_mars_g") : t("hpop_moon_g")}</th><td>${localizeDataText(marsMode ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity)}</td></tr>
+          <tr><th>${t("hpop_third")}</th><td>${localizeDataText(m.hpop_model.third_bodies)}</td></tr>
+          <tr><th>${t("hpop_nongrav")}</th><td>${localizeDataText(m.hpop_model.non_gravitational)}</td></tr>
+          <tr><th>${t("hpop_integ")}</th><td>${localizeDataText(m.hpop_model.integrator)}</td></tr>
           <tr><th>${t("kv_burn_totals")}</th><td>${Math.round(totalBurnDur).toLocaleString()} s / ${totalGravLoss.toFixed(1)} m/s</td></tr>
           <tr><th>${t("kv_traj_span")}</th><td>${trajStartUtc} → ${trajEndUtc} (${trajPts.toLocaleString()} pts)</td></tr>
         </table>
@@ -2357,7 +2361,7 @@ function renderDossier() {
           <thead><tr><th>${t("th_metric")}</th><th>${t("th_hist")}</th><th>${t("th_recon")}</th></tr></thead>
           <tbody>
             ${m.benchmarks
-              .map((b) => `<tr><td><strong>${pick(b, "metric", "metric_en", b.metric)}</strong></td><td class="mono">${b.historical}</td><td class="mono" style="color:var(--emerald)">${b.reconstructed}</td></tr>`)
+              .map((b) => `<tr><td><strong>${localizeDataText(pick(b, "metric", "metric_en", b.metric))}</strong></td><td class="mono">${localizeDataText(b.historical)}</td><td class="mono" style="color:var(--emerald)">${localizeDataText(b.reconstructed)}</td></tr>`)
               .join("")}
           </tbody>
         </table>
@@ -2381,8 +2385,8 @@ function renderDossier() {
                       (b, i) => `
                 <tr>
                   <td class="mono">${i + 1}</td>
-                  <td><strong>${b.name}</strong></td>
-                  <td>${b.engine_name}</td>
+                  <td><strong>${localizeDataText(b.name)}</strong></td>
+                  <td>${localizeDataText(b.engine_name)}</td>
                   <td class="mono">${b.ignition_utc}</td>
                   <td class="mono">${b.burn_duration_s}</td>
                   <td class="mono" style="color:var(--amber)">${b.dv_mag_ms}</td>
@@ -2441,7 +2445,7 @@ function renderDossier() {
     <div class="card">
       <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("book")}</span>${t("card_refs")}</span></div>
       <ul class="ref-list">
-        ${m.references.map((r) => `<li>${ico("book")} <a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></li>`).join("")}
+        ${m.references.map((r) => `<li>${ico("book")} <a href="${r.url}" target="_blank" rel="noopener">${localizeDataText(r.title)}</a></li>`).join("")}
       </ul>
     </div>
   `;
@@ -2538,14 +2542,18 @@ function openSpacecraftLightbox(scImg) {
   const capEn = document.getElementById("sc-lightbox-cap-en");
   const creditEl = document.getElementById("sc-lightbox-credit");
   if (!modal || !img) return;
+  const isEn = getLang() === "en";
+  const mainCap = isEn ? (scImg.caption_en || scImg.caption_cn || "") : (scImg.caption_cn || scImg.caption_en || "");
+  const subCap = isEn ? "" : (scImg.caption_en || "");
+  const creditTxt = localizeDataText(scImg.credit || "");
   img.src = scImg.url;
-  img.alt = scImg.caption_cn || "";
-  capCn.textContent = scImg.caption_cn || "";
-  capEn.textContent = scImg.caption_en || "";
+  img.alt = mainCap;
+  capCn.textContent = mainCap;
+  capEn.textContent = subCap;
   if (scImg.source_url) {
-    creditEl.innerHTML = `<a href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`;
+    creditEl.innerHTML = `<a href="${scImg.source_url}" target="_blank" rel="noopener">${creditTxt} ↗</a>`;
   } else {
-    creditEl.textContent = scImg.credit || "";
+    creditEl.textContent = creditTxt;
   }
   modal.classList.remove("hidden");
 }
@@ -2679,14 +2687,14 @@ function renderDossierLoading(catItem) {
   if (!el) return;
   const isEn = getLang() === "en";
   const titlePrimary = catItem ? (isEn ? catItem.name_en : catItem.name_cn) : t("loading_mission");
-  const titleSecondary = catItem ? (isEn ? catItem.name_cn : catItem.name_en) : "";
+  const titleSecondary = catItem ? (isEn ? "" : catItem.name_en) : "";
   const orbitSub = catItem ? pick(catItem, "orbit_type_cn", "orbit_type_en") : "";
-  const sub = catItem ? `${catItem.agency} · ${catItem.year}${orbitSub ? " · " + orbitSub : ""}` : t("loading_sub");
+  const sub = catItem ? `${localizeDataText(catItem.agency)} · ${catItem.year}${orbitSub ? " · " + orbitSub : ""}` : t("loading_sub");
   el.innerHTML = `
     <div class="dossier-hero dossier-loading-card">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${titlePrimary}<span class="hero-en">${titleSecondary}</span></h1>
+          <h1 class="hero-title">${titlePrimary}${titleSecondary ? `<span class="hero-en">${titleSecondary}</span>` : ""}</h1>
           <div class="hero-meta-row"><span>${sub}</span></div>
         </div>
         <span class="badge badge-cyan">${t("loading_badge")}</span>
