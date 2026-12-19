@@ -1,0 +1,23 @@
+name: "Bug Report / 问题反馈"
+description: "Report a bug in the HPOP Python propagator or 3D WebUI."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / 所属模块
+      options:
+        - 3D WebUI (3D Scene / Timeline / Controls)
+        - WebUI Mission Dossier (Charts / Tables / i18n)
+        - HPOP Python Propagator (hpop/)
+        - Build / Data Export (build_data.py)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: "Include steps to reproduce, browser/OS or Python version, and any console error messages."
+    validations:
+      required: true

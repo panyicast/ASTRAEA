@@ -4,9 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lunar-hpop"
-version = "0.1.0"
-description = "Unified High-Precision Orbit Propagator (HPOP) for Chinese Lunar Exploration Transfer Orbits"
+version = "0.5.0"
+description = "ASTRAEA Unified High-Precision Orbit Propagator (HPOP) for Extraterrestrial Spacecraft Trajectory Reconstruction"
+readme = "../README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "panyicast" }]
 requires-python = ">=3.12"
+keywords = [
+    "astrodynamics",
+    "orbital-mechanics",
+    "hpop",
+    "spacecraft-trajectory",
+    "lunar",
+    "mars",
+    "jpl-horizons",
+    "ccsds-oem",
+]
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.13",
@@ -14,6 +27,11 @@ dependencies = [
     "matplotlib>=3.8",
     "pypdf>=4.0",
 ]
+
+[project.urls]
+Homepage = "https://panyicast.github.io/ASTRAEA/"
+Repository = "https://github.com/panyicast/ASTRAEA"
+Issues = "https://github.com/panyicast/ASTRAEA/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

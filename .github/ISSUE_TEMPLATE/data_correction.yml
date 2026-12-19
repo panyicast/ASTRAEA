@@ -1,0 +1,26 @@
+name: "Orbit / Parameter Correction / 轨道与参数纠错"
+description: "Report an inaccurate spacecraft mass, thrust/Isp, epoch, orbital element, or reference."
+title: "[Data] "
+labels: ["data-correction"]
+body:
+  - type: input
+    id: mission_id
+    attributes:
+      label: Mission ID / 任务编号
+      placeholder: "e.g., 10_CE6, APOLLO_11, TIANWEN_1, MRO"
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: Current vs. Expected Value / 当前值与权威值对比
+      description: "Specify the exact field, current value in ASTRAEA, and expected value."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Authoritative Reference / 权威依据
+      description: "Link to official mission report, JPL Horizons output, or peer-reviewed paper."
+    validations:
+      required: true

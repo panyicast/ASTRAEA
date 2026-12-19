@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live 3D WebUI Atlas (在线 3D 轨道图谱)
+    url: https://panyicast.github.io/ASTRAEA/
+    about: Explore all 43+ reconstructed lunar and Mars trajectories in your browser.
+  - name: Mission Coverage Roadmap (任务覆盖总表)
+    url: https://github.com/panyicast/ASTRAEA/blob/main/MISSIONS_TODO.md
+    about: Check which spacecraft missions are completed or planned before requesting a new one.

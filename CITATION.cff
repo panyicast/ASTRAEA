@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "ASTRAEA (星轨志): Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas"
+message: "If you use ASTRAEA trajectories, HPOP models, or 3D visualization tools in your research or project, please cite this repository."
+type: software
+authors:
+  - alias: panyicast
+    name: "panyicast"
+repository-code: "https://github.com/panyicast/ASTRAEA"
+url: "https://panyicast.github.io/ASTRAEA/"
+abstract: >-
+  ASTRAEA is an open-source unified High-Precision Orbit Propagator (HPOP)
+  and interactive 3D WebUI atlas reconstructing the full-lifecycle trajectories
+  of historical extraterrestrial spacecraft missions (lunar, cislunar,
+  Lagrange-point, and interplanetary Mars missions) using JPL DE440s ephemerides,
+  Pines non-singular spherical-harmonic gravity fields, and 7D variable-mass
+  finite-burn dynamics calibrated against JPL Horizons and mission reports.
+keywords:
+  - astrodynamics
+  - orbital-mechanics
+  - orbit-propagator
+  - spacecraft-trajectory
+  - lunar-exploration
+  - mars-exploration
+  - jpl-horizons
+  - ccsds-oem
+  - threejs
+license: Apache-2.0
+version: 0.5.0
+date-released: "2026-12-19"

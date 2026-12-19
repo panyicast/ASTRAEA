@@ -1,0 +1,38 @@
+name: "Request New Mission / 申请新增航天任务"
+description: "Propose a historical or active extraterrestrial mission for HPOP reconstruction."
+title: "[Mission] "
+labels: ["mission-request"]
+body:
+  - type: input
+    id: mission_name
+    attributes:
+      label: Mission Name / 任务名称
+      placeholder: "e.g., Voyager 1 / Rosetta / Hayabusa2 / Lunar Reconnaissance Orbiter"
+    validations:
+      required: true
+  - type: dropdown
+    id: target_body
+    attributes:
+      label: Target Body / 目标天体
+      options:
+        - Moon / Cislunar
+        - Mars
+        - Venus / Mercury
+        - Outer Planets (Jupiter / Saturn / etc.)
+        - Small Body (Asteroid / Comet)
+        - Sun-Earth Lagrange Point
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Authoritative Data & Ephemeris Sources / 权威数据与星历来源
+      description: "Provide JPL Horizons target ID, NAIF SPK/PDS archive, NASA NTRS report, or peer-reviewed papers."
+      placeholder: "e.g., JPL Horizons ID -..., DOI: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Key Phases & Maneuvers / 关键飞行阶段与机动
+      placeholder: "e.g., Launch date, flybys, capture burn, science orbit, extended mission..."

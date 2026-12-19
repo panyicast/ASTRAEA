@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  webui-check:
+    name: WebUI Syntax, Schema & Bilingual i18n
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JS syntax
+        run: |
+          node --check webui/app.js
+          node --check webui/astro.js
+          node --check webui/spacecraft.js
+          node --check webui/i18n.js
+          node --check webui/i18n_data_en.js
+
+      - name: Verify Mission JSON Schema & English Dossier Parity
+        run: |
+          node --input-type=module -e '
+            import fs from "fs";
+            import path from "path";
+            import { MISSION_DESC_EN, translateDataStringToEn } from "./webui/i18n_data_en.js";
+
+            const catalog = JSON.parse(fs.readFileSync("webui/data/catalog.json", "utf8"));
+            if (!Array.isArray(catalog.missions) || catalog.missions.length === 0) {
+              throw new Error("catalog.json has no missions");
+            }
+
+            const cjk = /[\u4e00-\u9fff]/;
+            const leaks = [];
+            const chk = (mid, field, val) => {
+              if (typeof val === "string" && cjk.test(val)) leaks.push({ mid, field, val });
+            };
+
+            for (const item of catalog.missions) {
+              const mp = path.join("webui/data/missions", `${item.mission_id}.json`);
+              if (!fs.existsSync(mp)) throw new Error(`Missing mission file: ${mp}`);
+              const m = JSON.parse(fs.readFileSync(mp, "utf8"));
+              const mid = m.mission_id;
+              chk(mid, "name_en", m.name_en);
+              chk(mid, "country", translateDataStringToEn(m.country));
+              chk(mid, "agency", translateDataStringToEn(m.agency));
+              chk(mid, "launch_vehicle", translateDataStringToEn(m.launch_vehicle));
+              chk(mid, "launch_site", translateDataStringToEn(m.launch_site));
+              chk(mid, "orbit_type_en", m.orbit_type_en || m.orbit_type_cn);
+              chk(mid, "desc_en", m.description_en || MISSION_DESC_EN[mid] || m.description_cn);
+              chk(mid, "sc.engine_name", translateDataStringToEn(m.spacecraft?.engine_name));
+              for (const [k, v] of Object.entries(m.hpop_model || {})) {
+                chk(mid, `hpop.${k}`, translateDataStringToEn(v));
+              }
+              for (const b of (m.benchmarks || [])) {
+                chk(mid, "bench.metric", translateDataStringToEn(b.metric_en || b.metric));
+                chk(mid, "bench.historical", translateDataStringToEn(b.historical));
+                chk(mid, "bench.reconstructed", translateDataStringToEn(b.reconstructed));
+              }
+              for (const mv of (m.maneuvers || [])) {
+                chk(mid, "mv.name", translateDataStringToEn(mv.name));
+                chk(mid, "mv.engine_name", translateDataStringToEn(mv.engine_name));
+              }
+              for (const ph of (m.phases || [])) {
+                chk(mid, "ph.name", ph.name_en || ph.name_cn);
+              }
+              for (const r of (m.references || [])) {
+                chk(mid, "ref.title", translateDataStringToEn(r.title));
+              }
+            }
+            console.log(`Validated ${catalog.missions.length} missions; English CJK leaks: ${leaks.length}`);
+            if (leaks.length > 0) {
+              console.error(JSON.stringify(leaks.slice(0, 15), null, 2));
+              process.exit(1);
+            }
+          '
+
+  python-syntax:
+    name: HPOP & Build Script Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile Python modules
+        run: python -m compileall -q hpop/src hpop/scripts webui/build_data.py webui/serve.py
