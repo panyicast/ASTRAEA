@@ -3,25 +3,139 @@
 **Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas**  
 **人类地外航天任务高精度轨道重构图谱**
 
-ASTRAEA（星轨志）是一套面向人类全部已发射地外航天任务（月球、行星际、拉格朗日点与深空探测）的**统一高精度轨道动力学重构平台与 3D 交互展示系统**。项目坚持全真实权威工程参数、全生命周期 7D 变质量有限推力动力学积分、标准 CCSDS OEM v2.0 星历导出与航天控制室风格 3D WebUI 可视化。
+ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球、行星际、拉格朗日点与深空探测）的**统一高精度轨道动力学重构平台与 3D 交互可视化系统**。
 
-## 核心动力学架构 (`hpop/`)
+项目坚持**全真实权威工程参数**、**全生命周期 7D 变质量有限推力动力学积分**、**真实飞行星历/历史基准定量对账**以及**零前端假算的 3D 航天控制室风格 WebUI**，将每一段深空飞行还原为可复现、可校验、可交互的工程数据图谱。
 
-- **行星历表**：JPL DE440s（EME2000/ICRF，C² 三次样条滑窗缓存）
-- **非球形引力场**：地球 EGM96 8×8 + 月球 LP165P/GRAIL 8×8（Pines 无极点奇异归一化球谐）
-- **多体与非保守摄动**：太阳、月球及主要行星三体引力 + 双锥形本影/半影太阳光压 (SRP) + US76 分段指数大气阻力 + 地球 1PN 广义相对论修正
-- **数值积分与机动**：SciPy `DOP853` 7D 变质量有限推力引擎（真实推力、比冲与点火序列还原），支持 21 列标准化 CSV、CCSDS OEM v2.0 与四联工程分析图导出
+---
 
-## 3D 交互展示平台 (`webui/`)
+## 核心特性
 
-- 支持地心惯性系（EME2000）、月心惯性系（LCI）、地月旋转会合系（Synodic）与日地旋转会合系（SE-Synodic）实时切换
-- 支持 1:1 真实天体尺度、多航天器/分离伴星分支同屏追踪、点火事件定位、实时遥测与文献溯源数据页
-- 启动方式：双击根目录 `start_webui.bat`，或运行 `python webui/serve.py`
+- **全生命周期高精度动力学重构**：不止于地月/地火转移段，而是覆盖发射入轨、中途修正（MCC）、捕获（LOI/MOI）、多星/着陆器分离、长期工作轨道驻留（Halo / DRO / NRHO / ELFO）、采样返回、拓展飞越（日地 L2 / 小行星）乃至受控撞月或任务终结。
+- **7D 变质量有限推力引擎**：基于权威文献与官方飞行报告的真实质量剖面、发动机推力与比冲（$I_{sp}$），完整记录点火/关机历元、燃烧时长、推进剂消耗、总 $\Delta v$ 与重力损失。
+- **实测星历与历史基准对账**：结合 JPL Horizons、NAIF/PDS、公开深空测控归档及官方飞行报告，对位置/速度误差、轨道根数与关键事件节点进行同基准定量校验。
+- **航天控制室风格 3D WebUI**：所有轨迹与遥测均直接源自 HPOP 数值积分产物（严禁前端开普勒近似），支持多参考系无缝切换、真实/增强天体尺度切换、多航天器分支同屏追踪、点火弧段高亮、实时遥测 HUD 与文献溯源。
+- **标准化航天数据产物**：统一导出 21 列工程轨迹 CSV、标准 **CCSDS OEM v2.0**（`.oem`）星历文件、四联工程验证图件（`.png`）与结构化 JSON/Markdown 校验报告。
+
+---
+
+## 任务覆盖进度（35 / 214）
+
+> 完整任务清单与待重构路线图见 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
+
+| 领域 | 覆盖国家 / 机构 | 已完成 | 代表任务 |
+| --- | --- | :---: | --- |
+| **中国探月（CNSA / CAS）** | 中国 | **10** | 嫦娥一号–六号、嫦娥五号 T1、鹊桥号、鹊桥二号、DRO-A/B |
+| **阿波罗载人探月（NASA）** | 美国 | **9** | Apollo 8、10、11、12、13（含 PC+2 应急返航）、14–17 |
+| **美国无人月球与 Artemis** | 美国 | **10** | Clementine、Lunar Prospector、LRO & LCROSS、ARTEMIS P1/P2、GRAIL、LADEE、CAPSTONE、Artemis I & II |
+| **国际月球探测** | 日 / 欧 / 印 | **5** | Hiten（WSB 弹道捕获）、SMART-1（电推螺旋）、Kaguya、Chandrayaan-3、SLIM |
+| **火星探测（行星际首期）** | 中国 | **1** | 天问一号（Tianwen-1，含环绕器与祝融号着陆巡视器分支） |
+| **合计** | — | **35** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
+
+<p align="center">
+  <img src="hpop/outputs/figures/00_all_10_missions_overview.png" alt="中国探月 10 次任务轨道重构总览" width="49%" />
+  <img src="hpop/outputs/figures/TIANWEN_1_overview.png" alt="天问一号火星探测全周期轨道重构总览" width="49%" />
+</p>
+
+---
+
+## 高精度动力学架构 (`hpop/`)
+
+| 模块 | 实现方案 |
+| --- | --- |
+| **内部单位与基准** | `km` / `s` / `kg`；动力学积分在 EME2000/ICRF（行星际支持日心与目标天体中心 ICRF），时间基准 `JD TDB`，导出与事件日志采用 UTC ISO-8601 |
+| **精密星历** | JPL `DE440s`（`jplephem` + $C^2$ 三次样条滑窗缓存），覆盖地球、月球、太阳及主要行星 |
+| **非球形引力场** | Pines 无极点奇异归一化笛卡尔球谐模型：地球 EGM96 $8\times 8$、月球 LP165P/GRAIL $8\times 8$（可扩展目标行星重力场） |
+| **摄动模型** | 多体三体引力 + 双锥形本影/半影太阳光压（SRP）+ 平滑 $C^1$ US76/Vallado 高层大气阻力 + 地球 1PN 广义相对论修正 |
+| **数值积分与打靶** | SciPy `DOP853`（`rtol = 1e-10 ~ 1e-11`）、7D 变质量有限推力引擎、微分修正打靶器（直飞、自由返回、L2 Halo、DRO、WSB/BLT、行星际转移） |
+
+---
+
+## 快速开始
+
+### 1. 启动 3D 交互 WebUI（开箱即用）
+
+仓库已包含全部 35 项任务的轻量化前端数据包（`webui/data/missions/`），可直接启动本地服务浏览：
+
+- **Windows**：双击根目录 [`start_webui.bat`](start_webui.bat)
+- **命令行**（Python 3.12+）：
+
+```bash
+python webui/serve.py
+```
+
+启动后在浏览器访问终端输出的本地地址即可体验 3D 轨道可视化、时间轴播放、参考系切换与工程数据面板。
+
+### 2. 配置 Python HPOP 计算环境
+
+计算后端位于 `hpop/`，使用 [`uv`](https://docs.astral.sh/uv/) 管理虚拟环境（要求 Python `>= 3.12`）：
+
+```bash
+cd hpop
+
+# 1. 安装依赖
+uv sync
+
+# 2. 下载并初始化 JPL DE440s 星历与地球/月球球谐重力场模型
+uv run python scripts/setup_data.py
+
+# 3. 运行物理与数值精度校验套件（Pines 引力梯度、二体守恒与星历校验）
+uv run python scripts/verify_hpop.py
+```
+
+### 3. 运行任务重构与轨迹质检
+
+```bash
+cd hpop
+
+# 批量重构不同任务集（按需运行）
+uv run python scripts/run_all_missions.py        # 中国 10 次探月任务
+uv run python scripts/run_apollo_missions.py     # 阿波罗 9 次载人登月任务
+uv run python scripts/run_us_lunar_missions.py   # 美国无人月球任务
+uv run python scripts/run_intl_lunar_missions.py # 日/欧/印国际探月任务
+uv run python scripts/run_mars_missions.py       # 火星探测任务（天问一号）
+
+# 天问一号实测/星历对账验证
+uv run python scripts/validate_tianwen1.py
+
+# 轨迹 CSV 自动化质检（单调性 / NaN / 质量自洽 / 穿地 / 采样混叠检查）
+uv run python ../.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py \
+  outputs/trajectories/<MISSION>_full.csv --dry-mass <DRY_KG>
+
+# 重新构建 3D WebUI 前端数据包
+cd ..
+uv run --directory hpop python webui/build_data.py
+```
+
+---
 
 ## 仓库结构
 
-- `AGENTS.md`：项目工程规范、动力学铁律与协作指南
-- `MISSIONS_TODO.md`：人类已发射地外航天任务（1958–2026+）重构总表与进度跟踪
-- `hpop/`：Python 高精度轨道动力学重构与校验核心包
-- `webui/`：Three.js 3D 轨道可视化与任务工程数据页
-- `papers/`：各任务权威文献与参数索引
+```text
+.
+├── README.md                         # 项目总览与使用指南
+├── AGENTS.md                         # 动力学建模铁律、3D WebUI 规范与协作准则
+├── MISSIONS_TODO.md                  # 人类已发射地外航天任务（1958–2026+）重构总表与进度跟踪
+├── start_webui.bat                   # Windows 一键启动 3D WebUI
+├── hpop/                             # Python 高精度轨道动力学重构与校验核心包 (lunar-hpop)
+│   ├── src/lunar_hpop/               # 力学模型、积分器、打靶器与各任务重构模块
+│   ├── scripts/                      # 数据初始化、物理校验、批量重构与实测对账脚本
+│   ├── data/                         # 星历、重力场与实测参考轨道缓存（大文件不入 Git）
+│   └── outputs/                      # 轨迹 CSV、CCSDS OEM v2.0、验证图件与对比报告
+├── webui/                            # Three.js 3D 轨道可视化、数据打包脚本与本地静态服务
+├── papers/                           # 权威文献与工程参数索引（仅保留索引，不含版权 PDF）
+└── .agents/skills/                   # 航天器轨道重构工作流 Skill、避坑手册与轨迹质检脚本
+```
+
+---
+
+## 数据溯源与开源合规
+
+- **工程参数溯源**：航天器质量、推进性能、历元与轨道根数均取材于 NASA SP/NTRS、JPL DESCANSO、各国航天局官方公报及同行评审论文，详见 [`papers/`](papers/) 下的文献索引；公开资料缺失的次要摄动参数均在代码与元数据中显式标注为工程估算值。
+- **版权与大文件治理**：仓库不收录受版权保护的 PDF 论文原文，亦不提交大型二进制星历（如 `de440s.bsp`）与原始深空跟踪归档，所有基础星历与重力场均可通过 `hpop/scripts/setup_data.py` 一键重建。
+
+---
+
+## 协作与贡献
+
+欢迎参与新增地外航天任务重构、实测轨道基准对账或 3D WebUI 体验优化。提交代码前请先阅读 [`AGENTS.md`](AGENTS.md) 中的动力学与工程规范，并确保 `verify_hpop.py` 与 `audit_trajectory.py` 校验通过，同时同步更新 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
