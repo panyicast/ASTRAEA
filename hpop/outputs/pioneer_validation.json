@@ -1,0 +1,82 @@
+{
+  "PIONEER_10": {
+    "mission_id": "PIONEER_10",
+    "source": "NASA/JPL Horizons (-23, Pioneer 10 Reconstructed PN10A-G, ICRF)",
+    "planetary_tour": {
+      "overlap_points": 700,
+      "pos_rmse_km": 347954.2,
+      "pos_median_km": 77358.1,
+      "pos_max_km": 805627.8,
+      "pos_rmse_au": 0.00233,
+      "pos_rel_median_pct": 0.0131,
+      "vel_rmse_ms": 9.3,
+      "vel_max_ms": 43.98,
+      "final_dist_hpop_au": 8.953,
+      "final_dist_ref_au": 8.956
+    },
+    "interstellar_cruise": {
+      "overlap_points": 1242,
+      "pos_rmse_km": 16742176.6,
+      "pos_median_km": 14319658.3,
+      "pos_max_km": 29282052.5,
+      "pos_rmse_au": 0.11191,
+      "pos_rel_median_pct": 0.1226,
+      "vel_rmse_ms": 17.92,
+      "vel_max_ms": 18.91,
+      "final_dist_hpop_au": 142.298,
+      "final_dist_ref_au": 142.468
+    },
+    "full_mission": {
+      "overlap_points": 1941,
+      "pos_rmse_km": 13394064.9,
+      "pos_median_km": 6213790.8,
+      "pos_max_km": 29282052.5,
+      "pos_rmse_au": 0.08953,
+      "pos_rel_median_pct": 0.1029,
+      "vel_rmse_ms": 15.38,
+      "vel_max_ms": 43.98,
+      "final_dist_hpop_au": 142.298,
+      "final_dist_ref_au": 142.468
+    }
+  },
+  "PIONEER_11": {
+    "mission_id": "PIONEER_11",
+    "source": "NASA/JPL Horizons (-24, Pioneer 11 Reconstructed PN11A-G, ICRF)",
+    "planetary_tour": {
+      "overlap_points": 1414,
+      "pos_rmse_km": 8483387.1,
+      "pos_median_km": 1119779.0,
+      "pos_max_km": 34735159.7,
+      "pos_rmse_au": 0.05671,
+      "pos_rel_median_pct": 0.1254,
+      "vel_rmse_ms": 343.36,
+      "vel_max_ms": 1098.98,
+      "final_dist_hpop_au": 9.933,
+      "final_dist_ref_au": 9.91
+    },
+    "interstellar_cruise": {
+      "overlap_points": 1120,
+      "pos_rmse_km": 534866312.1,
+      "pos_median_km": 478547776.0,
+      "pos_max_km": 894234938.6,
+      "pos_rmse_au": 3.57536,
+      "pos_rel_median_pct": 4.9904,
+      "vel_rmse_ms": 600.29,
+      "vel_max_ms": 796.62,
+      "final_dist_hpop_au": 121.353,
+      "final_dist_ref_au": 118.437
+    },
+    "full_mission": {
+      "overlap_points": 2533,
+      "pos_rmse_km": 355717145.9,
+      "pos_median_km": 14099449.1,
+      "pos_max_km": 894234938.6,
+      "pos_rmse_au": 2.37782,
+      "pos_rel_median_pct": 1.0036,
+      "vel_rmse_ms": 474.23,
+      "vel_max_ms": 1098.98,
+      "final_dist_hpop_au": 121.353,
+      "final_dist_ref_au": 118.437
+    }
+  }
+}

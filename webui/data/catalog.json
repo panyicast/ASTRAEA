@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 43,
+  "mission_count": 47,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -662,6 +662,70 @@
       "tof_days": 203.385,
       "total_dv_ms": 12.8,
       "phase_count": 9,
+      "converged": true
+    },
+    {
+      "mission_id": "PIONEER_10",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "先驱者 10 号",
+      "name_en": "Pioneer 10",
+      "agency": "NASA / Ames",
+      "year": 1972,
+      "launch_utc": "1972-03-03T01:49:04Z",
+      "orbit_type_cn": "首次穿越小行星带 + 木星引力助推 (2.89 R_J) + 双曲线太阳系逃逸轨道",
+      "tof_days": 20013.91,
+      "total_dv_ms": 6.2,
+      "phase_count": 8,
+      "converged": true
+    },
+    {
+      "mission_id": "PIONEER_11",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "先驱者 11 号",
+      "name_en": "Pioneer 11",
+      "agency": "NASA / Ames",
+      "year": 1973,
+      "launch_utc": "1973-04-06T02:11:00Z",
+      "orbit_type_cn": "木星极区极近距借力 (1.60 R_J) 横跨太阳系 + 人类首次土星环面飞越 (1.34 R_S) + 星际逃逸",
+      "tof_days": 19611.9,
+      "total_dv_ms": 189.1,
+      "phase_count": 13,
+      "converged": true
+    },
+    {
+      "mission_id": "VOYAGER_1",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "旅行者 1 号",
+      "name_en": "Voyager 1",
+      "agency": "NASA / JPL",
+      "year": 1977,
+      "launch_utc": "1977-09-05T12:56:00Z",
+      "orbit_type_cn": "双曲线逃逸 + 木星/土星（泰坦）引力助推 + 星际空间逃逸轨道",
+      "tof_days": 17988.4,
+      "total_dv_ms": 284.2,
+      "phase_count": 11,
+      "converged": true
+    },
+    {
+      "mission_id": "VOYAGER_2",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "旅行者 2 号",
+      "name_en": "Voyager 2",
+      "agency": "NASA / JPL",
+      "year": 1977,
+      "launch_utc": "1977-08-20T14:29:00Z",
+      "orbit_type_cn": "外太阳系“大巡游”（木/土/天/海四重引力助推）+ 星际逃逸轨道",
+      "tof_days": 18016.33,
+      "total_dv_ms": 158.9,
+      "phase_count": 17,
       "converged": true
     }
   ]

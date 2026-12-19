@@ -55,6 +55,7 @@ const DICT = {
     filter_intl_lunar: "国际探月",
     filter_artemis_cislunar: "深空 / NRHO",
     filter_mars: "火星探测",
+    filter_outer: "外行星 / 星际",
     search_placeholder: "搜索任务名 / 年份 / 轨道...",
 
     hud_frame: "轨道参考系",
@@ -78,6 +79,10 @@ const DICT = {
     cam_earth: "地球",
     cam_moon: "月球",
     cam_mars: "火星",
+    cam_jupiter: "木星",
+    cam_saturn: "土星",
+    cam_uranus: "天王星",
+    cam_neptune: "海王星",
     cam_sc: "追踪探测器",
     scale_true: "1:1 真实尺度",
     scale_visual: "全景放大",
@@ -96,6 +101,9 @@ const DICT = {
     telem_rearth_mars: "距日心 / 距地心",
     telem_rmoon_mars: "距火心 / 距火面",
     telem_vel_mars: "速度 (HELIO / MCI)",
+    telem_rearth_outer: "距日心 / 距地心",
+    telem_rmoon_outer: "最近巨行星距",
+    telem_vel_outer: "日心速度 (HELIO)",
     telem_mass: "瞬时质量",
 
     phase_panel_title: "任务分段轨道（点击跳转 / 勾选显隐）",
@@ -136,6 +144,7 @@ const DICT = {
     kpi_prop_sub: "7D 变质量有限推力积分",
     kpi_min_alt_mars: "最小近火面高度",
     kpi_min_alt_lunar: "最小近月面高度",
+    kpi_outer_dist: "2026 年末日心距",
     kpi_min_lunar_fallback: "最小距月面 {v} km",
     kpi_mars_sci_fallback: "火星科学使命轨",
 
@@ -160,8 +169,10 @@ const DICT = {
 
     card_charts: "轨道飞行剖面曲线（真实 HPOP 仿真时序）",
     chart_dist_mars: "火心距 (km) / 日心距 (AU) 剖面",
+    chart_dist_outer: "日心距 (AU) 演化剖面",
     chart_dist_lunar: "地心距 / 月心距剖面",
     chart_vel_mars: "日心惯性速度 / 火心惯性速度",
+    chart_vel_outer: "日心惯性速度 (km/s)",
     chart_vel_lunar: "地心惯性速度 / 月心惯性速度",
     chart_mass: "航天器变质量消耗曲线",
 
@@ -188,6 +199,7 @@ const DICT = {
     th_ph_rearth: "地心距范围 (km)",
     th_ph_rmoon: "月心距范围 (km)",
     th_ph_rmars: "火心距范围 (km)",
+    th_ph_rsun: "日心距范围 (AU)",
     th_ph_mass: "质量变化 (kg)",
 
     card_refs: "权威文献与工程数据源",
@@ -261,6 +273,7 @@ const DICT = {
     filter_intl_lunar: "Intl Lunar",
     filter_artemis_cislunar: "Cislunar / NRHO",
     filter_mars: "Mars",
+    filter_outer: "Outer / Interstellar",
     search_placeholder: "Search mission / year / orbit...",
 
     hud_frame: "Reference Frame",
@@ -284,6 +297,10 @@ const DICT = {
     cam_earth: "Earth",
     cam_moon: "Moon",
     cam_mars: "Mars",
+    cam_jupiter: "Jupiter",
+    cam_saturn: "Saturn",
+    cam_uranus: "Uranus",
+    cam_neptune: "Neptune",
     cam_sc: "Track SC",
     scale_true: "1:1 True Scale",
     scale_visual: "Visual Scale",
@@ -302,6 +319,9 @@ const DICT = {
     telem_rearth_mars: "Sun / Earth Dist",
     telem_rmoon_mars: "Mars Dist / Alt",
     telem_vel_mars: "Velocity (HELIO / MCI)",
+    telem_rearth_outer: "Sun / Earth Dist",
+    telem_rmoon_outer: "Nearest Giant Planet",
+    telem_vel_outer: "Helio Speed (HELIO)",
     telem_mass: "Instant Mass",
 
     phase_panel_title: "Mission Phases (Click to Jump / Toggle)",
@@ -342,6 +362,7 @@ const DICT = {
     kpi_prop_sub: "7D variable-mass finite-burn integration",
     kpi_min_alt_mars: "Min Mars Surface Altitude",
     kpi_min_alt_lunar: "Min Lunar Surface Altitude",
+    kpi_outer_dist: "2026 Helio Distance",
     kpi_min_lunar_fallback: "Min lunar alt {v} km",
     kpi_mars_sci_fallback: "Mars Science Orbit",
 
@@ -366,8 +387,10 @@ const DICT = {
 
     card_charts: "Flight Profile Telemetry (True HPOP Time-Series)",
     chart_dist_mars: "Mars Dist (km) / Helio Dist (AU)",
+    chart_dist_outer: "Heliocentric Distance (AU)",
     chart_dist_lunar: "Earth / Lunar Distance Profile",
     chart_vel_mars: "Heliocentric / Mars-Centered Inertial Velocity",
+    chart_vel_outer: "Heliocentric Inertial Speed (km/s)",
     chart_vel_lunar: "Earth-Centered / Lunar-Centered Inertial Velocity",
     chart_mass: "Spacecraft Variable-Mass Depletion Curve",
 
@@ -394,6 +417,7 @@ const DICT = {
     th_ph_rearth: "Earth Dist Range (km)",
     th_ph_rmoon: "Moon Dist Range (km)",
     th_ph_rmars: "Mars Dist Range (km)",
+    th_ph_rsun: "Sun Dist Range (AU)",
     th_ph_mass: "Mass Change (kg)",
 
     card_refs: "Authoritative References & Data Sources",

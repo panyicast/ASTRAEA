@@ -1,0 +1,82 @@
+{
+  "VOYAGER_1": {
+    "mission_id": "VOYAGER_1",
+    "source": "NASA/JPL Horizons (-31, Voyager 1 Reconstructed + Jacobson 2022 DE440 Refit)",
+    "planetary_tour": {
+      "overlap_points": 790,
+      "pos_rmse_km": 119789.4,
+      "pos_median_km": 24804.9,
+      "pos_max_km": 295003.9,
+      "pos_rmse_au": 0.0008,
+      "pos_rel_median_pct": 0.0031,
+      "vel_rmse_ms": 22.68,
+      "vel_max_ms": 255.41,
+      "final_dist_hpop_au": 12.062,
+      "final_dist_ref_au": 12.061
+    },
+    "interstellar_cruise": {
+      "overlap_points": 1095,
+      "pos_rmse_km": 703703.1,
+      "pos_median_km": 722594.5,
+      "pos_max_km": 955775.4,
+      "pos_rmse_au": 0.0047,
+      "pos_rel_median_pct": 0.0069,
+      "vel_rmse_ms": 1.59,
+      "vel_max_ms": 3.1,
+      "final_dist_hpop_au": 172.561,
+      "final_dist_ref_au": 172.561
+    },
+    "full_mission": {
+      "overlap_points": 1884,
+      "pos_rmse_km": 542040.7,
+      "pos_median_km": 282394.0,
+      "pos_max_km": 955775.4,
+      "pos_rmse_au": 0.00362,
+      "pos_rel_median_pct": 0.0058,
+      "vel_rmse_ms": 14.73,
+      "vel_max_ms": 255.41,
+      "final_dist_hpop_au": 172.561,
+      "final_dist_ref_au": 172.561
+    }
+  },
+  "VOYAGER_2": {
+    "mission_id": "VOYAGER_2",
+    "source": "NASA/JPL Horizons (-32, Voyager 2 Reconstructed + Jacobson 2022 DE440 Refit)",
+    "planetary_tour": {
+      "overlap_points": 2259,
+      "pos_rmse_km": 77335.5,
+      "pos_median_km": 34329.8,
+      "pos_max_km": 204078.9,
+      "pos_rmse_au": 0.00052,
+      "pos_rel_median_pct": 0.0015,
+      "vel_rmse_ms": 10.55,
+      "vel_max_ms": 389.66,
+      "final_dist_hpop_au": 31.07,
+      "final_dist_ref_au": 31.071
+    },
+    "interstellar_cruise": {
+      "overlap_points": 901,
+      "pos_rmse_km": 399251.3,
+      "pos_median_km": 411008.9,
+      "pos_max_km": 541986.4,
+      "pos_rmse_au": 0.00267,
+      "pos_rel_median_pct": 0.0036,
+      "vel_rmse_ms": 1.01,
+      "vel_max_ms": 1.82,
+      "final_dist_hpop_au": 144.763,
+      "final_dist_ref_au": 144.763
+    },
+    "full_mission": {
+      "overlap_points": 3159,
+      "pos_rmse_km": 223023.7,
+      "pos_median_km": 61227.2,
+      "pos_max_km": 541986.4,
+      "pos_rmse_au": 0.00149,
+      "pos_rel_median_pct": 0.0024,
+      "vel_rmse_ms": 8.94,
+      "vel_max_ms": 389.66,
+      "final_dist_hpop_au": 144.763,
+      "final_dist_ref_au": 144.763
+    }
+  }
+}

@@ -392,6 +392,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "NASA / JPL-Caltech · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:NASA%27s_Mars_2020_Perseverance_rover.jpg",
     },
+    "VOYAGER_1": {
+        "file": "VOYAGER_1.jpg",
+        "tag_cn": "官方实拍图",
+        "tag_en": "Official NASA Photo",
+        "caption_cn": "NASA/JPL 旅行者号深空探测器构型实拍（3.7 m 高增益抛物面天线与十边形本体）",
+        "caption_en": "NASA/JPL Voyager Deep-Space Probe Showing 3.7 m High-Gain Antenna and Decagonal Bus",
+        "credit": "NASA / JPL · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Voyager.jpg",
+    },
+    "VOYAGER_2": {
+        "file": "VOYAGER_2.jpg",
+        "tag_cn": "官方概念图",
+        "tag_en": "Official Concept",
+        "caption_cn": "NASA/JPL 旅行者号深空探测器飞行姿态官方概念图（PIA04495）",
+        "caption_en": "NASA/JPL Artist's Concept of Voyager Spacecraft in Deep-Space Flight (PIA04495)",
+        "credit": "NASA / JPL · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft.jpg",
+    },
+    "PIONEER_10": {
+        "file": "PIONEER_10.jpg",
+        "tag_cn": "官方实拍图",
+        "tag_en": "Official NASA Photo",
+        "caption_cn": "NASA/Ames 先驱者 10 号深空探测器总装测试实拍（2.74 m 抛物面天线与 SNAP-19 核电池桁架）",
+        "caption_en": "NASA/Ames Pioneer 10 Spacecraft During Final Integration Checkout (2.74 m HGA & SNAP-19 RTG Booms)",
+        "credit": "NASA / Ames · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_10_(18427352949).jpg",
+    },
+    "PIONEER_11": {
+        "file": "PIONEER_11.jpg",
+        "tag_cn": "官方概念图",
+        "tag_en": "Official Concept",
+        "caption_cn": "NASA/Ames 先驱者 11 号星际飞行官方概念图（穿越木星极区与土星环面飞往星际空间）",
+        "caption_en": "NASA/Ames Artist's Concept of Pioneer 11 on Its Trajectory to Interstellar Space",
+        "credit": "NASA / Ames · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:An_artist%27s_impression_of_a_Pioneer_spacecraft_on_its_way_to_interstellar_space.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -421,6 +457,23 @@ TEXTURE_SOURCES: dict[str, list[str]] = {
 
 # Human-readable phase labels and colors
 PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
+    # Outer Planet & Interstellar Phases (Voyager 1/2)
+    ("earth_departure", "地球双曲线逃逸", "Earth Hyperbolic Departure", "#38bdf8"),
+    ("finite_burn_tcm_jupiter", "赴木中途修正 (TCM-1)", "Jupiter Targeting Burn (TCM-1)", "#ef4444"),
+    ("cruise_to_jupiter", "赴木星巡航", "Cruise to Jupiter", "#60a5fa"),
+    ("jupiter_flyby", "木星引力助推飞越", "Jupiter Gravity-Assist Flyby", "#f59e0b"),
+    ("finite_burn_tcm_saturn", "木后赴土修正 (TCM-2)", "Post-Jupiter Saturn Trim (TCM-2)", "#ef4444"),
+    ("cruise_to_saturn", "赴土星巡航", "Cruise to Saturn", "#a78bfa"),
+    ("saturn_flyby", "土星引力助推飞越", "Saturn Gravity-Assist Flyby", "#eab308"),
+    ("finite_burn_tcm_uranus", "土后赴天修正 (TCM-3)", "Post-Saturn Uranus Trim (TCM-3)", "#ef4444"),
+    ("cruise_to_uranus", "赴天王星巡航", "Cruise to Uranus", "#22d3ee"),
+    ("uranus_flyby", "天王星引力助推飞越", "Uranus Gravity-Assist Flyby", "#06b6d4"),
+    ("finite_burn_tcm_neptune", "天后赴海修正 (TCM-4)", "Post-Uranus Neptune Trim (TCM-4)", "#ef4444"),
+    ("cruise_to_neptune", "赴海王星巡航", "Cruise to Neptune", "#3b82f6"),
+    ("neptune_flyby", "海王星与海卫一飞越", "Neptune & Triton Flyby", "#2563eb"),
+    ("finite_burn_tcm_interstellar", "星际航向修正", "Interstellar Trim Burn", "#ef4444"),
+    ("heliosphere_cruise", "外日球层巡航", "Outer Heliosphere Cruise", "#10b981"),
+    ("interstellar_space", "星际空间巡航 (日球层顶外)", "Interstellar Space Cruise", "#c084fc"),
     # Mars & Interplanetary Phases (checked first to avoid generic lunar rule collisions)
     ("earth_departure", "地球逃逸离地段", "Earth Hyperbolic Departure", "#38bdf8"),
     ("interplanetary_cruise_pre_dsm", "地火巡航段 (DSM 前)", "Interplanetary Cruise (Pre-DSM)", "#60a5fa"),
@@ -2474,6 +2527,495 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
     return out_catalog
 
 
+VOYAGER_MISSION_META: dict[str, dict[str, Any]] = {
+    "VOYAGER_1": {
+        "name_cn": "旅行者 1 号",
+        "name_en": "Voyager 1",
+        "country": "美国",
+        "agency": "NASA / JPL",
+        "agency_full": "NASA / JPL",
+        "cospar_id": "1977-084A",
+        "year": 1977,
+        "launch_vehicle": "泰坦三号 E / 半人马座 (Titan IIIE / Centaur D-1T)",
+        "launch_site": "卡纳维拉尔角空军基地 LC-41",
+        "primary_cn": "旅行者 1 号深空探测器",
+        "primary_en": "Voyager 1 Interstellar Probe",
+        "orbit_type_cn": "双曲线逃逸 + 木星/土星（泰坦）引力助推 + 星际空间逃逸轨道",
+        "orbit_type_en": "Hyperbolic Escape + Jupiter/Saturn (Titan) Gravity Assists + Interstellar Escape",
+        "description_cn": (
+            "人类历史上飞得最远的人造探测器。1977 年 9 月 5 日由泰坦三号 E 火箭以 C3=105.2 km²/s² 送入高速双曲线逃逸轨道，"
+            "先后于 1979 年 3 月 5 日近距飞越木星、1980 年 11 月 12 日近距飞越土星与土卫六（泰坦）并向黄道面以北 35° 偏折；"
+            "1990 年拍摄著名《暗淡蓝点》全家福，2012 年 8 月 25 日成为首个穿越日球层顶进入星际空间的人造物体，至 2026 年末距太阳约 173 AU。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 825.5,
+            "dry_mass_kg": 721.9,
+            "area_m2": 13.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "4×0.89 N Aerojet MR-103 联氨推力器集群 (3.56 N, Isp 220 s)",
+            "main_thrust_n": 3.56,
+            "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Voyager 1 (-31) Reconstructed + Jacobson 2022 DE440 Refit", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Kohlhase, C. E. & Penzo, P. A. (1977), Voyager Mission Description, Space Science Reviews 21:77-101", "url": "https://doi.org/10.1007/BF00200846"},
+            {"title": "Stone, E. C. et al. (2013), Voyager 1 Observes Low-Energy Galactic Cosmic Rays in a Region Depleted of Heliospheric Ions, Science 341(6142)", "url": "https://doi.org/10.1126/science.1236408"},
+            {"title": "NASA/JPL Voyager Mission Status & Interstellar Mission Archive", "url": "https://science.nasa.gov/mission/voyager/"},
+        ],
+    },
+    "VOYAGER_2": {
+        "name_cn": "旅行者 2 号",
+        "name_en": "Voyager 2",
+        "country": "美国",
+        "agency": "NASA / JPL",
+        "agency_full": "NASA / JPL",
+        "cospar_id": "1977-076A",
+        "year": 1977,
+        "launch_vehicle": "泰坦三号 E / 半人马座 (Titan IIIE / Centaur D-1T)",
+        "launch_site": "卡纳维拉尔角空军基地 LC-41",
+        "primary_cn": "旅行者 2 号大巡游探测器",
+        "primary_en": "Voyager 2 Grand Tour Probe",
+        "orbit_type_cn": "外太阳系“大巡游”（木/土/天/海四重引力助推）+ 星际逃逸轨道",
+        "orbit_type_en": "Outer Solar System Grand Tour (Jupiter/Saturn/Uranus/Neptune) + Interstellar Escape",
+        "description_cn": (
+            "人类航天史上唯一造访全部四颗巨行星（木星、土星、天王星、海王星）的探测器。借 175 年一遇的外行星连珠窗口于 1977 年 8 月 20 日发射，"
+            "经 1979 年木星、1981 年土星、1986 年天王星与 1989 年海王星/海卫一（29,613 km 极近距）四重引力助推完成史诗级“大巡游”，"
+            "2018 年 11 月 5 日穿越日球层顶进入星际空间，至 2026 年末距太阳约 144.8 AU。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 825.5,
+            "dry_mass_kg": 721.9,
+            "area_m2": 13.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "4×0.89 N Aerojet MR-103 联氨推力器集群 (3.56 N, Isp 220 s)",
+            "main_thrust_n": 3.56,
+            "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Voyager 2 (-32) Reconstructed + Jacobson 2022 DE440 Refit", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Kohlhase, C. E. & Penzo, P. A. (1977), Voyager Mission Description, Space Science Reviews 21:77-101", "url": "https://doi.org/10.1007/BF00200846"},
+            {"title": "Stone, E. C. et al. (2019), Cosmic ray measurements from Voyager 2 as it crossed into interstellar space, Nature Astronomy 3:1013-1019", "url": "https://doi.org/10.1038/s41550-019-0928-3"},
+            {"title": "NASA/JPL Voyager Mission Status & Grand Tour Archive", "url": "https://science.nasa.gov/mission/voyager/"},
+        ],
+    },
+    "PIONEER_10": {
+        "name_cn": "先驱者 10 号",
+        "name_en": "Pioneer 10",
+        "country": "美国",
+        "agency": "NASA / Ames",
+        "agency_full": "NASA / Ames Research Center",
+        "cospar_id": "1972-012A",
+        "year": 1972,
+        "launch_vehicle": "宇宙神-半人马座 / Star-37E (Atlas SLV-3C / Centaur-D / TE364-4)",
+        "launch_site": "卡纳维拉尔角空军基地 LC-36A",
+        "primary_cn": "先驱者 10 号深空探测器",
+        "primary_en": "Pioneer 10 Interstellar Probe",
+        "orbit_type_cn": "首次穿越小行星带 + 木星引力助推 (2.89 R_J) + 双曲线太阳系逃逸轨道",
+        "orbit_type_en": "First Asteroid Belt Crossing + Jupiter Gravity Assist (2.89 R_J) + Solar Escape",
+        "description_cn": (
+            "人类历史上首个成功穿越小行星带、首个近距探测木星并首个获得太阳系逃逸速度的深空探测器。"
+            "1972 年 3 月 3 日发射，1973 年 12 月 4 日以约 20.6 万公里（2.89 倍木星半径）近距飞越木星，1983 年 6 月 13 日越过海王星轨道，"
+            "2003 年 1 月 23 日传回最后信号，并沿金牛座方向持续飞向星际空间（2026 年末距太阳约 142.3 AU）。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 259.0,
+            "dry_mass_kg": 223.0,
+            "area_m2": 6.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "2×4.5 N 联氨单组元推力器组（6 推力器自旋姿轨控系统, Isp 220 s）",
+            "main_thrust_n": 9.0,
+            "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Pioneer 10 (-23) Reconstructed Ephemeris (PN10A-G)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Fimmel, R. O., Swindell, W., & Burgess, E. (1974), Pioneer Odyssey: Encounter with a Giant, NASA SP-349", "url": "https://science.nasa.gov/mission/pioneer-10/"},
+            {"title": "Anderson, J. D. et al. (2002), Study of the anomalous acceleration of Pioneer 10 and 11, Phys. Rev. D 65, 082004", "url": "https://doi.org/10.1103/PhysRevD.65.082004"},
+        ],
+    },
+    "PIONEER_11": {
+        "name_cn": "先驱者 11 号",
+        "name_en": "Pioneer 11",
+        "country": "美国",
+        "agency": "NASA / Ames",
+        "agency_full": "NASA / Ames Research Center",
+        "cospar_id": "1973-019A",
+        "year": 1973,
+        "launch_vehicle": "宇宙神-半人马座 / Star-37E (Atlas SLV-3D / Centaur-D1A / TE364-4)",
+        "launch_site": "卡纳维拉尔角空军基地 LC-36B",
+        "primary_cn": "先驱者 11 号木土双星探测器",
+        "primary_en": "Pioneer 11 Jupiter-Saturn Probe",
+        "orbit_type_cn": "木星极区极近距借力 (1.60 R_J) 横跨太阳系 + 人类首次土星环面飞越 (1.34 R_S) + 星际逃逸",
+        "orbit_type_en": "Jupiter Polar Gravity Assist (1.60 R_J) + First Saturn Flyby (1.34 R_S) + Solar Escape",
+        "description_cn": (
+            "人类历史上首个造访土星及其光环系统的深空探测器。1973 年 4 月 6 日发射，1974 年 4 月 26 日执行关键改道点火，"
+            "于 1974 年 12 月 3 日以 1.60 倍木星半径极近距掠过木星极区并借力横跨内太阳系直奔土星；1979 年 9 月 1 日以 2.1 万公里高度近距穿越土星环面，"
+            "为旅行者号铺平道路，1995 年 11 月传回最后遥测，至 2026 年末距太阳约 118.4 AU。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 259.0,
+            "dry_mass_kg": 223.0,
+            "area_m2": 6.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "2×4.5 N 联氨单组元推力器组（6 推力器自旋姿轨控系统, Isp 220 s）",
+            "main_thrust_n": 9.0,
+            "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Pioneer 11 (-24) Reconstructed Ephemeris (PN11A-G)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Fimmel, R. O., Van Allen, J., & Burgess, E. (1980), Pioneer: First to Jupiter, Saturn, and Beyond, NASA SP-446", "url": "https://science.nasa.gov/mission/pioneer-11/"},
+            {"title": "Anderson, J. D. et al. (2002), Study of the anomalous acceleration of Pioneer 10 and 11, Phys. Rev. D 65, 082004", "url": "https://doi.org/10.1103/PhysRevD.65.082004"},
+        ],
+    },
+}
+
+
+def read_voyager_csv_trajectory(csv_path: pathlib.Path, ephem: DE440Ephemeris) -> dict[str, Any]:
+    """Read outer-planet Voyager CSV and attach DE440s giant-planet heliocentric coordinates."""
+    rows: list[dict[str, Any]] = []
+    with csv_path.open("r", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "utc": r["epoch_utc"],
+                "jd": float(r["jd_tdb"]),
+                "phase": r["phase"],
+                "mass": float(r["mass_kg"]),
+                "re": [float(r["x_eme2000_km"]), float(r["y_eme2000_km"]), float(r["z_eme2000_km"])],
+                "ve": [float(r["vx_eme2000_kms"]), float(r["vy_eme2000_kms"]), float(r["vz_eme2000_kms"])],
+                "rh": [float(r["x_helio_km"]), float(r["y_helio_km"]), float(r["z_helio_km"])],
+                "vh": [float(r["vx_helio_kms"]), float(r["vy_helio_kms"]), float(r["vz_helio_kms"])],
+                "r_sun": float(r["r_sun_km"]),
+                "r_earth": float(r["r_earth_km"]),
+                "r_moon": float(r["r_moon_km"]),
+                "r_jupiter": float(r["r_jupiter_km"]),
+                "r_saturn": float(r["r_saturn_km"]),
+                "r_uranus": float(r["r_uranus_km"]),
+                "r_neptune": float(r["r_neptune_km"]),
+            })
+    if not rows:
+        raise ValueError(f"Empty Voyager trajectory CSV: {csv_path}")
+
+    segments_raw: list[tuple[str, list[dict[str, Any]]]] = []
+    for row in rows:
+        if not segments_raw or segments_raw[-1][0] != row["phase"]:
+            segments_raw.append((row["phase"], [row]))
+        else:
+            segments_raw[-1][1].append(row)
+
+    phases_summary: list[dict[str, Any]] = []
+    for seg_idx, (phase_name, seg_rows) in enumerate(segments_raw):
+        pm = phase_meta(phase_name)
+        dur_h = (seg_rows[-1]["jd"] - seg_rows[0]["jd"]) * 24.0
+        dm = seg_rows[0]["mass"] - seg_rows[-1]["mass"]
+        r_e_vals = [r["r_earth"] for r in seg_rows]
+        r_s_vals = [r["r_sun"] for r in seg_rows]
+        v_h_vals = [math.sqrt(r["vh"][0] ** 2 + r["vh"][1] ** 2 + r["vh"][2] ** 2) for r in seg_rows]
+        phases_summary.append({
+            "index": seg_idx,
+            "phase": phase_name,
+            "name_cn": pm["name_cn"],
+            "name_en": pm["name_en"],
+            "color": pm["color"],
+            "start_utc": seg_rows[0]["utc"],
+            "end_utc": seg_rows[-1]["utc"],
+            "duration_h": round(dur_h, 3),
+            "min_r_earth_km": round(min(r_e_vals), 2),
+            "max_r_earth_km": round(max(r_e_vals), 2),
+            "min_r_sun_au": round(min(r_s_vals) / 149_597_870.7, 3),
+            "max_r_sun_au": round(max(r_s_vals) / 149_597_870.7, 3),
+            "max_v_helio_kms": round(max(v_h_vals), 4),
+            "mass_start_kg": round(seg_rows[0]["mass"], 2),
+            "mass_end_kg": round(seg_rows[-1]["mass"], 2),
+            "delta_mass_kg": round(dm, 2),
+            "sample_count": len(seg_rows),
+        })
+
+    jd_arr, utc_arr, phase_idx_arr, mass_arr = [], [], [], []
+    r_eme, v_eme, r_helio, v_helio = [], [], [], []
+    r_earth_helio, r_jupiter_helio, r_saturn_helio, r_uranus_helio, r_neptune_helio = [], [], [], [], []
+    r_moon_eme = []
+    r_sun_arr, r_earth_arr, r_moon_arr = [], [], []
+    r_jupiter_arr, r_saturn_arr, r_uranus_arr, r_neptune_arr = [], [], [], []
+
+    cur_seg = 0
+    for i, row in enumerate(rows):
+        if i > 0 and row["phase"] != rows[i - 1]["phase"]:
+            while cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg]["phase"] != row["phase"]:
+                cur_seg += 1
+            if cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg + 1]["phase"] == row["phase"]:
+                if row["jd"] >= (segments_raw[cur_seg + 1][1][0]["jd"] - 1e-9):
+                    cur_seg += 1
+        jd = row["jd"]
+        jd_arr.append(round(jd, 7))
+        utc_arr.append(row["utc"])
+        phase_idx_arr.append(cur_seg)
+        mass_arr.append(round(row["mass"], 2))
+        r_eme.append([round(c, 1) for c in row["re"]])
+        v_eme.append([round(c, 4) for c in row["ve"]])
+        r_helio.append([round(c, 1) for c in row["rh"]])
+        v_helio.append([round(c, 4) for c in row["vh"]])
+        r_earth_helio.append([round(row["rh"][k] - row["re"][k], 1) for k in range(3)])
+        rj, _ = ephem.jupiter_heliocentric_state(jd)
+        rs, _ = ephem.saturn_heliocentric_state(jd)
+        ru, _ = ephem.uranus_heliocentric_state(jd)
+        rn, _ = ephem.neptune_heliocentric_state(jd)
+        rm_pos = ephem.moon_geocentric_pos(jd)
+        r_jupiter_helio.append([round(float(c), 1) for c in rj])
+        r_saturn_helio.append([round(float(c), 1) for c in rs])
+        r_uranus_helio.append([round(float(c), 1) for c in ru])
+        r_neptune_helio.append([round(float(c), 1) for c in rn])
+        r_moon_eme.append([round(float(c), 1) for c in rm_pos])
+        r_sun_arr.append(round(row["r_sun"], 1))
+        r_earth_arr.append(round(row["r_earth"], 1))
+        r_moon_arr.append(round(row["r_moon"], 1))
+        r_jupiter_arr.append(round(row["r_jupiter"], 1))
+        r_saturn_arr.append(round(row["r_saturn"], 1))
+        r_uranus_arr.append(round(row["r_uranus"], 1))
+        r_neptune_arr.append(round(row["r_neptune"], 1))
+
+    return {
+        "raw_count": len(rows),
+        "sampled_count": len(rows),
+        "start_utc": rows[0]["utc"],
+        "end_utc": rows[-1]["utc"],
+        "start_jd": rows[0]["jd"],
+        "end_jd": rows[-1]["jd"],
+        "tof_days": round(rows[-1]["jd"] - rows[0]["jd"], 2),
+        "min_r_earth_km": round(min(r["r_earth"] for r in rows), 1),
+        "min_r_jupiter_km": round(min(r["r_jupiter"] for r in rows), 1),
+        "min_r_saturn_km": round(min(r["r_saturn"] for r in rows), 1),
+        "min_r_uranus_km": round(min(r["r_uranus"] for r in rows), 1),
+        "min_r_neptune_km": round(min(r["r_neptune"] for r in rows), 1),
+        "mass_initial_kg": round(rows[0]["mass"], 2),
+        "mass_final_kg": round(rows[-1]["mass"], 2),
+        "phases": phases_summary,
+        "series": {
+            "jd": jd_arr,
+            "utc": utc_arr,
+            "phase_idx": phase_idx_arr,
+            "mass_kg": mass_arr,
+            "r_eme2000": r_eme,
+            "v_eme2000": v_eme,
+            "r_lci": r_eme,
+            "v_lci": v_eme,
+            "r_synodic": r_eme,
+            "r_helio": r_helio,
+            "v_helio": v_helio,
+            "r_earth_helio": r_earth_helio,
+            "r_jupiter_helio": r_jupiter_helio,
+            "r_saturn_helio": r_saturn_helio,
+            "r_uranus_helio": r_uranus_helio,
+            "r_neptune_helio": r_neptune_helio,
+            "r_moon_eme2000": r_moon_eme,
+            "r_sun_km": r_sun_arr,
+            "r_earth_km": r_earth_arr,
+            "r_moon_km": r_moon_arr,
+            "r_jupiter_km": r_jupiter_arr,
+            "r_saturn_km": r_saturn_arr,
+            "r_uranus_km": r_uranus_arr,
+            "r_neptune_km": r_neptune_arr,
+        },
+    }
+
+
+def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
+    """Build Outer Planet & Interstellar (Pioneer 10/11 & Voyager 1/2) mission packages."""
+    out_catalog: list[dict[str, Any]] = []
+    voy_map: dict[str, Any] = {}
+    val_map: dict[str, Any] = {}
+    for s_file, v_file in (
+        ("pioneer_summary.json", "pioneer_validation.json"),
+        ("voyager_summary.json", "voyager_validation.json"),
+    ):
+        sp = HPOP_ROOT / "outputs" / s_file
+        if sp.exists():
+            voy_map.update(json.loads(sp.read_text(encoding="utf-8")))
+        vp = HPOP_ROOT / "outputs" / v_file
+        if vp.exists():
+            val_map.update(json.loads(vp.read_text(encoding="utf-8")))
+    if not voy_map:
+        return out_catalog
+    print("9) Building Pioneer 10/11 & Voyager 1/2 outer-planet / interstellar mission packages ...")
+
+    c3_hist_map = {
+        "PIONEER_10": "84.2 km²/s² (NASA/Ames)",
+        "PIONEER_11": "87.7 km²/s² (NASA/Ames)",
+        "VOYAGER_1": "105.2 km²/s² (NASA/JPL)",
+        "VOYAGER_2": "102.6 km²/s² (NASA/JPL)",
+    }
+    fb_refs = {
+        "PIONEER_10": {
+            "jupiter": ("木星最近飞越 (1973-12-04)", "207,214 km (2.90 R_J, 36.01 km/s)"),
+        },
+        "PIONEER_11": {
+            "jupiter": ("木星极区飞越 (1974-12-03)", "122,494 km (1.71 R_J, 46.35 km/s)"),
+            "saturn": ("土星环面飞越 (1979-09-01)", "90,447 km (1.50 R_S, 30.20 km/s)"),
+        },
+        "VOYAGER_1": {
+            "jupiter": ("木星最近飞越 (1979-03-05)", "348,483 km (4.87 R_J, 29.03 km/s)"),
+            "saturn": ("土星最近飞越 (1980-11-12)", "184,835 km (3.07 R_S, 25.27 km/s)"),
+        },
+        "VOYAGER_2": {
+            "jupiter": ("木星最近飞越 (1979-07-09)", "721,768 km (10.10 R_J)"),
+            "saturn": ("土星最近飞越 (1981-08-26)", "163,250 km (2.71 R_S)"),
+            "uranus": ("天王星最近飞越 (1986-01-24)", "107,130 km (4.19 R_U)"),
+            "neptune": ("海王星最近飞越 (1989-08-25)", "29,613 km (1.20 R_N)"),
+        },
+    }
+    tour_prefix_map = {
+        "PIONEER_10": "木星借力逃逸",
+        "PIONEER_11": "木/土双星借力",
+        "VOYAGER_1": "木/土双星借力",
+        "VOYAGER_2": "木/土/天/海大巡游",
+    }
+
+    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2"):
+        item = voy_map.get(mid)
+        meta = VOYAGER_MISSION_META.get(mid)
+        csv_path = traj_dir / f"{mid}_full.csv"
+        if not item or not meta or not csv_path.exists():
+            print(f"  [SKIP] Missing data for {mid}")
+            continue
+
+        tr = read_voyager_csv_trajectory(csv_path, ephem=ephem)
+        burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+        min_jd, max_jd = tr["start_jd"], tr["end_jd"]
+
+        # Real DE440s full heliocentric orbital rings (centered within DE440s 1849–2150 span)
+        e_jds = np.linspace(min_jd, min_jd + 365.25, 96)
+        j_jds = np.linspace(min_jd, min_jd + 4332.6, 144)
+        s_jds = np.linspace(min_jd, min_jd + 10759.2, 180)
+        u_jds = np.linspace(min_jd, min_jd + 30688.5, 200)
+        n_jds = np.linspace(min_jd - 30090.0, min_jd + 30090.0, 220)
+        helio_orbits = {
+            "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_jds],
+            "jupiter": [[round(float(c), 1) for c in ephem.jupiter_heliocentric_state(float(j))[0]] for j in j_jds],
+            "saturn": [[round(float(c), 1) for c in ephem.saturn_heliocentric_state(float(j))[0]] for j in s_jds],
+            "uranus": [[round(float(c), 1) for c in ephem.uranus_heliocentric_state(float(j))[0]] for j in u_jds],
+            "neptune": [[round(float(c), 1) for c in ephem.neptune_heliocentric_state(float(j))[0]] for j in n_jds],
+        }
+
+        flybys = item.get("flybys", {})
+        val = val_map.get(mid, {})
+        benchmarks: list[dict[str, str]] = [
+            {
+                "metric": "地球双曲线逃逸能量 (C3)",
+                "historical": c3_hist_map.get(mid, "NASA/JPL"),
+                "reconstructed": f"{item['c3_km2_s2']:.2f} km²/s²",
+            }
+        ]
+        for pname, (lbl, hist_txt) in fb_refs[mid].items():
+            fb = flybys.get(pname)
+            if fb:
+                benchmarks.append({
+                    "metric": lbl,
+                    "historical": hist_txt,
+                    "reconstructed": f"{fb['r_min_km']:,.1f} km ({fb['r_min_radii']:.2f} R, {fb['v_rel_kms']:.2f} km/s)",
+                })
+        pt = val.get("planetary_tour", {})
+        ic = val.get("interstellar_cruise", {})
+        if pt:
+            benchmarks.append({
+                "metric": f"JPL Horizons 行星巡游段实测比对 ({pt['overlap_points']} 点)",
+                "historical": val.get("source", "NASA/JPL Horizons"),
+                "reconstructed": f"中位相对误差 {pt['pos_rel_median_pct']:.4f}%, 位置 RMSE {pt['pos_rmse_km'] / 1e6:.3f}M km, 速度 RMSE {pt['vel_rmse_ms']:.1f} m/s",
+            })
+        if ic:
+            benchmarks.append({
+                "metric": f"JPL Horizons 2026 年末星际位置 ({ic['overlap_points']} 点)",
+                "historical": f"{ic['final_dist_ref_au']:.3f} AU (JPL Horizons)",
+                "reconstructed": f"{ic['final_dist_hpop_au']:.3f} AU ({item['final_speed_kms']:.3f} km/s, 中位相对误差 {ic['pos_rel_median_pct']:.4f}%)",
+            })
+
+        tour_label = f"{tour_prefix_map[mid]} · 2026 末 {item['final_dist_au']:.1f} AU ({item['final_speed_kms']:.2f} km/s)"
+
+        voy_pkg = {
+            "mission_id": mid,
+            "domain": "outer",
+            "category": "outer",
+            "category_cn": "外行星 / 星际",
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "country": meta["country"],
+            "agency": meta["agency_full"],
+            "cospar_id": meta["cospar_id"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "launch_vehicle": meta["launch_vehicle"],
+            "launch_site": meta["launch_site"],
+            "orbit_type_cn": meta["orbit_type_cn"],
+            "orbit_type_en": meta["orbit_type_en"],
+            "description_cn": meta["description_cn"],
+            "converged": True,
+            "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
+            "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+            "helio_orbits": helio_orbits,
+            "spacecraft": meta["spacecraft"],
+            "spacecraft_image": get_spacecraft_image_meta(mid),
+            "metrics": {
+                "tof_days": tr["tof_days"],
+                "total_dv_ms": round(item["total_dv_ms"], 2),
+                "spacecraft_dv_ms": round(item["total_dv_ms"], 2),
+                "propellant_used_kg": round(item["propellant_used_kg"], 2),
+                "final_dist_au": round(item["final_dist_au"], 3),
+                "final_speed_kms": round(item["final_speed_kms"], 3),
+                "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
+                "min_jupiter_km": tr["min_r_jupiter_km"],
+                "min_saturn_km": tr["min_r_saturn_km"],
+                "min_uranus_km": tr["min_r_uranus_km"],
+                "min_neptune_km": tr["min_r_neptune_km"],
+                "mass_initial_kg": tr["mass_initial_kg"],
+                "mass_final_kg": tr["mass_final_kg"],
+                "science_orbit_label": tour_label,
+            },
+            "benchmarks": benchmarks,
+            "maneuvers": burns,
+            "phases": tr["phases"],
+            "references": meta["references"],
+            "hpop_model": {
+                "ephemeris": "JPL DE440s (日心 ICRF 1849–2150 全八大行星精密星历)",
+                "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐，1977 离地逃逸段)",
+                "third_bodies": "太阳、水/金/地/月/火/木/土/天/海全九天体 N 体引力摄动",
+                "non_gravitational": "1/r² 太阳光压 (SRP) + 地球高层大气阻力 + 广义相对论 1PN",
+                "integrator": "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力 TCM 微分修正打靶)",
+            },
+            "trajectory": tr["series"],
+            "branches": [
+                {
+                    "branch_id": "primary",
+                    "name_cn": meta["primary_cn"],
+                    "name_en": meta["primary_en"],
+                    "is_primary": True,
+                    "color": "#38bdf8",
+                }
+            ],
+        }
+        (MISSIONS_OUT / f"{mid}.json").write_text(
+            json.dumps(voy_pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        out_catalog.append({
+            "mission_id": mid,
+            "domain": "outer",
+            "category": "outer",
+            "category_cn": "外行星 / 星际",
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "agency": meta["agency"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "orbit_type_cn": voy_pkg["orbit_type_cn"],
+            "tof_days": tr["tof_days"],
+            "total_dv_ms": round(item["total_dv_ms"], 1),
+            "phase_count": len(tr["phases"]),
+            "converged": True,
+        })
+        print(f"  [OK] {mid} ({meta['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+    return out_catalog
+
+
 def build_all(only_mars: bool = False) -> None:
     DATA_OUT.mkdir(parents=True, exist_ok=True)
     MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
@@ -3489,6 +4031,9 @@ def build_all(only_mars: bool = False) -> None:
         # --- Part H: Mars Exploration Missions (Tianwen-1) ---
         catalog.extend(build_mars_packages(ephem, traj_dir))
 
+        # --- Part I: Outer Planet & Interstellar Missions (Voyager 1 & 2) ---
+        catalog.extend(build_voyager_packages(ephem, traj_dir))
+
         catalog_payload = {
             "generated_by": "webui/build_data.py",
             "textures": tex_status,
@@ -3504,4 +4049,20 @@ def build_all(only_mars: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    build_all(only_mars="--only-mars" in sys.argv)
+    if "--only-voyager" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            catalog = [m for m in prev.get("missions", []) if m.get("category") != "outer" and m.get("domain") != "outer"]
+            catalog.extend(build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-voyager)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    else:
+        build_all(only_mars="--only-mars" in sys.argv)

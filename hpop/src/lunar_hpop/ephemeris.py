@@ -22,10 +22,13 @@ class DE440Ephemeris:
         self._s3_399 = self._kernel[3, 399]
         self._s3_301 = self._kernel[3, 301]
         self._s0_10 = self._kernel[0, 10]
+        self._s0_1 = self._kernel[0, 1]
         self._s0_2 = self._kernel[0, 2]
         self._s0_4 = self._kernel[0, 4]
         self._s0_5 = self._kernel[0, 5]
         self._s0_6 = self._kernel[0, 6]
+        self._s0_7 = self._kernel[0, 7]
+        self._s0_8 = self._kernel[0, 8]
         self._c_dt = 0.01
         self._c_inv_dt = 1.0 / self._c_dt
         self._c_jd0 = 0.0
@@ -57,6 +60,44 @@ class DE440Ephemeris:
                 self._s0_4.compute(jd_grid).T - r_sun,
                 self._s0_5.compute(jd_grid).T - r_sun,
                 self._s0_6.compute(jd_grid).T - r_sun,
+                self._s0_1.compute(jd_grid).T - r_sun,
+                self._s0_7.compute(jd_grid).T - r_sun,
+                self._s0_8.compute(jd_grid).T - r_sun,
+            ),
+            axis=1,
+        )
+        cs = CubicSpline(jd_grid, pos_all, axis=0)
+        self._h0 = np.ascontiguousarray(cs.c[0])
+        self._h1 = np.ascontiguousarray(cs.c[1])
+        self._h2 = np.ascontiguousarray(cs.c[2])
+        self._h3 = np.ascontiguousarray(cs.c[3])
+        self._h_jd0 = float(jd_grid[0])
+        self._h_jd1 = float(jd_grid[-1])
+        self._h_nseg = len(jd_grid) - 1
+
+    def preload_helio_window(self, jd_start: float, jd_end: float, dt_days: float = 0.5) -> None:
+        """Preload a single C2 cubic-spline heliocentric cache spanning [jd_start, jd_end] for fast multi-decade N-body runs."""
+        self._h_dt = float(dt_days)
+        self._h_inv_dt = 1.0 / self._h_dt
+        dt = self._h_dt
+        jd_grid = np.arange(jd_start, jd_end + 0.5 * dt, dt, dtype=float)
+        r_sun = self._s0_10.compute(jd_grid).T
+        r_emb = self._s03.compute(jd_grid).T
+        r_e_rel = self._s3_399.compute(jd_grid).T
+        r_m_rel = self._s3_301.compute(jd_grid).T
+        r_earth_h = (r_emb + r_e_rel) - r_sun
+        r_moon_h = (r_emb + r_m_rel) - r_sun
+        pos_all = np.stack(
+            (
+                r_earth_h,
+                r_moon_h,
+                self._s0_2.compute(jd_grid).T - r_sun,
+                self._s0_4.compute(jd_grid).T - r_sun,
+                self._s0_5.compute(jd_grid).T - r_sun,
+                self._s0_6.compute(jd_grid).T - r_sun,
+                self._s0_1.compute(jd_grid).T - r_sun,
+                self._s0_7.compute(jd_grid).T - r_sun,
+                self._s0_8.compute(jd_grid).T - r_sun,
             ),
             axis=1,
         )
@@ -153,14 +194,33 @@ class DE440Ephemeris:
 
     def mars_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         """Return Mars barycenter (4) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(3, jd_tdb)
+
+    def _helio_cache_state(self, body_idx: int, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         idx, s = self._ensure_helio_cache(jd_tdb)
-        c0 = self._h0[idx, 3]
-        c1 = self._h1[idx, 3]
-        c2 = self._h2[idx, 3]
-        c3 = self._h3[idx, 3]
+        c0 = self._h0[idx, body_idx]
+        c1 = self._h1[idx, body_idx]
+        c2 = self._h2[idx, body_idx]
+        c3 = self._h3[idx, body_idx]
         pos = ((c0 * s + c1) * s + c2) * s + c3
         vel = ((3.0 * c0 * s + 2.0 * c1) * s + c2) / SECONDS_PER_DAY
         return pos, vel
+
+    def jupiter_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Jupiter barycenter (5) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(4, jd_tdb)
+
+    def saturn_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Saturn barycenter (6) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(5, jd_tdb)
+
+    def uranus_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Uranus barycenter (7) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(7, jd_tdb)
+
+    def neptune_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Neptune barycenter (8) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(8, jd_tdb)
 
     def mars_geocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         """Return Mars barycenter (4) geocentric (wrt Earth 399) position (km) and velocity (km/s)."""
@@ -219,7 +279,7 @@ class DE440Ephemeris:
         }
 
     def all_perturbing_positions_heliocentric(self, jd_tdb: float) -> dict[str, np.ndarray]:
-        """Fast position-only heliocentric (wrt Sun) lookup for Earth, Moon, Venus, Mars, Jupiter, Saturn."""
+        """Fast position-only heliocentric (wrt Sun) lookup for all major planets and Moon."""
         idx, s = self._ensure_helio_cache(jd_tdb)
         vals = ((self._h0[idx] * s + self._h1[idx]) * s + self._h2[idx]) * s + self._h3[idx]
         return {
@@ -229,6 +289,9 @@ class DE440Ephemeris:
             "mars": vals[3],
             "jupiter": vals[4],
             "saturn": vals[5],
+            "mercury": vals[6],
+            "uranus": vals[7],
+            "neptune": vals[8],
         }
 
     def all_perturbing_positions_mars_centered(self, jd_tdb: float) -> dict[str, np.ndarray]:

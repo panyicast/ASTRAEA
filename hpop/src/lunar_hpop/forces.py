@@ -13,9 +13,12 @@ from .constants import (
     GM_EARTH,
     GM_JUPITER,
     GM_MARS,
+    GM_MERCURY,
     GM_MOON,
+    GM_NEPTUNE,
     GM_SATURN,
     GM_SUN,
+    GM_URANUS,
     GM_VENUS,
     OMEGA_EARTH,
     OMEGA_MARS,
@@ -317,12 +320,15 @@ class HPOPForceModel:
         if self.cfg.use_sun_and_planets:
             bodies = self.ephem.all_perturbing_positions_heliocentric(jd_tdb)
             for name, gm in (
+                ("mercury", GM_MERCURY),
+                ("venus", GM_VENUS),
                 ("earth", GM_EARTH),
                 ("moon", GM_MOON),
-                ("venus", GM_VENUS),
                 ("mars", GM_MARS),
                 ("jupiter", GM_JUPITER),
                 ("saturn", GM_SATURN),
+                ("uranus", GM_URANUS),
+                ("neptune", GM_NEPTUNE),
             ):
                 r_b = bodies[name]
                 r_rel = r_km - r_b
