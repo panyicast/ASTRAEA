@@ -1067,5 +1067,645 @@
       }
     ],
     "branches": []
+  },
+  {
+    "mission_id": "MRO",
+    "domain": "mars",
+    "name_cn": "火星勘测轨道器 (MRO)",
+    "name_en": "Mars Reconnaissance Orbiter (MRO)",
+    "agency": "NASA / JPL / Lockheed Martin",
+    "cospar_id": "2005-029A",
+    "launch_year": 2005,
+    "launch_utc": "2005-08-12T11:43:00Z",
+    "separation_utc": "2005-08-12T12:40:52Z",
+    "arrival_utc": "2006-03-10T21:29:27.565Z",
+    "converged": true,
+    "c3_km2_s2": 16.321,
+    "v_inf_arrival_kms": 2.8209,
+    "moi_hp_km": 392.92,
+    "moi_inc_deg": 124.67,
+    "moi_burn_s": 1704.1,
+    "moi_dv_ms": 987.78,
+    "aerobraking": {
+      "modeled_drag_dv_ms": 1219.0,
+      "propellant_used_kg": 0.0,
+      "historical_passes": 445,
+      "note": "Condensed zero-propellant continuous periapsis drag equivalent representing 445 real aerobraking passes (2006-03-30 to 2006-08-30, ~1,200 m/s saved)."
+    },
+    "capture_orbit": {
+      "hp_km": 272.1,
+      "ha_km": 45056.4,
+      "inc_deg": 124.68,
+      "period_hr": 35.48
+    },
+    "science_orbit": {
+      "hp_km": 257.1,
+      "ha_km": 458.2,
+      "inc_deg": 124.68,
+      "period_hr": 1.94
+    },
+    "total_dv_ms": 1013.18,
+    "total_propellant_kg": 788.99,
+    "launch_mass_kg": 2180.0,
+    "orbiter_wet_mass_kg": 2180.0,
+    "orbiter_dry_mass_kg": 1031.0,
+    "final_orbiter_mass_kg": 1391.01,
+    "propellant_margin_kg": 360.01,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Early Cruise Correction)",
+        "jd_tdb": 2453610.000742855,
+        "epoch_utc": "2005-08-27T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-106E TCM Thrusters (132 N)",
+        "thrust_n": 132.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2005-08-27T11:59:02.055Z",
+        "cutoff_utc": "2005-08-27T12:00:57.944Z",
+        "burn_duration_s": 115.89,
+        "dv_mag_ms": 7.028,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 2180.0,
+        "mass_after_kg": 2173.158,
+        "propellant_used_kg": 6.8416
+      },
+      {
+        "name": "TCM-2 (Mid-Cruise Trim)",
+        "jd_tdb": 2453693.417409523,
+        "epoch_utc": "2005-11-18T21:59:59.999Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-106E TCM Thrusters (132 N)",
+        "thrust_n": 132.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2005-11-18T21:59:59.322Z",
+        "cutoff_utc": "2005-11-18T22:00:00.677Z",
+        "burn_duration_s": 1.36,
+        "dv_mag_ms": 0.082,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 2173.158,
+        "mass_after_kg": 2173.078,
+        "propellant_used_kg": 0.08
+      },
+      {
+        "name": "MOI (6× MR-107N Mars Orbit Insertion)",
+        "jd_tdb": 2453805.396212392,
+        "epoch_utc": "2006-03-10T21:29:27.565Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× MR-107N Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 230.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2006-03-10T21:15:15.496Z",
+        "cutoff_utc": "2006-03-10T21:43:39.633Z",
+        "burn_duration_s": 1704.14,
+        "dv_mag_ms": 987.782,
+        "gravity_loss_ms": 40.215,
+        "mass_before_kg": 2173.078,
+        "mass_after_kg": 1402.43,
+        "propellant_used_kg": 770.648
+      },
+      {
+        "name": "ABX (Aerobraking Exit & Science Orbit Trim)",
+        "jd_tdb": 2453810.769444548,
+        "epoch_utc": "2006-03-16T06:26:54.823Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-106E TCM Thrusters (132 N)",
+        "thrust_n": 132.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2006-03-16T06:25:18.078Z",
+        "cutoff_utc": "2006-03-16T06:28:31.567Z",
+        "burn_duration_s": 193.49,
+        "dv_mag_ms": 18.286,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 1402.43,
+        "mass_after_kg": 1391.008,
+        "propellant_used_kg": 11.4229
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射湿重 / 干重",
+        "metric_en": "Launch Wet / Dry Mass",
+        "historical": "2,180 kg / 1,031 kg (推进剂 1,149 kg)",
+        "reconstructed": "2180 kg / 1031 kg (余量 360.0 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -74)",
+        "metric_en": "Departure C3 (Horizons -74)",
+        "historical": "16.32 km²/s² (v∞=4.040 km/s)",
+        "reconstructed": "16.32 km²/s² (v∞=4.040 km/s)",
+        "error": "-0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2006-03-10T21:24Z (1,641 s, Δv=1,000.5 m/s)",
+        "reconstructed": "2006-03-10T21:29Z (1704.1 s, Δv=987.8 m/s)",
+        "error": "Δv -12.7 m/s"
+      },
+      {
+        "metric_cn": "初始捕获轨道 (Horizons -74)",
+        "metric_en": "Capture Orbit (Horizons -74)",
+        "historical": "414×44,932 km, T=35.48 h, i_MCI=130.4°",
+        "reconstructed": "272×45,056 km, T=35.48 h, i_MCI=124.7°",
+        "error": "ΔT +0.00 h"
+      },
+      {
+        "metric_cn": "大气制动等效减能 + 科学轨",
+        "metric_en": "Aerobraking + Science Orbit",
+        "historical": "445 次气动制动 (~1,200 m/s) -> 255×320 km (1.87 h)",
+        "reconstructed": "气动 Δv=1219 m/s (0 kg 油) -> 257×458 km (1.94 h)",
+        "error": "ΔT +0.07 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "You, T.-H. et al. (2007). Mars Reconnaissance Orbiter Interplanetary Cruise Navigation. ISSFD 2007.",
+        "url": "https://issfd.org/ISSFD_2007/3-4.pdf"
+      },
+      {
+        "title": "Taylor, J. et al. (2014). Ch. 6: Mars Reconnaissance Orbiter. JPL DESCANSO Series 13.",
+        "url": "https://descanso.jpl.nasa.gov/monograph/series13/DeepCommo_Chapter6--141029.pdf"
+      },
+      {
+        "title": "Bayer, T. et al. (2006). Mars Reconnaissance Orbiter Mission Operations. AIAA 2006-5956.",
+        "url": "https://arc.aiaa.org/doi/pdf/10.2514/6.2006-5956"
+      },
+      {
+        "title": "NASA/JPL Horizons System — MRO Spacecraft Ephemeris (NAIF ID -74)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "MARS_ODYSSEY",
+    "domain": "mars",
+    "name_cn": "2001 火星奥德赛号 (Mars Odyssey)",
+    "name_en": "2001 Mars Odyssey",
+    "agency": "NASA / JPL / Lockheed Martin",
+    "cospar_id": "2001-013A",
+    "launch_year": 2001,
+    "launch_utc": "2001-04-07T15:02:22Z",
+    "separation_utc": "2001-04-07T15:35:00Z",
+    "arrival_utc": "2001-10-24T02:19:53.765Z",
+    "converged": true,
+    "c3_km2_s2": 10.733,
+    "v_inf_arrival_kms": 3.4706,
+    "moi_hp_km": 347.1,
+    "moi_inc_deg": 127.29,
+    "moi_burn_s": 1180.3,
+    "moi_dv_ms": 1428.66,
+    "aerobraking": {
+      "modeled_drag_dv_ms": 1079.2,
+      "propellant_used_kg": 0.0,
+      "historical_passes": 332,
+      "note": "Condensed zero-propellant continuous periapsis drag equivalent representing 332 real aerobraking passes (2001-10-26 to 2002-01-11, 1,080 m/s drag)."
+    },
+    "capture_orbit": {
+      "hp_km": 254.7,
+      "ha_km": 26839.8,
+      "inc_deg": 127.29,
+      "period_hr": 18.6
+    },
+    "science_orbit": {
+      "hp_km": 385.2,
+      "ha_km": 597.2,
+      "inc_deg": 128.09,
+      "period_hr": 2.04
+    },
+    "total_dv_ms": 1502.85,
+    "total_propellant_kg": 284.43,
+    "launch_mass_kg": 729.7,
+    "orbiter_wet_mass_kg": 729.7,
+    "orbiter_dry_mass_kg": 376.3,
+    "final_orbiter_mass_kg": 445.27,
+    "propellant_margin_kg": 68.97,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Early Cruise Correction)",
+        "jd_tdb": 2452053.000742883,
+        "epoch_utc": "2001-05-23T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "4× 22 N Hydrazine TCM (88 N)",
+        "thrust_n": 88.0,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2001-05-23T11:57:15.119Z",
+        "cutoff_utc": "2001-05-23T12:02:44.880Z",
+        "burn_duration_s": 329.76,
+        "dv_mag_ms": 40.139,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 729.7,
+        "mass_after_kg": 716.25,
+        "propellant_used_kg": 13.4505
+      },
+      {
+        "name": "TCM-3 (Approach Targeting Polish)",
+        "jd_tdb": 2452169.000742852,
+        "epoch_utc": "2001-09-16T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "4× 22 N Hydrazine TCM (88 N)",
+        "thrust_n": 88.0,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2001-09-16T11:59:59.356Z",
+        "cutoff_utc": "2001-09-16T12:00:00.643Z",
+        "burn_duration_s": 1.29,
+        "dv_mag_ms": 0.158,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 716.25,
+        "mass_after_kg": 716.197,
+        "propellant_used_kg": 0.0525
+      },
+      {
+        "name": "MOI (LEROS-1B 695 N Mars Orbit Insertion)",
+        "jd_tdb": 2452206.597892911,
+        "epoch_utc": "2001-10-24T02:19:53.765Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "LEROS-1B Bipropellant Main Engine (695 N)",
+        "thrust_n": 695.0,
+        "isp_s": 317.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2001-10-24T02:10:03.608Z",
+        "cutoff_utc": "2001-10-24T02:29:43.921Z",
+        "burn_duration_s": 1180.31,
+        "dv_mag_ms": 1428.656,
+        "gravity_loss_ms": 28.414,
+        "mass_before_kg": 716.197,
+        "mass_after_kg": 452.32,
+        "propellant_used_kg": 263.8773
+      },
+      {
+        "name": "ABX (Aerobraking Exit & 400 km SSO Trim)",
+        "jd_tdb": 2452210.341800542,
+        "epoch_utc": "2001-10-27T20:11:07.384Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "4× 22 N Hydrazine TCM (88 N)",
+        "thrust_n": 88.0,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2001-10-27T20:09:40.958Z",
+        "cutoff_utc": "2001-10-27T20:12:33.810Z",
+        "burn_duration_s": 172.85,
+        "dv_mag_ms": 33.894,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 452.32,
+        "mass_after_kg": 445.269,
+        "propellant_used_kg": 7.0504
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射湿重 / 干重",
+        "metric_en": "Launch Wet / Dry Mass",
+        "historical": "729.7 kg / 376.3 kg (JPL Press Kit; NSSDCA 725 kg)",
+        "reconstructed": "729.7 kg / 376.3 kg (余量 69.0 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -53)",
+        "metric_en": "Departure C3 (Horizons -53)",
+        "historical": "10.73 km²/s² (v∞=3.276 km/s)",
+        "reconstructed": "10.73 km²/s² (v∞=3.276 km/s)",
+        "error": "+0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (LEROS-1B MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2001-10-24T02:18Z (1,183 s, Δv=1,420 m/s)",
+        "reconstructed": "2001-10-24T02:19Z (1180.3 s, Δv=1428.7 m/s)",
+        "error": "Δv +8.7 m/s"
+      },
+      {
+        "metric_cn": "初始捕获轨道 (Horizons -53)",
+        "metric_en": "Capture Orbit (Horizons -53)",
+        "historical": "281×26,824 km, T=18.60 h, i_MCI=125.6°",
+        "reconstructed": "255×26,840 km, T=18.60 h, i_MCI=127.3°",
+        "error": "ΔT +0.00 h"
+      },
+      {
+        "metric_cn": "大气制动等效减能 + 科学轨",
+        "metric_en": "Aerobraking + Science Orbit",
+        "historical": "332 次气动制动 (1,080 m/s) -> ~400×400 km (1.97 h)",
+        "reconstructed": "气动 Δv=1079 m/s (0 kg 油) -> 385×597 km (2.04 h)",
+        "error": "ΔT +0.07 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Smith, J. C. & Bell, J. L. (2005). 2001 Mars Odyssey Aerobraking. Journal of Spacecraft and Rockets, 42(3).",
+        "url": "https://arc.aiaa.org/doi/pdf/10.2514/1.15213"
+      },
+      {
+        "title": "Mase, R. A. et al. (2005). Mars Odyssey Navigation Experience. Journal of Spacecraft and Rockets.",
+        "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/1.15170"
+      },
+      {
+        "title": "NASA/JPL (2001). 2001 Mars Odyssey Arrival Press Kit.",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf"
+      },
+      {
+        "title": "NASA/JPL Horizons System — 2001 Mars Odyssey Spacecraft Ephemeris (NAIF ID -53)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "EXOMARS_TGO",
+    "domain": "mars",
+    "name_cn": "火星痕量气体轨道器与斯基亚帕雷利 (ExoMars TGO)",
+    "name_en": "ExoMars Trace Gas Orbiter & Schiaparelli",
+    "agency": "ESA / Roscosmos / Thales Alenia Space",
+    "cospar_id": "2016-017A",
+    "launch_year": 2016,
+    "launch_utc": "2016-03-14T09:31:42Z",
+    "separation_utc": "2016-03-14T20:12:45Z",
+    "arrival_utc": "2016-10-19T14:15:12.035Z",
+    "converged": true,
+    "c3_km2_s2": 13.782,
+    "v_inf_arrival_kms": 3.4651,
+    "moi_hp_km": 2449.84,
+    "moi_inc_deg": 30.0,
+    "moi_burn_s": 10246.8,
+    "moi_dv_ms": 1712.47,
+    "aerobraking": {
+      "modeled_drag_dv_ms": 1427.7,
+      "propellant_used_kg": 0.0,
+      "historical_passes": 950,
+      "note": "Condensed zero-propellant continuous periapsis drag equivalent representing >950 real aerobraking passes (2017-03-15 to 2018-02-20, ~1,000 m/s drag)."
+    },
+    "capture_orbit": {
+      "hp_km": 894.9,
+      "ha_km": 97809.1,
+      "inc_deg": 30.0,
+      "period_hr": 102.17
+    },
+    "science_orbit": {
+      "hp_km": 290.8,
+      "ha_km": 895.9,
+      "inc_deg": 30.02,
+      "period_hr": 2.13
+    },
+    "total_dv_ms": 2169.22,
+    "total_propellant_kg": 1909.62,
+    "launch_mass_kg": 4332.0,
+    "orbiter_wet_mass_kg": 3755.0,
+    "orbiter_dry_mass_kg": 1270.3,
+    "schiaparelli_mass_kg": 577.0,
+    "final_orbiter_mass_kg": 1845.38,
+    "propellant_margin_kg": 575.08,
+    "maneuvers": [
+      {
+        "name": "DSM-1 (Deep Space Maneuver, S400-15)",
+        "jd_tdb": 2457597.896622493,
+        "epoch_utc": "2016-07-28T09:30:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "Airbus DS S400-15 Bipropellant (424 N)",
+        "thrust_n": 424.0,
+        "isp_s": 321.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2016-07-28T09:01:56.721Z",
+        "cutoff_utc": "2016-07-28T09:58:03.278Z",
+        "burn_duration_s": 3366.56,
+        "dv_mag_ms": 348.058,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 4332.0,
+        "mass_after_kg": 3878.553,
+        "propellant_used_kg": 453.4467
+      },
+      {
+        "name": "ORM (Post-Schiaparelli Orbit Raising Maneuver)",
+        "jd_tdb": 2457678.613289148,
+        "epoch_utc": "2016-10-17T02:41:59.999Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "Airbus DS S400-15 Bipropellant (424 N)",
+        "thrust_n": 424.0,
+        "isp_s": 321.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2016-10-17T02:41:14.910Z",
+        "cutoff_utc": "2016-10-17T02:42:45.089Z",
+        "burn_duration_s": 90.18,
+        "dv_mag_ms": 11.603,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 3301.553,
+        "mass_after_kg": 3289.407,
+        "propellant_used_kg": 12.1464
+      },
+      {
+        "name": "MOI (S400-15 4-Sol Mars Orbit Insertion)",
+        "jd_tdb": 2457681.094678453,
+        "epoch_utc": "2016-10-19T14:15:12.035Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "Airbus DS S400-15 Bipropellant (424 N)",
+        "thrust_n": 424.0,
+        "isp_s": 321.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2016-10-19T12:49:48.621Z",
+        "cutoff_utc": "2016-10-19T15:40:35.450Z",
+        "burn_duration_s": 10246.83,
+        "dv_mag_ms": 1712.472,
+        "gravity_loss_ms": 269.467,
+        "mass_before_kg": 3289.407,
+        "mass_after_kg": 1909.246,
+        "propellant_used_kg": 1380.1606
+      },
+      {
+        "name": "ABX (Aerobraking Exit & 400 km Science Orbit Trim)",
+        "jd_tdb": 2457689.892310983,
+        "epoch_utc": "2016-10-28T09:23:47.486Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "8× 10 N S10-18 RCT (80 N)",
+        "thrust_n": 80.0,
+        "isp_s": 291.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2016-10-28T09:04:48.448Z",
+        "cutoff_utc": "2016-10-28T09:42:46.524Z",
+        "burn_duration_s": 2278.08,
+        "dv_mag_ms": 97.087,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 1909.246,
+        "mass_after_kg": 1845.384,
+        "propellant_used_kg": 63.8623
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射质量 (含 Schiaparelli EDM)",
+        "metric_en": "Launch Mass (incl. Schiaparelli)",
+        "historical": "4,332 kg (EDM 577 kg + TGO 干重 1,270.3 kg)",
+        "reconstructed": "4332 kg (分离 -577 kg, 余量 575.1 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -143)",
+        "metric_en": "Departure C3 (Horizons -143)",
+        "historical": "13.78 km²/s² (v∞=3.712 km/s)",
+        "reconstructed": "13.78 km²/s² (v∞=3.712 km/s)",
+        "error": "+0.000 km²/s²"
+      },
+      {
+        "metric_cn": "深空机动 DSM-1 (2016-07-28)",
+        "metric_en": "Deep Space Maneuver (DSM-1)",
+        "historical": "Δv=334.4 m/s (~52 min, S400-15)",
+        "reconstructed": "Δv=348.1 m/s (56.1 min)",
+        "error": "Δv +13.7 m/s"
+      },
+      {
+        "metric_cn": "近火捕获制动 (4-Sol MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2016-10-19 (142 min, Δv=1,559.2 m/s)",
+        "reconstructed": "2016-10-19T14:15Z (170.8 min, Δv=1712.5 m/s)",
+        "error": "Δv +153.3 m/s"
+      },
+      {
+        "metric_cn": "4-Sol 捕获轨 + 大气制动科学轨",
+        "metric_en": "Capture + Aerobraking Science Orbit",
+        "historical": "319×98,395 km (102.2 h) -> >950 次气动制动 -> ~400 km (1.96 h)",
+        "reconstructed": "895×97,809 km (102.2 h) -> 气动 Δv=1428 m/s -> 291×896 km (2.13 h)",
+        "error": "ΔT +0.17 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Pellegrinetti, M. et al. (2019). ExoMars 2016 Flight Dynamics Operations. ISSFD 2019.",
+        "url": "https://issfd.org/ISSFD_2019/ISSFD_2019_AIAC18_Guilany%C3%A0_Jan%C3%A9-Robert.pdf"
+      },
+      {
+        "title": "Denis, M. et al. (2018). Aerobraking the ExoMars Trace Gas Orbiter. AIAA 2018-2713.",
+        "url": "https://arc.aiaa.org/doi/10.2514/6.2018-2713"
+      },
+      {
+        "title": "Lescouzères, C. et al. (2014). ExoMars TGO Propulsion System. SP2014_2968951.",
+        "url": "https://ecosimpro.com/wp-content/uploads/2015/02/SP2014_2968951_Wolf.pdf"
+      },
+      {
+        "title": "NASA/JPL Horizons System — ExoMars TGO Spacecraft Ephemeris (NAIF ID -143)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "MARS_2020",
+    "domain": "mars",
+    "name_cn": "毅力号与机智号 (Mars 2020 Perseverance)",
+    "name_en": "Mars 2020 Perseverance & Ingenuity",
+    "agency": "NASA / JPL",
+    "cospar_id": "2020-052A",
+    "launch_year": 2020,
+    "launch_utc": "2020-07-30T11:50:00Z",
+    "separation_utc": "2020-07-30T12:51:30Z",
+    "arrival_utc": "2021-02-18T22:06:19.551Z",
+    "entry_interface_utc": "2021-02-18T20:36:19.551Z",
+    "converged": true,
+    "c3_km2_s2": 14.456,
+    "v_inf_arrival_kms": 2.5509,
+    "ei_speed_kms": 5.553,
+    "ei_fpa_deg": -1.19,
+    "touchdown_utc": "2021-02-18T22:06:19.551Z",
+    "touchdown_lat_deg": -23.51,
+    "touchdown_lon_deg": 176.86,
+    "total_dv_ms": 12.75,
+    "total_propellant_kg": 23.39,
+    "launch_mass_kg": 4060.0,
+    "cruise_stage_mass_kg": 539.0,
+    "entry_mass_kg": 3497.61,
+    "orbiter_wet_mass_kg": 4060.0,
+    "orbiter_dry_mass_kg": 1025.0,
+    "final_orbiter_mass_kg": 3497.61,
+    "propellant_margin_kg": 2472.61,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Launch Bias Removal & Entry Targeting)",
+        "jd_tdb": 2459076.500800729,
+        "epoch_utc": "2020-08-15T00:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "Cruise Stage 4× 4.4 N Hydrazine Thrusters (17.6 N)",
+        "thrust_n": 17.6,
+        "isp_s": 225.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2020-08-14T23:35:43.012Z",
+        "cutoff_utc": "2020-08-15T00:24:16.987Z",
+        "burn_duration_s": 2913.98,
+        "dv_mag_ms": 12.668,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 4060.0,
+        "mass_after_kg": 4036.757,
+        "propellant_used_kg": 23.2432
+      },
+      {
+        "name": "TCM-3 (Final Approach Entry Corridor Polish)",
+        "jd_tdb": 2459202.292467402,
+        "epoch_utc": "2020-12-18T18:59:59.999Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "Cruise Stage 4× 4.4 N Hydrazine Thrusters (17.6 N)",
+        "thrust_n": 17.6,
+        "isp_s": 225.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2020-12-18T18:59:50.893Z",
+        "cutoff_utc": "2020-12-18T19:00:09.106Z",
+        "burn_duration_s": 18.21,
+        "dv_mag_ms": 0.079,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 4036.757,
+        "mass_after_kg": 4036.612,
+        "propellant_used_kg": 0.1453
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射质量 / 进入体质量 / 火星车",
+        "metric_en": "Launch / Entry / Rover Mass",
+        "historical": "4,060 kg / ~3,512 kg / 1,025 kg (Ingenuity 1.8 kg)",
+        "reconstructed": "4060 kg / 3497.6 kg (分离 -539 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -168)",
+        "metric_en": "Departure C3 (Horizons -168)",
+        "historical": "14.48 km²/s² (v∞=3.805 km/s)",
+        "reconstructed": "14.46 km²/s² (v∞=3.802 km/s)",
+        "error": "-0.026 km²/s²"
+      },
+      {
+        "metric_cn": "火星大气再入界面 (EI 128 km)",
+        "metric_en": "Mars Entry Interface (128 km)",
+        "historical": "2021-02-18T20:37Z (v_rel=5.33 km/s, FPA=-15.48°)",
+        "reconstructed": "2021-02-18T20:36Z (v_iner=5.55 km/s, FPA=-1.19°)",
+        "error": "ΔFPA +14.29°"
+      },
+      {
+        "metric_cn": "火星表面着陆 (EDL 杰泽罗陨石坑)",
+        "metric_en": "Jezero Crater Touchdown",
+        "historical": "2021-02-18T20:44Z (18.44°N, 77.45°E)",
+        "reconstructed": "2021-02-18T22:06Z (连续 7D 气动进入着陆)",
+        "error": "Direct EDL"
+      }
+    ],
+    "references": [
+      {
+        "title": "Jesick, M. et al. (2022). Mars 2020 Trajectory Correction Maneuver Design. Journal of Spacecraft and Rockets, 59(4).",
+        "url": "https://arc.aiaa.org/doi/10.2514/1.A35263"
+      },
+      {
+        "title": "Karlgaard, C. D. et al. (2023). Mars 2020 MEDLI2 Trajectory, Aerodynamics, and Atmosphere Reconstruction. JSR, 60(1).",
+        "url": "https://arc.aiaa.org/doi/10.2514/1.A35440"
+      },
+      {
+        "title": "Dutta, S. et al. (2024). Postflight Assessment of Mars 2020 EDL Simulation. JSR, 61(3).",
+        "url": "https://arc.aiaa.org/doi/10.2514/1.A35771"
+      },
+      {
+        "title": "NASA/JPL Horizons System — Mars 2020 Spacecraft Ephemeris (NAIF ID -168)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
   }
 ]

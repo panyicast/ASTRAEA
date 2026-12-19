@@ -11,6 +11,15 @@ import {
   moonBodyToEmeMatrix,
   sampleSolarEphem,
 } from "./astro.js?v=5";
+import {
+  applyStaticI18n,
+  branchDisplayName,
+  branchShortTag,
+  getLang,
+  pick,
+  setLang,
+  t,
+} from "./i18n.js?v=1";
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
@@ -430,46 +439,11 @@ function disposeObjectTree(root) {
 }
 
 function getBranchDisplayName(mission, branch) {
-  const bid = branch?.branch_id || "primary";
-  if (bid === "primary") {
-    if (branch?.name_cn && branch.name_cn !== "primary") return branch.name_cn;
-    return mission?.category === "apollo_lunar" ? "指令服务舱 (CSM)" : "主航天器";
-  }
-  const map = {
-    lm_ops: "登月舱 (LM)",
-    pfs1: "子卫星 PFS-1",
-    pfs2: "子卫星 PFS-2",
-    icube_q: "ICUBE-Q 立方星",
-    lander_ascender: "着陆器+上升器",
-    dro_b_resonant: "DRO-B 共振星",
-    service_module_ext: "服务舱拓展",
-    lander_zhurong: "着陆巡视器 / 祝融号",
-  };
-  if (map[bid]) return map[bid];
-  return branch?.name_cn || branch?.name_en || bid;
+  return branchDisplayName(mission, branch);
 }
 
 function getBranchShortTag(mission, branch) {
-  const bid = branch?.branch_id || "primary";
-  if (bid === "primary") {
-    if (mission?.category === "apollo_lunar") return "CSM";
-    if (mission?.mission_id === "08_DRO_AB") return "DRO-A";
-    if (mission?.mission_id === "04_CE5T1") return "返回器";
-    if (mission?.mission_id === "10_CE6") return "轨返组合体";
-    if (mission?.mission_id === "TIANWEN_1") return "环绕器";
-    return "主星";
-  }
-  const map = {
-    lm_ops: "LM",
-    pfs1: "PFS-1",
-    pfs2: "PFS-2",
-    icube_q: "ICUBE-Q",
-    lander_ascender: "着陆上升器",
-    dro_b_resonant: "DRO-B",
-    service_module_ext: "服务舱",
-    lander_zhurong: "祝融号",
-  };
-  return map[bid] || bid.toUpperCase();
+  return branchShortTag(mission, branch);
 }
 
 function createCraftTagSprite(text, colorHex = "#38bdf8") {
@@ -1200,23 +1174,23 @@ function updateAtProgress() {
   const metDigits = state.speed < 0.1 ? 3 : 2;
 
   document.getElementById("t-utc").textContent = formatInterpolatedUtc(traj.utc[i0], jd - traj.jd[i0]);
-  document.getElementById("t-phase").innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${ph.name_cn}`;
+  document.getElementById("t-phase").innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
   if (marsMode && traj.r_mars_km) {
     const rMars = traj.r_mars_km[i0] + (traj.r_mars_km[i1] - traj.r_mars_km[i0]) * t;
     const rSun = traj.r_sun_km ? traj.r_sun_km[i0] + (traj.r_sun_km[i1] - traj.r_sun_km[i0]) * t : AU_KM;
     const vHelio = Math.hypot(vh[0], vh[1], vh[2]);
     const vMci = Math.hypot(vm[0], vm[1], vm[2]);
-    document.getElementById("lbl-rearth").textContent = "距日心 / 距地心";
-    document.getElementById("lbl-rmoon").textContent = "距火心 / 距火面";
-    document.getElementById("lbl-vel").textContent = "速度 (HELIO / MCI)";
+    document.getElementById("lbl-rearth").textContent = t("telem_rearth_mars");
+    document.getElementById("lbl-rmoon").textContent = t("telem_rmoon_mars");
+    document.getElementById("lbl-vel").textContent = t("telem_vel_mars");
     const reTxt = rEarth >= 1e6 ? `${(rEarth / 1e6).toFixed(2)}M km` : `${Math.round(rEarth).toLocaleString()} km`;
     document.getElementById("t-rearth").textContent = `${(rSun / AU_KM).toFixed(3)} AU / ${reTxt}`;
     document.getElementById("t-rmoon").textContent = `${Math.round(rMars).toLocaleString()} / ${Math.round(rMars - R_MARS_KM).toLocaleString()} km`;
     document.getElementById("t-vel").textContent = `${vHelio.toFixed(3)} / ${vMci.toFixed(3)} km/s`;
   } else {
-    document.getElementById("lbl-rearth").textContent = "距地心 / 距地表";
-    document.getElementById("lbl-rmoon").textContent = "距月心 / 距月面";
-    document.getElementById("lbl-vel").textContent = "速度 (ECI / LCI)";
+    document.getElementById("lbl-rearth").textContent = t("telem_rearth_lunar");
+    document.getElementById("lbl-rmoon").textContent = t("telem_rmoon_lunar");
+    document.getElementById("lbl-vel").textContent = t("telem_vel_lunar");
     document.getElementById("t-rearth").textContent = `${Math.round(rEarth).toLocaleString()} / ${Math.round(rEarth - R_EARTH_KM).toLocaleString()} km`;
     document.getElementById("t-rmoon").textContent = `${Math.round(rMoon).toLocaleString()} / ${Math.round(rMoon - R_MOON_KM).toLocaleString()} km`;
     document.getElementById("t-vel").textContent = `${vEci.toFixed(3)} / ${vLci.toFixed(3)} km/s`;
@@ -1259,7 +1233,7 @@ function renderTimelineMarkers() {
     events.push({
       progress: jdToProgress(traj, b.jd),
       label: shortName,
-      title: `🔥 ${b.name}\n${(b.ignition_utc || "").replace("T", " ").slice(0, 19)}Z\nΔv: ${b.dv_mag_ms} m/s · 时长: ${b.burn_duration_s} s · 耗油: ${b.propellant_used_kg} kg`,
+      title: `🔥 ${b.name}\n${(b.ignition_utc || "").replace("T", " ").slice(0, 19)}Z\nΔv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg`,
       kind: "burn",
     });
   });
@@ -1274,11 +1248,12 @@ function renderTimelineMarkers() {
       if (!nearBurn) {
         const ph = phases[pArr[i]];
         if (ph) {
-          const shortPh = (ph.name_cn || ph.phase || "").slice(0, 6);
+          const phLabel = pick(ph, "name_cn", "name_en", ph.phase || "");
+          const shortPh = phLabel.slice(0, getLang() === "en" ? 10 : 6);
           events.push({
             progress: prog,
             label: shortPh,
-            title: `▸ 阶段切换：${ph.name_cn}\n${traj.utc[i].replace("T", " ").slice(0, 19)}Z`,
+            title: `▸ ${t("tl_phase_switch")}${phLabel}\n${traj.utc[i].replace("T", " ").slice(0, 19)}Z`,
             kind: "phase",
           });
         }
@@ -1295,8 +1270,8 @@ function renderTimelineMarkers() {
       const bName = getBranchDisplayName(m, b);
       events.push({
         progress: prog,
-        label: `分离:${getBranchShortTag(m, b)}`,
-        title: `▸ 分离事件：${bName}\n${(b.trajectory.utc[0] || "").replace("T", " ").slice(0, 19)}Z`,
+        label: `${t("tl_sep_prefix")}${getBranchShortTag(m, b)}`,
+        title: `▸ ${t("tl_sep_event")}${bName}\n${(b.trajectory.utc[0] || "").replace("T", " ").slice(0, 19)}Z`,
         kind: "phase",
       });
     });
@@ -1396,8 +1371,8 @@ renderer.domElement.addEventListener("pointermove", (ev) => {
     tooltip.innerHTML = `
       <div style="font-weight:700;color:#fbbf24;margin-bottom:3px;">🔥 ${b.name}</div>
       <div class="mono" style="font-size:11px;color:#cbd5e1;">${b.ignition_utc}</div>
-      <div style="margin-top:4px;">发动机：${b.engine_name}</div>
-      <div class="mono">Δv: ${b.dv_mag_ms} m/s · 时长: ${b.burn_duration_s} s · 耗油: ${b.propellant_used_kg} kg</div>
+      <div style="margin-top:4px;">${t("tt_engine")}${b.engine_name}</div>
+      <div class="mono">Δv: ${b.dv_mag_ms} m/s · ${t("tt_duration")}: ${b.burn_duration_s} s · ${t("tt_prop")}: ${b.propellant_used_kg} kg</div>
     `;
     tooltip.style.left = `${ev.clientX - rect.left + 14}px`;
     tooltip.style.top = `${ev.clientY - rect.top + 14}px`;
@@ -1418,22 +1393,24 @@ function renderMissionList() {
       m.name_cn.toLowerCase().includes(q) ||
       m.name_en.toLowerCase().includes(q) ||
       String(m.year).includes(q) ||
-      m.orbit_type_cn.toLowerCase().includes(q)
+      (m.orbit_type_cn || "").toLowerCase().includes(q) ||
+      (m.orbit_type_en || "").toLowerCase().includes(q)
     );
   });
 
+  const isEn = getLang() === "en";
   document.getElementById("mission-count").textContent = String(filtered.length);
   listEl.innerHTML = filtered
     .map(
       (m) => `
     <div class="mission-card ${m.mission_id === state.activeMissionId ? "active" : ""}" data-id="${m.mission_id}">
       <div class="mc-top">
-        <span class="mc-name">${m.name_cn}</span>
+        <span class="mc-name">${isEn ? m.name_en : m.name_cn}</span>
         <span class="mc-year">${m.year}</span>
       </div>
-      <div class="mc-sub">${m.name_en} · ${m.agency}</div>
+      <div class="mc-sub">${isEn ? m.name_cn : m.name_en} · ${m.agency}</div>
       <div class="mc-foot">
-        <span>${m.tof_days.toFixed(1)} d · ${m.phase_count} 段</span>
+        <span>${m.tof_days.toFixed(1)} d · ${m.phase_count} ${t("unit_phases")}</span>
         <span>Δv ${Math.round(m.total_dv_ms)} m/s</span>
       </div>
     </div>
@@ -1492,7 +1469,7 @@ function renderPhaseLegend() {
     <div class="phase-item" data-phase-idx="${idx}">
       <input type="checkbox" ${state.hiddenPhases.has(idx) ? "" : "checked"} data-toggle-idx="${idx}" />
       <span class="phase-swatch" style="background:${ph.color}"></span>
-      <span class="phase-label" title="${ph.name_cn} (${ph.name_en})">${ph.name_cn}</span>
+      <span class="phase-label" title="${ph.name_cn} (${ph.name_en})">${pick(ph, "name_cn", "name_en")}</span>
       <span class="phase-dur">${ph.duration_h >= 24 ? (ph.duration_h / 24).toFixed(1) + "d" : ph.duration_h.toFixed(1) + "h"}</span>
     </div>
   `
@@ -1663,29 +1640,37 @@ function renderDossier() {
     ? `${met.final_lunar_coe.hp_km} × ${met.final_lunar_coe.ha_km} km (i=${met.final_lunar_coe.inc_deg}°, T=${met.final_lunar_coe.period_h}h)`
     : met.final_hp_moon_km !== undefined
     ? `${Number(met.final_hp_moon_km).toFixed(1)} × ${Number(met.final_ha_moon_km).toFixed(1)} km (i=${Number(met.final_inc_moon_deg).toFixed(2)}°)`
-    : `最小距月面 ${fmtNum(met.min_lunar_alt_km)} km`;
+    : t("kpi_min_lunar_fallback", { v: fmtNum(met.min_lunar_alt_km) });
 
   const massRows = [
-    ["初始 / 发射入轨质量", `${fmtNum(sc.initial_mass_kg)} kg`],
-    ["结构干重 / 再入舱质量", `${fmtNum(sc.dry_mass_kg)} kg`],
+    [t("kv_init_mass"), `${fmtNum(sc.initial_mass_kg)} kg`],
+    [t("kv_dry_mass"), `${fmtNum(sc.dry_mass_kg)} kg`],
   ];
-  if (sc.csm_lm_loi_mass_kg) massRows.push(["LOI 前组合体质量 (CSM+LM)", `${fmtNum(sc.csm_lm_loi_mass_kg)} kg`]);
-  if (sc.csm_tei_mass_kg) massRows.push(["TEI / PC+2 前质量", `${fmtNum(sc.csm_tei_mass_kg)} kg`]);
+  if (sc.csm_lm_loi_mass_kg) massRows.push([t("kv_csm_lm_mass"), `${fmtNum(sc.csm_lm_loi_mass_kg)} kg`]);
+  if (sc.csm_tei_mass_kg) massRows.push([t("kv_csm_tei_mass"), `${fmtNum(sc.csm_tei_mass_kg)} kg`]);
   massRows.push(
-    ["主推进系统", sc.engine_name || "—"],
-    ["主发动机推力 / 比冲", `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`],
-    ["光压反射系数 Cr / 阻力系数 Cd", `${sc.cr ?? "—"} / ${sc.cd ?? "—"}（工程典型值）`]
+    [t("kv_main_prop"), sc.engine_name || "—"],
+    [t("kv_thrust_isp"), `${fmtNum(sc.main_thrust_n)} N / ${sc.isp_s ?? "—"} s`],
+    [t("kv_cr_cd"), `${sc.cr ?? "—"} / ${sc.cd ?? "—"}${t("kv_cr_cd_note")}`]
   );
 
   const scImgExt = m.mission_id === "09_Queqiao2" ? "png" : "jpg";
   const scImg = m.spacecraft_image || {
     url: `./assets/spacecraft/${m.mission_id}.${scImgExt}`,
-    tag_cn: "航天器构型",
+    tag_cn: t("sc_img_tag_default"),
     caption_cn: `${m.name_cn} (${m.name_en})`,
     caption_en: m.name_en,
     credit: m.agency,
     source_url: "",
   };
+
+  const isEn = getLang() === "en";
+  const marsMode = isMarsMission(m);
+  const heroPrimary = isEn ? m.name_en : m.name_cn;
+  const heroSecondary = isEn ? m.name_cn : m.name_en;
+  const scTag = isEn ? (scImg.tag_en || t("sc_img_tag_default")) : (scImg.tag_cn || t("sc_img_tag_default"));
+  const scCapMain = isEn ? (scImg.caption_en || scImg.caption_cn) : (scImg.caption_cn || scImg.caption_en);
+  const scCapSub = isEn ? (scImg.caption_cn || "") : (scImg.caption_en || "");
 
   const creditHtml = scImg.source_url
     ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scImg.credit} ↗</a>`
@@ -1695,34 +1680,34 @@ function renderDossier() {
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${m.name_cn}<span class="hero-en">${m.name_en}</span></h1>
+          <h1 class="hero-title">${heroPrimary}<span class="hero-en">${heroSecondary}</span></h1>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? "HPOP 收敛 PASS" : "HPOP CHECK"}</span>
-          <button id="btn-back-3d" class="link-btn">← 返回 3D 轨道视图</button>
+          <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? t("dossier_pass") : t("dossier_check")}</span>
+          <button id="btn-back-3d" class="link-btn">${t("dossier_back_3d")}</button>
         </div>
       </div>
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-meta-row">
-            <span>🏛 机构：<strong>${m.country} · ${m.agency}</strong></span>
+            <span>🏛 ${t("meta_agency")}<strong>${m.country} · ${m.agency}</strong></span>
             <span>🛰 COSPAR：<strong class="mono">${m.cospar_id}</strong></span>
-            <span>🚀 运载火箭：<strong>${m.launch_vehicle}</strong></span>
-            <span>📍 发射场：<strong>${m.launch_site}</strong></span>
-            <span>⏱ 发射历元：<strong class="mono">${m.launch_utc}</strong></span>
+            <span>🚀 ${t("meta_lv")}<strong>${m.launch_vehicle}</strong></span>
+            <span>📍 ${t("meta_site")}<strong>${m.launch_site}</strong></span>
+            <span>⏱ ${t("meta_launch")}<strong class="mono">${m.launch_utc}</strong></span>
           </div>
-          <p class="hero-desc">${m.description_cn}</p>
+          <p class="hero-desc">${pick(m, "description_cn", "description_en")}</p>
         </div>
         <figure class="spacecraft-figure-card">
-          <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="点击放大查看航天器高清图">
-            <img class="spacecraft-img" src="${scImg.url}" alt="${scImg.caption_cn}" loading="eager" />
-            <span class="sc-img-tag">${scImg.tag_cn}</span>
-            <button type="button" class="sc-zoom-btn" id="btn-sc-zoom">🔍 放大</button>
+          <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="${t("sc_zoom_title")}">
+            <img class="spacecraft-img" src="${scImg.url}" alt="${scCapMain}" loading="eager" />
+            <span class="sc-img-tag">${scTag}</span>
+            <button type="button" class="sc-zoom-btn" id="btn-sc-zoom">${t("sc_zoom_btn")}</button>
           </div>
           <figcaption class="spacecraft-caption">
-            <div class="sc-cap-cn">${scImg.caption_cn}</div>
+            <div class="sc-cap-cn">${scCapMain}</div>
             <div class="sc-cap-meta">
-              <span>${scImg.caption_en}</span>
+              <span>${scCapSub}</span>
               ${creditHtml}
             </div>
           </figcaption>
@@ -1732,74 +1717,74 @@ function renderDossier() {
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">重构总飞行时长 (TOF)</div>
+        <div class="kpi-label">${t("kpi_tof")}</div>
         <div class="kpi-val">${typeof met.tof_days === "number" ? met.tof_days.toFixed(2) : "—"} d</div>
-        <div class="kpi-sub">${phases.length} 个连续任务分段</div>
+        <div class="kpi-sub">${t("kpi_tof_sub", { n: phases.length })}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">总速度增量 (Total Δv)</div>
+        <div class="kpi-label">${t("kpi_dv")}</div>
         <div class="kpi-val">${fmtNum(met.total_dv_ms)} m/s</div>
-        <div class="kpi-sub">航天器 Δv ${fmtNum(met.spacecraft_dv_ms)} m/s</div>
+        <div class="kpi-sub">${t("kpi_dv_sub", { v: fmtNum(met.spacecraft_dv_ms) })}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">推进剂总消耗</div>
+        <div class="kpi-label">${t("kpi_prop")}</div>
         <div class="kpi-val">${fmtNum(met.propellant_used_kg)} kg</div>
-        <div class="kpi-sub">7D 变质量有限推力积分</div>
+        <div class="kpi-sub">${t("kpi_prop_sub")}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${isMarsMission(m) ? "最小近火面高度" : "最小近月面高度"}</div>
-        <div class="kpi-val">${fmtNum(isMarsMission(m) ? met.min_mars_alt_km : met.min_lunar_alt_km)} km</div>
-        <div class="kpi-sub">${isMarsMission(m) ? (met.science_orbit_label || "火星科学使命轨") : lunarCoe}</div>
+        <div class="kpi-label">${marsMode ? t("kpi_min_alt_mars") : t("kpi_min_alt_lunar")}</div>
+        <div class="kpi-val">${fmtNum(marsMode ? met.min_mars_alt_km : met.min_lunar_alt_km)} km</div>
+        <div class="kpi-sub">${marsMode ? (met.science_orbit_label || t("kpi_mars_sci_fallback")) : lunarCoe}</div>
       </div>
     </div>
 
     <div class="two-col">
       <div class="card">
-        <div class="card-title">航天器工程参数与质量剖面</div>
+        <div class="card-title">${t("card_sc_params")}</div>
         <table class="kv-table">
           ${massRows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}
         </table>
       </div>
 
       <div class="card">
-        <div class="card-title">统一 HPOP 高精度动力学配置</div>
+        <div class="card-title">${t("card_hpop")}</div>
         <table class="kv-table">
-          <tr><th>精密星历源</th><td>${m.hpop_model.ephemeris}</td></tr>
-          <tr><th>地球非球形引力</th><td>${m.hpop_model.earth_gravity}</td></tr>
-          <tr><th>${isMarsMission(m) ? "火星非球形引力" : "月球非球形引力"}</th><td>${isMarsMission(m) ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity}</td></tr>
-          <tr><th>多体三体摄动</th><td>${m.hpop_model.third_bodies}</td></tr>
-          <tr><th>非保守力与相对论</th><td>${m.hpop_model.non_gravitational}</td></tr>
-          <tr><th>数值积分与机动</th><td>${m.hpop_model.integrator}</td></tr>
+          <tr><th>${t("hpop_ephem")}</th><td>${m.hpop_model.ephemeris}</td></tr>
+          <tr><th>${t("hpop_earth_g")}</th><td>${m.hpop_model.earth_gravity}</td></tr>
+          <tr><th>${marsMode ? t("hpop_mars_g") : t("hpop_moon_g")}</th><td>${marsMode ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity}</td></tr>
+          <tr><th>${t("hpop_third")}</th><td>${m.hpop_model.third_bodies}</td></tr>
+          <tr><th>${t("hpop_nongrav")}</th><td>${m.hpop_model.non_gravitational}</td></tr>
+          <tr><th>${t("hpop_integ")}</th><td>${m.hpop_model.integrator}</td></tr>
         </table>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">轨道飞行剖面曲线（真实 HPOP 仿真时序）</div>
+      <div class="card-title">${t("card_charts")}</div>
       <div class="charts-grid">
         <div class="chart-box">
-          <div class="chart-title">${isMarsMission(m) ? "火心距 / 日心距剖面" : "地心距 / 月心距剖面"}</div>
+          <div class="chart-title">${marsMode ? t("chart_dist_mars") : t("chart_dist_lunar")}</div>
           <canvas id="chart-dist" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">${isMarsMission(m) ? "日心惯性速度 / 火心惯性速度" : "地心惯性速度 / 月心惯性速度"}</div>
+          <div class="chart-title">${marsMode ? t("chart_vel_mars") : t("chart_vel_lunar")}</div>
           <canvas id="chart-vel" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">航天器变质量消耗曲线</div>
+          <div class="chart-title">${t("chart_mass")}</div>
           <canvas id="chart-mass" class="chart-canvas"></canvas>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">历史真实飞行数据 vs HPOP 重构对照</div>
+      <div class="card-title">${t("card_benchmarks")}</div>
       <div class="data-table-wrap">
         <table class="data-table">
-          <thead><tr><th>关键工程指标</th><th>历史飞行参考值</th><th>HPOP 重构结果</th></tr></thead>
+          <thead><tr><th>${t("th_metric")}</th><th>${t("th_hist")}</th><th>${t("th_recon")}</th></tr></thead>
           <tbody>
             ${m.benchmarks
-              .map((b) => `<tr><td><strong>${b.metric}</strong></td><td class="mono">${b.historical}</td><td class="mono" style="color:var(--emerald)">${b.reconstructed}</td></tr>`)
+              .map((b) => `<tr><td><strong>${pick(b, "metric", "metric_en", b.metric)}</strong></td><td class="mono">${b.historical}</td><td class="mono" style="color:var(--emerald)">${b.reconstructed}</td></tr>`)
               .join("")}
           </tbody>
         </table>
@@ -1807,12 +1792,12 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">有限推力轨道机动序列明细 (${m.maneuvers.length} 次)</div>
+      <div class="card-title">${t("card_maneuvers", { n: m.maneuvers.length })}</div>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>#</th><th>机动名称</th><th>发动机</th><th>点火 UTC</th><th>时长 (s)</th><th>Δv (m/s)</th><th>重力损失 (m/s)</th><th>消耗推进剂 (kg)</th>
+              <th>#</th><th>${t("th_mv_name")}</th><th>${t("th_mv_engine")}</th><th>${t("th_mv_utc")}</th><th>${t("th_mv_dur")}</th><th>${t("th_mv_dv")}</th><th>${t("th_mv_gloss")}</th><th>${t("th_mv_prop")}</th>
             </tr>
           </thead>
           <tbody>
@@ -1833,7 +1818,7 @@ function renderDossier() {
                 </tr>`
                     )
                     .join("")
-                : `<tr><td colspan="8" style="text-align:center;color:var(--text-2);">无独立机动记录（纯滑行/自由返回或运载直接入轨）</td></tr>`
+                : `<tr><td colspan="8" style="text-align:center;color:var(--text-2);">${t("mv_empty")}</td></tr>`
             }
           </tbody>
         </table>
@@ -1841,12 +1826,12 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">任务轨道分段工程统计 (${phases.length} 段)</div>
+      <div class="card-title">${t("card_phases", { n: phases.length })}</div>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>分段</th><th>起始 UTC</th><th>结束 UTC</th><th>时长 (h)</th><th>地心距范围 (km)</th><th>月心距范围 (km)</th><th>质量变化 (kg)</th>
+              <th>${t("th_ph_name")}</th><th>${t("th_ph_start")}</th><th>${t("th_ph_end")}</th><th>${t("th_ph_dur")}</th><th>${t("th_ph_rearth")}</th><th>${marsMode ? t("th_ph_rmars") : t("th_ph_rmoon")}</th><th>${t("th_ph_mass")}</th>
             </tr>
           </thead>
           <tbody>
@@ -1855,14 +1840,14 @@ function renderDossier() {
                 const fb = phaseStatsFallback.get(p.index !== undefined ? p.index : idx) || {};
                 const minE = p.min_r_earth_km ?? fb.min_r_earth_km;
                 const maxE = p.max_r_earth_km ?? fb.max_r_earth_km;
-                const minM = p.min_r_moon_km ?? fb.min_r_moon_km;
-                const maxM = p.max_r_moon_km ?? fb.max_r_moon_km;
+                const minM = marsMode ? (p.min_r_mars_km ?? p.min_r_moon_km ?? fb.min_r_moon_km) : (p.min_r_moon_km ?? fb.min_r_moon_km);
+                const maxM = marsMode ? (p.max_r_mars_km ?? p.max_r_moon_km ?? fb.max_r_moon_km) : (p.max_r_moon_km ?? fb.max_r_moon_km);
                 const m0 = p.mass_start_kg ?? fb.mass_start_kg;
                 const m1 = p.mass_end_kg ?? fb.mass_end_kg;
                 const dur = typeof p.duration_h === "number" ? p.duration_h.toFixed(2) : "—";
                 return `
               <tr>
-                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${p.color}"></span><strong>${p.name_cn}</strong></td>
+                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${p.color}"></span><strong>${pick(p, "name_cn", "name_en")}</strong></td>
                 <td class="mono">${(p.start_utc || "").slice(0, 19)}Z</td>
                 <td class="mono">${(p.end_utc || "").slice(0, 19)}Z</td>
                 <td class="mono">${dur}</td>
@@ -1878,7 +1863,7 @@ function renderDossier() {
     </div>
 
     <div class="card">
-      <div class="card-title">权威文献与工程数据源</div>
+      <div class="card-title">${t("card_refs")}</div>
       <ul class="ref-list">
         ${m.references.map((r) => `<li>📄 <a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></li>`).join("")}
       </ul>
@@ -1969,17 +1954,19 @@ function renderDossierLoading(catItem) {
   const viewDossierEl = document.getElementById("view-dossier");
   if (viewDossierEl) viewDossierEl.scrollTop = 0;
   if (!el) return;
-  const titleCn = catItem ? catItem.name_cn : "正在加载任务";
-  const titleEn = catItem ? catItem.name_en : "";
-  const sub = catItem ? `${catItem.agency} · ${catItem.year} · ${catItem.orbit_type_cn}` : "正在读取高精度 HPOP 轨道数据包...";
+  const isEn = getLang() === "en";
+  const titlePrimary = catItem ? (isEn ? catItem.name_en : catItem.name_cn) : t("loading_mission");
+  const titleSecondary = catItem ? (isEn ? catItem.name_cn : catItem.name_en) : "";
+  const orbitSub = catItem ? pick(catItem, "orbit_type_cn", "orbit_type_en") : "";
+  const sub = catItem ? `${catItem.agency} · ${catItem.year}${orbitSub ? " · " + orbitSub : ""}` : t("loading_sub");
   el.innerHTML = `
     <div class="dossier-hero dossier-loading-card">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${titleCn}<span class="hero-en">${titleEn}</span></h1>
+          <h1 class="hero-title">${titlePrimary}<span class="hero-en">${titleSecondary}</span></h1>
           <div class="hero-meta-row"><span>${sub}</span></div>
         </div>
-        <span class="badge badge-cyan">正在加载轨道数据包...</span>
+        <span class="badge badge-cyan">${t("loading_badge")}</span>
       </div>
     </div>
   `;
@@ -1992,11 +1979,11 @@ function renderDossierError(missionId, err) {
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">任务数据加载失败<span class="hero-en">${missionId}</span></h1>
+          <h1 class="hero-title">${t("err_title")}<span class="hero-en">${missionId}</span></h1>
         </div>
-        <button id="btn-retry-mission" class="link-btn">重试加载</button>
+        <button id="btn-retry-mission" class="link-btn">${t("err_retry")}</button>
       </div>
-      <p class="hero-desc">无法加载或解析 <code>./data/missions/${missionId}.json</code>：${String(err && err.message ? err.message : err)}</p>
+      <p class="hero-desc">${t("err_desc")} <code>./data/missions/${missionId}.json</code>: ${String(err && err.message ? err.message : err)}</p>
     </div>
   `;
   document.getElementById("btn-retry-mission")?.addEventListener("click", () => selectMission(missionId));
@@ -2033,7 +2020,7 @@ async function selectMission(missionId) {
 
   const catItem = state.catalog.find((m) => m.mission_id === missionId);
   if (catItem) {
-    document.getElementById("hdr-mission-badge").textContent = `${catItem.name_cn} · ${catItem.year}`;
+    document.getElementById("hdr-mission-badge").textContent = `${pick(catItem, "name_cn", "name_en")} · ${catItem.year}`;
   }
 
   let data = state.missionCache.get(missionId);
@@ -2101,9 +2088,7 @@ async function selectMission(missionId) {
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.frame === state.frame);
   });
-  document.getElementById("hdr-mission-badge").textContent = `${data.name_cn} · ${data.year}`;
-  document.getElementById("hud-mission-name").textContent = `${data.name_cn} (${data.name_en})`;
-  document.getElementById("hud-mission-sub").textContent = data.orbit_type_cn;
+  updateMissionHeaderUI(data);
   document.getElementById("pb-start").textContent = data.trajectory.utc[0].slice(0, 10);
   document.getElementById("pb-end").textContent = data.trajectory.utc[data.trajectory.utc.length - 1].slice(0, 10);
 
@@ -2185,7 +2170,7 @@ document.querySelectorAll("[data-cam]").forEach((btn) => {
 document.getElementById("btn-scale").addEventListener("click", (e) => {
   state.visualScale = !state.visualScale;
   e.target.classList.toggle("toggle-on", !state.visualScale);
-  e.target.textContent = state.visualScale ? "全景放大" : "1:1 真实尺度";
+  e.target.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   updateBodyScales();
 });
 
@@ -2287,8 +2272,48 @@ function animate(now) {
   }
 }
 
+function updateMissionHeaderUI(data) {
+  if (!data) return;
+  const isEn = getLang() === "en";
+  document.getElementById("hdr-mission-badge").textContent = `${isEn ? data.name_en : data.name_cn} · ${data.year}`;
+  document.getElementById("hud-mission-name").textContent = isEn
+    ? `${data.name_en} (${data.name_cn})`
+    : `${data.name_cn} (${data.name_en})`;
+  document.getElementById("hud-mission-sub").textContent = pick(data, "orbit_type_cn", "orbit_type_en");
+}
+
+function refreshLanguageUI() {
+  applyStaticI18n();
+  const scaleBtn = document.getElementById("btn-scale");
+  if (scaleBtn) scaleBtn.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
+  renderMissionList();
+  if (state.missionData) {
+    updateMissionHeaderUI(state.missionData);
+    renderBranchSwitcher();
+    renderPhaseLegend();
+    renderTimelineMarkers();
+    updateAtProgress();
+    if (state.activeView === "dossier") {
+      renderDossier();
+    }
+  }
+}
+
+document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.lang;
+    if (next && next !== getLang()) {
+      setLang(next);
+      refreshLanguageUI();
+    }
+  });
+});
+
 // ==================== BOOTSTRAP ====================
 async function init() {
+  applyStaticI18n();
+  const scaleBtn = document.getElementById("btn-scale");
+  if (scaleBtn) scaleBtn.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   onResize();
   const resp = await fetch("./data/catalog.json");
   const payload = await resp.json();
@@ -2304,5 +2329,5 @@ async function init() {
 
 init().catch((err) => {
   console.error("Failed to initialize ASTRAEA (星轨志) 3D WebUI:", err);
-  document.getElementById("hdr-mission-badge").textContent = "数据加载失败，请先运行 webui/build_data.py";
+  document.getElementById("hdr-mission-badge").textContent = t("init_err_badge");
 });

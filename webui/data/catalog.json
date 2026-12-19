@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 39,
+  "mission_count": 43,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -598,6 +598,70 @@
       "tof_days": 312.272,
       "total_dv_ms": 1136.9,
       "phase_count": 8,
+      "converged": true
+    },
+    {
+      "mission_id": "MRO",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "火星勘测轨道器 (MRO)",
+      "name_en": "Mars Reconnaissance Orbiter (MRO)",
+      "agency": "NASA",
+      "year": 2005,
+      "launch_utc": "2005-08-12T11:43:00Z",
+      "orbit_type_cn": "Type-I 地火转移 + 35.5h 捕获轨 + 445 次大气制动 + 255×320 km 太阳同步科学轨",
+      "tof_days": 217.741,
+      "total_dv_ms": 1013.2,
+      "phase_count": 11,
+      "converged": true
+    },
+    {
+      "mission_id": "MARS_ODYSSEY",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "2001 火星奥德赛号 (Mars Odyssey)",
+      "name_en": "2001 Mars Odyssey",
+      "agency": "NASA",
+      "year": 2001,
+      "launch_utc": "2001-04-07T15:02:22Z",
+      "orbit_type_cn": "地火转移 + LEROS-1B 18.6h 捕获 + 332 次大气制动 + 400 km 太阳同步科学轨",
+      "tof_days": 205.193,
+      "total_dv_ms": 1502.8,
+      "phase_count": 11,
+      "converged": true
+    },
+    {
+      "mission_id": "EXOMARS_TGO",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "火星痕量气体轨道器 (ExoMars TGO)",
+      "name_en": "ExoMars TGO & Schiaparelli",
+      "agency": "ESA / Roscosmos",
+      "year": 2016,
+      "launch_utc": "2016-03-14T09:31:42Z",
+      "orbit_type_cn": "大推力深空机动 (DSM-1) + Schiaparelli 分离 + ORM 抬轨 + 4-Sol 捕获 + 950 次大气制动",
+      "tof_days": 229.563,
+      "total_dv_ms": 2169.2,
+      "phase_count": 12,
+      "converged": true
+    },
+    {
+      "mission_id": "MARS_2020",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "毅力号与机智号 (Mars 2020)",
+      "name_en": "Mars 2020 Perseverance & Ingenuity",
+      "agency": "NASA",
+      "year": 2020,
+      "launch_utc": "2020-07-30T11:50:00Z",
+      "orbit_type_cn": "2020 窗口直接地火转移 + 巡航级分离 + 双曲线直接再入 EDL 杰泽罗陨石坑",
+      "tof_days": 203.385,
+      "total_dv_ms": 12.8,
+      "phase_count": 9,
       "converged": true
     }
   ]

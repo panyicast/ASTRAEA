@@ -72,3 +72,58 @@
 | 近火捕获制动 (440 N LAM MOI) (MOI Burn (440 N LAM)) | 2014-09-24T01:47Z (1,388.7 s, Δv=1,099 m/s) | 2014-09-24T01:58Z (1680.1 s, Δv=1102.7 m/s) | Δv +3.7 m/s |
 | 火星科学轨道 (Horizons -3) (Mars Science Orbit (72.7 h)) | 422×76,994 km, T=72.69 h, i_MCI=145.1° (i_Eq≈150°) | 299×76,984 km, T=72.69 h, i_MCI=145.1° | ΔT +0.00 h |
 
+## 火星勘测轨道器 (MRO) (`MRO`)
+
+- **Launch UTC**: `2005-08-12T11:43:00Z` | **MOI UTC**: `2006-03-10T21:29:27.565Z`
+- **Departure C3**: `16.321 km²/s²` | **Arrival v∞**: `2.8209 km/s`
+- **Total Δv**: `1013.18 m/s` | **Propellant Used**: `788.99 kg` | **Final Orbiter Mass**: `1391.01 kg` (Margin: `360.01 kg`)
+
+| Metric | Historical | Reconstructed | Delta |
+| --- | --- | --- | --- |
+| 发射湿重 / 干重 (Launch Wet / Dry Mass) | 2,180 kg / 1,031 kg (推进剂 1,149 kg) | 2180 kg / 1031 kg (余量 360.0 kg) | 0.0 kg |
+| 离地逃逸能量 C3 (Horizons -74) (Departure C3 (Horizons -74)) | 16.32 km²/s² (v∞=4.040 km/s) | 16.32 km²/s² (v∞=4.040 km/s) | -0.000 km²/s² |
+| 近火捕获制动 (MOI) (Mars Orbit Insertion (MOI)) | 2006-03-10T21:24Z (1,641 s, Δv=1,000.5 m/s) | 2006-03-10T21:29Z (1704.1 s, Δv=987.8 m/s) | Δv -12.7 m/s |
+| 初始捕获轨道 (Horizons -74) (Capture Orbit (Horizons -74)) | 414×44,932 km, T=35.48 h, i_MCI=130.4° | 272×45,056 km, T=35.48 h, i_MCI=124.7° | ΔT +0.00 h |
+| 大气制动等效减能 + 科学轨 (Aerobraking + Science Orbit) | 445 次气动制动 (~1,200 m/s) -> 255×320 km (1.87 h) | 气动 Δv=1219 m/s (0 kg 油) -> 257×458 km (1.94 h) | ΔT +0.07 h |
+
+## 2001 火星奥德赛号 (Mars Odyssey) (`MARS_ODYSSEY`)
+
+- **Launch UTC**: `2001-04-07T15:02:22Z` | **MOI UTC**: `2001-10-24T02:19:53.765Z`
+- **Departure C3**: `10.733 km²/s²` | **Arrival v∞**: `3.4706 km/s`
+- **Total Δv**: `1502.85 m/s` | **Propellant Used**: `284.43 kg` | **Final Orbiter Mass**: `445.27 kg` (Margin: `68.97 kg`)
+
+| Metric | Historical | Reconstructed | Delta |
+| --- | --- | --- | --- |
+| 发射湿重 / 干重 (Launch Wet / Dry Mass) | 729.7 kg / 376.3 kg (JPL Press Kit; NSSDCA 725 kg) | 729.7 kg / 376.3 kg (余量 69.0 kg) | 0.0 kg |
+| 离地逃逸能量 C3 (Horizons -53) (Departure C3 (Horizons -53)) | 10.73 km²/s² (v∞=3.276 km/s) | 10.73 km²/s² (v∞=3.276 km/s) | +0.000 km²/s² |
+| 近火捕获制动 (LEROS-1B MOI) (Mars Orbit Insertion (MOI)) | 2001-10-24T02:18Z (1,183 s, Δv=1,420 m/s) | 2001-10-24T02:19Z (1180.3 s, Δv=1428.7 m/s) | Δv +8.7 m/s |
+| 初始捕获轨道 (Horizons -53) (Capture Orbit (Horizons -53)) | 281×26,824 km, T=18.60 h, i_MCI=125.6° | 255×26,840 km, T=18.60 h, i_MCI=127.3° | ΔT +0.00 h |
+| 大气制动等效减能 + 科学轨 (Aerobraking + Science Orbit) | 332 次气动制动 (1,080 m/s) -> ~400×400 km (1.97 h) | 气动 Δv=1079 m/s (0 kg 油) -> 385×597 km (2.04 h) | ΔT +0.07 h |
+
+## 火星痕量气体轨道器与斯基亚帕雷利 (ExoMars TGO) (`EXOMARS_TGO`)
+
+- **Launch UTC**: `2016-03-14T09:31:42Z` | **MOI UTC**: `2016-10-19T14:15:12.035Z`
+- **Departure C3**: `13.782 km²/s²` | **Arrival v∞**: `3.4651 km/s`
+- **Total Δv**: `2169.22 m/s` | **Propellant Used**: `1909.62 kg` | **Final Orbiter Mass**: `1845.38 kg` (Margin: `575.08 kg`)
+
+| Metric | Historical | Reconstructed | Delta |
+| --- | --- | --- | --- |
+| 发射质量 (含 Schiaparelli EDM) (Launch Mass (incl. Schiaparelli)) | 4,332 kg (EDM 577 kg + TGO 干重 1,270.3 kg) | 4332 kg (分离 -577 kg, 余量 575.1 kg) | 0.0 kg |
+| 离地逃逸能量 C3 (Horizons -143) (Departure C3 (Horizons -143)) | 13.78 km²/s² (v∞=3.712 km/s) | 13.78 km²/s² (v∞=3.712 km/s) | +0.000 km²/s² |
+| 深空机动 DSM-1 (2016-07-28) (Deep Space Maneuver (DSM-1)) | Δv=334.4 m/s (~52 min, S400-15) | Δv=348.1 m/s (56.1 min) | Δv +13.7 m/s |
+| 近火捕获制动 (4-Sol MOI) (Mars Orbit Insertion (MOI)) | 2016-10-19 (142 min, Δv=1,559.2 m/s) | 2016-10-19T14:15Z (170.8 min, Δv=1712.5 m/s) | Δv +153.3 m/s |
+| 4-Sol 捕获轨 + 大气制动科学轨 (Capture + Aerobraking Science Orbit) | 319×98,395 km (102.2 h) -> >950 次气动制动 -> ~400 km (1.96 h) | 895×97,809 km (102.2 h) -> 气动 Δv=1428 m/s -> 291×896 km (2.13 h) | ΔT +0.17 h |
+
+## 毅力号与机智号 (Mars 2020 Perseverance) (`MARS_2020`)
+
+- **Launch UTC**: `2020-07-30T11:50:00Z` | **MOI UTC**: `2021-02-18T22:06:19.551Z`
+- **Departure C3**: `14.456 km²/s²` | **Arrival v∞**: `2.5509 km/s`
+- **Total Δv**: `12.75 m/s` | **Propellant Used**: `23.39 kg` | **Final Orbiter Mass**: `3497.61 kg` (Margin: `2472.61 kg`)
+
+| Metric | Historical | Reconstructed | Delta |
+| --- | --- | --- | --- |
+| 发射质量 / 进入体质量 / 火星车 (Launch / Entry / Rover Mass) | 4,060 kg / ~3,512 kg / 1,025 kg (Ingenuity 1.8 kg) | 4060 kg / 3497.6 kg (分离 -539 kg) | 0.0 kg |
+| 离地逃逸能量 C3 (Horizons -168) (Departure C3 (Horizons -168)) | 14.48 km²/s² (v∞=3.805 km/s) | 14.46 km²/s² (v∞=3.802 km/s) | -0.026 km²/s² |
+| 火星大气再入界面 (EI 128 km) (Mars Entry Interface (128 km)) | 2021-02-18T20:37Z (v_rel=5.33 km/s, FPA=-15.48°) | 2021-02-18T20:36Z (v_iner=5.55 km/s, FPA=-1.19°) | ΔFPA +14.29° |
+| 火星表面着陆 (EDL 杰泽罗陨石坑) (Jezero Crater Touchdown) | 2021-02-18T20:44Z (18.44°N, 77.45°E) | 2021-02-18T22:06Z (连续 7D 气动进入着陆) | Direct EDL |
+

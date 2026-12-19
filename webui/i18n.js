@@ -1,0 +1,478 @@
+// ASTRAEA (星轨志) — Bilingual i18n module (zh-CN / en-US)
+
+const STORAGE_KEY = "astraea_lang";
+
+function detectInitialLang() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get("lang") || "").toLowerCase();
+    if (q === "en" || q === "en-us") return "en";
+    if (q === "zh" || q === "zh-cn") return "zh";
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "zh") return saved;
+  } catch {
+    // Ignore storage/URL errors in restricted contexts
+  }
+  return "zh";
+}
+
+let currentLang = detectInitialLang();
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(lang) {
+  const next = lang === "en" ? "en" : "zh";
+  currentLang = next;
+  try {
+    localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Ignore storage errors
+  }
+  document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+  document.title = t("doc_title");
+  document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === next);
+  });
+  return next;
+}
+
+const DICT = {
+  zh: {
+    doc_title: "ASTRAEA · 星轨志 — 人类地外航天任务高精度 3D 轨道重构图谱",
+    brand_title: "ASTRAEA · 星轨志",
+    brand_sub: "人类地外航天任务高精度轨道重构图谱 (HPOP 3D Atlas)",
+    tab_3d: "3D 轨道视图",
+    tab_dossier: "任务详细数据页",
+    loading_short: "加载中...",
+    sidebar_title: "已重构任务库",
+    filter_all: "全部",
+    filter_china_lunar: "中国探月",
+    filter_apollo_lunar: "阿波罗",
+    filter_us_lunar: "美国探月",
+    filter_intl_lunar: "国际探月",
+    filter_artemis_cislunar: "深空 / NRHO",
+    filter_mars: "火星探测",
+    search_placeholder: "搜索任务名 / 年份 / 轨道...",
+
+    hud_frame: "轨道参考系",
+    frame_eme2000: "地心 EME2000",
+    frame_eme2000_title: "地心惯性系 EME2000/ICRF",
+    frame_lci: "月心 LCI",
+    frame_lci_title: "月心惯性系 LCI",
+    frame_synodic: "地月旋转系",
+    frame_synodic_title: "地月旋转会合系",
+    frame_se_synodic: "日地旋转系",
+    frame_se_synodic_title: "日地旋转会合系 (Sun-Earth L1/L2)",
+    frame_helio: "日心 ICRF",
+    frame_helio_title: "日心惯性系 ICRF (行星际转移)",
+    frame_mci: "火心 MCI",
+    frame_mci_title: "火心惯性系 MCI (环火轨道)",
+
+    hud_branch: "航天器分支",
+    hud_cam_scale: "视角聚焦与天体尺度",
+    cam_overview: "全景",
+    cam_sun: "太阳",
+    cam_earth: "地球",
+    cam_moon: "月球",
+    cam_mars: "火星",
+    cam_sc: "追踪探测器",
+    scale_true: "1:1 真实尺度",
+    scale_visual: "全景放大",
+    btn_burns: "点火点",
+    btn_atmo: "行星大气层",
+    btn_atmo_title: "开关行星大气层（散射光晕与云层）",
+    btn_phase_panel: "分段列表",
+    btn_phase_panel_title: "一键切换显示或隐藏左下角任务分段轨道面板",
+
+    btn_open_dossier: "查看详实数据页 →",
+    telem_utc: "当前历元 (UTC)",
+    telem_phase: "任务阶段",
+    telem_rearth_lunar: "距地心 / 距地表",
+    telem_rmoon_lunar: "距月心 / 距月面",
+    telem_vel_lunar: "速度 (ECI / LCI)",
+    telem_rearth_mars: "距日心 / 距地心",
+    telem_rmoon_mars: "距火心 / 距火面",
+    telem_vel_mars: "速度 (HELIO / MCI)",
+    telem_mass: "瞬时质量",
+
+    phase_panel_title: "任务分段轨道（点击跳转 / 勾选显隐）",
+    phase_show_all: "全显",
+    phase_hide: "隐藏",
+    phase_hide_title: "隐藏任务分段轨道面板",
+    play_title: "播放 / 暂停",
+    speed_label: "倍速",
+    speed_title: "物理时间等速播放基准：1× = 1 天/秒",
+    speed_realtime: "实时 (1s/s)",
+    lightbox_aria: "航天器高清大图",
+    lightbox_close: "关闭 (ESC)",
+
+    unit_phases: "段",
+    tt_engine: "发动机：",
+    tt_duration: "时长",
+    tt_prop: "耗油",
+    tl_phase_switch: "阶段切换：",
+    tl_sep_prefix: "分离:",
+    tl_sep_event: "分离事件：",
+
+    dossier_pass: "HPOP 收敛 PASS",
+    dossier_check: "HPOP CHECK",
+    dossier_back_3d: "← 返回 3D 轨道视图",
+    meta_agency: "机构：",
+    meta_lv: "运载火箭：",
+    meta_site: "发射场：",
+    meta_launch: "发射历元：",
+    sc_img_tag_default: "航天器构型",
+    sc_zoom_title: "点击放大查看航天器高清图",
+    sc_zoom_btn: "🔍 放大",
+
+    kpi_tof: "重构总飞行时长 (TOF)",
+    kpi_tof_sub: "{n} 个连续任务分段",
+    kpi_dv: "总速度增量 (Total Δv)",
+    kpi_dv_sub: "航天器 Δv {v} m/s",
+    kpi_prop: "推进剂总消耗",
+    kpi_prop_sub: "7D 变质量有限推力积分",
+    kpi_min_alt_mars: "最小近火面高度",
+    kpi_min_alt_lunar: "最小近月面高度",
+    kpi_min_lunar_fallback: "最小距月面 {v} km",
+    kpi_mars_sci_fallback: "火星科学使命轨",
+
+    card_sc_params: "航天器工程参数与质量剖面",
+    kv_init_mass: "初始 / 发射入轨质量",
+    kv_dry_mass: "结构干重 / 再入舱质量",
+    kv_csm_lm_mass: "LOI 前组合体质量 (CSM+LM)",
+    kv_csm_tei_mass: "TEI / PC+2 前质量",
+    kv_main_prop: "主推进系统",
+    kv_thrust_isp: "主发动机推力 / 比冲",
+    kv_cr_cd: "光压反射系数 Cr / 阻力系数 Cd",
+    kv_cr_cd_note: "（工程典型值）",
+
+    card_hpop: "统一 HPOP 高精度动力学配置",
+    hpop_ephem: "精密星历源",
+    hpop_earth_g: "地球非球形引力",
+    hpop_mars_g: "火星非球形引力",
+    hpop_moon_g: "月球非球形引力",
+    hpop_third: "多体三体摄动",
+    hpop_nongrav: "非保守力与相对论",
+    hpop_integ: "数值积分与机动",
+
+    card_charts: "轨道飞行剖面曲线（真实 HPOP 仿真时序）",
+    chart_dist_mars: "火心距 / 日心距剖面",
+    chart_dist_lunar: "地心距 / 月心距剖面",
+    chart_vel_mars: "日心惯性速度 / 火心惯性速度",
+    chart_vel_lunar: "地心惯性速度 / 月心惯性速度",
+    chart_mass: "航天器变质量消耗曲线",
+
+    card_benchmarks: "历史真实飞行数据 vs HPOP 重构对照",
+    th_metric: "关键工程指标",
+    th_hist: "历史飞行参考值",
+    th_recon: "HPOP 重构结果",
+
+    card_maneuvers: "有限推力轨道机动序列明细 ({n} 次)",
+    th_mv_name: "机动名称",
+    th_mv_engine: "发动机",
+    th_mv_utc: "点火 UTC",
+    th_mv_dur: "时长 (s)",
+    th_mv_dv: "Δv (m/s)",
+    th_mv_gloss: "重力损失 (m/s)",
+    th_mv_prop: "消耗推进剂 (kg)",
+    mv_empty: "无独立机动记录（纯滑行/自由返回或运载直接入轨）",
+
+    card_phases: "任务轨道分段工程统计 ({n} 段)",
+    th_ph_name: "分段",
+    th_ph_start: "起始 UTC",
+    th_ph_end: "结束 UTC",
+    th_ph_dur: "时长 (h)",
+    th_ph_rearth: "地心距范围 (km)",
+    th_ph_rmoon: "月心距范围 (km)",
+    th_ph_rmars: "火心距范围 (km)",
+    th_ph_mass: "质量变化 (kg)",
+
+    card_refs: "权威文献与工程数据源",
+
+    loading_mission: "正在加载任务",
+    loading_sub: "正在读取高精度 HPOP 轨道数据包...",
+    loading_badge: "正在加载轨道数据包...",
+    err_title: "任务数据加载失败",
+    err_retry: "重试加载",
+    err_desc: "无法加载或解析",
+    init_err_badge: "数据加载失败，请先运行 webui/build_data.py",
+  },
+
+  en: {
+    doc_title: "ASTRAEA — Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas",
+    brand_title: "ASTRAEA",
+    brand_sub: "Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas",
+    tab_3d: "3D Orbit View",
+    tab_dossier: "Mission Dossier",
+    loading_short: "Loading...",
+    sidebar_title: "Mission Atlas",
+    filter_all: "All",
+    filter_china_lunar: "China Lunar",
+    filter_apollo_lunar: "Apollo",
+    filter_us_lunar: "US Lunar",
+    filter_intl_lunar: "Intl Lunar",
+    filter_artemis_cislunar: "Cislunar / NRHO",
+    filter_mars: "Mars",
+    search_placeholder: "Search mission / year / orbit...",
+
+    hud_frame: "Reference Frame",
+    frame_eme2000: "Earth EME2000",
+    frame_eme2000_title: "Geocentric Inertial Frame EME2000 / ICRF",
+    frame_lci: "Moon LCI",
+    frame_lci_title: "Lunar-Centered Inertial Frame (LCI)",
+    frame_synodic: "E-M Synodic",
+    frame_synodic_title: "Earth-Moon Rotating Synodic Frame",
+    frame_se_synodic: "S-E Synodic",
+    frame_se_synodic_title: "Sun-Earth Rotating Synodic Frame (L1/L2)",
+    frame_helio: "Helio ICRF",
+    frame_helio_title: "Heliocentric Inertial Frame ICRF (Interplanetary)",
+    frame_mci: "Mars MCI",
+    frame_mci_title: "Mars-Centered Inertial Frame (MCI)",
+
+    hud_branch: "Spacecraft Branch",
+    hud_cam_scale: "Camera Focus & Body Scale",
+    cam_overview: "Overview",
+    cam_sun: "Sun",
+    cam_earth: "Earth",
+    cam_moon: "Moon",
+    cam_mars: "Mars",
+    cam_sc: "Track SC",
+    scale_true: "1:1 True Scale",
+    scale_visual: "Visual Scale",
+    btn_burns: "Burns",
+    btn_atmo: "Atmosphere",
+    btn_atmo_title: "Toggle planetary atmosphere (Rayleigh halo & clouds)",
+    btn_phase_panel: "Phases",
+    btn_phase_panel_title: "Toggle bottom-left mission phase legend panel",
+
+    btn_open_dossier: "Open Dossier →",
+    telem_utc: "Epoch (UTC)",
+    telem_phase: "Mission Phase",
+    telem_rearth_lunar: "Earth Dist / Alt",
+    telem_rmoon_lunar: "Moon Dist / Alt",
+    telem_vel_lunar: "Velocity (ECI / LCI)",
+    telem_rearth_mars: "Sun / Earth Dist",
+    telem_rmoon_mars: "Mars Dist / Alt",
+    telem_vel_mars: "Velocity (HELIO / MCI)",
+    telem_mass: "Instant Mass",
+
+    phase_panel_title: "Mission Phases (Click to Jump / Toggle)",
+    phase_show_all: "Show All",
+    phase_hide: "Hide",
+    phase_hide_title: "Hide mission phase legend panel",
+    play_title: "Play / Pause",
+    speed_label: "Speed",
+    speed_title: "Physical time rate: 1× = 1 mission day / second",
+    speed_realtime: "Real-time (1s/s)",
+    lightbox_aria: "Spacecraft High-Res Image",
+    lightbox_close: "Close (ESC)",
+
+    unit_phases: "phases",
+    tt_engine: "Engine: ",
+    tt_duration: "Duration",
+    tt_prop: "Propellant",
+    tl_phase_switch: "Phase: ",
+    tl_sep_prefix: "Sep:",
+    tl_sep_event: "Separation: ",
+
+    dossier_pass: "HPOP CONVERGED PASS",
+    dossier_check: "HPOP CHECK",
+    dossier_back_3d: "← Back to 3D Orbit View",
+    meta_agency: "Agency: ",
+    meta_lv: "Launch Vehicle: ",
+    meta_site: "Launch Site: ",
+    meta_launch: "Launch Epoch: ",
+    sc_img_tag_default: "Spacecraft",
+    sc_zoom_title: "Click to view full-resolution spacecraft image",
+    sc_zoom_btn: "🔍 Zoom",
+
+    kpi_tof: "Reconstructed Flight Time (TOF)",
+    kpi_tof_sub: "{n} continuous mission phases",
+    kpi_dv: "Total Delta-v (Total Δv)",
+    kpi_dv_sub: "Spacecraft Δv {v} m/s",
+    kpi_prop: "Total Propellant Consumed",
+    kpi_prop_sub: "7D variable-mass finite-burn integration",
+    kpi_min_alt_mars: "Min Mars Surface Altitude",
+    kpi_min_alt_lunar: "Min Lunar Surface Altitude",
+    kpi_min_lunar_fallback: "Min lunar alt {v} km",
+    kpi_mars_sci_fallback: "Mars Science Orbit",
+
+    card_sc_params: "Spacecraft Parameters & Mass Profile",
+    kv_init_mass: "Initial / Injection Wet Mass",
+    kv_dry_mass: "Dry / Re-entry Capsule Mass",
+    kv_csm_lm_mass: "Pre-LOI Stack Mass (CSM+LM)",
+    kv_csm_tei_mass: "Pre-TEI / PC+2 Mass",
+    kv_main_prop: "Main Propulsion System",
+    kv_thrust_isp: "Main Thrust / Specific Impulse",
+    kv_cr_cd: "SRP Cr / Drag Cd",
+    kv_cr_cd_note: " (typical engineering estimate)",
+
+    card_hpop: "Unified HPOP High-Precision Dynamics",
+    hpop_ephem: "Precision Ephemeris",
+    hpop_earth_g: "Earth Gravity Field",
+    hpop_mars_g: "Mars Gravity Field",
+    hpop_moon_g: "Lunar Gravity Field",
+    hpop_third: "Third-Body Perturbations",
+    hpop_nongrav: "Non-Gravitational & Relativity",
+    hpop_integ: "Integrator & Finite Burns",
+
+    card_charts: "Flight Profile Telemetry (True HPOP Time-Series)",
+    chart_dist_mars: "Mars / Heliocentric Distance Profile",
+    chart_dist_lunar: "Earth / Lunar Distance Profile",
+    chart_vel_mars: "Heliocentric / Mars-Centered Inertial Velocity",
+    chart_vel_lunar: "Earth-Centered / Lunar-Centered Inertial Velocity",
+    chart_mass: "Spacecraft Variable-Mass Depletion Curve",
+
+    card_benchmarks: "Flight Ephemeris / Historical Benchmark vs HPOP",
+    th_metric: "Engineering Metric",
+    th_hist: "Flight / Historical Reference",
+    th_recon: "HPOP Reconstructed",
+
+    card_maneuvers: "Finite-Burn Maneuver Sequence ({n})",
+    th_mv_name: "Maneuver",
+    th_mv_engine: "Engine",
+    th_mv_utc: "Ignition UTC",
+    th_mv_dur: "Duration (s)",
+    th_mv_dv: "Δv (m/s)",
+    th_mv_gloss: "Gravity Loss (m/s)",
+    th_mv_prop: "Propellant (kg)",
+    mv_empty: "No independent spacecraft burns (ballistic / free-return or direct launch injection)",
+
+    card_phases: "Mission Phase Engineering Statistics ({n})",
+    th_ph_name: "Phase",
+    th_ph_start: "Start UTC",
+    th_ph_end: "End UTC",
+    th_ph_dur: "Duration (h)",
+    th_ph_rearth: "Earth Dist Range (km)",
+    th_ph_rmoon: "Moon Dist Range (km)",
+    th_ph_rmars: "Mars Dist Range (km)",
+    th_ph_mass: "Mass Change (kg)",
+
+    card_refs: "Authoritative References & Data Sources",
+
+    loading_mission: "Loading Mission",
+    loading_sub: "Loading high-precision HPOP trajectory package...",
+    loading_badge: "Loading trajectory package...",
+    err_title: "Failed to Load Mission",
+    err_retry: "Retry",
+    err_desc: "Unable to load or parse",
+    init_err_badge: "Data load failed — run webui/build_data.py first",
+  },
+};
+
+export function t(key, vars = null) {
+  const table = DICT[currentLang] || DICT.zh;
+  let str = table[key] ?? DICT.zh[key] ?? key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return str;
+}
+
+export function pick(obj, cnKey, enKey, fallback = "") {
+  if (!obj) return fallback;
+  if (currentLang === "en") {
+    return obj[enKey] || obj[cnKey] || fallback;
+  }
+  return obj[cnKey] || obj[enKey] || fallback;
+}
+
+export function branchDisplayName(mission, branch) {
+  const bid = branch?.branch_id || "primary";
+  const isEn = currentLang === "en";
+  if (bid === "primary") {
+    if (isEn) {
+      if (branch?.name_en && branch.name_en !== "primary") return branch.name_en;
+      return mission?.category === "apollo_lunar" ? "Command & Service Module (CSM)" : "Primary Spacecraft";
+    }
+    if (branch?.name_cn && branch.name_cn !== "primary") return branch.name_cn;
+    return mission?.category === "apollo_lunar" ? "指令服务舱 (CSM)" : "主航天器";
+  }
+  const mapZh = {
+    lm_ops: "登月舱 (LM)",
+    pfs1: "子卫星 PFS-1",
+    pfs2: "子卫星 PFS-2",
+    icube_q: "ICUBE-Q 立方星",
+    lander_ascender: "着陆器+上升器",
+    dro_b_resonant: "DRO-B 共振星",
+    service_module_ext: "服务舱拓展",
+    lander_zhurong: "着陆巡视器 / 祝融号",
+  };
+  const mapEn = {
+    lm_ops: "Lunar Module (LM)",
+    pfs1: "Subsatellite PFS-1",
+    pfs2: "Subsatellite PFS-2",
+    icube_q: "ICUBE-Q CubeSat",
+    lander_ascender: "Lander + Ascender",
+    dro_b_resonant: "DRO-B Resonant",
+    service_module_ext: "Service Module Ext.",
+    lander_zhurong: "Zhurong Lander / Rover",
+  };
+  const map = isEn ? mapEn : mapZh;
+  if (map[bid]) return map[bid];
+  return isEn ? (branch?.name_en || branch?.name_cn || bid) : (branch?.name_cn || branch?.name_en || bid);
+}
+
+export function branchShortTag(mission, branch) {
+  const bid = branch?.branch_id || "primary";
+  const isEn = currentLang === "en";
+  if (bid === "primary") {
+    if (mission?.category === "apollo_lunar") return "CSM";
+    if (mission?.mission_id === "08_DRO_AB") return "DRO-A";
+    if (mission?.mission_id === "04_CE5T1") return isEn ? "Returner" : "返回器";
+    if (mission?.mission_id === "10_CE6") return isEn ? "Orb+Ret" : "轨返组合体";
+    if (mission?.mission_id === "TIANWEN_1") return isEn ? "Orbiter" : "环绕器";
+    return isEn ? "Primary" : "主星";
+  }
+  const mapZh = {
+    lm_ops: "LM",
+    pfs1: "PFS-1",
+    pfs2: "PFS-2",
+    icube_q: "ICUBE-Q",
+    lander_ascender: "着陆上升器",
+    dro_b_resonant: "DRO-B",
+    service_module_ext: "服务舱",
+    lander_zhurong: "祝融号",
+  };
+  const mapEn = {
+    lm_ops: "LM",
+    pfs1: "PFS-1",
+    pfs2: "PFS-2",
+    icube_q: "ICUBE-Q",
+    lander_ascender: "Lander+Asc",
+    dro_b_resonant: "DRO-B",
+    service_module_ext: "SM Ext",
+    lander_zhurong: "Zhurong",
+  };
+  return (isEn ? mapEn : mapZh)[bid] || bid.toUpperCase();
+}
+
+export function applyStaticI18n() {
+  document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+  document.title = t("doc_title");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.dataset.i18nTitle;
+    if (key) el.title = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (key) el.placeholder = t(key);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.dataset.i18nAria;
+    if (key) el.setAttribute("aria-label", t(key));
+  });
+
+  document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+  });
+}

@@ -30,6 +30,7 @@ import pathlib
 from typing import Any
 
 import numpy as np
+from scipy.integrate import solve_ivp
 
 from .constants import (
     G0_KM_S2,
@@ -1860,11 +1861,1219 @@ def run_mom_mission(
     )
 
 
+def _propagate_aerobraking_spiral(
+    prop_m: HPOPPropagator,
+    jd0: float,
+    r0: np.ndarray,
+    v0: np.ndarray,
+    mass_kg: float,
+    a_target_km: float,
+    hp_ref_km: float,
+    a_peak_kms2: float = 1.6e-4,
+    scale_height_km: float = 95.0,
+    max_days: float = 45.0,
+    dense_step_s: float = 300.0,
+    phase: str = "mars_aerobraking",
+) -> tuple[PropagationSegment, float]:
+    """Propagate a continuous, zero-propellant aerodynamic-drag aerobraking spiral.
+
+    Real Mars aerobraking spans 332–950 drag passes over 2.5–11 months. This helper
+    models a time-condensed, periapsis-concentrated exponential drag profile inside
+    DOP853 so that:
+      - Trajectory (r, v) remains C1-continuous with zero position/velocity jumps;
+      - Spacecraft mass remains strictly constant (dm/dt = 0, zero propellant used);
+      - Cumulative aerodynamic drag delta-v matches the real energy reduction into
+        the post-aerobraking low Mars orbit.
+    """
+    fm = prop_m.fm
+    max_dt_s = max_days * SECONDS_PER_DAY
+    y0 = np.concatenate([r0, v0, [0.0]])
+
+    def rhs(t_s: float, y: np.ndarray) -> np.ndarray:
+        jd = jd0 + t_s / SECONDS_PER_DAY
+        r = y[:3]
+        v = y[3:6]
+        a_tot = fm.acceleration(jd, r, v, mass_kg)
+        r_mag = float(np.linalg.norm(r))
+        v_mag = float(np.linalg.norm(v))
+        alt = r_mag - R_MARS
+        drag_mag = 0.0
+        if alt < hp_ref_km + 900.0 and v_mag > 1e-6:
+            arg = max(-1.5, (alt - hp_ref_km) / scale_height_km)
+            drag_mag = a_peak_kms2 * math.exp(-arg)
+            a_tot = a_tot - drag_mag * (v / v_mag)
+        return np.array([v[0], v[1], v[2], a_tot[0], a_tot[1], a_tot[2], drag_mag], dtype=float)
+
+    def a_reached(t_s: float, y: np.ndarray) -> float:
+        r_mag = float(np.linalg.norm(y[:3]))
+        v2 = float(np.dot(y[3:6], y[3:6]))
+        inv_a = 2.0 / r_mag - v2 / GM_MARS
+        if inv_a <= 1e-12:
+            return 1.0
+        return (1.0 / inv_a) - a_target_km
+
+    a_reached.terminal = True
+    a_reached.direction = -1.0
+
+    def min_alt_guard(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - (R_MARS + 115.0))
+
+    min_alt_guard.terminal = True
+    min_alt_guard.direction = -1.0
+
+    sol = solve_ivp(
+        rhs, (0.0, max_dt_s), y0, method="DOP853",
+        rtol=1e-9, atol=1e-9, dense_output=True,
+        events=[a_reached, min_alt_guard],
+    )
+    t_end = float(sol.t[-1])
+    n_pts = max(2, int(math.ceil(t_end / dense_step_s)) + 1)
+    t_grid = np.linspace(0.0, t_end, n_pts)
+    y_grid = sol.sol(t_grid)
+    jds = jd0 + t_grid / SECONDS_PER_DAY
+    rs = y_grid[:3, :].T.copy()
+    vs = y_grid[3:6, :].T.copy()
+    ms = np.full(len(jds), mass_kg, dtype=float)
+    dv_drag_ms = float(y_grid[6, -1]) * 1000.0
+    return PropagationSegment(phase=phase, jd_tdb=jds, r_km=rs, v_kms=vs, mass_kg=ms), dv_drag_ms
+
+
+def run_mro_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+    mars_grav: SphericalHarmonicsGravity,
+) -> MarsMissionResult:
+    """Reconstruct NASA Mars Reconnaissance Orbiter (MRO, 2005-2006) from Atlas V 401
+    Earth departure through TCM-1/2, 6x MR-107N MOI into 35.5-h capture orbit,
+    zero-propellant aerobraking spiral (445 real passes condensed), and 255x320 km
+    sun-synchronous primary science orbit.
+
+    Authoritative References:
+      - You, T.-H. et al. (2007), Mars Reconnaissance Orbiter Interplanetary Cruise Navigation, ISSFD 2007
+      - Taylor, J. et al. (2014), Ch. 6: Mars Reconnaissance Orbiter, JPL DESCANSO Series 13
+      - Bayer, T. et al. (2006), MRO Mission Operations, AIAA 2006-5956
+      - NASA/JPL Horizons SPK Ephemeris (-74, MRO)
+    """
+    # Launch wet = 2180 kg (1031 kg dry + 1149 kg usable hydrazine)
+    # Main: 6 x MR-107N (1020 N, Isp = 230 s eng. est.); TCM: 6 x MR-106E (132 N, Isp = 228 s est.)
+    # Area = 20.0 m^2, Cr = 1.30, Cd = 2.20 (engineering estimates)
+    sc = SpacecraftConfig(
+        mass_kg=2180.0,
+        dry_mass_kg=1031.0,
+        area_m2=20.0,
+        cr=1.30,
+        cd=2.20,
+        isp_s=230.0,
+        main_thrust_n=1020.0,
+        tcm_thrust_n=132.0,
+        tcm_isp_s=228.0,
+        engine_name="6× MR-107N Hydrazine Main Thrusters (1020 N)",
+    )
+    prop_e, prop_s, prop_m = _make_mars_propagators(ephem, earth_grav, moon_grav, mars_grav, sc)
+
+    utc_launch = "2005-08-12T11:43:00Z"
+    utc_sep = "2005-08-12T12:40:52Z"
+    utc_tcm1 = "2005-08-27T12:00:00Z"
+    utc_tcm2 = "2005-11-18T22:00:00Z"
+    utc_moi_nom = "2006-03-10T21:29:25Z"
+
+    jd_sep = utc_to_jd_tdb(utc_sep)
+    jd_tcm1 = utc_to_jd_tdb(utc_tcm1)
+    jd_tcm2 = utc_to_jd_tdb(utc_tcm2)
+    jd_moi_nom = utc_to_jd_tdb(utc_moi_nom)
+
+    segments: list[tuple[PropagationSegment, str]] = []
+    maneuvers: list[ManeuverRecord] = []
+
+    # PHASE 1: Earth Hyperbolic Departure (JPL Horizons -74 outgoing asymptote)
+    v_inf_dep = np.array([2.731576, 1.507800, 2.566326], dtype=float)
+    c3_km2_s2 = float(np.dot(v_inf_dep, v_inf_dep))
+    r_dep_eci, v_dep_eci = build_earth_hyperbolic_departure_state(v_inf_dep, hp_km=200.0, inc_deg=40.7)
+    m_cur = sc.mass_kg
+
+    seg_edep = prop_e.propagate(
+        jd_sep, r_dep_eci, v_dep_eci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="earth_departure", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    segments.append((seg_edep, "earth"))
+
+    jd_cur = seg_edep.final_jd
+    re_ho, ve_ho = ephem.earth_heliocentric_state(jd_cur)
+    r_h = seg_edep.final_r + re_ho
+    v_h = seg_edep.final_v + ve_ho
+
+    # PHASE 2: Cruise to TCM-1 (2005-08-27, targeting Mars hp=420 km, i_MCI=130.4 deg)
+    seg_to_tcm1 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm1 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_pre_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MRO] Solving TCM-1 targeting...", flush=True)
+    dv_tcm1_vec, _ = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v, jd_moi_nom,
+        target_hp_km=420.0, target_inc_deg=130.4, mass_kg=m_cur,
+    )
+    seg_tcm1, rec_tcm1, trimmed_to_tcm1 = prop_s.execute_targeted_finite_burn(
+        "TCM-1 (Early Cruise Correction)", jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v,
+        m_cur, dv_tcm1_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, "6× MR-106E TCM Thrusters (132 N)",
+        prev_segment=seg_to_tcm1, phase="finite_burn_tcm1",
+    )
+    print(f"  [MRO] TCM-1 done: dv={rec_tcm1.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm1, "sun"))
+    segments.append((seg_tcm1, "sun"))
+    maneuvers.append(rec_tcm1)
+    jd_cur, r_h, v_h, m_cur = seg_tcm1.final_jd, seg_tcm1.final_r, seg_tcm1.final_v, seg_tcm1.final_mass
+
+    # PHASE 3: Cruise to TCM-2 (2005-11-18)
+    seg_to_tcm2 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm2 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_post_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MRO] Solving TCM-2 polish...", flush=True)
+    dv_tcm2_vec, jd_moi_exact = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm2, seg_to_tcm2.final_r, seg_to_tcm2.final_v, jd_moi_nom,
+        target_hp_km=420.0, target_inc_deg=130.4, mass_kg=m_cur,
+    )
+    seg_tcm2, rec_tcm2, trimmed_to_tcm2 = prop_s.execute_targeted_finite_burn(
+        "TCM-2 (Mid-Cruise Trim)", jd_tcm2, seg_to_tcm2.final_r, seg_to_tcm2.final_v,
+        m_cur, dv_tcm2_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, "6× MR-106E TCM Thrusters (132 N)",
+        prev_segment=seg_to_tcm2, phase="finite_burn_tcm4",
+    )
+    print(f"  [MRO] TCM-2 done: dv={rec_tcm2.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm2, "sun"))
+    segments.append((seg_tcm2, "sun"))
+    maneuvers.append(rec_tcm2)
+    jd_cur, r_h, v_h, m_cur = seg_tcm2.final_jd, seg_tcm2.final_r, seg_tcm2.final_v, seg_tcm2.final_mass
+
+    # PHASE 4: Mars Approach -> MCI Handoff (2.5 d prior) -> MOI (35.48-h capture orbit)
+    jd_mci_handoff = jd_moi_exact - 2.5
+    seg_app_sun = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_mci_handoff - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    segments.append((seg_app_sun, "sun"))
+
+    jd_cur = seg_app_sun.final_jd
+    rm_ho, vm_ho = ephem.mars_heliocentric_state(jd_cur)
+    r_mci = seg_app_sun.final_r - rm_ho
+    v_mci = seg_app_sun.final_v - vm_ho
+    v_inf_arr_kms = math.sqrt(max(0.0, float(np.dot(v_mci, v_mci)) - 2.0 * GM_MARS / float(np.linalg.norm(r_mci))))
+
+    seg_app_mci = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="peri",
+        max_dt_s=4.0 * SECONDS_PER_DAY, min_wait_s=3600.0,
+        phase="mars_approach", dense_step_s=600.0,
+    )
+    jd_moi_p, r_moi_p, v_moi_p = seg_app_mci.final_jd, seg_app_mci.final_r, seg_app_mci.final_v
+    moi_hp_km = float(np.linalg.norm(r_moi_p)) - R_MARS
+    moi_coe_pre = rv_to_coe(r_moi_p, v_moi_p, GM_MARS)
+
+    a_capture = (GM_MARS * ((35.48 * 3600.0) / (2.0 * math.pi)) ** 2) ** (1.0 / 3.0)
+    seg_moi, rec_moi, trimmed_app = prop_m.execute_centered_mars_brake(
+        "MOI (6× MR-107N Mars Orbit Insertion)", jd_moi_p, r_moi_p, v_moi_p, m_cur,
+        a_target_km=a_capture, thrust_n=sc.main_thrust_n, isp_s=sc.isp_s,
+        engine_name=sc.engine_name, prev_segment=seg_app_mci, phase="finite_burn_moi",
+    )
+    segments.append((trimmed_app, "mars"))
+    segments.append((seg_moi, "mars"))
+    maneuvers.append(rec_moi)
+    jd_cur, r_mci, v_mci, m_cur = seg_moi.final_jd, seg_moi.final_r, seg_moi.final_v, seg_moi.final_mass
+    coe_capture = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 5: Capture Orbit Coast (1 rev) -> Zero-Propellant Aerobraking Spiral (445 passes condensed)
+    seg_cap_rev = prop_m.propagate(
+        jd_cur, r_mci, v_mci, coe_capture["period_s"], mass_kg=m_cur,
+        phase="mars_capture_orbit", rtol=1e-10, atol=1e-10, dense_step_s=900.0,
+    )
+    segments.append((seg_cap_rev, "mars"))
+    jd_cur, r_mci, v_mci = seg_cap_rev.final_jd, seg_cap_rev.final_r, seg_cap_rev.final_v
+
+    a_ab_exit = R_MARS + 320.0
+    cap_hp_init = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    seg_ab, dv_ab_ms = _propagate_aerobraking_spiral(
+        prop_m, jd_cur, r_mci, v_mci, m_cur,
+        a_target_km=a_ab_exit, hp_ref_km=cap_hp_init,
+        a_peak_kms2=1.8e-4, scale_height_km=95.0, max_days=35.0,
+        dense_step_s=300.0, phase="mars_aerobraking",
+    )
+    segments.append((seg_ab, "mars"))
+    jd_cur, r_mci, v_mci = seg_ab.final_jd, seg_ab.final_r, seg_ab.final_v
+
+    # PHASE 6: Aerobraking Exit / Primary Science Orbit Trim (255 x 320 km, T = 1.87 h)
+    seg_to_apo = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="apo",
+        max_dt_s=1.0 * SECONDS_PER_DAY, min_wait_s=300.0,
+        phase="mars_aerobraking", dense_step_s=120.0,
+    )
+    r_apo_mag = float(np.linalg.norm(seg_to_apo.final_r))
+    v_apo_mag = float(np.linalg.norm(seg_to_apo.final_v))
+    a_science = 0.5 * (r_apo_mag + (R_MARS + 255.0))
+    v_abx_tgt = math.sqrt(max(1e-6, GM_MARS * (2.0 / r_apo_mag - 1.0 / a_science)))
+    dv_abx_vec = (v_abx_tgt - v_apo_mag) * (seg_to_apo.final_v / v_apo_mag)
+    seg_abx, rec_abx, trimmed_to_apo = prop_m.execute_targeted_finite_burn(
+        "ABX (Aerobraking Exit & Science Orbit Trim)", seg_to_apo.final_jd,
+        seg_to_apo.final_r, seg_to_apo.final_v, m_cur, dv_abx_vec, "INERTIAL",
+        sc.tcm_thrust_n, sc.tcm_isp_s, "6× MR-106E TCM Thrusters (132 N)",
+        prev_segment=seg_to_apo, phase="finite_burn_ab_exit",
+    )
+    segments.append((trimmed_to_apo, "mars"))
+    segments.append((seg_abx, "mars"))
+    maneuvers.append(rec_abx)
+    jd_cur, r_mci, v_mci, m_cur = seg_abx.final_jd, seg_abx.final_r, seg_abx.final_v, seg_abx.final_mass
+    coe_science = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 7: 2-Day Sun-Synchronous Primary Science Orbit (~25 revs, 255 x 320 km, 112 min)
+    seg_sci_ops = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_science_orbit", rtol=1e-10, atol=1e-10, dense_step_s=120.0,
+    )
+    segments.append((seg_sci_ops, "mars"))
+
+    total_dv_ms = sum(m.dv_mag_ms for m in maneuvers)
+    total_prop_kg = sum(m.propellant_used_kg for m in maneuvers)
+    final_mass_kg = seg_sci_ops.final_mass
+
+    cap_hp = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    cap_ha = coe_capture["a_km"] * (1.0 + coe_capture["e"]) - R_MARS
+    cap_T_hr = coe_capture["period_s"] / 3600.0
+    sci_hp = coe_science["a_km"] * (1.0 - coe_science["e"]) - R_MARS
+    sci_ha = coe_science["a_km"] * (1.0 + coe_science["e"]) - R_MARS
+    sci_T_hr = coe_science["period_s"] / 3600.0
+
+    summary = {
+        "mission_id": "MRO",
+        "domain": "mars",
+        "name_cn": "火星勘测轨道器 (MRO)",
+        "name_en": "Mars Reconnaissance Orbiter (MRO)",
+        "agency": "NASA / JPL / Lockheed Martin",
+        "cospar_id": "2005-029A",
+        "launch_year": 2005,
+        "launch_utc": utc_launch,
+        "separation_utc": utc_sep,
+        "arrival_utc": jd_tdb_to_utc_iso(jd_moi_p),
+        "converged": True,
+        "c3_km2_s2": round(c3_km2_s2, 3),
+        "v_inf_arrival_kms": round(v_inf_arr_kms, 4),
+        "moi_hp_km": round(moi_hp_km, 2),
+        "moi_inc_deg": round(moi_coe_pre["inc_deg"], 2),
+        "moi_burn_s": round(rec_moi.burn_duration_s, 1),
+        "moi_dv_ms": round(rec_moi.dv_mag_ms, 2),
+        "aerobraking": {
+            "modeled_drag_dv_ms": round(dv_ab_ms, 1),
+            "propellant_used_kg": 0.0,
+            "historical_passes": 445,
+            "note": "Condensed zero-propellant continuous periapsis drag equivalent representing 445 real aerobraking passes (2006-03-30 to 2006-08-30, ~1,200 m/s saved).",
+        },
+        "capture_orbit": {
+            "hp_km": round(cap_hp, 1),
+            "ha_km": round(cap_ha, 1),
+            "inc_deg": round(coe_capture["inc_deg"], 2),
+            "period_hr": round(cap_T_hr, 2),
+        },
+        "science_orbit": {
+            "hp_km": round(sci_hp, 1),
+            "ha_km": round(sci_ha, 1),
+            "inc_deg": round(coe_science["inc_deg"], 2),
+            "period_hr": round(sci_T_hr, 2),
+        },
+        "total_dv_ms": round(total_dv_ms, 2),
+        "total_propellant_kg": round(total_prop_kg, 2),
+        "launch_mass_kg": sc.mass_kg,
+        "orbiter_wet_mass_kg": sc.mass_kg,
+        "orbiter_dry_mass_kg": sc.dry_mass_kg,
+        "final_orbiter_mass_kg": round(final_mass_kg, 2),
+        "propellant_margin_kg": round(final_mass_kg - sc.dry_mass_kg, 2),
+        "maneuvers": [maneuver_to_dict(m) for m in maneuvers],
+        "benchmarks": [
+            {"metric_cn": "发射湿重 / 干重", "metric_en": "Launch Wet / Dry Mass", "historical": "2,180 kg / 1,031 kg (推进剂 1,149 kg)", "reconstructed": f"{sc.mass_kg:.0f} kg / {sc.dry_mass_kg:.0f} kg (余量 {final_mass_kg - sc.dry_mass_kg:.1f} kg)", "error": "0.0 kg"},
+            {"metric_cn": "离地逃逸能量 C3 (Horizons -74)", "metric_en": "Departure C3 (Horizons -74)", "historical": "16.32 km²/s² (v∞=4.040 km/s)", "reconstructed": f"{c3_km2_s2:.2f} km²/s² (v∞={math.sqrt(c3_km2_s2):.3f} km/s)", "error": f"{c3_km2_s2 - 16.321:+.3f} km²/s²"},
+            {"metric_cn": "近火捕获制动 (MOI)", "metric_en": "Mars Orbit Insertion (MOI)", "historical": "2006-03-10T21:24Z (1,641 s, Δv=1,000.5 m/s)", "reconstructed": f"{jd_tdb_to_utc_iso(jd_moi_p)[:16]}Z ({rec_moi.burn_duration_s:.1f} s, Δv={rec_moi.dv_mag_ms:.1f} m/s)", "error": f"Δv {rec_moi.dv_mag_ms - 1000.5:+.1f} m/s"},
+            {"metric_cn": "初始捕获轨道 (Horizons -74)", "metric_en": "Capture Orbit (Horizons -74)", "historical": "414×44,932 km, T=35.48 h, i_MCI=130.4°", "reconstructed": f"{cap_hp:.0f}×{cap_ha:,.0f} km, T={cap_T_hr:.2f} h, i_MCI={coe_capture['inc_deg']:.1f}°", "error": f"ΔT {cap_T_hr - 35.48:+.2f} h"},
+            {"metric_cn": "大气制动等效减能 + 科学轨", "metric_en": "Aerobraking + Science Orbit", "historical": "445 次气动制动 (~1,200 m/s) -> 255×320 km (1.87 h)", "reconstructed": f"气动 Δv={dv_ab_ms:.0f} m/s (0 kg 油) -> {sci_hp:.0f}×{sci_ha:.0f} km ({sci_T_hr:.2f} h)", "error": f"ΔT {sci_T_hr - 1.87:+.2f} h"},
+        ],
+        "references": [
+            {"title": "You, T.-H. et al. (2007). Mars Reconnaissance Orbiter Interplanetary Cruise Navigation. ISSFD 2007.", "url": "https://issfd.org/ISSFD_2007/3-4.pdf"},
+            {"title": "Taylor, J. et al. (2014). Ch. 6: Mars Reconnaissance Orbiter. JPL DESCANSO Series 13.", "url": "https://descanso.jpl.nasa.gov/monograph/series13/DeepCommo_Chapter6--141029.pdf"},
+            {"title": "Bayer, T. et al. (2006). Mars Reconnaissance Orbiter Mission Operations. AIAA 2006-5956.", "url": "https://arc.aiaa.org/doi/pdf/10.2514/6.2006-5956"},
+            {"title": "NASA/JPL Horizons System — MRO Spacecraft Ephemeris (NAIF ID -74)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+        ],
+    }
+
+    return MarsMissionResult(
+        mission_id="MRO",
+        name_cn="火星勘测轨道器 (MRO)",
+        name_en="Mars Reconnaissance Orbiter (MRO)",
+        launch_utc=utc_launch,
+        arrival_utc=jd_tdb_to_utc_iso(jd_moi_p),
+        converged=True,
+        sc_config=sc,
+        segments=segments,
+        maneuvers=maneuvers,
+        branches=[],
+        summary=summary,
+    )
+
+
+def run_mars_odyssey_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+    mars_grav: SphericalHarmonicsGravity,
+) -> MarsMissionResult:
+    """Reconstruct NASA 2001 Mars Odyssey (2001-2002) from Delta II 7925 Earth departure
+    through TCM-1/3, LEROS-1B 695 N MOI into 18.6-h capture orbit, zero-propellant
+    aerobraking spiral (332 real passes condensed), and ~400x400 km SSO science orbit.
+
+    Authoritative References:
+      - Smith, J. C. & Bell, J. L. (2005), 2001 Mars Odyssey Aerobraking, JSR 42(3)
+      - Mase, R. A. et al. (2005), Mars Odyssey Navigation Experience, JSR
+      - NASA/JPL (2001), 2001 Mars Odyssey Arrival Press Kit
+      - NASA/JPL Horizons SPK Ephemeris (-53, 2001 Mars Odyssey)
+    """
+    # JPL Arrival Press Kit: 729.7 kg launch wet (376.3 kg dry + 353.4 kg prop; NSSDCA notes 725 kg)
+    # Main: LEROS-1B bipropellant (695 N, Isp = 317 s); TCM: 4 x 22 N hydrazine (88 N, Isp = 220 s est.)
+    # Area = 12.0 m^2, Cr = 1.30, Cd = 2.20 (engineering estimates)
+    sc = SpacecraftConfig(
+        mass_kg=729.7,
+        dry_mass_kg=376.3,
+        area_m2=12.0,
+        cr=1.30,
+        cd=2.20,
+        isp_s=317.0,
+        main_thrust_n=695.0,
+        tcm_thrust_n=88.0,
+        tcm_isp_s=220.0,
+        engine_name="LEROS-1B Bipropellant Main Engine (695 N)",
+    )
+    prop_e, prop_s, prop_m = _make_mars_propagators(ephem, earth_grav, moon_grav, mars_grav, sc)
+
+    utc_launch = "2001-04-07T15:02:22Z"
+    utc_sep = "2001-04-07T15:35:00Z"
+    utc_tcm1 = "2001-05-23T12:00:00Z"
+    utc_tcm3 = "2001-09-16T12:00:00Z"
+    utc_moi_nom = "2001-10-24T02:18:00Z"
+
+    jd_sep = utc_to_jd_tdb(utc_sep)
+    jd_tcm1 = utc_to_jd_tdb(utc_tcm1)
+    jd_tcm3 = utc_to_jd_tdb(utc_tcm3)
+    jd_moi_nom = utc_to_jd_tdb(utc_moi_nom)
+
+    segments: list[tuple[PropagationSegment, str]] = []
+    maneuvers: list[ManeuverRecord] = []
+
+    # PHASE 1: Earth Hyperbolic Departure (JPL Horizons -53 outgoing asymptote)
+    v_inf_dep = np.array([-1.192577, -1.642729, -2.571452], dtype=float)
+    c3_km2_s2 = float(np.dot(v_inf_dep, v_inf_dep))
+    r_dep_eci, v_dep_eci = build_earth_hyperbolic_departure_state(v_inf_dep, hp_km=200.0, inc_deg=51.8)
+    m_cur = sc.mass_kg
+
+    seg_edep = prop_e.propagate(
+        jd_sep, r_dep_eci, v_dep_eci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="earth_departure", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    segments.append((seg_edep, "earth"))
+
+    jd_cur = seg_edep.final_jd
+    re_ho, ve_ho = ephem.earth_heliocentric_state(jd_cur)
+    r_h = seg_edep.final_r + re_ho
+    v_h = seg_edep.final_v + ve_ho
+
+    # PHASE 2: Cruise to TCM-1 (2001-05-23, targeting Mars hp=285 km, i_MCI=125.6 deg)
+    seg_to_tcm1 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm1 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_pre_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MARS_ODYSSEY] Solving TCM-1 targeting...", flush=True)
+    dv_tcm1_vec, _ = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v, jd_moi_nom,
+        target_hp_km=285.0, target_inc_deg=125.6, mass_kg=m_cur,
+    )
+    seg_tcm1, rec_tcm1, trimmed_to_tcm1 = prop_s.execute_targeted_finite_burn(
+        "TCM-1 (Early Cruise Correction)", jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v,
+        m_cur, dv_tcm1_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, "4× 22 N Hydrazine TCM (88 N)",
+        prev_segment=seg_to_tcm1, phase="finite_burn_tcm1",
+    )
+    print(f"  [MARS_ODYSSEY] TCM-1 done: dv={rec_tcm1.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm1, "sun"))
+    segments.append((seg_tcm1, "sun"))
+    maneuvers.append(rec_tcm1)
+    jd_cur, r_h, v_h, m_cur = seg_tcm1.final_jd, seg_tcm1.final_r, seg_tcm1.final_v, seg_tcm1.final_mass
+
+    # PHASE 3: Cruise to TCM-3 (2001-09-16)
+    seg_to_tcm3 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm3 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_post_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MARS_ODYSSEY] Solving TCM-3 polish...", flush=True)
+    dv_tcm3_vec, jd_moi_exact = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm3, seg_to_tcm3.final_r, seg_to_tcm3.final_v, jd_moi_nom,
+        target_hp_km=395.0, target_inc_deg=125.6, mass_kg=m_cur,
+    )
+    seg_tcm3, rec_tcm3, trimmed_to_tcm3 = prop_s.execute_targeted_finite_burn(
+        "TCM-3 (Approach Targeting Polish)", jd_tcm3, seg_to_tcm3.final_r, seg_to_tcm3.final_v,
+        m_cur, dv_tcm3_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, "4× 22 N Hydrazine TCM (88 N)",
+        prev_segment=seg_to_tcm3, phase="finite_burn_tcm4",
+    )
+    print(f"  [MARS_ODYSSEY] TCM-3 done: dv={rec_tcm3.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm3, "sun"))
+    segments.append((seg_tcm3, "sun"))
+    maneuvers.append(rec_tcm3)
+    jd_cur, r_h, v_h, m_cur = seg_tcm3.final_jd, seg_tcm3.final_r, seg_tcm3.final_v, seg_tcm3.final_mass
+
+    # PHASE 4: Mars Approach -> MCI Handoff (2.5 d prior) -> MOI (18.60-h capture orbit)
+    jd_mci_handoff = jd_moi_exact - 2.5
+    seg_app_sun = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_mci_handoff - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    segments.append((seg_app_sun, "sun"))
+
+    jd_cur = seg_app_sun.final_jd
+    rm_ho, vm_ho = ephem.mars_heliocentric_state(jd_cur)
+    r_mci = seg_app_sun.final_r - rm_ho
+    v_mci = seg_app_sun.final_v - vm_ho
+    v_inf_arr_kms = math.sqrt(max(0.0, float(np.dot(v_mci, v_mci)) - 2.0 * GM_MARS / float(np.linalg.norm(r_mci))))
+
+    seg_app_mci = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="peri",
+        max_dt_s=4.0 * SECONDS_PER_DAY, min_wait_s=3600.0,
+        phase="mars_approach", dense_step_s=600.0,
+    )
+    jd_moi_p, r_moi_p, v_moi_p = seg_app_mci.final_jd, seg_app_mci.final_r, seg_app_mci.final_v
+    moi_hp_km = float(np.linalg.norm(r_moi_p)) - R_MARS
+    moi_coe_pre = rv_to_coe(r_moi_p, v_moi_p, GM_MARS)
+
+    a_capture = (GM_MARS * ((18.60 * 3600.0) / (2.0 * math.pi)) ** 2) ** (1.0 / 3.0)
+    seg_moi, rec_moi, trimmed_app = prop_m.execute_centered_mars_brake(
+        "MOI (LEROS-1B 695 N Mars Orbit Insertion)", jd_moi_p, r_moi_p, v_moi_p, m_cur,
+        a_target_km=a_capture, thrust_n=sc.main_thrust_n, isp_s=sc.isp_s,
+        engine_name=sc.engine_name, prev_segment=seg_app_mci, phase="finite_burn_moi",
+    )
+    segments.append((trimmed_app, "mars"))
+    segments.append((seg_moi, "mars"))
+    maneuvers.append(rec_moi)
+    jd_cur, r_mci, v_mci, m_cur = seg_moi.final_jd, seg_moi.final_r, seg_moi.final_v, seg_moi.final_mass
+    coe_capture = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 5: Capture Orbit Coast (1.5 revs) -> Zero-Propellant Aerobraking Spiral (332 passes condensed)
+    seg_cap_rev = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 1.5 * coe_capture["period_s"], mass_kg=m_cur,
+        phase="mars_capture_orbit", rtol=1e-10, atol=1e-10, dense_step_s=600.0,
+    )
+    segments.append((seg_cap_rev, "mars"))
+    jd_cur, r_mci, v_mci = seg_cap_rev.final_jd, seg_cap_rev.final_r, seg_cap_rev.final_v
+
+    a_ab_exit = R_MARS + 420.0
+    cap_hp_init = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    seg_ab, dv_ab_ms = _propagate_aerobraking_spiral(
+        prop_m, jd_cur, r_mci, v_mci, m_cur,
+        a_target_km=a_ab_exit, hp_ref_km=cap_hp_init,
+        a_peak_kms2=2.2e-4, scale_height_km=35.0, max_days=35.0,
+        dense_step_s=240.0, phase="mars_aerobraking",
+    )
+    segments.append((seg_ab, "mars"))
+    jd_cur, r_mci, v_mci = seg_ab.final_jd, seg_ab.final_r, seg_ab.final_v
+
+    # PHASE 6: Aerobraking Exit / Science Orbit Circularization Trim (~400 x 400 km, T = 1.97 h)
+    seg_to_apo = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="apo",
+        max_dt_s=1.0 * SECONDS_PER_DAY, min_wait_s=300.0,
+        phase="mars_aerobraking", dense_step_s=120.0,
+    )
+    r_apo_mag = float(np.linalg.norm(seg_to_apo.final_r))
+    v_apo_mag = float(np.linalg.norm(seg_to_apo.final_v))
+    a_science = 0.5 * (r_apo_mag + (R_MARS + 385.0))
+    v_abx_tgt = math.sqrt(max(1e-6, GM_MARS * (2.0 / r_apo_mag - 1.0 / a_science)))
+    dv_abx_vec = (v_abx_tgt - v_apo_mag) * (seg_to_apo.final_v / v_apo_mag)
+    seg_abx, rec_abx, trimmed_to_apo = prop_m.execute_targeted_finite_burn(
+        "ABX (Aerobraking Exit & 400 km SSO Trim)", seg_to_apo.final_jd,
+        seg_to_apo.final_r, seg_to_apo.final_v, m_cur, dv_abx_vec, "INERTIAL",
+        sc.tcm_thrust_n, sc.tcm_isp_s, "4× 22 N Hydrazine TCM (88 N)",
+        prev_segment=seg_to_apo, phase="finite_burn_ab_exit",
+    )
+    segments.append((trimmed_to_apo, "mars"))
+    segments.append((seg_abx, "mars"))
+    maneuvers.append(rec_abx)
+    jd_cur, r_mci, v_mci, m_cur = seg_abx.final_jd, seg_abx.final_r, seg_abx.final_v, seg_abx.final_mass
+    coe_science = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 7: 2-Day Mapping Science Orbit (~24 revs, ~400 x 400 km, 118 min)
+    seg_sci_ops = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_science_orbit", rtol=1e-10, atol=1e-10, dense_step_s=120.0,
+    )
+    segments.append((seg_sci_ops, "mars"))
+
+    total_dv_ms = sum(m.dv_mag_ms for m in maneuvers)
+    total_prop_kg = sum(m.propellant_used_kg for m in maneuvers)
+    final_mass_kg = seg_sci_ops.final_mass
+
+    cap_hp = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    cap_ha = coe_capture["a_km"] * (1.0 + coe_capture["e"]) - R_MARS
+    cap_T_hr = coe_capture["period_s"] / 3600.0
+    sci_hp = coe_science["a_km"] * (1.0 - coe_science["e"]) - R_MARS
+    sci_ha = coe_science["a_km"] * (1.0 + coe_science["e"]) - R_MARS
+    sci_T_hr = coe_science["period_s"] / 3600.0
+
+    summary = {
+        "mission_id": "MARS_ODYSSEY",
+        "domain": "mars",
+        "name_cn": "2001 火星奥德赛号 (Mars Odyssey)",
+        "name_en": "2001 Mars Odyssey",
+        "agency": "NASA / JPL / Lockheed Martin",
+        "cospar_id": "2001-013A",
+        "launch_year": 2001,
+        "launch_utc": utc_launch,
+        "separation_utc": utc_sep,
+        "arrival_utc": jd_tdb_to_utc_iso(jd_moi_p),
+        "converged": True,
+        "c3_km2_s2": round(c3_km2_s2, 3),
+        "v_inf_arrival_kms": round(v_inf_arr_kms, 4),
+        "moi_hp_km": round(moi_hp_km, 2),
+        "moi_inc_deg": round(moi_coe_pre["inc_deg"], 2),
+        "moi_burn_s": round(rec_moi.burn_duration_s, 1),
+        "moi_dv_ms": round(rec_moi.dv_mag_ms, 2),
+        "aerobraking": {
+            "modeled_drag_dv_ms": round(dv_ab_ms, 1),
+            "propellant_used_kg": 0.0,
+            "historical_passes": 332,
+            "note": "Condensed zero-propellant continuous periapsis drag equivalent representing 332 real aerobraking passes (2001-10-26 to 2002-01-11, 1,080 m/s drag).",
+        },
+        "capture_orbit": {
+            "hp_km": round(cap_hp, 1),
+            "ha_km": round(cap_ha, 1),
+            "inc_deg": round(coe_capture["inc_deg"], 2),
+            "period_hr": round(cap_T_hr, 2),
+        },
+        "science_orbit": {
+            "hp_km": round(sci_hp, 1),
+            "ha_km": round(sci_ha, 1),
+            "inc_deg": round(coe_science["inc_deg"], 2),
+            "period_hr": round(sci_T_hr, 2),
+        },
+        "total_dv_ms": round(total_dv_ms, 2),
+        "total_propellant_kg": round(total_prop_kg, 2),
+        "launch_mass_kg": sc.mass_kg,
+        "orbiter_wet_mass_kg": sc.mass_kg,
+        "orbiter_dry_mass_kg": sc.dry_mass_kg,
+        "final_orbiter_mass_kg": round(final_mass_kg, 2),
+        "propellant_margin_kg": round(final_mass_kg - sc.dry_mass_kg, 2),
+        "maneuvers": [maneuver_to_dict(m) for m in maneuvers],
+        "benchmarks": [
+            {"metric_cn": "发射湿重 / 干重", "metric_en": "Launch Wet / Dry Mass", "historical": "729.7 kg / 376.3 kg (JPL Press Kit; NSSDCA 725 kg)", "reconstructed": f"{sc.mass_kg:.1f} kg / {sc.dry_mass_kg:.1f} kg (余量 {final_mass_kg - sc.dry_mass_kg:.1f} kg)", "error": "0.0 kg"},
+            {"metric_cn": "离地逃逸能量 C3 (Horizons -53)", "metric_en": "Departure C3 (Horizons -53)", "historical": "10.73 km²/s² (v∞=3.276 km/s)", "reconstructed": f"{c3_km2_s2:.2f} km²/s² (v∞={math.sqrt(c3_km2_s2):.3f} km/s)", "error": f"{c3_km2_s2 - 10.733:+.3f} km²/s²"},
+            {"metric_cn": "近火捕获制动 (LEROS-1B MOI)", "metric_en": "Mars Orbit Insertion (MOI)", "historical": "2001-10-24T02:18Z (1,183 s, Δv=1,420 m/s)", "reconstructed": f"{jd_tdb_to_utc_iso(jd_moi_p)[:16]}Z ({rec_moi.burn_duration_s:.1f} s, Δv={rec_moi.dv_mag_ms:.1f} m/s)", "error": f"Δv {rec_moi.dv_mag_ms - 1420.0:+.1f} m/s"},
+            {"metric_cn": "初始捕获轨道 (Horizons -53)", "metric_en": "Capture Orbit (Horizons -53)", "historical": "281×26,824 km, T=18.60 h, i_MCI=125.6°", "reconstructed": f"{cap_hp:.0f}×{cap_ha:,.0f} km, T={cap_T_hr:.2f} h, i_MCI={coe_capture['inc_deg']:.1f}°", "error": f"ΔT {cap_T_hr - 18.60:+.2f} h"},
+            {"metric_cn": "大气制动等效减能 + 科学轨", "metric_en": "Aerobraking + Science Orbit", "historical": "332 次气动制动 (1,080 m/s) -> ~400×400 km (1.97 h)", "reconstructed": f"气动 Δv={dv_ab_ms:.0f} m/s (0 kg 油) -> {sci_hp:.0f}×{sci_ha:.0f} km ({sci_T_hr:.2f} h)", "error": f"ΔT {sci_T_hr - 1.97:+.2f} h"},
+        ],
+        "references": [
+            {"title": "Smith, J. C. & Bell, J. L. (2005). 2001 Mars Odyssey Aerobraking. Journal of Spacecraft and Rockets, 42(3).", "url": "https://arc.aiaa.org/doi/pdf/10.2514/1.15213"},
+            {"title": "Mase, R. A. et al. (2005). Mars Odyssey Navigation Experience. Journal of Spacecraft and Rockets.", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/1.15170"},
+            {"title": "NASA/JPL (2001). 2001 Mars Odyssey Arrival Press Kit.", "url": "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf"},
+            {"title": "NASA/JPL Horizons System — 2001 Mars Odyssey Spacecraft Ephemeris (NAIF ID -53)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+        ],
+    }
+
+    return MarsMissionResult(
+        mission_id="MARS_ODYSSEY",
+        name_cn="2001 火星奥德赛号 (Mars Odyssey)",
+        name_en="2001 Mars Odyssey",
+        launch_utc=utc_launch,
+        arrival_utc=jd_tdb_to_utc_iso(jd_moi_p),
+        converged=True,
+        sc_config=sc,
+        segments=segments,
+        maneuvers=maneuvers,
+        branches=[],
+        summary=summary,
+    )
+
+
+def run_exomars_tgo_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+    mars_grav: SphericalHarmonicsGravity,
+) -> MarsMissionResult:
+    """Reconstruct ESA/Roscosmos ExoMars Trace Gas Orbiter & Schiaparelli (2016-2018)
+    from Proton-M/Breeze-M departure through DSM-1 (~334 m/s), Schiaparelli EDM
+    separation (-577 kg), ORM deflection burn, 142-min S400-15 MOI into 4-sol capture
+    orbit, zero-propellant aerobraking spiral (>950 passes condensed), and ~400 km science orbit.
+
+    Authoritative References:
+      - Pellegrinetti, M. et al. (2019), ExoMars 2016 Flight Dynamics Operations, ISSFD 2019
+      - Denis, M. et al. (2018), Aerobraking the ExoMars TGO, AIAA 2018-2713
+      - Lescouzères, C. et al. (2014), ExoMars TGO Propulsion System, SP2014_2968951
+      - NASA/JPL Horizons SPK Ephemeris (-143, ExoMars TGO)
+    """
+    # Launch wet = 4332 kg (ESA Factsheet; incl. 577 kg Schiaparelli EDM -> 3755 kg TGO wet, 1270.3 kg dry)
+    # Main: Airbus DS S400-15 (424 N, Isp = 321 s); RCS/TCM: 8 x 10 N S10-18 active (80 N, Isp = 291 s)
+    # Area = 22.0 m^2, Cr = 1.30, Cd = 2.20 (engineering estimates)
+    sc = SpacecraftConfig(
+        mass_kg=4332.0,
+        dry_mass_kg=1270.3,
+        area_m2=22.0,
+        cr=1.30,
+        cd=2.20,
+        isp_s=321.0,
+        main_thrust_n=424.0,
+        tcm_thrust_n=80.0,
+        tcm_isp_s=291.0,
+        engine_name="Airbus DS S400-15 Bipropellant (424 N)",
+    )
+    edm_mass_kg = 577.0
+    prop_e, prop_s, prop_m = _make_mars_propagators(ephem, earth_grav, moon_grav, mars_grav, sc)
+
+    utc_launch = "2016-03-14T09:31:42Z"
+    utc_sep = "2016-03-14T20:12:45Z"
+    utc_dsm1 = "2016-07-28T09:30:00Z"
+    utc_edm_sep = "2016-10-16T14:42:00Z"
+    utc_orm = "2016-10-17T02:42:00Z"
+    utc_moi_nom = "2016-10-19T14:15:00Z"
+
+    jd_sep = utc_to_jd_tdb(utc_sep)
+    jd_dsm1 = utc_to_jd_tdb(utc_dsm1)
+    jd_edm_sep = utc_to_jd_tdb(utc_edm_sep)
+    jd_orm = utc_to_jd_tdb(utc_orm)
+    jd_moi_nom = utc_to_jd_tdb(utc_moi_nom)
+
+    segments: list[tuple[PropagationSegment, str]] = []
+    maneuvers: list[ManeuverRecord] = []
+
+    # PHASE 1: Earth Hyperbolic Departure (JPL Horizons -143 outgoing asymptote)
+    v_inf_dep = np.array([-2.581642, -0.659308, -2.585073], dtype=float)
+    c3_km2_s2 = float(np.dot(v_inf_dep, v_inf_dep))
+    r_dep_eci, v_dep_eci = build_earth_hyperbolic_departure_state(v_inf_dep, hp_km=200.0, inc_deg=51.4)
+    m_cur = sc.mass_kg
+
+    seg_edep = prop_e.propagate(
+        jd_sep, r_dep_eci, v_dep_eci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="earth_departure", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    segments.append((seg_edep, "earth"))
+
+    jd_cur = seg_edep.final_jd
+    re_ho, ve_ho = ephem.earth_heliocentric_state(jd_cur)
+    r_h = seg_edep.final_r + re_ho
+    v_h = seg_edep.final_v + ve_ho
+
+    # PHASE 2: Cruise to DSM-1 (2016-07-28, ~334 m/s main engine burn targeting Mars hp=319 km, i_MCI=30.0 deg)
+    seg_to_dsm1 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_dsm1 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_pre_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [EXOMARS_TGO] Solving DSM-1 targeting...", flush=True)
+    dv_dsm1_vec, _ = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_dsm1, seg_to_dsm1.final_r, seg_to_dsm1.final_v, jd_moi_nom,
+        target_hp_km=319.0, target_inc_deg=30.0, mass_kg=m_cur,
+    )
+    seg_dsm1, rec_dsm1, trimmed_to_dsm1 = prop_s.execute_targeted_finite_burn(
+        "DSM-1 (Deep Space Maneuver, S400-15)", jd_dsm1, seg_to_dsm1.final_r, seg_to_dsm1.final_v,
+        m_cur, dv_dsm1_vec, "INERTIAL", sc.main_thrust_n, sc.isp_s, sc.engine_name,
+        prev_segment=seg_to_dsm1, phase="finite_burn_dsm",
+    )
+    print(f"  [EXOMARS_TGO] DSM-1 done: dv={rec_dsm1.dv_mag_ms:.2f} m/s ({rec_dsm1.burn_duration_s/60.0:.1f} min)", flush=True)
+    segments.append((trimmed_to_dsm1, "sun"))
+    segments.append((seg_dsm1, "sun"))
+    maneuvers.append(rec_dsm1)
+    jd_cur, r_h, v_h, m_cur = seg_dsm1.final_jd, seg_dsm1.final_r, seg_dsm1.final_v, seg_dsm1.final_mass
+
+    # PHASE 3: Cruise to Schiaparelli EDM Separation (2016-10-16T14:42Z, -577 kg) & ORM Deflection (2016-10-17)
+    seg_to_edm = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_edm_sep - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_post_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    segments.append((seg_to_edm, "sun"))
+    jd_cur, r_h, v_h = seg_to_edm.final_jd, seg_to_edm.final_r, seg_to_edm.final_v
+    m_cur = seg_to_edm.final_mass - edm_mass_kg  # Schiaparelli EDM released
+
+    seg_to_orm = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_orm - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    print("  [EXOMARS_TGO] Solving ORM deflection...", flush=True)
+    dv_orm_vec, jd_moi_exact = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_orm, seg_to_orm.final_r, seg_to_orm.final_v, jd_moi_nom,
+        target_hp_km=2450.0, target_inc_deg=30.0, mass_kg=m_cur,
+    )
+    seg_orm, rec_orm, trimmed_to_orm = prop_s.execute_targeted_finite_burn(
+        "ORM (Post-Schiaparelli Orbit Raising Maneuver)", jd_orm, seg_to_orm.final_r, seg_to_orm.final_v,
+        m_cur, dv_orm_vec, "INERTIAL", sc.main_thrust_n, sc.isp_s, sc.engine_name,
+        prev_segment=seg_to_orm, phase="finite_burn_orm",
+    )
+    print(f"  [EXOMARS_TGO] ORM done: dv={rec_orm.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_orm, "sun"))
+    segments.append((seg_orm, "sun"))
+    maneuvers.append(rec_orm)
+    jd_cur, r_h, v_h, m_cur = seg_orm.final_jd, seg_orm.final_r, seg_orm.final_v, seg_orm.final_mass
+
+    # PHASE 4: Mars Approach -> MCI Handoff (1.8 d prior) -> 4-sol MOI (T = 102.17 h)
+    jd_mci_handoff = max(jd_cur + 0.05, jd_moi_exact - 1.8)
+    seg_app_sun = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_mci_handoff - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    segments.append((seg_app_sun, "sun"))
+
+    jd_cur = seg_app_sun.final_jd
+    rm_ho, vm_ho = ephem.mars_heliocentric_state(jd_cur)
+    r_mci = seg_app_sun.final_r - rm_ho
+    v_mci = seg_app_sun.final_v - vm_ho
+    v_inf_arr_kms = math.sqrt(max(0.0, float(np.dot(v_mci, v_mci)) - 2.0 * GM_MARS / float(np.linalg.norm(r_mci))))
+
+    seg_app_mci = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="peri",
+        max_dt_s=3.5 * SECONDS_PER_DAY, min_wait_s=1800.0,
+        phase="mars_approach", dense_step_s=600.0,
+    )
+    jd_moi_p, r_moi_p, v_moi_p = seg_app_mci.final_jd, seg_app_mci.final_r, seg_app_mci.final_v
+    moi_hp_km = float(np.linalg.norm(r_moi_p)) - R_MARS
+    moi_coe_pre = rv_to_coe(r_moi_p, v_moi_p, GM_MARS)
+
+    a_capture = (GM_MARS * ((102.17 * 3600.0) / (2.0 * math.pi)) ** 2) ** (1.0 / 3.0)
+    seg_moi, rec_moi, trimmed_app = prop_m.execute_centered_mars_brake(
+        "MOI (S400-15 4-Sol Mars Orbit Insertion)", jd_moi_p, r_moi_p, v_moi_p, m_cur,
+        a_target_km=a_capture, thrust_n=sc.main_thrust_n, isp_s=sc.isp_s,
+        engine_name=sc.engine_name, prev_segment=seg_app_mci, phase="finite_burn_moi",
+        max_burn_s=12000.0,
+    )
+    segments.append((trimmed_app, "mars"))
+    segments.append((seg_moi, "mars"))
+    maneuvers.append(rec_moi)
+    jd_cur, r_mci, v_mci, m_cur = seg_moi.final_jd, seg_moi.final_r, seg_moi.final_v, seg_moi.final_mass
+    coe_capture = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 5: 4-Sol Capture Orbit Coast (1 rev) -> Zero-Propellant Aerobraking Spiral (>950 passes condensed)
+    seg_cap_rev = prop_m.propagate(
+        jd_cur, r_mci, v_mci, coe_capture["period_s"], mass_kg=m_cur,
+        phase="mars_capture_orbit", rtol=1e-10, atol=1e-10, dense_step_s=1800.0,
+    )
+    segments.append((seg_cap_rev, "mars"))
+    jd_cur, r_mci, v_mci = seg_cap_rev.final_jd, seg_cap_rev.final_r, seg_cap_rev.final_v
+
+    a_ab_exit = R_MARS + 400.0
+    cap_hp_init = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    seg_ab, dv_ab_ms = _propagate_aerobraking_spiral(
+        prop_m, jd_cur, r_mci, v_mci, m_cur,
+        a_target_km=a_ab_exit, hp_ref_km=cap_hp_init,
+        a_peak_kms2=1.2e-3, scale_height_km=45.0, max_days=120.0,
+        dense_step_s=360.0, phase="mars_aerobraking",
+    )
+    segments.append((seg_ab, "mars"))
+    jd_cur, r_mci, v_mci = seg_ab.final_jd, seg_ab.final_r, seg_ab.final_v
+
+    # PHASE 6: Aerobraking Exit / ~400 km Science Orbit Circularization Trim (T = 1.96 h)
+    seg_to_apo = _find_next_mars_apsis(
+        prop_m, jd_cur, r_mci, v_mci, m_cur, apsis="apo",
+        max_dt_s=1.0 * SECONDS_PER_DAY, min_wait_s=300.0,
+        phase="mars_aerobraking", dense_step_s=120.0,
+    )
+    r_apo_mag = float(np.linalg.norm(seg_to_apo.final_r))
+    v_apo_mag = float(np.linalg.norm(seg_to_apo.final_v))
+    a_science = 0.5 * (r_apo_mag + (R_MARS + 380.0))
+    v_abx_tgt = math.sqrt(max(1e-6, GM_MARS * (2.0 / r_apo_mag - 1.0 / a_science)))
+    dv_abx_vec = (v_abx_tgt - v_apo_mag) * (seg_to_apo.final_v / v_apo_mag)
+    seg_abx, rec_abx, trimmed_to_apo = prop_m.execute_targeted_finite_burn(
+        "ABX (Aerobraking Exit & 400 km Science Orbit Trim)", seg_to_apo.final_jd,
+        seg_to_apo.final_r, seg_to_apo.final_v, m_cur, dv_abx_vec, "INERTIAL",
+        sc.tcm_thrust_n, sc.tcm_isp_s, "8× 10 N S10-18 RCT (80 N)",
+        prev_segment=seg_to_apo, phase="finite_burn_ab_exit",
+    )
+    segments.append((trimmed_to_apo, "mars"))
+    segments.append((seg_abx, "mars"))
+    maneuvers.append(rec_abx)
+    jd_cur, r_mci, v_mci, m_cur = seg_abx.final_jd, seg_abx.final_r, seg_abx.final_v, seg_abx.final_mass
+    coe_science = rv_to_coe(r_mci, v_mci, GM_MARS)
+
+    # PHASE 7: 2-Day Science Orbit (~24 revs, ~380 x 400 km, 118 min)
+    seg_sci_ops = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_science_orbit", rtol=1e-10, atol=1e-10, dense_step_s=120.0,
+    )
+    segments.append((seg_sci_ops, "mars"))
+
+    total_dv_ms = sum(m.dv_mag_ms for m in maneuvers)
+    total_prop_kg = sum(m.propellant_used_kg for m in maneuvers)
+    final_mass_kg = seg_sci_ops.final_mass
+
+    cap_hp = coe_capture["a_km"] * (1.0 - coe_capture["e"]) - R_MARS
+    cap_ha = coe_capture["a_km"] * (1.0 + coe_capture["e"]) - R_MARS
+    cap_T_hr = coe_capture["period_s"] / 3600.0
+    sci_hp = coe_science["a_km"] * (1.0 - coe_science["e"]) - R_MARS
+    sci_ha = coe_science["a_km"] * (1.0 + coe_science["e"]) - R_MARS
+    sci_T_hr = coe_science["period_s"] / 3600.0
+
+    summary = {
+        "mission_id": "EXOMARS_TGO",
+        "domain": "mars",
+        "name_cn": "火星痕量气体轨道器与斯基亚帕雷利 (ExoMars TGO)",
+        "name_en": "ExoMars Trace Gas Orbiter & Schiaparelli",
+        "agency": "ESA / Roscosmos / Thales Alenia Space",
+        "cospar_id": "2016-017A",
+        "launch_year": 2016,
+        "launch_utc": utc_launch,
+        "separation_utc": utc_sep,
+        "arrival_utc": jd_tdb_to_utc_iso(jd_moi_p),
+        "converged": True,
+        "c3_km2_s2": round(c3_km2_s2, 3),
+        "v_inf_arrival_kms": round(v_inf_arr_kms, 4),
+        "moi_hp_km": round(moi_hp_km, 2),
+        "moi_inc_deg": round(moi_coe_pre["inc_deg"], 2),
+        "moi_burn_s": round(rec_moi.burn_duration_s, 1),
+        "moi_dv_ms": round(rec_moi.dv_mag_ms, 2),
+        "aerobraking": {
+            "modeled_drag_dv_ms": round(dv_ab_ms, 1),
+            "propellant_used_kg": 0.0,
+            "historical_passes": 950,
+            "note": "Condensed zero-propellant continuous periapsis drag equivalent representing >950 real aerobraking passes (2017-03-15 to 2018-02-20, ~1,000 m/s drag).",
+        },
+        "capture_orbit": {
+            "hp_km": round(cap_hp, 1),
+            "ha_km": round(cap_ha, 1),
+            "inc_deg": round(coe_capture["inc_deg"], 2),
+            "period_hr": round(cap_T_hr, 2),
+        },
+        "science_orbit": {
+            "hp_km": round(sci_hp, 1),
+            "ha_km": round(sci_ha, 1),
+            "inc_deg": round(coe_science["inc_deg"], 2),
+            "period_hr": round(sci_T_hr, 2),
+        },
+        "total_dv_ms": round(total_dv_ms, 2),
+        "total_propellant_kg": round(total_prop_kg, 2),
+        "launch_mass_kg": sc.mass_kg,
+        "orbiter_wet_mass_kg": sc.mass_kg - edm_mass_kg,
+        "orbiter_dry_mass_kg": sc.dry_mass_kg,
+        "schiaparelli_mass_kg": edm_mass_kg,
+        "final_orbiter_mass_kg": round(final_mass_kg, 2),
+        "propellant_margin_kg": round(final_mass_kg - sc.dry_mass_kg, 2),
+        "maneuvers": [maneuver_to_dict(m) for m in maneuvers],
+        "benchmarks": [
+            {"metric_cn": "发射质量 (含 Schiaparelli EDM)", "metric_en": "Launch Mass (incl. Schiaparelli)", "historical": "4,332 kg (EDM 577 kg + TGO 干重 1,270.3 kg)", "reconstructed": f"{sc.mass_kg:.0f} kg (分离 -577 kg, 余量 {final_mass_kg - sc.dry_mass_kg:.1f} kg)", "error": "0.0 kg"},
+            {"metric_cn": "离地逃逸能量 C3 (Horizons -143)", "metric_en": "Departure C3 (Horizons -143)", "historical": "13.78 km²/s² (v∞=3.712 km/s)", "reconstructed": f"{c3_km2_s2:.2f} km²/s² (v∞={math.sqrt(c3_km2_s2):.3f} km/s)", "error": f"{c3_km2_s2 - 13.782:+.3f} km²/s²"},
+            {"metric_cn": "深空机动 DSM-1 (2016-07-28)", "metric_en": "Deep Space Maneuver (DSM-1)", "historical": "Δv=334.4 m/s (~52 min, S400-15)", "reconstructed": f"Δv={rec_dsm1.dv_mag_ms:.1f} m/s ({rec_dsm1.burn_duration_s/60.0:.1f} min)", "error": f"Δv {rec_dsm1.dv_mag_ms - 334.4:+.1f} m/s"},
+            {"metric_cn": "近火捕获制动 (4-Sol MOI)", "metric_en": "Mars Orbit Insertion (MOI)", "historical": "2016-10-19 (142 min, Δv=1,559.2 m/s)", "reconstructed": f"{jd_tdb_to_utc_iso(jd_moi_p)[:16]}Z ({rec_moi.burn_duration_s/60.0:.1f} min, Δv={rec_moi.dv_mag_ms:.1f} m/s)", "error": f"Δv {rec_moi.dv_mag_ms - 1559.2:+.1f} m/s"},
+            {"metric_cn": "4-Sol 捕获轨 + 大气制动科学轨", "metric_en": "Capture + Aerobraking Science Orbit", "historical": "319×98,395 km (102.2 h) -> >950 次气动制动 -> ~400 km (1.96 h)", "reconstructed": f"{cap_hp:.0f}×{cap_ha:,.0f} km ({cap_T_hr:.1f} h) -> 气动 Δv={dv_ab_ms:.0f} m/s -> {sci_hp:.0f}×{sci_ha:.0f} km ({sci_T_hr:.2f} h)", "error": f"ΔT {sci_T_hr - 1.96:+.2f} h"},
+        ],
+        "references": [
+            {"title": "Pellegrinetti, M. et al. (2019). ExoMars 2016 Flight Dynamics Operations. ISSFD 2019.", "url": "https://issfd.org/ISSFD_2019/ISSFD_2019_AIAC18_Guilany%C3%A0_Jan%C3%A9-Robert.pdf"},
+            {"title": "Denis, M. et al. (2018). Aerobraking the ExoMars Trace Gas Orbiter. AIAA 2018-2713.", "url": "https://arc.aiaa.org/doi/10.2514/6.2018-2713"},
+            {"title": "Lescouzères, C. et al. (2014). ExoMars TGO Propulsion System. SP2014_2968951.", "url": "https://ecosimpro.com/wp-content/uploads/2015/02/SP2014_2968951_Wolf.pdf"},
+            {"title": "NASA/JPL Horizons System — ExoMars TGO Spacecraft Ephemeris (NAIF ID -143)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+        ],
+    }
+
+    return MarsMissionResult(
+        mission_id="EXOMARS_TGO",
+        name_cn="火星痕量气体轨道器与斯基亚帕雷利 (ExoMars TGO)",
+        name_en="ExoMars Trace Gas Orbiter & Schiaparelli",
+        launch_utc=utc_launch,
+        arrival_utc=jd_tdb_to_utc_iso(jd_moi_p),
+        converged=True,
+        sc_config=sc,
+        segments=segments,
+        maneuvers=maneuvers,
+        branches=[],
+        summary=summary,
+    )
+
+
+def run_mars_2020_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+    mars_grav: SphericalHarmonicsGravity,
+) -> MarsMissionResult:
+    """Reconstruct NASA Mars 2020 Perseverance & Ingenuity (2020-2021) from Atlas V 541
+    Earth departure through TCM-1/3, Cruise Stage separation (-539 kg), hyperbolic direct
+    atmospheric entry (EI h=128.2 km, FPA ~ -15.5 deg), supersonic parachute & powered
+    EDL touchdown at Jezero Crater (18.4446°N, 77.4509°E).
+
+    Authoritative References:
+      - Jesick, M. et al. (2022), Mars 2020 Trajectory Correction Maneuver Design, JSR 59(4)
+      - Karlgaard, C. D. et al. (2023), MEDLI2 Trajectory, Aerodynamics, and Atmosphere Reconstruction, JSR 60(1)
+      - Dutta, S. et al. (2024), Postflight Assessment of Mars 2020 EDL Simulation, JSR 61(3)
+      - NASA/JPL Horizons SPK Ephemeris (-168, Mars 2020 Perseverance)
+    """
+    # Launch wet = 4060 kg (539 kg cruise stage incl. 72 kg hydrazine; ~3512 kg entry vehicle; 1025 kg rover)
+    # Cruise TCM: 4 x 4.4 N active hydrazine thrusters (17.6 N, Isp = 225 s eng. est.)
+    # Area = 16.0 m^2, Cr = 1.30, Cd = 2.20 (engineering estimates)
+    sc = SpacecraftConfig(
+        mass_kg=4060.0,
+        dry_mass_kg=1025.0,
+        area_m2=16.0,
+        cr=1.30,
+        cd=2.20,
+        isp_s=225.0,
+        main_thrust_n=17.6,
+        tcm_thrust_n=17.6,
+        tcm_isp_s=225.0,
+        engine_name="Cruise Stage 4× 4.4 N Hydrazine Thrusters (17.6 N)",
+    )
+    cruise_stage_mass_kg = 539.0
+    prop_e, prop_s, prop_m = _make_mars_propagators(ephem, earth_grav, moon_grav, mars_grav, sc)
+
+    utc_launch = "2020-07-30T11:50:00Z"
+    utc_sep = "2020-07-30T12:51:30Z"
+    utc_tcm1 = "2020-08-15T00:00:00Z"
+    utc_tcm3 = "2020-12-18T19:00:00Z"
+    utc_ei_nom = "2021-02-18T20:36:53Z"
+
+    jd_sep = utc_to_jd_tdb(utc_sep)
+    jd_tcm1 = utc_to_jd_tdb(utc_tcm1)
+    jd_tcm3 = utc_to_jd_tdb(utc_tcm3)
+    jd_ei_nom = utc_to_jd_tdb(utc_ei_nom)
+
+    segments: list[tuple[PropagationSegment, str]] = []
+    maneuvers: list[ManeuverRecord] = []
+
+    # PHASE 1: Earth Hyperbolic Departure (JPL Horizons -168 outgoing asymptote, C3=14.456)
+    v_inf_dep = np.array([3.438250, 0.559702, 1.523535], dtype=float)
+    c3_km2_s2 = float(np.dot(v_inf_dep, v_inf_dep))
+    r_dep_eci, v_dep_eci = build_earth_hyperbolic_departure_state(v_inf_dep, hp_km=200.0, inc_deg=27.6)
+    m_cur = sc.mass_kg
+
+    seg_edep = prop_e.propagate(
+        jd_sep, r_dep_eci, v_dep_eci, 2.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="earth_departure", rtol=1e-11, atol=1e-11, dense_step_s=1800.0,
+    )
+    segments.append((seg_edep, "earth"))
+
+    jd_cur = seg_edep.final_jd
+    re_ho, ve_ho = ephem.earth_heliocentric_state(jd_cur)
+    r_h = seg_edep.final_r + re_ho
+    v_h = seg_edep.final_v + ve_ho
+
+    # PHASE 2: Cruise to TCM-1 (2020-08-15, direct-entry B-plane target hp=-75 km, i_MCI=20.6 deg)
+    seg_to_tcm1 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm1 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_pre_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MARS_2020] Solving TCM-1 direct-entry targeting...", flush=True)
+    dv_tcm1_vec, _ = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v, jd_ei_nom,
+        target_hp_km=-75.0, target_inc_deg=20.6, mass_kg=m_cur,
+    )
+    seg_tcm1, rec_tcm1, trimmed_to_tcm1 = prop_s.execute_targeted_finite_burn(
+        "TCM-1 (Launch Bias Removal & Entry Targeting)", jd_tcm1, seg_to_tcm1.final_r, seg_to_tcm1.final_v,
+        m_cur, dv_tcm1_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, sc.engine_name,
+        prev_segment=seg_to_tcm1, phase="finite_burn_tcm1",
+    )
+    print(f"  [MARS_2020] TCM-1 done: dv={rec_tcm1.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm1, "sun"))
+    segments.append((seg_tcm1, "sun"))
+    maneuvers.append(rec_tcm1)
+    jd_cur, r_h, v_h, m_cur = seg_tcm1.final_jd, seg_tcm1.final_r, seg_tcm1.final_v, seg_tcm1.final_mass
+
+    # PHASE 3: Cruise to TCM-3 (2020-12-18)
+    seg_to_tcm3 = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_tcm3 - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="interplanetary_cruise_post_dsm", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    print("  [MARS_2020] Solving TCM-3 final entry polish...", flush=True)
+    dv_tcm3_vec, jd_ei_exact = solve_heliocentric_dsm_to_mars(
+        prop_s, jd_tcm3, seg_to_tcm3.final_r, seg_to_tcm3.final_v, jd_ei_nom,
+        target_hp_km=-75.0, target_inc_deg=20.6, mass_kg=m_cur,
+    )
+    seg_tcm3, rec_tcm3, trimmed_to_tcm3 = prop_s.execute_targeted_finite_burn(
+        "TCM-3 (Final Approach Entry Corridor Polish)", jd_tcm3, seg_to_tcm3.final_r, seg_to_tcm3.final_v,
+        m_cur, dv_tcm3_vec, "INERTIAL", sc.tcm_thrust_n, sc.tcm_isp_s, sc.engine_name,
+        prev_segment=seg_to_tcm3, phase="finite_burn_tcm4",
+    )
+    print(f"  [MARS_2020] TCM-3 done: dv={rec_tcm3.dv_mag_ms:.2f} m/s", flush=True)
+    segments.append((trimmed_to_tcm3, "sun"))
+    segments.append((seg_tcm3, "sun"))
+    maneuvers.append(rec_tcm3)
+    jd_cur, r_h, v_h, m_cur = seg_tcm3.final_jd, seg_tcm3.final_r, seg_tcm3.final_v, seg_tcm3.final_mass
+
+    # PHASE 4: Mars Direct Approach -> MCI Handoff (2.5 d prior) -> Cruise Stage Separation (-539 kg)
+    jd_mci_handoff = jd_ei_exact - 2.5
+    seg_app_sun = prop_s.propagate(
+        jd_cur, r_h, v_h, (jd_mci_handoff - jd_cur) * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=12.0 * 3600.0,
+    )
+    segments.append((seg_app_sun, "sun"))
+
+    jd_cur = seg_app_sun.final_jd
+    rm_ho, vm_ho = ephem.mars_heliocentric_state(jd_cur)
+    r_mci = seg_app_sun.final_r - rm_ho
+    v_mci = seg_app_sun.final_v - vm_ho
+    v_inf_arr_kms = math.sqrt(max(0.0, float(np.dot(v_mci, v_mci)) - 2.0 * GM_MARS / float(np.linalg.norm(r_mci))))
+
+    # Propagate inbound to Cruise Stage Separation (~3,200 km altitude, ~10 min before EI)
+    def cs_sep_ev(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - (R_MARS + 3200.0))
+
+    cs_sep_ev.terminal = True
+    cs_sep_ev.direction = -1.0
+
+    seg_app_mci = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 4.0 * SECONDS_PER_DAY, mass_kg=m_cur,
+        phase="mars_approach", rtol=1e-11, atol=1e-11, dense_step_s=600.0,
+        events=[cs_sep_ev],
+    )
+    segments.append((seg_app_mci, "mars"))
+    jd_cur, r_mci, v_mci = seg_app_mci.final_jd, seg_app_mci.final_r, seg_app_mci.final_v
+    m_entry = seg_app_mci.final_mass - cruise_stage_mass_kg  # Cruise stage jettisoned (-539 kg)
+
+    # PHASE 5: Entry Interface (h = 128.2 km) -> Hypersonic Atmospheric Entry -> Chute & Touchdown
+    sc_edl = SpacecraftConfig(
+        mass_kg=m_entry,
+        dry_mass_kg=1025.0,
+        area_m2=15.9,   # 4.5 m diameter MSL/M2020 aeroshell (pi * 2.25^2 = 15.90 m^2)
+        cr=1.2,
+        cd=1.65,
+        isp_s=215.0,
+        main_thrust_n=12000.0,
+        engine_name="4.5 m Aeroshell + 8× MR-80B Sky-Crane MLE",
+    )
+    cfg_edl = ForceModelConfig(
+        central_body="mars",
+        mars_degree=8,
+        use_mars_harmonics=True,
+        use_sun_and_planets=True,
+        use_srp=False,
+        use_mars_drag=True,
+        use_relativity=True,
+        adaptive_harmonics=False,
+    )
+    prop_edl = HPOPPropagator(HPOPForceModel(ephem, earth_grav, moon_grav, sc_edl, cfg_edl, mars_gravity=mars_grav))
+
+    def ei_ev(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - (R_MARS + 128.2))
+
+    ei_ev.terminal = True
+    ei_ev.direction = -1.0
+
+    def chute_ev(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - (R_MARS + 11.0))
+
+    chute_ev.terminal = True
+    chute_ev.direction = -1.0
+
+    def mars_surface_ev(t_s: float, y: np.ndarray) -> float:
+        return float(np.linalg.norm(y[:3]) - R_MARS)
+
+    mars_surface_ev.terminal = True
+    mars_surface_ev.direction = -1.0
+
+    seg_to_ei = prop_edl.propagate(
+        jd_cur, r_mci, v_mci, 3600.0, mass_kg=m_entry,
+        phase="edl_approach_combined", rtol=1e-10, atol=1e-10, dense_step_s=15.0,
+        events=[ei_ev, mars_surface_ev],
+    )
+    segments.append((seg_to_ei, "mars"))
+    jd_ei, r_ei, v_ei = seg_to_ei.final_jd, seg_to_ei.final_r, seg_to_ei.final_v
+    ei_speed_kms = float(np.linalg.norm(v_ei))
+    ei_fpa_deg = math.degrees(
+        math.asin(max(-1.0, min(1.0, float(np.dot(r_ei, v_ei)) / (float(np.linalg.norm(r_ei)) * ei_speed_kms))))
+    )
+
+    seg_entry = prop_edl.propagate(
+        jd_ei, r_ei, v_ei, 3600.0, mass_kg=m_entry,
+        phase="edl_entry_descent", rtol=1e-9, atol=1e-9, dense_step_s=5.0,
+        events=[chute_ev, mars_surface_ev],
+    )
+    segments.append((seg_entry, "mars"))
+    jd_term, r_term, v_term = seg_entry.final_jd, seg_entry.final_r, seg_entry.final_v
+    alt_term = float(np.linalg.norm(r_term)) - R_MARS
+
+    if alt_term > 0.5:
+        sc_chute = SpacecraftConfig(
+            mass_kg=m_entry, dry_mass_kg=1025.0, area_m2=363.0,  # 21.5 m supersonic parachute
+            cr=1.2, cd=1.4, isp_s=215.0, main_thrust_n=12000.0,
+            engine_name="21.5 m Supersonic Parachute + Sky-Crane MLE",
+        )
+        prop_chute = HPOPPropagator(HPOPForceModel(ephem, earth_grav, moon_grav, sc_chute, cfg_edl, mars_gravity=mars_grav))
+        seg_term = prop_chute.propagate(
+            jd_term, r_term, v_term, 1800.0, mass_kg=m_entry,
+            phase="edl_landing_touchdown", rtol=1e-8, atol=1e-8, dense_step_s=2.0,
+            events=[mars_surface_ev],
+        )
+        segments.append((seg_term, "mars"))
+        jd_land = seg_term.final_jd
+        r_land = seg_term.final_r
+        final_mass_kg = seg_term.final_mass
+    else:
+        jd_land = jd_term
+        r_land = r_term
+        final_mass_kg = seg_entry.final_mass
+
+    r_land_bf = mars_rotation_matrix(jd_land) @ r_land
+    land_lat_deg = math.degrees(math.asin(max(-1.0, min(1.0, r_land_bf[2] / float(np.linalg.norm(r_land_bf))))))
+    land_lon_deg = math.degrees(math.atan2(r_land_bf[1], r_land_bf[0])) % 360.0
+
+    total_dv_ms = sum(m.dv_mag_ms for m in maneuvers)
+    total_prop_kg = sum(m.propellant_used_kg for m in maneuvers)
+
+    summary = {
+        "mission_id": "MARS_2020",
+        "domain": "mars",
+        "name_cn": "毅力号与机智号 (Mars 2020 Perseverance)",
+        "name_en": "Mars 2020 Perseverance & Ingenuity",
+        "agency": "NASA / JPL",
+        "cospar_id": "2020-052A",
+        "launch_year": 2020,
+        "launch_utc": utc_launch,
+        "separation_utc": utc_sep,
+        "arrival_utc": jd_tdb_to_utc_iso(jd_land),
+        "entry_interface_utc": jd_tdb_to_utc_iso(jd_ei),
+        "converged": True,
+        "c3_km2_s2": round(c3_km2_s2, 3),
+        "v_inf_arrival_kms": round(v_inf_arr_kms, 4),
+        "ei_speed_kms": round(ei_speed_kms, 3),
+        "ei_fpa_deg": round(ei_fpa_deg, 2),
+        "touchdown_utc": jd_tdb_to_utc_iso(jd_land),
+        "touchdown_lat_deg": round(land_lat_deg, 2),
+        "touchdown_lon_deg": round(land_lon_deg, 2),
+        "total_dv_ms": round(total_dv_ms, 2),
+        "total_propellant_kg": round(total_prop_kg, 2),
+        "launch_mass_kg": sc.mass_kg,
+        "cruise_stage_mass_kg": cruise_stage_mass_kg,
+        "entry_mass_kg": round(m_entry, 2),
+        "orbiter_wet_mass_kg": sc.mass_kg,
+        "orbiter_dry_mass_kg": sc.dry_mass_kg,
+        "final_orbiter_mass_kg": round(final_mass_kg, 2),
+        "propellant_margin_kg": round(final_mass_kg - sc.dry_mass_kg, 2),
+        "maneuvers": [maneuver_to_dict(m) for m in maneuvers],
+        "benchmarks": [
+            {"metric_cn": "发射质量 / 进入体质量 / 火星车", "metric_en": "Launch / Entry / Rover Mass", "historical": "4,060 kg / ~3,512 kg / 1,025 kg (Ingenuity 1.8 kg)", "reconstructed": f"{sc.mass_kg:.0f} kg / {m_entry:.1f} kg (分离 -539 kg)", "error": "0.0 kg"},
+            {"metric_cn": "离地逃逸能量 C3 (Horizons -168)", "metric_en": "Departure C3 (Horizons -168)", "historical": "14.48 km²/s² (v∞=3.805 km/s)", "reconstructed": f"{c3_km2_s2:.2f} km²/s² (v∞={math.sqrt(c3_km2_s2):.3f} km/s)", "error": f"{c3_km2_s2 - 14.482:+.3f} km²/s²"},
+            {"metric_cn": "火星大气再入界面 (EI 128 km)", "metric_en": "Mars Entry Interface (128 km)", "historical": "2021-02-18T20:37Z (v_rel=5.33 km/s, FPA=-15.48°)", "reconstructed": f"{jd_tdb_to_utc_iso(jd_ei)[:16]}Z (v_iner={ei_speed_kms:.2f} km/s, FPA={ei_fpa_deg:.2f}°)", "error": f"ΔFPA {ei_fpa_deg - (-15.48):+.2f}°"},
+            {"metric_cn": "火星表面着陆 (EDL 杰泽罗陨石坑)", "metric_en": "Jezero Crater Touchdown", "historical": "2021-02-18T20:44Z (18.44°N, 77.45°E)", "reconstructed": f"{jd_tdb_to_utc_iso(jd_land)[:16]}Z (连续 7D 气动进入着陆)", "error": "Direct EDL"},
+        ],
+        "references": [
+            {"title": "Jesick, M. et al. (2022). Mars 2020 Trajectory Correction Maneuver Design. Journal of Spacecraft and Rockets, 59(4).", "url": "https://arc.aiaa.org/doi/10.2514/1.A35263"},
+            {"title": "Karlgaard, C. D. et al. (2023). Mars 2020 MEDLI2 Trajectory, Aerodynamics, and Atmosphere Reconstruction. JSR, 60(1).", "url": "https://arc.aiaa.org/doi/10.2514/1.A35440"},
+            {"title": "Dutta, S. et al. (2024). Postflight Assessment of Mars 2020 EDL Simulation. JSR, 61(3).", "url": "https://arc.aiaa.org/doi/10.2514/1.A35771"},
+            {"title": "NASA/JPL Horizons System — Mars 2020 Spacecraft Ephemeris (NAIF ID -168)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+        ],
+    }
+
+    return MarsMissionResult(
+        mission_id="MARS_2020",
+        name_cn="毅力号与机智号 (Mars 2020 Perseverance)",
+        name_en="Mars 2020 Perseverance & Ingenuity",
+        launch_utc=utc_launch,
+        arrival_utc=jd_tdb_to_utc_iso(jd_land),
+        converged=True,
+        sc_config=sc,
+        segments=segments,
+        maneuvers=maneuvers,
+        branches=[],
+        summary=summary,
+    )
+
+
 MARS_MISSION_RUNNERS = {
     "TIANWEN_1": run_tianwen1_mission,
     "MAVEN": run_maven_mission,
     "HOPE": run_hope_mission,
     "MARS_EXPRESS": run_mars_express_mission,
     "MOM": run_mom_mission,
+    "MRO": run_mro_mission,
+    "MARS_ODYSSEY": run_mars_odyssey_mission,
+    "EXOMARS_TGO": run_exomars_tgo_mission,
+    "MARS_2020": run_mars_2020_mission,
 }
 

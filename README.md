@@ -1,9 +1,13 @@
 # ASTRAEA · 星轨志
 
+<p align="center">
+  <b><a href="README.md">简体中文</a></b> &nbsp;|&nbsp; <a href="README_EN.md">English</a>
+</p>
+
 **Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas**  
 **人类地外航天任务高精度轨道重构图谱**
 
-> **在线体验 3D WebUI**：[https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
+> **在线体验 3D WebUI（支持中英双语切换）**：[https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
 
 ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球、行星际、拉格朗日点与深空探测）的**统一高精度轨道动力学重构平台与 3D 交互可视化系统**。
 
@@ -16,12 +20,12 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 - **全生命周期高精度动力学重构**：不止于地月/地火转移段，而是覆盖发射入轨、中途修正（MCC）、捕获（LOI/MOI）、多星/着陆器分离、长期工作轨道驻留（Halo / DRO / NRHO / ELFO）、采样返回、拓展飞越（日地 L2 / 小行星）乃至受控撞月或任务终结。
 - **7D 变质量有限推力引擎**：基于权威文献与官方飞行报告的真实质量剖面、发动机推力与比冲（$I_{sp}$），完整记录点火/关机历元、燃烧时长、推进剂消耗、总 $\Delta v$ 与重力损失。
 - **实测星历与历史基准对账**：结合 JPL Horizons、NAIF/PDS、公开深空测控归档及官方飞行报告，对位置/速度误差、轨道根数与关键事件节点进行同基准定量校验。
-- **航天控制室风格 3D WebUI**：所有轨迹与遥测均直接源自 HPOP 数值积分产物（严禁前端开普勒近似），支持多参考系无缝切换、真实/增强天体尺度切换、多航天器分支同屏追踪、点火弧段高亮、实时遥测 HUD 与文献溯源。
+- **中英双语航天控制室风格 3D WebUI**：所有轨迹与遥测均直接源自 HPOP 数值积分产物（严禁前端开普勒近似），支持 `中文 / EN` 一键双语切换、多参考系无缝切换、真实/增强天体尺度切换、多航天器分支同屏追踪、点火弧段高亮、实时遥测 HUD 与文献溯源。
 - **标准化航天数据产物**：统一导出 21 列工程轨迹 CSV、标准 **CCSDS OEM v2.0**（`.oem`）星历文件、四联工程验证图件（`.png`）与结构化 JSON/Markdown 校验报告。
 
 ---
 
-## 任务覆盖进度（35 / 214）
+## 任务覆盖进度（43 / 224）
 
 > 完整任务清单与待重构路线图见 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
 
@@ -31,8 +35,8 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 | **阿波罗载人探月（NASA）** | 美国 | **9** | Apollo 8、10、11、12、13（含 PC+2 应急返航）、14–17 |
 | **美国无人月球与 Artemis** | 美国 | **10** | Clementine、Lunar Prospector、LRO & LCROSS、ARTEMIS P1/P2、GRAIL、LADEE、CAPSTONE、Artemis I & II |
 | **国际月球探测** | 日 / 欧 / 印 | **5** | Hiten（WSB 弹道捕获）、SMART-1（电推螺旋）、Kaguya、Chandrayaan-3、SLIM |
-| **火星探测（行星际首期）** | 中国 | **1** | 天问一号（Tianwen-1，含环绕器与祝融号着陆巡视器分支） |
-| **合计** | — | **35** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
+| **火星探测（行星际首期）** | 中 / 美 / 阿联酋 / 欧 / 印 | **9** | 天问一号 & 祝融号、MAVEN、希望号 (Hope)、火星快车 & 小猎犬 2 号、曼加里安号 (MOM)、MRO、2001 火星奥德赛、ExoMars TGO & 斯基亚帕雷利、毅力号 & 机智号 (Mars 2020) |
+| **合计** | — | **43** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
 
 <p align="center">
   <img src="hpop/outputs/figures/00_all_10_missions_overview.png" alt="中国探月 10 次任务轨道重构总览" width="49%" />
@@ -59,7 +63,7 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 - **在线访问（GitHub Pages）**：直接打开 [https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
 
-仓库已包含全部 35 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
+仓库已包含全部 43 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
 
 - **Windows**：双击根目录 [`start_webui.bat`](start_webui.bat)
 - **命令行**（Python 3.12+）：
@@ -97,10 +101,10 @@ uv run python scripts/run_all_missions.py        # 中国 10 次探月任务
 uv run python scripts/run_apollo_missions.py     # 阿波罗 9 次载人登月任务
 uv run python scripts/run_us_lunar_missions.py   # 美国无人月球任务
 uv run python scripts/run_intl_lunar_missions.py # 日/欧/印国际探月任务
-uv run python scripts/run_mars_missions.py       # 火星探测任务（天问一号）
+uv run python scripts/run_mars_missions.py       # 火星探测任务（9 项，多进程并行）
 
-# 天问一号实测/星历对账验证
-uv run python scripts/validate_tianwen1.py
+# 火星任务 JPL Horizons 实测星历定量对账验证
+uv run python scripts/validate_mars_missions.py
 
 # 轨迹 CSV 自动化质检（单调性 / NaN / 质量自洽 / 穿地 / 采样混叠检查）
 uv run python ../.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py \
@@ -117,7 +121,8 @@ uv run --directory hpop python webui/build_data.py
 
 ```text
 .
-├── README.md                         # 项目总览与使用指南
+├── README.md                         # 项目总览与使用指南（中文）
+├── README_EN.md                      # Project Overview & Guide (English)
 ├── AGENTS.md                         # 动力学建模铁律、3D WebUI 规范与协作准则
 ├── MISSIONS_TODO.md                  # 人类已发射地外航天任务（1958–2026+）重构总表与进度跟踪
 ├── start_webui.bat                   # Windows 一键启动 3D WebUI

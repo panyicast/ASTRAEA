@@ -72,6 +72,49 @@ MISSION_JOBS: dict[str, dict[str, Any]] = {
             ("horizons_mars_arr_1h.txt", "500@499", "2014-09-20 00:00", "2014-09-28 00:00", "1h"),
         ],
     },
+    "MRO": {
+        "scid": "-74",
+        "dir": "mro",
+        "source": "NASA/JPL Horizons (-74, Mars Reconnaissance Orbiter Reconstructed SPK)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "500@399", "2005-08-12 13:00", "2005-08-15 12:00", "1h"),
+            ("horizons_helio_cruise_12h.txt", "500@10", "2005-08-13 00:00", "2006-03-10 20:00", "12h"),
+            ("horizons_mars_arr_1h.txt", "500@499", "2006-03-08 00:00", "2006-03-14 00:00", "1h"),
+            ("horizons_mars_science_1h.txt", "500@499", "2006-11-10 00:00", "2006-11-12 00:00", "1h"),
+        ],
+    },
+    "MARS_ODYSSEY": {
+        "scid": "-53",
+        "dir": "mars_odyssey",
+        "source": "NASA/JPL Horizons (-53, 2001 Mars Odyssey Reconstructed SPK)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "500@399", "2001-04-07 16:00", "2001-04-10 12:00", "1h"),
+            ("horizons_helio_cruise_12h.txt", "500@10", "2001-04-08 00:00", "2001-10-24 00:00", "12h"),
+            ("horizons_mars_arr_1h.txt", "500@499", "2001-10-21 00:00", "2001-10-26 00:00", "1h"),
+            ("horizons_mars_science_1h.txt", "500@499", "2002-02-15 00:00", "2002-02-17 00:00", "1h"),
+        ],
+    },
+    "EXOMARS_TGO": {
+        "scid": "-143",
+        "dir": "exomars_tgo",
+        "source": "ESA SPICE / JPL Horizons (-143, ExoMars Trace Gas Orbiter)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "500@399", "2016-03-14 21:00", "2016-03-17 12:00", "1h"),
+            ("horizons_helio_cruise_12h.txt", "500@10", "2016-03-15 00:00", "2016-10-19 10:00", "12h"),
+            ("horizons_mars_arr_1h.txt", "500@499", "2016-10-16 00:00", "2016-10-24 00:00", "1h"),
+            ("horizons_mars_science_1h.txt", "500@499", "2018-04-25 00:00", "2018-04-27 00:00", "1h"),
+        ],
+    },
+    "MARS_2020": {
+        "scid": "-168",
+        "dir": "mars_2020",
+        "source": "NASA/JPL Horizons (-168, Mars 2020 Perseverance Reconstructed SPK)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "500@399", "2020-07-30 13:00", "2020-08-02 12:00", "1h"),
+            ("horizons_helio_cruise_12h.txt", "500@10", "2020-07-31 00:00", "2021-02-18 18:00", "12h"),
+            ("horizons_mars_arr_1h.txt", "500@499", "2021-02-16 00:00", "2021-02-18 20:00", "1h"),
+        ],
+    },
 }
 
 

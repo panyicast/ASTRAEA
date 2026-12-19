@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASTRAEA · 星轨志 — 人类地外航天任务高精度 3D 轨道重构图谱</title>
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
   <script type="importmap">
     {
       "imports": {
@@ -21,23 +21,27 @@
       <div class="brand">
         <div class="brand-dot"></div>
         <div>
-          <div class="brand-title">ASTRAEA · 星轨志</div>
-          <div class="brand-sub">人类地外航天任务高精度轨道重构图谱 (HPOP 3D Atlas)</div>
+          <div class="brand-title" data-i18n="brand_title">ASTRAEA · 星轨志</div>
+          <div class="brand-sub" data-i18n="brand_sub">人类地外航天任务高精度轨道重构图谱 (HPOP 3D Atlas)</div>
         </div>
       </div>
 
       <nav class="view-tabs" role="tablist">
         <button id="tab-3d" class="tab-btn active" data-view="3d">
-          <span class="tab-icon">◎</span> 3D 轨道视图
+          <span class="tab-icon">◎</span> <span data-i18n="tab_3d">3D 轨道视图</span>
         </button>
         <button id="tab-dossier" class="tab-btn" data-view="dossier">
-          <span class="tab-icon">▤</span> 任务详细数据页
+          <span class="tab-icon">▤</span> <span data-i18n="tab_dossier">任务详细数据页</span>
         </button>
       </nav>
 
       <div class="topbar-meta">
-        <span id="hdr-mission-badge" class="badge badge-cyan">加载中...</span>
+        <span id="hdr-mission-badge" class="badge badge-cyan" data-i18n="loading_short">加载中...</span>
         <span id="hdr-status-badge" class="badge badge-emerald">DE440s · HPOP</span>
+        <div id="lang-switcher" class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </div>
     </header>
 
@@ -45,17 +49,17 @@
       <!-- Left Mission Selector Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <div class="sidebar-title">已重构任务库 <span id="mission-count" class="count-pill">0</span></div>
+          <div class="sidebar-title"><span data-i18n="sidebar_title">已重构任务库</span> <span id="mission-count" class="count-pill">0</span></div>
           <div class="filter-pills">
-            <button class="pill active" data-filter="all">全部</button>
-            <button class="pill" data-filter="china_lunar">中国探月</button>
-            <button class="pill" data-filter="apollo_lunar">阿波罗</button>
-            <button class="pill" data-filter="us_lunar">美国探月</button>
-            <button class="pill" data-filter="intl_lunar">国际探月</button>
-            <button class="pill" data-filter="artemis_cislunar">深空 / NRHO</button>
-            <button class="pill" data-filter="mars">火星探测</button>
+            <button class="pill active" data-filter="all" data-i18n="filter_all">全部</button>
+            <button class="pill" data-filter="china_lunar" data-i18n="filter_china_lunar">中国探月</button>
+            <button class="pill" data-filter="apollo_lunar" data-i18n="filter_apollo_lunar">阿波罗</button>
+            <button class="pill" data-filter="us_lunar" data-i18n="filter_us_lunar">美国探月</button>
+            <button class="pill" data-filter="intl_lunar" data-i18n="filter_intl_lunar">国际探月</button>
+            <button class="pill" data-filter="artemis_cislunar" data-i18n="filter_artemis_cislunar">深空 / NRHO</button>
+            <button class="pill" data-filter="mars" data-i18n="filter_mars">火星探测</button>
           </div>
-          <input id="mission-search" class="search-input" type="search" placeholder="搜索任务名 / 年份 / 轨道..." />
+          <input id="mission-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="搜索任务名 / 年份 / 轨道..." />
         </div>
         <div id="mission-list" class="mission-list"></div>
       </aside>
@@ -69,35 +73,35 @@
           <!-- Top-Left 3D Controls HUD -->
           <div class="hud hud-top-left">
             <div class="hud-group">
-              <div class="hud-label">轨道参考系</div>
+              <div class="hud-label" data-i18n="hud_frame">轨道参考系</div>
               <div class="seg-control" id="frame-switcher">
-                <button class="seg-btn active" data-frame="EME2000" title="地心惯性系 EME2000/ICRF">地心 EME2000</button>
-                <button class="seg-btn" data-frame="LCI" title="月心惯性系 LCI">月心 LCI</button>
-                <button class="seg-btn" data-frame="SYNODIC" title="地月旋转会合系">地月旋转系</button>
-                <button class="seg-btn" data-frame="SE_SYNODIC" title="日地旋转会合系 (Sun-Earth L1/L2)">日地旋转系</button>
-                <button class="seg-btn" data-frame="HELIO" title="日心惯性系 ICRF (行星际转移)" style="display:none">日心 ICRF</button>
-                <button class="seg-btn" data-frame="MCI" title="火心惯性系 MCI (环火轨道)" style="display:none">火心 MCI</button>
+                <button class="seg-btn active" data-frame="EME2000" data-i18n="frame_eme2000" data-i18n-title="frame_eme2000_title" title="地心惯性系 EME2000/ICRF">地心 EME2000</button>
+                <button class="seg-btn" data-frame="LCI" data-i18n="frame_lci" data-i18n-title="frame_lci_title" title="月心惯性系 LCI">月心 LCI</button>
+                <button class="seg-btn" data-frame="SYNODIC" data-i18n="frame_synodic" data-i18n-title="frame_synodic_title" title="地月旋转会合系">地月旋转系</button>
+                <button class="seg-btn" data-frame="SE_SYNODIC" data-i18n="frame_se_synodic" data-i18n-title="frame_se_synodic_title" title="日地旋转会合系 (Sun-Earth L1/L2)">日地旋转系</button>
+                <button class="seg-btn" data-frame="HELIO" data-i18n="frame_helio" data-i18n-title="frame_helio_title" title="日心惯性系 ICRF (行星际转移)" style="display:none">日心 ICRF</button>
+                <button class="seg-btn" data-frame="MCI" data-i18n="frame_mci" data-i18n-title="frame_mci_title" title="火心惯性系 MCI (环火轨道)" style="display:none">火心 MCI</button>
               </div>
             </div>
 
             <div class="hud-group" id="branch-group" style="display:none">
-              <div class="hud-label">航天器分支</div>
+              <div class="hud-label" data-i18n="hud_branch">航天器分支</div>
               <div class="seg-control" id="branch-switcher"></div>
             </div>
 
             <div class="hud-group">
-              <div class="hud-label">视角聚焦与天体尺度</div>
+              <div class="hud-label" data-i18n="hud_cam_scale">视角聚焦与天体尺度</div>
               <div class="btn-row">
-                <button class="mini-btn" data-cam="overview">全景</button>
-                <button class="mini-btn" data-cam="sun" style="display:none">太阳</button>
-                <button class="mini-btn" data-cam="earth">地球</button>
-                <button class="mini-btn" data-cam="moon">月球</button>
-                <button class="mini-btn" data-cam="mars" style="display:none">火星</button>
-                <button class="mini-btn" data-cam="sc">追踪探测器</button>
+                <button class="mini-btn" data-cam="overview" data-i18n="cam_overview">全景</button>
+                <button class="mini-btn" data-cam="sun" data-i18n="cam_sun" style="display:none">太阳</button>
+                <button class="mini-btn" data-cam="earth" data-i18n="cam_earth">地球</button>
+                <button class="mini-btn" data-cam="moon" data-i18n="cam_moon">月球</button>
+                <button class="mini-btn" data-cam="mars" data-i18n="cam_mars" style="display:none">火星</button>
+                <button class="mini-btn" data-cam="sc" data-i18n="cam_sc">追踪探测器</button>
                 <button class="mini-btn toggle-on" id="btn-scale">1:1 真实尺度</button>
-                <button class="mini-btn toggle-on" id="btn-burns">点火点</button>
-                <button class="mini-btn toggle-on" id="btn-atmo" title="开关行星大气层（散射光晕与云层）">行星大气层</button>
-                <button class="mini-btn toggle-on" id="btn-phase-panel" title="一键切换显示或隐藏左下角任务分段轨道面板">分段列表</button>
+                <button class="mini-btn toggle-on" id="btn-burns" data-i18n="btn_burns">点火点</button>
+                <button class="mini-btn toggle-on" id="btn-atmo" data-i18n="btn_atmo" data-i18n-title="btn_atmo_title" title="开关行星大气层（散射光晕与云层）">行星大气层</button>
+                <button class="mini-btn toggle-on" id="btn-phase-panel" data-i18n="btn_phase_panel" data-i18n-title="btn_phase_panel_title" title="一键切换显示或隐藏左下角任务分段轨道面板">分段列表</button>
               </div>
             </div>
           </div>
@@ -109,16 +113,16 @@
                 <div id="hud-mission-name" class="hud-mission-name">—</div>
                 <div id="hud-mission-sub" class="hud-mission-sub">—</div>
               </div>
-              <button id="btn-open-dossier" class="link-btn">查看详实数据页 →</button>
+              <button id="btn-open-dossier" class="link-btn" data-i18n="btn_open_dossier">查看详实数据页 →</button>
             </div>
 
             <div class="telemetry-grid">
               <div class="telem-cell">
-                <span class="telem-k">当前历元 (UTC)</span>
+                <span class="telem-k" data-i18n="telem_utc">当前历元 (UTC)</span>
                 <span id="t-utc" class="telem-v mono">—</span>
               </div>
               <div class="telem-cell">
-                <span class="telem-k">任务阶段</span>
+                <span class="telem-k" data-i18n="telem_phase">任务阶段</span>
                 <span id="t-phase" class="telem-v phase-tag">—</span>
               </div>
               <div class="telem-cell">
@@ -134,7 +138,7 @@
                 <span id="t-vel" class="telem-v mono">—</span>
               </div>
               <div class="telem-cell">
-                <span class="telem-k">瞬时质量</span>
+                <span class="telem-k" data-i18n="telem_mass">瞬时质量</span>
                 <span id="t-mass" class="telem-v mono">—</span>
               </div>
             </div>
@@ -143,10 +147,10 @@
           <!-- Bottom-Left Mission Phase Legend -->
           <div class="hud hud-bottom-left" id="hud-phase-panel">
             <div class="hud-label-row">
-              <span class="hud-label">任务分段轨道（点击跳转 / 勾选显隐）</span>
+              <span class="hud-label" data-i18n="phase_panel_title">任务分段轨道（点击跳转 / 勾选显隐）</span>
               <div class="hud-label-actions">
-                <button id="btn-all-phases" class="tiny-link">全显</button>
-                <button id="btn-hide-phase-panel" class="tiny-link tiny-link-muted" title="隐藏任务分段轨道面板">隐藏</button>
+                <button id="btn-all-phases" class="tiny-link" data-i18n="phase_show_all">全显</button>
+                <button id="btn-hide-phase-panel" class="tiny-link tiny-link-muted" data-i18n="phase_hide" data-i18n-title="phase_hide_title" title="隐藏任务分段轨道面板">隐藏</button>
               </div>
             </div>
             <div id="phase-legend" class="phase-legend"></div>
@@ -154,7 +158,7 @@
 
           <!-- Bottom Playback Bar -->
           <div class="hud hud-playback">
-            <button id="btn-play" class="play-btn" title="播放 / 暂停">▶</button>
+            <button id="btn-play" class="play-btn" data-i18n-title="play_title" title="播放 / 暂停">▶</button>
             <div class="scrubber-wrap">
               <div id="timeline-markers" class="timeline-markers"></div>
               <input id="time-scrubber" type="range" min="0" max="10000" value="0" step="1" />
@@ -165,9 +169,9 @@
               </div>
             </div>
             <div class="speed-wrap">
-              <label for="speed-select">倍速</label>
-              <select id="speed-select" title="物理时间等速播放基准：1× = 1 天/秒">
-                <option value="0.000011574074">实时 (1s/s)</option>
+              <label for="speed-select" data-i18n="speed_label">倍速</label>
+              <select id="speed-select" data-i18n-title="speed_title" title="物理时间等速播放基准：1× = 1 天/秒">
+                <option value="0.000011574074" data-i18n="speed_realtime">实时 (1s/s)</option>
                 <option value="0.0001">0.0001× (8.6s/s)</option>
                 <option value="0.0005">0.0005× (43s/s)</option>
                 <option value="0.001">0.001× (1.4m/s)</option>
@@ -202,10 +206,10 @@
   </div>
 
   <!-- Spacecraft Image Lightbox Modal -->
-  <div id="sc-lightbox" class="sc-lightbox hidden" role="dialog" aria-modal="true" aria-label="航天器高清大图">
+  <div id="sc-lightbox" class="sc-lightbox hidden" role="dialog" aria-modal="true" data-i18n-aria="lightbox_aria" aria-label="航天器高清大图">
     <div class="sc-lightbox-backdrop" id="sc-lightbox-backdrop"></div>
     <div class="sc-lightbox-dialog">
-      <button id="sc-lightbox-close" class="sc-lightbox-close" title="关闭 (ESC)">✕</button>
+      <button id="sc-lightbox-close" class="sc-lightbox-close" data-i18n-title="lightbox_close" title="关闭 (ESC)">✕</button>
       <div class="sc-lightbox-stage">
         <img id="sc-lightbox-img" src="" alt="" />
       </div>
@@ -219,6 +223,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

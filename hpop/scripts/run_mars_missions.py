@@ -126,10 +126,13 @@ def _run_one_mission_worker(mid: str) -> tuple[str, dict]:
         print(f"=== [{mid}] Starting Mars HPOP reconstruction ===", flush=True)
         res = MARS_MISSION_RUNNERS[mid](ephem, eg, mg, mars_g)
         s = res.summary
+        moi_s = s.get("moi_burn_s", 0.0)
+        moi_dv = s.get("moi_dv_ms", 0.0)
+        f_mass = s.get("final_orbiter_mass_kg", s.get("final_mass_kg", 0.0))
         print(
             f"[DONE] {res.mission_id}: C3={s['c3_km2_s2']} km2/s2, "
-            f"MOI={s['moi_burn_s']}s ({s['moi_dv_ms']} m/s), Total dV={s['total_dv_ms']} m/s, "
-            f"Final Mass={s['final_orbiter_mass_kg']} kg (margin {s['propellant_margin_kg']} kg)",
+            f"MOI={moi_s}s ({moi_dv} m/s), Total dV={s['total_dv_ms']} m/s, "
+            f"Final Mass={f_mass} kg (margin {s['propellant_margin_kg']} kg)",
             flush=True,
         )
         fm_ref = HPOPForceModel(ephem, eg, mg, res.sc_config, ForceModelConfig(central_body="sun"), mars_gravity=mars_g)
