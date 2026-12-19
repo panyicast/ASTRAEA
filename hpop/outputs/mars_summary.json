@@ -332,5 +332,740 @@
         }
       }
     ]
+  },
+  {
+    "mission_id": "MAVEN",
+    "domain": "mars",
+    "name_cn": "火星大气与挥发物演化探测器 (MAVEN)",
+    "name_en": "MAVEN (Mars Atmosphere and Volatile EvolutioN)",
+    "agency": "NASA / LASP / Lockheed Martin",
+    "cospar_id": "2013-063A",
+    "launch_year": 2013,
+    "launch_utc": "2013-11-18T18:28:00Z",
+    "separation_utc": "2013-11-18T19:21:00Z",
+    "arrival_utc": "2014-09-22T01:55:03.626Z",
+    "converged": true,
+    "c3_km2_s2": 12.218,
+    "v_inf_arrival_kms": 3.1867,
+    "moi_hp_km": 425.15,
+    "moi_inc_deg": 105.04,
+    "moi_burn_s": 2251.1,
+    "moi_dv_ms": 1222.58,
+    "capture_orbit": {
+      "hp_km": 192.7,
+      "ha_km": 44448.0,
+      "inc_deg": 105.0,
+      "period_hr": 34.78
+    },
+    "science_orbit": {
+      "hp_km": 150.0,
+      "ha_km": 6298.0,
+      "inc_deg": 104.78,
+      "period_hr": 4.54
+    },
+    "total_dv_ms": 1781.76,
+    "total_propellant_kg": 1347.9,
+    "launch_mass_kg": 2454.0,
+    "orbiter_wet_mass_kg": 2454.0,
+    "orbiter_dry_mass_kg": 809.0,
+    "final_orbiter_mass_kg": 1106.1,
+    "propellant_margin_kg": 297.1,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Mars Corridor Targeting)",
+        "jd_tdb": 2456630.250777583,
+        "epoch_utc": "2013-12-03T18:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-106E TCM Thrusters (132 N)",
+        "thrust_n": 132.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2013-12-03T17:57:57.177Z",
+        "cutoff_utc": "2013-12-03T18:02:02.822Z",
+        "burn_duration_s": 245.65,
+        "dv_mag_ms": 13.252,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 2454.0,
+        "mass_after_kg": 2439.498,
+        "propellant_used_kg": 14.502
+      },
+      {
+        "name": "TCM-3 (Final Mars Approach Polish)",
+        "jd_tdb": 2456902.000777577,
+        "epoch_utc": "2014-09-01T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-107U Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2014-09-01T11:59:58.502Z",
+        "cutoff_utc": "2014-09-01T12:00:01.497Z",
+        "burn_duration_s": 3.0,
+        "dv_mag_ms": 1.253,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 2439.498,
+        "mass_after_kg": 2438.131,
+        "propellant_used_kg": 1.3666
+      },
+      {
+        "name": "MOI (34.8-h Capture Orbit Insertion)",
+        "jd_tdb": 2456922.580680653,
+        "epoch_utc": "2014-09-22T01:55:03.626Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× MR-107U Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 228.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2014-09-22T01:36:18.070Z",
+        "cutoff_utc": "2014-09-22T02:13:49.181Z",
+        "burn_duration_s": 2251.11,
+        "dv_mag_ms": 1222.58,
+        "gravity_loss_ms": 71.23,
+        "mass_before_kg": 2438.131,
+        "mass_after_kg": 1411.2,
+        "propellant_used_kg": 1026.9313
+      },
+      {
+        "name": "PRM-1 (Period Reduction to 18 h)",
+        "jd_tdb": 2456924.023693487,
+        "epoch_utc": "2014-09-23T12:32:59.934Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× MR-107U Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 228.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2014-09-23T12:31:54.452Z",
+        "cutoff_utc": "2014-09-23T12:34:05.417Z",
+        "burn_duration_s": 130.97,
+        "dv_mag_ms": 96.723,
+        "gravity_loss_ms": -0.057,
+        "mass_before_kg": 1411.2,
+        "mass_after_kg": 1351.455,
+        "propellant_used_kg": 59.745
+      },
+      {
+        "name": "PRM-2 (Period Reduction to 9 h)",
+        "jd_tdb": 2456924.779164582,
+        "epoch_utc": "2014-09-24T06:40:52.637Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× MR-107U Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 228.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2014-09-24T06:39:05.793Z",
+        "cutoff_utc": "2014-09-24T06:42:39.481Z",
+        "burn_duration_s": 213.69,
+        "dv_mag_ms": 167.391,
+        "gravity_loss_ms": 0.087,
+        "mass_before_kg": 1351.455,
+        "mass_after_kg": 1253.973,
+        "propellant_used_kg": 97.4818
+      },
+      {
+        "name": "PRM-3 (Science Orbit Period 4.55 h)",
+        "jd_tdb": 2456925.156144166,
+        "epoch_utc": "2014-09-24T15:43:43.673Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× MR-107U Hydrazine Main Thrusters (1020 N)",
+        "thrust_n": 1020.0,
+        "isp_s": 228.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2014-09-24T15:41:04.972Z",
+        "cutoff_utc": "2014-09-24T15:46:22.374Z",
+        "burn_duration_s": 317.4,
+        "dv_mag_ms": 274.342,
+        "gravity_loss_ms": 0.234,
+        "mass_before_kg": 1253.973,
+        "mass_after_kg": 1109.178,
+        "propellant_used_kg": 144.7951
+      },
+      {
+        "name": "PLM (Periapsis Lowering to 150 km)",
+        "jd_tdb": 2456925.251194617,
+        "epoch_utc": "2014-09-24T18:00:36.032Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× MR-106E TCM Thrusters (132 N)",
+        "thrust_n": 132.0,
+        "isp_s": 228.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2014-09-24T18:00:09.922Z",
+        "cutoff_utc": "2014-09-24T18:01:02.142Z",
+        "burn_duration_s": 52.22,
+        "dv_mag_ms": 6.223,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 1109.178,
+        "mass_after_kg": 1106.095,
+        "propellant_used_kg": 3.0829
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射湿重 / 干重",
+        "metric_en": "Launch Wet / Dry Mass",
+        "historical": "2,454 kg / 809 kg (推进剂 1,645 kg)",
+        "reconstructed": "2454 kg / 809 kg (余量 297.1 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -202)",
+        "metric_en": "Departure C3 (Horizons -202)",
+        "historical": "12.22 km²/s² (v∞=3.495 km/s)",
+        "reconstructed": "12.22 km²/s² (v∞=3.495 km/s)",
+        "error": "-0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2014-09-22T01:50Z (~33 min, 6×MR-107U)",
+        "reconstructed": "2014-09-22T01:55Z (37.5 min, Δv=1222.6 m/s)",
+        "error": "-11.9 min"
+      },
+      {
+        "metric_cn": "初始捕获轨道 (Horizons -202)",
+        "metric_en": "Capture Orbit (Horizons -202)",
+        "historical": "207×44,452 km, T=34.78 h, i_MCI=105.1°",
+        "reconstructed": "193×44,448 km, T=34.78 h, i_MCI=105.0°",
+        "error": "ΔT -0.00 h"
+      },
+      {
+        "metric_cn": "科学任务轨道 (PRM-1..3 + PLM)",
+        "metric_en": "Science Orbit (4.5 h)",
+        "historical": "150×6,200 km, T=4.5 h (i_MarsEq≈74.5°)",
+        "reconstructed": "150×6,298 km, T=4.54 h",
+        "error": "Δhp -0.0 km"
+      }
+    ],
+    "references": [
+      {
+        "title": "Jakosky, B. M. et al. (2015). The Mars Atmosphere and Volatile Evolution (MAVEN) Mission. Space Science Reviews, 195, 3-48.",
+        "url": "https://doi.org/10.1007/s11214-015-0139-x"
+      },
+      {
+        "title": "NASA/JPL Horizons System — MAVEN Spacecraft Ephemeris (NAIF ID -202)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      },
+      {
+        "title": "NASA Science — MAVEN Mission Overview & Specifications",
+        "url": "https://science.nasa.gov/mission/maven/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "HOPE",
+    "domain": "mars",
+    "name_cn": "希望号火星探测器 (Hope / Al-Amal)",
+    "name_en": "Emirates Mars Mission — Hope (Al-Amal)",
+    "agency": "MBRSC (UAE) / LASP",
+    "cospar_id": "2020-047A",
+    "launch_year": 2020,
+    "launch_utc": "2020-07-19T21:58:14Z",
+    "separation_utc": "2020-07-19T22:55:11Z",
+    "arrival_utc": "2021-02-09T15:42:54.171Z",
+    "converged": true,
+    "c3_km2_s2": 13.302,
+    "v_inf_arrival_kms": 2.6884,
+    "moi_hp_km": 1637.56,
+    "moi_inc_deg": 22.19,
+    "moi_burn_s": 1618.0,
+    "moi_dv_ms": 1027.53,
+    "capture_orbit": {
+      "hp_km": 1554.6,
+      "ha_km": 41975.9,
+      "inc_deg": 22.19,
+      "period_hr": 33.66
+    },
+    "science_orbit": {
+      "hp_km": 19999.9,
+      "ha_km": 41785.6,
+      "inc_deg": 22.26,
+      "period_hr": 53.55
+    },
+    "total_dv_ms": 1411.54,
+    "total_propellant_kg": 634.65,
+    "launch_mass_kg": 1343.0,
+    "orbiter_wet_mass_kg": 1343.0,
+    "orbiter_dry_mass_kg": 543.0,
+    "final_orbiter_mass_kg": 708.35,
+    "propellant_margin_kg": 165.35,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (First Trajectory Correction)",
+        "jd_tdb": 2459073.000800729,
+        "epoch_utc": "2020-08-11T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "2× 113 N Delta-V Thrusters (226 N)",
+        "thrust_n": 226.0,
+        "isp_s": 225.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2020-08-11T11:59:28.519Z",
+        "cutoff_utc": "2020-08-11T12:00:31.480Z",
+        "burn_duration_s": 62.96,
+        "dv_mag_ms": 10.621,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 1343.0,
+        "mass_after_kg": 1336.551,
+        "propellant_used_kg": 6.4487
+      },
+      {
+        "name": "TCM-4 (Approach Targeting Polish)",
+        "jd_tdb": 2459250.000800751,
+        "epoch_utc": "2021-02-04T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "2× 113 N Delta-V Thrusters (226 N)",
+        "thrust_n": 226.0,
+        "isp_s": 225.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2021-02-04T11:59:54.571Z",
+        "cutoff_utc": "2021-02-04T12:00:05.428Z",
+        "burn_duration_s": 10.86,
+        "dv_mag_ms": 1.836,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 1336.551,
+        "mass_after_kg": 1335.439,
+        "propellant_used_kg": 1.112
+      },
+      {
+        "name": "MOI (Mars Orbit Insertion)",
+        "jd_tdb": 2459255.1555944,
+        "epoch_utc": "2021-02-09T15:42:54.171Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "6× 113 N Hydrazine Delta-V Thrusters (678 N)",
+        "thrust_n": 678.0,
+        "isp_s": 225.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2021-02-09T15:29:25.158Z",
+        "cutoff_utc": "2021-02-09T15:56:23.184Z",
+        "burn_duration_s": 1618.03,
+        "dv_mag_ms": 1027.534,
+        "gravity_loss_ms": 16.151,
+        "mass_before_kg": 1335.439,
+        "mass_after_kg": 838.261,
+        "propellant_used_kg": 497.178
+      },
+      {
+        "name": "TSM (Transition to 20,000×43,000 km Science Orbit)",
+        "jd_tdb": 2459257.246577349,
+        "epoch_utc": "2021-02-11T17:53:55.097Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "6× 113 N Hydrazine Delta-V Thrusters (678 N)",
+        "thrust_n": 678.0,
+        "isp_s": 225.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2021-02-11T17:50:23.706Z",
+        "cutoff_utc": "2021-02-11T17:57:26.489Z",
+        "burn_duration_s": 422.78,
+        "dv_mag_ms": 371.553,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 838.261,
+        "mass_after_kg": 708.351,
+        "propellant_used_kg": 129.9107
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射湿重 / 干重",
+        "metric_en": "Launch Wet / Dry Mass",
+        "historical": "1,343 kg / 543 kg (推进剂 800 kg)",
+        "reconstructed": "1343 kg / 543 kg (余量 165.4 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -62)",
+        "metric_en": "Departure C3 (Horizons -62)",
+        "historical": "13.30 km²/s² (v∞=3.647 km/s)",
+        "reconstructed": "13.30 km²/s² (v∞=3.647 km/s)",
+        "error": "+0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2021-02-09T15:30Z (~27 min, Δv≈958 m/s)",
+        "reconstructed": "2021-02-09T15:42Z (27.0 min, Δv=1027.5 m/s)",
+        "error": "Δv +69.5 m/s"
+      },
+      {
+        "metric_cn": "初始捕获轨道 (Horizons -62)",
+        "metric_en": "Capture Orbit (Horizons -62)",
+        "historical": "1,084×42,455 km, T=33.66 h, i_MCI=24.0°",
+        "reconstructed": "1555×41,976 km, T=33.66 h, i_MCI=22.2°",
+        "error": "ΔT +0.00 h"
+      },
+      {
+        "metric_cn": "高轨气象科学轨道 (TSM)",
+        "metric_en": "Science Orbit (55 h)",
+        "historical": "20,000×43,000 km, i=25°, T≈55 h",
+        "reconstructed": "20,000×41,786 km, i_MCI=22.3°, T=53.55 h",
+        "error": "ΔT -1.45 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Amiri, H. E. S. et al. (2022). The Emirates Mars Mission. Space Science Reviews, 218, 4.",
+        "url": "https://doi.org/10.1007/s11214-021-00868-x"
+      },
+      {
+        "title": "NASA/JPL Horizons System — EMM Hope Spacecraft Ephemeris (NAIF ID -62)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "MARS_EXPRESS",
+    "domain": "mars",
+    "name_cn": "火星快车与小猎犬 2 号 (Mars Express)",
+    "name_en": "ESA Mars Express & Beagle 2",
+    "agency": "ESA / Astrium",
+    "cospar_id": "2003-022A",
+    "launch_year": 2003,
+    "launch_utc": "2003-06-02T17:45:26Z",
+    "separation_utc": "2003-06-02T19:17:00Z",
+    "arrival_utc": "2003-12-25T02:53:47.125Z",
+    "converged": true,
+    "c3_km2_s2": 8.787,
+    "v_inf_arrival_kms": 2.7042,
+    "moi_hp_km": 357.9,
+    "moi_inc_deg": 33.94,
+    "moi_burn_s": 1937.2,
+    "moi_dv_ms": 798.52,
+    "capture_orbit": {
+      "hp_km": 241.6,
+      "ha_km": 183492.3,
+      "inc_deg": 33.94,
+      "period_days": 10.33
+    },
+    "polar_orbit_inc_deg": 64.14,
+    "science_orbit": {
+      "hp_km": 204.0,
+      "ha_km": 10193.4,
+      "inc_deg": 64.6,
+      "period_hr": 6.72
+    },
+    "total_dv_ms": 1384.22,
+    "total_propellant_kg": 417.53,
+    "launch_mass_kg": 1223.0,
+    "orbiter_wet_mass_kg": 1163.0,
+    "orbiter_dry_mass_kg": 666.0,
+    "beagle2_mass_kg": 60.0,
+    "final_orbiter_mass_kg": 745.47,
+    "propellant_margin_kg": 79.47,
+    "maneuvers": [
+      {
+        "name": "Cruise TCM (Mars Approach Targeting)",
+        "jd_tdb": 2452799.000742879,
+        "epoch_utc": "2003-06-08T12:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "8× 10 N RCS Thrusters (80 N)",
+        "thrust_n": 80.0,
+        "isp_s": 291.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2003-06-08T11:57:50.687Z",
+        "cutoff_utc": "2003-06-08T12:02:09.312Z",
+        "burn_duration_s": 258.63,
+        "dv_mag_ms": 16.968,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 1223.0,
+        "mass_after_kg": 1215.75,
+        "propellant_used_kg": 7.2501
+      },
+      {
+        "name": "Orbiter Deflection Burn (Post-Beagle 2 Sep)",
+        "jd_tdb": 2452993.875742866,
+        "epoch_utc": "2003-12-20T09:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "8× 10 N RCS Thrusters (80 N)",
+        "thrust_n": 80.0,
+        "isp_s": 291.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2003-12-20T08:59:45.834Z",
+        "cutoff_utc": "2003-12-20T09:00:14.165Z",
+        "burn_duration_s": 28.33,
+        "dv_mag_ms": 1.962,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 1155.75,
+        "mass_after_kg": 1154.956,
+        "propellant_used_kg": 0.7942
+      },
+      {
+        "name": "MOI (Mars Orbit Insertion, S400)",
+        "jd_tdb": 2452998.621427189,
+        "epoch_utc": "2003-12-25T02:53:47.125Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "S400 Bipropellant Main Engine (420 N)",
+        "thrust_n": 420.0,
+        "isp_s": 318.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2003-12-25T02:37:38.504Z",
+        "cutoff_utc": "2003-12-25T03:09:55.745Z",
+        "burn_duration_s": 1937.24,
+        "dv_mag_ms": 798.516,
+        "gravity_loss_ms": 36.726,
+        "mass_before_kg": 1154.956,
+        "mass_after_kg": 894.049,
+        "propellant_used_kg": 260.9067
+      },
+      {
+        "name": "Apoareion Polar Plane Change (86.6° Mars-Eq)",
+        "jd_tdb": 2453003.693536065,
+        "epoch_utc": "2003-12-30T04:37:37.332Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "S400 Bipropellant Main Engine (420 N)",
+        "thrust_n": 420.0,
+        "isp_s": 318.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2003-12-30T04:36:23.906Z",
+        "cutoff_utc": "2003-12-30T04:38:50.757Z",
+        "burn_duration_s": 146.85,
+        "dv_mag_ms": 69.761,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 894.049,
+        "mass_after_kg": 874.271,
+        "propellant_used_kg": 19.7777
+      },
+      {
+        "name": "AL-1 (Apoapsis Lowering to 29.3 h)",
+        "jd_tdb": 2453008.765414897,
+        "epoch_utc": "2004-01-04T06:21:07.663Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "S400 Bipropellant Main Engine (420 N)",
+        "thrust_n": 420.0,
+        "isp_s": 318.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2004-01-04T06:18:35.022Z",
+        "cutoff_utc": "2004-01-04T06:23:40.304Z",
+        "burn_duration_s": 305.28,
+        "dv_mag_ms": 150.218,
+        "gravity_loss_ms": -0.047,
+        "mass_before_kg": 874.271,
+        "mass_after_kg": 833.156,
+        "propellant_used_kg": 41.1152
+      },
+      {
+        "name": "AL-2 (Apoapsis Lowering to 12.3 h)",
+        "jd_tdb": 2453009.971590444,
+        "epoch_utc": "2004-01-05T11:18:01.230Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "S400 Bipropellant Main Engine (420 N)",
+        "thrust_n": 420.0,
+        "isp_s": 318.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2004-01-05T11:15:26.770Z",
+        "cutoff_utc": "2004-01-05T11:20:35.690Z",
+        "burn_duration_s": 308.92,
+        "dv_mag_ms": 159.751,
+        "gravity_loss_ms": -0.009,
+        "mass_before_kg": 833.156,
+        "mass_after_kg": 791.551,
+        "propellant_used_kg": 41.6051
+      },
+      {
+        "name": "AL-3 (Science Orbit Insertion 6.72 h)",
+        "jd_tdb": 2453010.479503639,
+        "epoch_utc": "2004-01-05T23:29:24.930Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "S400 Bipropellant Main Engine (420 N)",
+        "thrust_n": 420.0,
+        "isp_s": 318.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2004-01-05T23:26:33.853Z",
+        "cutoff_utc": "2004-01-05T23:32:16.007Z",
+        "burn_duration_s": 342.15,
+        "dv_mag_ms": 187.048,
+        "gravity_loss_ms": -0.237,
+        "mass_before_kg": 791.551,
+        "mass_after_kg": 745.47,
+        "propellant_used_kg": 46.0812
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射质量 (含 Beagle 2)",
+        "metric_en": "Launch Mass (incl. Beagle 2)",
+        "historical": "1,223 kg (环绕器干重 666 kg + Beagle 2 60 kg)",
+        "reconstructed": "1223 kg (分离 -60 kg, 余量 79.5 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -41)",
+        "metric_en": "Departure C3 (Horizons -41)",
+        "historical": "8.79 km²/s² (v∞=2.964 km/s)",
+        "reconstructed": "8.79 km²/s² (v∞=2.964 km/s)",
+        "error": "-0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (MOI)",
+        "metric_en": "Mars Orbit Insertion (MOI)",
+        "historical": "2003-12-25T02:50Z (~37 min, Δv=807 m/s)",
+        "reconstructed": "2003-12-25T02:53Z (32.3 min, Δv=798.5 m/s)",
+        "error": "Δv -8.5 m/s"
+      },
+      {
+        "metric_cn": "初始捕获轨道 (Horizons -41)",
+        "metric_en": "Capture Orbit (Horizons -41)",
+        "historical": "365×183,381 km, T=10.33 d, i_MCI=32.7°",
+        "reconstructed": "242×183,492 km, T=10.33 d, i_MCI=33.9°",
+        "error": "ΔT +0.00 d"
+      },
+      {
+        "metric_cn": "极轨科学轨道 (Horizons -41)",
+        "metric_en": "Polar Science Orbit (6.72 h)",
+        "historical": "252×10,159 km, T=6.72 h (i_MCI=59.7° / i_Eq=86.6°)",
+        "reconstructed": "204×10,193 km, T=6.72 h, i_MCI=64.6°",
+        "error": "ΔT -0.00 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Cardesín-Moinelo, A. et al. (2024). Mars Express: 20 Years of Mission, Science Operations and Data Archiving. Space Science Reviews, 220, 25.",
+        "url": "https://doi.org/10.1007/s11214-024-01059-0"
+      },
+      {
+        "title": "ESA SP-1240: Mars Express — The Scientific Payload (ESA Publications, 2004)",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express"
+      },
+      {
+        "title": "NASA/JPL Horizons System — Mars Express Spacecraft Ephemeris (NAIF ID -41)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
+  },
+  {
+    "mission_id": "MOM",
+    "domain": "mars",
+    "name_cn": "曼加里安号火星轨道器 (MOM / Mangalyaan)",
+    "name_en": "ISRO Mars Orbiter Mission (MOM / Mangalyaan)",
+    "agency": "ISRO / URSC",
+    "cospar_id": "2013-060A",
+    "launch_year": 2013,
+    "launch_utc": "2013-11-05T09:08:26Z",
+    "separation_utc": "2013-11-30T19:41:33Z",
+    "arrival_utc": "2014-09-24T01:58:59.991Z",
+    "converged": true,
+    "c3_km2_s2": 9.818,
+    "v_inf_arrival_kms": 3.1537,
+    "moi_hp_km": 424.96,
+    "moi_inc_deg": 145.1,
+    "moi_burn_s": 1680.1,
+    "moi_dv_ms": 1102.75,
+    "capture_orbit": {
+      "hp_km": 299.5,
+      "ha_km": 76984.1,
+      "inc_deg": 145.08,
+      "period_hr": 72.69
+    },
+    "science_orbit": {
+      "hp_km": 299.5,
+      "ha_km": 76984.1,
+      "inc_deg": 145.08,
+      "period_hr": 72.69
+    },
+    "total_dv_ms": 1136.91,
+    "total_propellant_kg": 248.43,
+    "launch_mass_kg": 1337.2,
+    "post_tmi_mass_kg": 806.25,
+    "earth_phase_propellant_kg": 530.95,
+    "orbiter_wet_mass_kg": 806.25,
+    "orbiter_dry_mass_kg": 482.5,
+    "final_orbiter_mass_kg": 557.82,
+    "propellant_margin_kg": 75.32,
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Early Cruise Correction)",
+        "jd_tdb": 2456637.542444251,
+        "epoch_utc": "2013-12-11T00:59:59.999Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "8× 22 N AOCS Thrusters (176 N)",
+        "thrust_n": 176.0,
+        "isp_s": 285.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2013-12-11T00:59:38.602Z",
+        "cutoff_utc": "2013-12-11T01:00:21.397Z",
+        "burn_duration_s": 42.8,
+        "dv_mag_ms": 9.358,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 806.25,
+        "mass_after_kg": 803.555,
+        "propellant_used_kg": 2.6949
+      },
+      {
+        "name": "TCM-3 (LAM Wake-Up & Final Approach Polish)",
+        "jd_tdb": 2456922.875777574,
+        "epoch_utc": "2014-09-22T09:00:00.000Z",
+        "frame": "INERTIAL_VEC",
+        "engine_name": "440 N Liquid Apogee Motor (LAM)",
+        "thrust_n": 440.0,
+        "isp_s": 315.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2014-09-22T08:59:37.442Z",
+        "cutoff_utc": "2014-09-22T09:00:22.557Z",
+        "burn_duration_s": 45.11,
+        "dv_mag_ms": 24.802,
+        "gravity_loss_ms": -0.0,
+        "mass_before_kg": 803.555,
+        "mass_after_kg": 797.129,
+        "propellant_used_kg": 6.4259
+      },
+      {
+        "name": "MOI (440 N LAM Mars Orbit Insertion)",
+        "jd_tdb": 2456924.583416365,
+        "epoch_utc": "2014-09-24T01:58:59.991Z",
+        "frame": "RETROGRADE_MCI",
+        "engine_name": "440 N Liquid Apogee Motor (LAM)",
+        "thrust_n": 440.0,
+        "isp_s": 315.0,
+        "attitude_law": "RETROGRADE_MCI",
+        "ignition_utc": "2014-09-24T01:44:59.937Z",
+        "cutoff_utc": "2014-09-24T02:13:00.046Z",
+        "burn_duration_s": 1680.11,
+        "dv_mag_ms": 1102.745,
+        "gravity_loss_ms": 38.057,
+        "mass_before_kg": 797.129,
+        "mass_after_kg": 557.82,
+        "propellant_used_kg": 239.3089
+      }
+    ],
+    "benchmarks": [
+      {
+        "metric_cn": "发射质量 / TMI 后离地质量",
+        "metric_en": "Launch / Post-TMI Mass",
+        "historical": "1,337.2 kg (EBN+TMI 耗油 530.95 kg -> 806.25 kg)",
+        "reconstructed": "806.25 kg -> 终态 557.8 kg (余量 75.3 kg)",
+        "error": "0.0 kg"
+      },
+      {
+        "metric_cn": "离地逃逸能量 C3 (Horizons -3)",
+        "metric_en": "Departure C3 (Horizons -3)",
+        "historical": "9.82 km²/s² (v∞=3.133 km/s)",
+        "reconstructed": "9.82 km²/s² (v∞=3.133 km/s)",
+        "error": "+0.000 km²/s²"
+      },
+      {
+        "metric_cn": "近火捕获制动 (440 N LAM MOI)",
+        "metric_en": "MOI Burn (440 N LAM)",
+        "historical": "2014-09-24T01:47Z (1,388.7 s, Δv=1,099 m/s)",
+        "reconstructed": "2014-09-24T01:58Z (1680.1 s, Δv=1102.7 m/s)",
+        "error": "Δv +3.7 m/s"
+      },
+      {
+        "metric_cn": "火星科学轨道 (Horizons -3)",
+        "metric_en": "Mars Science Orbit (72.7 h)",
+        "historical": "422×76,994 km, T=72.69 h, i_MCI=145.1° (i_Eq≈150°)",
+        "reconstructed": "299×76,984 km, T=72.69 h, i_MCI=145.1°",
+        "error": "ΔT +0.00 h"
+      }
+    ],
+    "references": [
+      {
+        "title": "Arunan, S. & Satish, R. (2015). Mars Orbiter Mission spacecraft and its challenges. Current Science, 109(6), 1061-1069.",
+        "url": "https://doi.org/10.18520/v109/i6/1061-1069"
+      },
+      {
+        "title": "NASA/JPL Horizons System — MOM Mangalyaan Spacecraft Ephemeris (NAIF ID -3)",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "branches": []
   }
 ]

@@ -169,9 +169,18 @@ def solve_heliocentric_dsm_to_mars(
     _, v_mars_nom = ephem.mars_heliocentric_state(jd_moi_nom)
     v_inf_est = v2_lam - v_mars_nom
     v_inf_hat = v_inf_est / max(1e-9, float(np.linalg.norm(v_inf_est)))
-    # Equatorial aiming direction perpendicular to incoming v_inf (prograde equatorial B-vector)
-    b_eq = np.cross(np.array([0.0, 0.0, 1.0]), v_inf_hat)
-    b_eq = b_eq / max(1e-9, float(np.linalg.norm(b_eq)))
+    # B-plane orthonormal basis: b_pro gives prograde h_z > 0, b_pol gives polar h_z ~ 0
+    b_pro = np.cross(v_inf_hat, np.array([0.0, 0.0, 1.0]))
+    b_pro_n = float(np.linalg.norm(b_pro))
+    if b_pro_n < 1e-6:
+        b_pro = np.cross(v_inf_hat, np.array([0.0, 1.0, 0.0]))
+        b_pro_n = float(np.linalg.norm(b_pro))
+    b_pro = b_pro / b_pro_n
+    b_pol = np.cross(v_inf_hat, b_pro)
+    b_pol = b_pol / max(1e-9, float(np.linalg.norm(b_pol)))
+    inc_rad = math.radians(target_inc_deg)
+    b_aim = math.cos(inc_rad) * b_pro + math.sin(inc_rad) * b_pol
+    b_aim = b_aim / max(1e-9, float(np.linalg.norm(b_aim)))
 
     def _mars_guard_ev(t_s: float, y: np.ndarray) -> float:
         if t_s < tof_nom - 5.0 * SECONDS_PER_DAY:
@@ -183,8 +192,8 @@ def solve_heliocentric_dsm_to_mars(
     _mars_guard_ev.terminal = True
     _mars_guard_ev.direction = -1.0
 
-    # Stage 2: 3D Mars B-plane offset hit (aim 20,000 km off Mars center to avoid r->0 singularity)
-    r_offset_km = 20000.0 * b_eq
+    # Stage 2: 3D Mars B-plane offset hit on the correct prograde/polar/retrograde side
+    r_offset_km = 8000.0 * b_aim
 
     def res_hit(dv: np.ndarray) -> np.ndarray:
         try:
@@ -241,6 +250,6 @@ def solve_heliocentric_dsm_to_mars(
         except RuntimeError:
             return np.full(3, 1e4)
 
-    sol_arr = least_squares(res_arr, dv_seed, xtol=1e-10, ftol=1e-10, diff_step=1e-6, max_nfev=45)
+    sol_arr = least_squares(res_arr, dv_seed, xtol=1e-10, ftol=1e-10, diff_step=1e-6, max_nfev=75)
     hp_f, inc_f, dt_f, jd_p_f = eval_mars_arrival(sol_arr.x, rtol=1e-11, method="DOP853")
     return sol_arr.x, jd_p_f

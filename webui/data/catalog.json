@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 35,
+  "mission_count": 39,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -534,6 +534,70 @@
       "tof_days": 321.326,
       "total_dv_ms": 2204.9,
       "phase_count": 23,
+      "converged": true
+    },
+    {
+      "mission_id": "MAVEN",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "MAVEN 火星大气探测器",
+      "name_en": "MAVEN",
+      "agency": "NASA",
+      "year": 2013,
+      "launch_utc": "2013-11-18T18:28:00Z",
+      "orbit_type_cn": "10 个月 Type-II 地火转移 + 35h 捕获轨 + 三级 PRM 缩周期入 4.5h 科学轨",
+      "tof_days": 319.944,
+      "total_dv_ms": 1781.8,
+      "phase_count": 16,
+      "converged": true
+    },
+    {
+      "mission_id": "HOPE",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "希望号 (Hope / Al-Amal)",
+      "name_en": "Hope (Al-Amal)",
+      "agency": "MBRSC",
+      "year": 2020,
+      "launch_utc": "2020-07-19T21:58:14Z",
+      "orbit_type_cn": "Type-I 地火转移 + 33.7h 捕获轨 + 远火点 TSM 升入 20,000×42,000 km 气象高轨",
+      "tof_days": 221.793,
+      "total_dv_ms": 1411.5,
+      "phase_count": 10,
+      "converged": true
+    },
+    {
+      "mission_id": "MARS_EXPRESS",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "火星快车 (Mars Express)",
+      "name_en": "Mars Express & Beagle 2",
+      "agency": "ESA",
+      "year": 2003,
+      "launch_utc": "2003-06-02T17:45:26Z",
+      "orbit_type_cn": "2003 大冲低能地火转移 + 小猎犬 2 号分离 + 10.3d 捕获 + 极轨变倾角 + 6.72h 科学轨",
+      "tof_days": 227.177,
+      "total_dv_ms": 1384.2,
+      "phase_count": 17,
+      "converged": true
+    },
+    {
+      "mission_id": "MOM",
+      "domain": "mars",
+      "category": "mars",
+      "category_cn": "火星探测",
+      "name_cn": "曼加里安号 (MOM / Mangalyaan)",
+      "name_en": "MOM (Mangalyaan)",
+      "agency": "ISRO",
+      "year": 2013,
+      "launch_utc": "2013-11-05T09:08:26Z",
+      "orbit_type_cn": "多圈地球调相 TMI + 298 天地火巡航 + 440 N LAM 单次制动入 72.7h 大椭圆轨道",
+      "tof_days": 312.272,
+      "total_dv_ms": 1136.9,
+      "phase_count": 8,
       "converged": true
     }
   ]

@@ -352,14 +352,27 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("earth_departure", "地球逃逸离地段", "Earth Hyperbolic Departure", "#38bdf8"),
     ("interplanetary_cruise_pre_dsm", "地火巡航段 (DSM 前)", "Interplanetary Cruise (Pre-DSM)", "#60a5fa"),
     ("finite_burn_tcm1", "首次中途修正 (TCM-1)", "TCM-1 Calibration Burn", "#f59e0b"),
+    ("finite_burn_tcm3", "火星进近中途修正 (TCM-3)", "TCM-3 Approach Correction", "#f59e0b"),
     ("finite_burn_dsm", "深空机动 (DSM)", "Deep Space Maneuver (DSM)", "#f97316"),
     ("interplanetary_cruise_post_dsm", "地火巡航段 (DSM 后)", "Interplanetary Cruise (Post-DSM)", "#818cf8"),
+    ("interplanetary_cruise", "地火日心巡航段", "Heliocentric Mars Cruise", "#60a5fa"),
     ("finite_burn_tcm4", "火星进近瞄准修正 (TCM-4)", "TCM-4 Approach Targeting", "#f59e0b"),
+    ("finite_burn_deflection", "分离后轨道偏置机动", "Post-Sep Orbiter Deflection", "#fb923c"),
     ("mars_approach", "火星捕获进近段", "Mars Approach", "#c084fc"),
     ("finite_burn_moi", "近火制动捕获 (MOI)", "Mars Orbit Insertion (MOI)", "#ef4444"),
-    ("mars_capture_orbit", "火星大椭圆捕获轨 (10 天)", "Mars Capture Orbit (10 d)", "#a78bfa"),
+    ("mars_capture_orbit", "火星大椭圆捕获轨", "Mars Capture Orbit", "#a78bfa"),
     ("finite_burn_plane_change", "远火点极轨变倾角机动", "Apoareion Polar Plane Change", "#ec4899"),
     ("mars_polar_capture_orbit", "火星大椭圆极轨过渡段", "Mars Polar Capture Orbit", "#c084fc"),
+    ("finite_burn_prm1", "周期缩减机动 PRM-1", "Period Reduction Burn PRM-1", "#f97316"),
+    ("finite_burn_prm2", "周期缩减机动 PRM-2", "Period Reduction Burn PRM-2", "#fb923c"),
+    ("finite_burn_prm3", "周期缩减机动 PRM-3", "Period Reduction Burn PRM-3", "#f59e0b"),
+    ("finite_burn_plm", "近火点降低机动 (PLM)", "Periapsis Lowering (PLM)", "#eab308"),
+    ("finite_burn_tsm", "科学轨道过渡机动 (TSM)", "Transition to Science Orbit (TSM)", "#f97316"),
+    ("finite_burn_al1", "远火点降低机动 AL-1", "Apoapsis Lowering AL-1", "#f97316"),
+    ("finite_burn_al2", "远火点降低机动 AL-2", "Apoapsis Lowering AL-2", "#fb923c"),
+    ("finite_burn_al3", "远火点降低机动 AL-3", "Apoapsis Lowering AL-3", "#f59e0b"),
+    ("mars_transition_orbit", "火星轨道过渡段", "Mars Transition Orbit", "#2dd4bf"),
+    ("mars_science_orbit", "火星科学任务轨道", "Mars Science Orbit", "#34d399"),
     ("finite_burn_poi", "停泊轨道近火制动 (POI)", "2-Sol Parking Orbit Insertion", "#f97316"),
     ("mars_parking_orbit", "2 Sol 极轨停泊侦察轨", "2-Sol Polar Parking Orbit", "#2dd4bf"),
     ("edl_approach_combined", "离轨着陆进近组合段", "EDL Approach (Combined)", "#fb923c"),
@@ -1938,8 +1951,174 @@ def _jd_span_with_branches(tr: dict[str, Any], branches: list[dict[str, Any]]) -
     return min_jd, max_jd
 
 
+MARS_MISSION_META: dict[str, dict[str, Any]] = {
+    "TIANWEN_1": {
+        "name_cn": "天问一号",
+        "name_en": "Tianwen-1",
+        "country": "中国",
+        "agency": "CNSA",
+        "agency_full": "CNSA / SAST / CAST",
+        "cospar_id": "2020-049A",
+        "year": 2020,
+        "launch_vehicle": "长征五号遥四 (LM-5 Y4)",
+        "launch_site": "文昌航天发射场 LC-101",
+        "primary_cn": "天问一号环绕器",
+        "primary_en": "Tianwen-1 Orbiter",
+        "orbit_type_cn": "地火霍曼转移 + 深空机动 (DSM) + 火星捕获 + 祝融号 EDL 着陆 + 遥感极轨",
+        "orbit_type_en": "Earth-Mars Transfer + DSM + MOI + Zhurong EDL + Polar Science Orbit",
+        "description_cn": (
+            "中国首次自主火星探测任务，一次发射实现“绕、着、巡”三大工程目标。长征五号遥四将总重 5,000 kg 的组合体送入地火转移轨道，"
+            "经 2020 年 10 月 9 日深空机动（DSM）修正并经过 202 天星际巡航后，于 2021 年 2 月 10 日由 3,000 N 主发动机实施近火制动捕获（MOI）；"
+            "随后经远火点极轨变倾角与 2-Sol 停泊轨道侦察，于 2021 年 5 月 14 日释放 1,285 kg 着陆巡视器（祝融号）进入火星大气并软着陆于乌托邦平原，"
+            "环绕器实施安全升轨后先后进入 8.2 h 中继通信轨与 7.08 h 全球遥感科学轨。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 5000.0,
+            "dry_mass_kg": 1215.0,
+            "area_m2": 18.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "3000 N 双组元主发动机 (Isp 315 s)",
+            "main_thrust_n": 3000.0,
+            "isp_s": 315.0,
+        },
+        "integrator_label": "SciPy DOP853 (7D 变质量有限推力: 3000 N 主发 / 120 N TCM / 7500 N 着陆发)",
+        "ephem_dir": "tianwen1",
+    },
+    "MAVEN": {
+        "name_cn": "MAVEN 火星大气探测器",
+        "name_en": "MAVEN",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / LASP / Lockheed Martin",
+        "cospar_id": "2013-063A",
+        "year": 2013,
+        "launch_vehicle": "宇宙神 V 401 (Atlas V 401)",
+        "launch_site": "卡纳维拉尔角 SLC-41",
+        "primary_cn": "MAVEN 轨道器",
+        "primary_en": "MAVEN Orbiter",
+        "orbit_type_cn": "10 个月 Type-II 地火转移 + 35h 捕获轨 + 三级 PRM 缩周期入 4.5h 科学轨",
+        "orbit_type_en": "Type-II Mars Transfer + 35-h Capture + PRM-1..3 + 4.5-h Science Orbit",
+        "description_cn": (
+            "NASA 火星大气与挥发物演化探测器（MAVEN），专用于研究火星高层大气逃逸与气候演变历史。"
+            "2013 年 11 月 18 日由 Atlas V 401 发射进入 C3 = 12.22 km²/s² 地火转移轨道，历时 10 个月于 2014 年 9 月 22 日由 "
+            "6 台 MR-107U 联氨主推力器（总推力 1,020 N）实施 37.5 分钟近火制动捕获入 34.8 小时大椭圆轨道，随后经 PRM-1/2/3 与近火点降低机动（PLM）"
+            "精准进入 150 × 6,300 km、周期 4.54 小时的火星高层大气科学轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 2454.0,
+            "dry_mass_kg": 809.0,
+            "area_m2": 20.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "6× MR-107U 联氨主推力器 (1020 N, Isp 228 s)",
+            "main_thrust_n": 1020.0,
+            "isp_s": 228.0,
+        },
+        "integrator_label": "SciPy DOP853 (7D 变质量有限推力: 6×MR-107U 1020 N / 6×MR-106E 132 N)",
+        "ephem_dir": "maven",
+    },
+    "HOPE": {
+        "name_cn": "希望号 (Hope / Al-Amal)",
+        "name_en": "Hope (Al-Amal)",
+        "country": "阿联酋",
+        "agency": "MBRSC",
+        "agency_full": "MBRSC (UAE) / LASP",
+        "cospar_id": "2020-047A",
+        "year": 2020,
+        "launch_vehicle": "H-IIA 202 (F42)",
+        "launch_site": "日本种子岛宇宙中心 LA-Y1",
+        "primary_cn": "希望号火星探测器",
+        "primary_en": "EMM Hope Orbiter",
+        "orbit_type_cn": "Type-I 地火转移 + 33.7h 捕获轨 + 远火点 TSM 升入 20,000×42,000 km 气象高轨",
+        "orbit_type_en": "Type-I Mars Transfer + 33.7-h Capture + TSM to 20,000×42,000 km Science Orbit",
+        "description_cn": (
+            "阿拉伯联合酋长国首个行星际探测任务（Emirates Mars Mission / Al-Amal）。"
+            "2020 年 7 月 19 日由日本 H-IIA F42 发射进入 C3 = 13.30 km²/s² 地火转移轨道，2021 年 2 月 9 日由 6 台 113 N 联氨推力器（678 N）"
+            "实施 27 分钟近火制动捕获入 33.7 小时轨道，随后在远火点执行科学轨道过渡机动（TSM），抬升近火点至 20,000 km，进入 55 小时级独特低倾角高轨，实现火星全球昼夜气象监测。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1343.0,
+            "dry_mass_kg": 543.0,
+            "area_m2": 15.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "6× 113 N 联氨推力器 (678 N, Isp 225 s 估算)",
+            "main_thrust_n": 678.0,
+            "isp_s": 225.0,
+        },
+        "integrator_label": "SciPy DOP853 (7D 变质量有限推力: 6×113 N 主推 678 N / 2×113 N TCM)",
+        "ephem_dir": "hope",
+    },
+    "MARS_EXPRESS": {
+        "name_cn": "火星快车 (Mars Express)",
+        "name_en": "Mars Express & Beagle 2",
+        "country": "欧洲 (ESA)",
+        "agency": "ESA",
+        "agency_full": "ESA / Astrium",
+        "cospar_id": "2003-022A",
+        "year": 2003,
+        "launch_vehicle": "联盟-FG / 弗雷盖特 (Soyuz-FG/Fregat)",
+        "launch_site": "拜科努尔航天发射场 31/6 号工位",
+        "primary_cn": "火星快车环绕器",
+        "primary_en": "Mars Express Orbiter",
+        "orbit_type_cn": "2003 大冲低能地火转移 + 小猎犬 2 号分离 + 10.3d 捕获 + 极轨变倾角 + 6.72h 科学轨",
+        "orbit_type_en": "2003 Opposition Transfer + Beagle 2 Sep + 10.3-d Capture + Polar Plane Change + 6.72-h Science Orbit",
+        "description_cn": (
+            "欧空局（ESA）首个火星探测任务，抓住 2003 年 6 万年一遇火星大冲低能窗口（C3 = 8.79 km²/s²）发射。"
+            "2003 年 12 月 19 日释放 60 kg 小猎犬 2 号着陆器后实施偏置机动，12 月 25 日圣诞节由 420 N S400 主发动机实施 32.3 分钟近火制动进入 10.33 天捕获轨，"
+            "再经远火点极轨变倾角与三次远火点降轨（AL-1/2/3）进入 204 × 10,193 km、周期 6.72 小时的准极轨长期运行至今。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1223.0,
+            "dry_mass_kg": 666.0,
+            "area_m2": 14.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "EADS Astrium S400 双组元主发 (420 N, Isp 318 s)",
+            "main_thrust_n": 420.0,
+            "isp_s": 318.0,
+        },
+        "integrator_label": "SciPy DOP853 (7D 变质量有限推力: S400 420 N / 8×10 N RCS)",
+        "ephem_dir": "mars_express",
+    },
+    "MOM": {
+        "name_cn": "曼加里安号 (MOM / Mangalyaan)",
+        "name_en": "MOM (Mangalyaan)",
+        "country": "印度",
+        "agency": "ISRO",
+        "agency_full": "ISRO / URSC",
+        "cospar_id": "2013-060A",
+        "year": 2013,
+        "launch_vehicle": "PSLV-XL (PSLV-C25)",
+        "launch_site": "萨蒂什·达万航天中心 FLP",
+        "primary_cn": "曼加里安号火星轨道器",
+        "primary_en": "MOM Mangalyaan Orbiter",
+        "orbit_type_cn": "多圈地球调相 TMI + 298 天地火巡航 + 440 N LAM 单次制动入 72.7h 大椭圆轨道",
+        "orbit_type_en": "Earth Phasing TMI + 298-d Cruise + Single 440 N LAM MOI to 72.7-h Elliptical Orbit",
+        "description_cn": (
+            "印度空间研究组织（ISRO）首次火星探测任务，使印度成为亚洲首个一次成功入轨火星的国家。"
+            "2013 年 11 月 5 日由 PSLV-C25 发射后经 6 次近地点变轨调相与 TMI（耗油 530.95 kg，离地质量 806.25 kg）进入 C3 = 9.82 km²/s² 地火转移轨道；"
+            "2014 年 9 月 24 日由 440 N 液体远地点发动机（LAM）单次有限推力制动（Δv = 1,102.7 m/s）精准捕获入 ~422 × 76,994 km、周期 72.69 小时的大椭圆火星轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1337.2,
+            "dry_mass_kg": 482.5,
+            "area_m2": 11.5,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "440 N 液体远地点发动机 LAM (Isp 315 s)",
+            "main_thrust_n": 440.0,
+            "isp_s": 315.0,
+        },
+        "integrator_label": "SciPy DOP853 (7D 变质量有限推力: 440 N LAM / 8×22 N AOCS)",
+        "ephem_dir": "mom",
+    },
+}
+
+
 def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
-    """Build Mars exploration mission packages (e.g. Tianwen-1) and return catalog entries."""
+    """Build Mars exploration mission packages and return catalog entries."""
     out_catalog: list[dict[str, Any]] = []
     mars_sum_path = HPOP_ROOT / "outputs" / "mars_summary.json"
     if not mars_sum_path.exists():
@@ -1952,13 +2131,17 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
         if not csv_path.exists():
             print(f"[SKIP] Missing {csv_path}")
             continue
+        meta = MARS_MISSION_META.get(mid)
+        if meta is None:
+            print(f"[SKIP] No WebUI metadata for Mars mission {mid}")
+            continue
         tr = read_mars_csv_trajectory(csv_path, max_points=6500, ephem=ephem)
         burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
         branches: list[dict[str, Any]] = [
             {
                 "branch_id": "primary",
-                "name_cn": "天问一号环绕器",
-                "name_en": "Tianwen-1 Orbiter",
+                "name_cn": meta["primary_cn"],
+                "name_en": meta["primary_en"],
                 "is_primary": True,
                 "color": "#38bdf8",
             }
@@ -1980,60 +2163,59 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
                     "trajectory": b_tr["series"],
                 })
         min_jd, max_jd = _jd_span_with_branches(tr, branches)
-        # Full Earth (365.25d) and Mars (687d) heliocentric reference rings from DE440s
         e_ring_jds = np.linspace(min_jd, min_jd + 365.25, 180)
         m_ring_jds = np.linspace(min_jd, min_jd + 687.0, 240)
         helio_orbits = {
             "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_ring_jds],
             "mars": [[round(float(c), 1) for c in ephem.mars_heliocentric_state(float(j))[0]] for j in m_ring_jds],
         }
-        cap = item.get("capture_orbit", {})
-        park = item.get("parking_orbit", {})
-        rel = item.get("relay_orbit", {})
-        sci = item.get("science_orbit", {})
-        benchmarks = [
-            {"metric": "地球逃逸能量 (C3)", "historical": "~12.1 km²/s² (2020-07-23 04:41 UTC)", "reconstructed": f"{item['c3_km2_s2']:.2f} km²/s² (LM-5 Y4 离地)"},
-            {"metric": "深空机动 (DSM)", "historical": "2020-10-09 15:00 UTC (~480 s, 距地 2940 万 km)", "reconstructed": f"Δv = {item['dsm_dv_ms']:.1f} m/s ({item['dsm_burn_s']:.1f} s, 距地 {item['dsm_earth_dist_mkm']:.2f}M km)"},
-            {"metric": "近火捕获制动 (MOI)", "historical": "2021-02-10 11:52 UTC (~400 × 180,000 km, i≈10.5°)", "reconstructed": f"{item['arrival_utc'][:16]}Z ({cap.get('hp_km', 0):.0f} × {cap.get('ha_km', 0):,.0f} km, Δv={item['moi_dv_ms']:.1f} m/s)"},
-            {"metric": "远火点变倾角与 2-Sol 停泊轨", "historical": "280 × 59,000 km, i = 87.3°, T = 49.24 h", "reconstructed": f"{park.get('hp_km', 0):.0f} × {park.get('ha_km', 0):,.0f} km, i = {park.get('inc_deg', 0):.1f}°, T = {park.get('period_hr', 0):.2f} h"},
-            {"metric": "中继轨与全球遥感科学轨", "historical": "8.2 h (265×12,000 km) → 7.08 h (265×10,750 km)", "reconstructed": f"{rel.get('period_hr', 0):.2f} h ({rel.get('hp_km', 0):.0f}×{rel.get('ha_km', 0):,.0f} km) → {sci.get('period_hr', 0):.2f} h ({sci.get('hp_km', 0):.0f}×{sci.get('ha_km', 0):,.0f} km)"},
-        ]
+        sci = item.get("science_orbit", item.get("capture_orbit", {}))
+        benchmarks: list[dict[str, str]] = []
+        for bm in item.get("benchmarks", []):
+            rec_txt = bm.get("reconstructed", "")
+            err_txt = bm.get("error", "")
+            if err_txt and err_txt not in rec_txt:
+                rec_txt = f"{rec_txt} ({err_txt})"
+            benchmarks.append({
+                "metric": bm.get("metric_cn", bm.get("metric", "")),
+                "historical": bm.get("historical", ""),
+                "reconstructed": rec_txt,
+            })
+        vm_path = HPOP_ROOT / "data" / "flight_ephem" / meta["ephem_dir"] / "validation_metrics.json"
+        if vm_path.exists():
+            vm = json.loads(vm_path.read_text(encoding="utf-8"))
+            au_pct = vm["cruise_pos_rmse_km"] / 149_597_870.7 * 100.0
+            benchmarks.append({
+                "metric": f"JPL Horizons 巡航实测比对 ({vm['overlap_epochs']} 点)",
+                "historical": vm["source"],
+                "reconstructed": (
+                    f"位置 RMSE {vm['cruise_pos_rmse_km'] / 1e6:.4f}M km ({au_pct:.4f}% AU), "
+                    f"速度 RMSE {vm['cruise_vel_rmse_ms']:.1f} m/s"
+                ),
+            })
+        sci_period_h = sci.get("period_hr", sci.get("period_days", 0.0) * 24.0)
         mars_pkg = {
             "mission_id": mid,
             "domain": "mars",
             "category": "mars",
             "category_cn": "火星探测",
-            "name_cn": "天问一号",
-            "name_en": "Tianwen-1",
-            "country": "中国",
-            "agency": "CNSA / SAST / CAST",
-            "cospar_id": "2020-049A",
-            "year": 2020,
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "country": meta["country"],
+            "agency": meta["agency_full"],
+            "cospar_id": meta["cospar_id"],
+            "year": meta["year"],
             "launch_utc": item["launch_utc"],
-            "launch_vehicle": "长征五号遥四 (LM-5 Y4)",
-            "launch_site": "文昌航天发射场 LC-101",
-            "orbit_type_cn": "地火霍曼转移 + 深空机动 (DSM) + 火星捕获 + 祝融号 EDL 着陆 + 遥感极轨",
-            "orbit_type_en": "Earth-Mars Transfer + DSM + MOI + Zhurong EDL + Polar Science Orbit",
-            "description_cn": (
-                "中国首次自主火星探测任务，一次发射实现“绕、着、巡”三大工程目标。长征五号遥四将总重 5,000 kg 的组合体送入地火转移轨道，"
-                "经 2020 年 10 月 9 日深空机动（DSM）修正并经过 202 天星际巡航后，于 2021 年 2 月 10 日由 3,000 N 主发动机实施近火制动捕获（MOI）；"
-                "随后经远火点极轨变倾角与 2-Sol 停泊轨道侦察，于 2021 年 5 月 14 日释放 1,285 kg 着陆巡视器（祝融号）进入火星大气并软着陆于乌托邦平原，"
-                "环绕器实施安全升轨后先后进入 8.2 h 中继通信轨与 7.08 h 全球遥感科学轨。"
-            ),
+            "launch_vehicle": meta["launch_vehicle"],
+            "launch_site": meta["launch_site"],
+            "orbit_type_cn": meta["orbit_type_cn"],
+            "orbit_type_en": meta["orbit_type_en"],
+            "description_cn": meta["description_cn"],
             "converged": bool(item.get("converged", True)),
             "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
             "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
             "helio_orbits": helio_orbits,
-            "spacecraft": {
-                "initial_mass_kg": 5000.0,
-                "dry_mass_kg": 1215.0,
-                "area_m2": 18.0,
-                "cr": 1.3,
-                "cd": 2.2,
-                "engine_name": "3000 N 双组元主发动机 (Isp 315 s)",
-                "main_thrust_n": 3000.0,
-                "isp_s": 315.0,
-            },
+            "spacecraft": meta["spacecraft"],
             "spacecraft_image": get_spacecraft_image_meta(mid),
             "metrics": {
                 "tof_days": tr["tof_days"],
@@ -2045,23 +2227,22 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
                 "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
                 "mass_initial_kg": tr["mass_initial_kg"],
                 "mass_final_kg": tr["mass_final_kg"],
-                "science_orbit_label": f"{sci.get('hp_km', 0):.0f} × {sci.get('ha_km', 0):,.0f} km (i={sci.get('inc_deg', 0):.1f}°, T={sci.get('period_hr', 0):.2f}h)",
+                "science_orbit_label": (
+                    f"{sci.get('hp_km', 0):.0f} × {sci.get('ha_km', 0):,.0f} km "
+                    f"(i={sci.get('inc_deg', 0):.1f}°, T={sci_period_h:.2f}h)"
+                ),
             },
             "benchmarks": benchmarks,
             "maneuvers": burns,
             "phases": tr["phases"],
-            "references": [
-                {"title": "Li et al. (2021), China's Mars Exploration Mission and Science Investigation (Space Science Reviews 217:57)", "url": "https://doi.org/10.1007/s11214-021-00832-9"},
-                {"title": "Wu et al. (2022), Landing site selection and characterization of Tianwen-1 / Zhurong (JGR Planets 127)", "url": "https://doi.org/10.1029/2021JE007137"},
-                {"title": "Genova et al. (2016), GMM-3 Mars Gravity Field (Icarus 272:228-245)", "url": "https://doi.org/10.1016/j.icarus.2016.02.050"},
-            ],
+            "references": item.get("references", []),
             "hpop_model": {
                 "ephemeris": "JPL DE440s (日心 ICRF / 火心 MCI / 地心 EME2000 精确无缝交接)",
                 "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐，离地阶段)",
                 "mars_gravity": "GMM-3 8×8 (Pines 非奇异球谐 + IAU 2015 火星自转)",
                 "third_bodies": "太阳、地球、月球、金星、火星、木星、土星全多体摄动",
-                "non_gravitational": "1/r² 太阳光压 + 火星平滑大气阻力 (EDL 分支 <300 km) + 广义相对论 1PN",
-                "integrator": "SciPy DOP853 (7D 变质量有限推力: 3000 N 主发 / 120 N TCM / 7500 N 着陆发)",
+                "non_gravitational": "1/r² 太阳光压 + 火星平滑大气阻力 (<300 km) + 广义相对论 1PN",
+                "integrator": meta["integrator_label"],
             },
             "trajectory": tr["series"],
             "branches": branches,
@@ -2074,10 +2255,10 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
             "domain": "mars",
             "category": "mars",
             "category_cn": "火星探测",
-            "name_cn": "天问一号",
-            "name_en": "Tianwen-1",
-            "agency": "CNSA",
-            "year": 2020,
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "agency": meta["agency"],
+            "year": meta["year"],
             "launch_utc": item["launch_utc"],
             "orbit_type_cn": mars_pkg["orbit_type_cn"],
             "tof_days": tr["tof_days"],
@@ -2085,7 +2266,7 @@ def build_mars_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[d
             "phase_count": len(tr["phases"]),
             "converged": bool(item.get("converged", True)),
         })
-        print(f"  [OK] {mid} (天问一号): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+        print(f"  [OK] {mid} ({meta['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
     return out_catalog
 
 
