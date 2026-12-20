@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 49,
+  "mission_count": 51,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -757,6 +757,37 @@
       "tof_days": 143.21,
       "total_dv_ms": 687.3,
       "phase_count": 13,
+      "converged": true
+    },
+    {
+      "mission_id": "JUNO",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "朱诺号",
+      "name_en": "Juno",
+      "agency": "NASA",
+      "year": 2011,
+      "launch_utc": "2011-08-05T16:25:00Z",
+      "orbit_type_cn": "2:1 共振深空机动地球借力 (ΔV-EGA, 556 km) → 木星 53.5 天极轨捕获 (90.3°)",
+      "tof_days": 1955.88,
+      "total_dv_ms": 1288.9,
+      "phase_count": 16,
+      "converged": true
+    },
+    {
+      "mission_id": "CHANDRAYAAN_1",
+      "category": "intl_lunar",
+      "category_cn": "国际探月",
+      "name_cn": "月船一号 (Chandrayaan-1)",
+      "name_en": "Chandrayaan-1",
+      "agency": "ISRO",
+      "year": 2008,
+      "launch_utc": "2008-10-22T00:52:11Z",
+      "orbit_type_cn": "5 次近地点变轨调相 (EBN-1..5) + 5 次环月降轨 + 100/200 km 极轨 + MIP 撞击器",
+      "tof_days": 19.52,
+      "total_dv_ms": 2222.7,
+      "phase_count": 26,
       "converged": true
     }
   ]

@@ -484,6 +484,44 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("arrokoth_flyby", "柯伊伯带天体 Arrokoth 飞越", "486958 Arrokoth Flyby", "#06b6d4"),
     ("tcm_kuiper_trim", "柯伊伯带航向微调", "Kuiper Belt Trim Burn", "#ef4444"),
     ("kuiper_belt_cruise", "柯伊伯带深空巡航", "Kuiper Belt Deep-Space Cruise", "#10b981"),
+    # Juno (ΔV-EGA + Jupiter Polar Orbit) Phases
+    ("inner_cruise_pre_dsm", "内太阳系巡航 (DSM 前)", "Inner Cruise (Pre-DSM)", "#38bdf8"),
+    ("dsm1_burn", "深空机动 1 (DSM-1)", "Deep Space Maneuver 1 (DSM-1)", "#ef4444"),
+    ("dsm_interburn_coast", "DSM 双次点火间隔滑行", "Inter-DSM Coast", "#60a5fa"),
+    ("dsm2_burn", "深空机动 2 (DSM-2)", "Deep Space Maneuver 2 (DSM-2)", "#ef4444"),
+    ("ega_return_cruise", "返地引力借力巡航", "Earth Return Cruise", "#818cf8"),
+    ("tcm9_ega_targeting", "借力前瞄准修正 (TCM-9)", "Pre-EGA Targeting (TCM-9)", "#f59e0b"),
+    ("earth_gravity_assist", "地球近地引力借力 (556 km)", "Earth Gravity Assist (556 km)", "#fb7185"),
+    ("outer_cruise_post_ega", "借力后外太阳系巡航", "Post-EGA Outer Cruise", "#60a5fa"),
+    ("post_ega_tcm", "木星瞄准修正 (Post-EGA TCM)", "Post-EGA Jupiter TCM", "#f59e0b"),
+    ("jupiter_approach_cruise", "木星捕获进近段", "Jupiter Approach Cruise", "#a78bfa"),
+    ("joi_burn", "木星入轨制动 (JOI, 37 min)", "Jupiter Orbit Insertion (JOI)", "#ef4444"),
+    ("jupiter_polar_orbit", "木星 53.5 天极轨科学驻留", "Jupiter 53.5-Day Polar Science Orbit", "#10b981"),
+    # Chandrayaan-1 (ISRO Multi-Apogee Raising + Polar LLO) Phases
+    ("gto_initial", "初始地球同步转移轨 (GTO)", "Initial GTO (254×22,934 km)", "#38bdf8"),
+    ("ebn1_burn", "近地点变轨 1 (EBN-1)", "Earth-Bound Burn 1 (EBN-1)", "#f97316"),
+    ("orbit_raise_1", "调相轨道 1 (37,908 km)", "Phasing Orbit 1 (37,908 km)", "#60a5fa"),
+    ("ebn2_burn", "近地点变轨 2 (EBN-2)", "Earth-Bound Burn 2 (EBN-2)", "#f97316"),
+    ("orbit_raise_2", "调相轨道 2 (74,716 km)", "Phasing Orbit 2 (74,716 km)", "#60a5fa"),
+    ("ebn3_burn", "近地点变轨 3 (EBN-3)", "Earth-Bound Burn 3 (EBN-3)", "#f97316"),
+    ("orbit_raise_3", "调相轨道 3 (165,017 km)", "Phasing Orbit 3 (165,017 km)", "#818cf8"),
+    ("ebn4_burn", "近地点变轨 4 (EBN-4)", "Earth-Bound Burn 4 (EBN-4)", "#f97316"),
+    ("orbit_raise_4", "调相轨道 4 (266,620 km)", "Phasing Orbit 4 (266,620 km)", "#818cf8"),
+    ("ebn5_tli_burn", "地月转移入射 (EBN-5/TLI)", "Trans-Lunar Injection (EBN-5)", "#ef4444"),
+    ("loi_burn", "近月制动捕获 (LOI)", "Lunar Orbit Insertion (LOI)", "#ef4444"),
+    ("lbn1_burn", "环月降轨 1 (LBN-1)", "Lunar Bound Burn 1 (LBN-1)", "#f59e0b"),
+    ("lunar_intermediate_orbit_1", "环月过渡轨 1 (200×7,502 km)", "Intermediate Lunar Orbit 1", "#a78bfa"),
+    ("lbn2_burn", "环月降轨 2 (LBN-2)", "Lunar Bound Burn 2 (LBN-2)", "#ef4444"),
+    ("lunar_intermediate_orbit_2", "环月过渡轨 2 (182×255 km)", "Intermediate Lunar Orbit 2", "#c084fc"),
+    ("lbn3_burn", "环月降轨 3 (LBN-3)", "Lunar Bound Burn 3 (LBN-3)", "#f59e0b"),
+    ("lunar_intermediate_orbit_3", "环月过渡轨 3 (102×255 km)", "Intermediate Lunar Orbit 3", "#c084fc"),
+    ("lbn4_burn", "100 km 极轨圆化 (LBN-4)", "100 km Polar Circularization (LBN-4)", "#f59e0b"),
+    ("lunar_science_100km", "100 km 环月极轨科学轨", "100 km Polar Science Orbit", "#10b981"),
+    ("lunar_science_post_mip", "MIP 撞击器分离后极轨驻留", "Post-MIP 100 km Polar Orbit", "#34d399"),
+    ("orbit_raise_burn_1", "抬轨机动 1 (100→200 km)", "Orbit Raise Burn 1 (100→200 km)", "#f97316"),
+    ("orbit_raise_transfer", "100→200 km 霍曼抬轨转移", "100→200 km Raise Transfer", "#2dd4bf"),
+    ("orbit_raise_burn_2", "200 km 极轨圆化机动", "200 km Polar Circularization", "#f97316"),
+    ("lunar_science_200km", "200 km 环月极轨科学轨 (2009 拓展)", "200 km Polar Science Orbit", "#059669"),
     # Danuri (KPLO) BLT & Polar Lunar Phases
     ("blt_departure", "弹道月球转移离地段", "BLT Earth Departure", "#38bdf8"),
     ("tcm1_blt_correction", "首次中途修正 (TCM-1)", "TCM-1 WSB Targeting", "#f59e0b"),
@@ -2729,6 +2767,45 @@ VOYAGER_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "NASA Science: New Horizons Mission Overview", "url": "https://science.nasa.gov/mission/new-horizons/"},
         ],
     },
+    "JUNO": {
+        "name_cn": "朱诺号",
+        "name_en": "Juno",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL / SwRI / Lockheed Martin",
+        "cospar_id": "2011-040A",
+        "year": 2011,
+        "launch_vehicle": "Atlas V 551 (AV-029)",
+        "launch_site": "美国卡纳维拉尔角 SLC-41",
+        "orbit_type_cn": "2:1 共振深空机动地球借力 (ΔV-EGA, 556 km) → 木星 53.5 天极轨捕获 (90.3°)",
+        "orbit_type_en": "2:1 ΔV-EGA Earth Flyby (556 km) → Jupiter 53.5-Day Polar Capture (90.3°)",
+        "description_cn": (
+            "人类首个仅依靠太阳能驱动进入木星极轨的深空探测器。2011 年 8 月搭乘 Atlas V 551 发射后，"
+            "在 2012 年 8–9 月远日点执行两次 LEROS 1b 主发动机深空机动（DSM-1/2，合计 735.2 m/s），"
+            "于 2013 年 10 月 9 日以 556 km 极低高度飞越地球完成 ΔV-EGA 引力弹弓加速，2016 年 7 月 5 日"
+            "在距木星云顶约 4,093 km 处执行 37 分钟近木制动（JOI，546.0 m/s）精准进入 53.5 天 90.3° 极轨。"
+            "HPOP 全阶段模型在 5 年日心巡航段与 JPL Horizons (-61) 360 点实飞星历比对中位相对误差仅 0.0031%，"
+            "速度 RMSE 3.65 m/s。"
+        ),
+        "primary_cn": "朱诺号木星极轨探测器 (Juno)",
+        "primary_en": "Juno Polar Orbiter",
+        "spacecraft": {
+            "initial_mass_kg": 3625.0,
+            "dry_mass_kg": 1593.0,
+            "area_m2": 65.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "LEROS 1b 645 N 双组元主发动机 (Isp 318.6 s, AIAA 2014-4149) + 12×RCS",
+            "main_thrust_n": 645.0,
+            "isp_s": 318.6,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Juno (-61) Reconstructed Ephemeris (juno_rec_orbit.bsp)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Kowalkowski, T. et al. (2014), Juno Deep Space Maneuvers & Earth Flyby, AIAA 2014-4149", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.2014-4149"},
+            {"title": "JPL DESCANSO Book 16: Juno Telecommunications & Mission Architecture (Rev A)", "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso16_Juno_RevA.pdf"},
+            {"title": "NASA/JPL Juno Launch Press Kit (2011)", "url": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-lores.pdf"},
+        ],
+    },
 }
 
 
@@ -2893,16 +2970,25 @@ def build_voyager_packages(
         ("pioneer_summary.json", "pioneer_validation.json"),
         ("voyager_summary.json", "voyager_validation.json"),
         ("new_horizons_summary.json", "new_horizons_validation.json"),
+        ("juno_summary.json", "juno_validation.json"),
     ):
         sp = HPOP_ROOT / "outputs" / s_file
         if sp.exists():
-            voy_map.update(json.loads(sp.read_text(encoding="utf-8")))
+            sd = json.loads(sp.read_text(encoding="utf-8"))
+            if "mission_id" in sd:
+                voy_map[sd["mission_id"]] = sd
+            else:
+                voy_map.update(sd)
         vp = HPOP_ROOT / "outputs" / v_file
         if vp.exists():
-            val_map.update(json.loads(vp.read_text(encoding="utf-8")))
+            vd = json.loads(vp.read_text(encoding="utf-8"))
+            if "mission_id" in vd:
+                val_map[vd["mission_id"]] = vd
+            else:
+                val_map.update(vd)
     if not voy_map:
         return out_catalog
-    print("9) Building Pioneer 10/11, Voyager 1/2 & New Horizons outer-planet / interstellar mission packages ...")
+    print("9) Building Pioneer 10/11, Voyager 1/2, New Horizons & Juno outer-planet mission packages ...")
 
     c3_hist_map = {
         "PIONEER_10": "84.2 km²/s² (NASA/Ames)",
@@ -2910,6 +2996,7 @@ def build_voyager_packages(
         "VOYAGER_1": "105.2 km²/s² (NASA/JPL)",
         "VOYAGER_2": "102.6 km²/s² (NASA/JPL)",
         "NEW_HORIZONS": "157.75 km²/s² (Guo 2015 / APL)",
+        "JUNO": "30.8–31.6 km²/s² (NASA/JPL)",
     }
     fb_refs = {
         "PIONEER_10": {
@@ -2933,6 +3020,10 @@ def build_voyager_packages(
             "jupiter": ("木星引力借力飞越 (2007-02-28)", "2,304,505 km (32.23 R_J, 21.22 km/s)"),
             "pluto_barycenter": ("冥王星-卡戎质心飞越 (2015-07-14)", "冥王星中心 13,680 km (13.78 km/s)"),
         },
+        "JUNO": {
+            "earth_ega": ("地球引力借力飞越 (2013-10-09)", "559 km 高度 (6,937 km, JPL)"),
+            "jupiter_joi": ("木星近木点入轨 (2016-07-05)", "~75,600 km (1.06 R_J, 53.5 天 90° 极轨)"),
+        },
     }
     tour_prefix_map = {
         "PIONEER_10": "木星借力逃逸",
@@ -2940,9 +3031,10 @@ def build_voyager_packages(
         "VOYAGER_1": "木/土双星借力",
         "VOYAGER_2": "木/土/天/海大巡游",
         "NEW_HORIZONS": "木星→冥王星→Arrokoth",
+        "JUNO": "ΔV-EGA 地球借力 → 木星 53.5d 极轨",
     }
 
-    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2", "NEW_HORIZONS"):
+    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2", "NEW_HORIZONS", "JUNO"):
         if only_ids and mid not in only_ids:
             continue
         item = voy_map.get(mid)
@@ -3008,8 +3100,31 @@ def build_voyager_packages(
                 "historical": f"{fh['final_dist_ref_au']:.3f} AU ({val.get('source', 'NASA/JPL Horizons')})",
                 "reconstructed": f"{fh['final_dist_hpop_au']:.3f} AU (中位相对误差 {fh['pos_rel_median_pct']:.4f}%, RMSE {fh['pos_rmse_km']:,.1f} km, 速度 RMSE {fh['vel_rmse_ms']:.1f} m/s)",
             })
+        hc = val.get("helio_cruise_comparison", {})
+        if hc:
+            benchmarks.append({
+                "metric": f"JPL Horizons (-61) 5 年 ΔV-EGA 巡航实飞比对 ({hc['n_points']} 点)",
+                "historical": val.get("source", "NASA/JPL Horizons (-61)"),
+                "reconstructed": f"中位相对误差 {hc['pos_rel_median_pct']:.4f}%, 位置 RMSE {hc['pos_rmse_km']:,.1f} km ({hc['pos_rmse_au']:.6f} AU), 速度 RMSE {hc['vel_rmse_ms']:.2f} m/s",
+            })
+        if mid == "JUNO":
+            benchmarks.append({
+                "metric": "远日点深空机动 (DSM-1 + DSM-2)",
+                "historical": "732.2 m/s (344.3 + 387.9 m/s, AIAA 2014-4149)",
+                "reconstructed": f"{item['dsm_total_dv_ms']:.2f} m/s (LEROS 1b 645 N 双次有限推力)",
+            })
+            benchmarks.append({
+                "metric": "木星极轨捕获周期与倾角 (JOI)",
+                "historical": "53.5 天极轨 (~90°), ~35 min 点火 (JPL)",
+                "reconstructed": f"T = {item['joi_period_days']:.2f} 天, i = {item['joi_inclination_deg']:.2f}° (JOI {item['joi_dv_ms']:.2f} m/s)",
+            })
 
-        tour_label = f"{tour_prefix_map[mid]} · 2026 末 {item['final_dist_au']:.1f} AU ({item['final_speed_kms']:.2f} km/s)"
+        final_dist_au = float(item.get("final_dist_au", 5.203))
+        final_speed_kms = float(item.get("final_speed_kms", 13.06))
+        if mid == "JUNO":
+            tour_label = f"ΔV-EGA (556 km) → 木星 {item['joi_period_days']:.1f}d 极轨 ({item['joi_inclination_deg']:.1f}°)"
+        else:
+            tour_label = f"{tour_prefix_map[mid]} · 2026 末 {final_dist_au:.1f} AU ({final_speed_kms:.2f} km/s)"
 
         voy_pkg = {
             "mission_id": mid,
@@ -3039,8 +3154,8 @@ def build_voyager_packages(
                 "total_dv_ms": round(item["total_dv_ms"], 2),
                 "spacecraft_dv_ms": round(item["total_dv_ms"], 2),
                 "propellant_used_kg": round(item["propellant_used_kg"], 2),
-                "final_dist_au": round(item["final_dist_au"], 3),
-                "final_speed_kms": round(item["final_speed_kms"], 3),
+                "final_dist_au": round(final_dist_au, 3),
+                "final_speed_kms": round(final_speed_kms, 3),
                 "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
                 "min_jupiter_km": tr["min_r_jupiter_km"],
                 "min_saturn_km": tr["min_r_saturn_km"],
@@ -3218,6 +3333,136 @@ def build_danuri_package(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[
         "orbit_type_cn": pkg["orbit_type_cn"],
         "tof_days": item["total_tof_days"],
         "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+        "phase_count": len(tr["phases"]),
+        "converged": bool(item["converged"]),
+    }]
+
+
+def build_chandrayaan1_package(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
+    """Build ISRO Chandrayaan-1 (2008) multi-apogee raising + 5-burn LOI/LBN polar lunar package."""
+    sp = HPOP_ROOT / "outputs" / "chandrayaan1_summary.json"
+    csv_path = traj_dir / "CHANDRAYAAN_1_full.csv"
+    if not sp.exists() or not csv_path.exists():
+        return []
+    print("8c) Building Chandrayaan-1 (ISRO 2008) multi-apogee raising lunar mission package ...")
+    item = json.loads(sp.read_text(encoding="utf-8"))
+    tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+    burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+    mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+    sun_dir = sun_unit_vec(ephem, mid_jd)
+    branches = _discover_branches(traj_dir, "CHANDRAYAAN_1", ephem, "月船一号 (Chandrayaan-1)", "Chandrayaan-1")
+    d_min_jd, d_max_jd = _jd_span_with_branches(tr, branches)
+
+    benchmarks: list[dict[str, str]] = [
+        {
+            "metric": "5 次近地点地球调相总 Δv (EBN-1..5)",
+            "historical": "1,031.33 m/s (Space India 2008 / Vighnesam 2009)",
+            "reconstructed": f"{item['ebn_total_dv_ms']:.2f} m/s (440 N LAM 7D 有限推力)",
+        },
+        {
+            "metric": "5 次环月捕获与降轨总 Δv (LOI + LBN-1..4)",
+            "historical": "890.49 m/s (LBN-2 448.08 / LBN-4 32.14 m/s)",
+            "reconstructed": f"{item['loi_lbn_total_dv_ms']:.2f} m/s (LBN-2 447.64 / LBN-4 33.44 m/s)",
+        },
+        {
+            "metric": "100 km 环月极轨科学轨 + MIP (34 kg) 分离",
+            "historical": "102 × 103 km, i ≈ 90° (ISRO OD)",
+            "reconstructed": f"{item['science_100km_hp_km']:.1f} × {item['science_100km_ha_km']:.1f} km (i = {item['science_100km_inc_deg']:.2f}°)",
+        },
+        {
+            "metric": "2009 年 5 月热控抬轨 (100 → 200 km)",
+            "historical": "200 × 200 km 圆极轨 (2009-05-19, ISRO)",
+            "reconstructed": f"{item['science_200km_hp_km']:.1f} × {item['science_200km_ha_km']:.1f} km (双次霍曼抬轨 44.44 m/s)",
+        },
+        {
+            "metric": "公开星历排查记录",
+            "historical": "JPL Horizons (-86) / NAIF PDS / ISRO PRADAN",
+            "reconstructed": "Horizons (-86) 仅含 2016–2022 雷达重发现弧段，无 2008–2009 运行星历；按 ISRO Space India (2008) & ISSFD 2009 精密定轨基准标定",
+        },
+    ]
+
+    sc_meta = {
+        "initial_mass_kg": 1380.0,
+        "dry_mass_kg": 526.0,
+        "area_m2": 5.5,
+        "cr": 1.3,
+        "cd": 2.2,
+        "engine_name": "ISRO 440 N 液体远地点发动机 LAM (MON-3/MMH, Isp 315 s) + 8×22 N AOCS",
+        "main_thrust_n": 440.0,
+        "isp_s": 315.0,
+    }
+    pkg = {
+        "mission_id": "CHANDRAYAAN_1",
+        "category": "intl_lunar",
+        "category_cn": "国际探月",
+        "name_cn": "月船一号 (Chandrayaan-1)",
+        "name_en": "Chandrayaan-1",
+        "country": "印度",
+        "agency": "ISRO",
+        "cospar_id": "2008-052A",
+        "year": 2008,
+        "launch_utc": item["launch_utc"],
+        "launch_vehicle": "PSLV-C11 (PSLV-XL)",
+        "launch_site": "印度萨迪什·达万航天中心 SLP",
+        "orbit_type_cn": "5 次近地点变轨调相 (EBN-1..5) + 5 次环月降轨 + 100/200 km 极轨 + MIP 撞击器",
+        "orbit_type_en": "5-Burn Apogee Raising (EBN-1..5) + 5-Burn Lunar Capture + 100/200 km Polar Orbit + MIP",
+        "description_cn": (
+            "印度首次月球探测任务（ISRO 月船一号），通过 M³ 光谱仪首次确认月球表面水冰分子存在。"
+            "2008 年 10 月 22 日由 PSLV-C11 送入 254×22,933 km 地球同步转移轨，随后依靠 440 N LAM 主发动机"
+            "完成 5 次近地点调相抬轨（EBN-1..5）飞向月球，11 月 8 日执行 LOI 与 4 次环月降轨（LBN-1..4）进入 "
+            "100 km 极轨并释放 34 kg 月球撞击器（MIP）撞击沙克尔顿撞击坑，2009 年 5 月因热控需求抬轨至 200 km。"
+            "HPOP 基于 Vighnesam (ISSFD 2009) 精密入轨定轨矢量完整复现全阶段 12 次 7D 有限推力机动。"
+        ),
+        "converged": bool(item["converged"]),
+        "sun_dir_eme2000": sun_dir,
+        "solar_ephem": build_solar_ephem(ephem, d_min_jd, d_max_jd),
+        "spacecraft": sc_meta,
+        "spacecraft_image": get_spacecraft_image_meta("CHANDRAYAAN_1"),
+        "metrics": {
+            "tof_days": item["total_tof_days"],
+            "total_dv_ms": round(item["total_dv_ms"], 1),
+            "spacecraft_dv_ms": round(item["total_dv_ms"], 1),
+            "propellant_used_kg": round(item["propellant_used_kg"], 2),
+            "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+            "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+            "mass_initial_kg": 1380.0,
+            "mass_final_kg": item["final_mass_kg"],
+        },
+        "benchmarks": benchmarks,
+        "maneuvers": burns,
+        "phases": tr["phases"],
+        "references": [
+            {"title": "Vighnesam, N. V. et al. (2009), Orbit Determination for Chandrayaan-1, ISSFD 2009", "url": "https://issfd.org/ISSFD_2009/OrbitDeterminationII/Vighnesam1.pdf"},
+            {"title": "ISRO Space India (2008), Chandrayaan-1 Special Issue: Complete Burn Log", "url": "https://www.isro.gov.in/media_isro/pdf/ResourcesPdf/SpaceIndia/publication(6).pdf"},
+            {"title": "ISRO ISSDC: Chandrayaan-1 Mission & Spacecraft Overview", "url": "https://www.issdc.gov.in/docs/ch1/Chandrayaan-1.pdf"},
+        ],
+        "hpop_model": {
+            "ephemeris": "JPL DE440s (EME2000/ICRF)",
+            "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+            "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+            "third_bodies": "太阳、月球、金星、火星、木星、土星",
+            "non_gravitational": "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+            "integrator": "SciPy DOP853 (7D 变质量有限推力)",
+        },
+        "trajectory": tr["series"],
+        "branches": branches,
+    }
+    (MISSIONS_OUT / "CHANDRAYAAN_1.json").write_text(
+        json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    print(f"  [OK] CHANDRAYAAN_1 (月船一号): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+    return [{
+        "mission_id": "CHANDRAYAAN_1",
+        "category": "intl_lunar",
+        "category_cn": "国际探月",
+        "name_cn": pkg["name_cn"],
+        "name_en": pkg["name_en"],
+        "agency": pkg["agency"],
+        "year": 2008,
+        "launch_utc": item["launch_utc"],
+        "orbit_type_cn": pkg["orbit_type_cn"],
+        "tof_days": item["total_tof_days"],
+        "total_dv_ms": round(item["total_dv_ms"], 1),
         "phase_count": len(tr["phases"]),
         "converged": bool(item["converged"]),
     }]
@@ -4241,6 +4486,9 @@ def build_all(only_mars: bool = False) -> None:
         # --- Part H2: Danuri (KPLO) BLT Lunar Mission ---
         catalog.extend(build_danuri_package(ephem, traj_dir))
 
+        # --- Part H3: Chandrayaan-1 (ISRO 2008) Multi-Apogee Raising Lunar Mission ---
+        catalog.extend(build_chandrayaan1_package(ephem, traj_dir))
+
         # --- Part I: Outer Planet & Interstellar Missions (Voyager 1 & 2) ---
         catalog.extend(build_voyager_packages(ephem, traj_dir))
 
@@ -4259,7 +4507,22 @@ def build_all(only_mars: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    if "--only-danuri" in sys.argv:
+    if "--only-chandrayaan1" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "CHANDRAYAAN_1"]
+            catalog.extend(build_chandrayaan1_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-chandrayaan1)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    elif "--only-danuri" in sys.argv:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")

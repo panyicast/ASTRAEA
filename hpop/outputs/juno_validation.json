@@ -1,0 +1,15 @@
+{
+  "mission_id": "JUNO",
+  "source": "NASA/JPL Horizons (-61, Juno Reconstructed juno_rec_orbit.bsp)",
+  "scid": "-61",
+  "helio_cruise_comparison": {
+    "n_points": 360,
+    "span_days": 1795.0,
+    "pos_rmse_km": 20063.62,
+    "pos_median_km": 15667.94,
+    "pos_max_km": 42460.78,
+    "pos_rmse_au": 0.000134,
+    "pos_rel_median_pct": 0.0031,
+    "vel_rmse_ms": 3.65
+  }
+}
