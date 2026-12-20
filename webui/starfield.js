@@ -196,32 +196,107 @@ export function createSunGlowTexture() {
 export function createCelestialSkyDome(starTex) {
   const skyDomeGroup = new THREE.Group();
 
-  // 1. Tone-shaped J2000 Milky Way backdrop (clean velvety deep-space contrast)
+  // 1. Tone-shaped J2000 Milky Way backdrop + procedural high-res Galactic Band & Great Rift
   const backdropMat = new THREE.ShaderMaterial({
     uniforms: {
       uMap: { value: starTex },
     },
     vertexShader: `
       varying vec2 vUv;
+      varying vec3 vDir;
       void main() {
         vUv = uv;
+        vDir = normalize(position);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
     fragmentShader: `
       uniform sampler2D uMap;
       varying vec2 vUv;
+      varying vec3 vDir;
+
+      // Fast smooth 3D value noise for high-resolution Milky Way clouds & dark dust rifts
+      float hash31(vec3 p) {
+        p = fract(p * 0.1031);
+        p += dot(p, p.yzx + 33.33);
+        return fract((p.x + p.y) * p.z);
+      }
+      float vnoise(vec3 p) {
+        vec3 i = floor(p);
+        vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float n000 = hash31(i + vec3(0.0, 0.0, 0.0));
+        float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+        float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+        float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+        float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+        float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+        float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+        float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+        float nx00 = mix(n000, n100, f.x);
+        float nx10 = mix(n010, n110, f.x);
+        float nx01 = mix(n001, n101, f.x);
+        float nx11 = mix(n011, n111, f.x);
+        float nxy0 = mix(nx00, nx10, f.y);
+        float nxy1 = mix(nx01, nx11, f.y);
+        return mix(nxy0, nxy1, f.z);
+      }
+      float fbm(vec3 p) {
+        float v = 0.0;
+        float a = 0.52;
+        for (int i = 0; i < 4; i++) {
+          v += a * vnoise(p);
+          p = p * 2.08 + vec3(17.1, 31.7, 11.3);
+          a *= 0.5;
+        }
+        return v;
+      }
+
       void main() {
         // Match repeat(-1, 1), offset(1, 0) for NASA SVS J2000 alignment
         vec2 uv = vec2(1.0 - vUv.x, vUv.y);
-        vec3 raw = texture2D(uMap, uv).rgb;
-        // Suppress JPEG compression haze while preserving the Milky Way dust band
-        vec3 clean = max(raw - vec3(0.028), vec3(0.0));
-        vec3 milky = pow(clean, vec3(1.38)) * 0.62;
-        // Subtle cool-indigo deep-space floor so dark orbits & labels read cleanly
-        vec3 spaceFloor = vec3(0.010, 0.016, 0.032);
-        vec3 tint = vec3(0.86, 0.91, 1.04);
-        gl_FragColor = vec4(spaceFloor + milky * tint, 1.0);
+        // Decode linear sample back to perceptual sRGB so faint Milky Way clouds survive
+        vec3 rawLin = max(texture2D(uMap, uv).rgb, vec3(0.0));
+        vec3 rawSrgb = pow(rawLin, vec3(1.0 / 2.2));
+        vec3 texMilky = pow(max(rawSrgb - vec3(0.025), vec3(0.0)), vec3(1.18)) * 0.92;
+
+        // Exact IAU J2000 Equatorial -> Galactic frame (Three.js dir: X=xEq, Y=zEq, Z=-yEq)
+        vec3 d = normalize(vDir);
+        vec3 eq = vec3(d.x, -d.z, d.y);
+        // IAU J2000 Galactic basis vectors in Equatorial ICRF:
+        // NGP (b=+90), GC (l=0, b=0), l=90 b=0
+        vec3 gZ = vec3(-0.86766615, -0.19807637,  0.45598378);
+        vec3 gX = vec3(-0.05487556, -0.87343709, -0.48383502);
+        vec3 gY = vec3( 0.49410943, -0.44482963,  0.74698224);
+
+        float sinB = clamp(dot(eq, gZ), -1.0, 1.0);
+        float gLonX = dot(eq, gX);
+        float gLonY = dot(eq, gY);
+        float absB = abs(sinB);
+
+        // Broad luminous galactic halo + tighter core band
+        float bandBroad = exp(-pow(absB / 0.25, 2.0));
+        float bandCore = exp(-pow(absB / 0.105, 2.0));
+        // Galactic center bulge (brightest near Sagittarius, l ~ 0)
+        float bulge = 0.58 + 0.42 * smoothstep(-0.65, 0.85, gLonX);
+
+        // High-resolution procedural star-cloud wisps + dark Great Rift dust lane
+        vec3 gPos = vec3(gLonX, gLonY, sinB);
+        float clouds = fbm(gPos * 5.2);
+        float fineDust = fbm(gPos * 12.5 + vec3(4.2, -3.1, 2.7));
+        float riftMask = exp(-pow((sinB + (clouds - 0.5) * 0.085) / 0.042, 2.0));
+        float riftDark = 1.0 - riftMask * smoothstep(0.36, 0.72, fineDust) * 0.72;
+
+        float mwIntensity = (bandBroad * (0.35 + 0.65 * clouds) * 0.17 + bandCore * (0.45 + 0.55 * fineDust) * 0.22) * bulge * riftDark;
+
+        // Warm golden-ivory galactic core transitioning to cool sapphire-violet spiral arms
+        vec3 coreColor = vec3(0.86, 0.78, 0.68);
+        vec3 armColor = vec3(0.46, 0.62, 0.92);
+        vec3 procMilky = mix(armColor, coreColor, smoothstep(0.15, 0.85, gLonX) * bandCore) * mwIntensity;
+
+        vec3 spaceFloor = vec3(0.008, 0.014, 0.029);
+        vec3 finalCol = spaceFloor + texMilky * vec3(0.88, 0.92, 1.06) + procMilky;
+        gl_FragColor = vec4(finalCol, 1.0);
       }
     `,
     side: THREE.BackSide,
