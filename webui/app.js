@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createSpacecraftAssembly } from "./spacecraft.js?v=5";
-import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=12";
+import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=13";
 import {
   astroMat3ToThreeElements,
   computeFrameRotation,
@@ -22,7 +22,7 @@ import {
   pick,
   setLang,
   t,
-} from "./i18n.js?v=9";
+} from "./i18n.js?v=10";
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
@@ -60,7 +60,9 @@ const state = {
   visualScale: false, // Default 1:1 true physical scale so orbits never intersect planets
   showBurns: true,
   showAtmosphere: true,
+  showGrid: true,
   showPhasePanel: true,
+  zenMode: false,
   playing: true,
   speed: 1.0, // physical mission days per wall-clock second (1x = 1 d/s)
   progress: 0.0, // [0, 1] normalized physical mission elapsed time
@@ -112,6 +114,8 @@ let cameraTransition = null;
 const _tmpVecA = new THREE.Vector3();
 const _tmpVecB = new THREE.Vector3();
 const _tmpVecC = new THREE.Vector3();
+const _tmpTrailColor = new THREE.Color("#38bdf8");
+let lastTrailColorHex = "#38bdf8";
 
 // ==================== THREE.JS SCENE SETUP ====================
 const container = document.getElementById("canvas-container");
@@ -146,6 +150,11 @@ const sunLight = new THREE.DirectionalLight(0xfff8ee, 3.1);
 sunLight.position.set(1500, 0, 0);
 scene.add(sunLight);
 
+// Origin Point Light used in HELIO frame so Mars & outer giant planets receive true radial sunlight
+const sunPointLight = new THREE.PointLight(0xfff6e0, 0, 0, 0);
+sunPointLight.position.set(0, 0, 0);
+scene.add(sunPointLight);
+
 // ==================== REAL J2000 STARFIELD & SUN VISUAL ====================
 const texLoader = new THREE.TextureLoader();
 
@@ -165,7 +174,10 @@ scene.add(skyGroup);
 const starTex = loadTex("./assets/textures/starfield_j2000.jpg");
 starTex.wrapS = THREE.RepeatWrapping;
 starTex.wrapT = THREE.ClampToEdgeWrapping;
-starTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+starTex.generateMipmaps = false;
+starTex.minFilter = THREE.LinearFilter;
+starTex.magFilter = THREE.LinearFilter;
+starTex.anisotropy = 1;
 
 const { skyDomeGroup, update: updateStarfield } = createCelestialSkyDome(starTex);
 skyGroup.add(skyDomeGroup);
@@ -187,10 +199,11 @@ sunSprite.frustumCulled = false;
 sunSprite.position.set(2500, 0, 0);
 skyGroup.add(sunSprite);
 
-// Reference Grid (subtle ecliptic / orbital plane helper)
-const gridHelper = new THREE.PolarGridHelper(50, 12, 5, 96, 0x1e3a5f, 0x13233b);
+// Reference Grid (refined ecliptic / orbital plane helper)
+const gridHelper = new THREE.PolarGridHelper(50, 12, 5, 96, 0x1b365d, 0x0e1d36);
 gridHelper.material.transparent = true;
-gridHelper.material.opacity = 0.32;
+gridHelper.material.opacity = 0.22;
+gridHelper.visible = state.showGrid;
 scene.add(gridHelper);
 
 // ==================== REAL TEXTURED EARTH & MOON ====================
@@ -398,12 +411,64 @@ marsAtmoGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.065, 48, 36), marsAt
 marsGroup.visible = false;
 scene.add(marsGroup);
 
-// Heliocentric Central Sun Visual (shown only in HELIO frame)
+// Heliocentric Central Sun Visual (animated solar photosphere + golden corona in HELIO frame)
 const sunBodyGroup = new THREE.Group();
-const sunCoreMesh = new THREE.Mesh(
-  new THREE.SphereGeometry(0.85, 32, 24),
-  new THREE.MeshBasicMaterial({ color: 0xfff5d6, toneMapped: false })
-);
+const sunCoreMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 },
+  },
+  vertexShader: `
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    varying vec3 vViewDir;
+    void main() {
+      vPos = position;
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vNormal = normalize(mat3(modelMatrix) * normal);
+      vViewDir = normalize(cameraPosition - worldPos.xyz);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime;
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    varying vec3 vViewDir;
+    float sHash(vec3 p) {
+      p = fract(p * 0.3183099 + 0.1);
+      p *= 17.0;
+      return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+    }
+    float sNoise(vec3 x) {
+      vec3 i = floor(x);
+      vec3 f = fract(x);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(mix(sHash(i + vec3(0,0,0)), sHash(i + vec3(1,0,0)), f.x),
+            mix(sHash(i + vec3(0,1,0)), sHash(i + vec3(1,1,0)), f.x), f.y),
+        mix(mix(sHash(i + vec3(0,0,1)), sHash(i + vec3(1,0,1)), f.x),
+            mix(sHash(i + vec3(0,1,1)), sHash(i + vec3(1,1,1)), f.x), f.y),
+        f.z
+      );
+    }
+    void main() {
+      vec3 p = normalize(vPos) * 5.2;
+      float n1 = sNoise(p + vec3(uTime * 0.14, -uTime * 0.09, uTime * 0.11));
+      float n2 = sNoise(p * 2.3 - vec3(uTime * 0.22, uTime * 0.16, -uTime * 0.18));
+      float gran = n1 * 0.65 + n2 * 0.35;
+      float ndv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
+      float limb = pow(ndv, 0.42);
+      vec3 colHot = vec3(1.0, 0.99, 0.93);
+      vec3 colMid = vec3(1.0, 0.84, 0.44);
+      vec3 colEdge = vec3(1.0, 0.46, 0.12);
+      vec3 col = mix(colEdge, mix(colMid, colHot, smoothstep(0.35, 0.92, limb)), smoothstep(0.0, 0.72, limb));
+      col *= (0.90 + 0.20 * gran);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+  toneMapped: false,
+});
+const sunCoreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.88, 40, 32), sunCoreMat);
 const sunCoronaSprite = new THREE.Sprite(
   new THREE.SpriteMaterial({
     map: createSunGlowTexture(),
@@ -413,19 +478,63 @@ const sunCoronaSprite = new THREE.Sprite(
     toneMapped: false,
   })
 );
-sunCoronaSprite.scale.setScalar(5.8);
+sunCoronaSprite.scale.setScalar(7.4);
 sunBodyGroup.add(sunCoreMesh, sunCoronaSprite);
 sunBodyGroup.visible = false;
 scene.add(sunBodyGroup);
 
-// Outer Solar System Giant Planets (shown in HELIO frame for outer-planet missions)
-function createBandedPlanetTex(stops) {
+// Outer Solar System Giant Planets (rich procedural textures, radial Saturn rings & Fresnel halos)
+function createBandedPlanetTex(stops, options = {}) {
   const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 128;
+  c.width = 512;
+  c.height = 256;
   const ctx = c.getContext("2d");
   const g = ctx.createLinearGradient(0, 0, 0, c.height);
   for (const [pos, col] of stops) g.addColorStop(pos, col);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, c.width, c.height);
+  // Subtle turbulent zonal cloud wisps
+  for (let i = 0; i < 24; i++) {
+    const y = ((i + 0.5) / 24) * c.height;
+    ctx.fillStyle = i % 2 === 0 ? "rgba(255, 255, 255, 0.045)" : "rgba(20, 14, 10, 0.045)";
+    ctx.fillRect(0, y, c.width, 3 + (i % 3) * 2);
+  }
+  if (options.greatRedSpot) {
+    ctx.save();
+    ctx.translate(c.width * 0.62, c.height * 0.62);
+    const rg = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
+    rg.addColorStop(0, "rgba(218, 92, 54, 0.92)");
+    rg.addColorStop(0.55, "rgba(196, 84, 48, 0.72)");
+    rg.addColorStop(1, "rgba(220, 175, 130, 0.0)");
+    ctx.scale(1.65, 0.9);
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createSaturnRingTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 16;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, c.width, 0);
+  g.addColorStop(0.0, "rgba(180, 160, 128, 0.0)");
+  g.addColorStop(0.08, "rgba(175, 158, 130, 0.24)"); // C Ring
+  g.addColorStop(0.22, "rgba(225, 206, 168, 0.78)"); // Inner B Ring
+  g.addColorStop(0.50, "rgba(242, 226, 188, 0.92)"); // Bright B Ring
+  g.addColorStop(0.56, "rgba(110, 96, 76, 0.10)");   // Cassini Division
+  g.addColorStop(0.62, "rgba(110, 96, 76, 0.12)");
+  g.addColorStop(0.65, "rgba(216, 198, 162, 0.72)"); // A Ring
+  g.addColorStop(0.84, "rgba(190, 174, 142, 0.30)"); // Encke Gap hint
+  g.addColorStop(0.88, "rgba(206, 188, 152, 0.62)");
+  g.addColorStop(0.96, "rgba(190, 172, 138, 0.22)");
+  g.addColorStop(1.0, "rgba(180, 160, 128, 0.0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, c.width, c.height);
   const tex = new THREE.CanvasTexture(c);
@@ -433,33 +542,89 @@ function createBandedPlanetTex(stops) {
   return tex;
 }
 
+function createRadialRingGeometry(innerR, outerR, segments) {
+  const geom = new THREE.RingGeometry(innerR, outerR, segments, 1);
+  const pos = geom.attributes.position;
+  const uv = geom.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    const r = Math.hypot(pos.getX(i), pos.getY(i));
+    uv.setXY(i, (r - innerR) / (outerR - innerR), 0.5);
+  }
+  return geom;
+}
+
+const giantAtmoMeshes = [];
+function addPlanetRimHalo(group, colorHex, opacity = 0.42) {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uColor: { value: new THREE.Color(colorHex) },
+      uOpacity: { value: opacity },
+    },
+    vertexShader: `
+      varying vec3 vN;
+      varying vec3 vV;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying vec3 vN;
+      varying vec3 vV;
+      void main() {
+        float f = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 3.2);
+        gl_FragColor = vec4(uColor * f * uOpacity, f * uOpacity);
+      }
+    `,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.045, 32, 24), mat);
+  mesh.visible = state.showAtmosphere;
+  group.add(mesh);
+  giantAtmoMeshes.push(mesh);
+}
+
 const jupiterGroup = new THREE.Group();
 jupiterGroup.add(new THREE.Mesh(
-  new THREE.SphereGeometry(1, 36, 24),
+  new THREE.SphereGeometry(1, 40, 28),
   new THREE.MeshStandardMaterial({
     map: createBandedPlanetTex([
-      [0.0, "#7c6552"], [0.18, "#d4b48c"], [0.32, "#a96d46"], [0.45, "#e6d2b5"],
-      [0.56, "#c27849"], [0.70, "#dfc5a4"], [0.85, "#9c7054"], [1.0, "#6c584a"],
-    ]),
-    roughness: 0.78, metalness: 0.02,
+      [0.0, "#7c6552"], [0.16, "#d4b48c"], [0.28, "#a96d46"], [0.42, "#ebd8bd"],
+      [0.54, "#c27849"], [0.68, "#dfc5a4"], [0.84, "#9c7054"], [1.0, "#6c584a"],
+    ], { greatRedSpot: true }),
+    roughness: 0.76, metalness: 0.02,
   })
 ));
+addPlanetRimHalo(jupiterGroup, 0xf3cba0, 0.36);
 jupiterGroup.visible = false;
 scene.add(jupiterGroup);
 
 const saturnGroup = new THREE.Group();
 saturnGroup.add(new THREE.Mesh(
-  new THREE.SphereGeometry(1, 36, 24),
+  new THREE.SphereGeometry(1, 40, 28),
   new THREE.MeshStandardMaterial({
     map: createBandedPlanetTex([
-      [0.0, "#a89872"], [0.22, "#e5d5a7"], [0.48, "#d4be8a"], [0.72, "#eadab0"], [1.0, "#9b8d69"],
+      [0.0, "#a89872"], [0.22, "#e8d9ac"], [0.48, "#d4be8a"], [0.72, "#eedeb4"], [1.0, "#9b8d69"],
     ]),
-    roughness: 0.80, metalness: 0.02,
+    roughness: 0.78, metalness: 0.02,
   })
 ));
+addPlanetRimHalo(saturnGroup, 0xf2dfa8, 0.32);
 const saturnRing = new THREE.Mesh(
-  new THREE.RingGeometry(1.32, 2.35, 64),
-  new THREE.MeshBasicMaterial({ color: 0xd9c79e, side: THREE.DoubleSide, transparent: true, opacity: 0.62 })
+  createRadialRingGeometry(1.28, 2.38, 80),
+  new THREE.MeshBasicMaterial({
+    map: createSaturnRingTexture(),
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.88,
+    depthWrite: false,
+  })
 );
 saturnRing.rotation.x = Math.PI / 2 - 0.466; // 26.7 deg axial tilt
 saturnGroup.add(saturnRing);
@@ -468,15 +633,16 @@ scene.add(saturnGroup);
 
 const uranusGroup = new THREE.Group();
 uranusGroup.add(new THREE.Mesh(
-  new THREE.SphereGeometry(1, 32, 20),
+  new THREE.SphereGeometry(1, 32, 24),
   new THREE.MeshStandardMaterial({
-    map: createBandedPlanetTex([[0.0, "#6dc5d1"], [0.5, "#9de3eb"], [1.0, "#5eb6c4"]]),
-    roughness: 0.72, metalness: 0.04,
+    map: createBandedPlanetTex([[0.0, "#6dc5d1"], [0.5, "#a3e8f0"], [1.0, "#5eb6c4"]]),
+    roughness: 0.70, metalness: 0.04,
   })
 ));
+addPlanetRimHalo(uranusGroup, 0x8be9f5, 0.48);
 const uranusRing = new THREE.Mesh(
   new THREE.RingGeometry(1.45, 1.72, 48),
-  new THREE.MeshBasicMaterial({ color: 0x99e2ec, side: THREE.DoubleSide, transparent: true, opacity: 0.30 })
+  new THREE.MeshBasicMaterial({ color: 0x99e2ec, side: THREE.DoubleSide, transparent: true, opacity: 0.32, depthWrite: false })
 );
 uranusRing.rotation.y = Math.PI / 2;
 uranusGroup.add(uranusRing);
@@ -485,14 +651,86 @@ scene.add(uranusGroup);
 
 const neptuneGroup = new THREE.Group();
 neptuneGroup.add(new THREE.Mesh(
-  new THREE.SphereGeometry(1, 32, 20),
+  new THREE.SphereGeometry(1, 32, 24),
   new THREE.MeshStandardMaterial({
-    map: createBandedPlanetTex([[0.0, "#2347a8"], [0.45, "#3b6be0"], [0.75, "#2b55c7"], [1.0, "#1c388c"]]),
-    roughness: 0.72, metalness: 0.04,
+    map: createBandedPlanetTex([[0.0, "#2347a8"], [0.45, "#4276f0"], [0.75, "#2b55c7"], [1.0, "#1c388c"]]),
+    roughness: 0.70, metalness: 0.04,
   })
 ));
+addPlanetRimHalo(neptuneGroup, 0x60a5fa, 0.54);
 neptuneGroup.visible = false;
 scene.add(neptuneGroup);
+
+// Shared additive radial glow textures & materials for maneuver beacons & spacecraft reticle
+function createBeaconGlowTexture(innerRgba, midRgba) {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+  g.addColorStop(0.0, innerRgba);
+  g.addColorStop(0.28, midRgba);
+  g.addColorStop(0.65, "rgba(0, 0, 0, 0)");
+  g.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const burnGlowTex = createBeaconGlowTexture("rgba(255, 244, 214, 0.95)", "rgba(249, 115, 22, 0.58)");
+const burnHaloMat = new THREE.SpriteMaterial({
+  map: burnGlowTex,
+  blending: THREE.AdditiveBlending,
+  transparent: true,
+  opacity: 0.92,
+  depthWrite: false,
+  toneMapped: false,
+});
+burnHaloMat.userData.shared = true;
+const scHaloTex = createBeaconGlowTexture("rgba(224, 242, 254, 0.85)", "rgba(56, 189, 248, 0.42)");
+
+// Subtle 3D Celestial Body Labels (auto-scaled & faded on close-up)
+function createBodyLabelSprite(text, colorHex = "#cbd5e1") {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 64;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.font = "700 22px 'JetBrains Mono', Consolas, monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(3, 6, 13, 0.95)";
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = colorHex;
+  ctx.fillText(text, c.width / 2, c.height / 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    opacity: 0.72,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(mat);
+  sprite.renderOrder = 40;
+  return sprite;
+}
+
+const bodyLabels = [
+  { group: sunBodyGroup, sprite: createBodyLabelSprite("SUN", "#fde68a"), yMul: 1.55 },
+  { group: earthGroup, sprite: createBodyLabelSprite("EARTH", "#bae6fd"), yMul: 1.45 },
+  { group: moonGroup, sprite: createBodyLabelSprite("MOON", "#e2e8f0"), yMul: 1.65 },
+  { group: marsGroup, sprite: createBodyLabelSprite("MARS", "#fdba74"), yMul: 1.55 },
+  { group: jupiterGroup, sprite: createBodyLabelSprite("JUPITER", "#fed7aa"), yMul: 1.45 },
+  { group: saturnGroup, sprite: createBodyLabelSprite("SATURN", "#fef08a"), yMul: 1.65 },
+  { group: uranusGroup, sprite: createBodyLabelSprite("URANUS", "#a5f3fc"), yMul: 1.55 },
+  { group: neptuneGroup, sprite: createBodyLabelSprite("NEPTUNE", "#93c5fd"), yMul: 1.55 },
+];
+for (const bl of bodyLabels) {
+  scene.add(bl.sprite);
+}
 
 // Spacecraft 3D Assembly (Mission-specific high-detail PBR model + Attitude + Plume)
 const scGroup = new THREE.Group();
@@ -512,11 +750,46 @@ const _trackDelta = new THREE.Vector3();
 let hasLastTrackedPos = false;
 
 const scRing = new THREE.Mesh(
-  new THREE.RingGeometry(0.95, 1.03, 40),
-  new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
+  new THREE.RingGeometry(0.95, 1.04, 48),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
 );
-scGroup.add(scRing);
+const scHalo = new THREE.Sprite(
+  new THREE.SpriteMaterial({
+    map: scHaloTex,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+    toneMapped: false,
+  })
+);
+scHalo.scale.setScalar(3.4);
+scGroup.add(scRing, scHalo);
 scene.add(scGroup);
+
+// Live Luminous Motion Comet-Trail behind active spacecraft
+const SC_TRAIL_LEN = 56;
+const scTrailPositions = new Float32Array(SC_TRAIL_LEN * 3);
+const scTrailColors = new Float32Array(SC_TRAIL_LEN * 3);
+const scTrailGeom = new THREE.BufferGeometry();
+scTrailGeom.setAttribute("position", new THREE.BufferAttribute(scTrailPositions, 3));
+scTrailGeom.setAttribute("color", new THREE.BufferAttribute(scTrailColors, 3));
+scTrailGeom.setDrawRange(0, 0);
+const scTrailMat = new THREE.LineBasicMaterial({
+  vertexColors: true,
+  blending: THREE.AdditiveBlending,
+  transparent: true,
+  opacity: 0.85,
+  depthWrite: false,
+});
+const scTrailLine = new THREE.Line(scTrailGeom, scTrailMat);
+scTrailLine.frustumCulled = false;
+scTrailLine.renderOrder = 20;
+scene.add(scTrailLine);
+const _trailPrevDir = new THREE.Vector3();
+const _trailCurDir = new THREE.Vector3();
+const _trailPrevPt = new THREE.Vector3();
+const _trailPtsBuf = Array.from({ length: SC_TRAIL_LEN }, () => new THREE.Vector3());
 
 const companionGroup = new THREE.Group();
 scene.add(companionGroup);
@@ -715,6 +988,9 @@ function updateBodyScales() {
   if (state.frame === "HELIO") {
     sunBodyGroup.visible = true;
     sunSprite.visible = false;
+    sunLight.intensity = 0;
+    sunPointLight.intensity = 3.2;
+    controls.maxDistance = outerMode ? 1400 : 600;
     earthGroup.visible = true;
     moonGroup.visible = false;
     if (outerMode) {
@@ -738,6 +1014,9 @@ function updateBodyScales() {
 
   sunBodyGroup.visible = false;
   sunSprite.visible = true;
+  sunLight.intensity = 3.1;
+  sunPointLight.intensity = 0;
+  controls.maxDistance = 600;
 
   if (marsMode && state.frame === "MCI") {
     earthGroup.visible = false;
@@ -836,6 +1115,73 @@ function getEarthMoonPos(traj, idx, frame) {
   return { earth: [0, 0, 0], moon: rm, mars: [0, 0, 0] };
 }
 
+// Adaptive centripetal Catmull-Rom curve smoother (alpha = 0.5, guaranteed no overshoot/loops)
+// Preserves every original HPOP/Horizons vertex verbatim and only subdivides curved segments.
+function smoothCurvePoints(pts, triggerDeg = 3.0, targetDeg = 2.0, maxSubdiv = 16) {
+  const n = pts.length;
+  if (n < 3) return pts;
+  const triggerRad = (triggerDeg * Math.PI) / 180;
+  const targetRad = (targetDeg * Math.PI) / 180;
+  const maxBreakRad = (135 * Math.PI) / 180; // Avoid looping across true reversal/aliasing spikes
+
+  const d01 = new THREE.Vector3();
+  const d12 = new THREE.Vector3();
+  const ang = new Float32Array(n);
+  for (let i = 1; i < n - 1; i++) {
+    d01.subVectors(pts[i], pts[i - 1]);
+    d12.subVectors(pts[i + 1], pts[i]);
+    const l1 = d01.length();
+    const l2 = d12.length();
+    if (l1 < 1e-6 || l2 < 1e-6) continue;
+    const c = Math.max(-1, Math.min(1, d01.dot(d12) / (l1 * l2)));
+    ang[i] = Math.acos(c);
+  }
+
+  const evalCR = (p0, p1, p2, p3, u) => {
+    const a = 0.5;
+    const dt0 = Math.max(1e-5, Math.pow(p0.distanceTo(p1), a));
+    const dt1 = Math.max(1e-5, Math.pow(p1.distanceTo(p2), a));
+    const dt2 = Math.max(1e-5, Math.pow(p2.distanceTo(p3), a));
+    const t1 = dt0;
+    const t2 = t1 + dt1;
+    const t3 = t2 + dt2;
+    const t = t1 + u * dt1;
+    const lerpP = (pa, pb, ta, tb) => {
+      const f = (t - ta) / (tb - ta);
+      return new THREE.Vector3(
+        pa.x + (pb.x - pa.x) * f,
+        pa.y + (pb.y - pa.y) * f,
+        pa.z + (pb.z - pa.z) * f
+      );
+    };
+    const A1 = lerpP(p0, p1, 0, t1);
+    const A2 = lerpP(p1, p2, t1, t2);
+    const A3 = lerpP(p2, p3, t2, t3);
+    const B1 = lerpP(A1, A2, 0, t2);
+    const B2 = lerpP(A2, A3, t1, t3);
+    return lerpP(B1, B2, t1, t2);
+  };
+
+  const out = [pts[0]];
+  for (let i = 0; i < n - 1; i++) {
+    const aL = ang[i];
+    const aR = ang[i + 1];
+    const maxA = Math.max(aL, aR);
+    if (maxA > triggerRad && maxA < maxBreakRad) {
+      const steps = Math.max(2, Math.min(maxSubdiv, Math.ceil(maxA / targetRad)));
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p0 = i > 0 && aL < maxBreakRad ? pts[i - 1] : p1.clone().add(p1).sub(p2);
+      const p3 = i + 2 < n && aR < maxBreakRad ? pts[i + 2] : p2.clone().add(p2).sub(p1);
+      for (let s = 1; s < steps; s++) {
+        out.push(evalCR(p0, p1, p2, p3, s / steps));
+      }
+    }
+    out.push(pts[i + 1]);
+  }
+  return out;
+}
+
 function rebuildOrbitScene() {
   const m = state.missionData;
   if (!m) return;
@@ -865,8 +1211,9 @@ function rebuildOrbitScene() {
   }
 
   activeBranch.phases.forEach((ph, idx) => {
-    const pts = segPoints.get(idx);
-    if (!pts || pts.length < 2) return;
+    const rawPts = segPoints.get(idx);
+    if (!rawPts || rawPts.length < 2) return;
+    const pts = smoothCurvePoints(rawPts, 3.0, 2.0, 16);
     const geom = new THREE.BufferGeometry().setFromPoints(pts);
     const mat = new THREE.LineBasicMaterial({
       color: new THREE.Color(ph.color),
@@ -889,7 +1236,8 @@ function rebuildOrbitScene() {
       for (let i = 0; i < bTraj.jd.length; i++) {
         bPts.push(astroToThree(getPointPos(bTraj, i, state.frame)));
       }
-      const bGeom = new THREE.BufferGeometry().setFromPoints(bPts);
+      const bSmooth = smoothCurvePoints(bPts, 3.5, 2.2, 12);
+      const bGeom = new THREE.BufferGeometry().setFromPoints(bSmooth);
       const bMat = new THREE.LineBasicMaterial({
         color: new THREE.Color(b.color || "#94a3b8"),
         transparent: true,
@@ -942,39 +1290,69 @@ function rebuildOrbitScene() {
     }
   }
 
-  // In SYNODIC, mark Earth-Moon L1 & L2 positions in pulsating-normalized frame
+  // In SYNODIC, mark Earth-Moon L1 & L2 positions + dashed axis line
   if (state.frame === "SYNODIC") {
+    const axisPts = [astroToThree([0, 0, 0]), astroToThree([D_EM_MEAN_KM * 1.24, 0, 0])];
+    const axisLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(axisPts),
+      new THREE.LineDashedMaterial({ color: 0x334155, dashSize: 0.9, gapSize: 0.7, transparent: true, opacity: 0.55 })
+    );
+    axisLine.computeLineDistances();
+    auxGroup.add(axisLine);
+
     const lPoints = [
-      { pos: [D_EM_MEAN_KM * 0.849, 0, 0], color: 0x38bdf8 },
-      { pos: [D_EM_MEAN_KM * 1.168, 0, 0], color: 0x34d399 },
+      { pos: [D_EM_MEAN_KM * 0.849, 0, 0], color: 0x38bdf8, label: "EM-L1", textCol: "#7dd3fc" },
+      { pos: [D_EM_MEAN_KM * 1.168, 0, 0], color: 0x34d399, label: "EM-L2", textCol: "#6ee7b7" },
     ];
     for (const lp of lPoints) {
+      const p = astroToThree(lp.pos);
       const mesh = new THREE.Mesh(
         new THREE.OctahedronGeometry(0.28, 0),
         new THREE.MeshBasicMaterial({ color: lp.color, wireframe: true })
       );
-      mesh.position.copy(astroToThree(lp.pos));
+      mesh.position.copy(p);
       auxGroup.add(mesh);
+
+      const lbl = createBodyLabelSprite(lp.label, lp.textCol);
+      lbl.material.userData.ownMap = true;
+      lbl.scale.set(2.8, 0.7, 1);
+      lbl.position.set(p.x, p.y + 1.05, p.z);
+      auxGroup.add(lbl);
     }
   }
 
-  // In SE_SYNODIC, mark Sun-Earth L1 (-1.5M km) & L2 (+1.5M km) approximate positions
+  // In SE_SYNODIC, mark Sun-Earth L1 (-1.5M km) & L2 (+1.5M km) + dashed axis line
   if (state.frame === "SE_SYNODIC") {
+    const seAxisPts = [astroToThree([-2200000, 0, 0]), astroToThree([2200000, 0, 0])];
+    const seAxisLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(seAxisPts),
+      new THREE.LineDashedMaterial({ color: 0x334155, dashSize: 6.0, gapSize: 4.5, transparent: true, opacity: 0.55 })
+    );
+    seAxisLine.computeLineDistances();
+    auxGroup.add(seAxisLine);
+
     const sePoints = [
-      { pos: [-1500000, 0, 0], color: 0x22d3ee },
-      { pos: [1500000, 0, 0], color: 0x34d399 },
+      { pos: [-1500000, 0, 0], color: 0x22d3ee, label: "SE-L1", textCol: "#67e8f9" },
+      { pos: [1500000, 0, 0], color: 0x34d399, label: "SE-L2", textCol: "#6ee7b7" },
     ];
     for (const lp of sePoints) {
+      const p = astroToThree(lp.pos);
       const mesh = new THREE.Mesh(
         new THREE.OctahedronGeometry(1.4, 0),
         new THREE.MeshBasicMaterial({ color: lp.color, wireframe: true })
       );
-      mesh.position.copy(astroToThree(lp.pos));
+      mesh.position.copy(p);
       auxGroup.add(mesh);
+
+      const lbl = createBodyLabelSprite(lp.label, lp.textCol);
+      lbl.material.userData.ownMap = true;
+      lbl.scale.set(16.0, 4.0, 1);
+      lbl.position.set(p.x, p.y + 6.2, p.z);
+      auxGroup.add(lbl);
     }
   }
 
-  // Maneuver Burn Markers
+  // Luminous Maneuver Burn Beacons (hot core + shared additive glowing halo)
   (activeBranch.maneuvers || []).forEach((b) => {
     let bestIdx = 0;
     let bestDiff = Infinity;
@@ -987,9 +1365,12 @@ function rebuildOrbitScene() {
     }
     const pos = astroToThree(getPointPos(traj, bestIdx, state.frame));
     const marker = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0xf97316 })
+      new THREE.SphereGeometry(0.72, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xffedd5, toneMapped: false })
     );
+    const halo = new THREE.Sprite(burnHaloMat);
+    halo.scale.setScalar(4.4);
+    marker.add(halo);
     marker.position.copy(pos);
     marker.userData = { burn: b, sampleIdx: bestIdx };
     marker.visible = state.showBurns;
@@ -1013,7 +1394,27 @@ function updateViewDependentScales() {
   const scScale = Math.max(minScScale, Math.min(1.4, camDist * 0.022));
   scGroup.scale.setScalar(scScale);
   scRing.lookAt(camera.position);
-  scRing.material.opacity = Math.max(0, Math.min(0.55, (camDist - 0.7) / 2.2));
+  const scBeaconAlpha = Math.max(0, Math.min(0.62, (camDist - 0.7) / 2.2));
+  scRing.material.opacity = scBeaconAlpha;
+  scHalo.material.opacity = scBeaconAlpha * 1.15;
+
+  // Auto-scale subtle 3D celestial body labels & fade smoothly when zoomed close
+  for (const bl of bodyLabels) {
+    if (!bl.group.visible) {
+      bl.sprite.visible = false;
+      continue;
+    }
+    const d = camera.position.distanceTo(bl.group.position);
+    const bodyR = bl.group.scale.x || 1;
+    const labelFade = Math.max(0, Math.min(0.76, (d - bodyR * 3.8) / (bodyR * 5.0 + 1.5)));
+    bl.sprite.visible = labelFade > 0.04;
+    if (!bl.sprite.visible) continue;
+    bl.sprite.material.opacity = labelFade;
+    const hWorld = Math.max(0.18, d * pxToWorld * 22);
+    bl.sprite.scale.set(hWorld * 4.0, hWorld, 1);
+    bl.sprite.position.copy(bl.group.position);
+    bl.sprite.position.y += bodyR * bl.yMul + hWorld * 0.45;
+  }
 
   // Adaptive near clip plane so close-up inspection never clips spacecraft geometry
   const targetNear = camDist < 1.0 ? 0.002 : 0.01;
@@ -1289,6 +1690,64 @@ function updateAtProgress() {
     applyCraftKinematics(c, m, c.branchId, c.traj, c.phases, ci0, ci1, ct, jd);
   }
 
+  // Update luminous comet-tail motion trail by walking actual consecutive trajectory vertices
+  // backward from current position (never skipping samples, so it hugs the curve and never cuts chords).
+  const trailHex = ph.color || "#38bdf8";
+  if (trailHex !== lastTrailColorHex) {
+    lastTrailColorHex = trailHex;
+    _tmpTrailColor.set(trailHex);
+  }
+  const trailColor = _tmpTrailColor;
+  let trailCount = 0;
+  _trailPtsBuf[trailCount++].copy(scPos);
+  _trailPrevPt.copy(scPos);
+  let hasPrevDir = false;
+  let accumAngle = 0;
+  const MAX_TRAIL_ANGLE = (72 * Math.PI) / 180; // ~72 deg arc max so small orbits never wrap/cross
+  const MAX_KINK_ANGLE = (115 * Math.PI) / 180; // Stop at stroboscopic/aliasing spikes
+
+  for (let idx = i0; idx >= 0 && trailCount < SC_TRAIL_LEN; idx--) {
+    astroToThreeInto(getPointPos(traj, idx, state.frame), _tmpVecC);
+    _trailCurDir.subVectors(_tmpVecC, _trailPrevPt);
+    const segLen = _trailCurDir.length();
+    if (segLen < 1e-5) continue;
+    _trailCurDir.divideScalar(segLen);
+    if (hasPrevDir) {
+      const dot = Math.max(-1, Math.min(1, _trailPrevDir.dot(_trailCurDir)));
+      const turn = Math.acos(dot);
+      if (turn > MAX_KINK_ANGLE) break;
+      accumAngle += turn;
+      if (accumAngle > MAX_TRAIL_ANGLE) break;
+    }
+    _trailPtsBuf[trailCount++].copy(_tmpVecC);
+    _trailPrevPt.copy(_tmpVecC);
+    _trailPrevDir.copy(_trailCurDir);
+    hasPrevDir = true;
+  }
+
+  if (trailCount >= 2) {
+    scTrailLine.visible = true;
+    for (let k = 0; k < trailCount; k++) {
+      // Reverse so k=0 is fading tail, k=trailCount-1 is bright spacecraft head
+      const pt = _trailPtsBuf[trailCount - 1 - k];
+      scTrailPositions[k * 3] = pt.x;
+      scTrailPositions[k * 3 + 1] = pt.y;
+      scTrailPositions[k * 3 + 2] = pt.z;
+      const frac = k / (trailCount - 1);
+      const glow = Math.pow(frac, 2.2);
+      const hot = Math.pow(frac, 6.0) * 0.28;
+      scTrailColors[k * 3] = Math.min(1, (trailColor.r + hot) * glow);
+      scTrailColors[k * 3 + 1] = Math.min(1, (trailColor.g + hot) * glow);
+      scTrailColors[k * 3 + 2] = Math.min(1, (trailColor.b + hot) * glow);
+    }
+    scTrailGeom.setDrawRange(0, trailCount);
+    scTrailGeom.attributes.position.needsUpdate = true;
+    scTrailGeom.attributes.color.needsUpdate = true;
+  } else {
+    scTrailLine.visible = false;
+    scTrailGeom.setDrawRange(0, 0);
+  }
+
   updateViewDependentScales();
 
   if (state.trackSpacecraft) {
@@ -1320,7 +1779,7 @@ function updateAtProgress() {
   const phaseKey = `${state.activeMissionId}:${state.activeBranchId}:${pIdx}:${lang}`;
   if (phaseKey !== lastTelemPhaseKey) {
     lastTelemPhaseKey = phaseKey;
-    dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
+    dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${ph.color};color:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
   }
 
   const telemKind = isOuterTelem ? "outer" : isMarsTelem ? "mars" : "lunar";
@@ -1367,14 +1826,18 @@ function updateAtProgress() {
   dom.pbMet.textContent = `MET +${metDays.toFixed(metDigits)} d (${(state.progress * 100).toFixed(1)}%)`;
 
   dom.scrubber.value = String(Math.round(state.progress * 10000));
+  dom.scrubber.style.setProperty("--scrubber-pct", `${(state.progress * 100).toFixed(2)}%`);
 
-  // Highlight active phase in legend only when phase index changes
+  // Highlight active phase in legend & 3D orbit opacity only when phase index changes
   if (pIdx !== lastActivePhaseIdx) {
     lastActivePhaseIdx = pIdx;
     for (let i = 0; i < phaseItemNodes.length; i++) {
       const node = phaseItemNodes[i];
       node.el.classList.toggle("active-phase", node.idx === pIdx);
     }
+    phaseLineMap.forEach((line, idx) => {
+      if (line.material) line.material.opacity = idx === pIdx ? 1.0 : 0.78;
+    });
   }
   for (let i = 0; i < tlMarkerItems.length; i++) {
     const item = tlMarkerItems[i];
@@ -1400,6 +1863,27 @@ function renderTimelineMarkers() {
 
   document.getElementById("pb-start").textContent = traj.utc[0].slice(0, 10);
   document.getElementById("pb-end").textContent = traj.utc[n - 1].slice(0, 10);
+
+  // Paint mission phase color ribbon directly into #time-scrubber track
+  const barPhases = activeBranch.phases || m.phases || [];
+  if (dom.scrubber && barPhases.length > 0 && traj.phase_idx && traj.phase_idx.length === n) {
+    const stops = [];
+    let segStartIdx = 0;
+    const pArrBar = traj.phase_idx;
+    for (let i = 1; i <= n; i++) {
+      if (i === n || pArrBar[i] !== pArrBar[segStartIdx]) {
+        const phObj = barPhases[pArrBar[segStartIdx]];
+        const col = (phObj && phObj.color) || "#38bdf8";
+        const p0 = (indexToProgress(traj, segStartIdx) * 100).toFixed(2);
+        const p1 = (indexToProgress(traj, i === n ? n - 1 : i) * 100).toFixed(2);
+        stops.push(`${col} ${p0}%`, `${col} ${p1}%`);
+        segStartIdx = i;
+      }
+    }
+    if (stops.length >= 2) {
+      dom.scrubber.style.setProperty("--phase-bar-bg", `linear-gradient(90deg, ${stops.join(", ")})`);
+    }
+  }
 
   const events = [];
   // 1. All finite-burn maneuvers
@@ -1554,13 +2038,15 @@ function focusCamera(mode, instant = false) {
     controls.update();
     updateBodyScales();
   } else {
+    const travel = controls.target.distanceTo(dstTarget);
     cameraTransition = {
       startTime: performance.now(),
-      duration: 420,
+      duration: Math.min(720, Math.max(420, 360 + travel * 2.5)),
       fromTarget: controls.target.clone(),
       toTarget: dstTarget,
       fromPos: camera.position.clone(),
       toPos: dstPos,
+      arcLift: Math.min(28, travel * 0.22),
     };
   }
 }
@@ -1633,6 +2119,32 @@ renderer.domElement.addEventListener("pointermove", (ev) => {
 renderer.domElement.addEventListener("pointerleave", () => {
   renderer.domElement.style.cursor = "";
   tooltip.classList.add("hidden");
+});
+
+// Double-click any visible celestial body to smoothly focus on it
+renderer.domElement.addEventListener("dblclick", (ev) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouseNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+  mouseNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(mouseNDC, camera);
+  const targets = [
+    { group: sunBodyGroup, mode: "sun" },
+    { group: earthGroup, mode: "earth" },
+    { group: moonGroup, mode: "moon" },
+    { group: marsGroup, mode: "mars" },
+    { group: jupiterGroup, mode: "jupiter" },
+    { group: saturnGroup, mode: "saturn" },
+    { group: uranusGroup, mode: "uranus" },
+    { group: neptuneGroup, mode: "neptune" },
+  ];
+  for (const tObj of targets) {
+    if (!tObj.group.visible) continue;
+    const hits = raycaster.intersectObject(tObj.group, true);
+    if (hits.length > 0) {
+      focusCamera(tObj.mode);
+      return;
+    }
+  }
 });
 
 // ==================== SIDEBAR & PHASE LEGEND ====================
@@ -1752,7 +2264,7 @@ function renderPhaseLegend() {
       (ph, idx) => `
     <div class="phase-item" data-phase-idx="${idx}">
       <input type="checkbox" ${state.hiddenPhases.has(idx) ? "" : "checked"} data-toggle-idx="${idx}" />
-      <span class="phase-swatch" style="background:${ph.color}"></span>
+      <span class="phase-swatch" style="background:${ph.color};color:${ph.color}"></span>
       <span class="phase-label" title="${ph.name_cn} (${ph.name_en})">${pick(ph, "name_cn", "name_en")}</span>
       <span class="phase-dur">${ph.duration_h >= 24 ? (ph.duration_h / 24).toFixed(1) + "d" : ph.duration_h.toFixed(1) + "h"}</span>
     </div>
@@ -2769,6 +3281,7 @@ dom.btnToggleSidebar?.addEventListener("click", () => {
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (state.zenMode) setZenMode(false);
     closeSpacecraftLightbox();
     closeShortcutsModal();
     return;
@@ -2781,6 +3294,12 @@ window.addEventListener("keydown", (e) => {
   if (key === "?" || key.toLowerCase() === "h") {
     e.preventDefault();
     toggleShortcutsModal();
+  } else if (key.toLowerCase() === "c" && state.activeView === "3d") {
+    e.preventDefault();
+    setZenMode(!state.zenMode);
+  } else if (key.toLowerCase() === "g" && state.activeView === "3d") {
+    e.preventDefault();
+    document.getElementById("btn-grid")?.click();
   } else if (key === " ") {
     e.preventDefault();
     state.playing = !state.playing;
@@ -2813,7 +3332,10 @@ window.addEventListener("keydown", (e) => {
     }
   } else if (state.activeView === "3d" && ["1", "2", "3", "4"].includes(key)) {
     const marsMode = isMarsMission(state.missionData);
-    const map = { "1": "overview", "2": "earth", "3": marsMode ? "mars" : "moon", "4": "sc" };
+    const outerMode = isOuterMission(state.missionData);
+    const target3 = outerMode ? "jupiter" : marsMode ? "mars" : "moon";
+    const target2 = state.frame === "HELIO" ? "sun" : "earth";
+    const map = { "1": "overview", "2": target2, "3": target3, "4": "sc" };
     focusCamera(map[key]);
   }
 });
@@ -3076,7 +3598,57 @@ document.getElementById("btn-atmo").addEventListener("click", (e) => {
   e.target.classList.toggle("toggle-on", state.showAtmosphere);
   earthAtmoGroup.visible = state.showAtmosphere;
   marsAtmoGroup.visible = state.showAtmosphere;
+  giantAtmoMeshes.forEach((m) => (m.visible = state.showAtmosphere));
 });
+
+document.getElementById("btn-grid")?.addEventListener("click", (e) => {
+  state.showGrid = !state.showGrid;
+  e.target.classList.toggle("toggle-on", state.showGrid);
+  gridHelper.visible = state.showGrid;
+});
+
+function setZenMode(enabled) {
+  state.zenMode = enabled;
+  document.getElementById("app")?.classList.toggle("zen-mode", enabled);
+  document.getElementById("btn-zen")?.classList.toggle("active", enabled);
+  document.getElementById("btn-zen-exit")?.classList.toggle("hidden", !enabled);
+  setTimeout(onResize, 60);
+}
+
+document.getElementById("btn-zen")?.addEventListener("click", () => {
+  if (state.activeView !== "3d") switchView("3d");
+  setZenMode(!state.zenMode);
+});
+document.getElementById("btn-zen-exit")?.addEventListener("click", () => setZenMode(false));
+
+function jumpToRelativeBurn(dir) {
+  const activeBranch = getActiveBranchData();
+  if (!activeBranch || !activeBranch.maneuvers || activeBranch.maneuvers.length === 0) return;
+  const traj = activeBranch.trajectory;
+  const { totalDays } = getBranchTimeInfo(traj);
+  const jd0 = traj.jd[0];
+  const curJd = jd0 + state.progress * totalDays;
+  const eps = totalDays * 0.0025;
+  const sorted = [...activeBranch.maneuvers].sort((a, b) => a.jd - b.jd);
+  let target = null;
+  if (dir > 0) {
+    target = sorted.find((b) => b.jd > curJd + eps) || sorted[0];
+  } else {
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      if (sorted[i].jd < curJd - eps) {
+        target = sorted[i];
+        break;
+      }
+    }
+    if (!target) target = sorted[sorted.length - 1];
+  }
+  if (!target) return;
+  state.progress = Math.max(0, Math.min(1, (target.jd - jd0) / totalDays));
+  updateAtProgress();
+}
+
+document.getElementById("btn-prev-burn")?.addEventListener("click", () => jumpToRelativeBurn(-1));
+document.getElementById("btn-next-burn")?.addEventListener("click", () => jumpToRelativeBurn(1));
 
 function setPhasePanelVisible(visible) {
   state.showPhasePanel = visible;
@@ -3122,6 +3694,7 @@ function onResize() {
   const h = container.clientHeight || window.innerHeight - 56;
   camera.aspect = Math.max(0.1, w / Math.max(1, h));
   camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   if (state.activeView === "dossier") {
     clearTimeout(resizeChartTimer);
@@ -3147,12 +3720,15 @@ function animate(now) {
 
   if (document.hidden) return;
 
-  // Smooth ease-out cubic camera transition
+  // Smooth ease-out cubic spherical-arc camera transition (avoids clipping through planets)
   if (cameraTransition) {
     const u = Math.min(1, (now - cameraTransition.startTime) / cameraTransition.duration);
     const ease = 1 - Math.pow(1 - u, 3);
     controls.target.lerpVectors(cameraTransition.fromTarget, cameraTransition.toTarget, ease);
     camera.position.lerpVectors(cameraTransition.fromPos, cameraTransition.toPos, ease);
+    if (cameraTransition.arcLift > 0.01) {
+      camera.position.y += Math.sin(ease * Math.PI) * cameraTransition.arcLift;
+    }
     if (u >= 1) cameraTransition = null;
   }
 
@@ -3182,7 +3758,10 @@ function animate(now) {
   controls.update();
   skyGroup.position.copy(camera.position);
   if (state.activeView === "3d") {
-    updateStarfield(now * 0.001, Math.min(window.devicePixelRatio || 1, 2));
+    const tSec = now * 0.001;
+    sunCoreMat.uniforms.uTime.value = tSec;
+    burnHaloMat.opacity = 0.78 + 0.16 * Math.sin(tSec * 3.2);
+    updateStarfield(tSec, Math.min(window.devicePixelRatio || 1, 2));
     updateBodyScales();
     updateViewDependentScales();
     renderer.render(scene, camera);

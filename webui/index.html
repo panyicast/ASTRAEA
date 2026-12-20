@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://panyicast.github.io/ASTRAEA/assets/social-preview.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
   <script type="importmap">
     {
       "imports": {
@@ -68,6 +68,7 @@
       <div class="topbar-meta">
         <span id="hdr-mission-badge" class="badge badge-cyan" data-i18n="loading_short">加载中...</span>
         <span id="hdr-status-badge" class="badge badge-emerald"><span class="status-pulse" aria-hidden="true"></span>DE440s · HPOP</span>
+        <button type="button" id="btn-zen" class="icon-btn" data-i18n-title="btn_zen_title" title="纯净 3D 影院模式 (C)" aria-label="Cinema Mode">⛶</button>
         <button type="button" id="btn-shortcuts" class="icon-btn" data-i18n-title="shortcuts_btn_title" title="键盘快捷键 (?)" aria-label="Keyboard Shortcuts">?</button>
         <div id="lang-switcher" class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" data-lang="zh">中</button>
@@ -144,6 +145,7 @@
                 <button class="mini-btn toggle-on" id="btn-scale">1:1 真实尺度</button>
                 <button class="mini-btn toggle-on" id="btn-burns" data-i18n="btn_burns">点火点</button>
                 <button class="mini-btn toggle-on" id="btn-atmo" data-i18n="btn_atmo" data-i18n-title="btn_atmo_title" title="开关行星大气层（散射光晕与云层）">行星大气层</button>
+                <button class="mini-btn toggle-on" id="btn-grid" data-i18n="btn_grid" data-i18n-title="btn_grid_title" title="开关参考平面极坐标网格 (G)">参考网格</button>
                 <button class="mini-btn toggle-on" id="btn-phase-panel" data-i18n="btn_phase_panel" data-i18n-title="btn_phase_panel_title" title="一键切换显示或隐藏左下角任务分段轨道面板">分段列表</button>
               </div>
             </div>
@@ -201,7 +203,11 @@
 
           <!-- Bottom Playback Bar -->
           <div class="hud hud-playback">
-            <button id="btn-play" class="play-btn" data-i18n-title="play_title" title="播放 / 暂停">▶</button>
+            <div class="pb-controls">
+              <button type="button" id="btn-prev-burn" class="step-btn" data-i18n-title="btn_prev_burn_title" title="跳至上一次轨道机动" aria-label="Previous Maneuver">⏮</button>
+              <button id="btn-play" class="play-btn" data-i18n-title="play_title" title="播放 / 暂停">▶</button>
+              <button type="button" id="btn-next-burn" class="step-btn" data-i18n-title="btn_next_burn_title" title="跳至下一次轨道机动" aria-label="Next Maneuver">⏭</button>
+            </div>
             <div class="scrubber-wrap">
               <div id="timeline-markers" class="timeline-markers"></div>
               <input id="time-scrubber" type="range" min="0" max="10000" value="0" step="1" />
@@ -235,6 +241,9 @@
               </select>
             </div>
           </div>
+
+          <!-- Cinema / Zen Mode Floating Restore Pill -->
+          <button type="button" id="btn-zen-exit" class="zen-exit-pill hidden" data-i18n="btn_zen_exit">退出纯净模式 (C / ESC)</button>
 
           <!-- Burn Tooltip -->
           <div id="scene-tooltip" class="scene-tooltip hidden"></div>
@@ -293,11 +302,13 @@
         <div class="shortcut-row"><span class="shortcut-keys"><kbd>V</kbd></span><span data-i18n="sc_toggle_view">切换 3D 视图 / 任务数据页</span></div>
         <div class="shortcut-row"><span class="shortcut-keys"><kbd>B</kbd></span><span data-i18n="sc_toggle_sidebar">折叠 / 展开左侧任务库</span></div>
         <div class="shortcut-row"><span class="shortcut-keys"><kbd>P</kbd></span><span data-i18n="sc_toggle_phases">显示 / 隐藏任务分段面板</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>G</kbd></span><span data-i18n="sc_toggle_grid">开关参考平面网格</span></div>
+        <div class="shortcut-row"><span class="shortcut-keys"><kbd>C</kbd></span><span data-i18n="sc_toggle_zen">切换纯净 3D 影院模式</span></div>
         <div class="shortcut-row"><span class="shortcut-keys"><kbd>[</kbd><kbd>]</kbd></span><span data-i18n="sc_prev_next_mission">上一个 / 下一个任务</span></div>
       </div>
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=12"></script>
+  <script type="module" src="./app.js?v=18"></script>
 </body>
 </html>

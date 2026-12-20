@@ -199,7 +199,7 @@ def mat_vec(R, v):
         R[2][0]*v[0] + R[2][1]*v[1] + R[2][2]*v[2],
     )
 
-def smooth_trajectory(traj, phases=None, max_added_points=12000, target_deg=5.0, trigger_deg=7.5):
+def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5, trigger_deg=4.0):
     n = len(traj["jd"])
     if n < 2:
         return traj, 0
@@ -243,7 +243,11 @@ def smooth_trajectory(traj, phases=None, max_added_points=12000, target_deg=5.0,
                 skip_phase_indices.add(p_idx_val)
 
     for i in range(n - 1):
-        if phase_idx[i] in skip_phase_indices or phase_idx[i+1] in skip_phase_indices:
+        is_boundary = (phase_idx[i] != phase_idx[i+1])
+        # Skip interior intervals of surface/landing/impact phases; allow burn-to-coast boundary gaps to smooth
+        if not is_boundary and phase_idx[i] in skip_phase_indices:
+            continue
+        if is_boundary and phase_idx[i] in skip_phase_indices and phase_idx[i+1] in skip_phase_indices:
             continue
         if min(rm_km[i], rm_km[i+1]) < 1765.0:
             continue
@@ -251,6 +255,9 @@ def smooth_trajectory(traj, phases=None, max_added_points=12000, target_deg=5.0,
             continue
         dt = (jd[i+1] - jd[i]) * 86400.0
         if dt <= 1.0 or dt > 86400.0:
+            continue
+        # Never subdivide stroboscopically aliased low lunar orbit steps (T~7200s => dt>1200s sweeps >60 deg)
+        if min(rm_km[i], rm_km[i+1]) < 4500.0 and dt > 1200.0:
             continue
         p0 = tuple(r_e[i]); p1 = tuple(r_e[i+1])
         v0 = tuple(v_e[i]); v1 = tuple(v_e[i+1])
@@ -275,20 +282,26 @@ def smooth_trajectory(traj, phases=None, max_added_points=12000, target_deg=5.0,
             continue
 
         is_boundary = (phase_idx[i] != phase_idx[i+1])
-        eff_trigger = 3.5 if (is_boundary and dt > 90.0) else trigger_deg
+        eff_trigger = 2.5 if (is_boundary and dt > 90.0) else trigger_deg
         if max_th > eff_trigger:
             k = int(math.ceil(max_th / target_deg))
             k = max(2, min(24, k))
             subdivs[i] = k
             planned_add += (k - 1)
 
-    # If a huge mission (like CE1/CE2) would exceed max_added_points, scale down gracefully
+    # If a huge mission (like CE1/CE2) would exceed max_added_points, scale down only far-from-body cruise/dwell
     if planned_add > max_added_points:
-        scale = max_added_points / float(planned_add)
+        protected = sum(
+            (subdivs[i] - 1) for i in range(n - 1)
+            if subdivs[i] > 1 and (phase_idx[i] != phase_idx[i+1] or min(re_km[i], re_km[i+1]) < 130000.0)
+        )
+        rest = max(1, planned_add - protected)
+        rem_budget = max(0, max_added_points - protected)
+        scale = min(1.0, rem_budget / float(rest))
         for i in range(n - 1):
             if subdivs[i] > 1:
-                # Always preserve phase boundaries and near-Earth departures
-                if phase_idx[i] != phase_idx[i+1] or min(re_km[i], re_km[i+1]) < 60000.0:
+                # Always preserve phase boundaries and Earth phasing orbits / near-Earth departures
+                if phase_idx[i] != phase_idx[i+1] or min(re_km[i], re_km[i+1]) < 130000.0:
                     continue
                 subdivs[i] = max(1, 1 + int((subdivs[i] - 1) * scale))
 

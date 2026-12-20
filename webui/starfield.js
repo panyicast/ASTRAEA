@@ -252,18 +252,42 @@ export function createCelestialSkyDome(starTex) {
         return v;
       }
 
-      // Smoothly sample low-frequency Milky Way glow from uMap (strips blocky baked stars)
-      vec3 sampleSmoothMilky(vec2 uv) {
-        vec2 du = vec2(0.0042, 0.0);
-        vec2 dv = vec2(0.0, 0.0084);
-        vec3 s = texture2D(uMap, uv, 4.0).rgb * 0.32;
-        s += texture2D(uMap, uv + du, 4.0).rgb * 0.17;
-        s += texture2D(uMap, uv - du, 4.0).rgb * 0.17;
-        s += texture2D(uMap, uv + dv, 4.0).rgb * 0.17;
-        s += texture2D(uMap, uv - dv, 4.0).rgb * 0.17;
-        vec3 srgb = pow(max(s, vec3(0.0)), vec3(1.0 / 2.2));
-        // Clamp residual bright star blobs so only diffuse galactic nebula passes through
-        return min(srgb, vec3(0.38));
+      // Equirectangular UV matching Three.js SphereGeometry with repeat(-1,1), offset(1,0)
+      vec2 dirToEquirectUv(vec3 dir) {
+        vec3 n = normalize(dir);
+        float u = fract(1.0 - atan(n.z, -n.x) / 6.28318530718);
+        float v = clamp(0.5 + asin(clamp(n.y, -1.0, 1.0)) / 3.14159265359, 0.001, 0.999);
+        return vec2(u, v);
+      }
+
+      vec3 tapMilky(vec3 dir) {
+        vec3 lin = max(texture2D(uMap, dirToEquirectUv(dir)).rgb, vec3(0.0));
+        vec3 srgb = pow(lin, vec3(1.0 / 2.2));
+        // Clamp sharp baked-in stars per tap so only smooth galactic glow passes through
+        return min(srgb, vec3(0.28));
+      }
+
+      // Isotropic 13-tap 3D tangent-disk blur on unit sphere (zero polar/anisotropic streaks)
+      vec3 sampleSmoothMilky3D(vec3 d) {
+        vec3 upRef = abs(d.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+        vec3 t1 = normalize(cross(upRef, d));
+        vec3 t2 = cross(d, t1);
+        float r1 = 0.011;
+        float r2 = 0.023;
+        vec3 s = tapMilky(d) * 0.16;
+        s += tapMilky(d + ( t1 * 1.0       + t2 * 0.0      ) * r1) * 0.09;
+        s += tapMilky(d + ( t1 * 0.5       + t2 * 0.8660254) * r1) * 0.09;
+        s += tapMilky(d + (-t1 * 0.5       + t2 * 0.8660254) * r1) * 0.09;
+        s += tapMilky(d + (-t1 * 1.0       + t2 * 0.0      ) * r1) * 0.09;
+        s += tapMilky(d + (-t1 * 0.5       - t2 * 0.8660254) * r1) * 0.09;
+        s += tapMilky(d + ( t1 * 0.5       - t2 * 0.8660254) * r1) * 0.09;
+        s += tapMilky(d + ( t1 * 0.8660254 + t2 * 0.5      ) * r2) * 0.05;
+        s += tapMilky(d + ( t1 * 0.0       + t2 * 1.0      ) * r2) * 0.05;
+        s += tapMilky(d + (-t1 * 0.8660254 + t2 * 0.5      ) * r2) * 0.05;
+        s += tapMilky(d + (-t1 * 0.8660254 - t2 * 0.5      ) * r2) * 0.05;
+        s += tapMilky(d + ( t1 * 0.0       - t2 * 1.0      ) * r2) * 0.05;
+        s += tapMilky(d + ( t1 * 0.8660254 - t2 * 0.5      ) * r2) * 0.05;
+        return s;
       }
 
       void main() {
@@ -281,12 +305,13 @@ export function createCelestialSkyDome(starTex) {
         float gLonY = dot(eq, gY);
         float absB = abs(sinB);
 
-        // Match repeat(-1, 1), offset(1, 0) for NASA SVS J2000 alignment
-        vec2 uv = vec2(1.0 - vUv.x, vUv.y);
-        // Restrict blurred texture strictly to the Galactic plane so deep space stays 100% crisp
+        // Restrict smoothed J2000 texture strictly to the Galactic plane so deep space stays crisp
         float galEnvelope = exp(-pow(absB / 0.30, 2.0));
-        vec3 smoothTex = sampleSmoothMilky(uv);
-        vec3 texMilky = pow(max(smoothTex - vec3(0.03), vec3(0.0)), vec3(1.22)) * 0.58 * galEnvelope;
+        vec3 texMilky = vec3(0.0);
+        if (galEnvelope > 0.005) {
+          vec3 smoothTex = sampleSmoothMilky3D(d);
+          texMilky = pow(max(smoothTex - vec3(0.03), vec3(0.0)), vec3(1.22)) * 0.58 * galEnvelope;
+        }
 
         // Broad luminous galactic halo + tighter core band
         float bandBroad = exp(-pow(absB / 0.23, 2.0));
