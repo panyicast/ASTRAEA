@@ -1,0 +1,15 @@
+{
+  "mission_id": "NEAR_SHOEMAKER",
+  "source": "NASA/APL/JPL Horizons (-93, NEAR Shoemaker Reconstructed Ephemeris)",
+  "scid": "-93",
+  "helio_cruise_comparison": {
+    "n_points": 364,
+    "span_days": 1815.0,
+    "pos_rmse_km": 50977.75,
+    "pos_median_km": 37341.51,
+    "pos_max_km": 109861.55,
+    "pos_rmse_au": 0.000341,
+    "pos_rel_median_pct": 0.0166,
+    "vel_rmse_ms": 15.64
+  }
+}

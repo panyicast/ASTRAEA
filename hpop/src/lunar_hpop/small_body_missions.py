@@ -1,14 +1,17 @@
 """Full-lifecycle 7D variable-mass N-body HPOP reconstructions for Small-Body missions.
 
-Covers 6 flagship asteroid & comet exploration missions in full 8-planet JPL DE440s
+Covers 9 flagship asteroid & comet exploration missions in full 8-planet JPL DE440s
 N-body HPOP (DOP853, rtol=1e-11) with geocentric 8x8 Earth departure/flyby arcs and
-7D variable-mass finite chemical burns:
+7D variable-mass finite chemical & continuous Solar Electric Propulsion (SEP) burns:
   1. DART & LICIACube (NASA/ASI, 2021-2022) — Dimorphos kinetic impact
   2. Hera (ESA, 2024-2026) — Mars GA + Didymos/Dimorphos rendezvous
   3. OSIRIS-REx / OSIRIS-APEX (NASA, 2016-2029) — Bennu sample return + Apophis
   4. Stardust / Stardust-NExT (NASA, 1999-2011) — Wild 2 sample return + Tempel 1
   5. Rosetta & Philae (ESA, 2004-2016) — 3E+1M GA + Steins + Lutetia + 67P escort
   6. Lucy (NASA, 2021-2033) — 3E GA + Dinkinesh + Donaldjohanson + L4/L5 Trojans
+  7. NEAR Shoemaker (NASA/APL, 1996-2001) — 253 Mathilde + Earth GA + 433 Eros orbit/landing
+  8. Deep Impact / EPOXI (NASA/JPL, 2005-2013) — 9P/Tempel 1 impact + 3E GA + 103P/Hartley 2
+  9. Deep Space 1 (NASA/JPL, 1998-2001) — 7D continuous NSTAR SEP + 9969 Braille + 19P/Borrelly
 """
 
 from __future__ import annotations
@@ -152,6 +155,135 @@ def _execute_finite_burn_helio(
     return _execute_heliocentric_finite_tcm(
         prop_s, name, phase, jd_h, r_h, v_h, mass, dv_vec_kms, sc_burn
     )
+
+
+def _run_sep_arc_helio(
+    prop_s,
+    name: str,
+    phase: str,
+    jd_h: float,
+    r_h: np.ndarray,
+    v_h: np.ndarray,
+    mass: float,
+    jd_end: float,
+    r_target_h: np.ndarray,
+    v_target_h: np.ndarray,
+    sc: SpacecraftConfig,
+    max_thrust_n: float | None = None,
+    dense_days: float = 2.0,
+) -> tuple[PropagationSegment, ManeuverRecord | None]:
+    """Solve & execute a 7D continuous low-thrust SEP arc matching position+velocity at jd_end."""
+    tof = (jd_end - jd_h) * SECONDS_PER_DAY
+    f_lim = float(sc.main_thrust_n if max_thrust_n is None else max_thrust_n)
+    isp_s = float(sc.isp_s)
+
+    def _prop_with_F(f_vec: np.ndarray, rtol: float, atol: float, method: str) -> PropagationSegment:
+        f_mag = float(np.linalg.norm(f_vec))
+        if f_mag < 1e-7:
+            return prop_s.propagate(
+                jd_h, r_h, v_h, tof,
+                mass_kg=mass, phase="sep_shoot",
+                rtol=rtol, atol=atol, method=method, save_dense=False,
+            )
+        f_eff = min(f_mag, f_lim)
+        u_dir = f_vec / f_mag
+        return prop_s.propagate_finite_burn(
+            jd_h, r_h, v_h, mass,
+            thrust_n=f_eff, isp_s=isp_s, burn_sec=tof,
+            attitude_law="INERTIAL_VEC", dir_vec=u_dir,
+            phase="sep_shoot", rtol=rtol, atol=atol,
+            dense_step_s=tof, method=method,
+        )
+
+    # Analytical initial thrust guess: F0 = m * (2 * dr / tof^2)
+    seg_coast = prop_s.propagate(
+        jd_h, r_h, v_h, tof, mass_kg=mass, phase="sep_coast_ref",
+        rtol=1e-7, atol=1e-7, method="RK45", save_dense=False,
+    )
+    dr_m = (r_target_h - seg_coast.final_r) * 1000.0
+    x0 = mass * (2.0 * dr_m / max(tof * tof, 1.0))
+    x0_mag = float(np.linalg.norm(x0))
+    if x0_mag > 0.85 * f_lim:
+        x0 = x0 * (0.85 * f_lim / x0_mag)
+
+    def _res_fast(f_vec: np.ndarray) -> np.ndarray:
+        try:
+            seg = _prop_with_F(f_vec, 1e-7, 1e-7, "RK45")
+            return np.concatenate([
+                (seg.final_r - r_target_h) / 10000.0,
+                (seg.final_v - v_target_h) / 0.025,
+            ])
+        except RuntimeError:
+            return np.full(6, 1e6)
+
+    sol1 = least_squares(
+        _res_fast, x0=x0,
+        bounds=(-f_lim, f_lim), diff_step=max(1e-4, f_lim * 2e-3),
+        xtol=1e-7, ftol=1e-7, max_nfev=25,
+    )
+
+    def _res_fine(f_vec: np.ndarray) -> np.ndarray:
+        try:
+            seg = _prop_with_F(f_vec, 1e-10, 1e-10, "DOP853")
+            return np.concatenate([
+                (seg.final_r - r_target_h) / 10000.0,
+                (seg.final_v - v_target_h) / 0.025,
+            ])
+        except RuntimeError:
+            return np.full(6, 1e6)
+
+    sol2 = least_squares(
+        _res_fine, x0=np.clip(sol1.x, -f_lim * 0.99, f_lim * 0.99),
+        bounds=(-f_lim, f_lim), diff_step=max(1e-5, f_lim * 5e-4),
+        xtol=1e-9, ftol=1e-9, max_nfev=12,
+    )
+
+    f_vec = sol2.x
+    f_mag = float(np.linalg.norm(f_vec))
+    if f_mag < 1e-3:
+        seg = prop_s.propagate(
+            jd_h, r_h, v_h, tof,
+            mass_kg=mass, phase=phase,
+            rtol=1e-11, atol=1e-11, dense_step_s=dense_days * SECONDS_PER_DAY,
+            method="DOP853",
+        )
+        return seg, None
+
+    f_eff = min(f_mag, f_lim)
+    u_dir = f_vec / f_mag
+    seg = prop_s.propagate_finite_burn(
+        jd_h, r_h, v_h, mass,
+        thrust_n=f_eff, isp_s=isp_s, burn_sec=tof,
+        attitude_law="INERTIAL_VEC", dir_vec=u_dir,
+        phase=phase, rtol=1e-11, atol=1e-11,
+        dense_step_s=dense_days * SECONDS_PER_DAY,
+        method="DOP853",
+    )
+    prop_used = max(0.0, mass - seg.final_mass)
+    dv_ms = isp_s * 9.80665 * math.log(mass / max(seg.final_mass, 1e-6))
+    rec = ManeuverRecord(
+        name=name,
+        jd_tdb=jd_h,
+        epoch_utc=jd_tdb_to_utc_iso(jd_h),
+        frame="SUN_ICRF",
+        dv_vec_kms=u_dir * (dv_ms / 1000.0),
+        dv_mag_ms=dv_ms,
+        mass_before_kg=mass,
+        mass_after_kg=seg.final_mass,
+        r_km=r_h.copy(),
+        v_before_kms=v_h.copy(),
+        v_after_kms=seg.final_v.copy(),
+        engine_name=sc.engine_name,
+        thrust_n=f_eff,
+        isp_s=isp_s,
+        attitude_law="INERTIAL_SEP",
+        ignition_utc=jd_tdb_to_utc_iso(jd_h),
+        cutoff_utc=jd_tdb_to_utc_iso(seg.final_jd),
+        burn_duration_s=tof,
+        propellant_used_kg=prop_used,
+        gravity_loss_ms=0.0,
+    )
+    return seg, rec
 
 
 def _run_earth_ga_leg(
@@ -531,6 +663,36 @@ def _build_small_body_mission(
                 f"alt={ca_info['alt_km']:.1f} km, v={ca_info['v_rel_kms']:.2f} km/s",
                 flush=True,
             )
+
+        elif kind == "sep_arc":
+            jd_s = utc_to_jd_tdb(ev["start_utc"]) if "start_utc" in ev else jd_h
+            if jd_s > jd_h + 1e-4:
+                dense_d = float(ev.get("dense_days", 2.0))
+                seg_c = prop_s.propagate(
+                    jd_h, r_h, v_h, (jd_s - jd_h) * SECONDS_PER_DAY,
+                    mass_kg=mass, phase=ev.get("cruise_phase", "sep_coast"),
+                    rtol=1e-11, atol=1e-11, dense_step_s=dense_d * SECONDS_PER_DAY,
+                )
+                segments.append((seg_c, "sun"))
+                jd_h, r_h, v_h = seg_c.final_jd, seg_c.final_r, seg_c.final_v
+            jd_e = min(utc_to_jd_tdb(ev["end_utc"]), jd_end_sim)
+            if jd_e > jd_h + 1e-4:
+                r_tgt, v_tgt = _interp_state(jd_cr, r_cr, v_cr, jd_e)
+                seg_sep, rec_sep = _run_sep_arc_helio(
+                    prop_s, ev["name"], ev["phase"],
+                    jd_h, r_h, v_h, mass, jd_e, r_tgt, v_tgt, sc,
+                    max_thrust_n=ev.get("max_thrust_n"),
+                    dense_days=float(ev.get("dense_days", 2.0)),
+                )
+                segments.append((seg_sep, "sun"))
+                jd_h, r_h, v_h, mass = seg_sep.final_jd, seg_sep.final_r, seg_sep.final_v, seg_sep.final_mass
+                if rec_sep is not None:
+                    maneuvers.append(rec_sep)
+                    print(
+                        f"  [{mission_id}] {ev['name']}: F={rec_sep.thrust_n*1000.0:.1f} mN, "
+                        f"dV={rec_sep.dv_mag_ms:.1f} m/s, m={mass:.2f} kg",
+                        flush=True,
+                    )
 
         elif kind == "coast":
             if ev.get("jettison_kg", 0.0) > 0.0:
@@ -1133,6 +1295,260 @@ def run_lucy_mission(
     )
 
 
+# ---------------------------------------------------------------------------
+# 7. NEAR Shoemaker (1996-02-17 -> 2001-02-12 253 Mathilde + EGA + 433 Eros)
+# ---------------------------------------------------------------------------
+
+def run_near_shoemaker_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=805.0,           # NASA NSSDCA 1996-008A / APL Tech Digest 23-1
+        dry_mass_kg=487.0,       # 318.1 kg propellant (209 kg N2H4 + 109 kg N2O4)
+        area_m2=10.0,            # 4 fixed GaAs solar panels
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=313.55,            # Aerojet LVA 467 N bipropellant main engine
+        main_thrust_n=467.0,
+        tcm_thrust_n=83.6,       # 4x 20.9 N large FVC N2H4 thrusters
+        tcm_isp_s=235.0,
+        engine_name="Aerojet LVA (467 N, N2H4/N2O4) + 4x 20.9 N FVC",
+    )
+    plan = [
+        {
+            "kind": "burn", "name": "TCM-1 (253 Mathilde Targeting)", "phase": "tcm_1",
+            "burn_utc": "1996-03-10T00:00:00Z", "target_utc": "1997-06-27T12:55:56Z",
+            "cruise_phase": "cruise_to_mathilde", "use_main": False, "bound_kms": 0.25, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "DSM-1 (269 m/s, Earth GA Targeting)", "phase": "dsm_1",
+            "burn_utc": "1997-07-03T00:00:00Z", "target_ga_file": "horizons_ega_earth_15m.txt",
+            "target_ga_body": "earth", "cruise_phase": "mathilde_to_ega",
+            "use_main": True, "bound_kms": 0.55, "dense_days": 2.0,
+        },
+        {
+            "kind": "earth_ga", "key": "earth_ega1", "label": "Earth Gravity Assist (540 km)",
+            "phase": "earth_ega1", "file": "horizons_ega_earth_15m.txt",
+            "cruise_phase": "mathilde_to_ega",
+        },
+        {
+            "kind": "burn", "name": "Post-EGA TCM (433 Eros Approach)", "phase": "tcm_eros_app",
+            "burn_utc": "1998-02-15T00:00:00Z", "target_utc": "1998-12-23T18:41:00Z",
+            "cruise_phase": "cruise_to_eros", "use_main": False, "bound_kms": 0.25, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "DSM-2 (932 m/s, Post-RND1 Abort Recovery)", "phase": "dsm_2",
+            "burn_utc": "1999-01-03T17:00:00Z", "target_utc": "1999-08-12T00:00:00Z",
+            "cruise_phase": "eros_recovery_loop", "use_main": True, "bound_kms": 1.35, "dense_days": 2.5,
+            "jettison_kg": 29.0,  # 29 kg propellant lost during 1998-12-20 RND-1 safing abort
+        },
+        {
+            "kind": "burn", "name": "TCM-19 (433 Eros Rendezvous Trim)", "phase": "tcm_19",
+            "burn_utc": "1999-08-12T00:00:00Z", "target_utc": "2000-02-14T15:33:06Z",
+            "cruise_phase": "eros_final_approach", "use_main": False, "bound_kms": 0.25, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "Eros Orbit Insertion (OIM)", "phase": "eros_oim",
+            "burn_utc": "2000-02-14T15:33:06Z", "target_utc": "2000-08-15T00:00:00Z",
+            "cruise_phase": "eros_orbit_ops", "use_main": False, "bound_kms": 0.25, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "Eros Orbital Maintenance (to Landing)", "phase": "eros_om",
+            "burn_utc": "2000-08-15T00:00:00Z", "target_utc": "2001-02-12T00:00:00Z",
+            "cruise_phase": "eros_orbit_ops", "use_main": False, "bound_kms": 0.15, "dense_days": 2.0,
+        },
+        {
+            "kind": "coast", "phase": "eros_soft_landing", "until_utc": "2001-02-12T00:00:00Z", "dense_days": 2.0,
+        },
+    ]
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="NEAR_SHOEMAKER",
+        name_cn="NEAR 舒梅克号 (爱神星)",
+        name_en="NEAR Shoemaker",
+        cospar_id="1996-008A",
+        launch_utc="1996-02-17T20:43:17Z",
+        ephem_subdir="near_shoemaker",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2001-02-12T00:00:00Z",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 8. Deep Impact / EPOXI (2005-01-12 -> 2013-08-08 Tempel 1 + 3E GA + Hartley 2)
+# ---------------------------------------------------------------------------
+
+def run_deep_impact_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=973.0,           # 601 kg flyby + 372 kg impactor (JPL DESCANSO)
+        dry_mass_kg=515.0,       # Flyby dry mass (86 kg N2H4 propellant)
+        area_m2=7.9,             # Fixed solar panel 7.9 m^2
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=225.0,             # Blowdown N2H4 monopropellant
+        main_thrust_n=88.0,      # 4x 22 N N2H4 thrusters
+        tcm_thrust_n=40.0,       # 4x 10 N RCS/TCM
+        tcm_isp_s=225.0,
+        engine_name="Blowdown N2H4 Monopropellant (4x 22 N + 4x 10 N)",
+    )
+    plan = [
+        {
+            "kind": "burn", "name": "TCM-1 (9P/Tempel 1 Approach)", "phase": "tcm_1",
+            "burn_utc": "2005-02-11T00:00:00Z", "target_utc": "2005-07-04T06:00:00Z",
+            "cruise_phase": "cruise_to_tempel1", "use_main": False, "bound_kms": 0.20, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "Post-Tempel 1 DSM (97 m/s, Impactor Released)", "phase": "dsm_epoxi",
+            "burn_utc": "2005-07-20T00:00:00Z", "target_utc": "2007-11-01T00:00:00Z",
+            "cruise_phase": "tempel1_to_ega1", "use_main": True, "bound_kms": 0.35, "dense_days": 3.0,
+            "jettison_kg": 372.0,  # 372 kg Impactor released on 2005-07-03T06:00Z
+        },
+        {
+            "kind": "burn", "name": "TCM-9 (EGA-1 Targeting)", "phase": "tcm_9",
+            "burn_utc": "2007-11-01T00:00:00Z", "target_ga_file": "horizons_ega1_earth_15m.txt",
+            "target_ga_body": "earth", "cruise_phase": "tempel1_to_ega1",
+            "use_main": False, "bound_kms": 0.25, "dense_days": 2.0,
+        },
+        {
+            "kind": "earth_ga", "key": "earth_ega1", "label": "Earth Gravity Assist 1 (EPOXI)",
+            "phase": "earth_ega1", "file": "horizons_ega1_earth_15m.txt",
+            "cruise_phase": "tempel1_to_ega1",
+        },
+        {
+            "kind": "burn", "name": "EPOXI DSM (32 m/s, EGA-2 Targeting)", "phase": "dsm_ega2",
+            "burn_utc": "2008-06-19T00:00:00Z", "target_ga_file": "horizons_ega2_earth_30m.txt",
+            "target_ga_body": "earth", "cruise_phase": "ega1_to_ega2",
+            "use_main": True, "bound_kms": 0.25, "dense_days": 3.0,
+        },
+        {
+            "kind": "earth_ga", "key": "earth_ega2", "label": "Earth Gravity Assist 2",
+            "phase": "earth_ega2", "file": "horizons_ega2_earth_30m.txt",
+            "cruise_phase": "ega1_to_ega2",
+        },
+        {
+            "kind": "burn", "name": "TCM-EGA3 (EGA-3 Targeting)", "phase": "tcm_ega3",
+            "burn_utc": "2009-09-15T00:00:00Z", "target_ga_file": "horizons_ega3_earth_30m.txt",
+            "target_ga_body": "earth", "cruise_phase": "ega2_to_ega3",
+            "use_main": False, "bound_kms": 0.25, "dense_days": 3.0,
+        },
+        {
+            "kind": "earth_ga", "key": "earth_ega3", "label": "Earth Gravity Assist 3 (to Hartley 2)",
+            "phase": "earth_ega3", "file": "horizons_ega3_earth_30m.txt",
+            "cruise_phase": "ega2_to_ega3",
+        },
+        {
+            "kind": "burn", "name": "Hartley 2 Approach TCM", "phase": "tcm_hartley2",
+            "burn_utc": "2010-08-15T00:00:00Z", "target_utc": "2010-11-04T14:00:00Z",
+            "cruise_phase": "cruise_to_hartley2", "use_main": False, "bound_kms": 0.20, "dense_days": 2.0,
+        },
+        {
+            "kind": "burn", "name": "Extended Cruise Trim (2002 GT)", "phase": "tcm_ext",
+            "burn_utc": "2011-05-01T00:00:00Z", "target_utc": "2013-08-08T00:00:00Z",
+            "cruise_phase": "epoxi_extended_cruise", "use_main": False, "bound_kms": 0.20, "dense_days": 3.0,
+        },
+        {
+            "kind": "coast", "phase": "epoxi_extended_cruise", "until_utc": "2013-08-08T00:00:00Z", "dense_days": 3.0,
+        },
+    ]
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="DEEP_IMPACT",
+        name_cn="深度撞击号 / EPOXI",
+        name_en="Deep Impact / EPOXI",
+        cospar_id="2005-001A",
+        launch_utc="2005-01-12T18:47:08Z",
+        ephem_subdir="deep_impact",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2013-08-08T00:00:00Z",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 9. Deep Space 1 (1998-10-24 -> 2001-12-18 NSTAR SEP + Braille + Borrelly)
+# ---------------------------------------------------------------------------
+
+def run_deep_space_1_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=486.3,           # NASA NSSDCA 1998-061A (81.5 kg Xe + 31.1 kg N2H4)
+        dry_mass_kg=373.7,       # Dry mass 373.7 kg
+        area_m2=14.46,           # SCARLET II solar concentrator arrays (2.5 kW BOL)
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=2900.0,            # NSTAR 30 cm Xenon ion thruster (1900-3100 s)
+        main_thrust_n=0.092,     # NSTAR max thrust 92 mN
+        tcm_thrust_n=4.0,        # 4x 1 N N2H4 RCS
+        tcm_isp_s=220.0,
+        engine_name="NSTAR 30 cm Xenon Ion Thruster (19-92 mN, Isp ~2900 s)",
+    )
+    # Continuous 7D SEP thrust arcs aligned with 9969 Braille (1999-07-29) & 19P/Borrelly (2001-09-22)
+    sep_milestones = [
+        ("1998-11-10T00:00:00Z", "1998-12-25T00:00:00Z", "SEP Arc 01 (NSTAR Commissioning)", "sep_to_braille"),
+        ("1998-12-25T00:00:00Z", "1999-02-10T00:00:00Z", "SEP Arc 02 (Braille Transfer)", "sep_to_braille"),
+        ("1999-02-10T00:00:00Z", "1999-03-28T00:00:00Z", "SEP Arc 03 (Braille Transfer)", "sep_to_braille"),
+        ("1999-03-28T00:00:00Z", "1999-05-15T00:00:00Z", "SEP Arc 04 (Braille Transfer)", "sep_to_braille"),
+        ("1999-05-15T00:00:00Z", "1999-06-25T00:00:00Z", "SEP Arc 05 (Braille Approach)", "sep_to_braille"),
+        ("1999-06-25T00:00:00Z", "1999-07-29T04:46:00Z", "SEP Arc 06 (9969 Braille Flyby)", "sep_to_braille"),
+        ("1999-07-29T04:46:00Z", "1999-09-15T00:00:00Z", "SEP Arc 07 (Post-Braille Cruise)", "sep_to_borrelly"),
+        ("1999-09-15T00:00:00Z", "1999-11-01T00:00:00Z", "SEP Arc 08 (Borrelly Transfer)", "sep_to_borrelly"),
+        ("1999-11-01T00:00:00Z", "1999-12-20T00:00:00Z", "SEP Arc 09 (Star-Tracker Recovery)", "sep_to_borrelly"),
+        ("1999-12-20T00:00:00Z", "2000-02-05T00:00:00Z", "SEP Arc 10 (Coast / Recovery)", "sep_to_borrelly"),
+        ("2000-02-05T00:00:00Z", "2000-03-25T00:00:00Z", "SEP Arc 11 (Coast / Recovery)", "sep_to_borrelly"),
+        ("2000-03-25T00:00:00Z", "2000-05-15T00:00:00Z", "SEP Arc 12 (Coast / Recovery)", "sep_to_borrelly"),
+        ("2000-05-15T00:00:00Z", "2000-07-01T00:00:00Z", "SEP Arc 13 (NSTAR Restart)", "sep_to_borrelly"),
+        ("2000-07-01T00:00:00Z", "2000-08-20T00:00:00Z", "SEP Arc 14 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2000-08-20T00:00:00Z", "2000-10-10T00:00:00Z", "SEP Arc 15 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2000-10-10T00:00:00Z", "2000-12-01T00:00:00Z", "SEP Arc 16 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2000-12-01T00:00:00Z", "2001-01-20T00:00:00Z", "SEP Arc 17 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2001-01-20T00:00:00Z", "2001-03-10T00:00:00Z", "SEP Arc 18 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2001-03-10T00:00:00Z", "2001-05-01T00:00:00Z", "SEP Arc 19 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2001-05-01T00:00:00Z", "2001-06-20T00:00:00Z", "SEP Arc 20 (Borrelly Thrust Arc)", "sep_to_borrelly"),
+        ("2001-06-20T00:00:00Z", "2001-08-10T00:00:00Z", "SEP Arc 21 (Borrelly Approach)", "sep_to_borrelly"),
+        ("2001-08-10T00:00:00Z", "2001-09-22T22:29:33Z", "SEP Arc 22 (19P/Borrelly Flyby)", "sep_to_borrelly"),
+        ("2001-09-22T22:29:33Z", "2001-11-05T00:00:00Z", "SEP Arc 23 (Hyperextended Ops)", "sep_hyperextended"),
+        ("2001-11-05T00:00:00Z", "2001-12-18T00:00:00Z", "SEP Arc 24 (NSTAR End-of-Mission)", "sep_hyperextended"),
+    ]
+    plan: list[dict[str, Any]] = [
+        {
+            "kind": "sep_arc",
+            "name": name,
+            "phase": phase,
+            "start_utc": t0,
+            "end_utc": t1,
+            "cruise_phase": "sep_commissioning",
+            "max_thrust_n": 0.092,
+            "dense_days": 2.0,
+        }
+        for t0, t1, name, phase in sep_milestones
+    ]
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="DEEP_SPACE_1",
+        name_cn="深空一号 (Deep Space 1)",
+        name_en="Deep Space 1 (NSTAR SEP)",
+        cospar_id="1998-061A",
+        launch_utc="1998-10-24T12:08:00Z",
+        ephem_subdir="deep_space_1",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2001-12-18T00:00:00Z",
+    )
+
+
 SMALL_BODY_RUNNERS = {
     "DART": run_dart_mission,
     "HERA": run_hera_mission,
@@ -1140,4 +1556,7 @@ SMALL_BODY_RUNNERS = {
     "STARDUST": run_stardust_mission,
     "ROSETTA": run_rosetta_mission,
     "LUCY": run_lucy_mission,
+    "NEAR_SHOEMAKER": run_near_shoemaker_mission,
+    "DEEP_IMPACT": run_deep_impact_mission,
+    "DEEP_SPACE_1": run_deep_space_1_mission,
 }

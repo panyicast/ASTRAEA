@@ -1,0 +1,15 @@
+{
+  "mission_id": "DEEP_IMPACT",
+  "source": "NASA/JPL Horizons (-140, Deep Impact / EPOXI Reconstructed Ephemeris)",
+  "scid": "-140",
+  "helio_cruise_comparison": {
+    "n_points": 626,
+    "span_days": 3125.0,
+    "pos_rmse_km": 640604.64,
+    "pos_median_km": 115869.59,
+    "pos_max_km": 2283458.74,
+    "pos_rmse_au": 0.004282,
+    "pos_rel_median_pct": 0.0559,
+    "vel_rmse_ms": 98.98
+  }
+}

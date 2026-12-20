@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 61,
+  "mission_count": 64,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -948,6 +948,54 @@
       "tof_days": 4161.54,
       "total_dv_ms": 1685.4,
       "phase_count": 31,
+      "converged": true
+    },
+    {
+      "mission_id": "NEAR_SHOEMAKER",
+      "domain": "outer",
+      "category": "small_body",
+      "category_cn": "小天体探测",
+      "name_cn": "NEAR 舒梅克号 (爱神星)",
+      "name_en": "NEAR Shoemaker",
+      "agency": "NASA",
+      "year": 1996,
+      "launch_utc": "1996-02-17T20:43:17Z",
+      "orbit_type_cn": "253 梅西尔德飞越 → 地球借力 → RND-1 故障复飞 → 433 爱神星环绕与软着陆",
+      "tof_days": 1815.88,
+      "total_dv_ms": 1302.3,
+      "phase_count": 21,
+      "converged": true
+    },
+    {
+      "mission_id": "DEEP_IMPACT",
+      "domain": "outer",
+      "category": "small_body",
+      "category_cn": "小天体探测",
+      "name_cn": "深度撞击号 / EPOXI",
+      "name_en": "Deep Impact / EPOXI",
+      "agency": "NASA",
+      "year": 2005,
+      "launch_utc": "2005-01-12T18:47:08Z",
+      "orbit_type_cn": "9P/坦普尔 1 号撞击飞越 → 3 次地球借力 → 103P/哈特雷 2 号拓展飞越",
+      "tof_days": 3126.17,
+      "total_dv_ms": 281.8,
+      "phase_count": 29,
+      "converged": true
+    },
+    {
+      "mission_id": "DEEP_SPACE_1",
+      "domain": "outer",
+      "category": "small_body",
+      "category_cn": "小天体探测",
+      "name_cn": "深空一号 (Deep Space 1)",
+      "name_en": "Deep Space 1 (NSTAR SEP)",
+      "agency": "NASA",
+      "year": 1998,
+      "launch_utc": "1998-10-24T12:08:00Z",
+      "orbit_type_cn": "7D 连续低推力太阳能电推 (NSTAR 离子发动机) → 9969 Braille & 19P/Borrelly 飞越",
+      "tof_days": 1146.0,
+      "total_dv_ms": 5851.1,
+      "phase_count": 5,
       "converged": true
     }
   ]

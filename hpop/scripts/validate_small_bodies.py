@@ -144,6 +144,52 @@ MISSION_CFGS: dict[str, dict[str, Any]] = {
             ("EGA3_EARTH", "horizons_ega3_earth_15m.txt", R_EARTH),
         ],
     },
+    "NEAR_SHOEMAKER": {
+        "scid": "-93",
+        "dir": "near_shoemaker",
+        "val_json": "near_shoemaker_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "NASA/APL/JPL Horizons (-93, NEAR Shoemaker Reconstructed Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-93", "500@399", "1996-02-19 03:00", "1996-02-22 03:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-93", "500@10", "1996-02-20 00:00", "2001-02-12 00:00", "5d"),
+            ("horizons_ega_earth_15m.txt", "-93", "500@399", "1998-01-22 20:00", "1998-01-23 18:00", "15m"),
+        ],
+        "ga_files": [
+            ("EGA1_EARTH", "horizons_ega_earth_15m.txt", R_EARTH),
+        ],
+    },
+    "DEEP_IMPACT": {
+        "scid": "-140",
+        "dir": "deep_impact",
+        "val_json": "deep_impact_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "NASA/JPL Horizons (-140, Deep Impact / EPOXI Reconstructed Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-140", "500@399", "2005-01-12 20:00", "2005-01-15 20:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-140", "500@10", "2005-01-14 00:00", "2013-08-08 00:00", "5d"),
+            ("horizons_ega1_earth_15m.txt", "-140", "500@399", "2007-12-31 08:00", "2008-01-01 06:00", "15m"),
+            ("horizons_ega2_earth_30m.txt", "-140", "500@399", "2008-12-28 18:00", "2008-12-30 18:00", "30m"),
+            ("horizons_ega3_earth_30m.txt", "-140", "500@399", "2010-06-27 00:00", "2010-06-29 12:00", "30m"),
+        ],
+        "ga_files": [
+            ("EGA1_EARTH", "horizons_ega1_earth_15m.txt", R_EARTH),
+            ("EGA2_EARTH", "horizons_ega2_earth_30m.txt", R_EARTH),
+            ("EGA3_EARTH", "horizons_ega3_earth_30m.txt", R_EARTH),
+        ],
+    },
+    "DEEP_SPACE_1": {
+        "scid": "-30",
+        "dir": "deep_space_1",
+        "val_json": "deep_space_1_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "NASA/JPL Horizons (-30, Deep Space 1 Reconstructed SEP Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-30", "500@399", "1998-10-25 00:00", "1998-10-28 00:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-30", "500@10", "1998-10-26 00:00", "2001-12-18 00:00", "5d"),
+        ],
+        "ga_files": [],
+    },
 }
 
 

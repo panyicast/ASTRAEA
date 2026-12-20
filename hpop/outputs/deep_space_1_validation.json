@@ -1,0 +1,15 @@
+{
+  "mission_id": "DEEP_SPACE_1",
+  "source": "NASA/JPL Horizons (-30, Deep Space 1 Reconstructed SEP Ephemeris)",
+  "scid": "-30",
+  "helio_cruise_comparison": {
+    "n_points": 230,
+    "span_days": 1145.0,
+    "pos_rmse_km": 94138.34,
+    "pos_median_km": 80951.07,
+    "pos_max_km": 224767.27,
+    "pos_rmse_au": 0.000629,
+    "pos_rel_median_pct": 0.0424,
+    "vel_rmse_ms": 51.57
+  }
+}

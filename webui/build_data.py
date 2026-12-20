@@ -3740,6 +3740,114 @@ SMALL_BODY_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Lucy Encounter with Dinkinesh & Selam (Levison et al. 2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12226690/"},
         ],
     },
+    "NEAR_SHOEMAKER": {
+        "name_cn": "NEAR 舒梅克号 (爱神星)",
+        "name_en": "NEAR Shoemaker",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JHU APL",
+        "cospar_id": "1996-008A",
+        "year": 1996,
+        "launch_vehicle": "Delta II 7925-8",
+        "launch_site": "美国卡纳维拉尔角 SLC-17B",
+        "orbit_type_cn": "253 梅西尔德飞越 → 地球借力 → RND-1 故障复飞 → 433 爱神星环绕与软着陆",
+        "orbit_type_en": "253 Mathilde Flyby → Earth GA → RND-1 Recovery → 433 Eros Orbit & Soft Landing",
+        "primary_cn": "NEAR 舒梅克号探测器",
+        "primary_en": "NEAR Shoemaker Spacecraft",
+        "description_cn": "人类首颗环绕并成功软着陆近地小行星的探测器（发现级首项任务）：1996 年发射，1997 年飞越 C 型小行星 253 梅西尔德并执行 269 m/s 深空机动，1998 年 1 月 540 km 近地借力；在 1998 年底交会点火异常中止损失 29 kg 燃料后，于 1999 年 1 月执行 932 m/s 补救机动，最终于 2000 年情人节入轨 433 爱神星并于 2001 年 2 月软着陆收官。",
+        "tour_label": "253 Mathilde (1997) → EGA (1998) → 433 Eros 入轨与软着陆 (2000–2001)",
+        "c3_hist": "25.9–26.0 km²/s² (APL Tech. Digest 23-1)",
+        "spacecraft": {
+            "initial_mass_kg": 805.0,
+            "dry_mass_kg": 487.0,
+            "propellant_mass_kg": 318.1,
+            "main_engine": "Aerojet LVA 467 N 双组元主发 (N2H4/N2O4) + 4× 20.9 N FVC",
+            "main_thrust_n": 467.0,
+            "main_isp_s": 313.55,
+            "area_m2": 10.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("地球引力借力 (1998-01-23)", "540 km 高度 (APL Tech. Digest 23-1)"),
+        },
+        "references": [
+            {"title": "APL Technical Digest 23-1 — NEAR Trajectory Design & Navigation (Dunham et al.)", "url": "https://secwww.jhuapl.edu/techdigest/content/techdigest/pdf/V23-N01/23-01-Dunham.pdf"},
+            {"title": "APL Technical Digest 19-2 — NEAR Propulsion System (Mosher et al.)", "url": "https://secwww.jhuapl.edu/techdigest/content/techdigest/pdf/V19-N02/19-02-Mosher.pdf"},
+            {"title": "NASA NSSDCA — NEAR Shoemaker (1996-008A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A"},
+        ],
+    },
+    "DEEP_IMPACT": {
+        "name_cn": "深度撞击号 / EPOXI",
+        "name_en": "Deep Impact / EPOXI",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL / Ball Aerospace",
+        "cospar_id": "2005-001A",
+        "year": 2005,
+        "launch_vehicle": "Delta II 7925",
+        "launch_site": "美国卡纳维拉尔角 SLC-17B",
+        "orbit_type_cn": "9P/坦普尔 1 号撞击飞越 → 3 次地球借力 → 103P/哈特雷 2 号拓展飞越",
+        "orbit_type_en": "9P/Tempel 1 Impact & Flyby → 3× EGA → 103P/Hartley 2 Extended Flyby",
+        "primary_cn": "深度撞击号飞越母船 (含 372 kg 撞击器)",
+        "primary_en": "Deep Impact Flyby Spacecraft (+ 372 kg Impactor)",
+        "description_cn": "2005 年 7 月 4 日释放 372 kg 铜芯撞击器以 10.2 km/s 高速撞击 9P/坦普尔 1 号彗核并由母船近距观测；随后母船拓展为 EPOXI 任务，历经 2007、2008、2010 年三次地球引力借力，于 2010 年 11 月以 694 km 近距飞越 103P/哈特雷 2 号彗星并持续巡航至 2013 年 8 月。",
+        "tour_label": "9P/Tempel 1 撞击 (2005) → 3×EGA → 103P/Hartley 2 飞越 (2010)",
+        "c3_hist": "10.86 km²/s² (JPL DESCANSO)",
+        "spacecraft": {
+            "initial_mass_kg": 973.0,
+            "dry_mass_kg": 515.0,
+            "propellant_mass_kg": 86.0,
+            "main_engine": "4× 22 N + 4× 10 N 肼单组元吹压推力器 (N2H4)",
+            "main_thrust_n": 88.0,
+            "main_isp_s": 225.0,
+            "area_m2": 7.9,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("EPOXI 地球 1 号借力 (2007-12-31)", "15,567 km 高度, 6.94 km/s (AAS 18-226)"),
+            "earth_ega2": ("EPOXI 地球 2 号借力 (2008-12-29)", "43,537 km 高度, 5.29 km/s (AAS 18-226)"),
+            "earth_ega3": ("EPOXI 地球 3 号借力 (2010-06-27)", "30,506 km 高度, 5.73 km/s (AAS 18-226)"),
+        },
+        "references": [
+            {"title": "JPL DESCANSO — Deep Impact Mission Summary", "url": "https://descanso.jpl.nasa.gov/DPSummary/di_article_cmp20050922.pdf"},
+            {"title": "AAS 18-226 — Deep Impact / EPOXI Trajectory Evolution", "url": "https://descanso.jpl.nasa.gov/evolution/AAS_18-226.pdf"},
+            {"title": "AAS 19-655 — EPOXI Mission Design & Navigation", "url": "https://descanso.jpl.nasa.gov/evolution/AAS_19-655_1.pdf"},
+        ],
+    },
+    "DEEP_SPACE_1": {
+        "name_cn": "深空一号 (Deep Space 1)",
+        "name_en": "Deep Space 1 (NSTAR SEP)",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL (New Millennium Program)",
+        "cospar_id": "1998-061A",
+        "year": 1998,
+        "launch_vehicle": "Delta II 7326-9.5",
+        "launch_site": "美国卡纳维拉尔角 SLC-17A",
+        "orbit_type_cn": "7D 连续低推力太阳能电推 (NSTAR 离子发动机) → 9969 Braille & 19P/Borrelly 飞越",
+        "orbit_type_en": "7D Continuous NSTAR Ion SEP → 9969 Braille & 19P/Borrelly Flybys",
+        "primary_cn": "深空一号电推探测器",
+        "primary_en": "Deep Space 1 SEP Spacecraft",
+        "description_cn": "人类首次将太阳能电推进（SEP, NSTAR 30 cm 氙离子发动机, 19–92 mN, Isp ~2,900 s）作为主推进用于行星际深空任务：1998 年发射，经 24 段连续 7D 变质量低推力弧段，于 1999 年 7 月飞越小行星 9969 Braille，在星敏感器故障后通过软件重构恢复巡航，于 2001 年 9 月成功飞越 19P/博雷利彗星并运行至年底关机。",
+        "tour_label": "NSTAR 连续离子电推 → 9969 Braille (1999) → 19P/Borrelly (2001)",
+        "c3_hist": "2.99 km²/s² (NASA NSSDCA 1998-061A)",
+        "spacecraft": {
+            "initial_mass_kg": 486.3,
+            "dry_mass_kg": 373.7,
+            "propellant_mass_kg": 112.6,
+            "main_engine": "NSTAR 30 cm 氙离子电推发动机 (19–92 mN, Isp ~2,900 s)",
+            "main_thrust_n": 0.092,
+            "main_isp_s": 2900.0,
+            "area_m2": 14.46,
+            "cr": 1.35,
+        },
+        "flyby_refs": {},
+        "references": [
+            {"title": "NASA NSSDCA — Deep Space 1 (1998-061A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A"},
+            {"title": "NASA NTRS 20050245136 — Deep Space 1 Ion Propulsion Mission Performance", "url": "https://ntrs.nasa.gov/api/citations/20050245136/downloads/20050245136.pdf?attachment=true"},
+            {"title": "Astronautix — NSTAR Ion Engine Specifications", "url": "https://astronautix.com/n/nstar.html"},
+        ],
+    },
 }
 
 
@@ -3748,9 +3856,12 @@ def build_small_body_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build flagship Small-Body Exploration mission packages (DART, Hera, OSIRIS-REx, Stardust, Rosetta, Lucy)."""
+    """Build flagship Small-Body Exploration mission packages (Wave 1 + Wave 2, 9 missions)."""
     out_catalog: list[dict[str, Any]] = []
-    sb_ids = ("DART", "HERA", "OSIRIS_REX", "STARDUST", "ROSETTA", "LUCY")
+    sb_ids = (
+        "DART", "HERA", "OSIRIS_REX", "STARDUST", "ROSETTA", "LUCY",
+        "NEAR_SHOEMAKER", "DEEP_IMPACT", "DEEP_SPACE_1",
+    )
     print("9) Building Small-Body Exploration mission packages ...")
     for mid in sb_ids:
         if only_ids and mid not in only_ids:
