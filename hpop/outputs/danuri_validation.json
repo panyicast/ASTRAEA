@@ -1,0 +1,22 @@
+{
+  "DANURI": {
+    "source": "NASA/JPL Horizons (-155, KPLO / Danuri Reconstructed Ephemeris)",
+    "source_url": "https://ssd.jpl.nasa.gov/horizons/",
+    "blt_transfer_comparison": {
+      "overlap_points": 535,
+      "pos_rmse_km": 7529.82,
+      "pos_median_km": 6327.68,
+      "pos_max_km": 13088.57,
+      "pos_rel_median_pct": 0.6133,
+      "vel_rmse_ms": 8.21
+    },
+    "lunar_orbit_comparison": {
+      "overlap_points": 123,
+      "pos_rmse_km": 2447.16,
+      "pos_median_km": 971.19,
+      "pos_max_km": 5368.93,
+      "pos_rel_median_pct": 0.2714,
+      "vel_rmse_ms": 1351.86
+    }
+  }
+}

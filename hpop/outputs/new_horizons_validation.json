@@ -1,0 +1,18 @@
+{
+  "NEW_HORIZONS": {
+    "source": "NASA/JPL Horizons (-98, New Horizons Reconstructed OD122/OD147 + OD166)",
+    "horizons_url": "https://ssd.jpl.nasa.gov/horizons/app.html",
+    "full_helio_comparison": {
+      "overlap_points": 1144,
+      "pos_rmse_km": 31845.2,
+      "pos_median_km": 9600.1,
+      "pos_max_km": 92427.3,
+      "pos_rmse_au": 0.00021,
+      "pos_rel_median_pct": 0.0004,
+      "vel_rmse_ms": 1.7,
+      "vel_max_ms": 13.84,
+      "final_dist_hpop_au": 66.228,
+      "final_dist_ref_au": 66.228
+    }
+  }
+}

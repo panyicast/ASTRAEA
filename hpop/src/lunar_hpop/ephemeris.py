@@ -222,6 +222,12 @@ class DE440Ephemeris:
         """Return Neptune barycenter (8) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
         return self._helio_cache_state(8, jd_tdb)
 
+    def pluto_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Pluto-Charon barycenter (9) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        r_p, v_p = self._seg(0, 9, jd_tdb)
+        r_s, v_s = self._seg(0, 10, jd_tdb)
+        return r_p - r_s, v_p - v_s
+
     def mars_geocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         """Return Mars barycenter (4) geocentric (wrt Earth 399) position (km) and velocity (km/s)."""
         r_m, v_m = self._seg(0, 4, jd_tdb)

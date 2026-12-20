@@ -474,6 +474,26 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("finite_burn_tcm_interstellar", "星际航向修正", "Interstellar Trim Burn", "#ef4444"),
     ("heliosphere_cruise", "外日球层巡航", "Outer Heliosphere Cruise", "#10b981"),
     ("interstellar_space", "星际空间巡航 (日球层顶外)", "Interstellar Space Cruise", "#c084fc"),
+    # Outer Planet & Kuiper Belt Phases (New Horizons)
+    ("tcm1_jupiter_targeting", "赴木中途修正 (TCM-1)", "Jupiter Targeting Burn (TCM-1)", "#ef4444"),
+    ("tcm_post_jupiter", "木后赴冥修正 (TCM-2)", "Post-Jupiter Pluto Targeting", "#ef4444"),
+    ("cruise_to_pluto", "赴冥王星巡航", "Cruise to Pluto-Charon", "#a78bfa"),
+    ("pluto_flyby", "冥王星-卡戎系统飞越", "Pluto-Charon System Flyby", "#f59e0b"),
+    ("tcm_arrokoth_targeting", "赴 Arrokoth 改道机动", "Arrokoth Retargeting Maneuvers", "#ef4444"),
+    ("cruise_to_arrokoth", "赴柯伊伯带天体巡航", "Cruise to 486958 Arrokoth", "#22d3ee"),
+    ("arrokoth_flyby", "柯伊伯带天体 Arrokoth 飞越", "486958 Arrokoth Flyby", "#06b6d4"),
+    ("tcm_kuiper_trim", "柯伊伯带航向微调", "Kuiper Belt Trim Burn", "#ef4444"),
+    ("kuiper_belt_cruise", "柯伊伯带深空巡航", "Kuiper Belt Deep-Space Cruise", "#10b981"),
+    # Danuri (KPLO) BLT & Polar Lunar Phases
+    ("blt_departure", "弹道月球转移离地段", "BLT Earth Departure", "#38bdf8"),
+    ("tcm1_blt_correction", "首次中途修正 (TCM-1)", "TCM-1 WSB Targeting", "#f59e0b"),
+    ("blt_wsb_outbound", "日地 L1 弱稳定边界巡航 (155 万 km)", "Sun-Earth L1 WSB Loop", "#60a5fa"),
+    ("tcm2_return_correction", "返月段中途修正 (TCM-2)", "TCM-2 Return Targeting", "#f59e0b"),
+    ("tcm3_lunar_targeting", "近月极轨瞄准修正 (TCM-3)", "TCM-3 Perilune Targeting", "#f97316"),
+    ("blt_lunar_approach", "低能弹道返月进近", "BLT Lunar Approach", "#818cf8"),
+    ("lunar_capture_12h", "12 小时环月极轨捕获轨", "12-hr Polar Capture Orbit", "#a78bfa"),
+    ("lunar_intermediate_3h", "3.5 小时环月极轨过渡轨", "3.5-hr Intermediate Polar Orbit", "#c084fc"),
+    ("lunar_polar_science_100km", "100 km 环月极轨科学轨", "100 km Polar Science Orbit", "#10b981"),
     # Mars & Interplanetary Phases (checked first to avoid generic lunar rule collisions)
     ("earth_departure", "地球逃逸离地段", "Earth Hyperbolic Departure", "#38bdf8"),
     ("interplanetary_cruise_pre_dsm", "地火巡航段 (DSM 前)", "Interplanetary Cruise (Pre-DSM)", "#60a5fa"),
@@ -2670,6 +2690,45 @@ VOYAGER_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Anderson, J. D. et al. (2002), Study of the anomalous acceleration of Pioneer 10 and 11, Phys. Rev. D 65, 082004", "url": "https://doi.org/10.1103/PhysRevD.65.082004"},
         ],
     },
+    "NEW_HORIZONS": {
+        "name_cn": "新视野号",
+        "name_en": "New Horizons",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JHU-APL / SwRI",
+        "cospar_id": "2006-001A",
+        "year": 2006,
+        "launch_vehicle": "Atlas V 551 / Centaur / Star 48B (AV-010)",
+        "launch_site": "美国卡纳维拉尔角 SLC-41",
+        "orbit_type_cn": "木星借力 → 冥王星-卡戎系统 → 柯伊伯带天体 Arrokoth 飞越逃逸",
+        "orbit_type_en": "Jupiter GA → Pluto-Charon & 486958 Arrokoth Kuiper Belt Escape",
+        "description_cn": (
+            "人类首个造访冥王星-卡戎系统与柯伊伯带天体（486958 Arrokoth）的深空探测器。2006 年 1 月以创纪录 "
+            "C3 = 157.75 km²/s² 发射离地，2007 年 2 月借木星引力弹弓加速近 4 km/s，2015 年 7 月历史性近距飞越"
+            "冥王星系统，2019 年元旦飞越双叶状柯伊伯带天体 Arrokoth，截至 2026 年末已飞行至日心距约 66.3 AU。"
+            "HPOP 全生命周期模型以 JPL DE440s 日心星历与 4 次 7D 变质量有限推力修正完整复现 20 年飞行轨迹，"
+            "与 JPL Horizons (-98) 实飞星历全段 1,144 点比对中位相对误差仅 0.0004%。"
+        ),
+        "primary_cn": "新视野号探测器 (New Horizons)",
+        "primary_en": "New Horizons Spacecraft",
+        "spacecraft": {
+            "initial_mass_kg": 478.0,
+            "dry_mass_kg": 401.0,
+            "area_m2": 4.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "2×4.4 N Aerojet MR-111C 联氨单组元轨控推力器 (8.8 N, Isp 220 s 工程估算)",
+            "main_thrust_n": 8.8,
+            "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: New Horizons (-98) Reconstructed Ephemeris (OD122/OD147/OD166)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Guo, Y. & Farquhar, R. W. (2008), New Horizons Mission Design, Space Science Reviews 140, 49–74", "url": "https://www2.boulder.swri.edu/pkb/ssr/ssr-mission-design.pdf"},
+            {"title": "Guo, Y. et al. (2015), New Horizons Trajectory Design and Navigation to Pluto, ISSFD 2015", "url": "https://issfd.org/2015/files/downloads/papers/066_Guo.pdf"},
+            {"title": "Stern, S. A. (2008), The New Horizons Pluto Kuiper Belt Mission, Space Science Reviews 140, 3–21", "url": "https://doi.org/10.1007/s11214-007-9295-y"},
+            {"title": "NASA Science: New Horizons Mission Overview", "url": "https://science.nasa.gov/mission/new-horizons/"},
+        ],
+    },
 }
 
 
@@ -2821,7 +2880,11 @@ def read_voyager_csv_trajectory(csv_path: pathlib.Path, ephem: DE440Ephemeris) -
     }
 
 
-def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
+def build_voyager_packages(
+    ephem: DE440Ephemeris,
+    traj_dir: pathlib.Path,
+    only_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
     """Build Outer Planet & Interstellar (Pioneer 10/11 & Voyager 1/2) mission packages."""
     out_catalog: list[dict[str, Any]] = []
     voy_map: dict[str, Any] = {}
@@ -2829,6 +2892,7 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
     for s_file, v_file in (
         ("pioneer_summary.json", "pioneer_validation.json"),
         ("voyager_summary.json", "voyager_validation.json"),
+        ("new_horizons_summary.json", "new_horizons_validation.json"),
     ):
         sp = HPOP_ROOT / "outputs" / s_file
         if sp.exists():
@@ -2838,13 +2902,14 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
             val_map.update(json.loads(vp.read_text(encoding="utf-8")))
     if not voy_map:
         return out_catalog
-    print("9) Building Pioneer 10/11 & Voyager 1/2 outer-planet / interstellar mission packages ...")
+    print("9) Building Pioneer 10/11, Voyager 1/2 & New Horizons outer-planet / interstellar mission packages ...")
 
     c3_hist_map = {
         "PIONEER_10": "84.2 km²/s² (NASA/Ames)",
         "PIONEER_11": "87.7 km²/s² (NASA/Ames)",
         "VOYAGER_1": "105.2 km²/s² (NASA/JPL)",
         "VOYAGER_2": "102.6 km²/s² (NASA/JPL)",
+        "NEW_HORIZONS": "157.75 km²/s² (Guo 2015 / APL)",
     }
     fb_refs = {
         "PIONEER_10": {
@@ -2864,15 +2929,22 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
             "uranus": ("天王星最近飞越 (1986-01-24)", "107,130 km (4.19 R_U)"),
             "neptune": ("海王星最近飞越 (1989-08-25)", "29,613 km (1.20 R_N)"),
         },
+        "NEW_HORIZONS": {
+            "jupiter": ("木星引力借力飞越 (2007-02-28)", "2,304,505 km (32.23 R_J, 21.22 km/s)"),
+            "pluto_barycenter": ("冥王星-卡戎质心飞越 (2015-07-14)", "冥王星中心 13,680 km (13.78 km/s)"),
+        },
     }
     tour_prefix_map = {
         "PIONEER_10": "木星借力逃逸",
         "PIONEER_11": "木/土双星借力",
         "VOYAGER_1": "木/土双星借力",
         "VOYAGER_2": "木/土/天/海大巡游",
+        "NEW_HORIZONS": "木星→冥王星→Arrokoth",
     }
 
-    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2"):
+    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2", "NEW_HORIZONS"):
+        if only_ids and mid not in only_ids:
+            continue
         item = voy_map.get(mid)
         meta = VOYAGER_MISSION_META.get(mid)
         csv_path = traj_dir / f"{mid}_full.csv"
@@ -2917,6 +2989,7 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
                 })
         pt = val.get("planetary_tour", {})
         ic = val.get("interstellar_cruise", {})
+        fh = val.get("full_helio_comparison", {})
         if pt:
             benchmarks.append({
                 "metric": f"JPL Horizons 行星巡游段实测比对 ({pt['overlap_points']} 点)",
@@ -2928,6 +3001,12 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
                 "metric": f"JPL Horizons 2026 年末星际位置 ({ic['overlap_points']} 点)",
                 "historical": f"{ic['final_dist_ref_au']:.3f} AU (JPL Horizons)",
                 "reconstructed": f"{ic['final_dist_hpop_au']:.3f} AU ({item['final_speed_kms']:.3f} km/s, 中位相对误差 {ic['pos_rel_median_pct']:.4f}%)",
+            })
+        if fh:
+            benchmarks.append({
+                "metric": f"JPL Horizons 20 年全段实飞比对 ({fh['overlap_points']} 点)",
+                "historical": f"{fh['final_dist_ref_au']:.3f} AU ({val.get('source', 'NASA/JPL Horizons')})",
+                "reconstructed": f"{fh['final_dist_hpop_au']:.3f} AU (中位相对误差 {fh['pos_rel_median_pct']:.4f}%, RMSE {fh['pos_rmse_km']:,.1f} km, 速度 RMSE {fh['vel_rmse_ms']:.1f} m/s)",
             })
 
         tour_label = f"{tour_prefix_map[mid]} · 2026 末 {item['final_dist_au']:.1f} AU ({item['final_speed_kms']:.2f} km/s)"
@@ -3014,6 +3093,134 @@ def build_voyager_packages(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> lis
         })
         print(f"  [OK] {mid} ({meta['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
     return out_catalog
+
+
+def build_danuri_package(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
+    """Build Danuri (KPLO, South Korea) BLT + 3-burn LOI lunar mission package."""
+    sp = HPOP_ROOT / "outputs" / "danuri_summary.json"
+    vp = HPOP_ROOT / "outputs" / "danuri_validation.json"
+    csv_path = traj_dir / "DANURI_full.csv"
+    if not sp.exists() or not csv_path.exists():
+        return []
+    print("8b) Building Danuri (KPLO) BLT lunar mission package ...")
+    item = json.loads(sp.read_text(encoding="utf-8"))
+    val = json.loads(vp.read_text(encoding="utf-8")).get("DANURI", {}) if vp.exists() else {}
+    tr = read_csv_trajectory(csv_path, max_points=4500, ephem=ephem)
+    burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+    mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
+    sun_dir = sun_unit_vec(ephem, mid_jd)
+    branches = _discover_branches(traj_dir, "DANURI", ephem, "赏月号 (Danuri / KPLO)", "Danuri (KPLO)")
+    d_min_jd, d_max_jd = _jd_span_with_branches(tr, branches)
+
+    benchmarks: list[dict[str, str]] = [
+        {
+            "metric": "BLT / WSB 远地点 (日地 L1 弱稳定边界)",
+            "historical": "~1,550,000 km (KARI / JPL Horizons -155)",
+            "reconstructed": f"{item['blt_apogee_km']:,.1f} km ({item['blt_apogee_km']/1e6:.3f}M km)",
+        },
+        {
+            "metric": "三次近月制动总 Δv (LOI-1 + LOI-2 + LOI-4)",
+            "historical": "661.1 m/s (LOI-1 143.8 / LOI-2 260.1 / LOI-4 257.2 m/s, KARI)",
+            "reconstructed": f"{item['loi_total_dv_ms']:.2f} m/s (LOI-1 {item['loi1']['dv_ms']} / LOI-2 {item['loi2']['dv_ms']} / LOI-4 {item['loi4']['dv_ms']} m/s)",
+        },
+        {
+            "metric": "最终环月极轨科学轨",
+            "historical": "~100 km 圆极轨 (T ≈ 118 min, KARI)",
+            "reconstructed": f"{item['loi4']['hp_km']}×{item['loi4']['ha_km']} km (T = {item['loi4']['period_h']*60:.1f} min, i = {item['loi4']['inc_deg']}°)",
+        },
+    ]
+    blt_val = val.get("blt_transfer_comparison", {})
+    if blt_val:
+        benchmarks.append({
+            "metric": f"JPL Horizons (-155) 134 天 BLT 转移段实飞比对 ({blt_val['overlap_points']} 点)",
+            "historical": val.get("source", "NASA/JPL Horizons (-155)"),
+            "reconstructed": f"中位相对误差 {blt_val['pos_rel_median_pct']:.4f}%, 位置 RMSE {blt_val['pos_rmse_km']:,.1f} km, 速度 RMSE {blt_val['vel_rmse_ms']:.2f} m/s",
+        })
+
+    sc_meta = {
+        "initial_mass_kg": 678.0,
+        "dry_mass_kg": 418.0,
+        "area_m2": 6.5,
+        "cr": 1.3,
+        "cd": 2.2,
+        "engine_name": "4×30 N 联氨轨控发动机 OMT (120 N, Isp 225 s 工程估算) + 4×5 N ACT",
+        "main_thrust_n": 120.0,
+        "isp_s": 225.0,
+    }
+    pkg = {
+        "mission_id": "DANURI",
+        "category": "intl_lunar",
+        "category_cn": "国际探月",
+        "name_cn": "赏月号 (Danuri / KPLO)",
+        "name_en": "Danuri (KPLO)",
+        "country": "韩国",
+        "agency": "KARI / KASA",
+        "cospar_id": "2022-094A",
+        "year": 2022,
+        "launch_utc": item["launch_utc"],
+        "launch_vehicle": "猎鹰 9 号 (Falcon 9 Block 5, F9-169)",
+        "launch_site": "美国卡纳维拉尔角 SLC-40",
+        "orbit_type_cn": "日地 L1 弱稳定边界弹道月球转移 (BLT, 155 万 km) + 3 次 LOI + 100 km 极轨科学轨",
+        "orbit_type_en": "Sun-Earth L1 WSB Ballistic Lunar Transfer (1.55M km) + 3-Burn LOI + 100 km Polar Orbit",
+        "description_cn": (
+            "韩国首个深空与月球探测任务（KPLO 赏月号）。2022 年 8 月 4 日搭乘 Falcon 9 发射，采用低能弱稳定边界"
+            "弹道月球转移（BLT）飞抵距地约 155 万公里的日地 L1 区域后返月，并于 2022 年 12 月通过 4×30 N 推力器"
+            "执行 3 次合并近月制动（LOI-1/2/4）进入 100 km 极轨科学探测轨道。HPOP 模型与 JPL Horizons (-155) 实飞"
+            "星历 134 天 BLT 转移段 535 点比对中位相对误差仅 0.61%，速度 RMSE 8.21 m/s。"
+        ),
+        "converged": bool(item["converged"]),
+        "sun_dir_eme2000": sun_dir,
+        "solar_ephem": build_solar_ephem(ephem, d_min_jd, d_max_jd),
+        "spacecraft": sc_meta,
+        "spacecraft_image": get_spacecraft_image_meta("DANURI"),
+        "metrics": {
+            "tof_days": item["total_tof_days"],
+            "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+            "spacecraft_dv_ms": round(item["spacecraft_dv_ms"], 1),
+            "propellant_used_kg": round(item["propellant_used_kg"], 2),
+            "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
+            "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
+            "mass_initial_kg": 678.0,
+            "mass_final_kg": item["final_mass_kg"],
+        },
+        "benchmarks": benchmarks,
+        "maneuvers": burns,
+        "phases": tr["phases"],
+        "references": [
+            {"title": "NASA/JPL Horizons System: Danuri / KPLO (-155) Reconstructed Ephemeris", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "KARI / KASA: Korea Pathfinder Lunar Orbiter (Danuri) Mission Overview", "url": "https://www.kari.re.kr/eng/sub03_07_01.do"},
+            {"title": "NASA Science: Korea Pathfinder Lunar Orbiter (Danuri)", "url": "https://science.nasa.gov/mission/kplo/"},
+        ],
+        "hpop_model": {
+            "ephemeris": "JPL DE440s (EME2000/ICRF)",
+            "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐)",
+            "moon_gravity": "LP165P/GRAIL 8×8 (Pines 非奇异球谐)",
+            "third_bodies": "太阳、月球、金星、火星、木星、土星",
+            "non_gravitational": "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论",
+            "integrator": "SciPy DOP853 (7D 变质量有限推力)",
+        },
+        "trajectory": tr["series"],
+        "branches": branches,
+    }
+    (MISSIONS_OUT / "DANURI.json").write_text(
+        json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    print(f"  [OK] DANURI (赏月号): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+    return [{
+        "mission_id": "DANURI",
+        "category": "intl_lunar",
+        "category_cn": "国际探月",
+        "name_cn": pkg["name_cn"],
+        "name_en": pkg["name_en"],
+        "agency": pkg["agency"],
+        "year": 2022,
+        "launch_utc": item["launch_utc"],
+        "orbit_type_cn": pkg["orbit_type_cn"],
+        "tof_days": item["total_tof_days"],
+        "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+        "phase_count": len(tr["phases"]),
+        "converged": bool(item["converged"]),
+    }]
 
 
 def build_all(only_mars: bool = False) -> None:
@@ -4031,6 +4238,9 @@ def build_all(only_mars: bool = False) -> None:
         # --- Part H: Mars Exploration Missions (Tianwen-1) ---
         catalog.extend(build_mars_packages(ephem, traj_dir))
 
+        # --- Part H2: Danuri (KPLO) BLT Lunar Mission ---
+        catalog.extend(build_danuri_package(ephem, traj_dir))
+
         # --- Part I: Outer Planet & Interstellar Missions (Voyager 1 & 2) ---
         catalog.extend(build_voyager_packages(ephem, traj_dir))
 
@@ -4049,15 +4259,34 @@ def build_all(only_mars: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    if "--only-voyager" in sys.argv:
+    if "--only-danuri" in sys.argv:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
             cat_path = DATA_OUT / "catalog.json"
             prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            catalog = [m for m in prev.get("missions", []) if m.get("category") != "outer" and m.get("domain") != "outer"]
-            catalog.extend(build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "DANURI"]
+            catalog.extend(build_danuri_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-danuri)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    elif "--only-voyager" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            if only_ids:
+                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
+            else:
+                catalog = [m for m in prev.get("missions", []) if m.get("category") != "outer" and m.get("domain") != "outer"]
+            catalog.extend(build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")

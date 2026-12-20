@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 47,
+  "mission_count": 49,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -726,6 +726,37 @@
       "tof_days": 18016.33,
       "total_dv_ms": 158.9,
       "phase_count": 17,
+      "converged": true
+    },
+    {
+      "mission_id": "NEW_HORIZONS",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "新视野号",
+      "name_en": "New Horizons",
+      "agency": "NASA",
+      "year": 2006,
+      "launch_utc": "2006-01-19T19:00:00Z",
+      "orbit_type_cn": "木星借力 → 冥王星-卡戎系统 → 柯伊伯带天体 Arrokoth 飞越逃逸",
+      "tof_days": 7639.17,
+      "total_dv_ms": 70.9,
+      "phase_count": 13,
+      "converged": true
+    },
+    {
+      "mission_id": "DANURI",
+      "category": "intl_lunar",
+      "category_cn": "国际探月",
+      "name_cn": "赏月号 (Danuri / KPLO)",
+      "name_en": "Danuri (KPLO)",
+      "agency": "KARI / KASA",
+      "year": 2022,
+      "launch_utc": "2022-08-04T23:08:48Z",
+      "orbit_type_cn": "日地 L1 弱稳定边界弹道月球转移 (BLT, 155 万 km) + 3 次 LOI + 100 km 极轨科学轨",
+      "tof_days": 143.21,
+      "total_dv_ms": 687.3,
+      "phase_count": 13,
       "converged": true
     }
   ]

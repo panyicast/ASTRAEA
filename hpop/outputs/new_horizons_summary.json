@@ -1,0 +1,113 @@
+{
+  "NEW_HORIZONS": {
+    "mission_id": "NEW_HORIZONS",
+    "name_cn": "新视野号",
+    "name_en": "New Horizons",
+    "cospar_id": "2006-001A",
+    "launch_utc": "2006-01-19T19:00:00Z",
+    "end_utc": "2026-12-19T23:58:50.816Z",
+    "converged": true,
+    "c3_km2_s2": 157.75,
+    "initial_mass_kg": 478.0,
+    "dry_mass_kg": 401.0,
+    "final_mass_kg": 462.56,
+    "propellant_used_kg": 15.44,
+    "propellant_margin_kg": 61.56,
+    "total_dv_ms": 70.86,
+    "final_dist_au": 66.338,
+    "final_speed_kms": 13.572,
+    "endpoint_err_km": 0.3,
+    "flybys": {
+      "jupiter": {
+        "ca_utc": "2007-02-28T05:58:54.814Z",
+        "ca_jd": 2454159.75,
+        "r_min_km": 2304757.0,
+        "alt_min_km": 2233265.0,
+        "r_min_radii": 32.24,
+        "v_rel_kms": 21.221
+      },
+      "pluto": {
+        "ca_utc": "2015-07-14T11:58:51.816Z",
+        "ca_jd": 2457218.0,
+        "r_min_km": 17036.2,
+        "alt_min_km": 15847.9,
+        "r_min_radii": 14.34,
+        "v_rel_kms": 13.785
+      }
+    },
+    "maneuvers": [
+      {
+        "name": "TCM-1 (Jupiter Targeting)",
+        "jd_tdb": 2453765.000754453,
+        "epoch_utc": "2006-01-29T12:00:00.000Z",
+        "frame": "HELIOCENTRIC_ICRF",
+        "engine_name": "2×4.4N Aerojet MR-111C Hydrazine TCM",
+        "thrust_n": 8.8,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2006-01-29T12:00:00.000Z",
+        "cutoff_utc": "2006-01-29T12:16:11.350Z",
+        "burn_duration_s": 971.35,
+        "dv_mag_ms": 17.957,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 478.0,
+        "mass_after_kg": 474.038,
+        "propellant_used_kg": 3.962
+      },
+      {
+        "name": "Post-Jupiter TCM (Pluto Targeting)",
+        "jd_tdb": 2454369.167421092,
+        "epoch_utc": "2007-09-25T15:59:59.999Z",
+        "frame": "HELIOCENTRIC_ICRF",
+        "engine_name": "2×4.4N Aerojet MR-111C Hydrazine TCM",
+        "thrust_n": 8.8,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2007-09-25T15:59:59.999Z",
+        "cutoff_utc": "2007-09-25T16:01:55.195Z",
+        "burn_duration_s": 115.2,
+        "dv_mag_ms": 2.14,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 474.038,
+        "mass_after_kg": 473.568,
+        "propellant_used_kg": 0.4699
+      },
+      {
+        "name": "Arrokoth Retargeting (TCM-1..4)",
+        "jd_tdb": 2457324.000789149,
+        "epoch_utc": "2015-10-28T12:00:00.000Z",
+        "frame": "HELIOCENTRIC_ICRF",
+        "engine_name": "2×4.4N Aerojet MR-111C Hydrazine TCM",
+        "thrust_n": 8.8,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2015-10-28T12:00:00.000Z",
+        "cutoff_utc": "2015-10-28T12:41:36.498Z",
+        "burn_duration_s": 2496.5,
+        "dv_mag_ms": 46.897,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 473.568,
+        "mass_after_kg": 463.385,
+        "propellant_used_kg": 10.1829
+      },
+      {
+        "name": "Kuiper Belt Trim",
+        "jd_tdb": 2458498.500800745,
+        "epoch_utc": "2019-01-15T00:00:00.000Z",
+        "frame": "HELIOCENTRIC_ICRF",
+        "engine_name": "2×4.4N Aerojet MR-111C Hydrazine TCM",
+        "thrust_n": 8.8,
+        "isp_s": 220.0,
+        "attitude_law": "INERTIAL_VEC",
+        "ignition_utc": "2019-01-15T00:00:00.000Z",
+        "cutoff_utc": "2019-01-15T00:03:23.282Z",
+        "burn_duration_s": 203.28,
+        "dv_mag_ms": 3.864,
+        "gravity_loss_ms": 0.0,
+        "mass_before_kg": 463.385,
+        "mass_after_kg": 462.556,
+        "propellant_used_kg": 0.8292
+      }
+    ]
+  }
+}
