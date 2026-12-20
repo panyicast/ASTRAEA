@@ -1,6 +1,6 @@
 // ASTRAEA — English translation tables for mission metadata, HPOP models,
 // propulsion systems, maneuver names, historical benchmarks, references,
-// and full mission descriptions (43 lunar & Mars missions).
+// and full mission descriptions (47 lunar, Mars & outer-planet missions).
 
 export const EXACT_EN = {
   // Agencies & Countries
@@ -22,6 +22,9 @@ export const EXACT_EN = {
   "卡纳维拉尔角 SLC-17B": "Cape Canaveral SLC-17B",
   "卡纳维拉尔角 SLC-41": "Cape Canaveral SLC-41",
   "卡纳维拉尔角 SLC-46": "Cape Canaveral SLC-46",
+  "卡纳维拉尔角空军基地 LC-36A": "Cape Canaveral Air Force Station LC-36A",
+  "卡纳维拉尔角空军基地 LC-36B": "Cape Canaveral Air Force Station LC-36B",
+  "卡纳维拉尔角空军基地 LC-41": "Cape Canaveral Air Force Station LC-41",
   "库鲁航天中心 ELA-3": "Guiana Space Centre (Kourou) ELA-3",
   "拜科努尔航天发射场 200/39 号工位": "Baikonur Cosmodrome Site 200/39",
   "拜科努尔航天发射场 31/6 号工位": "Baikonur Cosmodrome Site 31/6",
@@ -46,6 +49,9 @@ export const EXACT_EN = {
   "宇宙神 V 401 (Atlas V 401 AV-020)": "Atlas V 401 (AV-020)",
   "宇宙神 V 401 (Atlas V 401)": "Atlas V 401",
   "宇宙神 V 541 (Atlas V 541 AV-088)": "Atlas V 541 (AV-088)",
+  "宇宙神-半人马座 / Star-37E (Atlas SLV-3C / Centaur-D / TE364-4)": "Atlas-Centaur / Star-37E (Atlas SLV-3C / Centaur-D / TE364-4)",
+  "宇宙神-半人马座 / Star-37E (Atlas SLV-3D / Centaur-D1A / TE364-4)": "Atlas-Centaur / Star-37E (Atlas SLV-3D / Centaur-D1A / TE364-4)",
+  "泰坦三号 E / 半人马座 (Titan IIIE / Centaur D-1T)": "Titan IIIE / Centaur D-1T",
   "德尔塔 II 7920H-10 (Delta II Heavy)": "Delta II 7920H-10 (Heavy)",
   "德尔塔 II 7925 (Delta II 7925)": "Delta II 7925",
   "米诺陶 V (Minotaur V)": "Minotaur V",
@@ -66,11 +72,13 @@ export const EXACT_EN = {
   "雅典娜 II (Athena II) + Star 37FM": "Athena II + Star 37FM",
 
   // Spacecraft & Maneuver Engine Names
+  "2×4.5 N 联氨单组元推力器组（6 推力器自旋姿轨控系统, Isp 220 s）": "2×4.5 N Hydrazine Monopropellant Thrusters (6-Thruster Spin AOCS, Isp 220 s)",
   "3000 N 双组元主发动机 (Isp 315 s)": "3,000 N Bipropellant Main Engine (Isp 315 s)",
   "3000 N 轨道器主发动机": "3,000 N Orbiter Main Engine",
   "440 N 液体远地点发动机 LAM (Isp 315 s)": "440 N Liquid Apogee Motor LAM (Isp 315 s)",
   "490 N 双组元主发动机": "490 N Bipropellant Main Engine",
   "490 N 服务舱主发动机": "490 N Service Module Main Engine",
+  "4×0.89 N Aerojet MR-103 联氨推力器集群 (3.56 N, Isp 220 s)": "4×0.89 N Aerojet MR-103 Hydrazine Thruster Cluster (3.56 N, Isp 220 s)",
   "4×20 N 轨控推力器组 (80 N)": "4×20 N Thruster Cluster (80 N)",
   "6× 113 N 联氨推力器 (678 N, Isp 225 s 估算)": "6×113 N Hydrazine Thrusters (678 N, Isp 225 s est.)",
   "6× MR-107N 联氨主推力器 (1020 N, Isp 230 s 估算)": "6×MR-107N Hydrazine Main Thrusters (1,020 N, Isp 230 s est.)",
@@ -104,15 +112,19 @@ export const EXACT_EN = {
   // HPOP Model Fields
   "EGM96 8×8 (Pines 非奇异球谐)": "EGM96 8×8 (Pines Non-Singular Spherical Harmonics)",
   "EGM96 8×8 (Pines 非奇异球谐，离地阶段)": "EGM96 8×8 (Pines Non-Singular Spherical Harmonics, Earth Departure)",
+  "EGM96 8×8 (Pines 非奇异球谐，1977 离地逃逸段)": "EGM96 8×8 (Pines Non-Singular Spherical Harmonics, Earth Departure)",
   "GMM-3 8×8 (Pines 非奇异球谐 + IAU 2015 火星自转)": "GMM-3 8×8 (Pines Non-Singular Spherical Harmonics + IAU 2015 Mars Rotation)",
   "LP165P/GRAIL 8×8 (Pines 非奇异球谐)": "LP165P/GRAIL 8×8 (Pines Non-Singular Spherical Harmonics)",
   "JPL DE440s (1849–2150, 原生覆盖 1968–1972 阿波罗历元)": "JPL DE440s (1849–2150, Native Coverage of 1968–1972 Apollo Epochs)",
+  "JPL DE440s (日心 ICRF 1849–2150 全八大行星精密星历)": "JPL DE440s (Helio ICRF 1849–2150 All 8 Planets)",
   "JPL DE440s (日心 ICRF / 火心 MCI / 地心 EME2000 精确无缝交接)": "JPL DE440s (Seamless Helio ICRF / Mars MCI / Earth EME2000 Handover)",
+  "1/r² 太阳光压 (SRP) + 地球高层大气阻力 + 广义相对论 1PN": "1/r² Solar Radiation Pressure (SRP) + Upper Earth Drag + 1PN Relativity",
   "1/r² 太阳光压 + 火星平滑大气阻力 (<300 km) + 广义相对论 1PN": "1/r² Solar Radiation Pressure + Smooth Mars Atmospheric Drag (<300 km) + 1PN Relativity",
   "双锥形本影/半影太阳光压 (A=0.5 m², Cr=1.3) + 地球 1PN 相对论": "Dual-Cone Umbra/Penumbra SRP (A=0.5 m², Cr=1.3) + Earth 1PN Relativity",
   "双锥形本影/半影太阳光压 (A=35 m², Cr=1.3) + US76 大气阻力 (<1000 km) + 地球 1PN 相对论": "Dual-Cone Umbra/Penumbra SRP (A=35 m², Cr=1.3) + US76 Drag (<1,000 km) + Earth 1PN Relativity",
   "双锥形本影/半影太阳光压 + US76 分段指数大气阻力 (<1000 km) + 地球 1PN 相对论": "Dual-Cone Umbra/Penumbra SRP + US76 Piecewise Exponential Drag (<1,000 km) + Earth 1PN Relativity",
   "双锥形本影/半影太阳光压 + US76 大气阻力 (<1000 km) + 地球 1PN 相对论": "Dual-Cone Umbra/Penumbra SRP + US76 Atmospheric Drag (<1,000 km) + Earth 1PN Relativity",
+  "太阳、水/金/地/月/火/木/土/天/海全九天体 N 体引力摄动": "Full 9-Body N-Body Perturbations (Sun, Mercury–Neptune + Moon)",
   "太阳、地球、月球、金星、火星、木星、土星全多体摄动": "Full N-Body Perturbations (Sun, Earth, Moon, Venus, Mars, Jupiter, Saturn)",
   "太阳、月球、金星、火星、木星、土星": "Sun, Moon, Venus, Mars, Jupiter, Saturn",
   "太阳、月球、金星、火星、木星、土星（四体 BLT 核心驱动）": "Sun, Moon, Venus, Mars, Jupiter, Saturn (4-Body BLT Core Driver)",
@@ -129,6 +141,7 @@ export const EXACT_EN = {
   "SciPy DOP853 (7D 变质量有限推力: S-IVB J-2 / SPS AJ10-137 / TRW LMDE)": "SciPy DOP853 (7D Variable-Mass Finite Burn: S-IVB J-2 / SPS AJ10-137 / TRW LMDE)",
   "SciPy DOP853 (7D 变质量有限推力: S400 420 N / 8×10 N RCS)": "SciPy DOP853 (7D Variable-Mass Finite Burn: S400 420 N / 8×10 N RCS)",
   "SciPy DOP853 (7D 变质量有限推力: S400-15 424 N + 连续气动制动等效螺旋)": "SciPy DOP853 (7D Variable-Mass Finite Burn: S400-15 424 N + Equivalent Aerobraking Spiral)",
+  "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力 TCM 微分修正打靶)": "SciPy DOP853 (rtol=1e-11, 7D Variable-Mass Finite-Burn TCM Differential Targeting)",
   "SciPy DOP853 (自适应 8 阶, rtol=1e-11, 7D 变质量有限推力)": "SciPy DOP853 (Adaptive 8th-Order, rtol=1e-11, 7D Variable-Mass Finite Burn)",
 
   // References
@@ -170,7 +183,17 @@ export const EXACT_EN = {
   "发射质量 (含 Schiaparelli EDM)": "Launch Mass (incl. Schiaparelli EDM)",
   "发射质量 / TMI 后离地质量": "Launch Mass / Post-TMI Departure Mass",
   "发射质量 / 进入体质量 / 火星车": "Launch Mass / Entry Mass / Rover Mass",
+  "地球双曲线逃逸能量 (C3)": "Earth Hyperbolic Escape Energy (C3)",
   "地月空间 DRO 拓展轨": "Extended Cislunar DRO Orbit",
+  "土星环面飞越 (1979-09-01)": "Saturn Ring-Plane Flyby (1979-09-01)",
+  "土星最近飞越 (1980-11-12)": "Saturn Closest Approach (1980-11-12)",
+  "土星最近飞越 (1981-08-26)": "Saturn Closest Approach (1981-08-26)",
+  "天王星最近飞越 (1986-01-24)": "Uranus Closest Approach (1986-01-24)",
+  "木星极区飞越 (1974-12-03)": "Jupiter Polar Flyby (1974-12-03)",
+  "木星最近飞越 (1973-12-04)": "Jupiter Closest Approach (1973-12-04)",
+  "木星最近飞越 (1979-03-05)": "Jupiter Closest Approach (1979-03-05)",
+  "木星最近飞越 (1979-07-09)": "Jupiter Closest Approach (1979-07-09)",
+  "海王星最近飞越 (1989-08-25)": "Neptune Closest Approach (1989-08-25)",
   "地月转移入轨 (TLI)": "Trans-Lunar Injection (TLI)",
   "地月转移飞行时间 (TLI→NIM)": "Trans-Lunar Flight Time (TLI→NIM)",
   "大气制动等效减能 + 科学轨": "Aerobraking Energy Reduction + Science Orbit",
@@ -373,12 +396,20 @@ export const MISSION_DESC_EN = {
     "ISRO's Mars Orbiter Mission (Mangalyaan), making India the first Asian nation to reach Mars orbit on its first attempt. Launched 5 November 2013 on PSLV-C25, it completed six Earth-bound orbit-raising burns and TMI (530.95 kg propellant, 806.25 kg departure mass, C3 = 9.82 km²/s²), then fired its 440 N LAM on 24 September 2014 (Δv = 1,102.7 m/s) into a ~422 × 76,994 km (72.69 h) orbit.",
   "MRO":
     "NASA's flagship high-resolution Mars mapping and relay orbiter (carrying HiRISE). Launched 12 August 2005 on an Atlas V 401 (C3 = 16.32 km²/s²), its six MR-107N thrusters (1,020 N) fired for 27 minutes on 10 March 2006 into a 35.5 h orbit, followed by 445 aerobraking passes (~1,200 m/s propellant-free Δv) into a 255 × 320 km (112 min) sun-synchronous science orbit.",
+  "PIONEER_10":
+    "Humanity's first spacecraft to traverse the asteroid belt, make a close flyby of Jupiter, and achieve solar-system escape velocity. Launched 3 March 1972 on an Atlas-Centaur/Star-37E, it flew 206,000 km (2.89 R_J) past Jupiter on 4 December 1973, crossed Neptune's orbit in June 1983, transmitted its last signal in January 2003, and continues toward Taurus (~142.3 AU from the Sun by late 2026).",
+  "PIONEER_11":
+    "Humanity's first spacecraft to visit Saturn and its ring system. Launched 6 April 1973, it executed a pivotal Saturn-retargeting burn on 26 April 1974 before skimming 1.60 R_J past Jupiter's polar region on 3 December 1974 to sling across the inner solar system; on 1 September 1979 it passed 21,000 km above Saturn's cloud tops through the ring plane, blazing the trail for Voyager, and reached ~121 AU by late 2026.",
   "SLIM":
     "JAXA's Smart Lander for Investigating Moon precision-landing demonstrator. Flying a Sun-Earth WSB low-energy transfer to lunar capture on Christmas Day 2023, it achieved a 100 m-class pinpoint soft landing on the slope of Shioli crater west of Mare Nectaris on 19 January 2024.",
   "SMART_1":
     "ESA's first lunar mission and humanity's first deep-space flight to spiral from geostationary transfer orbit to lunar resonance capture using solar electric propulsion (PPS-1350-G Hall thruster, 68 mN, Isp 1,640 s), ending with a controlled impact in Lacus Excellentiae.",
   "TIANWEN_1":
     "China's first independent Mars mission, achieving orbiting, landing, and roving in a single launch. Sent onto a Mars transfer by Long March 5 Y4 (5,000 kg), it executed a 9 October 2020 deep-space maneuver (DSM) and 202-day cruise before a 3,000 N MOI burn on 10 February 2021; after polar plane-change and 2-Sol parking reconnaissance, it released the 1,285 kg Zhurong lander/rover for soft landing in Utopia Planitia on 14 May 2021 while the orbiter moved into an 8.2 h relay orbit and 7.08 h global remote-sensing orbit.",
+  "VOYAGER_1":
+    "The farthest human-made object from Earth. Launched 5 September 1977 on a Titan IIIE/Centaur (C3 = 105.2 km²/s²), it flew past Jupiter on 5 March 1979 and Saturn/Titan on 12 November 1980, deflecting 35° north of the ecliptic; after capturing the iconic 'Pale Blue Dot' portrait in 1990, it crossed the heliopause into interstellar space on 25 August 2012 and reached ~172.6 AU by late 2026.",
+  "VOYAGER_2":
+    "The only spacecraft in history to visit all four giant planets (Jupiter, Saturn, Uranus, and Neptune). Exploiting a once-in-175-year outer-planet alignment on 20 August 1977, it executed gravity assists at Jupiter (1979), Saturn (1981), Uranus (1986), and Neptune/Triton (1989, 29,613 km closest approach) to complete the epic Grand Tour, crossing into interstellar space on 5 November 2018 and reaching ~144.8 AU by late 2026.",
 };
 
 export function translateDataStringToEn(raw) {
@@ -390,9 +421,13 @@ export function translateDataStringToEn(raw) {
   let s = raw;
   // Parametric benchmark & metric patterns
   s = s.replace(/^JPL Horizons 巡航实测比对 \((\d+) 点\)$/, "JPL Horizons Cruise Ephemeris Comparison ($1 pts)");
+  s = s.replace(/^JPL Horizons 行星巡游段实测比对 \((\d+) 点\)$/, "JPL Horizons Planetary Tour Comparison ($1 pts)");
+  s = s.replace(/^JPL Horizons (\d{4}) 年末星际位置 \((\d+) 点\)$/, "JPL Horizons End-$1 Interstellar Position ($2 pts)");
   s = s.replace(/^初始捕获轨道 \(Horizons (-\d+)\)$/, "Initial Capture Orbit (Horizons $1)");
   s = s.replace(/^离地逃逸能量 C3 \(Horizons (-\d+)\)$/, "Earth Escape Energy C3 (Horizons $1)");
-  s = s.replace(/^位置 RMSE ([^,]+), 速度 RMSE (.+)$/, "Pos RMSE $1, Vel RMSE $2");
+  s = s.replace(/中位相对误差 /g, "Median rel. error ");
+  s = s.replace(/位置 RMSE /g, "Pos RMSE ");
+  s = s.replace(/速度 RMSE /g, "Vel RMSE ");
   s = s.replace(/\(偏差 ([^)]+)\)/g, "(offset $1)");
   s = s.replace(/\(余量 ([^)]+)\)/g, "(margin $1)");
   s = s.replace(/\(分离 ([^)]+)\)/g, "(sep $1)");
