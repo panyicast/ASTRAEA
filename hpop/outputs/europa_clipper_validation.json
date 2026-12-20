@@ -1,0 +1,15 @@
+{
+  "mission_id": "EUROPA_CLIPPER",
+  "source": "NASA/JPL Horizons (-159, Europa Clipper Flight & Predicted MEGA Ephemeris)",
+  "scid": "-159",
+  "helio_cruise_comparison": {
+    "n_points": 402,
+    "span_days": 2005.0,
+    "pos_rmse_km": 245953.37,
+    "pos_median_km": 90390.86,
+    "pos_max_km": 543049.37,
+    "pos_rmse_au": 0.001644,
+    "pos_rel_median_pct": 0.0264,
+    "vel_rmse_ms": 73.08
+  }
+}

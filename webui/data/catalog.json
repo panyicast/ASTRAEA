@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 51,
+  "mission_count": 55,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -788,6 +788,70 @@
       "tof_days": 19.52,
       "total_dv_ms": 2222.7,
       "phase_count": 26,
+      "converged": true
+    },
+    {
+      "mission_id": "CASSINI",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "卡西尼-惠更斯号",
+      "name_en": "Cassini-Huygens",
+      "agency": "NASA / ESA / ASI",
+      "year": 1997,
+      "launch_utc": "1997-10-15T08:43:00Z",
+      "orbit_type_cn": "VVEJGA 四次行星借力 (金-金-地-木) + 远日点 DSM → 土星 117 天捕获轨 (SOI)",
+      "tof_days": 2684.78,
+      "total_dv_ms": 1216.7,
+      "phase_count": 27,
+      "converged": true
+    },
+    {
+      "mission_id": "GALILEO",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "伽利略号木星探测器",
+      "name_en": "Galileo",
+      "agency": "NASA / JPL / DLR",
+      "year": 1989,
+      "launch_utc": "1989-10-18T16:53:39Z",
+      "orbit_type_cn": "VEEGA 三次借力 (金-地-地) + 951 Gaspra 飞越 → 木星 200 天捕获轨 (JOI) + PRM 抬升近木点至 10.7 R_J",
+      "tof_days": 2443.33,
+      "total_dv_ms": 1334.0,
+      "phase_count": 30,
+      "converged": true
+    },
+    {
+      "mission_id": "JUICE",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "木星冰月探测器 (JUICE)",
+      "name_en": "ESA JUICE",
+      "agency": "ESA",
+      "year": 2023,
+      "launch_utc": "2023-04-14T12:14:36Z",
+      "orbit_type_cn": "人类首次月-地双重借力 (LEGA) + 金星/二次地球借力 → 木星 180 天捕获轨 (JOI)",
+      "tof_days": 3200.34,
+      "total_dv_ms": 1730.5,
+      "phase_count": 29,
+      "converged": true
+    },
+    {
+      "mission_id": "EUROPA_CLIPPER",
+      "domain": "outer",
+      "category": "outer",
+      "category_cn": "外行星 / 星际",
+      "name_cn": "欧罗巴快船",
+      "name_en": "Europa Clipper",
+      "agency": "NASA / JPL",
+      "year": 2024,
+      "launch_utc": "2024-10-14T16:06:00Z",
+      "orbit_type_cn": "MEGA 火星-地球引力借力 → 2030-04 木星 198.7 天捕获轨 (JOI)",
+      "tof_days": 2203.45,
+      "total_dv_ms": 1407.3,
+      "phase_count": 17,
       "converged": true
     }
   ]

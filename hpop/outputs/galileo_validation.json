@@ -1,0 +1,15 @@
+{
+  "mission_id": "GALILEO",
+  "source": "NASA/JPL Horizons (-77, Galileo Reconstructed Flight Ephemeris)",
+  "scid": "-77",
+  "helio_cruise_comparison": {
+    "n_points": 449,
+    "span_days": 2240.0,
+    "pos_rmse_km": 377400.35,
+    "pos_median_km": 247430.78,
+    "pos_max_km": 901578.06,
+    "pos_rmse_au": 0.002523,
+    "pos_rel_median_pct": 0.051,
+    "vel_rmse_ms": 308.79
+  }
+}

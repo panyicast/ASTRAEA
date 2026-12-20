@@ -1,0 +1,15 @@
+{
+  "mission_id": "JUICE",
+  "source": "ESA/JPL Horizons (-28, JUICE Flight & Predicted Ephemeris 2023-2031)",
+  "scid": "-28",
+  "helio_cruise_comparison": {
+    "n_points": 604,
+    "span_days": 3015.0,
+    "pos_rmse_km": 56490.84,
+    "pos_median_km": 25785.38,
+    "pos_max_km": 150932.93,
+    "pos_rmse_au": 0.000378,
+    "pos_rel_median_pct": 0.0116,
+    "vel_rmse_ms": 8.93
+  }
+}

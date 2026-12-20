@@ -1,0 +1,15 @@
+{
+  "mission_id": "CASSINI",
+  "source": "NASA/JPL Horizons (-82, Cassini-Huygens Reconstructed Flight Ephemeris)",
+  "scid": "-82",
+  "helio_cruise_comparison": {
+    "n_points": 491,
+    "span_days": 2450.0,
+    "pos_rmse_km": 44392.16,
+    "pos_median_km": 37168.36,
+    "pos_max_km": 102268.87,
+    "pos_rmse_au": 0.000297,
+    "pos_rel_median_pct": 0.005,
+    "vel_rmse_ms": 89.08
+  }
+}

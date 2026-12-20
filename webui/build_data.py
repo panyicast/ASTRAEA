@@ -497,6 +497,65 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("jupiter_approach_cruise", "木星捕获进近段", "Jupiter Approach Cruise", "#a78bfa"),
     ("joi_burn", "木星入轨制动 (JOI, 37 min)", "Jupiter Orbit Insertion (JOI)", "#ef4444"),
     ("jupiter_polar_orbit", "木星 53.5 天极轨科学驻留", "Jupiter 53.5-Day Polar Science Orbit", "#10b981"),
+    # Cassini-Huygens (VVEJGA + Saturn Orbit Insertion) Phases
+    ("cruise_to_venus1", "地-金巡航段 (V1GA 前)", "Earth–Venus 1 Cruise", "#38bdf8"),
+    ("tcm_pre_v1", "金星 1 号瞄准修正 (TCM-1)", "Venus-1 Targeting (TCM-1)", "#f59e0b"),
+    ("tcm_v1_trim", "金星 1 号 B 平面微调 (TCM-2)", "Pre-Venus-1 B-Plane Trim", "#f59e0b"),
+    ("venus1_flyby", "金星 1 号引力借力 (284 km)", "Venus-1 Gravity Assist (284 km)", "#fde047"),
+    ("v1_to_dsm_cruise", "金星 1 号→远日点巡航", "Venus-1 to Aphelion Cruise", "#60a5fa"),
+    ("dsm_burn", "远日点深空机动 (DSM, 89 min)", "Aphelion Deep Space Maneuver (DSM)", "#ef4444"),
+    ("dsm_to_venus2", "DSM→金星 2 号巡航", "DSM to Venus-2 Cruise", "#818cf8"),
+    ("tcm_pre_v2", "金星 2 号 B 平面微调 (TCM-7)", "Pre-Venus-2 B-Plane Trim (TCM-7)", "#f59e0b"),
+    ("venus2_flyby", "金星 2 号引力借力 (600 km)", "Venus-2 Gravity Assist (600 km)", "#fde047"),
+    ("venus2_to_earth", "金星 2 号→地球借力巡航", "Venus-2 to Earth Cruise", "#38bdf8"),
+    ("tcm_pre_ega", "地球偏置消除修正 (TCM-9)", "Earth Bias-Removal (TCM-9)", "#f59e0b"),
+    ("tcm_ega_trim", "近地借力 B 平面微调 (TCM-11)", "Pre-EGA B-Plane Trim (TCM-11)", "#f59e0b"),
+    ("earth_flyby", "地球引力借力飞越 (1,157 km)", "Earth Gravity Assist (1,157 km)", "#fb7185"),
+    ("earth_to_jupiter", "地球→木星外太阳系巡航", "Earth to Jupiter Cruise", "#60a5fa"),
+    ("tcm_post_ega", "借力后木星瞄准修正 (TCM-13)", "Post-EGA Jupiter TCM (TCM-13)", "#f59e0b"),
+    ("jupiter_flyby", "木星引力借力飞越 (137 R_J)", "Jupiter Gravity Assist (137 R_J)", "#f97316"),
+    ("jupiter_to_saturn", "木星→土星深空巡航", "Jupiter to Saturn Cruise", "#a78bfa"),
+    ("tcm_post_jga", "借力后土星瞄准修正 (TCM-17)", "Post-JGA Saturn TCM (TCM-17)", "#f59e0b"),
+    ("saturn_approach", "土星系统捕获进近段", "Saturn System Approach", "#c084fc"),
+    ("soi_burn", "土星入轨制动 (SOI, 96 min)", "Saturn Orbit Insertion (SOI)", "#ef4444"),
+    ("saturn_capture_orbit_1", "环土星初始捕获轨 (Rev 0, 117 天)", "Saturn Capture Orbit Rev 0 (117 d)", "#10b981"),
+    ("saturn_capture_orbit_2", "环土星捕获轨 (Rev 1, 惠更斯期)", "Saturn Capture Orbit Rev 1", "#34d399"),
+    # Galileo (VEEGA + JOI + PRM), ESA JUICE (LEGA + V + E2 + E3 + JOI), Europa Clipper (MEGA + JOI) Phases
+    ("cruise_to_venus", "地-金巡航段 (VGA 前)", "Earth–Venus Cruise", "#38bdf8"),
+    ("tcm_pre_vga", "金星借力瞄准修正 (TCM-VGA)", "Venus GA Targeting TCM", "#f59e0b"),
+    ("tcm_vga_trim", "金星借力 B 平面微调", "Pre-Venus B-Plane Trim", "#f59e0b"),
+    ("venus_flyby", "金星引力借力飞越 (VGA)", "Venus Gravity Assist (VGA)", "#fde047"),
+    ("venus_to_earth1", "金星→地球 1 号借力巡航", "Venus to Earth-1 Cruise", "#60a5fa"),
+    ("tcm_pre_ega1", "地球 1 号借力瞄准修正 (TCM-4)", "Earth-1 GA Targeting (TCM-4)", "#f59e0b"),
+    ("tcm_ega1_trim", "地球 1 号 B 平面微调 (TCM-8)", "Pre-EGA-1 B-Plane Trim", "#f59e0b"),
+    ("earth_flyby_1", "地球 1 号引力借力 (971 km)", "Earth-1 Gravity Assist", "#fb7185"),
+    ("earth1_to_earth2_loop", "地-地 2 年共振回路 (含 951 Gaspra 飞越)", "2-Yr Earth–Earth Resonant Loop", "#818cf8"),
+    ("tcm_pre_ega2", "地球 2 号借力瞄准修正", "Earth-2 GA Targeting TCM", "#f59e0b"),
+    ("tcm_ega2_trim", "地球 2 号 B 平面微调", "Pre-EGA-2 B-Plane Trim", "#f59e0b"),
+    ("earth_flyby_2", "地球 2 号引力借力 (EGA-2)", "Earth-2 Gravity Assist", "#fb7185"),
+    ("earth2_to_jupiter", "地球 2 号→木星深空巡航", "Earth-2 to Jupiter Cruise", "#60a5fa"),
+    ("tcm_post_ega2", "EGA-2 后木星瞄准修正 (TCM-19)", "Post-EGA-2 Jupiter TCM", "#f59e0b"),
+    ("jupiter_approach", "木星系统捕获进近段", "Jupiter System Approach", "#c084fc"),
+    ("odm_burn", "大气探头分离后偏转机动 (ODM)", "Orbiter Deflection Maneuver (ODM)", "#f97316"),
+    ("jupiter_capture_orbit_1", "环木星初始捕获大椭圆轨", "Initial Jupiter Capture Orbit", "#10b981"),
+    ("prm_burn", "远木点抬升近木点机动 (PRM, 10.7 R_J)", "Perijove Raise Maneuver (PRM)", "#ef4444"),
+    ("cruise_to_lega", "月-地双重借力前巡航段", "Pre-LEGA Cruise", "#38bdf8"),
+    ("dsm_pre_lega", "大型巡航深空机动 (DSM-1, 207 m/s)", "Big Cruise Maneuver (DSM-1)", "#ef4444"),
+    ("tcm_lega_trim", "月-地双重借力 B 平面微调", "Pre-LEGA B-Plane Trim", "#f59e0b"),
+    ("lega_moon_earth_flyby", "人类首次月-地双重引力借力 (LEGA)", "Lunar-Earth Gravity Assist (LEGA)", "#fb7185"),
+    ("lega_to_venus", "LEGA→金星巡航段", "LEGA to Venus Cruise", "#60a5fa"),
+    ("venus_to_earth2", "金星→地球 2 号借力巡航", "Venus to Earth-2 Cruise", "#818cf8"),
+    ("earth2_to_earth3", "地球 2 号→地球 3 号共振巡航", "Earth-2 to Earth-3 Cruise", "#60a5fa"),
+    ("tcm_pre_ega3", "地球 3 号借力瞄准修正", "Earth-3 GA Targeting TCM", "#f59e0b"),
+    ("tcm_ega3_trim", "地球 3 号 B 平面微调", "Pre-EGA-3 B-Plane Trim", "#f59e0b"),
+    ("earth_flyby_3", "地球 3 号引力借力 (EGA-3)", "Earth-3 Gravity Assist", "#fb7185"),
+    ("earth3_to_jupiter", "地球 3 号→木星深空巡航", "Earth-3 to Jupiter Cruise", "#a78bfa"),
+    ("tcm_post_ega3", "EGA-3 后木星瞄准修正", "Post-EGA-3 Jupiter TCM", "#f59e0b"),
+    ("cruise_to_mars", "地-火巡航段 (MGA 前)", "Earth–Mars Cruise", "#38bdf8"),
+    ("tcm_pre_mga", "火星借力瞄准修正 (TCM-1)", "Mars GA Targeting (TCM-1)", "#f59e0b"),
+    ("tcm_mga_trim", "火星借力 B 平面微调 (TCM-2)", "Pre-Mars B-Plane Trim", "#f59e0b"),
+    ("mars_flyby", "火星引力借力飞越 (MGA)", "Mars Gravity Assist (MGA)", "#f97316"),
+    ("mars_to_earth", "火星→地球借力深空巡航", "Mars to Earth Cruise", "#60a5fa"),
     # Chandrayaan-1 (ISRO Multi-Apogee Raising + Polar LLO) Phases
     ("gto_initial", "初始地球同步转移轨 (GTO)", "Initial GTO (254×22,934 km)", "#38bdf8"),
     ("ebn1_burn", "近地点变轨 1 (EBN-1)", "Earth-Bound Burn 1 (EBN-1)", "#f97316"),
@@ -2806,6 +2865,159 @@ VOYAGER_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "NASA/JPL Juno Launch Press Kit (2011)", "url": "https://www.jpl.nasa.gov/news/press_kits/juno/pdf/juno-lores.pdf"},
         ],
     },
+    "CASSINI": {
+        "name_cn": "卡西尼-惠更斯号",
+        "name_en": "Cassini-Huygens",
+        "country": "美国 / 欧洲 / 意大利",
+        "agency": "NASA / ESA / ASI",
+        "agency_full": "NASA / JPL / ESA / ASI",
+        "cospar_id": "1997-061A",
+        "year": 1997,
+        "launch_vehicle": "Titan IVB / Centaur (TC-21)",
+        "launch_site": "美国卡纳维拉尔角 LC-40",
+        "orbit_type_cn": "VVEJGA 四次行星借力 (金-金-地-木) + 远日点 DSM → 土星 117 天捕获轨 (SOI)",
+        "orbit_type_en": "VVEJGA 4-Planet Gravity Assist + Aphelion DSM → Saturn 117-Day Capture Orbit (SOI)",
+        "description_cn": (
+            "人类首颗环绕土星运行的旗舰级深空探测器，由 NASA、ESA 与 ASI 联合研制。1997 年 10 月 15 日搭乘"
+            "大力神 IVB/半人马座发射后，采用经典 VVEJGA 轨道先后飞越金星（1998-04，284 km）、执行远日点深空机动"
+            "（1998-12，452 m/s，89 min）、二次飞越金星（1999-06，600 km）、飞越地球（1999-08，1,157 km）与"
+            "飞越木星（2000-12，137 R_J），于 2004 年 7 月 1 日执行 95.5 分钟 R-4D-11 主发动机土星入轨制动"
+            "（SOI，615.0 m/s）精准进入 117.0 天环土星初始捕获轨道。HPOP 全阶段模型在 6.7 年（2,450 天）"
+            "日心巡航段与 JPL Horizons (-82) 491 点实飞星历比对中位相对误差仅 0.0050%（0.00030 AU）。"
+        ),
+        "primary_cn": "卡西尼号土星轨道器 + 惠更斯号着陆器 (Cassini-Huygens)",
+        "primary_en": "Cassini Orbiter & Huygens Probe",
+        "spacecraft": {
+            "initial_mass_kg": 5655.0,
+            "dry_mass_kg": 2523.0,
+            "area_m2": 18.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "Marquardt R-4D-11 445 N 双组元主发动机 (Isp 317 s, AIAA 1996-2864) + 16×RCS",
+            "main_thrust_n": 445.0,
+            "isp_s": 317.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Cassini (-82) Reconstructed Flight Ephemeris", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Goodson, T. D. et al. (1998), Cassini Maneuver Experience: Launch and Early Cruise, AIAA 1998-4224", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.1998-4224"},
+            {"title": "Leeds, M. W. et al. (1996), Development of the Cassini Spacecraft Propulsion Subsystem, AIAA 1996-2864", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.1996-2864"},
+            {"title": "JPL DESCANSO Book 17: Cassini Navigation Performance Assessment (Rev A, 2016)", "url": "https://descanso.jpl.nasa.gov/DPSummary/DESCANSO17_Cassini_RevA.pdf"},
+        ],
+    },
+    "GALILEO": {
+        "name_cn": "伽利略号木星探测器",
+        "name_en": "Galileo",
+        "country": "美国 / 德国",
+        "agency": "NASA / JPL / DLR",
+        "agency_full": "NASA / JPL / DLR (MBB RPM)",
+        "cospar_id": "1989-084B",
+        "year": 1989,
+        "launch_vehicle": "Space Shuttle Atlantis (STS-34) / IUS-19",
+        "launch_site": "美国肯尼迪航天中心 LC-39B",
+        "orbit_type_cn": "VEEGA 三次借力 (金-地-地) + 951 Gaspra 飞越 → 木星 200 天捕获轨 (JOI) + PRM 抬升近木点至 10.7 R_J",
+        "orbit_type_en": "VEEGA (Venus-Earth-Earth) + 951 Gaspra → Jupiter 200-Day Capture (JOI) + PRM (10.7 R_J)",
+        "description_cn": (
+            "人类首颗环绕木星运行的轨道器并携带首个木星大气探测头。1989 年 10 月 18 日搭乘亚特兰蒂斯号航天飞机（STS-34）"
+            "配 IUS-19 上面级发射后，采用经典 VEEGA 轨道先后飞越金星（1990-02-10，高度 16,134 km）、首次飞越地球（1990-12-08，"
+            "高度 971 km）、飞越小行星 951 Gaspra（1991-10-30）并超低空二次飞越地球（1992-12-08，高度 303.6 km）。1995 年 7 月"
+            "释放 339 kg 大气探头后，于 1995-12-07 执行 53.5 分钟 MBB 400 N 主发动机 JOI 制动（732.95 m/s）进入 200 天环木星捕获轨，"
+            "并在 1996-03-14 远木点执行 PRM（311.54 m/s）将近木点抬升至 10.70 R_J 避开强辐射带。6.13 年巡航段与 JPL Horizons (-77) "
+            "449 点实飞星历中位相对误差 0.0510%（0.00252 AU）。"
+        ),
+        "primary_cn": "伽利略号木星轨道器 + 大气探头 (Galileo Orbiter & Probe)",
+        "primary_en": "Galileo Jupiter Orbiter & Atmospheric Probe",
+        "spacecraft": {
+            "initial_mass_kg": 2562.0,
+            "dry_mass_kg": 1298.0,
+            "area_m2": 14.0,
+            "cr": 1.3,
+            "cd": 2.2,
+            "engine_name": "MBB 400 N 双组元逆推模块 (RPM, Isp 308 s 工程估算) + 12×10 N RCS",
+            "main_thrust_n": 400.0,
+            "isp_s": 308.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Galileo (-77) Reconstructed Flight Ephemeris", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "JPL DESCANSO Monograph Series 13 Ch. 4: Galileo Telecommunications & Mission", "url": "https://descanso.jpl.nasa.gov/monograph/series13/DeepCommo_Chapter4--141029.pdf"},
+            {"title": "Barber, T. J. et al. (1997), Galileo Propulsion System In-Flight Characterization, AIAA 1997-2946", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.1997-2946"},
+            {"title": "NASA SP-4231: Galileo — Exploration of the Jovian System", "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4231.pdf"},
+        ],
+    },
+    "JUICE": {
+        "name_cn": "木星冰月探测器 (JUICE)",
+        "name_en": "ESA JUICE",
+        "country": "欧洲 (ESA)",
+        "agency": "ESA",
+        "agency_full": "European Space Agency (ESA / ESOC)",
+        "cospar_id": "2023-053A",
+        "year": 2023,
+        "launch_vehicle": "Ariane 5 ECA+ (VA-260)",
+        "launch_site": "法属圭亚那库鲁航天中心 ELA-3",
+        "orbit_type_cn": "人类首次月-地双重借力 (LEGA) + 金星/二次地球借力 → 木星 180 天捕获轨 (JOI)",
+        "orbit_type_en": "First-Ever Lunar-Earth Gravity Assist (LEGA) + V + E2 + E3 → Jupiter 180-Day Capture (JOI)",
+        "description_cn": (
+            "欧空局旗舰级木星冰卫星探测任务（Jupiter Icy Moons Explorer），旨在深度探测木卫三、木卫四与木卫二的冰下海洋。"
+            "2023 年 4 月 14 日搭乘阿丽亚娜 5 型（VA-260）发射后，于 2023-11 执行大型巡航机动（DSM-1，207.4 m/s），随后在 2024 年 8 月"
+            "完成航天史上首次月-地双重引力借力（LEGA：先 1,033 km 飞越月球、24 小时后再 6,639 km 飞越地球），并经 2025-08 金星、"
+            "2026-09 地球 2 号与 2029-01 地球 3 号连续借力，于 2031-07-21 执行 425 N 主发动机 JOI 制动进入 180 天环木星捕获轨。"
+            "8.3 年（3,015 天）巡航段与 JPL Horizons (-28) 604 点星历中位相对误差仅 0.0116%（0.000378 AU，速度 RMSE 8.93 m/s）。"
+        ),
+        "primary_cn": "ESA 木星冰月探测器 (JUICE)",
+        "primary_en": "ESA Jupiter Icy Moons Explorer (JUICE)",
+        "spacecraft": {
+            "initial_mass_kg": 6070.0,
+            "dry_mass_kg": 2420.0,
+            "area_m2": 85.0,
+            "cr": 1.35,
+            "cd": 2.2,
+            "engine_name": "425 N 双组元主发动机 (MMH/MON, Isp 318 s 工程估算) + 8×22 N 推力器",
+            "main_thrust_n": 425.0,
+            "isp_s": 318.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: ESA JUICE (-28) Trajectory Ephemeris", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "ESA Juice Spacecraft Specifications", "url": "https://www.esa.int/articles/about-us/directorates/science/juice/juice-spacecraft-specs"},
+            {"title": "Dietz, S. et al. (2026), JUICE Lunar-Earth Gravity Assist Operations, ANGEO 44:1131", "url": "https://angeo.copernicus.org/articles/44/1131/2026/"},
+            {"title": "Grasset, O. et al. (2013), JUpiter ICy moons Explorer (JUICE), Planetary & Space Science", "url": "https://ora.ox.ac.uk/objects/uuid:056e996b-8c7e-400f-a9d5-c069e3793bdd"},
+        ],
+    },
+    "EUROPA_CLIPPER": {
+        "name_cn": "欧罗巴快船",
+        "name_en": "Europa Clipper",
+        "country": "美国",
+        "agency": "NASA / JPL",
+        "agency_full": "NASA / JPL / JHUAPL",
+        "cospar_id": "2024-182A",
+        "year": 2024,
+        "launch_vehicle": "SpaceX Falcon Heavy (FH-11)",
+        "launch_site": "美国肯尼迪航天中心 LC-39A",
+        "orbit_type_cn": "MEGA 火星-地球引力借力 → 2030-04 木星 198.7 天捕获轨 (JOI)",
+        "orbit_type_en": "MEGA (Mars-Earth Gravity Assist) → April 2030 Jupiter 198.7-Day Capture Orbit (JOI)",
+        "description_cn": (
+            "NASA 迄今研制的最大行星探测旗舰航天器（太阳翼面积达 102 m²），专为近距飞越木卫二评估宜居性而设计。"
+            "2024 年 10 月 14 日搭乘猎鹰重型火箭直入 C3 = 40.66 km²/s² 双曲线转移轨道，2025-03-01 近距飞越火星（MGA，r_min = 4,495 km），"
+            "2026-12-03 重返近地执行地球引力借力（EGA，高度 3,251 km），并于 2030-04-11 抵达木星执行 8×27.5 N 并联主推力器 JOI 制动"
+            "精准进入 198.7 天环木星捕获轨。5.5 年（2,005 天）MEGA 巡航段与 JPL Horizons (-159) 402 点星历中位相对误差仅 0.0264%（0.00164 AU）。"
+        ),
+        "primary_cn": "NASA 欧罗巴快船木星探测器 (Europa Clipper)",
+        "primary_en": "NASA Europa Clipper Spacecraft",
+        "spacecraft": {
+            "initial_mass_kg": 5991.0,
+            "dry_mass_kg": 3241.0,
+            "area_m2": 102.0,
+            "cr": 1.35,
+            "cd": 2.2,
+            "engine_name": "24×27.5 N 双组元推力器阵列 (8 台并联 JOI 220 N, Isp 305 s 工程估算)",
+            "main_thrust_n": 220.0,
+            "isp_s": 305.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons System: Europa Clipper (-159) Trajectory Ephemeris", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "Pappalardo, R. T. et al. (2024), Science Overview of the Europa Clipper Mission, SSR", "url": "https://asu.elsevierpure.com/en/publications/science-overview-of-the-europa-clipper-mission/"},
+            {"title": "Cangahuala, L. A. et al. (2025), Europa Clipper Mission Design, Mission Plan, and Navigation, SSR 221:22", "url": "https://www.researchgate.net/publication/389008931_Europa_Clipper_Mission_Design_Mission_Plan_and_Navigation"},
+            {"title": "NASA/JPL Europa Clipper Press Kit: Spacecraft", "url": "https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/spacecraft/"},
+        ],
+    },
 }
 
 
@@ -2971,6 +3183,10 @@ def build_voyager_packages(
         ("voyager_summary.json", "voyager_validation.json"),
         ("new_horizons_summary.json", "new_horizons_validation.json"),
         ("juno_summary.json", "juno_validation.json"),
+        ("cassini_summary.json", "cassini_validation.json"),
+        ("galileo_summary.json", "galileo_validation.json"),
+        ("juice_summary.json", "juice_validation.json"),
+        ("europa_clipper_summary.json", "europa_clipper_validation.json"),
     ):
         sp = HPOP_ROOT / "outputs" / s_file
         if sp.exists():
@@ -2988,7 +3204,7 @@ def build_voyager_packages(
                 val_map.update(vd)
     if not voy_map:
         return out_catalog
-    print("9) Building Pioneer 10/11, Voyager 1/2, New Horizons & Juno outer-planet mission packages ...")
+    print("9) Building all 10 outer-planet & interstellar mission packages (Pioneer 10/11, Voyager 1/2, Galileo, Cassini, New Horizons, Juno, JUICE, Europa Clipper) ...")
 
     c3_hist_map = {
         "PIONEER_10": "84.2 km²/s² (NASA/Ames)",
@@ -2997,6 +3213,10 @@ def build_voyager_packages(
         "VOYAGER_2": "102.6 km²/s² (NASA/JPL)",
         "NEW_HORIZONS": "157.75 km²/s² (Guo 2015 / APL)",
         "JUNO": "30.8–31.6 km²/s² (NASA/JPL)",
+        "CASSINI": "16.6 km²/s² (NASA/JPL Titan IVB)",
+        "GALILEO": "15.4 km²/s² (STS-34 / IUS-19, NASA/JPL)",
+        "JUICE": "6.2 km²/s² (Ariane 5 VA-260, ESA)",
+        "EUROPA_CLIPPER": "40.7 km²/s² (Falcon Heavy, NASA/JPL)",
     }
     fb_refs = {
         "PIONEER_10": {
@@ -3024,6 +3244,32 @@ def build_voyager_packages(
             "earth_ega": ("地球引力借力飞越 (2013-10-09)", "559 km 高度 (6,937 km, JPL)"),
             "jupiter_joi": ("木星近木点入轨 (2016-07-05)", "~75,600 km (1.06 R_J, 53.5 天 90° 极轨)"),
         },
+        "CASSINI": {
+            "venus_1": ("金星 1 号借力飞越 (1998-04-26)", "284 km 高度 (6,336 km, 11.78 km/s)"),
+            "venus_2": ("金星 2 号借力飞越 (1999-06-24)", "600 km 高度 (6,652 km, 13.63 km/s)"),
+            "earth_ega": ("地球引力借力飞越 (1999-08-18)", "1,171 km 高度 (7,549 km, 19.0 km/s)"),
+            "jupiter_jga": ("木星引力借力飞越 (2000-12-30)", "9,720,000 km (137 R_J, 11.6 km/s)"),
+            "saturn_soi": ("土星入轨近土点 (2004-07-01)", "~80,000 km (1.33 R_S, 96 min SOI)"),
+        },
+        "GALILEO": {
+            "venus_vga": ("金星引力借力飞越 (1990-02-10)", "16,123 km 高度 (22,175 km, 3.66 R_V)"),
+            "earth_ega1": ("地球 1 号引力借力 (1990-12-08)", "960 km 高度 (7,338 km, 13.7 km/s)"),
+            "earth_ega2": ("地球 2 号引力借力 (1992-12-08)", "303 km 高度 (6,681 km, 14.1 km/s)"),
+            "jupiter_joi": ("木星入轨近木点 (1995-12-07)", "4.0 R_J (~286,000 km, 49 min JOI)"),
+        },
+        "JUICE": {
+            "lega_moon": ("LEGA 月球借力飞越 (2024-08-19)", "752 km 高度 (2,490 km, ESA)"),
+            "lega_earth": ("LEGA 地球借力飞越 (2024-08-20)", "6,839 km 高度 (13,217 km, ESA)"),
+            "venus_vga": ("金星引力借力飞越 (2025-08-31)", "~5,100 km 高度 (~11,150 km, ESA)"),
+            "earth_ega2": ("地球 2 号引力借力 (2026-09-28)", "~8,650 km 高度 (~15,028 km, ESA)"),
+            "earth_ega3": ("地球 3 号引力借力 (2029-01-17)", "~4,670 km 高度 (~11,048 km, ESA)"),
+            "jupiter_joi": ("木星入轨近木点 (2031-07-21)", "~12.8 R_J (~918,000 km, 180d 捕获轨)"),
+        },
+        "EUROPA_CLIPPER": {
+            "mars_mga": ("火星引力借力飞越 (2025-03-01)", "~884–1,100 km 高度 (~4,280–4,500 km, JPL)"),
+            "earth_ega": ("地球引力借力飞越 (2026-12-03)", "3,228 km 高度 (9,606 km, NASA/JPL)"),
+            "jupiter_joi": ("木星入轨近木点 (2030-04-11)", "~11.8 R_J (~843,000 km, 198.7d 捕获轨)"),
+        },
     }
     tour_prefix_map = {
         "PIONEER_10": "木星借力逃逸",
@@ -3032,9 +3278,13 @@ def build_voyager_packages(
         "VOYAGER_2": "木/土/天/海大巡游",
         "NEW_HORIZONS": "木星→冥王星→Arrokoth",
         "JUNO": "ΔV-EGA 地球借力 → 木星 53.5d 极轨",
+        "CASSINI": "VVEJGA 四次借力 → 土星 117d 捕获轨",
+        "GALILEO": "VEEGA 三次借力 → 木星 200d 捕获轨 + PRM",
+        "JUICE": "LEGA 双借力 + 金/地借力 → 木星 180d 捕获轨",
+        "EUROPA_CLIPPER": "MEGA 火/地借力 → 木星 198.7d 捕获轨",
     }
 
-    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2", "NEW_HORIZONS", "JUNO"):
+    for mid in ("PIONEER_10", "PIONEER_11", "VOYAGER_1", "VOYAGER_2", "NEW_HORIZONS", "JUNO", "CASSINI", "GALILEO", "JUICE", "EUROPA_CLIPPER"):
         if only_ids and mid not in only_ids:
             continue
         item = voy_map.get(mid)
@@ -3102,9 +3352,17 @@ def build_voyager_packages(
             })
         hc = val.get("helio_cruise_comparison", {})
         if hc:
+            scid_lbl = val.get("scid", "-61")
+            cruise_lbl_map = {
+                "CASSINI": "6.7 年 VVEJGA 巡航",
+                "GALILEO": "6.1 年 VEEGA 巡航",
+                "JUICE": "8.3 年 LEGA-V-E-E 巡航",
+                "EUROPA_CLIPPER": "5.5 年 MEGA 巡航",
+            }
+            cruise_lbl = cruise_lbl_map.get(mid, "5 年 ΔV-EGA 巡航")
             benchmarks.append({
-                "metric": f"JPL Horizons (-61) 5 年 ΔV-EGA 巡航实飞比对 ({hc['n_points']} 点)",
-                "historical": val.get("source", "NASA/JPL Horizons (-61)"),
+                "metric": f"JPL Horizons ({scid_lbl}) {cruise_lbl}实飞比对 ({hc['n_points']} 点)",
+                "historical": val.get("source", f"NASA/JPL Horizons ({scid_lbl})"),
                 "reconstructed": f"中位相对误差 {hc['pos_rel_median_pct']:.4f}%, 位置 RMSE {hc['pos_rmse_km']:,.1f} km ({hc['pos_rmse_au']:.6f} AU), 速度 RMSE {hc['vel_rmse_ms']:.2f} m/s",
             })
         if mid == "JUNO":
@@ -3118,11 +3376,58 @@ def build_voyager_packages(
                 "historical": "53.5 天极轨 (~90°), ~35 min 点火 (JPL)",
                 "reconstructed": f"T = {item['joi_period_days']:.2f} 天, i = {item['joi_inclination_deg']:.2f}° (JOI {item['joi_dv_ms']:.2f} m/s)",
             })
+        elif mid == "CASSINI":
+            benchmarks.append({
+                "metric": "远日点深空机动 (DSM, 1998-12-03)",
+                "historical": "452 m/s, ~88 min 点火 (AIAA 1998-4224)",
+                "reconstructed": f"{item['dsm_dv_ms']:.2f} m/s (R-4D-11 445 N 有限推力)",
+            })
+            benchmarks.append({
+                "metric": "土星入轨制动与初始捕获轨 (SOI)",
+                "historical": "626 m/s, 96 min 点火 → 117 天捕获轨 (ESA Bulletin 120)",
+                "reconstructed": f"SOI {item['soi_dv_ms']:.2f} m/s → T = {item['soi_period_days']:.2f} 天, i = {item['soi_inclination_deg']:.2f}°",
+            })
+        elif mid == "GALILEO":
+            benchmarks.append({
+                "metric": "木星入轨制动 (JOI, 1995-12-07)",
+                "historical": "645 m/s, 49 min 点火 → 198 天捕获轨 (AIAA 1997-2946; 含木卫一借力)",
+                "reconstructed": f"JOI {item['joi_dv_ms']:.2f} m/s (MBB 400 N 有限推力) → T = {item['joi_period_days']:.2f} 天",
+            })
+            benchmarks.append({
+                "metric": "远木点抬升近木点机动 (PRM, 1996-03-14)",
+                "historical": "375 m/s → 抬升近木点至 ~10.7 R_J (NASA SP-4231)",
+                "reconstructed": f"PRM {item['prm_dv_ms']:.2f} m/s → rp = {item['prm_perijove_rj']:.2f} R_J (剩余质量 {item['final_mass_kg']:.1f} kg)",
+            })
+        elif mid == "JUICE":
+            benchmarks.append({
+                "metric": "大型巡航深空机动 (DSM-1, 2023-11-17)",
+                "historical": "~200 m/s, 43 min 点火 (ESA)",
+                "reconstructed": f"{item['dsm_dv_ms']:.2f} m/s (425 N 主发动机有限推力)",
+            })
+            benchmarks.append({
+                "metric": "木星入轨制动与捕获轨 (JOI, 2031-07-21)",
+                "historical": "~180 天捕获轨 (含木卫三进近借力制动, ESA)",
+                "reconstructed": f"JOI {item['joi_dv_ms']:.2f} m/s (无木卫三模型全推进捕获) → T = {item['joi_period_days']:.2f} 天",
+            })
+        elif mid == "EUROPA_CLIPPER":
+            benchmarks.append({
+                "metric": "木星入轨制动与捕获轨 (JOI, 2030-04-11)",
+                "historical": "198.7 天捕获轨 (含木卫三进近制动 ~900 m/s, SSR 221:22)",
+                "reconstructed": f"JOI {item['joi_dv_ms']:.2f} m/s (8×27.5 N 220 N 有限推力) → T = {item['joi_period_days']:.2f} 天",
+            })
 
         final_dist_au = float(item.get("final_dist_au", 5.203))
         final_speed_kms = float(item.get("final_speed_kms", 13.06))
         if mid == "JUNO":
             tour_label = f"ΔV-EGA (556 km) → 木星 {item['joi_period_days']:.1f}d 极轨 ({item['joi_inclination_deg']:.1f}°)"
+        elif mid == "CASSINI":
+            tour_label = f"VVEJGA (金-金-地-木) → 土星 {item['soi_period_days']:.1f}d 捕获轨"
+        elif mid == "GALILEO":
+            tour_label = f"VEEGA (金-地-地) → 木星 {item['joi_period_days']:.0f}d 捕获轨 + PRM ({item['prm_perijove_rj']:.1f} R_J)"
+        elif mid == "JUICE":
+            tour_label = f"LEGA (月-地双借力) + V/E2/E3 → 木星 {item['joi_period_days']:.0f}d 捕获轨"
+        elif mid == "EUROPA_CLIPPER":
+            tour_label = f"MEGA (火-地借力) → 木星 {item['joi_period_days']:.1f}d 捕获轨"
         else:
             tour_label = f"{tour_prefix_map[mid]} · 2026 末 {final_dist_au:.1f} AU ({final_speed_kms:.2f} km/s)"
 

@@ -192,6 +192,10 @@ class DE440Ephemeris:
         vel = ((3.0 * c0 * s + 2.0 * c1) * s + c2) / SECONDS_PER_DAY
         return pos, vel
 
+    def venus_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Venus barycenter (2) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(2, jd_tdb)
+
     def mars_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         """Return Mars barycenter (4) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
         return self._helio_cache_state(3, jd_tdb)
