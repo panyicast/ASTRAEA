@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createSpacecraftAssembly } from "./spacecraft.js?v=5";
-import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=11";
+import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=12";
 import {
   astroMat3ToThreeElements,
   computeFrameRotation,

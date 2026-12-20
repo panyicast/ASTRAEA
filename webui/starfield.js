@@ -252,14 +252,21 @@ export function createCelestialSkyDome(starTex) {
         return v;
       }
 
-      void main() {
-        // Match repeat(-1, 1), offset(1, 0) for NASA SVS J2000 alignment
-        vec2 uv = vec2(1.0 - vUv.x, vUv.y);
-        // Decode linear sample back to perceptual sRGB so faint Milky Way clouds survive
-        vec3 rawLin = max(texture2D(uMap, uv).rgb, vec3(0.0));
-        vec3 rawSrgb = pow(rawLin, vec3(1.0 / 2.2));
-        vec3 texMilky = pow(max(rawSrgb - vec3(0.025), vec3(0.0)), vec3(1.18)) * 0.92;
+      // Smoothly sample low-frequency Milky Way glow from uMap (strips blocky baked stars)
+      vec3 sampleSmoothMilky(vec2 uv) {
+        vec2 du = vec2(0.0042, 0.0);
+        vec2 dv = vec2(0.0, 0.0084);
+        vec3 s = texture2D(uMap, uv, 4.0).rgb * 0.32;
+        s += texture2D(uMap, uv + du, 4.0).rgb * 0.17;
+        s += texture2D(uMap, uv - du, 4.0).rgb * 0.17;
+        s += texture2D(uMap, uv + dv, 4.0).rgb * 0.17;
+        s += texture2D(uMap, uv - dv, 4.0).rgb * 0.17;
+        vec3 srgb = pow(max(s, vec3(0.0)), vec3(1.0 / 2.2));
+        // Clamp residual bright star blobs so only diffuse galactic nebula passes through
+        return min(srgb, vec3(0.38));
+      }
 
+      void main() {
         // Exact IAU J2000 Equatorial -> Galactic frame (Three.js dir: X=xEq, Y=zEq, Z=-yEq)
         vec3 d = normalize(vDir);
         vec3 eq = vec3(d.x, -d.z, d.y);
@@ -274,28 +281,39 @@ export function createCelestialSkyDome(starTex) {
         float gLonY = dot(eq, gY);
         float absB = abs(sinB);
 
+        // Match repeat(-1, 1), offset(1, 0) for NASA SVS J2000 alignment
+        vec2 uv = vec2(1.0 - vUv.x, vUv.y);
+        // Restrict blurred texture strictly to the Galactic plane so deep space stays 100% crisp
+        float galEnvelope = exp(-pow(absB / 0.30, 2.0));
+        vec3 smoothTex = sampleSmoothMilky(uv);
+        vec3 texMilky = pow(max(smoothTex - vec3(0.03), vec3(0.0)), vec3(1.22)) * 0.58 * galEnvelope;
+
         // Broad luminous galactic halo + tighter core band
-        float bandBroad = exp(-pow(absB / 0.25, 2.0));
-        float bandCore = exp(-pow(absB / 0.105, 2.0));
+        float bandBroad = exp(-pow(absB / 0.23, 2.0));
+        float bandCore = exp(-pow(absB / 0.095, 2.0));
         // Galactic center bulge (brightest near Sagittarius, l ~ 0)
-        float bulge = 0.58 + 0.42 * smoothstep(-0.65, 0.85, gLonX);
+        float bulge = 0.52 + 0.48 * smoothstep(-0.65, 0.88, gLonX);
 
-        // High-resolution procedural star-cloud wisps + dark Great Rift dust lane
+        // Infinite-resolution procedural star-cloud wisps + dark Great Rift dust lane
         vec3 gPos = vec3(gLonX, gLonY, sinB);
-        float clouds = fbm(gPos * 5.2);
-        float fineDust = fbm(gPos * 12.5 + vec3(4.2, -3.1, 2.7));
-        float riftMask = exp(-pow((sinB + (clouds - 0.5) * 0.085) / 0.042, 2.0));
-        float riftDark = 1.0 - riftMask * smoothstep(0.36, 0.72, fineDust) * 0.72;
+        float clouds = fbm(gPos * 5.0);
+        float fineClouds = fbm(gPos * 13.5 + vec3(4.2, -3.1, 2.7));
+        float microWisps = vnoise(gPos * 32.0 + vec3(-7.3, 5.4, 2.1));
+        float riftMask = exp(-pow((sinB + (clouds - 0.5) * 0.082) / 0.038, 2.0));
+        float riftDark = 1.0 - riftMask * smoothstep(0.34, 0.70, fineClouds) * 0.78;
 
-        float mwIntensity = (bandBroad * (0.35 + 0.65 * clouds) * 0.17 + bandCore * (0.45 + 0.55 * fineDust) * 0.22) * bulge * riftDark;
+        float mwIntensity = (
+          bandBroad * (0.32 + 0.68 * clouds) * 0.22 +
+          bandCore * (0.38 + 0.44 * fineClouds + 0.18 * microWisps) * 0.30
+        ) * bulge * riftDark;
 
-        // Warm golden-ivory galactic core transitioning to cool sapphire-violet spiral arms
-        vec3 coreColor = vec3(0.86, 0.78, 0.68);
-        vec3 armColor = vec3(0.46, 0.62, 0.92);
-        vec3 procMilky = mix(armColor, coreColor, smoothstep(0.15, 0.85, gLonX) * bandCore) * mwIntensity;
+        // Warm golden-ivory galactic core transitioning to cool sapphire-silver spiral arms
+        vec3 coreColor = vec3(0.92, 0.82, 0.70);
+        vec3 armColor = vec3(0.50, 0.66, 0.94);
+        vec3 procMilky = mix(armColor, coreColor, smoothstep(0.10, 0.85, gLonX) * bandCore) * mwIntensity;
 
-        vec3 spaceFloor = vec3(0.008, 0.014, 0.029);
-        vec3 finalCol = spaceFloor + texMilky * vec3(0.88, 0.92, 1.06) + procMilky;
+        vec3 spaceFloor = vec3(0.007, 0.012, 0.025);
+        vec3 finalCol = spaceFloor + texMilky * vec3(0.86, 0.91, 1.05) + procMilky;
         gl_FragColor = vec4(finalCol, 1.0);
       }
     `,
@@ -311,8 +329,8 @@ export function createCelestialSkyDome(starTex) {
   skyMesh.frustumCulled = false;
   skyDomeGroup.add(skyMesh);
 
-  // 2. 9,000 pin-sharp procedural spectral stars weighted to real J2000 Galactic Plane
-  const fieldCount = 9000;
+  // 2. 15,000 pin-sharp procedural spectral stars weighted to real J2000 Galactic Plane
+  const fieldCount = 15000;
   const fieldPos = new Float32Array(fieldCount * 3);
   const fieldCol = new Float32Array(fieldCount * 3);
   const fieldSize = new Float32Array(fieldCount);
@@ -325,13 +343,13 @@ export function createCelestialSkyDome(starTex) {
   for (let i = 0; i < fieldCount; i++) {
     let raDeg;
     let decDeg;
-    const isGalactic = i < fieldCount * 0.58;
+    const isGalactic = i < fieldCount * 0.66;
     if (isGalactic) {
       // Box-Muller Gaussian around galactic plane b = 0
       const u1 = Math.max(1e-6, rand());
       const u2 = rand();
       const zNorm = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
-      const sigma = i < fieldCount * 0.36 ? 9.5 : 23.0;
+      const sigma = i < fieldCount * 0.42 ? 7.5 : 19.5;
       const bDeg = Math.max(-89.5, Math.min(89.5, zNorm * sigma));
       const lDeg = rand() * 360.0;
       [raDeg, decDeg] = galacticToRaDecDeg(lDeg, bDeg);
@@ -345,11 +363,11 @@ export function createCelestialSkyDome(starTex) {
     fieldPos[i * 3 + 1] = y;
     fieldPos[i * 3 + 2] = z;
 
-    // Power-law brightness: abundant razor-sharp faint stars, selective medium-bright gems
+    // Power-law brightness: abundant needle-sharp faint Milky Way dust-stars, selective medium-bright gems
     const p = rand();
-    const bright = Math.pow(p, 3.6);
-    fieldSize[i] = 1.45 + bright * 3.15;
-    fieldAlpha[i] = 0.28 + bright * 0.72;
+    const bright = Math.pow(p, 3.8);
+    fieldSize[i] = 1.15 + bright * 3.05;
+    fieldAlpha[i] = 0.24 + bright * 0.76;
     fieldPhase[i] = rand() * 6.28318;
 
     // Realistic spectral distribution (weighted toward A/F/G/K with occasional hot B & warm M)
@@ -392,7 +410,7 @@ export function createCelestialSkyDome(starTex) {
         float shimmer = 0.94 + 0.06 * sin(uTime * (0.7 + fract(aPhase) * 0.9) + aPhase);
         vAlpha = aAlpha * shimmer;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aSize * uPixelRatio, 1.2, 11.0);
+        gl_PointSize = clamp(aSize * uPixelRatio, 1.0, 10.5);
       }
     `,
     fragmentShader: `
@@ -402,12 +420,12 @@ export function createCelestialSkyDome(starTex) {
         vec2 uv = gl_PointCoord - 0.5;
         float r2 = dot(uv, uv) * 4.0;
         if (r2 > 1.0) discard;
-        // Crisp optical Airy core + soft halo
-        float core = exp(-r2 * 18.0);
-        float halo = exp(-r2 * 3.8) * 0.30;
+        // Razor-sharp optical Airy core + tight halo
+        float core = exp(-r2 * 22.0);
+        float halo = exp(-r2 * 4.6) * 0.24;
         float intensity = (core + halo) * vAlpha;
         // Hotter white center on bright stars
-        vec3 col = mix(vColor, vec3(1.0), core * 0.55);
+        vec3 col = mix(vColor, vec3(1.0), core * 0.60);
         gl_FragColor = vec4(col * intensity, intensity);
       }
     `,
