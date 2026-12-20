@@ -192,6 +192,10 @@ class DE440Ephemeris:
         vel = ((3.0 * c0 * s + 2.0 * c1) * s + c2) / SECONDS_PER_DAY
         return pos, vel
 
+    def mercury_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
+        """Return Mercury barycenter (1) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
+        return self._helio_cache_state(6, jd_tdb)
+
     def venus_heliocentric_state(self, jd_tdb: float) -> tuple[np.ndarray, np.ndarray]:
         """Return Venus barycenter (2) heliocentric (wrt Sun 10) position (km) and velocity (km/s)."""
         return self._helio_cache_state(2, jd_tdb)
@@ -316,6 +320,36 @@ class DE440Ephemeris:
             "venus": vals[2] - r_mars,
             "jupiter": vals[4] - r_mars,
             "saturn": vals[5] - r_mars,
+        }
+
+    def all_perturbing_positions_mercury_centered(self, jd_tdb: float) -> dict[str, np.ndarray]:
+        """Fast position-only Mercury-centered lookup for Sun, Earth, Moon, Venus, Mars, Jupiter, Saturn."""
+        idx, s = self._ensure_helio_cache(jd_tdb)
+        vals = ((self._h0[idx] * s + self._h1[idx]) * s + self._h2[idx]) * s + self._h3[idx]
+        r_merc = vals[6]
+        return {
+            "sun": -r_merc,
+            "earth": vals[0] - r_merc,
+            "moon": vals[1] - r_merc,
+            "venus": vals[2] - r_merc,
+            "mars": vals[3] - r_merc,
+            "jupiter": vals[4] - r_merc,
+            "saturn": vals[5] - r_merc,
+        }
+
+    def all_perturbing_positions_venus_centered(self, jd_tdb: float) -> dict[str, np.ndarray]:
+        """Fast position-only Venus-centered lookup for Sun, Earth, Moon, Mercury, Mars, Jupiter, Saturn."""
+        idx, s = self._ensure_helio_cache(jd_tdb)
+        vals = ((self._h0[idx] * s + self._h1[idx]) * s + self._h2[idx]) * s + self._h3[idx]
+        r_venus = vals[2]
+        return {
+            "sun": -r_venus,
+            "earth": vals[0] - r_venus,
+            "moon": vals[1] - r_venus,
+            "mercury": vals[6] - r_venus,
+            "mars": vals[3] - r_venus,
+            "jupiter": vals[4] - r_venus,
+            "saturn": vals[5] - r_venus,
         }
 
     def all_perturbing_bodies_geocentric(self, jd_tdb: float) -> dict[str, tuple[np.ndarray, np.ndarray | None]]:

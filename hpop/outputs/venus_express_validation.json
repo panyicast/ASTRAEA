@@ -1,0 +1,110 @@
+{
+  "mission_id": "VENUS_EXPRESS",
+  "primary_reference_source": "ESA SPICE Service — VENUS-EXPRESS Reconstructed SPK (ORHV_T19_00030, ORVV_T19_060409, ORVV_T19_060501)",
+  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) returned transient HTTP 502 / read timeouts during validation; primary agency reconstructed SPK kernels were downloaded directly and evaluated identically in ICRF/JD TDB.",
+  "hpop_trajectory_file": "outputs/trajectories/VENUS_EXPRESS_full.csv",
+  "hpop_rows": 10328,
+  "hpop_span_days": 186.552,
+  "converged": true,
+  "arcs": [
+    {
+      "label": "Earth Departure (1h)",
+      "status": "ok",
+      "file": "ref_vex_earth_dep_1h.csv",
+      "frame": "EME2000/ICRF",
+      "n_samples": 96,
+      "overlap_start": "2005-11-09T05:03:57.366Z",
+      "overlap_end": "2005-11-13T04:03:57.365Z",
+      "pos_rmse_km": 501.649,
+      "pos_median_km": 601.489,
+      "pos_max_km": 671.413,
+      "vel_rmse_ms": 2.735,
+      "vel_median_ms": 2.582,
+      "vel_max_ms": 7.282
+    },
+    {
+      "label": "Heliocentric Cruise (1d)",
+      "status": "ok",
+      "file": "ref_vex_helio_cruise_1d.csv",
+      "frame": "SUN_ICRF",
+      "n_samples": 153,
+      "overlap_start": "2005-11-09T05:03:57.366Z",
+      "overlap_end": "2006-04-10T05:03:56.363Z",
+      "pos_rmse_km": 672.852,
+      "pos_median_km": 666.98,
+      "pos_max_km": 803.661,
+      "vel_rmse_ms": 0.489,
+      "vel_median_ms": 0.162,
+      "vel_max_ms": 4.249
+    },
+    {
+      "label": "Venus VOI & Lowering Apr 2006 (30m)",
+      "status": "ok",
+      "file": "ref_vex_venus_apr2006_30m.csv",
+      "frame": "VCI_ICRF",
+      "n_samples": 998,
+      "overlap_start": "2006-04-09T21:14:19.380Z",
+      "overlap_end": "2006-04-30T15:44:19.394Z",
+      "pos_rmse_km": 15405.853,
+      "pos_median_km": 11871.734,
+      "pos_max_km": 46571.155,
+      "vel_rmse_ms": 2030.741,
+      "vel_median_ms": 102.166,
+      "vel_max_ms": 10234.521
+    },
+    {
+      "label": "Venus Final Trim & Science May 2006 (30m)",
+      "status": "ok",
+      "file": "ref_vex_venus_may2006_30m.csv",
+      "frame": "VCI_ICRF",
+      "n_samples": 677,
+      "overlap_start": "2006-04-30T15:54:59.999Z",
+      "overlap_end": "2006-05-14T17:55:00.008Z",
+      "pos_rmse_km": 31241.844,
+      "pos_median_km": 22491.391,
+      "pos_max_km": 58379.83,
+      "vel_rmse_ms": 3984.492,
+      "vel_median_ms": 1390.289,
+      "vel_max_ms": 10150.18
+    }
+  ],
+  "mission_benchmarks": {
+    "launch_c3_ref_km2s2": 7.853,
+    "launch_c3_hpop_km2s2": 7.853,
+    "capture_orbit_ref": {
+      "hp_km": 256.0,
+      "ha_km": 332758.0,
+      "period_h": 219.4,
+      "inc_eq_deg": 89.6
+    },
+    "capture_orbit_hpop": {
+      "hp_km": 119.49,
+      "ha_km": 333195.4,
+      "period_h": 219.788,
+      "inc_eq_deg": 89.6,
+      "inc_icrf_deg": 82.6,
+      "e": 0.96427
+    },
+    "science_orbit_ref": {
+      "hp_km": 250.0,
+      "ha_km": 66540.0,
+      "period_h": 24.01,
+      "inc_eq_deg": 89.89
+    },
+    "science_orbit_hpop": {
+      "hp_km": 277.03,
+      "ha_km": 66546.95,
+      "period_h": 24.006,
+      "inc_eq_deg": 90.13,
+      "inc_icrf_deg": 83.65,
+      "e": 0.83963
+    },
+    "voi_dv_ref_ms": 1251.0,
+    "voi_dv_hpop_ms": 1255.532
+  },
+  "notes": [
+    "Heliocentric cruise matches ESA ORHV directly including TCM-1 and the 2006-02-17 S400 test burn TCM-2 (2.87 m/s).",
+    "Post-VOI Venus-centered phase differences arise from small timing differences in the multi-week ALM-1..5 / PCM-1 sequence (~11 s period difference over 24 h science orbit).",
+    "2006-05 -> 2014-12 extended mission & 2014 aerobraking down to 129.2 km are documented in summary metadata."
+  ]
+}

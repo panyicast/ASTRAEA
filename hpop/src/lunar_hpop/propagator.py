@@ -925,6 +925,89 @@ def export_outer_planet_trajectory_csv(
                 )
 
 
+def export_inner_planet_trajectory_csv(
+    segments: list[tuple[PropagationSegment, str]],
+    fm: HPOPForceModel,
+    out_path: str | pathlib.Path,
+    target_body: str = "venus",
+    max_points_per_phase: int | None = 2500,
+) -> None:
+    """Export inner-planet (Mercury/Venus) trajectory CSV with EME2000, Heliocentric ICRF, and target-centered state."""
+    target = target_body.lower()
+    if target not in ("mercury", "venus"):
+        raise ValueError(f"Unsupported inner-planet target_body: {target_body}")
+    path = pathlib.Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = (
+        "epoch_utc,jd_tdb,phase,mass_kg,"
+        "x_eme2000_km,y_eme2000_km,z_eme2000_km,vx_eme2000_kms,vy_eme2000_kms,vz_eme2000_kms,"
+        "x_helio_km,y_helio_km,z_helio_km,vx_helio_kms,vy_helio_kms,vz_helio_kms,"
+        "x_target_km,y_target_km,z_target_km,vx_target_kms,vy_target_kms,vz_target_kms,"
+        "r_sun_km,r_earth_km,r_moon_km,r_mercury_km,r_venus_km,r_mars_km\n"
+    )
+    ephem = fm.ephem
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(header)
+        last_jd = -1e18
+        for seg_idx, (seg, native_frame) in enumerate(segments):
+            nf = native_frame.lower()
+            start_i = 0 if seg_idx == 0 else 1
+            n_pts = len(seg.jd_tdb)
+            if (
+                max_points_per_phase is not None
+                and (n_pts - start_i) > max_points_per_phase
+                and "burn" not in seg.phase.lower()
+            ):
+                idxs = np.unique(np.linspace(start_i, n_pts - 1, max_points_per_phase, dtype=int))
+            else:
+                idxs = range(start_i, n_pts)
+            for i in idxs:
+                jd = float(seg.jd_tdb[i])
+                if jd <= last_jd + 1e-11:
+                    continue
+                last_jd = jd
+                r = seg.r_km[i]
+                v = seg.v_kms[i]
+                m = float(seg.mass_kg[i])
+
+                re_h, ve_h = ephem.earth_heliocentric_state(jd)
+                rme_h, vme_h = ephem.mercury_heliocentric_state(jd)
+                rve_h, vve_h = ephem.venus_heliocentric_state(jd)
+                if nf == "sun":
+                    r_helio, v_helio = r, v
+                elif nf == "earth":
+                    r_helio, v_helio = r + re_h, v + ve_h
+                elif nf == "mercury":
+                    r_helio, v_helio = r + rme_h, v + vme_h
+                elif nf == "venus":
+                    r_helio, v_helio = r + rve_h, v + vve_h
+                else:
+                    raise ValueError(f"Unsupported native_frame in inner-planet export: {native_frame}")
+
+                r_eme, v_eme = r_helio - re_h, v_helio - ve_h
+                if target == "mercury":
+                    r_tgt, v_tgt = r_helio - rme_h, v_helio - vme_h
+                else:
+                    r_tgt, v_tgt = r_helio - rve_h, v_helio - vve_h
+
+                bodies = ephem.all_perturbing_positions_heliocentric(jd)
+                r_sun_mag = float(np.linalg.norm(r_helio))
+                r_earth_mag = float(np.linalg.norm(r_eme))
+                r_moon_mag = float(np.linalg.norm(r_helio - bodies["moon"]))
+                r_merc_mag = float(np.linalg.norm(r_helio - rme_h))
+                r_venus_mag = float(np.linalg.norm(r_helio - rve_h))
+                r_mars_mag = float(np.linalg.norm(r_helio - bodies["mars"]))
+                utc = jd_tdb_to_utc_iso(jd)
+                f.write(
+                    f"{utc},{jd:.9f},{seg.phase},{m:.3f},"
+                    f"{r_eme[0]:.6f},{r_eme[1]:.6f},{r_eme[2]:.6f},{v_eme[0]:.9f},{v_eme[1]:.9f},{v_eme[2]:.9f},"
+                    f"{r_helio[0]:.6f},{r_helio[1]:.6f},{r_helio[2]:.6f},{v_helio[0]:.9f},{v_helio[1]:.9f},{v_helio[2]:.9f},"
+                    f"{r_tgt[0]:.6f},{r_tgt[1]:.6f},{r_tgt[2]:.6f},{v_tgt[0]:.9f},{v_tgt[1]:.9f},{v_tgt[2]:.9f},"
+                    f"{r_sun_mag:.6f},{r_earth_mag:.6f},{r_moon_mag:.6f},"
+                    f"{r_merc_mag:.6f},{r_venus_mag:.6f},{r_mars_mag:.6f}\n"
+                )
+
+
 def export_ccsds_oem(
     segments: list[PropagationSegment],
     out_path: str | pathlib.Path,

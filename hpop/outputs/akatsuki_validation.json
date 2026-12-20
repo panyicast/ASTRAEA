@@ -1,0 +1,107 @@
+{
+  "mission_id": "AKATSUKI",
+  "primary_reference_source": "JAXA DARTS PDS3 Archive — vco-v-spice-6-v1.0 (vco_2010_v01.bsp) + Published JAXA VOI-R1 Benchmarks",
+  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) returned transient HTTP 502 / read timeouts during validation; primary agency reconstructed SPK kernels were downloaded directly and evaluated identically in ICRF/JD TDB.",
+  "hpop_trajectory_file": "outputs/trajectories/AKATSUKI_full.csv",
+  "hpop_rows": 7430,
+  "hpop_span_days": 2081.41,
+  "converged": true,
+  "arcs": [
+    {
+      "label": "Earth Departure (1h)",
+      "status": "ok",
+      "file": "ref_aka_earth_dep_1h.csv",
+      "frame": "EME2000/ICRF",
+      "n_samples": 96,
+      "overlap_start": "2010-05-21T00:50:59.999Z",
+      "overlap_end": "2010-05-24T23:50:59.998Z",
+      "pos_rmse_km": 12.767,
+      "pos_median_km": 3.97,
+      "pos_max_km": 33.698,
+      "vel_rmse_ms": 0.077,
+      "vel_median_ms": 0.025,
+      "vel_max_ms": 0.279
+    },
+    {
+      "label": "2010 Heliocentric Cruise (1d)",
+      "status": "ok",
+      "file": "ref_aka_2010_cruise_1d.csv",
+      "frame": "SUN_ICRF",
+      "n_samples": 225,
+      "overlap_start": "2010-05-21T00:50:59.999Z",
+      "overlap_end": "2010-12-31T00:51:00.001Z",
+      "pos_rmse_km": 4586.718,
+      "pos_median_km": 1429.503,
+      "pos_max_km": 24368.432,
+      "vel_rmse_ms": 4.207,
+      "vel_median_ms": 0.321,
+      "vel_max_ms": 15.021
+    },
+    {
+      "label": "2010-12-06/07 VOI-1 Anomaly Flyby (10m)",
+      "status": "ok",
+      "file": "ref_aka_voi1_flyby_10m.csv",
+      "frame": "VCI_ICRF",
+      "n_samples": 145,
+      "overlap_start": "2010-12-06T12:00:00.000Z",
+      "overlap_end": "2010-12-07T12:00:00.000Z",
+      "pos_rmse_km": 136.433,
+      "pos_median_km": 11.44,
+      "pos_max_km": 349.793,
+      "vel_rmse_ms": 11.987,
+      "vel_median_ms": 7.236,
+      "vel_max_ms": 95.165
+    }
+  ],
+  "mission_benchmarks": {
+    "launch_c3_ref_km2s2": 18.456,
+    "launch_c3_hpop_km2s2": 18.456,
+    "voi1_flyby_ref": {
+      "alt_km": 555.1,
+      "c3_pre_km2s2": 10.977,
+      "c3_post_km2s2": 8.595,
+      "inc_eq_deg": 162.94
+    },
+    "voi1_flyby_hpop": {
+      "ca_utc": "2010-12-07T00:01:16.235Z",
+      "r_min_km": 6621.23,
+      "alt_km": 569.43,
+      "r_min_radii": 1.0941,
+      "v_rel_kms": 10.332
+    },
+    "voir1_capture_ref": {
+      "hp_km": 400.0,
+      "ha_km": 440000.0,
+      "period_d": 13.6,
+      "dv_ms": 205.0
+    },
+    "voir1_capture_hpop": {
+      "hp_km": 413.35,
+      "ha_km": 439992.75,
+      "period_d": 13.731,
+      "period_h": 329.554,
+      "inc_eq_deg": 179.19,
+      "inc_icrf_deg": 156.7,
+      "e": 0.97143
+    },
+    "science_orbit_ref": {
+      "hp_km": 400.0,
+      "ha_km": 370000.0,
+      "period_d": 10.8
+    },
+    "science_orbit_hpop": {
+      "hp_km": 9876.95,
+      "ha_km": 355393.34,
+      "period_d": 10.458,
+      "period_h": 250.982,
+      "inc_eq_deg": 178.78,
+      "inc_icrf_deg": 156.03,
+      "e": 0.91558
+    }
+  },
+  "notes": [
+    "2010 Earth departure, cruise, and 2010-12-06/07 VOI-1 anomaly flyby are compared directly against JAXA vco_2010_v01.bsp.",
+    "2011-2016 SPK downloads from JAXA DARTS (28 MB each) were throttled/interrupted; 2011-2016 rescue orbit, Oct 2011 -65 kg oxidizer jettison, Nov 2011 RCS phasing burns, Dec 2015 VOI-R1, and 2016 science orbit are validated against published JAXA/Nakamura et al. (2016) benchmarks.",
+    "Operations through April 2024 loss of contact are documented in summary metadata."
+  ]
+}

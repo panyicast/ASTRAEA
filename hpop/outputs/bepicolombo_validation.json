@@ -1,0 +1,128 @@
+{
+  "mission_id": "BEPICOLOMBO",
+  "source": "ESA SPICE Service Operational SPK (bc_mpo_fcp_00257_20181020_20270411_v01.bsp, SKD v434_20261219_003; JPL Horizons -121 unreachable/502 during fetch)",
+  "scid": "-121",
+  "helio_cruise_comparison": {
+    "n_points": 995,
+    "span_days": 2982.0,
+    "pos_rmse_km": 166394.19,
+    "pos_median_km": 88882.69,
+    "pos_max_km": 508023.8,
+    "pos_rmse_au": 0.001112,
+    "pos_rel_median_pct": 0.0907,
+    "vel_rmse_ms": 182.36,
+    "vel_max_ms": 1398.93
+  },
+  "mercury_arrival_comparison": {
+    "n_points": 1345,
+    "span_days": 56.0,
+    "pos_rmse_km": 8077.19,
+    "pos_median_km": 1055.62,
+    "pos_max_km": 43953.79,
+    "pos_rmse_au": 5.4e-05,
+    "pos_rel_median_pct": 1.7258,
+    "vel_rmse_ms": 1225.2,
+    "vel_max_ms": 4436.74
+  },
+  "flyby_comparisons": {
+    "ega_earth": {
+      "ref_ca_cal": "A.D. 2020-04-10T04:25:00.000Z",
+      "ref_ca_jd": 2458949.684829,
+      "ref_alt_km": 12685.96,
+      "ref_v_rel_kms": 7.595,
+      "hpop_ca_utc": "2020-04-10T04:26:13.630Z",
+      "hpop_alt_km": 12570.85,
+      "hpop_v_rel_kms": 7.612,
+      "alt_err_km": -115.11,
+      "v_rel_err_kms": 0.017
+    },
+    "v1ga_venus": {
+      "ref_ca_cal": "A.D. 2020-10-15T03:59:59.999Z",
+      "ref_ca_jd": 2459137.667467,
+      "ref_alt_km": 10741.17,
+      "ref_v_rel_kms": 10.099,
+      "hpop_ca_utc": "2020-10-15T03:57:47.751Z",
+      "hpop_alt_km": 10785.64,
+      "hpop_v_rel_kms": 10.094,
+      "alt_err_km": 44.47,
+      "v_rel_err_kms": -0.005
+    },
+    "v2ga_venus": {
+      "ref_ca_cal": "A.D. 2021-08-10T13:49:59.999Z",
+      "ref_ca_jd": 2459437.07719,
+      "ref_alt_km": 662.38,
+      "ref_v_rel_kms": 12.68,
+      "hpop_ca_utc": "2021-08-10T13:51:20.149Z",
+      "hpop_alt_km": 576.49,
+      "hpop_v_rel_kms": 12.729,
+      "alt_err_km": -85.89,
+      "v_rel_err_kms": 0.049
+    },
+    "m1ga_mercury": {
+      "ref_ca_cal": "A.D. 2021-10-01T23:35:00.000Z",
+      "ref_ca_jd": 2459489.48344,
+      "ref_alt_km": 202.97,
+      "ref_v_rel_kms": 7.78,
+      "hpop_ca_utc": "2021-10-01T23:33:22.369Z",
+      "hpop_alt_km": 266.57,
+      "hpop_v_rel_kms": 7.755,
+      "alt_err_km": 63.6,
+      "v_rel_err_kms": -0.025
+    },
+    "m2ga_mercury": {
+      "ref_ca_cal": "A.D. 2022-06-23T09:45:00.000Z",
+      "ref_ca_jd": 2459753.907051,
+      "ref_alt_km": 212.11,
+      "ref_v_rel_kms": 7.525,
+      "hpop_ca_utc": "2022-06-23T09:44:25.189Z",
+      "hpop_alt_km": 199.71,
+      "hpop_v_rel_kms": 7.53,
+      "alt_err_km": -12.4,
+      "v_rel_err_kms": 0.005
+    },
+    "m3ga_mercury": {
+      "ref_ca_cal": "A.D. 2023-06-19T19:35:00.000Z",
+      "ref_ca_jd": 2460115.316773,
+      "ref_alt_km": 240.57,
+      "ref_v_rel_kms": 5.447,
+      "hpop_ca_utc": "2023-06-19T19:34:30.575Z",
+      "hpop_alt_km": 237.35,
+      "hpop_v_rel_kms": 5.449,
+      "alt_err_km": -3.22,
+      "v_rel_err_kms": 0.002
+    },
+    "m4ga_mercury": {
+      "ref_ca_cal": "A.D. 2024-09-04T21:49:59.999Z",
+      "ref_ca_jd": 2460558.410523,
+      "ref_alt_km": 179.87,
+      "ref_v_rel_kms": 4.958,
+      "hpop_ca_utc": "2024-09-04T21:48:21.289Z",
+      "hpop_alt_km": 156.18,
+      "hpop_v_rel_kms": 4.974,
+      "alt_err_km": -23.69,
+      "v_rel_err_kms": 0.016
+    },
+    "m5ga_mercury": {
+      "ref_ca_cal": "A.D. 2024-12-01T14:24:59.999Z",
+      "ref_ca_jd": 2460646.101495,
+      "ref_alt_km": 37627.02,
+      "ref_v_rel_kms": 2.861,
+      "hpop_ca_utc": "2024-12-01T14:25:03.013Z",
+      "hpop_alt_km": 37635.9,
+      "hpop_v_rel_kms": 2.861,
+      "alt_err_km": 8.88,
+      "v_rel_err_kms": -0.0
+    },
+    "m6ga_mercury": {
+      "ref_ca_cal": "A.D. 2025-01-08T06:00:00.000Z",
+      "ref_ca_jd": 2460683.750801,
+      "ref_alt_km": 305.63,
+      "ref_v_rel_kms": 4.419,
+      "hpop_ca_utc": "2025-01-08T05:58:29.840Z",
+      "hpop_alt_km": 297.57,
+      "hpop_v_rel_kms": 4.424,
+      "alt_err_km": -8.06,
+      "v_rel_err_kms": 0.005
+    }
+  }
+}

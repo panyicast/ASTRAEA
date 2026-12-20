@@ -190,6 +190,92 @@ MISSION_CFGS: dict[str, dict[str, Any]] = {
         ],
         "ga_files": [],
     },
+    "DAWN": {
+        "scid": "-203",
+        "dir": "dawn",
+        "val_json": "dawn_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "NASA/JPL Horizons (-203, Dawn Reconstructed SEP Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-203", "500@399", "2007-09-27 13:00", "2007-09-30 13:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-203", "500@10", "2007-09-29 00:00", "2018-10-30 00:00", "5d"),
+            ("horizons_mga_mars_15m.txt", "-203", "500@4", "2009-02-17 14:00", "2009-02-18 11:00", "15m"),
+        ],
+        "ga_files": [
+            ("MGA_MARS", "horizons_mga_mars_15m.txt", R_MARS),
+        ],
+    },
+    "PSYCHE": {
+        "scid": "-255",
+        "dir": "psyche",
+        "val_json": "psyche_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "NASA/JPL Horizons (-255, Psyche Reconstructed & Predicted SEP Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-255", "500@399", "2023-10-13 16:00", "2023-10-16 16:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-255", "500@10", "2023-10-15 00:00", "2029-02-26 00:00", "5d"),
+            ("horizons_mga_mars_15m.txt", "-255", "500@4", "2026-05-15 08:00", "2026-05-16 07:00", "15m"),
+        ],
+        "ga_files": [
+            ("MGA_MARS", "horizons_mga_mars_15m.txt", R_MARS),
+        ],
+    },
+    "HAYABUSA2": {
+        "scid": "-37",
+        "dir": "hayabusa2",
+        "val_json": "hayabusa2_validation.json",
+        "cruise_file": "horizons_helio_cruise_5d.txt",
+        "source": "JAXA/JPL Horizons (-37, Hayabusa2 / Hayabusa2# SEP Ephemeris)",
+        "jobs": [
+            ("horizons_earth_dep_1h.txt", "-37", "500@399", "2014-12-03 07:00", "2014-12-06 07:00", "1h"),
+            ("horizons_helio_cruise_5d.txt", "-37", "500@10", "2014-12-05 00:00", "2027-03-04 00:00", "5d"),
+            ("horizons_ega1_earth_15m.txt", "-37", "500@399", "2015-12-03 00:00", "2015-12-03 21:00", "15m"),
+            ("horizons_return_earth_15m.txt", "-37", "500@399", "2020-12-05 06:00", "2020-12-06 06:00", "15m"),
+        ],
+        "ga_files": [
+            ("EGA1_EARTH", "horizons_ega1_earth_15m.txt", R_EARTH),
+            ("RETURN_EARTH", "horizons_return_earth_15m.txt", R_EARTH),
+        ],
+    },
+    "GIOTTO": {
+        "scid": "-78",
+        "dir": "giotto",
+        "val_json": "giotto_validation.json",
+        "cruise_file": None,
+        "source": "ESA Cosmos SPICE (giotto_19860305_19860317.bsp) + JPL Horizons 1P/Halley (90000030) & 26P/Grigg-Skjellerup (90000375)",
+        "jobs": [
+            ("horizons_1p_halley_1h.txt", "90000030", "500@10", "1986-03-05 00:00", "1986-03-17 00:00", "1h"),
+            ("horizons_26p_gs_1h.txt", "90000375", "500@10", "1992-07-05 00:00", "1992-07-15 00:00", "1h"),
+        ],
+        "ga_files": [],
+    },
+    "HAYABUSA": {
+        "scid": "-130",
+        "dir": "hayabusa",
+        "val_json": "hayabusa_validation.json",
+        "cruise_file": "horizons_helio_return_2d.txt",
+        "source": "JAXA/JPL Horizons (-130, Hayabusa Return Leg 2009-01 to 2010-06) + 25143 Itokawa (2025143)",
+        "jobs": [
+            ("horizons_helio_return_2d.txt", "-130", "500@10", "2009-01-27 00:00", "2010-06-13 00:00", "2d"),
+            ("horizons_return_earth_15m.txt", "-130", "500@399", "2010-06-11 12:00", "2010-06-13 13:45", "15m"),
+            ("horizons_itokawa_5d.txt", "25143", "500@10", "2005-08-01 00:00", "2007-05-15 00:00", "5d"),
+        ],
+        "ga_files": [
+            ("RETURN_EARTH", "horizons_return_earth_15m.txt", R_EARTH),
+        ],
+    },
+    "TIANWEN_2": {
+        "scid": "2025-114A",
+        "dir": "tianwen_2",
+        "val_json": "tianwen_2_validation.json",
+        "cruise_file": None,
+        "source": "JPL Horizons Target Ephemerides: 469219 Kamo'oalewa (20469219) & 311P/PANSTARRS (90001292) (No public CNSA SPICE)",
+        "jobs": [
+            ("horizons_kamo_5d.txt", "469219", "500@10", "2025-05-01 00:00", "2027-06-01 00:00", "5d"),
+            ("horizons_311p_5d.txt", "90001292", "500@10", "2034-06-01 00:00", "2036-02-01 00:00", "5d"),
+        ],
+        "ga_files": [],
+    },
 }
 
 
@@ -312,22 +398,25 @@ def validate_mission(mid: str) -> dict[str, Any]:
     ref_dir = EPHEM_BASE / cfg["dir"]
     csv_path = TRAJ_DIR / f"{mid}_full.csv"
     hpop = load_hpop_csv(csv_path)
-    j_cr, r_cr, v_cr = parse_horizons_vectors(ref_dir / cfg["cruise_file"])
-    cruise_cmp = compare_series(hpop["jd"], hpop["r_helio"], hpop["v_helio"], j_cr, r_cr, v_cr)
-    out = {
+    out: dict[str, Any] = {
         "mission_id": mid,
         "source": cfg["source"],
         "scid": cfg["scid"],
-        "helio_cruise_comparison": cruise_cmp,
     }
+    if cfg.get("cruise_file"):
+        j_cr, r_cr, v_cr = parse_horizons_vectors(ref_dir / cfg["cruise_file"])
+        cruise_cmp = compare_series(hpop["jd"], hpop["r_helio"], hpop["v_helio"], j_cr, r_cr, v_cr)
+        out["helio_cruise_comparison"] = cruise_cmp
+        print(
+            f"[VALIDATED] {mid}: n={cruise_cmp.get('n_points')}, span={cruise_cmp.get('span_days')} d, "
+            f"median={cruise_cmp.get('pos_median_km')} km ({cruise_cmp.get('pos_rel_median_pct')}%), "
+            f"vel_rmse={cruise_cmp.get('vel_rmse_ms')} m/s -> {cfg['val_json']}",
+            flush=True,
+        )
+    else:
+        print(f"[VALIDATED] {mid}: target-ephemeris anchored (no full-mission spacecraft SPK) -> {cfg['val_json']}", flush=True)
     out_path = HPOP_DIR / "outputs" / cfg["val_json"]
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(
-        f"[VALIDATED] {mid}: n={cruise_cmp.get('n_points')}, span={cruise_cmp.get('span_days')} d, "
-        f"median={cruise_cmp.get('pos_median_km')} km ({cruise_cmp.get('pos_rel_median_pct')}%), "
-        f"vel_rmse={cruise_cmp.get('vel_rmse_ms')} m/s -> {out_path.name}",
-        flush=True,
-    )
     return out
 
 

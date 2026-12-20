@@ -1,0 +1,138 @@
+{
+  "mission_id": "MESSENGER",
+  "cospar_id": "2004-030A",
+  "validated_at_utc": "2026-12-20T11:17:29Z",
+  "public_ephemeris_available": false,
+  "validation_mode": "official_flight_report_benchmark",
+  "searched_sources": [
+    {
+      "source": "JPL Horizons API (-236 / MESSENGER)",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-236'&OBJ_DATA='YES'&MAKE_EPHEM='NO'",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "NAIF PDS SPICE (MESSENGER SPK)",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MESSENGER/kernels/spk/",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "PDS NAIF MESSENGER Bundle",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/data/spk/",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "PDS Geosciences Node (MESSENGER archive)",
+      "url": "https://pds-geosciences.wustl.edu/missions/messenger/",
+      "status": 200,
+      "accessible": true,
+      "bytes_read": 19997,
+      "keyword_matches": [
+        "spice",
+        "bsp"
+      ],
+      "snippet": "﻿<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">\r\n<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<!-- #BeginTemplate \"../../defaultWNav.dwt\" -->\r\n<head>\r\n<!-- #BeginEditable \"keywords\" -->\r\n<meta name=\"keywords\" content=\"Planetary Data System Geosciences Node\">\r\n<!-- #EndEdit"
+    },
+    {
+      "source": "ESA SPICE Service Directory",
+      "url": "https://spiftp.esac.esa.int/data/SPICE/",
+      "status": 200,
+      "accessible": true,
+      "bytes_read": 6029,
+      "keyword_matches": [],
+      "snippet": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n<html>\n <head>\n  <title>Index of /data/SPICE</title>\n </head>\n <body>\n<h1>Index of /data/SPICE</h1>\n  <table>\n   <tr><th valign=\"top\"><img src=\"/icons/blank.gif\" alt=\"[ICO]\"></th><th><a href=\"?C=N;O=D\">Name</a></th><th><a href=\"?C=M;O=A\">Last m"
+    },
+    {
+      "source": "NASA NTRS Citations API (MESSENGER)",
+      "url": "https://ntrs.nasa.gov/api/citations/search?q=MESSENGER+trajectory+McAdams+2007&page.size=3",
+      "status": 403,
+      "accessible": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ],
+  "conclusion": "No downloadable public SPICE/Horizons spacecraft ephemeris archive was retrieved in this run: JPL Horizons (-236) and NAIF/PDS MESSENGER SPK endpoints timed out, NASA NTRS API returned non-200/inaccessible, and ESA SPICE (HTTP 200) does not host NASA MESSENGER kernels (no MESSENGER folder). Per AGENTS.md §3.5, all searched sources are logged above and validation transparently compares against official NASA / JHU-APL mission milestones (Solomon et al. 2007, McAdams et al. 2007, Williams et al. 2012).",
+  "benchmarks": [
+    {
+      "metric": "Earth Departure Epoch (Delta II 7925H)",
+      "historical": "2004-08-03T06:15:56Z",
+      "reconstructed": "2004-08-03T06:15:56Z",
+      "delta": "0.0 s (exact launch epoch)"
+    },
+    {
+      "metric": "Earth Departure C3 (km²/s²)",
+      "historical": "~16.2 km²/s² (Delta II 7925H; Solomon/McAdams 2007)",
+      "reconstructed": "17.435 km²/s²",
+      "delta": "+1.23 km²/s²"
+    },
+    {
+      "metric": "Total Post-Launch Δv (m/s)",
+      "historical": "~2,200 m/s (DSMs + MOI + OCMs; McAdams et al. 2007)",
+      "reconstructed": "2324.37 m/s",
+      "delta": "+124.4 m/s"
+    },
+    {
+      "metric": "Initial 12h Polar Capture Orbit (MOI 2011-03-18)",
+      "historical": "200 × 15,200 km, i=82.5°, T~12.0 h",
+      "reconstructed": "286.8 × 15231.1 km, i=85.25°, T=12.11 h",
+      "delta": "dhp=+86.8 km, dha=+31.1 km, di=+2.75°"
+    },
+    {
+      "metric": "Extended 8h Science Orbit (OCM-7/8, Apr 2012)",
+      "historical": "200 × 10,300 km, i~82.5°, T~8.0 h",
+      "reconstructed": "198.4 × 13328.5 km, i=85.17°, T=10.38 h",
+      "delta": "dhp=-1.6 km, dha=+3028.5 km"
+    },
+    {
+      "metric": "Mass Profile (Initial / Dry / Final)",
+      "historical": "1,107.9 kg wet / ~500 kg dry",
+      "reconstructed": "1107.9 / 500.0 / 524.541 kg (margin +24.541 kg)",
+      "delta": "PASS (final > dry)"
+    },
+    {
+      "metric": "EGA Closest Approach",
+      "historical": "alt=2347.0 km @ 2005-08-02T19:13:00Z",
+      "reconstructed": "alt=2612.5 km @ 2005-08-02T19:14:50.805Z (v_rel=10.246 km/s)",
+      "delta": "d_alt=+265.5 km"
+    },
+    {
+      "metric": "V1GA Closest Approach",
+      "historical": "alt=2990.0 km @ 2006-10-24T08:34:00Z",
+      "reconstructed": "alt=3812.2 km @ 2006-10-24T08:34:22.854Z (v_rel=12.1 km/s)",
+      "delta": "d_alt=+822.2 km"
+    },
+    {
+      "metric": "V2GA Closest Approach",
+      "historical": "alt=337.0 km @ 2007-06-05T23:08:00Z",
+      "reconstructed": "alt=335.5 km @ 2007-06-05T23:08:04.938Z (v_rel=13.536 km/s)",
+      "delta": "d_alt=-1.5 km"
+    },
+    {
+      "metric": "M1GA Closest Approach",
+      "historical": "alt=200.0 km @ 2008-01-14T19:04:00Z",
+      "reconstructed": "alt=205.3 km @ 2008-01-14T19:04:24.794Z (v_rel=7.1 km/s)",
+      "delta": "d_alt=+5.3 km"
+    },
+    {
+      "metric": "M2GA Closest Approach",
+      "historical": "alt=200.0 km @ 2008-10-06T08:40:00Z",
+      "reconstructed": "alt=199.6 km @ 2008-10-06T08:40:09.389Z (v_rel=6.628 km/s)",
+      "delta": "d_alt=-0.4 km"
+    },
+    {
+      "metric": "M3GA Closest Approach",
+      "historical": "alt=228.0 km @ 2009-09-29T21:55:00Z",
+      "reconstructed": "alt=264.3 km @ 2009-09-29T21:55:26.845Z (v_rel=5.278 km/s)",
+      "delta": "d_alt=+36.3 km"
+    }
+  ],
+  "references": [
+    "Solomon, S. C. et al. (2007), MESSENGER Mission Overview, Space Sci. Rev. 131:3-39, DOI: 10.1007/s11214-007-9247-6",
+    "McAdams, J. V. et al. (2007), MESSENGER Trajectory Design, Space Sci. Rev. 131:219-246, DOI: 10.1007/s11214-007-9162-x",
+    "Williams, B. G. et al. (2012), MESSENGER Navigation at Mercury (OCM-7/OCM-8, April 2012)"
+  ]
+}

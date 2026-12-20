@@ -1,0 +1,15 @@
+{
+  "mission_id": "HAYABUSA",
+  "source": "JAXA/JPL Horizons (-130, Hayabusa Return Leg 2009-01 to 2010-06) + 25143 Itokawa (2025143)",
+  "scid": "-130",
+  "helio_cruise_comparison": {
+    "n_points": 252,
+    "span_days": 502.0,
+    "pos_rmse_km": 70145.04,
+    "pos_median_km": 8896.38,
+    "pos_max_km": 272254.39,
+    "pos_rmse_au": 0.000469,
+    "pos_rel_median_pct": 0.0041,
+    "vel_rmse_ms": 46.93
+  }
+}

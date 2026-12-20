@@ -69,9 +69,29 @@ def _parse_horizons_vectors(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndar
 def _interp_state(
     jds: np.ndarray, rs: np.ndarray, vs: np.ndarray, jd_target: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    r = np.array([np.interp(jd_target, jds, rs[:, i]) for i in range(3)], dtype=float)
-    v = np.array([np.interp(jd_target, jds, vs[:, i]) for i in range(3)], dtype=float)
-    return r, v
+    """Cubic Hermite interpolation on (jd, r_km, v_kms) to eliminate 5-day chord sagitta."""
+    if jd_target <= jds[0]:
+        return rs[0].astype(float).copy(), vs[0].astype(float).copy()
+    if jd_target >= jds[-1]:
+        return rs[-1].astype(float).copy(), vs[-1].astype(float).copy()
+    i = int(np.searchsorted(jds, jd_target, side="right")) - 1
+    i = max(0, min(i, len(jds) - 2))
+    dt_days = float(jds[i + 1] - jds[i])
+    if dt_days <= 0.0:
+        return rs[i].astype(float).copy(), vs[i].astype(float).copy()
+    h = dt_days * SECONDS_PER_DAY
+    s = float((jd_target - jds[i]) / dt_days)
+    s2 = s * s
+    s3 = s2 * s
+    h00 = 2.0 * s3 - 3.0 * s2 + 1.0
+    h10 = s3 - 2.0 * s2 + s
+    h01 = -2.0 * s3 + 3.0 * s2
+    h11 = s3 - s2
+    r0, r1 = rs[i], rs[i + 1]
+    v0, v1 = vs[i], vs[i + 1]
+    r = h00 * r0 + h10 * (h * v0) + h01 * r1 + h11 * (h * v1)
+    v = ((6.0 * s2 - 6.0 * s) * (r0 - r1) + (3.0 * s2 - 4.0 * s + 1.0) * (h * v0) + (3.0 * s2 - 2.0 * s) * (h * v1)) / h
+    return r.astype(float), v.astype(float)
 
 
 def _shoot_helio_to_pos(
@@ -171,6 +191,8 @@ def _run_sep_arc_helio(
     sc: SpacecraftConfig,
     max_thrust_n: float | None = None,
     dense_days: float = 2.0,
+    pos_scale_km: float = 10000.0,
+    vel_scale_kms: float = 0.025,
 ) -> tuple[PropagationSegment, ManeuverRecord | None]:
     """Solve & execute a 7D continuous low-thrust SEP arc matching position+velocity at jd_end."""
     tof = (jd_end - jd_h) * SECONDS_PER_DAY
@@ -210,8 +232,8 @@ def _run_sep_arc_helio(
         try:
             seg = _prop_with_F(f_vec, 1e-7, 1e-7, "RK45")
             return np.concatenate([
-                (seg.final_r - r_target_h) / 10000.0,
-                (seg.final_v - v_target_h) / 0.025,
+                (seg.final_r - r_target_h) / pos_scale_km,
+                (seg.final_v - v_target_h) / vel_scale_kms,
             ])
         except RuntimeError:
             return np.full(6, 1e6)
@@ -226,8 +248,8 @@ def _run_sep_arc_helio(
         try:
             seg = _prop_with_F(f_vec, 1e-10, 1e-10, "DOP853")
             return np.concatenate([
-                (seg.final_r - r_target_h) / 10000.0,
-                (seg.final_v - v_target_h) / 0.025,
+                (seg.final_r - r_target_h) / pos_scale_km,
+                (seg.final_v - v_target_h) / vel_scale_kms,
             ])
         except RuntimeError:
             return np.full(6, 1e6)
@@ -303,6 +325,7 @@ def _run_earth_ga_leg(
     segments: list[tuple[PropagationSegment, str]],
     maneuvers: list[ManeuverRecord],
     jettison_mass_kg: float = 0.0,
+    use_main_trim: bool = False,
 ) -> tuple[float, np.ndarray, np.ndarray, float, dict[str, Any]]:
     """Propagate across an Earth Gravity Assist in geocentric 8x8 HPOP with pre-GA B-plane trim."""
     re0, ve0 = ephem.earth_heliocentric_state(jd_h)
@@ -336,9 +359,17 @@ def _run_earth_ga_leg(
         diff_step=1e-5, xtol=1e-8, ftol=1e-8, max_nfev=20,
     )
     if float(np.linalg.norm(sol.x)) * 1000.0 > 0.05:
+        sc_trim = sc
+        if use_main_trim:
+            sc_trim = SpacecraftConfig(
+                mass_kg=mass, dry_mass_kg=sc.dry_mass_kg, area_m2=sc.area_m2,
+                cr=sc.cr, cd=sc.cd, isp_s=sc.isp_s, main_thrust_n=max(sc.tcm_thrust_n, 10.0),
+                tcm_thrust_n=max(sc.tcm_thrust_n, 10.0), tcm_isp_s=sc.isp_s,
+                engine_name=sc.engine_name,
+            )
         seg_tr, rec_tr = _execute_finite_burn_helio(
             prop_s, f"Pre-{ga_label} B-Plane Trim", f"tcm_{phase_name}_trim",
-            jd_h, r_h, v_h, mass, sol.x, sc, use_main=False,
+            jd_h, r_h, v_h, mass, sol.x, sc_trim, use_main=False,
         )
         segments.append((seg_tr, "sun"))
         maneuvers.append(rec_tr)
@@ -390,6 +421,7 @@ def _run_mars_ga_leg(
     v_ga_start_mars_ref: np.ndarray,
     segments: list[tuple[PropagationSegment, str]],
     maneuvers: list[ManeuverRecord],
+    use_main_trim: bool = False,
 ) -> tuple[float, np.ndarray, np.ndarray, float, dict[str, Any]]:
     """Propagate across a Mars Gravity Assist in heliocentric N-body HPOP with pre-MGA B-plane trim."""
     rm_end, _ = ephem.mars_heliocentric_state(jd_ga_end)
@@ -425,9 +457,17 @@ def _run_mars_ga_leg(
         diff_step=1e-5, xtol=1e-8, ftol=1e-8, max_nfev=20,
     )
     if float(np.linalg.norm(sol.x)) * 1000.0 > 0.05:
+        sc_trim = sc
+        if use_main_trim:
+            sc_trim = SpacecraftConfig(
+                mass_kg=mass, dry_mass_kg=sc.dry_mass_kg, area_m2=sc.area_m2,
+                cr=sc.cr, cd=sc.cd, isp_s=sc.isp_s, main_thrust_n=max(sc.tcm_thrust_n, 10.0),
+                tcm_thrust_n=max(sc.tcm_thrust_n, 10.0), tcm_isp_s=sc.isp_s,
+                engine_name=sc.engine_name,
+            )
         seg_tr, rec_tr = _execute_finite_burn_helio(
             prop_s, f"Pre-{ga_label} B-Plane Trim", f"tcm_{phase_name}_trim",
-            jd_h, r_h, v_h, mass, sol.x, sc, use_main=False,
+            jd_h, r_h, v_h, mass, sol.x, sc_trim, use_main=False,
         )
         segments.append((seg_tr, "sun"))
         maneuvers.append(rec_tr)
@@ -612,6 +652,7 @@ def _build_small_body_mission(
                 prop_e, prop_s, ephem, sc, ev["label"], ev["phase"],
                 jd_h, r_h, v_h, mass, jd_ge, rg[-1], vg[si],
                 segments, maneuvers, jettison_mass_kg=float(ev.get("jettison_kg", 0.0)),
+                use_main_trim=bool(ev.get("use_main_trim", False)),
             )
             flybys[ev["key"]] = ca_info
             print(
@@ -656,6 +697,7 @@ def _build_small_body_mission(
                 prop_s, ephem, sc, ev["label"], ev["phase"],
                 jd_h, r_h, v_h, mass, jd_ge, rg[-1], vg[0],
                 segments, maneuvers,
+                use_main_trim=bool(ev.get("use_main_trim", False)),
             )
             flybys[ev["key"]] = ca_info
             print(
@@ -665,6 +707,8 @@ def _build_small_body_mission(
             )
 
         elif kind == "sep_arc":
+            if ev.get("jettison_kg", 0.0) > 0.0:
+                mass = max(sc.dry_mass_kg + 1.0, mass - float(ev["jettison_kg"]))
             jd_s = utc_to_jd_tdb(ev["start_utc"]) if "start_utc" in ev else jd_h
             if jd_s > jd_h + 1e-4:
                 dense_d = float(ev.get("dense_days", 2.0))
@@ -675,14 +719,30 @@ def _build_small_body_mission(
                 )
                 segments.append((seg_c, "sun"))
                 jd_h, r_h, v_h = seg_c.final_jd, seg_c.final_r, seg_c.final_v
-            jd_e = min(utc_to_jd_tdb(ev["end_utc"]), jd_end_sim)
-            if jd_e > jd_h + 1e-4:
+            if "target_ga_file" in ev:
+                jg, rg, vg = ga_cache[ev["target_ga_file"]]
+                si = int(ev.get("target_ga_start_index", 0))
+                jd_e = float(jg[si])
+                if ev.get("target_ga_body") == "mars":
+                    rb, vb = ephem.mars_heliocentric_state(jd_e)
+                else:
+                    rb, vb = ephem.earth_heliocentric_state(jd_e)
+                r_tgt, v_tgt = rb + rg[si], vb + vg[si]
+                p_scale = float(ev.get("pos_scale_km", 50.0))
+                v_scale = float(ev.get("vel_scale_kms", 0.05))
+            else:
+                jd_e = min(utc_to_jd_tdb(ev["end_utc"]), jd_end_sim)
                 r_tgt, v_tgt = _interp_state(jd_cr, r_cr, v_cr, jd_e)
+                p_scale = float(ev.get("pos_scale_km", 10000.0))
+                v_scale = float(ev.get("vel_scale_kms", 0.025))
+            if jd_e > jd_h + 1e-4:
                 seg_sep, rec_sep = _run_sep_arc_helio(
                     prop_s, ev["name"], ev["phase"],
                     jd_h, r_h, v_h, mass, jd_e, r_tgt, v_tgt, sc,
                     max_thrust_n=ev.get("max_thrust_n"),
                     dense_days=float(ev.get("dense_days", 2.0)),
+                    pos_scale_km=p_scale,
+                    vel_scale_kms=v_scale,
                 )
                 segments.append((seg_sep, "sun"))
                 jd_h, r_h, v_h, mass = seg_sep.final_jd, seg_sep.final_r, seg_sep.final_v, seg_sep.final_mass
@@ -1549,6 +1609,268 @@ def run_deep_space_1_mission(
     )
 
 
+def _make_sep_arcs(
+    start_utc: str,
+    end_utc: str,
+    step_days: float,
+    prefix: str,
+    phase: str,
+    max_thrust_n: float,
+    cruise_phase: str = "sep_coast",
+    dense_days: float = 3.0,
+    first_jettison_kg: float = 0.0,
+    pos_scale_km: float = 10000.0,
+    vel_scale_kms: float = 0.025,
+) -> list[dict[str, Any]]:
+    """Build a contiguous sequence of 7D SEP thrust arcs spanning [start_utc, end_utc]."""
+    jd0 = utc_to_jd_tdb(start_utc)
+    jd1 = utc_to_jd_tdb(end_utc)
+    n_arcs = max(1, int(round((jd1 - jd0) / step_days)))
+    jds = np.linspace(jd0, jd1, n_arcs + 1)
+    arcs: list[dict[str, Any]] = []
+    for i in range(n_arcs):
+        arc: dict[str, Any] = {
+            "kind": "sep_arc",
+            "name": f"{prefix} {i + 1:02d}/{n_arcs:02d}",
+            "phase": phase,
+            "start_utc": jd_tdb_to_utc_iso(float(jds[i])),
+            "end_utc": jd_tdb_to_utc_iso(float(jds[i + 1])),
+            "cruise_phase": cruise_phase,
+            "max_thrust_n": max_thrust_n,
+            "dense_days": dense_days,
+            "pos_scale_km": pos_scale_km,
+            "vel_scale_kms": vel_scale_kms,
+        }
+        if i == 0 and first_jettison_kg > 0.0:
+            arc["jettison_kg"] = first_jettison_kg
+        arcs.append(arc)
+    return arcs
+
+
+# ---------------------------------------------------------------------------
+# 10. Dawn (2007-09-27 -> 2018-10-30 Mars GA + 4 Vesta + 1 Ceres NSTAR SEP)
+# ---------------------------------------------------------------------------
+
+def run_dawn_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=1217.7,          # JPL Horizons -203 (747.1 dry + 425 Xe + 45.6 N2H4)
+        dry_mass_kg=747.1,       # JPL Horizons -203
+        area_m2=36.4,            # Dual 8.3 m x 2.3 m solar arrays (10 kW @ 1 AU)
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=3100.0,            # NSTAR 30 cm Xenon ion thruster (1900-3100 s)
+        main_thrust_n=0.092,     # 3x NSTAR (1 operating at a time, 19-92 mN)
+        tcm_thrust_n=10.8,       # 12x 0.9 N N2H4 RCS
+        tcm_isp_s=220.0,         # engineering estimate (Aerojet MR-103 class)
+        engine_name="3x NSTAR 30 cm Xenon Ion (19-92 mN, Isp 3100 s) + 12x 0.9 N N2H4 RCS",
+    )
+    plan: list[dict[str, Any]] = []
+    plan.extend(_make_sep_arcs(
+        "2007-10-15T00:00:00Z", "2009-01-10T00:00:00Z", 55.0,
+        "SEP Mars Cruise", "sep_to_mars", 0.092, cruise_phase="sep_commissioning", dense_days=3.0,
+    ))
+    plan.append({
+        "kind": "sep_arc", "name": "SEP Mars GA Approach Targeting", "phase": "sep_to_mars",
+        "start_utc": "2009-01-10T00:00:00Z", "target_ga_file": "horizons_mga_mars_15m.txt",
+        "target_ga_body": "mars", "max_thrust_n": 0.092, "dense_days": 2.0,
+        "pos_scale_km": 20.0, "vel_scale_kms": 0.005,
+    })
+    plan.append({
+        "kind": "mars_ga", "key": "mars_ga", "label": "Mars Gravity Assist (542 km)",
+        "phase": "mars_ga", "file": "horizons_mga_mars_15m.txt",
+        "cruise_phase": "sep_to_mars", "use_main_trim": True,
+    })
+    plan.extend(_make_sep_arcs(
+        "2009-02-20T00:00:00Z", "2011-07-16T04:47:00Z", 55.0,
+        "SEP Vesta Transfer", "sep_to_vesta", 0.092, cruise_phase="sep_to_vesta", dense_days=3.0,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2011-07-16T04:47:00Z", "2012-09-05T06:26:00Z", 80.0,
+        "Vesta Orbit Ops Trim", "vesta_orbit_ops", 0.005, cruise_phase="vesta_orbit_ops",
+        dense_days=4.0, pos_scale_km=5000.0, vel_scale_kms=0.5,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2012-09-05T06:26:00Z", "2015-03-06T12:29:00Z", 55.0,
+        "SEP Ceres Transfer", "sep_to_ceres", 0.092, cruise_phase="sep_to_ceres", dense_days=3.0,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2015-03-06T12:29:00Z", "2018-10-30T00:00:00Z", 100.0,
+        "Ceres Orbit Ops Trim", "ceres_orbit_ops", 0.004, cruise_phase="ceres_orbit_ops",
+        dense_days=5.0, pos_scale_km=5000.0, vel_scale_kms=0.5,
+    ))
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="DAWN",
+        name_cn="黎明号 (Dawn · 灶神星/谷神星)",
+        name_en="NASA Dawn (Vesta & Ceres SEP)",
+        cospar_id="2007-043A",
+        launch_utc="2007-09-27T11:34:00Z",
+        ephem_subdir="dawn",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2018-10-30T00:00:00Z",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 11. Psyche (2023-10-13 -> 2029-02-26 Mars GA + SPT-140 Hall SEP to 16 Psyche)
+# ---------------------------------------------------------------------------
+
+def run_psyche_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=2747.0,          # 2023 JPL Press Kit / AIAA 2024-1958 (1616 dry + 1085.5 Xe + 45.9 N2)
+        dry_mass_kg=1616.0,      # 2023 JPL Press Kit
+        area_m2=75.0,            # Dual X-shaped 5-panel solar wings (~75 m^2, 20 kW @ 1 AU)
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=1800.0,            # SPT-140 Hall-effect thruster nominal rating
+        main_thrust_n=0.280,     # 4x SPT-140 (1 operating, 240-280 mN)
+        tcm_thrust_n=6.0,        # 12x 0.5 N Moog 58E151 N2 cold-gas RCS
+        tcm_isp_s=70.0,
+        engine_name="4x SPT-140 Xenon Hall Thruster (240-280 mN, Isp 1800 s) + 12x 0.5 N N2 RCS",
+    )
+    plan: list[dict[str, Any]] = []
+    plan.extend(_make_sep_arcs(
+        "2023-11-08T00:00:00Z", "2026-04-05T00:00:00Z", 55.0,
+        "SEP Pre-Mars Cruise", "sep_to_mars", 0.280, cruise_phase="sep_checkout", dense_days=3.0,
+    ))
+    plan.append({
+        "kind": "sep_arc", "name": "SEP Mars GA Approach Targeting", "phase": "sep_to_mars",
+        "start_utc": "2026-04-05T00:00:00Z", "target_ga_file": "horizons_mga_mars_15m.txt",
+        "target_ga_body": "mars", "max_thrust_n": 0.280, "dense_days": 2.0,
+        "pos_scale_km": 20.0, "vel_scale_kms": 0.005,
+    })
+    plan.append({
+        "kind": "mars_ga", "key": "mars_ga", "label": "Mars Gravity Assist (4,609 km)",
+        "phase": "mars_ga", "file": "horizons_mga_mars_15m.txt",
+        "cruise_phase": "sep_to_mars", "use_main_trim": True,
+    })
+    plan.extend(_make_sep_arcs(
+        "2026-05-20T00:00:00Z", "2029-02-26T00:00:00Z", 55.0,
+        "SEP Post-Mars Cruise", "sep_to_psyche", 0.280, cruise_phase="sep_to_psyche", dense_days=3.0,
+    ))
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="PSYCHE",
+        name_cn="灵神星号 (Psyche)",
+        name_en="NASA Psyche (SPT-140 Hall SEP)",
+        cospar_id="2023-157A",
+        launch_utc="2023-10-13T14:19:43Z",
+        ephem_subdir="psyche",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2029-02-26T00:00:00Z",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 12. Hayabusa2 / Hayabusa2# (2014-12-03 -> 2027-03-04 Ryugu + Torifune SEP)
+# ---------------------------------------------------------------------------
+
+def run_hayabusa2_mission(
+    ephem: DE440Ephemeris,
+    earth_grav: SphericalHarmonicsGravity,
+    moon_grav: SphericalHarmonicsGravity,
+) -> OuterPlanetMissionResult:
+    sc = SpacecraftConfig(
+        mass_kg=608.6,           # IEPC-2015-333 (490 launch dry incl. landers/capsule + 66.5 Xe + 48 chem)
+        dry_mass_kg=455.0,       # Post-release bus dry mass (490 kg - 19 kg Ryugu payloads - 16 kg capsule)
+        area_m2=13.0,            # Effective solar paddle area (within 6 m x 4.23 m envelope; est.)
+        cr=1.35,                 # engineering estimate
+        cd=2.2,
+        isp_s=3000.0,            # 4x mu10 microwave-discharge Xenon ion engines
+        main_thrust_n=0.028,     # 3 simultaneous mu10 thrusters max 28 mN
+        tcm_thrust_n=80.0,       # 4x 20 N active bi-propellant RCS (12x 20 N total)
+        tcm_isp_s=290.0,         # heritage N2H4/MON-3 RCS estimate
+        engine_name="4x mu10 Microwave Ion Engines (28 mN max, Isp 3000 s) + 12x 20 N RCS",
+    )
+    plan: list[dict[str, Any]] = []
+    plan.extend(_make_sep_arcs(
+        "2014-12-15T00:00:00Z", "2015-10-25T00:00:00Z", 45.0,
+        "SEP to EGA-1", "sep_to_ega1", 0.036, cruise_phase="sep_commissioning", dense_days=3.0,
+    ))
+    plan.append({
+        "kind": "sep_arc", "name": "SEP EGA-1 Approach Targeting", "phase": "sep_to_ega1",
+        "start_utc": "2015-10-25T00:00:00Z", "target_ga_file": "horizons_ega1_earth_15m.txt",
+        "target_ga_body": "earth", "max_thrust_n": 0.036, "dense_days": 2.0,
+        "pos_scale_km": 20.0, "vel_scale_kms": 0.005,
+    })
+    plan.append({
+        "kind": "earth_ga", "key": "earth_ega1", "label": "Earth Gravity Assist 1 (3,142 km)",
+        "phase": "earth_ega1", "file": "horizons_ega1_earth_15m.txt",
+        "cruise_phase": "sep_to_ega1", "use_main_trim": True,
+    })
+    plan.extend(_make_sep_arcs(
+        "2015-12-10T00:00:00Z", "2016-08-25T00:00:00Z", 45.0,
+        "SEP Ryugu Transfer A", "sep_to_ryugu", 0.040, cruise_phase="sep_to_ryugu", dense_days=3.0,
+    ))
+    # Bridge smoothly across the 2016-09-01..2016-12-15 SPK splice discontinuity in
+    # JPL Horizons hayabusa-2_merged (+490k km / -842k km segment boundary jumps).
+    plan.append({
+        "kind": "sep_arc", "name": "SEP Ryugu Transfer Bridge", "phase": "sep_to_ryugu",
+        "start_utc": "2016-08-25T00:00:00Z", "end_utc": "2016-12-25T00:00:00Z",
+        "cruise_phase": "sep_to_ryugu", "max_thrust_n": 0.040, "dense_days": 3.0,
+        "pos_scale_km": 15000.0, "vel_scale_kms": 0.03,
+    })
+    plan.extend(_make_sep_arcs(
+        "2016-12-25T00:00:00Z", "2018-06-27T00:00:00Z", 45.0,
+        "SEP Ryugu Transfer B", "sep_to_ryugu", 0.040, cruise_phase="sep_to_ryugu", dense_days=3.0,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2018-06-27T00:00:00Z", "2019-11-13T00:00:00Z", 75.0,
+        "Ryugu Proximity Ops", "ryugu_ops", 0.004, cruise_phase="ryugu_ops", dense_days=4.0,
+        first_jettison_kg=19.0,  # MASCOT (9.6 kg) + SCI (7 kg) + MINERVA-II/DCAM3/TMs
+        pos_scale_km=5000.0, vel_scale_kms=0.5,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2019-11-13T00:00:00Z", "2020-10-25T00:00:00Z", 40.0,
+        "SEP Earth Return", "sep_earth_return", 0.040, cruise_phase="sep_earth_return", dense_days=3.0,
+    ))
+    plan.append({
+        "kind": "sep_arc", "name": "SEP Earth Return Approach Targeting", "phase": "sep_earth_return",
+        "start_utc": "2020-10-25T00:00:00Z", "target_ga_file": "horizons_return_earth_15m.txt",
+        "target_ga_body": "earth", "max_thrust_n": 0.040, "dense_days": 2.0,
+        "pos_scale_km": 20.0, "vel_scale_kms": 0.005,
+    })
+    plan.append({
+        "kind": "earth_ga", "key": "earth_return", "label": "Earth Return & Capsule Sep",
+        "phase": "earth_return", "file": "horizons_return_earth_15m.txt",
+        "cruise_phase": "sep_earth_return", "use_main_trim": True,
+        "jettison_kg": 16.0,     # 16 kg sample return capsule separated 2020-12-05
+    })
+    plan.extend(_make_sep_arcs(
+        "2020-12-15T00:00:00Z", "2026-07-05T09:30:00Z", 45.0,
+        "SEP Hayabusa2# Torifune", "sep_to_torifune", 0.040, cruise_phase="sep_to_torifune", dense_days=4.0,
+    ))
+    plan.extend(_make_sep_arcs(
+        "2026-07-05T09:30:00Z", "2027-03-04T00:00:00Z", 45.0,
+        "SEP Post-Torifune Cruise", "post_torifune_cruise", 0.040, cruise_phase="post_torifune_cruise", dense_days=4.0,
+    ))
+    return _build_small_body_mission(
+        ephem, earth_grav, moon_grav,
+        mission_id="HAYABUSA2",
+        name_cn="隼鸟二号 (Hayabusa2 / #)",
+        name_en="JAXA Hayabusa2 / Hayabusa2#",
+        cospar_id="2014-076A",
+        launch_utc="2014-12-03T04:22:00Z",
+        ephem_subdir="hayabusa2",
+        cruise_file="horizons_helio_cruise_5d.txt",
+        sc=sc,
+        events_plan=plan,
+        end_utc="2027-03-04T00:00:00Z",
+    )
+
+
 SMALL_BODY_RUNNERS = {
     "DART": run_dart_mission,
     "HERA": run_hera_mission,
@@ -1559,4 +1881,11 @@ SMALL_BODY_RUNNERS = {
     "NEAR_SHOEMAKER": run_near_shoemaker_mission,
     "DEEP_IMPACT": run_deep_impact_mission,
     "DEEP_SPACE_1": run_deep_space_1_mission,
+    "DAWN": run_dawn_mission,
+    "PSYCHE": run_psyche_mission,
+    "HAYABUSA2": run_hayabusa2_mission,
 }
+
+from .small_body_wave4 import WAVE4_RUNNERS  # noqa: E402
+
+SMALL_BODY_RUNNERS.update(WAVE4_RUNNERS)

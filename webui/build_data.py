@@ -27,7 +27,9 @@ _VENV_SP = HPOP_ROOT / ".venv" / "Lib" / "site-packages"
 if _VENV_SP.exists() and str(_VENV_SP) not in sys.path:
     sys.path.insert(1, str(_VENV_SP))
 
-from lunar_hpop.constants import GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, R_MOON, SECONDS_PER_DAY
+from lunar_hpop.constants import (
+    GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, R_MERCURY, R_MOON, R_VENUS, SECONDS_PER_DAY,
+)
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
 
@@ -591,6 +593,62 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("lunar_capture_12h", "12 小时环月极轨捕获轨", "12-hr Polar Capture Orbit", "#a78bfa"),
     ("lunar_intermediate_3h", "3.5 小时环月极轨过渡轨", "3.5-hr Intermediate Polar Orbit", "#c084fc"),
     ("lunar_polar_science_100km", "100 km 环月极轨科学轨", "100 km Polar Science Orbit", "#10b981"),
+    # Inner Planet (Mercury & Venus) Wave 1 Phases
+    ("mercury1_flyby", "水星 1 号飞越 (M1GA)", "Mercury-1 Flyby (M1GA)", "#facc15"),
+    ("mercury2_flyby", "水星 2 号飞越 (M2GA)", "Mercury-2 Flyby (M2GA)", "#fde047"),
+    ("mercury3_flyby", "水星 3 号飞越 (M3GA)", "Mercury-3 Flyby (M3GA)", "#eab308"),
+    ("m1ga_mercury", "水星 1 号引力借力 (M1GA)", "Mercury-1 Gravity Assist", "#facc15"),
+    ("m2ga_mercury", "水星 2 号引力借力 (M2GA)", "Mercury-2 Gravity Assist", "#fde047"),
+    ("m3ga_mercury", "水星 3 号引力借力 (M3GA)", "Mercury-3 Gravity Assist", "#eab308"),
+    ("m4ga_mercury", "水星 4 号引力借力 (M4GA)", "Mercury-4 Gravity Assist", "#facc15"),
+    ("m5ga_mercury", "水星 5 号引力借力 (M5GA)", "Mercury-5 Gravity Assist", "#fde047"),
+    ("m6ga_mercury", "水星 6 号引力借力 (M6GA)", "Mercury-6 Gravity Assist", "#eab308"),
+    ("v1ga_venus", "金星 1 号引力借力 (V1GA)", "Venus-1 Gravity Assist", "#fbbf24"),
+    ("v2ga_venus", "金星 2 号引力借力 (V2GA)", "Venus-2 Gravity Assist", "#f59e0b"),
+    ("ega_earth", "地球引力借力 (EGA)", "Earth Gravity Assist (EGA)", "#38bdf8"),
+    ("sep_to_ega", "SEP 电推巡航段 (赴地球借力)", "SEP Cruise to Earth GA", "#22d3ee"),
+    ("sep_to_v1ga", "SEP 电推巡航段 (赴 V1GA)", "SEP Cruise to Venus-1 GA", "#22d3ee"),
+    ("sep_to_v2ga", "SEP 电推巡航段 (赴 V2GA)", "SEP Cruise to Venus-2 GA", "#06b6d4"),
+    ("sep_to_m", "SEP 电推巡航段 (水星共振)", "SEP Mercury Resonance Arc", "#22d3ee"),
+    ("sep_to_moi", "SEP 末段赴水星捕获", "SEP Final Mercury Approach", "#0ea5e9"),
+    ("mtm_sep", "MTM 转移舱分离滑行", "MTM Separation Approach Coast", "#818cf8"),
+    ("moi1_burn", "水星捕获制动 MOI-1", "Mercury Orbit Insertion 1", "#ef4444"),
+    ("moi2_burn", "水星周期缩减 MOI-2", "Mercury Period Reduction MOI-2", "#f97316"),
+    ("moi3_burn", "水星降轨制动 MOI-3", "Mercury Orbit Lowering MOI-3", "#fb923c"),
+    ("moi4_burn", "水星降轨制动 MOI-4", "Mercury Orbit Lowering MOI-4", "#f59e0b"),
+    ("moi5_burn", "Mio 分离前降轨 MOI-5", "Pre-Mio Sep Lowering MOI-5", "#f97316"),
+    ("moi6_burn", "Mio 分离后降轨 MOI-6", "Post-Mio Lowering MOI-6", "#eab308"),
+    ("mercury_capture_orbit", "环水星捕获大椭圆轨", "Mercury Capture Orbit", "#34d399"),
+    ("mercury_arrival_descent", "水星引力阱进近段", "Mercury Arrival Descent", "#c084fc"),
+    ("mercury_approach", "水星捕获进近段", "Mercury Approach", "#c084fc"),
+    ("science_orbit_12h", "12h 环水星极轨科学轨", "12-h Mercury Polar Orbit", "#10b981"),
+    ("science_orbit_8h", "8–10h 环水星拓展科学轨", "Extended Mercury Science Orbit", "#34d399"),
+    ("finite_burn_ocm_8h", "周期缩减机动 (OCM-7/8)", "Period Reduction (OCM-7/8)", "#f97316"),
+    ("finite_burn_tcm_moi", "MOI 前 B 平面锁定修正", "Pre-MOI B-Plane Lock TCM", "#f59e0b"),
+    ("finite_burn_voi1_anomaly", "VOI-1 异常提前关机点火", "VOI-1 Anomaly Aborted Burn", "#ef4444"),
+    ("finite_burn_voir1", "VOI-R1 四推力器救援捕获", "VOI-R1 4×23N Rescue Capture", "#ef4444"),
+    ("finite_burn_voi", "金星入轨制动 (VOI)", "Venus Orbit Insertion (VOI)", "#ef4444"),
+    ("finite_burn_dv4", "2015 DV4 救援瞄准修正", "2015 DV4 Rescue Targeting", "#f97316"),
+    ("finite_burn_phasing", "2011 近日点调相点火", "2011 Perihelion Phasing Burn", "#f59e0b"),
+    ("finite_burn_ap_trim", "远金点周期微调点火", "Apoapsis Period Trim Burn", "#fb923c"),
+    ("finite_burn_alm", "远金点降低机动 (ALM)", "Apocenter Lowering (ALM)", "#f97316"),
+    ("finite_burn_pcm", "近金点控制机动 (PCM)", "Pericenter Control (PCM)", "#f59e0b"),
+    ("finite_burn_peri_lower", "大气制动入轨降近点 (OBM)", "Aerobraking Entry Burn (OBM)", "#f97316"),
+    ("venus_aerobraking_entry", "金星大气制动进入段", "Venus Aerobraking Entry", "#fb7185"),
+    ("venus_aerobraking", "金星零推进剂大气制动螺旋", "Venus Aerobraking Spiral", "#f43f5e"),
+    ("venus_mapping_orbit", "3.26h 雷达测绘极轨", "3.26-h Polar Radar Orbit", "#38bdf8"),
+    ("venus_capture_orbit", "环金星大椭圆捕获轨", "Venus Capture Orbit", "#a78bfa"),
+    ("venus_lowering_orbit", "环金星降轨过渡圈", "Venus Lowering Orbit", "#2dd4bf"),
+    ("venus_science_orbit", "环金星科学工作轨道", "Venus Science Orbit", "#34d399"),
+    ("venus_voi1_flyby_exit", "VOI-1 故障金星飞越离去", "VOI-1 Anomaly Venus Flyby", "#fde047"),
+    ("venus_voi1_approach", "VOI-1 金星进近段", "VOI-1 Venus Approach", "#c084fc"),
+    ("venus_voir1_approach", "VOI-R1 重返金星进近段", "VOI-R1 Venus Approach", "#c084fc"),
+    ("venus_approach", "金星捕获进近段", "Venus Approach", "#c084fc"),
+    ("heliocentric_rescue", "5 年 9 圈日心救援轨道", "5-Yr Heliocentric Rescue Orbit", "#818cf8"),
+    ("resonance_1_m1_to_m2", "2:1 太阳共振环 (M1→M2)", "2:1 Solar Resonance (M1→M2)", "#60a5fa"),
+    ("resonance_2_m2_to_m3", "2:1 太阳共振环 (M2→M3)", "2:1 Solar Resonance (M2→M3)", "#818cf8"),
+    ("post_m3_coast_eom", "M3 后滑行至姿控耗尽", "Post-M3 Coast to EOM", "#94a3b8"),
+    ("earth_escape", "地球双曲线逃逸段", "Earth Hyperbolic Escape", "#38bdf8"),
     # Mars & Interplanetary Phases (checked first to avoid generic lunar rule collisions)
     ("earth_departure", "地球逃逸离地段", "Earth Hyperbolic Departure", "#38bdf8"),
     ("interplanetary_cruise_pre_dsm", "地火巡航段 (DSM 前)", "Interplanetary Cruise (Pre-DSM)", "#60a5fa"),
@@ -3848,6 +3906,228 @@ SMALL_BODY_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Astronautix — NSTAR Ion Engine Specifications", "url": "https://astronautix.com/n/nstar.html"},
         ],
     },
+    "DAWN": {
+        "name_cn": "黎明号 (Dawn · 灶神星/谷神星)",
+        "name_en": "NASA Dawn (Vesta & Ceres SEP)",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL (Discovery Program)",
+        "cospar_id": "2007-043A",
+        "year": 2007,
+        "launch_vehicle": "Delta II 7925H-9.5",
+        "launch_site": "美国卡纳维拉尔角 SLC-17B",
+        "orbit_type_cn": "7D 连续离子电推 (3× NSTAR SEP) + 火星引力借力 → 灶神星 (4 Vesta) → 谷神星 (1 Ceres)",
+        "orbit_type_en": "7D Continuous NSTAR Ion SEP + Mars GA → 4 Vesta & 1 Ceres Orbit",
+        "primary_cn": "黎明号主带双星探测器",
+        "primary_en": "Dawn Main-Belt SEP Orbiter",
+        "description_cn": "人类首个先后环绕两个地外天体（主带巨型小行星 4 Vesta 与矮行星 1 Ceres）的探测器：2007 年发射，配备 3 台 NSTAR 30 cm 氙离子推力器（19–92 mN, Isp 3,100 s, 携带 425 kg 氙气），2009 年 2 月 542 km 飞越火星借力，2011–2012 年环绕灶神星 14 个月，随后再启离子电推于 2015 年 3 月入轨谷神星并持续运行至 2018 年 10 月末。",
+        "tour_label": "NSTAR SEP → Mars GA (2009) → 4 Vesta (2011–2012) → 1 Ceres (2015–2018)",
+        "c3_hist": "11.29 km²/s² (JPL Horizons -203 / Delta II 7925H)",
+        "spacecraft": {
+            "initial_mass_kg": 1217.7,
+            "dry_mass_kg": 747.1,
+            "propellant_mass_kg": 470.6,
+            "main_engine": "3× NSTAR 30 cm 氙离子电推 (单台 19–92 mN, Isp 3,100 s) + 12× 0.9 N 肼姿控",
+            "main_thrust_n": 0.092,
+            "main_isp_s": 3100.0,
+            "area_m2": 36.4,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "mars_ga": ("火星引力借力 (2009-02-18)", "542 km 高度 (v_rel ~5.31 km/s, JPL Horizons -203)"),
+        },
+        "references": [
+            {"title": "Thomas et al. (2011) — The Dawn Spacecraft and Mission (Space Sci. Rev. 163:175-249)", "url": "https://doi.org/10.1007/s11214-011-9852-2"},
+            {"title": "Barber et al. (2019) — Dawn Mission Summary & End-of-Mission (AIAA 2019-3856)", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.2019-3856"},
+            {"title": "Russell et al. (2007) — Dawn Mission to Vesta and Ceres", "url": "https://www.researchgate.net/publication/41625222_Dawn_Mission_to_Vesta_and_Ceres"},
+        ],
+    },
+    "PSYCHE": {
+        "name_cn": "灵神星号 (Psyche)",
+        "name_en": "NASA Psyche (SPT-140 Hall SEP)",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL / ASU (Discovery Program)",
+        "cospar_id": "2023-157A",
+        "year": 2023,
+        "launch_vehicle": "Falcon Heavy",
+        "launch_site": "美国肯尼迪航天中心 LC-39A",
+        "orbit_type_cn": "7D 连续霍尔电推 (4× SPT-140 SEP) + 火星引力借力 → 金属小行星 16 Psyche",
+        "orbit_type_en": "7D Continuous SPT-140 Hall SEP + Mars GA → 16 Psyche",
+        "primary_cn": "灵神星号霍尔电推探测器",
+        "primary_en": "Psyche Hall-Effect SEP Spacecraft",
+        "description_cn": "人类首次将大功率霍尔推力器（4 台 SPT-140, 240–280 mN, Isp 1,800 s, 携带 1,085.5 kg 氙气与 ~75 m² 双十字太阳翼）用于地月系以外深空探索：2023 年 10 月由猎鹰重型火箭发射，2026 年 5 月 15 日以 4,609 km 高度成功完成火星引力借力，目前正沿连续霍尔电推螺旋轨迹飞向富含金属的主带小行星 16 Psyche（预计 2029 年抵达）。",
+        "tour_label": "SPT-140 霍尔电推 → Mars GA (2026-05) → 16 Psyche (2029)",
+        "c3_hist": "33.99 km²/s² (JPL Horizons -255 / Falcon Heavy)",
+        "spacecraft": {
+            "initial_mass_kg": 2747.0,
+            "dry_mass_kg": 1616.0,
+            "propellant_mass_kg": 1131.0,
+            "main_engine": "4× SPT-140 氙气霍尔推力器 (单台 240–280 mN, Isp 1,800 s) + 12× 0.5 N N2 冷气姿控",
+            "main_thrust_n": 0.280,
+            "main_isp_s": 1800.0,
+            "area_m2": 75.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "mars_ga": ("火星引力借力 (2026-05-15)", "4,609 km 高度 (v_rel ~5.51 km/s, NASA/JPL Horizons -255)"),
+        },
+        "references": [
+            {"title": "Polanskey et al. (2025) — Psyche Mission Description and Design Rationale (Space Sci. Rev.)", "url": "https://www.researchgate.net/publication/396497608_Psyche_Mission_Description_and_Design_Rationale"},
+            {"title": "Snyder et al. (2024) — Electric Propulsion Commissioning on NASA Psyche (AIAA 2024-1958)", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/6.2024-1958"},
+            {"title": "NASA (2026-05-19) — NASA's Psyche Mission Aces Mars Flyby", "url": "https://www.nasa.gov/missions/psyche-mission/nasas-psyche-mission-aces-mars-flyby-targets-metal-rich-asteroid/"},
+        ],
+    },
+    "HAYABUSA2": {
+        "name_cn": "隼鸟二号 (Hayabusa2 / #)",
+        "name_en": "JAXA Hayabusa2 / Hayabusa2#",
+        "country": "日本",
+        "agency": "JAXA",
+        "agency_full": "JAXA / ISAS",
+        "cospar_id": "2014-076A",
+        "year": 2014,
+        "launch_vehicle": "H-IIA 202 (F26)",
+        "launch_site": "日本种子岛航天中心 LP-1",
+        "orbit_type_cn": "7D 微波离子电推 (4× μ10 SEP) + 地球借力 → 龙宫 (Ryugu) 采样返回 → 鸟船 (98943 Torifune) 拓展飞越",
+        "orbit_type_en": "7D μ10 Microwave Ion SEP + EGA → 162173 Ryugu Sample Return → 98943 Torifune Flyby",
+        "primary_cn": "隼鸟二号采样返回探测器",
+        "primary_en": "Hayabusa2 / Hayabusa2# SEP Spacecraft",
+        "description_cn": "日本 JAXA 碳质近地小行星 162173 龙宫 (Ryugu) 采样返回与拓展任务：2014 年 12 月发射，装备 4 台 μ10 微波放电氙离子发动机（3 台并联 28 mN, Isp 3,000 s），2015 年 12 月以 3,142 km 高度完成首次地球借力，2018–2019 年在龙宫部署 MASCOT/MINERVA-II 与 SCI 撞击器并两次采样，2020 年 12 月 5 日飞越地球精准释放 16 kg 样品返回舱，随后开启 Hayabusa2# 拓展任务，于 2026 年 7 月 5 日以 ~744 m 近距成功飞越小行星 98943 鸟船 (Torifune)。",
+        "tour_label": "μ10 SEP → EGA-1 (2015) → 162173 Ryugu (2018–2019) → 地球返回舱分离 (2020) → 98943 Torifune (2026)",
+        "c3_hist": "21.01 km²/s² (JPL Horizons -37 / H-IIA 202)",
+        "spacecraft": {
+            "initial_mass_kg": 608.6,
+            "dry_mass_kg": 455.0,
+            "propellant_mass_kg": 114.5,
+            "main_engine": "4× μ10 微波离子发动机 (3 台并联 28 mN, Isp 3,000 s) + 12× 20 N 化学姿控",
+            "main_thrust_n": 0.028,
+            "main_isp_s": 3000.0,
+            "area_m2": 13.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("首次地球引力借力 (2015-12-03)", "3,142 km 高度 (JAXA / JPL Horizons -37)"),
+            "earth_return": ("地球返回与样品舱分离飞越 (2020-12-05)", "近地飞越释放 16 kg 返回舱 (2020-12-05 17:29 UTC)"),
+        },
+        "references": [
+            {"title": "Tsuda et al. (2013) — System Design of the Hayabusa 2 Asteroid Sample Return Mission (Acta Astronautica)", "url": "https://doi.org/10.1016/j.actaastro.2013.06.028"},
+            {"title": "Tsuda et al. (2020) — Hayabusa2 Mission Status: Landing, Roving and Cratering on Ryugu (Acta Astronautica)", "url": "https://doi.org/10.1016/j.actaastro.2020.02.035"},
+            {"title": "JAXA Press Release (2026-07-30) — Hayabusa2# Successful Flyby of Asteroid (98943) Torifune", "url": "https://global.jaxa.jp/press/2026/07/20260730-1_e.html"},
+            {"title": "JAXA DARTS — Hayabusa2 SPICE Kernel Archive (darts:hyb2-00600)", "url": "https://darts.isas.jaxa.jp/en/datasets/darts:hyb2-00600/"},
+        ],
+    },
+    "GIOTTO": {
+        "name_cn": "乔托号 (Giotto)",
+        "name_en": "ESA Giotto (1P/Halley & 26P/Grigg-Skjellerup)",
+        "country": "欧洲",
+        "agency": "ESA",
+        "agency_full": "European Space Agency (ESA)",
+        "cospar_id": "1985-056A",
+        "year": 1985,
+        "launch_vehicle": "Ariane 1 (V14) + Mage 1S",
+        "launch_site": "法属圭亚那库鲁航天中心 ELA-1",
+        "orbit_type_cn": "日心转移 → 1P/哈雷彗星 596 km 近距飞越 → 首次行星际地球引力借力 → 26P/格里格-斯基勒鲁普彗星飞越",
+        "orbit_type_en": "Heliocentric Transfer → 1P/Halley 596 km Flyby → First Earth GA → 26P/Grigg-Skjellerup",
+        "primary_cn": "乔托号彗星飞越探测器",
+        "primary_en": "Giotto Comet Flyby Probe",
+        "description_cn": "欧空局首个深空探测器：1985 年 7 月 2 日发射并在 GTO 由 Mage 1S 固体发动机注入日心轨道（注入后质量 574 kg，干重 505 kg），1986 年 3 月 14 日以 68.37 km/s 相对速度在 596 km 处首次近距飞越 1P/哈雷彗星彗核；随后通过轨道修正进入休眠，于 1990 年 7 月 2 日完成人类航天史上首次深空地球引力借力，并在 1992 年 7 月 10 日于 ~200 km 处成功飞越 26P/格里格-斯基勒鲁普彗星。",
+        "tour_label": "1P/Halley (596 km, 1986) → Earth GA (1990) → 26P/Grigg-Skjellerup (200 km, 1992)",
+        "c3_hist": "~11.2 km²/s² (Ariane 1 + Mage 1S, ESA)",
+        "spacecraft": {
+            "initial_mass_kg": 574.0,
+            "dry_mass_kg": 505.0,
+            "propellant_mass_kg": 69.0,
+            "main_engine": "8× 2 N 单组元肼姿轨控 (Isp ~220 s 工程估算; Mage 1S 注入后)",
+            "main_thrust_n": 16.0,
+            "main_isp_s": 220.0,
+            "area_m2": 2.75,
+            "cr": 1.30,
+        },
+        "flyby_refs": {
+            "halley": ("1P/哈雷彗星近距飞越 (1986-03-14)", "596 ± 2 km, v_rel 68.37 km/s (Reinhard 1986)"),
+            "earth_ga": ("地球引力借力 (1990-07-02)", "地心距 22,730 km / 高度 ~16,359 km (ESA GEM)"),
+            "grigg_skjellerup": ("26P/格里格-斯基勒鲁普飞越 (1992-07-10)", "~200 km, v_rel 13.99 km/s (Grensemann 1993)"),
+        },
+        "references": [
+            {"title": "Reinhard (1986) — The Giotto encounter with comet Halley (Nature 321:313-318)", "url": "https://doi.org/10.1038/321313a0"},
+            {"title": "Grensemann & Schwehm (1993) — Giotto's Second Encounter: The Mission to Comet P/Grigg-Skjellerup (JGR)", "url": "https://doi.org/10.1029/93JA02528"},
+            {"title": "ESA SPICE Service — Giotto SPICE Kernel Dataset", "url": "https://doi.org/10.5270/esa-5hwkedc"},
+        ],
+    },
+    "HAYABUSA": {
+        "name_cn": "隼鸟号 (Hayabusa / MUSES-C)",
+        "name_en": "JAXA Hayabusa (25143 Itokawa Sample Return)",
+        "country": "日本",
+        "agency": "JAXA",
+        "agency_full": "JAXA / ISAS",
+        "cospar_id": "2003-019A",
+        "year": 2003,
+        "launch_vehicle": "M-V-5",
+        "launch_site": "日本内之浦宇宙空间观测所",
+        "orbit_type_cn": "7D 微波离子电推 EDVEGA (4× μ10 SEP) + 地球引力借力 → 25143 丝川小行星采样 → 实测 Horizons -130 轨迹返回地球",
+        "orbit_type_en": "7D μ10 Ion SEP EDVEGA + EGA → 25143 Itokawa Sample Return → Earth Reentry",
+        "primary_cn": "隼鸟号小行星采样返回探测器",
+        "primary_en": "Hayabusa / MUSES-C SEP Spacecraft",
+        "description_cn": "人类首次成功实现小行星采样返回的深空任务：2003 年 5 月 9 日由 M-V-5 火箭发射，搭载 4 台 μ10 微波放电氙离子发动机（3 台并联最大推力 24 mN, Isp ~3,100 s），2004 年 5 月 19 日完成电推-地球引力借力（EDVEGA），2005 年 9 月抵达近地小行星 25143 丝川 (Itokawa) 并完成着陆采样；历经反作用轮与化学推力器故障后凭离子发动机顽强返航，2009-01 至 2010-06 返回段与 JPL Horizons -130 实测星历对齐，2010 年 6 月 13 日释放 16.3 kg 返回舱安全再入澳大利亚伍默拉。",
+        "tour_label": "μ10 SEP EDVEGA → Earth GA (2004) → 25143 Itokawa (2005–2007) → 地球采样返回 (2010)",
+        "c3_hist": "~18.1 km²/s² (M-V-5, Kawaguchi et al. 2008)",
+        "spacecraft": {
+            "initial_mass_kg": 510.0,
+            "dry_mass_kg": 360.7,
+            "propellant_mass_kg": 133.0,
+            "main_engine": "4× μ10 微波放电氙离子电推 (3 台并联 24 mN, Isp 3,100 s) + 12× 20 N 双组元姿控",
+            "main_thrust_n": 0.024,
+            "main_isp_s": 3100.0,
+            "area_m2": 12.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ga": ("地球引力借力 EDVEGA (2004-05-19)", "2004-05-19 06:22 UTC, ~3,700 km 高度 (JAXA)"),
+            "earth_return": ("地球返回与样品舱再入界面 (2010-06-13)", "2010-06-13 13:51 UTC 释放 16.3 kg 返回舱再入伍默拉"),
+        },
+        "references": [
+            {"title": "Kuninaka et al. (2007) — Powered Flight of Electron Cyclotron Resonance Ion Engines on Hayabusa (JPP)", "url": "https://arc.aiaa.org/doi/pdfplus/10.2514/1.25434"},
+            {"title": "Kawaguchi et al. (2008) — Hayabusa—Its technology and science accomplishment summary (Acta Astronautica)", "url": "https://doi.org/10.1016/j.actaastro.2008.01.028"},
+            {"title": "Kuninaka et al. (2009) — Deep Space Exploration by Ion Engines on Hayabusa (IEPC-2009-267)", "url": "https://electricrocket.org/IEPC/IEPC-2009-267.pdf"},
+            {"title": "NASA NTRS 20160000307 — Hayabusa Sample Return Capsule Reentry", "url": "https://ntrs.nasa.gov/api/citations/20160000307/downloads/20160000307.pdf"},
+        ],
+    },
+    "TIANWEN_2": {
+        "name_cn": "天问二号 (Tianwen-2)",
+        "name_en": "CNSA Tianwen-2 (469219 Kamoʻoalewa & 311P/PANSTARRS)",
+        "country": "中国",
+        "agency": "CNSA",
+        "agency_full": "国家航天局 / 中国空间技术研究院 (CNSA / CAST)",
+        "cospar_id": "2025-114A",
+        "year": 2025,
+        "launch_vehicle": "长征三号乙遥一一〇 (LM-3B Y110)",
+        "launch_site": "中国西昌卫星发射中心",
+        "orbit_type_cn": "7D 太阳能离子电推 (SEP) → 469219 振荡天星采样 → 地球借力释放返回舱 → 311P/PANSTARRS 主带彗星交会",
+        "orbit_type_en": "7D Xenon Ion SEP → 469219 Kamoʻoalewa Sample Return → Earth GA → 311P/PANSTARRS",
+        "primary_cn": "天问二号小天体采样与主带彗星探测器",
+        "primary_en": "Tianwen-2 Asteroid Sample Return & Main-Belt Comet Explorer",
+        "description_cn": "中国首次小行星采样返回与主带彗星探测任务：2025 年 5 月 28 日由长征三号乙火箭发射（发射质量 ~2,100 kg，配备双 4.7 m 圆形柔性太阳翼 ~34 m²），2026 年 7 月抵达地球准卫星 469219 振荡天星 (Kamoʻoalewa) 并于 2026 年 12 月完成采样；后续规划 2027 年 4 月离轨返航、2027 年 11 月 29 日飞越地球释放返回舱并借力加速，最终沿连续电推螺旋轨迹于 2035 年 1 月抵达主带彗星 311P/PANSTARRS。（注：干重 1,050 kg、LIPS-300 级电推 240 mN / Isp 3,500 s 及返回舱 80 kg 为公开文献未披露参数之透明工程估算值。）",
+        "tour_label": "SEP → 469219 Kamoʻoalewa (2026) → Earth GA & 返回舱 (2027) → 311P/PANSTARRS (2035)",
+        "c3_hist": "~20.6 km²/s² (LM-3B Y110, 张荣桥等 2026 规划基准)",
+        "spacecraft": {
+            "initial_mass_kg": 2100.0,
+            "dry_mass_kg": 1050.0,
+            "propellant_mass_kg": 970.0,
+            "main_engine": "LIPS-300 级氙离子电推 (~240 mN, Isp 3,500 s, 工程估算) + 490 N 双组元轨控 (工程估算)",
+            "main_thrust_n": 0.240,
+            "main_isp_s": 3500.0,
+            "area_m2": 34.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ga": ("地球引力借力与返回舱释放 (2027-11-29 规划)", "~17,000 km 高度释放返回舱 (~80 kg 工程估算), 09:15 UTC 着陆"),
+        },
+        "references": [
+            {"title": "CNSA (2025-05-29) — 天问二号探测器成功发射官方公报", "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10676920/content.html"},
+            {"title": "Zhang et al. (2026) — Tianwen-2 Mission of China's Planetary Exploration Program (Space Sci. Rev. 222:11)", "url": "https://www.researchgate.net/publication/399898834_Tianwen-2_Mission_of_China's_Planetary_Exploration_Program"},
+            {"title": "Wang et al. (2026) — Trajectory and Mission Design of Tianwen-2 (arXiv:2606.25512)", "url": "https://arxiv.org/pdf/2606.25512"},
+        ],
+    },
 }
 
 
@@ -3856,11 +4136,13 @@ def build_small_body_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build flagship Small-Body Exploration mission packages (Wave 1 + Wave 2, 9 missions)."""
+    """Build flagship Small-Body Exploration mission packages (Waves 1-4, 15 missions)."""
     out_catalog: list[dict[str, Any]] = []
     sb_ids = (
         "DART", "HERA", "OSIRIS_REX", "STARDUST", "ROSETTA", "LUCY",
         "NEAR_SHOEMAKER", "DEEP_IMPACT", "DEEP_SPACE_1",
+        "DAWN", "PSYCHE", "HAYABUSA2",
+        "GIOTTO", "HAYABUSA", "TIANWEN_2",
     )
     print("9) Building Small-Body Exploration mission packages ...")
     for mid in sb_ids:
@@ -3980,6 +4262,520 @@ def build_small_body_packages(
             "domain": "outer",
             "category": "small_body",
             "category_cn": "小天体探测",
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "agency": meta["agency"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "orbit_type_cn": pkg["orbit_type_cn"],
+            "tof_days": tr["tof_days"],
+            "total_dv_ms": round(float(item["total_dv_ms"]), 1),
+            "phase_count": len(tr["phases"]),
+            "converged": bool(item.get("converged", True)),
+        })
+        print(f"  [OK] {mid} ({meta['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+    return out_catalog
+
+
+def read_inner_planet_csv_trajectory(
+    csv_path: pathlib.Path,
+    ephem: DE440Ephemeris,
+    target_body: str,
+) -> dict[str, Any]:
+    """Read inner-planet (Mercury/Venus) CSV and emit exact schema expected by webui/app.js."""
+    tgt = target_body.lower()
+    rows: list[dict[str, Any]] = []
+    with csv_path.open("r", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "utc": r["epoch_utc"],
+                "jd": float(r["jd_tdb"]),
+                "phase": r["phase"],
+                "mass": float(r["mass_kg"]),
+                "re": [float(r["x_eme2000_km"]), float(r["y_eme2000_km"]), float(r["z_eme2000_km"])],
+                "ve": [float(r["vx_eme2000_kms"]), float(r["vy_eme2000_kms"]), float(r["vz_eme2000_kms"])],
+                "rh": [float(r["x_helio_km"]), float(r["y_helio_km"]), float(r["z_helio_km"])],
+                "vh": [float(r["vx_helio_kms"]), float(r["vy_helio_kms"]), float(r["vz_helio_kms"])],
+                "rt": [float(r["x_target_km"]), float(r["y_target_km"]), float(r["z_target_km"])],
+                "vt": [float(r["vx_target_kms"]), float(r["vy_target_kms"]), float(r["vz_target_kms"])],
+                "r_sun": float(r["r_sun_km"]),
+                "r_earth": float(r["r_earth_km"]),
+                "r_moon": float(r["r_moon_km"]),
+                "r_mercury": float(r["r_mercury_km"]),
+                "r_venus": float(r["r_venus_km"]),
+                "r_mars": float(r["r_mars_km"]),
+            })
+    if not rows:
+        raise ValueError(f"Empty inner-planet trajectory CSV: {csv_path}")
+
+    segments_raw: list[tuple[str, list[dict[str, Any]]]] = []
+    for row in rows:
+        if not segments_raw or segments_raw[-1][0] != row["phase"]:
+            segments_raw.append((row["phase"], [row]))
+        else:
+            segments_raw[-1][1].append(row)
+
+    phases_summary: list[dict[str, Any]] = []
+    for seg_idx, (phase_name, seg_rows) in enumerate(segments_raw):
+        pm = phase_meta(phase_name)
+        dur_h = (seg_rows[-1]["jd"] - seg_rows[0]["jd"]) * 24.0
+        dm = seg_rows[0]["mass"] - seg_rows[-1]["mass"]
+        r_e_vals = [r["r_earth"] for r in seg_rows]
+        r_s_vals = [r["r_sun"] for r in seg_rows]
+        r_me_vals = [r["r_mercury"] for r in seg_rows]
+        r_ve_vals = [r["r_venus"] for r in seg_rows]
+        v_h_vals = [math.sqrt(r["vh"][0] ** 2 + r["vh"][1] ** 2 + r["vh"][2] ** 2) for r in seg_rows]
+        phases_summary.append({
+            "index": seg_idx,
+            "phase": phase_name,
+            "name_cn": pm["name_cn"],
+            "name_en": pm["name_en"],
+            "color": pm["color"],
+            "start_utc": seg_rows[0]["utc"],
+            "end_utc": seg_rows[-1]["utc"],
+            "duration_h": round(dur_h, 3),
+            "min_r_earth_km": round(min(r_e_vals), 2),
+            "max_r_earth_km": round(max(r_e_vals), 2),
+            "min_r_mercury_km": round(min(r_me_vals), 2),
+            "max_r_mercury_km": round(max(r_me_vals), 2),
+            "min_r_venus_km": round(min(r_ve_vals), 2),
+            "max_r_venus_km": round(max(r_ve_vals), 2),
+            "min_r_target_km": round(min(r_me_vals if tgt == "mercury" else r_ve_vals), 2),
+            "max_r_target_km": round(max(r_me_vals if tgt == "mercury" else r_ve_vals), 2),
+            "min_r_sun_au": round(min(r_s_vals) / 149_597_870.7, 3),
+            "max_r_sun_au": round(max(r_s_vals) / 149_597_870.7, 3),
+            "max_v_helio_kms": round(max(v_h_vals), 4),
+            "mass_start_kg": round(seg_rows[0]["mass"], 2),
+            "mass_end_kg": round(seg_rows[-1]["mass"], 2),
+            "delta_mass_kg": round(dm, 2),
+            "sample_count": len(seg_rows),
+        })
+
+    jd_arr, utc_arr, phase_idx_arr, mass_arr = [], [], [], []
+    r_eme, v_eme, r_helio, v_helio, r_target, v_target = [], [], [], [], [], []
+    r_earth_helio, r_mercury_helio, r_venus_helio, r_mars_helio = [], [], [], []
+    r_moon_eme = []
+    r_sun_arr, r_earth_arr, r_moon_arr, r_merc_arr, r_venus_arr = [], [], [], [], []
+
+    cur_seg = 0
+    for i, row in enumerate(rows):
+        if i > 0 and row["phase"] != rows[i - 1]["phase"]:
+            while cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg]["phase"] != row["phase"]:
+                cur_seg += 1
+            if cur_seg + 1 < len(phases_summary) and phases_summary[cur_seg + 1]["phase"] == row["phase"]:
+                if row["jd"] >= (segments_raw[cur_seg + 1][1][0]["jd"] - 1e-9):
+                    cur_seg += 1
+        jd = row["jd"]
+        jd_arr.append(round(jd, 7))
+        utc_arr.append(row["utc"])
+        phase_idx_arr.append(cur_seg)
+        mass_arr.append(round(row["mass"], 2))
+        r_eme.append([round(c, 1) for c in row["re"]])
+        v_eme.append([round(c, 4) for c in row["ve"]])
+        r_helio.append([round(c, 1) for c in row["rh"]])
+        v_helio.append([round(c, 4) for c in row["vh"]])
+        r_target.append([round(c, 1) for c in row["rt"]])
+        v_target.append([round(c, 4) for c in row["vt"]])
+        r_earth_helio.append([round(row["rh"][k] - row["re"][k], 1) for k in range(3)])
+        rme_pos, _ = ephem.mercury_heliocentric_state(jd)
+        rve_pos, _ = ephem.venus_heliocentric_state(jd)
+        rma_pos, _ = ephem.mars_heliocentric_state(jd)
+        rm_pos = ephem.moon_geocentric_pos(jd)
+        r_mercury_helio.append([round(float(c), 1) for c in rme_pos])
+        r_venus_helio.append([round(float(c), 1) for c in rve_pos])
+        r_mars_helio.append([round(float(c), 1) for c in rma_pos])
+        r_moon_eme.append([round(float(c), 1) for c in rm_pos])
+        r_sun_arr.append(round(row["r_sun"], 1))
+        r_earth_arr.append(round(row["r_earth"], 1))
+        r_moon_arr.append(round(row["r_moon"], 1))
+        r_merc_arr.append(round(row["r_mercury"], 1))
+        r_venus_arr.append(round(row["r_venus"], 1))
+
+    return {
+        "raw_count": len(rows),
+        "sampled_count": len(rows),
+        "start_utc": rows[0]["utc"],
+        "end_utc": rows[-1]["utc"],
+        "start_jd": rows[0]["jd"],
+        "end_jd": rows[-1]["jd"],
+        "tof_days": round(rows[-1]["jd"] - rows[0]["jd"], 2),
+        "min_r_earth_km": round(min(r["r_earth"] for r in rows), 1),
+        "min_r_mercury_km": round(min(r["r_mercury"] for r in rows), 1),
+        "min_r_venus_km": round(min(r["r_venus"] for r in rows), 1),
+        "min_r_sun_au": round(min(r["r_sun"] for r in rows) / 149_597_870.7, 3),
+        "mass_initial_kg": round(rows[0]["mass"], 2),
+        "mass_final_kg": round(rows[-1]["mass"], 2),
+        "phases": phases_summary,
+        "series": {
+            "jd": jd_arr,
+            "utc": utc_arr,
+            "phase_idx": phase_idx_arr,
+            "mass_kg": mass_arr,
+            "r_eme2000": r_eme,
+            "v_eme2000": v_eme,
+            "r_helio": r_helio,
+            "v_helio": v_helio,
+            "r_target": r_target,
+            "v_target": v_target,
+            "r_earth_helio": r_earth_helio,
+            "r_mercury_helio": r_mercury_helio,
+            "r_venus_helio": r_venus_helio,
+            "r_mars_helio": r_mars_helio,
+            "r_moon_eme2000": r_moon_eme,
+            "r_sun_km": r_sun_arr,
+            "r_earth_km": r_earth_arr,
+            "r_moon_km": r_moon_arr,
+            "r_mercury_km": r_merc_arr,
+            "r_venus_km": r_venus_arr,
+        },
+    }
+
+
+INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
+    "MARINER_10": {
+        "category": "mercury",
+        "category_cn": "水星探测",
+        "target_body": "mercury",
+        "name_cn": "水手 10 号",
+        "name_en": "Mariner 10",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL",
+        "cospar_id": "1973-085A",
+        "year": 1973,
+        "launch_vehicle": "宇宙神-半人马座 SLV-3D",
+        "launch_site": "卡纳维拉尔角 LC-36B",
+        "primary_cn": "水手 10 号探测器",
+        "primary_en": "Mariner 10 Probe",
+        "orbit_type_cn": "金星引力借力 + 三次 2:1 共振水星飞越",
+        "orbit_type_en": "Venus GA + Triple 2:1 Resonant Mercury Flybys",
+        "tour_label": "金星借力 + 3 次水星飞越 (最近 327 km)",
+        "description_cn": (
+            "人类历史上首个实施行星引力借力飞越的深空探测器，也是首个到访水星的航天器。"
+            "1973 年 11 月 3 日发射后，于 1974 年 2 月 5 日借力金星进入与水星 2:1 太阳共振轨道，"
+            "先后于 1974-03-29、1974-09-21 与 1975-03-16 完成三次水星飞越（最近仅 327 km），"
+            "直至 1975 年 3 月 24 日氮气姿控燃料耗尽。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 502.9, "dry_mass_kg": 473.9, "area_m2": 9.0, "cr": 1.35, "cd": 2.2,
+            "engine_name": "222 N 联氨单组元发动机 (Isp 235 s)", "main_thrust_n": 222.0, "isp_s": 235.0,
+        },
+        "references": [
+            {"title": "Dunne & Burgess (1978), The Voyage of Mariner 10 (NASA SP-424)", "url": "https://ntrs.nasa.gov/citations/19780025314"},
+            {"title": "JPL TM 33-734 (1976), Mariner Venus-Mercury 1973 Final Report", "url": "https://ntrs.nasa.gov/citations/19760019283"},
+        ],
+    },
+    "MESSENGER": {
+        "category": "mercury",
+        "category_cn": "水星探测",
+        "target_body": "mercury",
+        "name_cn": "信使号",
+        "name_en": "MESSENGER",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JHU-APL",
+        "cospar_id": "2004-030A",
+        "year": 2004,
+        "launch_vehicle": "德尔塔 II 7925H (Delta II 7925H)",
+        "launch_site": "卡纳维拉尔角 SLC-17B",
+        "primary_cn": "信使号水星轨道器",
+        "primary_en": "MESSENGER Orbiter",
+        "orbit_type_cn": "1 地 + 2 金 + 3 水六次借力 + 12h/8h 极轨科学轨",
+        "orbit_type_en": "6-GA (1E+2V+3M) + Mercury Polar Science Orbits",
+        "tour_label": "6 次借力 + 287×15,231 km 极轨 (85.2°)",
+        "description_cn": (
+            "人类首颗环绕水星运行的人造卫星。2004 年 8 月 3 日发射后，历时 6.6 年完成 1 次地球、"
+            "2 次金星与 3 次水星共 6 次引力借力及 5 次 LEROS-1b 645 N 主发深空机动，"
+            "于 2011 年 3 月 18 日捕获进入水星极轨（12 h 周期，后续通过 OCM-7/8 降至 8 h 科学轨），"
+            "累计运行 4,104 圈直至 2015 年 4 月 30 日受控撞击水星表面。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1107.9, "dry_mass_kg": 500.0, "area_m2": 6.5, "cr": 1.35, "cd": 2.2,
+            "engine_name": "LEROS 1b 645 N 双组元 LVA (Isp 317 s)", "main_thrust_n": 645.0, "isp_s": 317.0,
+        },
+        "references": [
+            {"title": "Solomon et al. (2007), MESSENGER Mission Overview, Space Sci. Rev. 131:3-39", "url": "https://doi.org/10.1007/s11214-007-9247-6"},
+            {"title": "McAdams et al. (2007), MESSENGER Trajectory Design, Space Sci. Rev. 131:219-246", "url": "https://doi.org/10.1007/s11214-007-9162-x"},
+        ],
+    },
+    "BEPICOLOMBO": {
+        "category": "mercury",
+        "category_cn": "水星探测",
+        "target_body": "mercury",
+        "name_cn": "贝皮科伦坡号",
+        "name_en": "BepiColombo",
+        "country": "欧洲 / 日本",
+        "agency": "ESA/JAXA",
+        "agency_full": "ESA / JAXA",
+        "cospar_id": "2018-080A",
+        "year": 2018,
+        "launch_vehicle": "阿丽亚娜 5 ECA (Ariane 5 ECA)",
+        "launch_site": "库鲁圭亚那航天中心 ELA-3",
+        "primary_cn": "BepiColombo 组合体 (MTM+MPO+Mio)",
+        "primary_en": "BepiColombo Stack (MTM+MPO+Mio)",
+        "orbit_type_cn": "7D T6 电推 + 9 次借力 (1E+2V+6M) + 水星多级入轨",
+        "orbit_type_en": "7D QinetiQ T6 SEP + 9-GA + Mercury Capture",
+        "tour_label": "9 次借力 + 2026 年水星捕获入轨",
+        "description_cn": (
+            "欧空局与日本 JAXA 联合研制的双轨道器水星旗舰任务，由 MTM 电推转移舱、MPO 行星轨道器"
+            "与 Mio（MMO）磁层轨道器组成。2018 年 10 月 20 日发射后利用双 QinetiQ T6 离子电推"
+            "（290 mN，Isp 4,300 s）配合 1 地、2 金、6 水共 9 次行星引力借力减速，于 2026 年 9 月分离 MTM，"
+            "2026 年 11 月实施水星捕获入轨（MOI-1..6）并于 12 月完成 Mio 分离。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4100.0, "dry_mass_kg": 1485.0, "area_m2": 28.0, "cr": 1.35, "cd": 2.2,
+            "engine_name": "2× QinetiQ T6 离子电推 (290 mN, Isp 4300 s) + MPO 400 N", "main_thrust_n": 0.290, "isp_s": 4300.0,
+        },
+        "references": [
+            {"title": "ESA SPICE Service — BepiColombo Operational SPK (SKD v434)", "url": "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/"},
+            {"title": "Benkhoff et al. (2021), BepiColombo Mission Overview, Space Sci. Rev. 217:90", "url": "https://doi.org/10.1007/s11214-021-00861-4"},
+        ],
+    },
+    "MAGELLAN": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "麦哲伦号",
+        "name_en": "Magellan",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL / Martin Marietta",
+        "cospar_id": "1989-033B",
+        "year": 1989,
+        "launch_vehicle": "亚特兰蒂斯号航天飞机 (STS-30 / IUS)",
+        "launch_site": "肯尼迪航天中心 LC-39B",
+        "primary_cn": "麦哲伦号金星雷达测绘轨器",
+        "primary_en": "Magellan Venus Orbiter",
+        "orbit_type_cn": "1.5 圈 Type IV 转移 + Star 48B VOI + 零推进剂大气制动",
+        "orbit_type_en": "1.5-Rev Type IV + Star 48B VOI + Venus Aerobraking",
+        "tour_label": "197×553 km 重力测绘极轨 (94.7 min)",
+        "description_cn": (
+            "人类首个成功实施行星际大气制动圆轨的探测器。1989 年 5 月 4 日由亚特兰蒂斯号航天飞机释放，"
+            "经 1.5 圈 Type IV 转移后于 1990 年 8 月 10 日由 Star 48B 固体发动机实施 83 s 制动入轨"
+            "（292×8,469 km 雷达测绘极轨，i=85.5°）；1993 年 5–8 月经历 730 圈零推进剂金星大气制动"
+            "（等效节省 1,220 m/s Δv），圆化进入 197×553 km（94.7 min）重力测绘轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 3445.0, "dry_mass_kg": 1035.0, "area_m2": 15.0, "cr": 1.35, "cd": 2.2,
+            "engine_name": "Thiokol Star 48B 固体发动机 (68.6 kN, Isp 292 s)", "main_thrust_n": 68600.0, "isp_s": 292.0,
+        },
+        "references": [
+            {"title": "Lyons, D. T. et al. (1995), Aerobraking Magellan, Planet. Space Sci. 43:1-13", "url": "https://doi.org/10.1016/0032-0633(94)00210-I"},
+            {"title": "NASA PDS Geosciences Node — Magellan Mission Archive", "url": "https://pds-geosciences.wustl.edu/missions/magellan/"},
+        ],
+    },
+    "VENUS_EXPRESS": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星快车",
+        "name_en": "Venus Express",
+        "country": "欧洲",
+        "agency": "ESA",
+        "agency_full": "ESA / Astrium",
+        "cospar_id": "2005-045A",
+        "year": 2005,
+        "launch_vehicle": "联盟-弗雷加特 (Soyuz-FG / Fregat)",
+        "launch_site": "拜科努尔航天发射场",
+        "primary_cn": "金星快车极轨探测器",
+        "primary_en": "Venus Express Orbiter",
+        "orbit_type_cn": "直接地金转移 + S400 捕获 + 24h 极轨科学轨",
+        "orbit_type_en": "Direct Transfer + S400 VOI + 24-h Polar Science Orbit",
+        "tour_label": "277×66,547 km 极轨 (24.01 h, 90.1°)",
+        "description_cn": (
+            "欧空局首个金星探测任务，沿用火星快车成熟平台。2005 年 11 月 9 日发射，"
+            "2006 年 4 月 11 日由 400 N S400 主发实施近 50 分钟金星制动（VOI, 1,255 m/s）进入 9.1 天捕获轨，"
+            "经 ALM-1..5 与 PCM-1 降轨进入 24 h 极轨科学工作轨（~250×66,550 km）。"
+            "在轨工作超过 8.5 年，2014 年实施低至 129.2 km 的大气制动试验并于 2015 年初再入金星大气。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1270.0, "dry_mass_kg": 666.0, "area_m2": 10.5, "cr": 1.35, "cd": 2.2,
+            "engine_name": "ArianeGroup S400 400 N 双组元主发 (Isp 319 s)", "main_thrust_n": 400.0, "isp_s": 319.0,
+        },
+        "references": [
+            {"title": "ESA SPICE Service — Venus Express Reconstructed SPK", "url": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/"},
+            {"title": "Svedhem, H. et al. (2007), Venus Express—The First European Mission to Venus", "url": "https://doi.org/10.1016/j.pss.2007.01.013"},
+        ],
+    },
+    "AKATSUKI": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "破晓号 (Akatsuki)",
+        "name_en": "Akatsuki (PLANET-C)",
+        "country": "日本",
+        "agency": "JAXA",
+        "agency_full": "JAXA / ISAS",
+        "cospar_id": "2010-020D",
+        "year": 2010,
+        "launch_vehicle": "H-IIA F17",
+        "launch_site": "种子岛宇宙中心 LP-1",
+        "primary_cn": "破晓号金星气候轨道器",
+        "primary_en": "Akatsuki (VCO) Orbiter",
+        "orbit_type_cn": "VOI-1 故障逃逸 + 5 年日心救援 + 4×23N VOI-R1 入轨",
+        "orbit_type_en": "VOI-1 Anomaly + 5-Yr Rescue + 92 N RCS VOI-R1",
+        "tour_label": "413×439,993 km 逆行赤道轨 (修轨后 10.5 d)",
+        "description_cn": (
+            "深空轨控救援史上的传奇任务。2010 年 12 月首次入轨（VOI-1）时 500 N OME 主发因陶瓷喷管故障"
+            "于 153 s 提前关机，探测器擦金星 569 km 飞越进入 202.3 d 日心救援轨；"
+            "2011 年 10 月排放 65 kg 不可用氧化剂并以 4×23 N 姿控发动机实施 259 m/s 近日点调相及 2015 年 7 月 DV4（88.7 m/s），"
+            "整整 5 年后于 2015-12-07 以 92 N RCS 完成 195.6 m/s VOI-R1 逆行捕获，稳定观测金星至 2024 年 4 月失联。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 517.6, "dry_mass_kg": 320.0, "area_m2": 8.0, "cr": 1.35, "cd": 2.2,
+            "engine_name": "500 N OME (故障) + 4×23 N 联氨 RCS (92 N, Isp 230 s)", "main_thrust_n": 92.0, "isp_s": 230.0,
+        },
+        "references": [
+            {"title": "JAXA DARTS PDS3 — Akatsuki (vco-v-spice-6-v1.0)", "url": "https://darts.isas.jaxa.jp/planet/project/akatsuki/"},
+            {"title": "Nakamura, M. et al. (2016), AKATSUKI Returns to Venus, Earth Planets Space 68:75", "url": "https://doi.org/10.1186/s40623-016-0457-6"},
+        ],
+    },
+}
+
+
+def build_inner_planet_packages(
+    ephem: DE440Ephemeris,
+    traj_dir: pathlib.Path,
+    only_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Build Mercury & Venus Wave 1 mission packages (domain='inner')."""
+    out_catalog: list[dict[str, Any]] = []
+    inner_ids = ("MARINER_10", "MESSENGER", "BEPICOLOMBO", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI")
+    print("10) Building Inner-Planet (Mercury & Venus) mission packages ...")
+    for mid in inner_ids:
+        if only_ids and mid not in only_ids:
+            continue
+        sp = HPOP_ROOT / "outputs" / f"{mid.lower()}_summary.json"
+        vp = HPOP_ROOT / "outputs" / f"{mid.lower()}_validation.json"
+        csv_path = traj_dir / f"{mid}_full.csv"
+        if not sp.exists() or not csv_path.exists():
+            print(f"  [SKIP] Missing data for {mid}")
+            continue
+        item = json.loads(sp.read_text(encoding="utf-8"))
+        val = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
+        meta = INNER_PLANET_MISSION_META[mid]
+        tgt = meta["target_body"]
+        r_tgt_body = R_MERCURY if tgt == "mercury" else R_VENUS
+        tr = read_inner_planet_csv_trajectory(csv_path, ephem=ephem, target_body=tgt)
+        burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+        min_jd, max_jd = tr["start_jd"], tr["end_jd"]
+
+        me_jds = np.linspace(min_jd, min_jd + 87.97, 96)
+        ve_jds = np.linspace(min_jd, min_jd + 224.70, 96)
+        e_jds = np.linspace(min_jd, min_jd + 365.25, 112)
+        helio_orbits = {
+            "mercury": [[round(float(c), 1) for c in ephem.mercury_heliocentric_state(float(j))[0]] for j in me_jds],
+            "venus": [[round(float(c), 1) for c in ephem.venus_heliocentric_state(float(j))[0]] for j in ve_jds],
+            "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_jds],
+        }
+
+        benchmarks: list[dict[str, str]] = []
+        if "benchmarks" in val and isinstance(val["benchmarks"], list):
+            for b in val["benchmarks"]:
+                benchmarks.append({
+                    "metric": str(b.get("metric", "")),
+                    "historical": str(b.get("historical", "")),
+                    "reconstructed": str(b.get("reconstructed", "")),
+                })
+        elif "arcs" in val and isinstance(val["arcs"], list):
+            benchmarks.append({
+                "metric": "地球双曲线逃逸能量 (C3)",
+                "historical": f"{val.get('mission_benchmarks', {}).get('launch_c3_ref_km2s2', item.get('c3_km2_s2'))} km²/s²",
+                "reconstructed": f"{item.get('c3_km2_s2', 0.0):.3f} km²/s²",
+            })
+            for a in val["arcs"]:
+                if a.get("status") == "ok":
+                    benchmarks.append({
+                        "metric": f"{a['label']} ({a['frame']}, {a['n_samples']} 点)",
+                        "historical": val.get("primary_reference_source", "Agency SPICE SPK"),
+                        "reconstructed": f"RMSE {a['pos_rmse_km']:,.1f} km (中位 {a['pos_median_km']:,.1f} km), 速度 RMSE {a['vel_rmse_ms']:.2f} m/s",
+                    })
+        elif "helio_cruise_comparison" in val:
+            hc = val["helio_cruise_comparison"]
+            benchmarks.append({
+                "metric": f"日心全周期实测对比 ({hc['n_points']} 点, {hc['span_days']:.0f} 天)",
+                "historical": val.get("source", "ESA SPICE SPK"),
+                "reconstructed": f"中位误差 {hc['pos_median_km']:,.1f} km ({hc['pos_rel_median_pct']:.4f}%), 速度 RMSE {hc['vel_rmse_ms']:.2f} m/s",
+            })
+            for fk, fb in val.get("flyby_comparisons", {}).items():
+                if isinstance(fb, dict) and "ref_alt_km" in fb:
+                    benchmarks.append({
+                        "metric": f"飞越 {fk.upper()}",
+                        "historical": f"{fb['ref_alt_km']:,.1f} km ({fb['ref_v_rel_kms']:.3f} km/s)",
+                        "reconstructed": f"{fb['hpop_alt_km']:,.1f} km ({fb['hpop_v_rel_kms']:.3f} km/s, Δh={fb['alt_err_km']:+.1f} km)",
+                    })
+
+        prop_used = round(float(item["initial_mass_kg"]) - float(item["final_mass_kg"]), 2)
+        min_alt_key = "min_mercury_alt_km" if tgt == "mercury" else "min_venus_alt_km"
+        min_tgt_r = tr["min_r_mercury_km"] if tgt == "mercury" else tr["min_r_venus_km"]
+        metrics: dict[str, Any] = {
+            "tof_days": tr["tof_days"],
+            "total_dv_ms": round(float(item["total_dv_ms"]), 2),
+            "spacecraft_dv_ms": round(float(item["total_dv_ms"]), 2),
+            "propellant_used_kg": prop_used,
+            "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
+            min_alt_key: round(min_tgt_r - r_tgt_body, 1),
+            "min_sun_au": tr["min_r_sun_au"],
+            "mass_initial_kg": tr["mass_initial_kg"],
+            "mass_final_kg": tr["mass_final_kg"],
+            "science_orbit_label": meta["tour_label"],
+        }
+        pkg = {
+            "mission_id": mid,
+            "domain": "inner",
+            "category": meta["category"],
+            "category_cn": meta["category_cn"],
+            "target_body": tgt,
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "country": meta["country"],
+            "agency": meta["agency_full"],
+            "cospar_id": meta["cospar_id"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "launch_vehicle": meta["launch_vehicle"],
+            "launch_site": meta["launch_site"],
+            "orbit_type_cn": meta["orbit_type_cn"],
+            "orbit_type_en": meta["orbit_type_en"],
+            "description_cn": meta["description_cn"],
+            "converged": bool(item.get("converged", True)),
+            "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
+            "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+            "helio_orbits": helio_orbits,
+            "spacecraft": meta["spacecraft"],
+            "spacecraft_image": get_spacecraft_image_meta(mid),
+            "metrics": metrics,
+            "benchmarks": benchmarks,
+            "maneuvers": burns,
+            "phases": tr["phases"],
+            "references": meta["references"],
+            "hpop_model": {
+                "ephemeris": "JPL DE440s (日心 ICRF 全八大行星精密星历)",
+                "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐，离地逃逸与地球借力段)",
+                "target_gravity": "HgM005 J2 (IAU 2015 水星极轴)" if tgt == "mercury" else "MGNP180U J2 (IAU 2015 金星逆行极轴)",
+                "third_bodies": "太阳、水/金/地/月/火/木/土/天/海全九天体 N 体引力摄动",
+                "non_gravitational": "圆锥影太阳光压 (SRP) + 1PN 广义相对论" + (" + VIRA 平滑金星大气阻力" if tgt == "venus" else ""),
+                "integrator": "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力)",
+            },
+            "trajectory": tr["series"],
+            "branches": [
+                {
+                    "branch_id": "primary",
+                    "name_cn": meta["primary_cn"],
+                    "name_en": meta["primary_en"],
+                    "is_primary": True,
+                    "color": "#f59e0b" if tgt == "venus" else "#cbd5e1",
+                }
+            ],
+        }
+        (MISSIONS_OUT / f"{mid}.json").write_text(
+            json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        out_catalog.append({
+            "mission_id": mid,
+            "domain": "inner",
+            "category": meta["category"],
+            "category_cn": meta["category_cn"],
             "name_cn": meta["name_cn"],
             "name_en": meta["name_en"],
             "agency": meta["agency"],
@@ -5280,6 +6076,9 @@ def build_all(only_mars: bool = False) -> None:
         # --- Part J: Small-Body Exploration Missions (DART, Hera, OSIRIS-REx, Stardust, Rosetta, Lucy) ---
         catalog.extend(build_small_body_packages(ephem, traj_dir))
 
+        # --- Part K: Inner-Planet Exploration Missions (Mercury & Venus Wave 1) ---
+        catalog.extend(build_inner_planet_packages(ephem, traj_dir))
+
         catalog_payload = {
             "generated_by": "webui/build_data.py",
             "textures": tex_status,
@@ -5361,6 +6160,25 @@ if __name__ == "__main__":
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"\nDone (--only-small-bodies)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    elif "--only-inner" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            if only_ids:
+                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
+            else:
+                catalog = [m for m in prev.get("missions", []) if m.get("domain") != "inner" and m.get("category") not in ("mercury", "venus")]
+            catalog.extend(build_inner_planet_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-inner)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
         finally:
             ephem.close()
     else:

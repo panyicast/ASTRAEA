@@ -1,0 +1,107 @@
+{
+  "mission_id": "MARINER_10",
+  "cospar_id": "1973-085A",
+  "validated_at_utc": "2026-12-20T11:16:50Z",
+  "public_ephemeris_available": false,
+  "validation_mode": "official_flight_report_benchmark",
+  "searched_sources": [
+    {
+      "source": "JPL Horizons API (-107 / Mariner 10)",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-107'&OBJ_DATA='YES'&MAKE_EPHEM='NO'",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "JPL Horizons API (-76 / Mariner 10 alt)",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='-76'&OBJ_DATA='YES'&MAKE_EPHEM='NO'",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "NAIF PDS SPICE (MARINER10 directory)",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MARINER10/",
+      "status": null,
+      "accessible": false,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "ESA SPICE Service Directory",
+      "url": "https://spiftp.esac.esa.int/data/SPICE/",
+      "status": 200,
+      "accessible": true,
+      "bytes_read": 6029,
+      "keyword_matches": [],
+      "snippet": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n<html>\n <head>\n  <title>Index of /data/SPICE</title>\n </head>\n <body>\n<h1>Index of /data/SPICE</h1>\n  <table>\n   <tr><th valign=\"top\"><img src=\"/icons/blank.gif\" alt=\"[ICO]\"></th><th><a href=\"?C=N;O=D\">Name</a></th><th><a href=\"?C=M;O=A\">Last m"
+    },
+    {
+      "source": "NASA NTRS Citations API (Mariner 10)",
+      "url": "https://ntrs.nasa.gov/api/citations/search?q=Mariner+10+trajectory+SP-424&page.size=3",
+      "status": 403,
+      "accessible": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ],
+  "conclusion": "No downloadable public SPICE/Horizons spacecraft ephemeris archive was retrieved in this run: JPL Horizons (-107/-76) and NAIF MARINER10 timed out, NASA NTRS API returned non-200/inaccessible, and ESA SPICE (HTTP 200) does not archive the NASA Mariner 10 mission (no MARINER folder). Per AGENTS.md §3.5, all searched sources are logged above and validation transparently compares against official NASA SP-424 and JPL TM 33-734 milestones.",
+  "benchmarks": [
+    {
+      "metric": "Earth Departure Epoch (Atlas-Centaur)",
+      "historical": "1973-11-03T05:45:00Z",
+      "reconstructed": "1973-11-03T05:45:00Z",
+      "delta": "0.0 s (exact launch epoch)"
+    },
+    {
+      "metric": "Earth Departure C3 (km²/s²)",
+      "historical": "~18.4 km²/s² (NASA SP-424)",
+      "reconstructed": "18.354 km²/s²",
+      "delta": "-0.05 km²/s²"
+    },
+    {
+      "metric": "Total Post-Launch Δv (m/s)",
+      "historical": "~110-140 m/s (nominal TCMs)",
+      "reconstructed": "128.96 m/s",
+      "delta": "within historical hydrazine budget"
+    },
+    {
+      "metric": "End-of-Mission Epoch (GN2 Depletion)",
+      "historical": "1975-03-24",
+      "reconstructed": "1975-03-24T12:00:00.000Z",
+      "delta": "TOF=506.26 d"
+    },
+    {
+      "metric": "Mass Profile (Initial / Dry / Final)",
+      "historical": "502.9 kg wet / 473.9 kg dry",
+      "reconstructed": "502.9 / 473.9 / 475.531 kg (margin +1.631 kg)",
+      "delta": "PASS (final > dry)"
+    },
+    {
+      "metric": "Venus GA Closest Approach",
+      "historical": "alt=5768.0 km @ 1974-02-05T17:01:00Z",
+      "reconstructed": "alt=6080.1 km @ 1974-02-05T17:01:00.000Z (v_rel=10.964 km/s)",
+      "delta": "d_alt=+312.1 km"
+    },
+    {
+      "metric": "Mercury-1 GA Closest Approach",
+      "historical": "alt=704.0 km @ 1974-03-29T20:47:00Z",
+      "reconstructed": "alt=987.8 km @ 1974-03-29T20:44:51.683Z (v_rel=11.085 km/s)",
+      "delta": "d_alt=+283.8 km"
+    },
+    {
+      "metric": "Mercury-2 GA Closest Approach",
+      "historical": "alt=48069.0 km @ 1974-09-21T20:59:00Z",
+      "reconstructed": "alt=48069.3 km @ 1974-09-21T20:59:00.000Z (v_rel=10.503 km/s)",
+      "delta": "d_alt=+0.3 km"
+    },
+    {
+      "metric": "Mercury-3 GA Closest Approach",
+      "historical": "alt=327.0 km @ 1975-03-16T22:39:00Z",
+      "reconstructed": "alt=327.0 km @ 1975-03-16T22:39:00.000Z (v_rel=11.214 km/s)",
+      "delta": "d_alt=+0.0 km"
+    }
+  ],
+  "references": [
+    "Dunne, J. A. & Burgess, E. (1978), The Voyage of Mariner 10, NASA SP-424",
+    "JPL TM 33-734 (1976), Mariner Venus-Mercury 1973 Project Final Report"
+  ]
+}

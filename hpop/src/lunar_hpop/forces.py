@@ -20,13 +20,19 @@ from .constants import (
     GM_SUN,
     GM_URANUS,
     GM_VENUS,
+    J2_MERCURY,
+    J2_VENUS,
     OMEGA_EARTH,
     OMEGA_MARS,
+    OMEGA_MERCURY,
+    OMEGA_VENUS,
     P_SRP_1AU,
     R_EARTH,
     R_MARS,
+    R_MERCURY,
     R_MOON,
     R_SUN,
+    R_VENUS,
 )
 from .ephemeris import DE440Ephemeris
 from .gravity import SphericalHarmonicsGravity
@@ -82,6 +88,37 @@ def mars_atmosphere_density(alt_km: float) -> float:
     if alt_km < 0.0:
         alt_km = -5.0 * math.tanh(-alt_km / 5.0)
     return float(math.exp(float(_MARS_LOG_RHO_INTERP(alt_km))))
+
+
+# VIRA / Magellan reference Venus upper-atmosphere density knots (h_km, rho kg/m^3)
+_VENUS_ATMOS_H = np.array([100.0, 120.0, 130.0, 135.0, 140.0, 150.0, 160.0, 180.0, 200.0, 250.0], dtype=float)
+_VENUS_ATMOS_RHO = np.array([
+    3.5e-4, 1.5e-6, 1.2e-7, 3.0e-8, 7.5e-9,
+    6.0e-10, 8.0e-11, 2.5e-12, 1.2e-13, 2.0e-15,
+], dtype=float)
+_VENUS_LOG_RHO_INTERP = PchipInterpolator(_VENUS_ATMOS_H, np.log(_VENUS_ATMOS_RHO), extrapolate=True)
+
+
+def venus_atmosphere_density(alt_km: float) -> float:
+    """Return smooth C1 Venus atmospheric density (kg/m^3) for altitude alt_km (< 250 km)."""
+    if alt_km >= 250.0:
+        return 0.0
+    if alt_km < 100.0:
+        alt_km = 100.0 - 10.0 * math.tanh((100.0 - alt_km) / 10.0)
+    return float(math.exp(float(_VENUS_LOG_RHO_INTERP(alt_km))))
+
+
+def _pole_unit_vector(ra_deg: float, dec_deg: float) -> np.ndarray:
+    """IAU 2015 spin pole unit vector in ICRF/EME2000 from right ascension and declination (deg)."""
+    ra = math.radians(ra_deg)
+    dec = math.radians(dec_deg)
+    c_dec = math.cos(dec)
+    return np.array([c_dec * math.cos(ra), c_dec * math.sin(ra), math.sin(dec)], dtype=float)
+
+
+# IAU 2015 spin pole unit vectors in ICRF/EME2000
+_MERCURY_POLE_HAT = _pole_unit_vector(281.01, 61.45)
+_VENUS_POLE_HAT = _pole_unit_vector(272.76, 67.16)
 
 
 def _norm3(v: np.ndarray) -> float:
@@ -150,7 +187,7 @@ class SpacecraftConfig:
 
 @dataclass
 class ForceModelConfig:
-    central_body: str = "earth"  # "earth" | "sun" | "mars"
+    central_body: str = "earth"  # "earth" | "sun" | "mars" | "mercury" | "venus"
     earth_degree: int = 8
     moon_degree: int = 8
     mars_degree: int = 8
@@ -158,16 +195,19 @@ class ForceModelConfig:
     use_moon: bool = True
     use_moon_harmonics: bool = True
     use_mars_harmonics: bool = True
+    use_mercury_j2: bool = True
+    use_venus_j2: bool = True
     use_sun_and_planets: bool = True
     use_srp: bool = True
     use_drag: bool = True
     use_mars_drag: bool = False
+    use_venus_drag: bool = False
     use_relativity: bool = True
     adaptive_harmonics: bool = False
 
 
 class HPOPForceModel:
-    """Unified ICRF high-precision force model supporting Earth-, Sun-, and Mars-centered frames."""
+    """Unified ICRF high-precision force model supporting Earth-, Sun-, Mars-, Mercury-, and Venus-centered frames."""
 
     def __init__(
         self,
@@ -199,6 +239,10 @@ class HPOPForceModel:
             return self._acceleration_sun_centered(jd_tdb, r_km, v_kms, m_kg)
         if cb == "mars":
             return self._acceleration_mars_centered(jd_tdb, r_km, v_kms, m_kg)
+        if cb == "mercury":
+            return self._acceleration_mercury_centered(jd_tdb, r_km, v_kms, m_kg)
+        if cb == "venus":
+            return self._acceleration_venus_centered(jd_tdb, r_km, v_kms, m_kg)
 
         r_mag = _norm3(r_km)
         inv_r3 = 1.0 / (r_mag * r_mag * r_mag)
@@ -368,6 +412,12 @@ class HPOPForceModel:
                 r_m = bodies["mars"]
                 if _norm3(r_km - r_m) < 50.0 * R_MARS:
                     nu = min(nu, conical_shadow_factor(r_km - r_m, -r_m, R_MARS))
+                r_me = bodies["mercury"]
+                if _norm3(r_km - r_me) < 50.0 * R_MERCURY:
+                    nu = min(nu, conical_shadow_factor(r_km - r_me, -r_me, R_MERCURY))
+                r_ve = bodies["venus"]
+                if _norm3(r_km - r_ve) < 50.0 * R_VENUS:
+                    nu = min(nu, conical_shadow_factor(r_km - r_ve, -r_ve, R_VENUS))
             if nu > 0.0:
                 p_mag_kms2 = (
                     nu
@@ -463,5 +513,147 @@ class HPOPForceModel:
             rv = float(np.dot(r_km, v_kms))
             coef = GM_MARS / (C_LIGHT * C_LIGHT * (r_mag**3))
             acc = acc + coef * ((4.0 * GM_MARS / r_mag - v2) * r_km + 4.0 * rv * v_kms)
+
+        return acc
+
+    def _acceleration_mercury_centered(
+        self,
+        jd_tdb: float,
+        r_km: np.ndarray,
+        v_kms: np.ndarray,
+        m_kg: float,
+    ) -> np.ndarray:
+        """Mercury-centered ICRF (MeCI) acceleration (central + J2 + N-body + SRP + 1PN)."""
+        r_mag = _norm3(r_km)
+        acc = -GM_MERCURY / (r_mag * r_mag * r_mag) * r_km
+
+        # Exact non-singular Cartesian J2 oblateness using IAU 2015 spin pole
+        if self.cfg.use_mercury_j2 and (
+            (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_MERCURY)
+        ):
+            r_dot_p = float(np.dot(r_km, _MERCURY_POLE_HAT))
+            sin_phi = r_dot_p / r_mag
+            coef_j2 = -1.5 * J2_MERCURY * GM_MERCURY * (R_MERCURY * R_MERCURY) / (r_mag**5)
+            acc = acc + coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _MERCURY_POLE_HAT)
+
+        if self.cfg.use_sun_and_planets or self.cfg.use_srp:
+            bodies = self.ephem.all_perturbing_positions_mercury_centered(jd_tdb)
+        else:
+            bodies = {}
+
+        if self.cfg.use_sun_and_planets:
+            for name, gm in (
+                ("sun", GM_SUN),
+                ("venus", GM_VENUS),
+                ("earth", GM_EARTH),
+                ("moon", GM_MOON),
+                ("mars", GM_MARS),
+                ("jupiter", GM_JUPITER),
+                ("saturn", GM_SATURN),
+            ):
+                r_b = bodies[name]
+                r_rel = r_km - r_b
+                d_sc_b = _norm3(r_rel)
+                d_b = _norm3(r_b)
+                acc = acc - gm * (r_rel / (d_sc_b * d_sc_b * d_sc_b) + r_b / (d_b * d_b * d_b))
+
+        if self.cfg.use_srp and m_kg > 0.0:
+            r_sun = bodies["sun"]
+            r_sc_to_sun = r_sun - r_km
+            d_sc_sun = _norm3(r_sc_to_sun)
+            nu_merc = conical_shadow_factor(r_km, r_sun, R_MERCURY)
+            if nu_merc > 0.0:
+                p_mag_kms2 = (
+                    nu_merc
+                    * P_SRP_1AU
+                    * ((AU_KM / d_sc_sun) ** 2)
+                    * self.sc.cr
+                    * (self.sc.area_m2 / m_kg)
+                    * 1e-3
+                )
+                acc = acc - p_mag_kms2 * (r_sc_to_sun / d_sc_sun)
+
+        if self.cfg.use_relativity:
+            v2 = float(np.dot(v_kms, v_kms))
+            rv = float(np.dot(r_km, v_kms))
+            coef = GM_MERCURY / (C_LIGHT * C_LIGHT * (r_mag**3))
+            acc = acc + coef * ((4.0 * GM_MERCURY / r_mag - v2) * r_km + 4.0 * rv * v_kms)
+
+        return acc
+
+    def _acceleration_venus_centered(
+        self,
+        jd_tdb: float,
+        r_km: np.ndarray,
+        v_kms: np.ndarray,
+        m_kg: float,
+    ) -> np.ndarray:
+        """Venus-centered ICRF (VCI) acceleration (central + J2 + N-body + SRP + Venus drag + 1PN)."""
+        r_mag = _norm3(r_km)
+        acc = -GM_VENUS / (r_mag * r_mag * r_mag) * r_km
+
+        # Exact non-singular Cartesian J2 oblateness using IAU 2015 spin pole
+        if self.cfg.use_venus_j2 and (
+            (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_VENUS)
+        ):
+            r_dot_p = float(np.dot(r_km, _VENUS_POLE_HAT))
+            sin_phi = r_dot_p / r_mag
+            coef_j2 = -1.5 * J2_VENUS * GM_VENUS * (R_VENUS * R_VENUS) / (r_mag**5)
+            acc = acc + coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _VENUS_POLE_HAT)
+
+        if self.cfg.use_sun_and_planets or self.cfg.use_srp:
+            bodies = self.ephem.all_perturbing_positions_venus_centered(jd_tdb)
+        else:
+            bodies = {}
+
+        if self.cfg.use_sun_and_planets:
+            for name, gm in (
+                ("sun", GM_SUN),
+                ("mercury", GM_MERCURY),
+                ("earth", GM_EARTH),
+                ("moon", GM_MOON),
+                ("mars", GM_MARS),
+                ("jupiter", GM_JUPITER),
+                ("saturn", GM_SATURN),
+            ):
+                r_b = bodies[name]
+                r_rel = r_km - r_b
+                d_sc_b = _norm3(r_rel)
+                d_b = _norm3(r_b)
+                acc = acc - gm * (r_rel / (d_sc_b * d_sc_b * d_sc_b) + r_b / (d_b * d_b * d_b))
+
+        if self.cfg.use_srp and m_kg > 0.0:
+            r_sun = bodies["sun"]
+            r_sc_to_sun = r_sun - r_km
+            d_sc_sun = _norm3(r_sc_to_sun)
+            nu_venus = conical_shadow_factor(r_km, r_sun, R_VENUS)
+            if nu_venus > 0.0:
+                p_mag_kms2 = (
+                    nu_venus
+                    * P_SRP_1AU
+                    * ((AU_KM / d_sc_sun) ** 2)
+                    * self.sc.cr
+                    * (self.sc.area_m2 / m_kg)
+                    * 1e-3
+                )
+                acc = acc - p_mag_kms2 * (r_sc_to_sun / d_sc_sun)
+
+        if self.cfg.use_venus_drag and m_kg > 0.0:
+            alt_km = r_mag - R_VENUS
+            if alt_km < 250.0:
+                rho = venus_atmosphere_density(alt_km)
+                if rho > 0.0:
+                    omega_vec = OMEGA_VENUS * _VENUS_POLE_HAT
+                    v_atm = np.cross(omega_vec, r_km)
+                    v_rel = v_kms - v_atm
+                    v_rel_mag_ms = _norm3(v_rel) * 1000.0
+                    factor = -0.5 * rho * self.sc.cd * (self.sc.area_m2 / m_kg) * v_rel_mag_ms
+                    acc = acc + factor * v_rel
+
+        if self.cfg.use_relativity:
+            v2 = float(np.dot(v_kms, v_kms))
+            rv = float(np.dot(r_km, v_kms))
+            coef = GM_VENUS / (C_LIGHT * C_LIGHT * (r_mag**3))
+            acc = acc + coef * ((4.0 * GM_VENUS / r_mag - v2) * r_km + 4.0 * rv * v_kms)
 
         return acc

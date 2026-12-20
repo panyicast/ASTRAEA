@@ -17,6 +17,7 @@ GM_NEPTUNE = 6836527.100580
 # Reference radii (km)
 R_EARTH = 6378.1363
 R_MOON = 1737.4
+R_MERCURY = 2439.7
 R_VENUS = 6051.8
 R_MARS = 3396.19
 R_MARS_MEAN = 3389.5
@@ -34,9 +35,15 @@ G0_KM_S2 = 9.80665e-3
 # Solar radiation pressure at 1 AU (N/m^2 = kg / (m * s^2))
 P_SRP_1AU = 4.56e-6
 
+# Planetary J2 oblateness coefficients (HgM005 / MGNP180U)
+J2_MERCURY = 5.032e-5
+J2_VENUS = 4.458e-6
+
 # Sidereal rotation rates (rad/s)
 OMEGA_EARTH = 7.292115146706979e-5
 OMEGA_MARS = 7.088218127178316e-5
+OMEGA_MERCURY = 1.2400134412426198e-6
+OMEGA_VENUS = -2.9923691869737844e-7  # retrograde rotation
 
 # Time constants
 SECONDS_PER_DAY = 86400.0
@@ -46,4 +53,6 @@ TT_MINUS_TAI = 32.184
 
 # System characteristic values
 MOON_SOI_APPROX_KM = 66183.0
+MERCURY_SOI_APPROX_KM = 112000.0
+VENUS_SOI_APPROX_KM = 616000.0
 MARS_SOI_APPROX_KM = 577000.0

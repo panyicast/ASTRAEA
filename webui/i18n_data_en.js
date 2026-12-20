@@ -316,6 +316,10 @@ export const EXACT_EN = {
 };
 
 export const MISSION_DESC_EN = {
+  "AKATSUKI":
+    "JAXA's Venus Climate Orbiter (PLANET-C, COSPAR 2010-020D). Launched 20 May 2010 on an H-IIA F17, a ceramic nozzle/valve failure aborted its 500 N OME burn during VOI-1 on 6–7 December 2010 after ~153 s, leaving it on a 202.3 d heliocentric rescue orbit (569 km Venus flyby). After jettisoning ~65 kg of unusable oxidizer in October 2011 and executing 259 m/s of perihelion phasing burns plus an 88.7 m/s DV4 in July 2015 with its four 23 N hydrazine RCS thrusters, Akatsuki performed a 195.6 m/s VOI-R1 on 7 December 2015 into a 413 × 440,000 km retrograde equatorial Venus orbit (~10.5 d after trim) and operated until April 2024.",
+  "BEPICOLOMBO":
+    "Joint ESA/JAXA flagship dual-orbiter Mercury mission (COSPAR 2018-080A: MTM + MPO + Mio/MMO + MOSIF). Launched 20 October 2018 on an Ariane 5, its Mercury Transfer Module used two QinetiQ T6 gridded ion thrusters (290 mN, Isp 4,300 s) across nine planetary gravity assists (1 Earth, 2 Venus, 6 Mercury) over eight years before separating the MTM on 3 September 2026 and entering Mercury orbit in November 2026.",
   "01_CE1":
     "China's first lunar orbiter. Constrained by Long March 3A payload capacity, Chang'e-1 used an innovative 16 h → 24 h → 48 h highly elliptical Earth phasing orbit sequence, entering trans-lunar injection on 31 October 2007 after three perigee burns. Three lunar orbit insertion burns placed it into a 200 km, 90° polar circular orbit before a controlled lunar impact in March 2009.",
   "02_CE2":
@@ -384,6 +388,12 @@ export const MISSION_DESC_EN = {
     "NASA's longest-serving, highest-resolution lunar mapping orbiter, co-launched with LCROSS. After a 4.5-day direct transfer and five 356 N hydrazine finite-burn LOI stages (LOI-1~5) into a 30 × 216 km quasi-frozen polar commissioning orbit, MOI-1/2 transitioned it into a 50 × 50 km (113 min) polar mapping orbit.",
   "LUNAR_PROSPECTOR":
     "NASA's first Discovery-class lunar mission, using a spin-stabilized bus with 2×22 N axial hydrazine thrusters. After a 105-hour direct transfer and three LOI burns into a 100 km polar orbit, extended-mission burns lowered it to 40 km and 30 km before a controlled south-pole impact.",
+  "MAGELLAN":
+    "NASA's landmark Venus radar-mapping and gravity-science orbiter (COSPAR 1989-033B). Deployed from Space Shuttle Atlantis (STS-30) on 4 May 1989 atop an IUS booster onto a 1.5-rev Type IV trajectory, its Star 48B solid rocket motor fired for ~84 s on 10 August 1990 into a polar elliptical mapping orbit (294 × 8,467 km, i=85.5°). Between May and August 1993, Magellan performed humanity's first planetary aerobraking campaign (730 drag passes, ~1,220 m/s equivalent Δv saved with zero propellant) to circularize into a 197 × 541 km (94 min) gravity-mapping orbit.",
+  "MARINER_10":
+    "NASA's historic Mariner Venus-Mercury 1973 probe (COSPAR 1973-085A), humanity's first mission to use an interplanetary gravity assist and the first spacecraft to visit Mercury. Launched 3 November 1973 on an Atlas-Centaur, it flew 5,768 km past Venus on 5 February 1974 into a 2:1 solar resonant orbit with Mercury, completing three Mercury flybys (29 Mar 1974, 21 Sep 1974, 16 Mar 1975 — closest pass 327 km) until exhausting GN2 attitude gas on 24 March 1975.",
+  "MESSENGER":
+    "NASA/JHU-APL's MErcury Surface, Space ENvironment, GEochemistry, and Ranging orbiter (COSPAR 2004-030A), the first spacecraft to orbit Mercury. Launched 3 August 2004 on a Delta II 7925H, it executed six planetary gravity assists (1 Earth, 2 Venus, 3 Mercury) and five LEROS-1b 645 N deep-space maneuvers over 6.6 years before Mercury Orbit Insertion on 18 March 2011 into a 12 h polar orbit, later lowered to 8 h via OCM-7/8 until its controlled surface impact on 30 April 2015.",
   "MARS_2020":
     "NASA's flagship Mars sample-caching and extraterrestrial rotorcraft mission carrying the 1,025 kg Perseverance rover and 1.8 kg Ingenuity helicopter. Launched 30 July 2020 on an Atlas V 541 (C3 = 14.46 km²/s²) and targeted via TCM-1/2/3, it jettisoned its 539 kg cruise stage on 18 February 2021, entered Mars's atmosphere at 128 km (-15.5° FPA), and soft-landed in Jezero Crater via 21.5 m supersonic chute and Sky Crane.",
   "MARS_EXPRESS":
@@ -406,6 +416,8 @@ export const MISSION_DESC_EN = {
     "ESA's first lunar mission and humanity's first deep-space flight to spiral from geostationary transfer orbit to lunar resonance capture using solar electric propulsion (PPS-1350-G Hall thruster, 68 mN, Isp 1,640 s), ending with a controlled impact in Lacus Excellentiae.",
   "TIANWEN_1":
     "China's first independent Mars mission, achieving orbiting, landing, and roving in a single launch. Sent onto a Mars transfer by Long March 5 Y4 (5,000 kg), it executed a 9 October 2020 deep-space maneuver (DSM) and 202-day cruise before a 3,000 N MOI burn on 10 February 2021; after polar plane-change and 2-Sol parking reconnaissance, it released the 1,285 kg Zhurong lander/rover for soft landing in Utopia Planitia on 14 May 2021 while the orbiter moved into an 8.2 h relay orbit and 7.08 h global remote-sensing orbit.",
+  "VENUS_EXPRESS":
+    "ESA's first mission to Venus (COSPAR 2005-045A), adapting the Mars Express bus for the inner solar system. Launched 9 November 2005 on a Soyuz-Fregat, its 400 N S400 main engine fired for ~50 min on 11 April 2006 (1,255 m/s) into a 9-day polar capture orbit, then lowered via ALM-1..5 and PCM-1 into a 24 h polar science orbit (250 × 66,547 km). After 8.5 years of atmospheric and surface mapping it performed the 2014 aerobraking campaign down to 129.2 km before entering Venus's atmosphere in early 2015.",
   "VOYAGER_1":
     "The farthest human-made object from Earth. Launched 5 September 1977 on a Titan IIIE/Centaur (C3 = 105.2 km²/s²), it flew past Jupiter on 5 March 1979 and Saturn/Titan on 12 November 1980, deflecting 35° north of the ecliptic; after capturing the iconic 'Pale Blue Dot' portrait in 1990, it crossed the heliopause into interstellar space on 25 August 2012 and reached ~172.6 AU by late 2026.",
   "VOYAGER_2":

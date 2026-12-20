@@ -1,0 +1,15 @@
+{
+  "mission_id": "HAYABUSA2",
+  "source": "JAXA/JPL Horizons (-37, Hayabusa2 / Hayabusa2# SEP Ephemeris)",
+  "scid": "-37",
+  "helio_cruise_comparison": {
+    "n_points": 895,
+    "span_days": 4470.0,
+    "pos_rmse_km": 111835.76,
+    "pos_median_km": 43053.37,
+    "pos_max_km": 771573.09,
+    "pos_rmse_au": 0.000748,
+    "pos_rel_median_pct": 0.0277,
+    "vel_rmse_ms": 23.48
+  }
+}

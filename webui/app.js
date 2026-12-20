@@ -26,11 +26,25 @@ import {
 
 const R_EARTH_KM = 6378.137;
 const R_MOON_KM = 1737.4;
+const R_MERCURY_KM = 2439.7;
+const R_VENUS_KM = 6051.8;
 const R_MARS_KM = 3396.19;
 const AU_KM = 149597870.7;
-const KM_PER_UNIT = 10000.0; // 1 scene unit = 10,000 km (Earth/Moon/Mars-centered)
-const KM_PER_UNIT_HELIO = 10000000.0; // 1 scene unit = 10,000,000 km in Heliocentric ICRF (Mars)
+const KM_PER_UNIT = 10000.0; // 1 scene unit = 10,000 km (Earth/Moon/Mars/Mercury/Venus-centered)
+const KM_PER_UNIT_HELIO = 10000000.0; // 1 scene unit = 10,000,000 km in Heliocentric ICRF (Mars/Inner)
 const KM_PER_UNIT_OUTER_HELIO = 100000000.0; // 1 scene unit = 100,000,000 km (~0.668 AU) for Outer Planets
+
+function isInnerMission(m) {
+  return !!(m && (m.domain === "inner" || m.category === "mercury" || m.category === "venus"));
+}
+
+function isMercuryMission(m) {
+  return !!(m && (m.category === "mercury" || m.target_body === "mercury"));
+}
+
+function isVenusMission(m) {
+  return !!(m && (m.category === "venus" || m.target_body === "venus"));
+}
 
 function isMarsMission(m) {
   return !!(m && (m.domain === "mars" || m.category === "mars"));
@@ -411,6 +425,175 @@ marsAtmoGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.065, 48, 36), marsAt
 marsGroup.visible = false;
 scene.add(marsGroup);
 
+// Procedural Mercury visual (cratered silicate grey-brown surface + subtle rim halo)
+function createFallbackMercuryTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0.0, "#7c7771");
+  grad.addColorStop(0.5, "#8f8980");
+  grad.addColorStop(1.0, "#726d67");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 256);
+  let seed = 4201;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 160; i++) {
+    const x = rnd() * 512;
+    const y = rnd() * 256;
+    const r = 2 + rnd() * 14;
+    const shade = rnd() > 0.45 ? "rgba(62,58,54,0.34)" : "rgba(182,175,165,0.25)";
+    ctx.fillStyle = shade;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    if (r > 7) {
+      ctx.strokeStyle = "rgba(210,204,195,0.22)";
+      ctx.lineWidth = 1.0;
+      ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const mercuryGroup = new THREE.Group();
+const mercuryTex = createFallbackMercuryTexture();
+const mercuryMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 56, 42),
+  new THREE.MeshStandardMaterial({
+    map: mercuryTex,
+    bumpMap: mercuryTex,
+    bumpScale: 0.025,
+    roughness: 0.94,
+    metalness: 0.04,
+  })
+);
+mercuryGroup.add(mercuryMesh);
+const mercuryRimMat = new THREE.ShaderMaterial({
+  uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) } },
+  vertexShader: `
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPos = worldPos.xyz;
+      vWorldNormal = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uSunDir;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec3 N = normalize(vWorldNormal);
+      vec3 V = normalize(cameraPosition - vWorldPos);
+      float limb = clamp(-dot(N, V) / 0.35, 0.0, 1.0);
+      float dayFactor = smoothstep(-0.2, 0.45, dot(N, normalize(uSunDir)));
+      vec3 col = vec3(0.76, 0.72, 0.66);
+      float alpha = pow(limb, 3.0) * 0.28 * dayFactor;
+      gl_FragColor = vec4(col * alpha, alpha);
+    }
+  `,
+  blending: THREE.AdditiveBlending,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false,
+});
+mercuryGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.035, 36, 28), mercuryRimMat));
+mercuryGroup.visible = false;
+scene.add(mercuryGroup);
+
+// Procedural Venus visual (creamy golden-amber sulfuric cloud bands + dense Fresnel atmosphere)
+function createFallbackVenusTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0.0, "#b8965c");
+  grad.addColorStop(0.18, "#dfc282");
+  grad.addColorStop(0.35, "#f0d8a2");
+  grad.addColorStop(0.50, "#e5c37d");
+  grad.addColorStop(0.68, "#d4ab62");
+  grad.addColorStop(0.84, "#e8cd8e");
+  grad.addColorStop(1.0, "#b59256");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 256);
+  // Subtle chevron-like super-rotating cloud streaks
+  let seed = 8904;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 48; i++) {
+    const y = rnd() * 256;
+    const h = 4 + rnd() * 14;
+    ctx.fillStyle = rnd() > 0.5 ? "rgba(255,244,205,0.16)" : "rgba(165,120,52,0.15)";
+    ctx.beginPath();
+    ctx.ellipse(rnd() * 512, y, 80 + rnd() * 140, h, (rnd() - 0.5) * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const venusGroup = new THREE.Group();
+const venusTex = createFallbackVenusTexture();
+const venusMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 64, 48),
+  new THREE.MeshStandardMaterial({
+    map: venusTex,
+    roughness: 0.72,
+    metalness: 0.02,
+  })
+);
+venusGroup.add(venusMesh);
+const venusAtmoGroup = new THREE.Group();
+venusAtmoGroup.visible = state.showAtmosphere;
+venusGroup.add(venusAtmoGroup);
+const venusAtmoMat = new THREE.ShaderMaterial({
+  uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) } },
+  vertexShader: `
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPos = worldPos.xyz;
+      vWorldNormal = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uSunDir;
+    varying vec3 vWorldNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec3 N = normalize(vWorldNormal);
+      vec3 V = normalize(cameraPosition - vWorldPos);
+      float limb = clamp(-dot(N, V) / 0.45, 0.0, 1.0);
+      float dayFactor = smoothstep(-0.26, 0.42, dot(N, normalize(uSunDir)));
+      vec3 col = vec3(0.98, 0.84, 0.48);
+      float alpha = pow(limb, 2.0) * 0.72 * dayFactor;
+      gl_FragColor = vec4(col * alpha, alpha);
+    }
+  `,
+  blending: THREE.AdditiveBlending,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false,
+});
+venusAtmoGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.085, 48, 36), venusAtmoMat));
+venusGroup.visible = false;
+scene.add(venusGroup);
+
 // Heliocentric Central Sun Visual (animated solar photosphere + golden corona in HELIO frame)
 const sunBodyGroup = new THREE.Group();
 const sunCoreMat = new THREE.ShaderMaterial({
@@ -720,6 +903,8 @@ function createBodyLabelSprite(text, colorHex = "#cbd5e1") {
 
 const bodyLabels = [
   { group: sunBodyGroup, sprite: createBodyLabelSprite("SUN", "#fde68a"), yMul: 1.55 },
+  { group: mercuryGroup, sprite: createBodyLabelSprite("MERCURY", "#d6d3d1"), yMul: 1.65 },
+  { group: venusGroup, sprite: createBodyLabelSprite("VENUS", "#fde047"), yMul: 1.55 },
   { group: earthGroup, sprite: createBodyLabelSprite("EARTH", "#bae6fd"), yMul: 1.45 },
   { group: moonGroup, sprite: createBodyLabelSprite("MOON", "#e2e8f0"), yMul: 1.65 },
   { group: marsGroup, sprite: createBodyLabelSprite("MARS", "#fdba74"), yMul: 1.55 },
@@ -974,12 +1159,19 @@ function clearGroup(group) {
 }
 
 function updateBodyScales() {
+  const innerMode = isInnerMission(state.missionData);
+  const mercMode = isMercuryMission(state.missionData);
+  const venMode = isVenusMission(state.missionData);
   const marsMode = isMarsMission(state.missionData);
   const outerMode = isOuterMission(state.missionData);
   const trueRE = R_EARTH_KM / KM_PER_UNIT; // 0.6378137
   const trueRM = R_MOON_KM / KM_PER_UNIT;  // 0.17374
-  const trueRMars = R_MARS_KM / KM_PER_UNIT; // 0.339619
+  const trueRMerc = R_MERCURY_KM / KM_PER_UNIT; // 0.24397
+  const trueRVen = R_VENUS_KM / KM_PER_UNIT;    // 0.60518
+  const trueRMars = R_MARS_KM / KM_PER_UNIT;    // 0.339619
 
+  mercuryGroup.visible = false;
+  venusGroup.visible = false;
   jupiterGroup.visible = false;
   saturnGroup.visible = false;
   uranusGroup.visible = false;
@@ -1004,6 +1196,15 @@ function updateBodyScales() {
       saturnGroup.scale.setScalar(0.92);
       uranusGroup.scale.setScalar(0.68);
       neptuneGroup.scale.setScalar(0.66);
+    } else if (innerMode) {
+      const hasMars = !!(state.missionData?.helio_orbits?.mars);
+      mercuryGroup.visible = true;
+      venusGroup.visible = true;
+      marsGroup.visible = hasMars;
+      mercuryGroup.scale.setScalar(0.32);
+      venusGroup.scale.setScalar(0.49);
+      earthGroup.scale.setScalar(0.52);
+      if (hasMars) marsGroup.scale.setScalar(0.40);
     } else {
       marsGroup.visible = true;
       earthGroup.scale.setScalar(0.55);
@@ -1017,6 +1218,36 @@ function updateBodyScales() {
   sunLight.intensity = 3.1;
   sunPointLight.intensity = 0;
   controls.maxDistance = 600;
+
+  if (mercMode && state.frame === "MECI") {
+    earthGroup.visible = false;
+    moonGroup.visible = false;
+    marsGroup.visible = false;
+    mercuryGroup.visible = true;
+    if (state.visualScale) {
+      const dM = camera.position.distanceTo(mercuryGroup.position);
+      const blend = Math.max(0, Math.min(1, (dM - 4.0) / 14.0));
+      mercuryGroup.scale.setScalar(trueRMerc + (1.0 - trueRMerc) * blend);
+    } else {
+      mercuryGroup.scale.setScalar(trueRMerc);
+    }
+    return;
+  }
+
+  if (venMode && state.frame === "VCI") {
+    earthGroup.visible = false;
+    moonGroup.visible = false;
+    marsGroup.visible = false;
+    venusGroup.visible = true;
+    if (state.visualScale) {
+      const dV = camera.position.distanceTo(venusGroup.position);
+      const blend = Math.max(0, Math.min(1, (dV - 4.0) / 14.0));
+      venusGroup.scale.setScalar(trueRVen + (1.5 - trueRVen) * blend);
+    } else {
+      venusGroup.scale.setScalar(trueRVen);
+    }
+    return;
+  }
 
   if (marsMode && state.frame === "MCI") {
     earthGroup.visible = false;
@@ -1033,7 +1264,7 @@ function updateBodyScales() {
   }
 
   earthGroup.visible = true;
-  moonGroup.visible = !marsMode;
+  moonGroup.visible = !marsMode && !innerMode;
   marsGroup.visible = false;
 
   if (state.visualScale && state.frame !== "LCI") {
@@ -1072,6 +1303,8 @@ const D_EM_MEAN_KM = 384400.0; // CR3BP pulsating-normalized Earth-Moon distance
 
 function getPointPos(traj, idx, frame) {
   if (frame === "HELIO") return (traj.r_helio || traj.r_eme2000)[idx];
+  if (frame === "MECI") return (traj.r_target || traj.r_meci || traj.r_eme2000)[idx];
+  if (frame === "VCI") return (traj.r_target || traj.r_vci || traj.r_eme2000)[idx];
   if (frame === "MCI") return (traj.r_mci || traj.r_eme2000)[idx];
   if (frame === "LCI") return traj.r_lci[idx];
   if (frame === "SYNODIC") {
@@ -1091,12 +1324,20 @@ function getPointPos(traj, idx, frame) {
 function getEarthMoonPos(traj, idx, frame) {
   if (frame === "HELIO") {
     const re = (traj.r_earth_helio || [[AU_KM, 0, 0]])[idx] || [AU_KM, 0, 0];
+    const rme = traj.r_mercury_helio ? traj.r_mercury_helio[idx] : null;
+    const rve = traj.r_venus_helio ? traj.r_venus_helio[idx] : null;
     const rma = (traj.r_mars_helio || [[1.524 * AU_KM, 0, 0]])[idx] || [1.524 * AU_KM, 0, 0];
     const rj = traj.r_jupiter_helio ? traj.r_jupiter_helio[idx] : null;
     const rs = traj.r_saturn_helio ? traj.r_saturn_helio[idx] : null;
     const ru = traj.r_uranus_helio ? traj.r_uranus_helio[idx] : null;
     const rn = traj.r_neptune_helio ? traj.r_neptune_helio[idx] : null;
-    return { earth: re, moon: re, mars: rma, jupiter: rj, saturn: rs, uranus: ru, neptune: rn };
+    return { earth: re, moon: re, mercury: rme, venus: rve, mars: rma, jupiter: rj, saturn: rs, uranus: ru, neptune: rn };
+  }
+  if (frame === "MECI") {
+    return { earth: [0, 0, 0], moon: [0, 0, 0], mercury: [0, 0, 0], venus: [0, 0, 0], mars: [0, 0, 0] };
+  }
+  if (frame === "VCI") {
+    return { earth: [0, 0, 0], moon: [0, 0, 0], mercury: [0, 0, 0], venus: [0, 0, 0], mars: [0, 0, 0] };
   }
   if (frame === "MCI") {
     return { earth: [0, 0, 0], moon: [0, 0, 0], mars: [0, 0, 0] };
@@ -1248,7 +1489,7 @@ function rebuildOrbitScene() {
   }
 
   // In EME2000 (lunar), draw Moon's real DE440 orbital path during mission
-  if (state.frame === "EME2000" && !isMarsMission(m) && !isOuterMission(m)) {
+  if (state.frame === "EME2000" && !isMarsMission(m) && !isOuterMission(m) && !isInnerMission(m)) {
     const moonPts = traj.r_moon_eme2000.map((v) => astroToThree(v));
     const mGeom = new THREE.BufferGeometry().setFromPoints(moonPts);
     const mMat = new THREE.LineDashedMaterial({
@@ -1272,6 +1513,13 @@ function rebuildOrbitScene() {
           { arr: m.helio_orbits?.saturn, color: 0xeab308, opacity: 0.45, dash: 1.2, gap: 0.7 },
           { arr: m.helio_orbits?.uranus, color: 0x22d3ee, opacity: 0.42, dash: 1.6, gap: 0.9 },
           { arr: m.helio_orbits?.neptune, color: 0x3b82f6, opacity: 0.45, dash: 2.0, gap: 1.0 },
+        ]
+      : isInnerMission(m)
+      ? [
+          { arr: m.helio_orbits?.mercury || traj.r_mercury_helio, color: 0xa8a29e, opacity: 0.48, dash: 0.5, gap: 0.35 },
+          { arr: m.helio_orbits?.venus || traj.r_venus_helio, color: 0xfacc15, opacity: 0.52, dash: 0.65, gap: 0.4 },
+          { arr: m.helio_orbits?.earth || traj.r_earth_helio, color: 0x38bdf8, opacity: 0.46, dash: 0.8, gap: 0.5 },
+          ...(m.helio_orbits?.mars ? [{ arr: m.helio_orbits.mars, color: 0xf97316, opacity: 0.38, dash: 0.9, gap: 0.5 }] : []),
         ]
       : [
           { arr: m.helio_orbits?.earth || traj.r_earth_helio, color: 0x38bdf8, opacity: 0.45, dash: 0.8, gap: 0.5 },
@@ -1525,11 +1773,11 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   const ve = traj.v_eme2000[i0];
   const vl = traj.v_lci[i0];
   const vh = (traj.v_helio || traj.v_eme2000)[i0];
-  const vm = (traj.v_mci || traj.v_lci)[i0];
+  const vm = (traj.v_target || traj.v_mci || traj.v_lci)[i0];
 
   if (state.frame === "HELIO") {
     astroToThreeInto(vh, _dirVec);
-  } else if (state.frame === "MCI") {
+  } else if (state.frame === "MCI" || state.frame === "MECI" || state.frame === "VCI") {
     astroToThreeInto(vm, _dirVec);
   } else if (state.frame === "LCI") {
     astroToThreeInto(vl, _dirVec);
@@ -1626,13 +1874,15 @@ function updateAtProgress() {
   const em1 = getEarthMoonPos(traj, i1, state.frame);
   astroToThreeInto(lerp3(em0.earth, em1.earth), earthGroup.position);
   astroToThreeInto(lerp3(em0.moon, em1.moon), moonGroup.position);
+  if (em0.mercury && em1.mercury) astroToThreeInto(lerp3(em0.mercury, em1.mercury), mercuryGroup.position);
+  if (em0.venus && em1.venus) astroToThreeInto(lerp3(em0.venus, em1.venus), venusGroup.position);
   astroToThreeInto(lerp3(em0.mars, em1.mars), marsGroup.position);
   if (em0.jupiter && em1.jupiter) astroToThreeInto(lerp3(em0.jupiter, em1.jupiter), jupiterGroup.position);
   if (em0.saturn && em1.saturn) astroToThreeInto(lerp3(em0.saturn, em1.saturn), saturnGroup.position);
   if (em0.uranus && em1.uranus) astroToThreeInto(lerp3(em0.uranus, em1.uranus), uranusGroup.position);
   if (em0.neptune && em1.neptune) astroToThreeInto(lerp3(em0.neptune, em1.neptune), neptuneGroup.position);
 
-  // Real instantaneous epoch, Sun lighting, Starfield alignment & Earth/Moon/Mars orientations
+  // Real instantaneous epoch, Sun lighting, Starfield alignment & Earth/Moon/Mars/Inner orientations
   const jd = traj.jd[i0] + (traj.jd[i1] - traj.jd[i0]) * t;
   const rMoonEme = lerp3(traj.r_moon_eme2000[i0], traj.r_moon_eme2000[i1]);
   const { sunDirEme, moonHEme, seZEme } = sampleSolarEphem(m, jd);
@@ -1642,6 +1892,14 @@ function updateAtProgress() {
     const rmh = lerp3(traj.r_mars_helio[i0], traj.r_mars_helio[i1]);
     const rmhN = Math.hypot(rmh[0], rmh[1], rmh[2]);
     if (rmhN > 1e3) sunDirFrame = [-rmh[0] / rmhN, -rmh[1] / rmhN, -rmh[2] / rmhN];
+  } else if (state.frame === "MECI" && traj.r_mercury_helio) {
+    const rmeh = lerp3(traj.r_mercury_helio[i0], traj.r_mercury_helio[i1]);
+    const rmehN = Math.hypot(rmeh[0], rmeh[1], rmeh[2]);
+    if (rmehN > 1e3) sunDirFrame = [-rmeh[0] / rmehN, -rmeh[1] / rmehN, -rmeh[2] / rmehN];
+  } else if (state.frame === "VCI" && traj.r_venus_helio) {
+    const rvh = lerp3(traj.r_venus_helio[i0], traj.r_venus_helio[i1]);
+    const rvhN = Math.hypot(rvh[0], rvh[1], rvh[2]);
+    if (rvhN > 1e3) sunDirFrame = [-rvh[0] / rvhN, -rvh[1] / rvhN, -rvh[2] / rvhN];
   }
 
   astroToThreeInto(sunDirFrame, _sunDirThree).normalize();
@@ -1651,6 +1909,9 @@ function updateAtProgress() {
   atmoRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
   marsAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
   marsAtmoGroup.visible = state.showAtmosphere;
+  mercuryRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  venusAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  venusAtmoGroup.visible = state.showAtmosphere;
 
   _rotMat4.set(...astroMat3ToThreeElements(rFrame));
   skyDomeGroup.quaternion.setFromRotationMatrix(_rotMat4);
@@ -1761,9 +2022,14 @@ function updateAtProgress() {
   }
 
   // Update Live Telemetry HUD (cached DOM refs + change detection to avoid 60fps thrashing)
+  const innerMode = isInnerMission(m);
+  const mercMode = isMercuryMission(m);
+  const venMode = isVenusMission(m);
   const marsMode = isMarsMission(m);
   const outerMode = isOuterMission(m);
   const isMarsTelem = !!(marsMode && traj.r_mars_km);
+  const isMercuryTelem = !!(innerMode && mercMode && traj.r_mercury_km);
+  const isVenusTelem = !!(innerMode && venMode && traj.r_venus_km);
   const isOuterTelem = !!(outerMode && traj.r_jupiter_km);
   const rEarth = traj.r_earth_km[i0] + (traj.r_earth_km[i1] - traj.r_earth_km[i0]) * t;
   const rMoon = traj.r_moon_km[i0] + (traj.r_moon_km[i1] - traj.r_moon_km[i0]) * t;
@@ -1782,7 +2048,7 @@ function updateAtProgress() {
     dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${ph.color};color:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
   }
 
-  const telemKind = isOuterTelem ? "outer" : isMarsTelem ? "mars" : "lunar";
+  const telemKind = isOuterTelem ? "outer" : isMarsTelem ? "mars" : isMercuryTelem ? "mercury" : isVenusTelem ? "venus" : "lunar";
   const labelKey = `${telemKind}:${lang}`;
   if (labelKey !== lastTelemLabelKey) {
     lastTelemLabelKey = labelKey;
@@ -1808,6 +2074,17 @@ function updateAtProgress() {
     dom.tRearth.textContent = `${(rSun / AU_KM).toFixed(2)} AU / ${(rEarth / AU_KM).toFixed(2)} AU`;
     dom.tRmoon.textContent = `${nearest.n} ${nearTxt}`;
     dom.tVel.textContent = `${vHelio.toFixed(3)} km/s`;
+  } else if (isMercuryTelem || isVenusTelem) {
+    const rArr = isMercuryTelem ? traj.r_mercury_km : traj.r_venus_km;
+    const rBody = isMercuryTelem ? R_MERCURY_KM : R_VENUS_KM;
+    const rTgt = rArr[i0] + (rArr[i1] - rArr[i0]) * t;
+    const rSun = traj.r_sun_km ? traj.r_sun_km[i0] + (traj.r_sun_km[i1] - traj.r_sun_km[i0]) * t : AU_KM;
+    const vHelio = Math.hypot(vh[0], vh[1], vh[2]);
+    const vTgt = Math.hypot(vm[0], vm[1], vm[2]);
+    const reTxt = rEarth >= 1e6 ? `${(rEarth / 1e6).toFixed(2)}M km` : `${Math.round(rEarth).toLocaleString()} km`;
+    dom.tRearth.textContent = `${(rSun / AU_KM).toFixed(3)} AU / ${reTxt}`;
+    dom.tRmoon.textContent = `${Math.round(rTgt).toLocaleString()} / ${Math.round(rTgt - rBody).toLocaleString()} km`;
+    dom.tVel.textContent = `${vHelio.toFixed(3)} / ${vTgt.toFixed(3)} km/s`;
   } else if (isMarsTelem) {
     const rMars = traj.r_mars_km[i0] + (traj.r_mars_km[i1] - traj.r_mars_km[i0]) * t;
     const rSun = traj.r_sun_km ? traj.r_sun_km[i0] + (traj.r_sun_km[i1] - traj.r_sun_km[i0]) * t : AU_KM;
@@ -1990,6 +2267,14 @@ function focusCamera(mode, instant = false) {
     dstTarget.copy(moonGroup.position);
     const offset = state.frame === "LCI" ? _tmpVecB.set(1.1, 0.8, 1.5) : _tmpVecB.set(1.6, 1.1, 2.0);
     dstPos.copy(moonGroup.position).add(offset);
+  } else if (mode === "mercury") {
+    dstTarget.copy(mercuryGroup.position);
+    const off = state.frame === "MECI" ? _tmpVecB.set(1.5, 1.1, 2.0) : _tmpVecB.set(3.2, 2.2, 4.0);
+    dstPos.copy(mercuryGroup.position).add(off);
+  } else if (mode === "venus") {
+    dstTarget.copy(venusGroup.position);
+    const off = state.frame === "VCI" ? _tmpVecB.set(2.2, 1.6, 2.9) : _tmpVecB.set(3.4, 2.4, 4.2);
+    dstPos.copy(venusGroup.position).add(off);
   } else if (mode === "mars") {
     dstTarget.copy(marsGroup.position);
     const off = state.frame === "MCI" ? _tmpVecB.set(1.8, 1.3, 2.4) : _tmpVecB.set(3.5, 2.5, 4.5);
@@ -2010,9 +2295,17 @@ function focusCamera(mode, instant = false) {
       dstTarget.set(0, 0, 0);
       if (isOuterMission(state.missionData)) {
         dstPos.set(0, 78, 115);
+      } else if (isInnerMission(state.missionData)) {
+        dstPos.set(0, 22, 32);
       } else {
         dstPos.set(0, 32, 46);
       }
+    } else if (state.frame === "MECI") {
+      dstTarget.set(0, 0, 0);
+      dstPos.set(3.2, 2.6, 4.8);
+    } else if (state.frame === "VCI") {
+      dstTarget.set(0, 0, 0);
+      dstPos.set(3.8, 3.0, 5.4);
     } else if (state.frame === "MCI") {
       dstTarget.set(0, 0, 0);
       dstPos.set(6.5, 5.2, 9.5);
@@ -2721,7 +3014,7 @@ function renderDossier() {
   const totalBurnDur = maneuvers.reduce((acc, b) => acc + (Number(b.burn_duration_s) || 0), 0);
   const totalGravLoss = maneuvers.reduce((acc, b) => acc + (Number(b.gravity_loss_ms) || 0), 0);
   const tr = m.trajectory || {};
-  const primaryVArr = ((isMarsMission(m) || isOuterMission(m)) && tr.v_helio ? tr.v_helio : tr.v_eme2000) || [];
+  const primaryVArr = ((isMarsMission(m) || isOuterMission(m) || isInnerMission(m)) && tr.v_helio ? tr.v_helio : tr.v_eme2000) || [];
   let maxPrimaryV = 0;
   for (let i = 0; i < primaryVArr.length; i++) {
     const v = primaryVArr[i];
@@ -2821,6 +3114,9 @@ function renderDossier() {
   };
 
   const isEn = getLang() === "en";
+  const innerMode = isInnerMission(m);
+  const mercMode = isMercuryMission(m);
+  const venMode = isVenusMission(m);
   const marsMode = isMarsMission(m);
   const outerMode = isOuterMission(m);
   const heroPrimary = isEn ? m.name_en : m.name_cn;
@@ -2910,11 +3206,11 @@ function renderDossier() {
       </div>
       <div class="kpi-card">
         <div class="kpi-head">
-          <div class="kpi-label">${outerMode ? t("kpi_outer_dist") : marsMode ? t("kpi_min_alt_mars") : t("kpi_min_alt_lunar")}</div>
+          <div class="kpi-label">${outerMode ? t("kpi_outer_dist") : marsMode ? t("kpi_min_alt_mars") : mercMode ? t("kpi_min_alt_mercury") : venMode ? t("kpi_min_alt_venus") : t("kpi_min_alt_lunar")}</div>
           <span class="kpi-icon emerald">${ico("altitude")}</span>
         </div>
-        <div class="kpi-val">${outerMode ? `${fmtNum(met.final_dist_au, 2)} AU` : `${fmtNum(marsMode ? met.min_mars_alt_km : met.min_lunar_alt_km)} km`}</div>
-        <div class="kpi-sub">${outerMode ? (met.science_orbit_label || "") : marsMode ? marsOrbitSub : lunarCoe}</div>
+        <div class="kpi-val">${outerMode ? `${fmtNum(met.final_dist_au, 2)} AU` : `${fmtNum(marsMode ? met.min_mars_alt_km : mercMode ? met.min_mercury_alt_km : venMode ? met.min_venus_alt_km : met.min_lunar_alt_km)} km`}</div>
+        <div class="kpi-sub">${outerMode ? (met.science_orbit_label || "") : innerMode ? (met.science_orbit_label || (met.min_sun_au ? `min Sun ${fmtNum(met.min_sun_au, 3)} AU` : "")) : marsMode ? marsOrbitSub : lunarCoe}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-head">
@@ -2948,7 +3244,7 @@ function renderDossier() {
         <table class="kv-table">
           <tr><th>${t("hpop_ephem")}</th><td>${localizeDataText(m.hpop_model.ephemeris)}</td></tr>
           <tr><th>${t("hpop_earth_g")}</th><td>${localizeDataText(m.hpop_model.earth_gravity)}</td></tr>
-          <tr><th>${marsMode ? t("hpop_mars_g") : t("hpop_moon_g")}</th><td>${localizeDataText(marsMode ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : m.hpop_model.moon_gravity)}</td></tr>
+          <tr><th>${marsMode ? t("hpop_mars_g") : mercMode ? t("hpop_mercury_g") : venMode ? t("hpop_venus_g") : t("hpop_moon_g")}</th><td>${localizeDataText(marsMode ? (m.hpop_model.mars_gravity || "GMM-3 8×8") : mercMode ? (m.hpop_model.mercury_gravity || "HgM005 J2") : venMode ? (m.hpop_model.venus_gravity || "MGNP180U J2") : m.hpop_model.moon_gravity)}</td></tr>
           <tr><th>${t("hpop_third")}</th><td>${localizeDataText(m.hpop_model.third_bodies)}</td></tr>
           <tr><th>${t("hpop_nongrav")}</th><td>${localizeDataText(m.hpop_model.non_gravitational)}</td></tr>
           <tr><th>${t("hpop_integ")}</th><td>${localizeDataText(m.hpop_model.integrator)}</td></tr>
@@ -2964,15 +3260,15 @@ function renderDossier() {
       <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("chart")}</span>${t("card_charts")}</span></div>
       <div class="charts-grid">
         <div class="chart-box">
-          <div class="chart-title">${outerMode ? t("chart_dist_outer") : marsMode ? t("chart_dist_mars") : t("chart_dist_lunar")}</div>
+          <div class="chart-title">${outerMode ? t("chart_dist_outer") : marsMode ? t("chart_dist_mars") : mercMode ? t("chart_dist_mercury") : venMode ? t("chart_dist_venus") : t("chart_dist_lunar")}</div>
           <canvas id="chart-dist" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">${outerMode ? t("chart_vel_outer") : marsMode ? t("chart_vel_mars") : t("chart_vel_lunar")}</div>
+          <div class="chart-title">${outerMode ? t("chart_vel_outer") : marsMode ? t("chart_vel_mars") : mercMode ? t("chart_vel_mercury") : venMode ? t("chart_vel_venus") : t("chart_vel_lunar")}</div>
           <canvas id="chart-vel" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">${marsMode ? t("chart_alt_mars") : t("chart_alt_lunar")}</div>
+          <div class="chart-title">${marsMode ? t("chart_alt_mars") : mercMode ? t("chart_alt_mercury") : venMode ? t("chart_alt_venus") : t("chart_alt_lunar")}</div>
           <canvas id="chart-alt" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
@@ -3043,7 +3339,7 @@ function renderDossier() {
         <table class="data-table">
           <thead>
             <tr>
-              <th>${t("th_ph_name")}</th><th>${t("th_ph_start")}</th><th>${t("th_ph_end")}</th><th>${t("th_ph_dur")}</th><th>${t("th_ph_rearth")}</th><th>${outerMode ? t("th_ph_rsun") : marsMode ? t("th_ph_rmars") : t("th_ph_rmoon")}</th><th>${t("th_ph_mass")}</th><th>${t("th_action")}</th>
+              <th>${t("th_ph_name")}</th><th>${t("th_ph_start")}</th><th>${t("th_ph_end")}</th><th>${t("th_ph_dur")}</th><th>${t("th_ph_rearth")}</th><th>${outerMode ? t("th_ph_rsun") : marsMode ? t("th_ph_rmars") : mercMode ? t("th_ph_rmercury") : venMode ? t("th_ph_rvenus") : t("th_ph_rmoon")}</th><th>${t("th_ph_mass")}</th><th>${t("th_action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -3052,8 +3348,8 @@ function renderDossier() {
                 const fb = phaseStatsFallback.get(p.index !== undefined ? p.index : idx) || {};
                 const minE = p.min_r_earth_km ?? fb.min_r_earth_km;
                 const maxE = p.max_r_earth_km ?? fb.max_r_earth_km;
-                const minM = outerMode ? p.min_r_sun_au : marsMode ? (p.min_r_mars_km ?? p.min_r_moon_km ?? fb.min_r_moon_km) : (p.min_r_moon_km ?? fb.min_r_moon_km);
-                const maxM = outerMode ? p.max_r_sun_au : marsMode ? (p.max_r_mars_km ?? p.max_r_moon_km ?? fb.max_r_moon_km) : (p.max_r_moon_km ?? fb.max_r_moon_km);
+                const minM = outerMode ? p.min_r_sun_au : marsMode ? (p.min_r_mars_km ?? p.min_r_moon_km ?? fb.min_r_moon_km) : mercMode ? (p.min_r_mercury_km ?? p.min_r_target_km ?? p.min_r_moon_km ?? fb.min_r_moon_km) : venMode ? (p.min_r_venus_km ?? p.min_r_target_km ?? p.min_r_moon_km ?? fb.min_r_moon_km) : (p.min_r_moon_km ?? fb.min_r_moon_km);
+                const maxM = outerMode ? p.max_r_sun_au : marsMode ? (p.max_r_mars_km ?? p.max_r_moon_km ?? fb.max_r_moon_km) : mercMode ? (p.max_r_mercury_km ?? p.max_r_target_km ?? p.max_r_moon_km ?? fb.max_r_moon_km) : venMode ? (p.max_r_venus_km ?? p.max_r_target_km ?? p.max_r_moon_km ?? fb.max_r_moon_km) : (p.max_r_moon_km ?? fb.max_r_moon_km);
                 const m0 = p.mass_start_kg ?? fb.mass_start_kg;
                 const m1 = p.mass_end_kg ?? fb.mass_end_kg;
                 const dur = typeof p.duration_h === "number" ? p.duration_h.toFixed(2) : "—";
@@ -3116,8 +3412,8 @@ function renderDossier() {
   // Draw 2D engineering charts after DOM paints
   requestAnimationFrame(() => {
     const tDays = tr.jd.map((j) => j - tr.jd[0]);
-    const vEci = ((marsMode || outerMode) && tr.v_helio ? tr.v_helio : tr.v_eme2000).map((v) => Math.hypot(v[0], v[1], v[2]));
-    const vLci = (marsMode && tr.v_mci ? tr.v_mci : tr.v_lci).map((v) => Math.hypot(v[0], v[1], v[2]));
+    const vEci = ((marsMode || outerMode || innerMode) && tr.v_helio ? tr.v_helio : tr.v_eme2000).map((v) => Math.hypot(v[0], v[1], v[2]));
+    const vLci = (innerMode && tr.v_target ? tr.v_target : marsMode && tr.v_mci ? tr.v_mci : tr.v_lci).map((v) => Math.hypot(v[0], v[1], v[2]));
 
     const cDist = document.getElementById("chart-dist");
     const cVel = document.getElementById("chart-vel");
@@ -3130,6 +3426,13 @@ function renderDossier() {
         drawLineChart(cDist, tDays, [
           { label: "r_Sun", color: "#38bdf8", data: rSunAu, unit: "AU" },
         ], "AU");
+      } else if (innerMode && (mercMode ? tr.r_mercury_km : tr.r_venus_km)) {
+        const rTgtArr = mercMode ? tr.r_mercury_km : tr.r_venus_km;
+        const rSunAu = (tr.r_sun_km || tr.r_earth_km).map((v) => v / AU_KM);
+        drawLineChart(cDist, tDays, [
+          { label: mercMode ? "r_Mercury" : "r_Venus", color: mercMode ? "#d6d3d1" : "#facc15", data: rTgtArr, unit: "km", axis: "left" },
+          { label: "r_Sun", color: "#38bdf8", data: rSunAu, unit: "AU", axis: "right" },
+        ], "km");
       } else if (marsMode && tr.r_mars_km) {
         const rSunAu = (tr.r_sun_km || tr.r_earth_km).map((v) => v / AU_KM);
         drawLineChart(cDist, tDays, [
@@ -3150,8 +3453,8 @@ function renderDossier() {
         ], "km/s");
       } else {
         drawLineChart(cVel, tDays, [
-          { label: marsMode ? "v_HELIO" : "v_ECI", color: "#34d399", data: vEci },
-          { label: marsMode ? "v_MCI" : "v_LCI", color: "#a78bfa", data: vLci },
+          { label: (marsMode || innerMode) ? "v_HELIO" : "v_ECI", color: "#34d399", data: vEci },
+          { label: mercMode ? "v_MeCI" : venMode ? "v_VCI" : marsMode ? "v_MCI" : "v_LCI", color: "#a78bfa", data: vLci },
         ], "km/s");
       }
     }
@@ -3163,6 +3466,13 @@ function renderDossier() {
         drawLineChart(cAlt, tDays, [
           { label: "r_NearestGiant", color: "#f59e0b", data: minGiantAu },
         ], "AU");
+      } else if (innerMode && (mercMode ? tr.r_mercury_km : tr.r_venus_km)) {
+        const rTgtArr = mercMode ? tr.r_mercury_km : tr.r_venus_km;
+        const rBody = mercMode ? R_MERCURY_KM : R_VENUS_KM;
+        const hTgt = rTgtArr.map((r) => Math.max(0, r - rBody));
+        drawLineChart(cAlt, tDays, [
+          { label: mercMode ? "h_Mercury" : "h_Venus", color: mercMode ? "#d6d3d1" : "#facc15", data: hTgt },
+        ], "km");
       } else if (marsMode && tr.r_mars_km) {
         const hMars = tr.r_mars_km.map((r) => Math.max(0, r - R_MARS_KM));
         drawLineChart(cAlt, tDays, [
@@ -3331,9 +3641,11 @@ window.addEventListener("keydown", (e) => {
       selectMission(list[nextIdx].mission_id);
     }
   } else if (state.activeView === "3d" && ["1", "2", "3", "4"].includes(key)) {
+    const mercMode = isMercuryMission(state.missionData);
+    const venMode = isVenusMission(state.missionData);
     const marsMode = isMarsMission(state.missionData);
     const outerMode = isOuterMission(state.missionData);
-    const target3 = outerMode ? "jupiter" : marsMode ? "mars" : "moon";
+    const target3 = outerMode ? "jupiter" : mercMode ? "mercury" : venMode ? "venus" : marsMode ? "mars" : "moon";
     const target2 = state.frame === "HELIO" ? "sun" : "earth";
     const map = { "1": "overview", "2": target2, "3": target3, "4": "sc" };
     focusCamera(map[key]);
@@ -3472,21 +3784,28 @@ async function selectMission(missionId, opts = {}) {
   }
 
   state.missionData = data;
+  const innerMode = isInnerMission(data);
+  const mercMode = isMercuryMission(data);
+  const venMode = isVenusMission(data);
   const marsMode = isMarsMission(data);
   const outerMode = isOuterMission(data);
+  const mercFrames = new Set(["HELIO", "MECI", "EME2000"]);
+  const venFrames = new Set(["HELIO", "VCI", "EME2000"]);
   const marsFrames = new Set(["HELIO", "MCI", "EME2000"]);
   const outerFrames = new Set(["HELIO", "EME2000"]);
   const lunarFrames = new Set(["EME2000", "LCI", "SYNODIC", "SE_SYNODIC"]);
-  const allowedFrames = outerMode ? outerFrames : marsMode ? marsFrames : lunarFrames;
+  const allowedFrames = outerMode ? outerFrames : mercMode ? mercFrames : venMode ? venFrames : marsMode ? marsFrames : lunarFrames;
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((btn) => {
     const f = btn.dataset.frame;
     btn.style.display = allowedFrames.has(f) ? "" : "none";
   });
   document.querySelectorAll("[data-cam]").forEach((btn) => {
     const c = btn.dataset.cam;
-    if (c === "sun") btn.style.display = (marsMode || outerMode) ? "" : "none";
+    if (c === "sun") btn.style.display = (marsMode || outerMode || innerMode) ? "" : "none";
+    if (c === "mercury") btn.style.display = innerMode ? "" : "none";
+    if (c === "venus") btn.style.display = innerMode ? "" : "none";
     if (c === "mars") btn.style.display = marsMode ? "" : "none";
-    if (c === "moon") btn.style.display = (marsMode || outerMode) ? "none" : "";
+    if (c === "moon") btn.style.display = (marsMode || outerMode || innerMode) ? "none" : "";
     if (c === "jupiter" || c === "saturn" || c === "uranus" || c === "neptune") {
       btn.style.display = outerMode ? "" : "none";
     }
@@ -3494,8 +3813,8 @@ async function selectMission(missionId, opts = {}) {
   if (opts.preferredFrame && allowedFrames.has(opts.preferredFrame)) {
     state.frame = opts.preferredFrame;
   } else {
-    if ((marsMode || outerMode) && (!allowedFrames.has(state.frame) || state.frame === "EME2000")) state.frame = "HELIO";
-    if (!marsMode && !outerMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
+    if ((marsMode || outerMode || innerMode) && (!allowedFrames.has(state.frame) || state.frame === "EME2000")) state.frame = "HELIO";
+    if (!marsMode && !outerMode && !innerMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
   }
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.frame === state.frame);
@@ -3598,6 +3917,7 @@ document.getElementById("btn-atmo").addEventListener("click", (e) => {
   e.target.classList.toggle("toggle-on", state.showAtmosphere);
   earthAtmoGroup.visible = state.showAtmosphere;
   marsAtmoGroup.visible = state.showAtmosphere;
+  venusAtmoGroup.visible = state.showAtmosphere;
   giantAtmoMeshes.forEach((m) => (m.visible = state.showAtmosphere));
 });
 

@@ -1,0 +1,15 @@
+{
+  "mission_id": "DAWN",
+  "source": "NASA/JPL Horizons (-203, Dawn Reconstructed SEP Ephemeris)",
+  "scid": "-203",
+  "helio_cruise_comparison": {
+    "n_points": 810,
+    "span_days": 4045.0,
+    "pos_rmse_km": 240603.16,
+    "pos_median_km": 47989.97,
+    "pos_max_km": 874834.63,
+    "pos_rmse_au": 0.001608,
+    "pos_rel_median_pct": 0.0146,
+    "vel_rmse_ms": 112.3
+  }
+}

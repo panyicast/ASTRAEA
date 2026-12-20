@@ -1,0 +1,15 @@
+{
+  "mission_id": "PSYCHE",
+  "source": "NASA/JPL Horizons (-255, Psyche Reconstructed & Predicted SEP Ephemeris)",
+  "scid": "-255",
+  "helio_cruise_comparison": {
+    "n_points": 393,
+    "span_days": 1960.0,
+    "pos_rmse_km": 42579.05,
+    "pos_median_km": 34247.18,
+    "pos_max_km": 92596.03,
+    "pos_rmse_au": 0.000285,
+    "pos_rel_median_pct": 0.01,
+    "vel_rmse_ms": 28.4
+  }
+}
