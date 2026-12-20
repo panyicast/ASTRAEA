@@ -1,0 +1,15 @@
+{
+  "mission_id": "STARDUST",
+  "source": "NASA/JPL Horizons (-29, Stardust / Stardust-NExT Flight Ephemeris)",
+  "scid": "-29",
+  "helio_cruise_comparison": {
+    "n_points": 883,
+    "span_days": 4410.0,
+    "pos_rmse_km": 90945.02,
+    "pos_median_km": 72136.19,
+    "pos_max_km": 228808.32,
+    "pos_rmse_au": 0.000608,
+    "pos_rel_median_pct": 0.0281,
+    "vel_rmse_ms": 13.5
+  }
+}

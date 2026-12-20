@@ -1,0 +1,80 @@
+{
+  "mission_id": "DART",
+  "name_cn": "双小行星重定向测试 (DART)",
+  "name_en": "DART & LICIACube",
+  "cospar_id": "2021-110A",
+  "launch_utc": "2021-11-24T06:21:02Z",
+  "end_utc": "2022-09-25T23:58:50.817Z",
+  "c3_km2_s2": 6.491,
+  "total_tof_days": 305.67,
+  "initial_mass_kg": 610.0,
+  "dry_mass_kg": 500.0,
+  "final_mass_kg": 588.86,
+  "propellant_margin_kg": 88.86,
+  "total_dv_ms": 25.41,
+  "converged": true,
+  "flybys": {
+    "dimorphos_impact": {
+      "ca_utc": "2022-09-25T23:58:50.817Z",
+      "r_min_km": 514502.78,
+      "r_min_radii": 1319237.9,
+      "v_rel_kms": 6.145
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (Early Cruise Correction)",
+      "jd_tdb": 2459594.500800745,
+      "epoch_utc": "2022-01-15T00:00:00.000Z",
+      "frame": "HELIOCENTRIC_ICRF",
+      "engine_name": "12x MR-103G Hydrazine Thrusters (N2H4, + NEXT-C Demo)",
+      "thrust_n": 4.0,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "2022-01-15T00:00:00.000Z",
+      "cutoff_utc": "2022-01-15T00:36:08.970Z",
+      "burn_duration_s": 2168.97,
+      "dv_mag_ms": 14.27,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 610.0,
+      "mass_after_kg": 605.979,
+      "propellant_used_kg": 4.0213
+    },
+    {
+      "name": "TCM-4 (Didymos Optical Approach)",
+      "jd_tdb": 2459745.500800747,
+      "epoch_utc": "2022-06-15T00:00:00.000Z",
+      "frame": "HELIOCENTRIC_ICRF",
+      "engine_name": "12x MR-103G Hydrazine Thrusters (N2H4, + NEXT-C Demo)",
+      "thrust_n": 4.0,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "2022-06-15T00:00:00.000Z",
+      "cutoff_utc": "2022-06-15T00:26:08.007Z",
+      "burn_duration_s": 1568.01,
+      "dv_mag_ms": 10.375,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 605.979,
+      "mass_after_kg": 603.072,
+      "propellant_used_kg": 2.9071
+    },
+    {
+      "name": "TCM-6 / Terminal SMART Nav Trim (Post-LICIACube Sep)",
+      "jd_tdb": 2459834.468856279,
+      "epoch_utc": "2022-09-11T23:14:00.000Z",
+      "frame": "HELIOCENTRIC_ICRF",
+      "engine_name": "12x MR-103G Hydrazine Thrusters (N2H4, + NEXT-C Demo)",
+      "thrust_n": 4.0,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "2022-09-11T23:14:00.000Z",
+      "cutoff_utc": "2022-09-11T23:15:52.852Z",
+      "burn_duration_s": 112.85,
+      "dv_mag_ms": 0.766,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 589.072,
+      "mass_after_kg": 588.862,
+      "propellant_used_kg": 0.2092
+    }
+  ]
+}

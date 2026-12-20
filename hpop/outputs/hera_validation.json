@@ -1,0 +1,15 @@
+{
+  "mission_id": "HERA",
+  "source": "ESA/JPL Horizons (-91, Hera Operational SPK Ephemeris)",
+  "scid": "-91",
+  "helio_cruise_comparison": {
+    "n_points": 402,
+    "span_days": 802.0,
+    "pos_rmse_km": 298286.24,
+    "pos_median_km": 155179.18,
+    "pos_max_km": 651243.38,
+    "pos_rmse_au": 0.001994,
+    "pos_rel_median_pct": 0.0633,
+    "vel_rmse_ms": 51.13
+  }
+}

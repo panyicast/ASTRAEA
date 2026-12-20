@@ -1,0 +1,15 @@
+{
+  "mission_id": "LUCY",
+  "source": "NASA/JPL Horizons (-49, Lucy Reconstructed & Predicted Trojan Tour Ephemeris)",
+  "scid": "-49",
+  "helio_cruise_comparison": {
+    "n_points": 833,
+    "span_days": 4160.0,
+    "pos_rmse_km": 154990.91,
+    "pos_median_km": 18189.01,
+    "pos_max_km": 579326.57,
+    "pos_rmse_au": 0.001036,
+    "pos_rel_median_pct": 0.0065,
+    "vel_rmse_ms": 11.52
+  }
+}

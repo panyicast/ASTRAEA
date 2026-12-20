@@ -56,6 +56,7 @@ const DICT = {
     filter_artemis_cislunar: "深空 / NRHO",
     filter_mars: "火星探测",
     filter_outer: "外行星 / 星际",
+    filter_small_body: "小天体探测",
     search_placeholder: "搜索任务名 / 年份 / 轨道...",
 
     hud_frame: "轨道参考系",
@@ -282,6 +283,7 @@ const DICT = {
     filter_artemis_cislunar: "Cislunar / NRHO",
     filter_mars: "Mars",
     filter_outer: "Outer / Interstellar",
+    filter_small_body: "Small Bodies",
     search_placeholder: "Search mission / year / orbit...",
 
     hud_frame: "Reference Frame",

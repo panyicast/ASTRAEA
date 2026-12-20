@@ -1,0 +1,15 @@
+{
+  "mission_id": "ROSETTA",
+  "source": "ESA/JPL Horizons (-226, Rosetta Reconstructed Flight Ephemeris)",
+  "scid": "-226",
+  "helio_cruise_comparison": {
+    "n_points": 919,
+    "span_days": 4590.0,
+    "pos_rmse_km": 36495.48,
+    "pos_median_km": 29827.32,
+    "pos_max_km": 88008.58,
+    "pos_rmse_au": 0.000244,
+    "pos_rel_median_pct": 0.0066,
+    "vel_rmse_ms": 16.04
+  }
+}

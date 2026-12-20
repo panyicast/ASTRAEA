@@ -1,0 +1,15 @@
+{
+  "mission_id": "OSIRIS_REX",
+  "source": "NASA/JPL Horizons (-64, OSIRIS-REx / OSIRIS-APEX Flight & Predicted Ephemeris)",
+  "scid": "-64",
+  "helio_cruise_comparison": {
+    "n_points": 935,
+    "span_days": 4670.0,
+    "pos_rmse_km": 425943.12,
+    "pos_median_km": 150874.63,
+    "pos_max_km": 1142402.85,
+    "pos_rmse_au": 0.002847,
+    "pos_rel_median_pct": 0.1028,
+    "vel_rmse_ms": 95.19
+  }
+}

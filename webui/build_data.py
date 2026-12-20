@@ -3515,6 +3515,375 @@ def build_voyager_packages(
     return out_catalog
 
 
+SMALL_BODY_MISSION_META: dict[str, dict[str, Any]] = {
+    "DART": {
+        "name_cn": "双小行星重定向测试 (DART)",
+        "name_en": "DART & LICIACube",
+        "country": "美国 / 意大利",
+        "agency": "NASA / ASI",
+        "agency_full": "NASA / APL / ASI",
+        "cospar_id": "2021-110A",
+        "year": 2021,
+        "launch_vehicle": "Falcon 9 Block 5",
+        "launch_site": "美国范登堡太空军基地 SLC-4E",
+        "orbit_type_cn": "日心直接拦截 → 迪莫弗斯 (Dimorphos) 动能撞击",
+        "orbit_type_en": "Heliocentric Direct Intercept → Dimorphos Kinetic Impact",
+        "primary_cn": "DART 撞击器 (含 LICIACube)",
+        "primary_en": "DART Impactor (+ LICIACube)",
+        "description_cn": "人类首次行星防御动能撞击验证任务，于 2021 年 11 月 24 日发射，释放意大利 LICIACube 立方星后于 2022 年 9 月 26 日以 6.14 km/s 精准撞击双小行星迪迪莫斯的卫星迪莫弗斯，将其绕转周期缩短约 33 分钟。",
+        "tour_label": "日心直接拦截 → 迪莫弗斯动能撞击 (6.14 km/s)",
+        "c3_hist": "~6.5 km²/s² (NASA/APL NTRS 20230015804)",
+        "spacecraft": {
+            "initial_mass_kg": 610.0,
+            "dry_mass_kg": 500.0,
+            "propellant_mass_kg": 50.0,
+            "main_engine": "12× MR-103G 肼单组元 (~1 N×12) + NEXT-C 离子推力器演示",
+            "main_thrust_n": 10.0,
+            "main_isp_s": 220.0,
+            "area_m2": 22.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "dimorphos_impact": ("迪莫弗斯动能撞击 (2022-09-26)", "6.145 km/s 撞击 (NASA/APL NTRS 20230015804)"),
+        },
+        "references": [
+            {"title": "DART Final Technical Report (NASA NTRS 20230015804)", "url": "https://ntrs.nasa.gov/api/citations/20230015804/downloads/DART%20Final%20Technical%20Report.pdf"},
+            {"title": "NAIF PDS4 DART SPICE Archive", "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/dart/dart_spice/document/spiceds_v001.html"},
+        ],
+    },
+    "HERA": {
+        "name_cn": "赫拉号 (Hera)",
+        "name_en": "ESA Hera",
+        "country": "欧洲 (ESA)",
+        "agency": "ESA",
+        "agency_full": "欧洲空间局 (ESA)",
+        "cospar_id": "2024-180A",
+        "year": 2024,
+        "launch_vehicle": "Falcon 9 Block 5",
+        "launch_site": "美国卡纳维拉尔角 SLC-40",
+        "orbit_type_cn": "火星引力借力 → 迪迪莫斯双小行星交会伴飞",
+        "orbit_type_en": "Mars Gravity Assist → Didymos Binary Rendezvous",
+        "primary_cn": "赫拉号主星 (含 Milani & Juventas)",
+        "primary_en": "Hera Spacecraft (+ Milani & Juventas)",
+        "description_cn": "欧洲空间局行星防御后续探测任务，2024 年 10 月发射，经 2025 年 3 月火星借力（同步飞越火卫二 Deimos）与两次深空机动后，于 2026 年底抵达迪迪莫斯/迪莫弗斯系统精细勘测 DART 撞击坑并释放两颗立方星。",
+        "tour_label": "火星借力 (5,700 km) → 迪迪莫斯双小行星交会",
+        "c3_hist": "~31.4 km²/s² (ESA Hera Media Kit Nov 2026)",
+        "spacecraft": {
+            "initial_mass_kg": 1081.0,
+            "dry_mass_kg": 696.0,
+            "propellant_mass_kg": 385.0,
+            "main_engine": "6× 10 N 双组元轨控发动机 (30 N 并发, MMH/MON)",
+            "main_thrust_n": 30.0,
+            "main_isp_s": 295.0,
+            "area_m2": 14.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "mars_mga": ("火星引力借力飞越 (2025-03-12)", "~5,700 km 高度 (ESA Hera Media Kit)"),
+        },
+        "references": [
+            {"title": "ESA Hera Media Kit (Nov 2026)", "url": "https://media.esa.int/global/public/common/misc/2026/11/hera-media-kit-nov-2026-1794864022.pdf"},
+            {"title": "ESA NEO Newsletter (Dec 2026)", "url": "https://neo.ssa.esa.int/documents/20126/419169/Newsletter+December+2026.pdf/23ca7a2b-7f20-e757-ddea-20f84171c93e?version=1.0&t=1796392933448"},
+            {"title": "ESA SPICE Service — Hera", "url": "https://www.cosmos.esa.int/web/spice/hera"},
+        ],
+    },
+    "OSIRIS_REX": {
+        "name_cn": "奥西里斯-REx / APEX",
+        "name_en": "OSIRIS-REx / OSIRIS-APEX",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / University of Arizona / Lockheed Martin",
+        "cospar_id": "2016-055A",
+        "year": 2016,
+        "launch_vehicle": "Atlas V 411",
+        "launch_site": "美国卡纳维拉尔角 SLC-41",
+        "orbit_type_cn": "地球借力 → 贝努采样返回 → 3 次地球借力赴阿波菲斯",
+        "orbit_type_en": "EGA → Bennu Sample Return → 3× EGA to Apophis",
+        "primary_cn": "OSIRIS-REx / APEX 主探测器",
+        "primary_en": "OSIRIS-REx / APEX Spacecraft",
+        "description_cn": "美国首个小行星采样返回任务：2016 年发射，经 2017 年地球借力抵达近地小行星贝努 (101955 Bennu) 完成 TAG 采样，2023 年 9 月释放返回舱将 121.6 克样品送回地球；主星拓展为 OSIRIS-APEX，经 2025/2027/2029 三次地球借力于 2029 年 4 月交会阿波菲斯 (99942 Apophis)。",
+        "tour_label": "贝努采样返回 (2023) → 3×EGA 拓展赴阿波菲斯 (2029)",
+        "c3_hist": "29.0–29.3 km²/s² (NASA NTRS 20150021375)",
+        "spacecraft": {
+            "initial_mass_kg": 2110.0,
+            "dry_mass_kg": 834.0,
+            "propellant_mass_kg": 1230.0,
+            "main_engine": "4× MR-107S (888 N) + 6× MR-106L (132 N) 肼单组元",
+            "main_thrust_n": 888.0,
+            "main_isp_s": 230.0,
+            "area_m2": 12.0,
+            "cr": 1.40,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("地球 1 号引力借力 (2017-09-22)", "17,237 km 高度 (NASA NTRS 20210025791)"),
+            "earth_return": ("地球样品返回与飞越 (2023-09-24)", "释放 46 kg SRC 后飞越地球 (NASA/JPL)"),
+            "apex_ega1": ("APEX 地球 1 号借力 (2025-09-23)", "~3,400–3,483 km 高度 (arXiv:2509.12351)"),
+            "apex_ega3": ("APEX 地球 3 号借力 (2029-04-13)", "~2,000 km 级借力切入阿波菲斯交会 (JPL -64)"),
+        },
+        "references": [
+            {"title": "OSIRIS-REx Proximity Operations & Navigation (NASA NTRS 20210025791)", "url": "https://ntrs.nasa.gov/api/citations/20210025791/downloads/OSIRIS_REx_ProxOps_and_Nav_Performance_final.pdf?attachment=true"},
+            {"title": "OSIRIS-REx Trajectory Design (NASA NTRS 20150021375)", "url": "https://ntrs.nasa.gov/api/citations/20150021375/downloads/20150021375.pdf?attachment=true"},
+            {"title": "OSIRIS-APEX Extended Mission Trajectory (arXiv:2509.12351v1)", "url": "https://arxiv.org/html/2509.12351v1"},
+        ],
+    },
+    "STARDUST": {
+        "name_cn": "星尘号 (Stardust-NExT)",
+        "name_en": "Stardust / Stardust-NExT",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / JPL / Lockheed Martin",
+        "cospar_id": "1999-003A",
+        "year": 1999,
+        "launch_vehicle": "Delta II 7426",
+        "launch_site": "美国卡纳维拉尔角 SLC-17A",
+        "orbit_type_cn": "地球借力 → 怀尔德 2 号彗星采样返回 → 坦普尔 1 号拓展飞越",
+        "orbit_type_en": "EGA → 81P/Wild 2 Sample Return → 9P/Tempel 1 Flyby",
+        "primary_cn": "星尘号主探测器",
+        "primary_en": "Stardust / NExT Spacecraft",
+        "description_cn": "人类首次彗星彗发与星际尘埃采样返回任务：1999 年发射，2001 年地球借力，2004 年以 237 km 近距穿越 81P/怀尔德 2 号彗发，2006 年 1 月释放返回舱以 12.9 km/s 创纪录速度再入地球；主星拓展为 Stardust-NExT，经 2009 年地球借力于 2011 年 2 月飞越 9P/坦普尔 1 号彗星。",
+        "tour_label": "81P/Wild 2 彗星采样返回 (2006) → 9P/Tempel 1 飞越 (2011)",
+        "c3_hist": "~26.0 km²/s² (NASA NTRS 20060028186)",
+        "spacecraft": {
+            "initial_mass_kg": 385.0,
+            "dry_mass_kg": 259.6,
+            "propellant_mass_kg": 80.0,
+            "main_engine": "8× 4.41 N + 8× 1 N 肼单组元推力器 (N2H4)",
+            "main_thrust_n": 35.3,
+            "main_isp_s": 225.0,
+            "area_m2": 6.5,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("地球 1 号引力借力 (2001-01-15)", "6,008 km 高度 (NASA/JPL)"),
+            "earth_return": ("地球样品返回与飞越 (2006-01-15)", "释放 45.8 kg SRC (12.9 km/s 再入)"),
+            "earth_ega2": ("NExT 地球 2 号借力 (2009-01-14)", "9,157 km 高度 (NASA NTRS 20090004445)"),
+        },
+        "references": [
+            {"title": "Stardust-NExT Navigation & Trajectory Design (NASA NTRS 20090004445)", "url": "https://ntrs.nasa.gov/api/citations/20090004445/downloads/20090004445.pdf"},
+            {"title": "Stardust Earth Return & Entry Performance (NASA NTRS 20060028186)", "url": "https://ntrs.nasa.gov/api/citations/20060028186/downloads/20060028186.pdf"},
+        ],
+    },
+    "ROSETTA": {
+        "name_cn": "罗塞塔号与菲莱号",
+        "name_en": "Rosetta & Philae",
+        "country": "欧洲 (ESA)",
+        "agency": "ESA",
+        "agency_full": "欧洲空间局 (ESA)",
+        "cospar_id": "2004-006A",
+        "year": 2004,
+        "launch_vehicle": "Ariane 5G+",
+        "launch_site": "法属圭亚那库鲁 ELA-3",
+        "orbit_type_cn": "3 地 1 火四次引力借力 → 斯坦斯/司琴星飞越 → 67P 彗星伴飞与着陆",
+        "orbit_type_en": "3E+1M Gravity Assists → Steins & Lutetia → 67P Escort & Landing",
+        "primary_cn": "罗塞塔号轨道器 (含菲莱着陆器)",
+        "primary_en": "Rosetta Orbiter (+ Philae Lander)",
+        "description_cn": "人类首次实现彗星轨道交会伴飞与彗核软着陆：2004 年发射，历经 3 次地球与 1 次火星（250 km 超低空）引力借力，顺访小行星斯坦斯与司琴星，经历 31 个月深空休眠后于 2014 年 8 月追上 67P 彗星、11 月释放菲莱着陆器，并持续伴飞至 2016 年 9 月受控降落彗核收官。",
+        "tour_label": "3E+1M 四次借力 → 67P 彗星伴飞与菲莱着陆 (2014–2016)",
+        "c3_hist": "~12.5 km²/s² (ESA Bulletin 123 / Horizons -226)",
+        "spacecraft": {
+            "initial_mass_kg": 3000.0,
+            "dry_mass_kg": 1230.0,
+            "propellant_mass_kg": 1670.0,
+            "main_engine": "24× 10 N ArianeGroup 双组元推力器 (MMH/MON)",
+            "main_thrust_n": 40.0,
+            "main_isp_s": 292.0,
+            "area_m2": 64.0,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("地球 1 号引力借力 (2005-03-04)", "1,962 km 高度 (ESA Media Factsheet)"),
+            "mars_mga": ("火星超低空借力 (2007-02-25)", "250 km 高度 (ESA Media Factsheet)"),
+            "earth_ega2": ("地球 2 号引力借力 (2007-11-13)", "5,300 km 高度 (ESA)"),
+            "earth_ega3": ("地球 3 号引力借力 (2009-11-13)", "2,490 km 高度 (ESA)"),
+        },
+        "references": [
+            {"title": "ESA Rosetta Media Factsheet", "url": "https://www.esa.int/articles/about-us/directorates/science/rosetta/rosetta-media-factsheet"},
+            {"title": "ESA Bulletin 123 — Rosetta Trajectory & Operations", "url": "https://www.esa.int/esapub/bulletin/bulletin123/bul123i_ferri.pdf"},
+            {"title": "ESA Rosetta Blog — 2014 Rendezvous Maneuvers", "url": "https://blogs.esa.int/rosetta/2014/07/08/half-way-through-the-burns/"},
+        ],
+    },
+    "LUCY": {
+        "name_cn": "露西号 (Lucy)",
+        "name_en": "NASA Lucy",
+        "country": "美国",
+        "agency": "NASA",
+        "agency_full": "NASA / SwRI / Lockheed Martin",
+        "cospar_id": "2021-093A",
+        "year": 2021,
+        "launch_vehicle": "Atlas V 401",
+        "launch_site": "美国卡纳维拉尔角 SLC-41",
+        "orbit_type_cn": "3 次地球借力 → 主带双小行星 → 木星 L4 & L5 特洛伊群 12 年大巡游",
+        "orbit_type_en": "3× EGA → Main-Belt Pair → Jupiter L4 & L5 Trojan 12-Yr Tour",
+        "primary_cn": "露西号深空探测器",
+        "primary_en": "Lucy Spacecraft",
+        "description_cn": "人类首个专门探测木星特洛伊小行星群的深空任务：2021 年 10 月发射，借助 3 次地球引力弹弓在 12 年间先后飞越主带小行星 Dinkinesh（发现接触双星 Selam）、Donaldjohanson，以及木星 L4 群 4 颗特洛伊天体与 L5 群双星系统 Patroclus-Menoetius。",
+        "tour_label": "3×EGA → Dinkinesh/Donaldjohanson → 木星 L4/L5 特洛伊群",
+        "c3_hist": "28.635 km²/s² (NASA NTRS 20240000783)",
+        "spacecraft": {
+            "initial_mass_kg": 1550.0,
+            "dry_mass_kg": 821.0,
+            "propellant_mass_kg": 729.0,
+            "main_engine": "Nammo LEROS 1c (458 N, MON/N2H4) + 6× MR-106L (132 N)",
+            "main_thrust_n": 458.0,
+            "main_isp_s": 324.0,
+            "area_m2": 83.7,
+            "cr": 1.35,
+        },
+        "flyby_refs": {
+            "earth_ega1": ("地球 1 号引力借力 (2022-10-16)", "359.7 km 高度 (NTRS 20240000783)"),
+            "earth_ega2": ("地球 2 号引力借力 (2024-12-13)", "356.4 km 高度 (Levison et al. 2025)"),
+            "earth_ega3": ("地球 3 号引力借力赴 L5 (2030-12-26)", "614.9 km 高度 (JPL Horizons -49)"),
+        },
+        "references": [
+            {"title": "NASA NSSDCA — Lucy (2021-093A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2021-093A"},
+            {"title": "Lucy Mission Navigation & EGA-1 Performance (NASA NTRS 20240000783)", "url": "https://ntrs.nasa.gov/api/citations/20240000783/downloads/Geeraert_SFMM2023_AAS_v2.pdf?attachment=true"},
+            {"title": "Lucy Encounter with Dinkinesh & Selam (Levison et al. 2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12226690/"},
+        ],
+    },
+}
+
+
+def build_small_body_packages(
+    ephem: DE440Ephemeris,
+    traj_dir: pathlib.Path,
+    only_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Build flagship Small-Body Exploration mission packages (DART, Hera, OSIRIS-REx, Stardust, Rosetta, Lucy)."""
+    out_catalog: list[dict[str, Any]] = []
+    sb_ids = ("DART", "HERA", "OSIRIS_REX", "STARDUST", "ROSETTA", "LUCY")
+    print("9) Building Small-Body Exploration mission packages ...")
+    for mid in sb_ids:
+        if only_ids and mid not in only_ids:
+            continue
+        sp = HPOP_ROOT / "outputs" / f"{mid.lower()}_summary.json"
+        vp = HPOP_ROOT / "outputs" / f"{mid.lower()}_validation.json"
+        csv_path = traj_dir / f"{mid}_full.csv"
+        if not sp.exists() or not csv_path.exists():
+            print(f"  [SKIP] Missing data for {mid}")
+            continue
+        item = json.loads(sp.read_text(encoding="utf-8"))
+        val = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
+        meta = SMALL_BODY_MISSION_META[mid]
+        tr = read_voyager_csv_trajectory(csv_path, ephem=ephem)
+        burns = _attach_maneuver_jds(item.get("maneuvers", []), tr)
+        min_jd, max_jd = tr["start_jd"], tr["end_jd"]
+
+        e_jds = np.linspace(min_jd, min_jd + 365.25, 96)
+        j_jds = np.linspace(min_jd, min_jd + 4332.6, 144)
+        s_jds = np.linspace(min_jd, min_jd + 10759.2, 180)
+        helio_orbits = {
+            "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_jds],
+            "jupiter": [[round(float(c), 1) for c in ephem.jupiter_heliocentric_state(float(j))[0]] for j in j_jds],
+            "saturn": [[round(float(c), 1) for c in ephem.saturn_heliocentric_state(float(j))[0]] for j in s_jds],
+        }
+
+        flybys = item.get("flybys", {})
+        benchmarks: list[dict[str, str]] = [
+            {
+                "metric": "地球双曲线逃逸能量 (C3)",
+                "historical": meta["c3_hist"],
+                "reconstructed": f"{item['c3_km2_s2']:.3f} km²/s²",
+            }
+        ]
+        for fkey, (lbl, hist_txt) in meta["flyby_refs"].items():
+            fb = flybys.get(fkey)
+            if fb:
+                if "alt_km" in fb:
+                    rec = f"高度 {fb['alt_km']:,.1f} km ({fb['r_min_radii']:.2f} R, {fb['v_rel_kms']:.2f} km/s, {fb['ca_utc'][:16]}Z)"
+                else:
+                    rec = f"{fb['r_min_km']:,.1f} km ({fb['v_rel_kms']:.3f} km/s, {fb['ca_utc'][:16]}Z)"
+                benchmarks.append({"metric": lbl, "historical": hist_txt, "reconstructed": rec})
+
+        hc = val.get("helio_cruise_comparison", {})
+        if hc:
+            scid_lbl = val.get("scid", "")
+            benchmarks.append({
+                "metric": f"JPL Horizons ({scid_lbl}) 全生命周期实飞比对 ({hc['n_points']} 点, {hc['span_days']:.0f} 天)",
+                "historical": val.get("source", f"NASA/JPL Horizons ({scid_lbl})"),
+                "reconstructed": f"中位位置误差 {hc['pos_median_km']:,.1f} km ({hc['pos_rel_median_pct']:.4f}%), 速度 RMSE {hc['vel_rmse_ms']:.2f} m/s",
+            })
+
+        prop_used = round(float(item["initial_mass_kg"]) - float(item["final_mass_kg"]), 2)
+        pkg = {
+            "mission_id": mid,
+            "domain": "outer",
+            "category": "small_body",
+            "category_cn": "小天体探测",
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "country": meta["country"],
+            "agency": meta["agency_full"],
+            "cospar_id": meta["cospar_id"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "launch_vehicle": meta["launch_vehicle"],
+            "launch_site": meta["launch_site"],
+            "orbit_type_cn": meta["orbit_type_cn"],
+            "orbit_type_en": meta["orbit_type_en"],
+            "description_cn": meta["description_cn"],
+            "converged": bool(item.get("converged", True)),
+            "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
+            "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+            "helio_orbits": helio_orbits,
+            "spacecraft": meta["spacecraft"],
+            "spacecraft_image": get_spacecraft_image_meta(mid),
+            "metrics": {
+                "tof_days": tr["tof_days"],
+                "total_dv_ms": round(float(item["total_dv_ms"]), 2),
+                "spacecraft_dv_ms": round(float(item["total_dv_ms"]), 2),
+                "propellant_used_kg": prop_used,
+                "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
+                "min_jupiter_km": tr["min_r_jupiter_km"],
+                "min_saturn_km": tr["min_r_saturn_km"],
+                "mass_initial_kg": tr["mass_initial_kg"],
+                "mass_final_kg": tr["mass_final_kg"],
+                "science_orbit_label": meta["tour_label"],
+            },
+            "benchmarks": benchmarks,
+            "maneuvers": burns,
+            "phases": tr["phases"],
+            "references": meta["references"],
+            "hpop_model": {
+                "ephemeris": "JPL DE440s (日心 ICRF 全八大行星精密星历)",
+                "earth_gravity": "EGM96 8×8 (Pines 非奇异球谐，离地逃逸与地球借力段)",
+                "third_bodies": "太阳、水/金/地/月/火/木/土/天/海全九天体 N 体引力摄动",
+                "non_gravitational": "1/r² 太阳光压 (SRP) + 地球高层大气阻力 + 广义相对论 1PN",
+                "integrator": "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力 DSM/OCM/TCM 微分修正打靶)",
+            },
+            "trajectory": tr["series"],
+            "branches": [
+                {
+                    "branch_id": "primary",
+                    "name_cn": meta["primary_cn"],
+                    "name_en": meta["primary_en"],
+                    "is_primary": True,
+                    "color": "#38bdf8",
+                }
+            ],
+        }
+        (MISSIONS_OUT / f"{mid}.json").write_text(
+            json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        out_catalog.append({
+            "mission_id": mid,
+            "domain": "outer",
+            "category": "small_body",
+            "category_cn": "小天体探测",
+            "name_cn": meta["name_cn"],
+            "name_en": meta["name_en"],
+            "agency": meta["agency"],
+            "year": meta["year"],
+            "launch_utc": item["launch_utc"],
+            "orbit_type_cn": pkg["orbit_type_cn"],
+            "tof_days": tr["tof_days"],
+            "total_dv_ms": round(float(item["total_dv_ms"]), 1),
+            "phase_count": len(tr["phases"]),
+            "converged": bool(item.get("converged", True)),
+        })
+        print(f"  [OK] {mid} ({meta['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(burns)} burns")
+    return out_catalog
+
+
 def build_danuri_package(ephem: DE440Ephemeris, traj_dir: pathlib.Path) -> list[dict[str, Any]]:
     """Build Danuri (KPLO, South Korea) BLT + 3-burn LOI lunar mission package."""
     sp = HPOP_ROOT / "outputs" / "danuri_summary.json"
@@ -4797,6 +5166,9 @@ def build_all(only_mars: bool = False) -> None:
         # --- Part I: Outer Planet & Interstellar Missions (Voyager 1 & 2) ---
         catalog.extend(build_voyager_packages(ephem, traj_dir))
 
+        # --- Part J: Small-Body Exploration Missions (DART, Hera, OSIRIS-REx, Stardust, Rosetta, Lucy) ---
+        catalog.extend(build_small_body_packages(ephem, traj_dir))
+
         catalog_payload = {
             "generated_by": "webui/build_data.py",
             "textures": tex_status,
@@ -4859,6 +5231,25 @@ if __name__ == "__main__":
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"\nDone (--only-voyager)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    elif "--only-small-bodies" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            if only_ids:
+                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
+            else:
+                catalog = [m for m in prev.get("missions", []) if m.get("category") != "small_body"]
+            catalog.extend(build_small_body_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-small-bodies)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
         finally:
             ephem.close()
     else:
