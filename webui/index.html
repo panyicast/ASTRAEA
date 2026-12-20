@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://panyicast.github.io/ASTRAEA/assets/social-preview.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
   <script type="importmap">
     {
       "imports": {
@@ -31,7 +31,25 @@
     <header class="topbar">
       <div class="brand">
         <button type="button" id="btn-toggle-sidebar" class="icon-btn" data-i18n-title="sidebar_toggle_title" title="折叠 / 展开任务侧边栏 (B)" aria-label="Toggle Sidebar">☰</button>
-        <div class="brand-dot"></div>
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <ellipse cx="14" cy="14" rx="11.5" ry="5.2" transform="rotate(-26 14 14)" stroke="url(#brandOrb)" stroke-width="1.5" opacity="0.92"/>
+            <circle cx="14" cy="14" r="4.2" fill="url(#brandCore)"/>
+            <circle cx="22.8" cy="9.6" r="1.9" fill="#38bdf8"/>
+            <defs>
+              <linearGradient id="brandOrb" x1="2" y1="20" x2="26" y2="8" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8" stop-opacity="0.25"/>
+                <stop offset="0.55" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+              <radialGradient id="brandCore" cx="0.35" cy="0.35" r="0.7">
+                <stop stop-color="#e0f2fe"/>
+                <stop offset="0.6" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#0284c7"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
         <div>
           <div class="brand-title" data-i18n="brand_title">ASTRAEA · 星轨志</div>
           <div class="brand-sub" data-i18n="brand_sub">人类地外航天任务高精度轨道重构图谱 (HPOP 3D Atlas)</div>
@@ -49,7 +67,7 @@
 
       <div class="topbar-meta">
         <span id="hdr-mission-badge" class="badge badge-cyan" data-i18n="loading_short">加载中...</span>
-        <span id="hdr-status-badge" class="badge badge-emerald">DE440s · HPOP</span>
+        <span id="hdr-status-badge" class="badge badge-emerald"><span class="status-pulse" aria-hidden="true"></span>DE440s · HPOP</span>
         <button type="button" id="btn-shortcuts" class="icon-btn" data-i18n-title="shortcuts_btn_title" title="键盘快捷键 (?)" aria-label="Keyboard Shortcuts">?</button>
         <div id="lang-switcher" class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" data-lang="zh">中</button>
@@ -73,7 +91,13 @@
             <button class="pill" data-filter="mars" data-i18n="filter_mars">火星探测</button>
             <button class="pill" data-filter="outer" data-i18n="filter_outer">外行星 / 星际</button>
           </div>
-          <input id="mission-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="搜索任务名 / 年份 / 轨道..." />
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input id="mission-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="搜索任务名 / 年份 / 轨道..." />
+          </div>
         </div>
         <div id="mission-list" class="mission-list"></div>
       </aside>
@@ -116,6 +140,7 @@
                 <button class="mini-btn" data-cam="uranus" data-i18n="cam_uranus" style="display:none">天王星</button>
                 <button class="mini-btn" data-cam="neptune" data-i18n="cam_neptune" style="display:none">海王星</button>
                 <button class="mini-btn" data-cam="sc" data-i18n="cam_sc">追踪探测器</button>
+                <span class="btn-sep" aria-hidden="true"></span>
                 <button class="mini-btn toggle-on" id="btn-scale">1:1 真实尺度</button>
                 <button class="mini-btn toggle-on" id="btn-burns" data-i18n="btn_burns">点火点</button>
                 <button class="mini-btn toggle-on" id="btn-atmo" data-i18n="btn_atmo" data-i18n-title="btn_atmo_title" title="开关行星大气层（散射光晕与云层）">行星大气层</button>
@@ -273,6 +298,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=9"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>

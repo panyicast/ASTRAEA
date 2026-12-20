@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createSpacecraftAssembly } from "./spacecraft.js?v=5";
+import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=10";
 import {
   astroMat3ToThreeElements,
   computeFrameRotation,
@@ -154,50 +155,20 @@ function loadTex(url) {
   return t;
 }
 
-function createSunGlowTexture() {
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 256;
-  const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  g.addColorStop(0.0, "rgba(255, 255, 250, 1.0)");
-  g.addColorStop(0.08, "rgba(255, 246, 218, 0.96)");
-  g.addColorStop(0.22, "rgba(255, 224, 165, 0.50)");
-  g.addColorStop(0.48, "rgba(255, 195, 120, 0.14)");
-  g.addColorStop(1.0, "rgba(255, 180, 100, 0.0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 256, 256);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 const skyGroup = new THREE.Group();
 scene.add(skyGroup);
 
-// NASA SVS Deep Star Map (Celestial J2000 equirectangular, 0h at center, RA increasing left)
+// Multi-layer J2000 Celestial Sky Dome:
+// 1) Tone-shaped NASA SVS Milky Way backdrop
+// 2) 9,000 DPR-aware spectral stars weighted to the real J2000 Galactic Plane
+// 3) 64 real J2000 brightest navigational & constellation stars with subtle optical spikes
 const starTex = loadTex("./assets/textures/starfield_j2000.jpg");
 starTex.wrapS = THREE.RepeatWrapping;
 starTex.wrapT = THREE.ClampToEdgeWrapping;
-starTex.repeat.set(-1, 1);
-starTex.offset.set(1, 0);
 starTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-const skyMesh = new THREE.Mesh(
-  new THREE.SphereGeometry(3000, 64, 48),
-  new THREE.MeshBasicMaterial({
-    map: starTex,
-    side: THREE.BackSide,
-    depthWrite: false,
-    depthTest: false,
-    fog: false,
-    toneMapped: false,
-    color: new THREE.Color(0xd8e2f2),
-  })
-);
-skyMesh.renderOrder = -1000;
-skyMesh.frustumCulled = false;
-skyGroup.add(skyMesh);
+const { skyDomeGroup, update: updateStarfield } = createCelestialSkyDome(starTex);
+skyGroup.add(skyDomeGroup);
 
 const sunSprite = new THREE.Sprite(
   new THREE.SpriteMaterial({
@@ -1281,7 +1252,7 @@ function updateAtProgress() {
   marsAtmoGroup.visible = state.showAtmosphere;
 
   _rotMat4.set(...astroMat3ToThreeElements(rFrame));
-  skyMesh.quaternion.setFromRotationMatrix(_rotMat4);
+  skyDomeGroup.quaternion.setFromRotationMatrix(_rotMat4);
   earthGroup.quaternion.setFromRotationMatrix(_rotMat4);
 
   const era = earthRotationAngleRad(jd);
@@ -1710,21 +1681,25 @@ function renderMissionList() {
   }
 
   listEl.innerHTML = filtered
-    .map(
-      (m) => `
-    <div class="mission-card ${m.mission_id === state.activeMissionId ? "active" : ""}" data-id="${m.mission_id}">
+    .map((m) => {
+      const tofLabel =
+        m.tof_days >= 1000
+          ? `${(m.tof_days / 365.25).toFixed(1)} ${isEn ? "yr" : "年"}`
+          : `${m.tof_days.toFixed(1)} d`;
+      return `
+    <div class="mission-card ${m.mission_id === state.activeMissionId ? "active" : ""}" data-id="${m.mission_id}" data-cat="${m.category || ""}">
       <div class="mc-top">
         <span class="mc-name">${isEn ? m.name_en : m.name_cn}</span>
         <span class="mc-year">${m.year}</span>
       </div>
       <div class="mc-sub">${isEn ? m.name_cn : m.name_en} · ${m.agency}</div>
       <div class="mc-foot">
-        <span>${m.tof_days.toFixed(1)} d · ${m.phase_count} ${t("unit_phases")}</span>
-        <span>Δv ${Math.round(m.total_dv_ms)} m/s</span>
+        <span>${tofLabel} · ${m.phase_count} ${t("unit_phases")}</span>
+        <span class="mc-dv">Δv ${Math.round(m.total_dv_ms)} m/s</span>
       </div>
     </div>
-  `
-    )
+  `;
+    })
     .join("");
 }
 
@@ -3207,6 +3182,7 @@ function animate(now) {
   controls.update();
   skyGroup.position.copy(camera.position);
   if (state.activeView === "3d") {
+    updateStarfield(now * 0.001, Math.min(window.devicePixelRatio || 1, 2));
     updateBodyScales();
     updateViewDependentScales();
     renderer.render(scene, camera);

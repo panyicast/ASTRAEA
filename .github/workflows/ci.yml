@@ -24,6 +24,7 @@ jobs:
           node --check webui/app.js
           node --check webui/astro.js
           node --check webui/spacecraft.js
+          node --check webui/starfield.js
           node --check webui/i18n.js
           node --check webui/i18n_data_en.js
 
