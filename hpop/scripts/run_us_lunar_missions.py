@@ -277,7 +277,7 @@ def main() -> None:
                 "cutoff_utc": m.cutoff_utc,
                 "burn_duration_s": round(m.burn_duration_s, 2),
                 "dv_mag_ms": round(m.dv_mag_ms, 2),
-                "gravity_loss_ms": 0.0,
+                "gravity_loss_ms": round(float(getattr(m, "gravity_loss_ms", 0.0)), 2),
                 "propellant_used_kg": round(m.mass_before_kg - m.mass_after_kg, 2),
                 "mass_before_kg": round(m.mass_before_kg, 2),
                 "mass_after_kg": round(m.mass_after_kg, 2),

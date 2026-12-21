@@ -23,7 +23,7 @@ import numpy as np
 
 MU_EARTH = 398600.4418
 MU_MARS = 42828.375214
-R_MARS = 3389.5
+R_MARS = 3396.19
 AU_KM = 149597870.7
 
 HPOP_DIR = Path(__file__).resolve().parents[1]

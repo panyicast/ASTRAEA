@@ -17,6 +17,12 @@ hpop/data/
 # Copyrighted / downloaded academic papers (only Markdown indices & scripts are tracked)
 papers/**/*.pdf
 
+# Logs & generated media
+*.log
+videos/
+*.mp4
+*.wav
+
 # OS / IDE / temp caches
 .DS_Store
 Thumbs.db

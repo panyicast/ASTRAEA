@@ -3010,6 +3010,108 @@ function buildVenera16Model() {
   return { model: root, plume, parts: {} };
 }
 
+function buildGenericDeepSpaceProbeModel() {
+  // Generic outer-planet / deep-space probe: octagonal bus + large HGA dish + RTG/mag booms
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.24, 8), MAT.goldFoil);
+  root.add(bus);
+  const dish = createParabolicDish(0.32, 0.085, MAT.whitePaint);
+  dish.position.set(0, 0.20, 0);
+  root.add(dish);
+  const feed = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.024, 0.16, 8), MAT.darkMetal);
+  feed.position.set(0, 0.27, 0);
+  root.add(feed);
+  const rtgBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.52, 8), MAT.darkMetal);
+  rtgBoom.rotation.z = Math.PI / 2.6;
+  rtgBoom.position.set(-0.28, -0.08, 0);
+  root.add(rtgBoom);
+  const rtgCan = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.22, 10), MAT.darkMetal);
+  rtgCan.rotation.z = Math.PI / 2.6;
+  rtgCan.position.set(-0.44, -0.14, 0);
+  root.add(rtgCan);
+  const magBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.72, 6), MAT.silverMetal);
+  magBoom.rotation.z = -Math.PI / 2.2;
+  magBoom.position.set(0.38, -0.04, 0);
+  root.add(magBoom);
+  const { group: eng, plume } = createEngineNozzle(0.03, 0.06, 0.11);
+  eng.position.y = -0.18;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildGenericSpaceTelescopeModel() {
+  // Generic L1/L2 observatory / space telescope: optical baffle barrel + multi-layer sunshield + solar wings
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.22, 8), MAT.goldFoil);
+  bus.position.y = -0.10;
+  root.add(bus);
+  const shield = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.024, 0.44), MAT.silverTile);
+  shield.position.y = 0.04;
+  root.add(shield);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.34, 16), MAT.whitePaint);
+  barrel.position.y = 0.24;
+  root.add(barrel);
+  const aperture = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.02, 16), MAT.darkMetal);
+  aperture.position.y = 0.41;
+  root.add(aperture);
+  const wingL = createSolarWing(-1, 2, 0.42, 0.16, { yokeLen: 0.06, frameMat: MAT.darkMetal });
+  wingL.position.set(-0.19, -0.10, 0);
+  const wingR = createSolarWing(1, 2, 0.42, 0.16, { yokeLen: 0.06, frameMat: MAT.darkMetal });
+  wingR.position.set(0.19, -0.10, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.024, 0.05, 0.09);
+  eng.position.y = -0.25;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildGenericCubeSatModel() {
+  // Generic 6U/12U deep-space CubeSat: compact gold-foil box + deployable solar paddles
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.12), MAT.goldFoil);
+  root.add(bus);
+  const panelL = createSolarWing(-1, 2, 0.34, 0.11, { yokeLen: 0.03, frameMat: MAT.silverMetal });
+  panelL.position.set(-0.08, 0.02, 0);
+  const panelR = createSolarWing(1, 2, 0.34, 0.11, { yokeLen: 0.03, frameMat: MAT.silverMetal });
+  panelR.position.set(0.08, 0.02, 0);
+  root.add(panelL, panelR);
+  const ant = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.015, 0.10), MAT.whitePaint);
+  ant.position.y = 0.13;
+  root.add(ant);
+  const { group: eng, plume } = createEngineNozzle(0.014, 0.028, 0.05);
+  eng.position.y = -0.15;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildGenericPlanetaryOrbiterModel(accentHex = 0x38bdf8) {
+  // Generic planetary / lunar orbiter: hexagonal bus + top HGA dish + twin 3-panel solar arrays
+  const root = new THREE.Group();
+  const accentMat = new THREE.MeshStandardMaterial({
+    color: accentHex,
+    metalness: 0.45,
+    roughness: 0.38,
+  });
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.30, 0.24), MAT.silverTile);
+  root.add(bus);
+  const collar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.26), accentMat);
+  collar.position.y = 0.13;
+  root.add(collar);
+  const dish = createParabolicDish(0.21, 0.06, MAT.whitePaint);
+  dish.position.set(0, 0.22, 0.12);
+  dish.rotation.x = Math.PI / 3.2;
+  root.add(dish);
+  const wingL = createSolarWing(-1, 3, 0.56, 0.18, { yokeLen: 0.07, frameMat: MAT.darkMetal });
+  wingL.position.set(-0.14, 0.0, 0);
+  const wingR = createSolarWing(1, 3, 0.56, 0.18, { yokeLen: 0.07, frameMat: MAT.darkMetal });
+  wingR.position.set(0.14, 0.0, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.032, 0.064, 0.12);
+  eng.position.y = -0.21;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -3245,5 +3347,72 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
     });
   }
 
-  return buildCE1Model();
+  // --- Domain-Aware Generic 3D Fallbacks ---
+  const cat = String(mission?.category || "").toLowerCase();
+  const nameHint = `${id} ${mission?.name_en || ""} ${mission?.orbit_type_cn || ""}`.toLowerCase();
+  if (
+    id === "BIOSENTINEL" ||
+    id === "CUSP" ||
+    id === "LUNAR_FLASHLIGHT" ||
+    id === "LUNAR_TRAILBLAZER" ||
+    nameHint.includes("cubesat") ||
+    nameHint.includes("立方星")
+  ) {
+    return buildGenericCubeSatModel();
+  }
+  if (
+    cat === "outer" ||
+    id.startsWith("VOYAGER") ||
+    id.startsWith("PIONEER") ||
+    id === "CASSINI" ||
+    id === "GALILEO" ||
+    id === "JUNO" ||
+    id === "JUICE" ||
+    id === "EUROPA_CLIPPER" ||
+    id === "NEW_HORIZONS" ||
+    id === "ULYSSES"
+  ) {
+    return buildGenericDeepSpaceProbeModel();
+  }
+  if (
+    cat.includes("solar") ||
+    cat.includes("observatory") ||
+    id === "JWST" ||
+    id === "EUCLID" ||
+    id === "GAIA" ||
+    id === "HERSCHEL" ||
+    id === "PLANCK" ||
+    id === "SPITZER" ||
+    id === "KEPLER" ||
+    id === "ROMAN" ||
+    id === "SOHO" ||
+    id.startsWith("STEREO") ||
+    id === "PARKER_SOLAR_PROBE" ||
+    id === "SOLAR_ORBITER" ||
+    id === "ADITYA_L1" ||
+    id === "DSCOVR" ||
+    id === "ACE" ||
+    id === "WIND" ||
+    id === "WMAP" ||
+    id === "TESS" ||
+    id === "GENESIS" ||
+    id === "LISA_PATHFINDER" ||
+    id === "SPEKTR_RG" ||
+    id === "IMAP" ||
+    id === "SWFO_L1" ||
+    id === "CARRUTHERS" ||
+    id.startsWith("HELIOS")
+  ) {
+    return buildGenericSpaceTelescopeModel();
+  }
+  if (cat === "small_body") {
+    return buildGenericDeepSpaceProbeModel();
+  }
+  if (cat === "mars") {
+    return buildGenericPlanetaryOrbiterModel(0xd97706);
+  }
+  if (cat === "venus" || cat === "mercury") {
+    return buildGenericPlanetaryOrbiterModel(0xeab308);
+  }
+  return buildGenericPlanetaryOrbiterModel(0x38bdf8);
 }

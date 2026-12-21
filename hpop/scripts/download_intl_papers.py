@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import time
 import urllib.parse
@@ -37,8 +38,11 @@ def format_size(num_bytes: int) -> str:
 
 
 def download_via_curl(url: str, tmp: pathlib.Path) -> tuple[bool, str]:
+    curl_bin = shutil.which("curl") or shutil.which("curl.exe")
+    if not curl_bin:
+        return False, "curl not found"
     cmd = [
-        "curl.exe",
+        curl_bin,
         "-fsSL",
         "--retry", "2",
         "--retry-delay", "1",

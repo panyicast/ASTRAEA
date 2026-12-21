@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "lunar-hpop"
 version = "0.5.1"
 description = "ASTRAEA Unified High-Precision Orbit Propagator (HPOP) for Extraterrestrial Spacecraft Trajectory Reconstruction"
-readme = "../README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "panyicast" }]
 requires-python = ">=3.12"
@@ -25,8 +24,10 @@ dependencies = [
     "scipy>=1.13",
     "jplephem>=2.21",
     "matplotlib>=3.8",
-    "pypdf>=4.0",
 ]
+
+[project.optional-dependencies]
+papers = ["pypdf>=4.0"]
 
 [project.urls]
 Homepage = "https://panyicast.github.io/ASTRAEA/"

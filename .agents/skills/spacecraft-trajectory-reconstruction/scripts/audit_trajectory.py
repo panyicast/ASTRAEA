@@ -7,8 +7,9 @@ Checks:
   3. Strictly monotonic increasing jd_tdb (catches finite-burn splice overlaps).
   4. Mass sanity (mass_kg > 0, optional --dry-mass lower bound, unexpected mass increases).
   5. Sub-surface penetration (Earth R=6378.137 km, Moon R=1737.4 km, plus optional
-     interplanetary columns Venus R=6051.8 km, Mars R=3389.5 km, Mercury R=2439.7 km;
-     5 km tolerance, 25 km terminal impact/entry grace).
+     interplanetary columns Venus R=6051.8 km, Mars R=3396.19 km, Mercury R=2439.7 km,
+     Jupiter R=71492.0 km, Saturn R=60268.0 km, Uranus R=25559.0 km, Neptune R=24764.0 km,
+     and Sun R=695700.0 km; 5 km tolerance, 25 km terminal impact/entry grace).
   6. Sampling / LLO aliasing (dt > 0.35 * T_local for close non-surface arcs).
   7. Position continuity (|dr| > max(50.0, 2.5 * v_max * dt_s)).
 
@@ -33,14 +34,24 @@ GM_MOON = 4902.800066
 R_EARTH = 6378.137
 R_MOON = 1737.4
 R_VENUS = 6051.8
-R_MARS = 3389.5
+R_MARS = 3396.19
 R_MERCURY = 2439.7
+R_JUPITER = 71492.0
+R_SATURN = 60268.0
+R_URANUS = 25559.0
+R_NEPTUNE = 24764.0
+R_SUN = 695700.0
 SECONDS_PER_DAY = 86400.0
 
 OPTIONAL_PLANET_COLS: list[tuple[str, str, float]] = [
     ("r_venus_km", "Venus", R_VENUS),
     ("r_mars_km", "Mars", R_MARS),
     ("r_mercury_km", "Mercury", R_MERCURY),
+    ("r_jupiter_km", "Jupiter", R_JUPITER),
+    ("r_saturn_km", "Saturn", R_SATURN),
+    ("r_uranus_km", "Uranus", R_URANUS),
+    ("r_neptune_km", "Neptune", R_NEPTUNE),
+    ("r_sun_km", "Sun", R_SUN),
 ]
 
 REQUIRED_COLS = [

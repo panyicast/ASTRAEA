@@ -54,7 +54,7 @@ python webui/serve.py
 5. Register the mission in `webui/build_data.py`, rebuild `webui/data/`, add English metadata/description in `webui/i18n_data_en.js` if needed, and update `MISSIONS_TODO.md`.
 6. Verify WebUI JS syntax and zero Chinese leaks in English mode before opening a Pull Request:
    ```bash
-   node --check webui/app.js webui/i18n.js webui/i18n_data_en.js
+   node --check webui/app.js && node --check webui/i18n.js && node --check webui/i18n_data_en.js && node --check webui/astro.js && node --check webui/spacecraft.js
    ```
 
 ---

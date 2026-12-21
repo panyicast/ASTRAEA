@@ -13,7 +13,7 @@ description: >-
 
 # Spacecraft Trajectory Reconstruction Skill
 
-Battle-tested engineering playbook distilled from **ASTRAEA (星轨志)**'s **88 reconstructed multi-domain missions** (Lunar, Mars, Venus, Mercury, Outer Planets/Interstellar, and Small Bodies including 7D SEP & solar sails), designed to make future cislunar and interplanetary reconstructions faster, cleaner, and numerically rock-solid.
+Battle-tested engineering playbook distilled from **ASTRAEA (星轨志)**'s **164 reconstructed multi-domain missions** (Lunar, Mars, Venus, Mercury, Outer Planets/Interstellar, Small Bodies including 7D SEP & solar sails, and Solar/Deep-Space Observatories), designed to make future cislunar and interplanetary reconstructions faster, cleaner, and numerically rock-solid.
 
 ## Core Ironclad Invariants
 
@@ -109,4 +109,4 @@ For all 22 detailed entries and code guards, read [pitfalls-and-diagnostics.md](
 - [targeting-and-solvers.md](./references/targeting-and-solvers.md) — 12 battle-tested shooting & continuation recipes covering cislunar, inner/outer planetary, entry, deflection, comet, and sail archetypes.
 - [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md) — Full 22-item catalog of real bugs and numerical traps mined from ASTRAEA.
 - [validation-and-export.md](./references/validation-and-export.md) — Verification thresholds, benchmark tolerances, lunar & interplanetary CSV/OEM/JSON/WebUI contracts, and TODO sync.
-- [audit_trajectory.py](./scripts/audit_trajectory.py) — Standalone CLI trajectory CSV auditor (NaN/Inf, monotonicity, mass, Earth/Moon/Venus/Mars/Mercury sub-surface, LLO aliasing, jump checks).
+- [audit_trajectory.py](./scripts/audit_trajectory.py) — Standalone CLI trajectory CSV auditor (NaN/Inf, monotonicity, mass, Earth/Moon/Venus/Mars/Mercury/Jupiter/Saturn/Uranus/Neptune/Sun sub-surface, LLO aliasing, jump checks).

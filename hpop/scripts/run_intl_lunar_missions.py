@@ -20,8 +20,7 @@ from pathlib import Path
 
 HPOP_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = HPOP_ROOT / "src"
-VENV_SITE = HPOP_ROOT / ".venv" / "Lib" / "site-packages"
-for p in (SRC_DIR, VENV_SITE, Path(__file__).resolve().parent):
+for p in (SRC_DIR, Path(__file__).resolve().parent):
     if p.exists() and str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
@@ -120,7 +119,7 @@ def main() -> None:
                     "cutoff_utc": m.cutoff_utc,
                     "burn_duration_s": round(m.burn_duration_s, 2),
                     "dv_mag_ms": round(m.dv_mag_ms, 2),
-                    "gravity_loss_ms": 0.0,
+                    "gravity_loss_ms": round(float(getattr(m, "gravity_loss_ms", 0.0)), 2),
                     "propellant_used_kg": round(m.mass_before_kg - m.mass_after_kg, 2),
                     "mass_before_kg": round(m.mass_before_kg, 2),
                     "mass_after_kg": round(m.mass_after_kg, 2),

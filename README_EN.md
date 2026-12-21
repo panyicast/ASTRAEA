@@ -25,18 +25,20 @@ Every mission in ASTRAEA is grounded in **authoritative engineering parameters**
 
 ---
 
-## Mission Coverage (43 / 224)
+## Mission Coverage (164 / 234)
 
 > See [`MISSIONS_TODO.md`](MISSIONS_TODO.md) for the complete historical catalog (1958–2026+) and roadmap.
 
 | Domain | Countries / Agencies | Completed | Highlighted Missions |
 | --- | --- | :---: | --- |
-| **Chinese Lunar Exploration (CNSA / CAS)** | China | **10** | Chang'e-1 to Chang'e-6, Chang'e-5T1, Queqiao, Queqiao-2, DRO-A/B |
-| **Apollo Crewed Lunar Program (NASA)** | USA | **9** | Apollo 8, 10, 11, 12, 13 (incl. PC+2 abort), 14–17 |
-| **US Robotic Lunar & Artemis** | USA | **10** | Clementine, Lunar Prospector, LRO & LCROSS, ARTEMIS P1/P2, GRAIL, LADEE, CAPSTONE, Artemis I & II |
-| **International Lunar Missions** | Japan / ESA / India | **5** | Hiten (WSB capture), SMART-1 (SEP spiral), Kaguya, Chandrayaan-3, SLIM |
-| **Mars Exploration (Interplanetary P1)** | China / USA / UAE / ESA / India | **9** | Tianwen-1 & Zhurong, MAVEN, Hope (Al-Amal), Mars Express & Beagle 2, MOM (Mangalyaan), MRO, 2001 Mars Odyssey, ExoMars TGO & Schiaparelli, Mars 2020 Perseverance & Ingenuity |
-| **Total** | — | **43** | All 43 missions live in 3D WebUI (`webui/data/missions/`) |
+| **1. Lunar Exploration** | China / USA / Japan / ESA / India / Korea | **40** | Chang'e-1–6, Queqiao 1/2, DRO-A/B, Apollo 8–17, LRO/LCROSS, GRAIL, LADEE, CAPSTONE, Artemis I/II, Hiten, SMART-1, Kaguya, Chandrayaan-1/3, Danuri, SLIM |
+| **2. Mars Exploration** | China / USA / UAE / ESA / India / Japan | **26** | Tianwen-1 & Zhurong, MAVEN, Hope, Mars Express, MOM, MRO, Mars Odyssey, ExoMars TGO, Perseverance, Curiosity, InSight, Viking 1/2, MGS, ESCAPADE, Nozomi, MMX |
+| **3. Venus Exploration (100%)** | USSR / USA / ESA / Japan | **28** | Magellan, Venus Express, Akatsuki, Mariner 2/5, Pioneer Venus 1/2, IKAROS, Soviet Venera 1–16 & Vega 1/2 |
+| **4. Mercury Exploration (100%)** | USA / ESA-JAXA | **3** | Mariner 10, MESSENGER, BepiColombo |
+| **5. Outer Planets & Interstellar (100%)** | USA / ESA | **10** | Pioneer 10/11, Voyager 1/2, Galileo, Cassini, Juno, New Horizons, JUICE, Europa Clipper |
+| **6. Small Bodies (100%)** | China / USA / ESA / Japan | **22** | Tianwen-2, Rosetta, Dawn, Hayabusa 1/2, OSIRIS-REx, DART, Lucy, Psyche, Hera, Stardust, Deep Impact (incl. 7 SEP missions) |
+| **7. Solar & Deep-Space Observatories (100%)** | USA / ESA / Russia-Germany / India | **35** | JWST, Euclid, Gaia, Roman, Parker Solar Probe, Solar Orbiter, SOHO, STEREO-A/B, Kepler, Spitzer, TESS, Aditya-L1, IMAP |
+| **Total** | — | **164** | All 164 missions live in 3D WebUI (`webui/data/missions/`) |
 
 <p align="center">
   <img src="hpop/outputs/figures/00_all_10_missions_overview.png" alt="Chinese Lunar Exploration 10 Missions Overview" width="49%" />
@@ -63,7 +65,7 @@ Every mission in ASTRAEA is grounded in **authoritative engineering parameters**
 
 - **Live Online (GitHub Pages)**: [https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/) (English link: `?lang=en`)
 
-Pre-built lightweight trajectory packages for all 43 missions are already included in `webui/data/missions/`. To run locally:
+Pre-built lightweight trajectory packages for all 164 missions are already included in `webui/data/missions/`. To run locally:
 
 - **Windows**: Double-click [`start_webui.bat`](start_webui.bat)
 - **CLI** (Python 3.12+):

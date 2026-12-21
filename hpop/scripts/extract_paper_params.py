@@ -8,8 +8,9 @@ import re
 
 from pypdf import PdfReader
 
-PAPERS_ROOT = pathlib.Path(r"d:\Orbit\月球探测\papers")
-OUT_JSON = pathlib.Path(r"d:\Orbit\月球探测\hpop\outputs\paper_extracted_params.json")
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+PAPERS_ROOT = REPO_ROOT / "papers"
+OUT_JSON = REPO_ROOT / "hpop" / "outputs" / "paper_extracted_params.json"
 
 TARGETS = [
     ("01_嫦娥一号", ["Overview of Earth-Moon Transfer", "Real time monitoring the orbit insertion", "受控撞月"]),

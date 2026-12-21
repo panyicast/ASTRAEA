@@ -7,19 +7,50 @@ import functools
 import http.server
 import pathlib
 import socketserver
+import threading
+import urllib.parse
 import webbrowser
 
 
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
+    daemon_threads = True
 
 
 class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     """Disable browser heuristic caching for code/data files while keeping textures cacheable."""
 
     _NO_CACHE_SUFFIXES = (".html", ".js", ".mjs", ".css", ".json")
+    _BLOCKED_SUFFIXES = (".py", ".pyc", ".pyo", ".sh", ".bat", ".ps1")
+
+    def _is_forbidden_path(self) -> bool:
+        raw_path = urllib.parse.unquote(self.path.split("?", 1)[0]).replace("\\", "/")
+        clean = raw_path.rstrip("/")
+        parts = [p for p in clean.split("/") if p]
+        if any(p.startswith(".") for p in parts):
+            return True
+        if clean.lower().endswith(self._BLOCKED_SUFFIXES):
+            return True
+        return False
+
+    def do_GET(self) -> None:
+        if self._is_forbidden_path():
+            self.send_error(403, "Forbidden")
+            return
+        super().do_GET()
+
+    def do_HEAD(self) -> None:
+        if self._is_forbidden_path():
+            self.send_error(403, "Forbidden")
+            return
+        super().do_HEAD()
+
+    def list_directory(self, path: str):
+        self.send_error(403, "Directory listing is disabled")
+        return None
 
     def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
         clean_path = self.path.split("?", 1)[0].lower()
         if clean_path in ("", "/") or clean_path.endswith(self._NO_CACHE_SUFFIXES):
             self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
@@ -38,11 +69,11 @@ def main() -> None:
     webui_dir = pathlib.Path(__file__).resolve().parent
     handler = functools.partial(NoCacheHTTPRequestHandler, directory=str(webui_dir))
     url = f"http://{args.host}:{args.port}/"
-    print(f"Serving ASTRAEA (星轨志) 3D WebUI at {url} (dir: {webui_dir})")
-    print("Press Ctrl+C to stop.")
-    if not args.no_browser:
-        webbrowser.open(url)
-    with ReusableTCPServer((args.host, args.port), handler) as httpd:
+    with ReusableThreadingTCPServer((args.host, args.port), handler) as httpd:
+        print(f"Serving ASTRAEA (星轨志) 3D WebUI at {url} (dir: {webui_dir})")
+        print("Press Ctrl+C to stop.")
+        if not args.no_browser:
+            threading.Timer(0.25, webbrowser.open, args=(url,)).start()
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

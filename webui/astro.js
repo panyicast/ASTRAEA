@@ -223,11 +223,92 @@ export function computeFrameRotation(frame, rMoonEme, sunDirEme, moonHEme, seZEm
   ];
 }
 
+// Complete IERS Bulletin C 72 leap seconds (TAI - UTC) table valid 1972-01-01 through 2026+
+// Matches hpop/src/lunar_hpop/time_frames.py
+const LEAP_SECOND_JD_EPOCHS = [
+  [Date.UTC(1972, 0, 1) / 86400000 + 2440587.5, 10],
+  [Date.UTC(1972, 6, 1) / 86400000 + 2440587.5, 11],
+  [Date.UTC(1973, 0, 1) / 86400000 + 2440587.5, 12],
+  [Date.UTC(1974, 0, 1) / 86400000 + 2440587.5, 13],
+  [Date.UTC(1975, 0, 1) / 86400000 + 2440587.5, 14],
+  [Date.UTC(1976, 0, 1) / 86400000 + 2440587.5, 15],
+  [Date.UTC(1977, 0, 1) / 86400000 + 2440587.5, 16],
+  [Date.UTC(1978, 0, 1) / 86400000 + 2440587.5, 17],
+  [Date.UTC(1979, 0, 1) / 86400000 + 2440587.5, 18],
+  [Date.UTC(1980, 0, 1) / 86400000 + 2440587.5, 19],
+  [Date.UTC(1981, 6, 1) / 86400000 + 2440587.5, 20],
+  [Date.UTC(1982, 6, 1) / 86400000 + 2440587.5, 21],
+  [Date.UTC(1983, 6, 1) / 86400000 + 2440587.5, 22],
+  [Date.UTC(1985, 6, 1) / 86400000 + 2440587.5, 23],
+  [Date.UTC(1988, 0, 1) / 86400000 + 2440587.5, 24],
+  [Date.UTC(1990, 0, 1) / 86400000 + 2440587.5, 25],
+  [Date.UTC(1991, 0, 1) / 86400000 + 2440587.5, 26],
+  [Date.UTC(1992, 6, 1) / 86400000 + 2440587.5, 27],
+  [Date.UTC(1993, 6, 1) / 86400000 + 2440587.5, 28],
+  [Date.UTC(1994, 6, 1) / 86400000 + 2440587.5, 29],
+  [Date.UTC(1996, 0, 1) / 86400000 + 2440587.5, 30],
+  [Date.UTC(1997, 6, 1) / 86400000 + 2440587.5, 31],
+  [Date.UTC(1999, 0, 1) / 86400000 + 2440587.5, 32],
+  [Date.UTC(2006, 0, 1) / 86400000 + 2440587.5, 33],
+  [Date.UTC(2009, 0, 1) / 86400000 + 2440587.5, 34],
+  [Date.UTC(2012, 6, 1) / 86400000 + 2440587.5, 35],
+  [Date.UTC(2015, 6, 1) / 86400000 + 2440587.5, 36],
+  [Date.UTC(2017, 0, 1) / 86400000 + 2440587.5, 37],
+];
+
+// USNO historic_deltat.data half-year knots for pre-1972 Delta-T = TT - UT1 (seconds)
+const HISTORICAL_DELTA_T_KNOTS = [
+  [1957.0, 31.677], [1957.5, 31.923],
+  [1958.0, 32.166], [1958.5, 32.449],
+  [1959.0, 32.671], [1959.5, 32.919],
+  [1960.0, 33.150], [1960.5, 33.397],
+  [1961.0, 33.584], [1961.5, 33.804],
+  [1962.0, 33.992], [1962.5, 34.240],
+  [1963.0, 34.466], [1963.5, 34.731],
+  [1964.0, 35.030], [1964.5, 35.400],
+  [1965.0, 35.738], [1965.5, 36.147],
+  [1966.0, 36.546], [1966.5, 36.995],
+  [1967.0, 37.429], [1967.5, 37.879],
+  [1968.0, 38.291], [1968.5, 38.753],
+  [1969.0, 39.204], [1969.5, 39.707],
+  [1970.0, 40.182], [1970.5, 40.706],
+  [1971.0, 41.170], [1971.5, 41.686],
+  [1972.0, 42.227],
+];
+
+function deltaTSecondsFromJdTdb(jdTdb) {
+  const firstJdTdb = LEAP_SECOND_JD_EPOCHS[0][0] + (10 + TT_MINUS_TAI) / SECONDS_PER_DAY;
+  if (jdTdb < firstJdTdb) {
+    const decYear = 2000.0 + (jdTdb - JD_J2000) / 365.25;
+    if (decYear <= HISTORICAL_DELTA_T_KNOTS[0][0]) return HISTORICAL_DELTA_T_KNOTS[0][1];
+    const last = HISTORICAL_DELTA_T_KNOTS[HISTORICAL_DELTA_T_KNOTS.length - 1];
+    if (decYear >= last[0]) return last[1];
+    for (let i = 0; i < HISTORICAL_DELTA_T_KNOTS.length - 1; i += 1) {
+      const [y0, dt0] = HISTORICAL_DELTA_T_KNOTS[i];
+      const [y1, dt1] = HISTORICAL_DELTA_T_KNOTS[i + 1];
+      if (decYear >= y0 && decYear <= y1) {
+        return dt0 + ((decYear - y0) / (y1 - y0)) * (dt1 - dt0);
+      }
+    }
+    return last[1];
+  }
+  let leapSec = 10;
+  for (let i = 0; i < LEAP_SECOND_JD_EPOCHS.length; i += 1) {
+    const [jdUtc, ls] = LEAP_SECOND_JD_EPOCHS[i];
+    if (jdTdb >= jdUtc + (ls + TT_MINUS_TAI) / SECONDS_PER_DAY) {
+      leapSec = ls;
+    } else {
+      break;
+    }
+  }
+  return leapSec + TT_MINUS_TAI;
+}
+
 /**
  * IAU 2006/2000A Earth Rotation Angle (ERA) in radians.
  */
 export function earthRotationAngleRad(jdTdb) {
-  const jdUt1 = jdTdb - (37.0 + TT_MINUS_TAI) / SECONDS_PER_DAY;
+  const jdUt1 = jdTdb - deltaTSecondsFromJdTdb(jdTdb) / SECONDS_PER_DAY;
   const dUt1 = jdUt1 - JD_J2000;
   const rawTurns = 0.7790572732640 + 1.00273781191135448 * dUt1;
   const turns = ((rawTurns % 1.0) + 1.0) % 1.0;

@@ -25,18 +25,20 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 ---
 
-## 任务覆盖进度（43 / 224）
+## 任务覆盖进度（164 / 234）
 
 > 完整任务清单与待重构路线图见 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
 
 | 领域 | 覆盖国家 / 机构 | 已完成 | 代表任务 |
 | --- | --- | :---: | --- |
-| **中国探月（CNSA / CAS）** | 中国 | **10** | 嫦娥一号–六号、嫦娥五号 T1、鹊桥号、鹊桥二号、DRO-A/B |
-| **阿波罗载人探月（NASA）** | 美国 | **9** | Apollo 8、10、11、12、13（含 PC+2 应急返航）、14–17 |
-| **美国无人月球与 Artemis** | 美国 | **10** | Clementine、Lunar Prospector、LRO & LCROSS、ARTEMIS P1/P2、GRAIL、LADEE、CAPSTONE、Artemis I & II |
-| **国际月球探测** | 日 / 欧 / 印 | **5** | Hiten（WSB 弹道捕获）、SMART-1（电推螺旋）、Kaguya、Chandrayaan-3、SLIM |
-| **火星探测（行星际首期）** | 中 / 美 / 阿联酋 / 欧 / 印 | **9** | 天问一号 & 祝融号、MAVEN、希望号 (Hope)、火星快车 & 小猎犬 2 号、曼加里安号 (MOM)、MRO、2001 火星奥德赛、ExoMars TGO & 斯基亚帕雷利、毅力号 & 机智号 (Mars 2020) |
-| **合计** | — | **43** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
+| **一、月球探测** | 中 / 美 / 日 / 欧 / 印 / 韩 | **40** | 嫦娥一号–六号、鹊桥一/二号、DRO-A/B、Apollo 8–17、LRO/LCROSS、GRAIL、LADEE、CAPSTONE、Artemis I/II、Hiten、SMART-1、Kaguya、Chandrayaan-1/3、Danuri、SLIM 等 |
+| **二、火星探测** | 中 / 美 / 阿联酋 / 欧 / 印 / 日 | **26** | 天问一号 & 祝融号、MAVEN、希望号、火星快车、MOM、MRO、2001 火星奥德赛、ExoMars TGO、毅力号、好奇号、洞察号、Viking 1/2、MGS、ESCAPADE、希望号 (Nozomi)、MMX 等 |
+| **三、金星探测（全覆盖）** | 俄(苏) / 美 / 欧 / 日 | **28** | 麦哲伦号、金星快车、破晓号、水手 2/5 号、先驱者金星 1/2 号、IKAROS、苏联金星 1–16 号 & 维加 1/2 号 |
+| **四、水星探测（全覆盖）** | 美 / 欧日 | **3** | 水手 10 号、信使号 (MESSENGER)、贝皮科伦坡号 (BepiColombo) |
+| **五、外行星与星际（全覆盖）** | 美 / 欧 | **10** | 先驱者 10/11 号、旅行者 1/2 号、伽利略号、卡西尼号、朱诺号、新视野号、JUICE、欧罗巴快帆 |
+| **六、小天体探测（全覆盖）** | 中 / 美 / 欧 / 日 | **22** | 天问二号、罗塞塔号、黎明号、隼鸟 1/2 号、OSIRIS-REx、DART、露西号、灵神星号、赫拉号、星尘号、深度撞击号等（含 7 项 7D SEP 电推） |
+| **七、太阳与深空天文台（全覆盖）** | 美 / 欧 / 俄德 / 印 | **35** | JWST、Euclid、Gaia、罗曼望远镜、帕克太阳探测器、太阳轨道器、SOHO、STEREO-A/B、Kepler、Spitzer、TESS、Aditya-L1、IMAP 等 |
+| **合计** | — | **164** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
 
 <p align="center">
   <img src="hpop/outputs/figures/00_all_10_missions_overview.png" alt="中国探月 10 次任务轨道重构总览" width="49%" />
@@ -63,7 +65,7 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 - **在线访问（GitHub Pages）**：直接打开 [https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
 
-仓库已包含全部 43 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
+仓库已包含全部 164 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
 
 - **Windows**：双击根目录 [`start_webui.bat`](start_webui.bat)
 - **命令行**（Python 3.12+）：
