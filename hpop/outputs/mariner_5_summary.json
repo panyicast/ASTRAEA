@@ -1,0 +1,62 @@
+{
+  "mission_id": "MARINER_5",
+  "name_cn": "水手 5 号 (Mariner 5 · 金星近距无线电掩星飞越)",
+  "name_en": "NASA/JPL Mariner 5 (1967-060A)",
+  "cospar_id": "1967-060A",
+  "agency": "NASA / JPL",
+  "launch_utc": "1967-06-14T06:00:59.999Z",
+  "end_utc": "1967-12-04T00:00:00.000Z",
+  "c3_km2_s2": 8.717,
+  "total_tof_days": 172.749,
+  "initial_mass_kg": 244.9,
+  "dry_mass_kg": 231.0,
+  "final_mass_kg": 240.004,
+  "propellant_margin_kg": 9.004,
+  "total_dv_ms": 46.54,
+  "tcm1_target_err_km": 0.003,
+  "post_flyby_heliocentric_orbit": {
+    "perihelion_au": 0.6873,
+    "aphelion_au": 0.8213,
+    "a_au": 0.7543,
+    "e": 0.08882
+  },
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1967-10-19T18:23:28.658Z",
+      "ca_jd_tdb": 2439783.266989,
+      "r_min_km": 9279.45,
+      "alt_km": 3227.65,
+      "r_min_radii": 1.5333,
+      "v_rel_kms": 8.911,
+      "inc_eq_deg": 172.67
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (Midcourse Correction)",
+      "jd_tdb": 2439661.464573893,
+      "epoch_utc": "1967-06-19T23:07:59.999Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "JPL 50-lbf (225 N) N2H4 Midcourse Motor",
+      "thrust_n": 225.0,
+      "isp_s": 235.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1967-06-19T23:07:59.999Z",
+      "cutoff_utc": "1967-06-19T23:08:50.144Z",
+      "burn_duration_s": 50.14,
+      "dv_mag_ms": 46.536,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 244.9,
+      "mass_after_kg": 240.004,
+      "propellant_used_kg": 4.8957
+    }
+  ],
+  "mission_history_note": "Converted backup of Mariner 4, launched 1967-06-14 UTC on Atlas-Agena D. Following a 1967-06-19 midcourse correction, Mariner 5 flew within ~3,990 km of Venus on 1967-10-19 UTC (one day after Venera 4), performing S-band radio occultation that revealed Venus's super-refractive dense CO2 atmosphere and deflecting into an inner heliocentric orbit (~0.58 x 0.74 AU). Primary operations ended Dec 1967.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Mariner 5', '1967-060A'), NAIF/PDS, and NSSDCA: no public reconstructed SPK/ephemeris archive exists; validated quantitatively against NASA SP-190 / NSSDCA 1967-060A flight milestones and post-flyby heliocentric orbit.",
+  "references": [
+    "NASA SP-190 (1969), 'Mariner-Venus 1967 Final Project Report', NASA Washington D.C.",
+    "Kliore, A. et al. (1967), 'Atmosphere and Ionosphere of Venus from the Mariner V S-Band Radio Occultation Measurement', Science 158(3809):1683-1688",
+    "NASA NSSDCA Master Catalog: Mariner 5 (1967-060A)"
+  ]
+}

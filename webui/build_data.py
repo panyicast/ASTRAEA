@@ -484,6 +484,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Akatsuki-1.jpg",
     },
+    "MARINER_2": {
+        "file": "MARINER_2.jpg",
+        "tag_cn": "NASA 官方实拍",
+        "tag_en": "NASA Archival Photo",
+        "caption_cn": "NASA/JPL 水手 2 号（Mariner R-2）工程飞行件（六边形机身、5.05 m 太阳翼与底部抛物面高增益天线）",
+        "caption_en": "NASA/JPL Mariner 2 Spacecraft — Humanity's First Successful Interplanetary Venus Flyby (1962)",
+        "credit": "NASA / JPL · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_2.jpg",
+    },
+    "MARINER_5": {
+        "file": "MARINER_5.jpg",
+        "tag_cn": "NASA 官方实拍",
+        "tag_en": "NASA Archival Photo",
+        "caption_cn": "NASA/JPL 水手 5 号（Mariner 67E）金星近距飞越探测器（八边形机身、十字四翼与无线电掩星天线）",
+        "caption_en": "NASA/JPL Mariner 5 Spacecraft — Close Venus S-Band Radio Occultation Flyby (1967)",
+        "credit": "NASA / JPL · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_5.jpg",
+    },
+    "PIONEER_VENUS_1": {
+        "file": "PIONEER_VENUS_1.jpg",
+        "tag_cn": "KSC 装调实拍",
+        "tag_en": "NASA KSC Photo",
+        "caption_cn": "NASA 先驱者金星 1 号（Pioneer Venus Orbiter / Pioneer 12）肯尼迪航天中心装调实拍（2.5 m 圆柱自旋体与 1.09 m 消旋天线）",
+        "caption_en": "NASA Pioneer Venus 1 Orbiter (Pioneer 12) during pre-launch integration at Kennedy Space Center (1978)",
+        "credit": "NASA / KSC · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Venus_1_at_KSC.jpg",
+    },
+    "IKAROS": {
+        "file": "IKAROS.jpg",
+        "tag_cn": "JAXA 官方构型图",
+        "tag_en": "JAXA Official Depiction",
+        "caption_cn": "JAXA 伊卡洛斯号（IKAROS）人类首个星际太阳帆（14×14 m 聚酰亚胺超薄光压帆面与中心圆柱本体）",
+        "caption_en": "JAXA IKAROS — World's First Interplanetary Solar Sail Demonstrator (14×14 m Polyimide Membrane, 2010)",
+        "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:IKAROS_solar_sail.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -580,7 +616,17 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("cruise_to_venus", "地-金巡航段 (VGA 前)", "Earth–Venus Cruise", "#38bdf8"),
     ("tcm_pre_vga", "金星借力瞄准修正 (TCM-VGA)", "Venus GA Targeting TCM", "#f59e0b"),
     ("tcm_vga_trim", "金星借力 B 平面微调", "Pre-Venus B-Plane Trim", "#f59e0b"),
-    ("venus_flyby", "金星引力借力飞越 (VGA)", "Venus Gravity Assist (VGA)", "#fde047"),
+    ("venus_flyby", "金星近距飞越 / 引力借力", "Venus Flyby / Gravity Assist", "#fde047"),
+    ("heliocentric_post_flyby", "金星飞越后日心巡航段", "Post-Flyby Heliocentric Cruise", "#a78bfa"),
+    ("stowed_cruise", "发射后折叠巡航段", "Stowed Early Cruise", "#38bdf8"),
+    ("sail_deployment", "14×14 m 太阳帆离心展开段", "14×14 m Solar Sail Deployment", "#facc15"),
+    ("solar_sail_cruise", "太阳帆光子推进日心巡航", "Photonic Solar-Sail Cruise", "#fbbf24"),
+    ("solar_sail_extended", "金星飞越后太阳帆拓展巡航", "Extended Solar-Sail Cruise", "#a78bfa"),
+    ("finite_burn_pe_trim", "远金点降近金点精修 (Pe-Trim)", "Periapsis Trim Burn", "#f97316"),
+    ("venus_approach_sun", "金星引力球进近段 (日心系)", "Venus SOI Approach (Heliocentric)", "#38bdf8"),
+    ("venus_capture_orbit", "环金星初始捕获轨", "Venus Initial Capture Orbit", "#fbbf24"),
+    ("heliocentric_cruise_1", "日心巡航段 1 (TCM-1 前)", "Heliocentric Cruise 1 (Pre-TCM-1)", "#38bdf8"),
+    ("heliocentric_cruise_2", "日心巡航段 2 (金星进近)", "Heliocentric Cruise 2 (Venus Transfer)", "#60a5fa"),
     ("venus_to_earth1", "金星→地球 1 号借力巡航", "Venus to Earth-1 Cruise", "#60a5fa"),
     ("tcm_pre_ega1", "地球 1 号借力瞄准修正 (TCM-4)", "Earth-1 GA Targeting (TCM-4)", "#f59e0b"),
     ("tcm_ega1_trim", "地球 1 号 B 平面微调 (TCM-8)", "Pre-EGA-1 B-Plane Trim", "#f59e0b"),
@@ -4792,6 +4838,134 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Nakamura, M. et al. (2016), AKATSUKI Returns to Venus, Earth Planets Space 68:75", "url": "https://doi.org/10.1186/s40623-016-0457-6"},
         ],
     },
+    "MARINER_2": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "水手 2 号 (Mariner 2)",
+        "name_en": "Mariner 2",
+        "country": "美国",
+        "agency": "NASA / JPL",
+        "agency_full": "NASA Jet Propulsion Laboratory",
+        "cospar_id": "1962-041A",
+        "year": 1962,
+        "launch_vehicle": "Atlas-Agena B",
+        "launch_site": "卡纳维拉尔角 LC-12",
+        "primary_cn": "水手 2 号金星飞越探测器",
+        "primary_en": "Mariner 2 Venus Flyby Probe",
+        "orbit_type_cn": "直接地-金转移 + TCM-1 + 34,886 km 金星飞越",
+        "orbit_type_en": "Direct Earth–Venus Transfer + 34,886 km Flyby",
+        "tour_label": "人类首次成功行星际飞越 (1962-12-14)",
+        "description_cn": (
+            "人类航天史上首个成功飞越另一颗行星的深空探测器。1962 年 8 月 27 日由宇宙神-阿金纳 B 火箭发射，"
+            "9 月 4 日以 225 N 联氨发动机实施中途修正（TCM-1），12 月 14 日在距金星表面约 34,886 km（心距 40,938 km，"
+            "与 JPL Horizons -2 实测星历偏差仅 46.6 km）飞越金星，首次微波辐射证实金星表面灼热高温且无显著内禀磁场。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 203.6, "dry_mass_kg": 192.0, "area_m2": 4.2, "cr": 1.35, "cd": 2.2,
+            "engine_name": "JPL 50-lbf (225 N) 单组元联氨中途修正发动机", "main_thrust_n": 225.0, "isp_s": 235.0,
+        },
+        "references": [
+            {"title": "NASA/JPL Horizons — Mariner 2 Reconstructed Trajectory (-2)", "url": "https://ssd.jpl.nasa.gov/horizons/"},
+            {"title": "NASA SP-59 (1965), Mariner-Venus 1962 Final Project Report", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-041A"},
+        ],
+    },
+    "MARINER_5": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "水手 5 号 (Mariner 5)",
+        "name_en": "Mariner 5",
+        "country": "美国",
+        "agency": "NASA / JPL",
+        "agency_full": "NASA Jet Propulsion Laboratory",
+        "cospar_id": "1967-060A",
+        "year": 1967,
+        "launch_vehicle": "Atlas-Agena D",
+        "launch_site": "卡纳维拉尔角 LC-12",
+        "primary_cn": "水手 5 号金星飞越探测器",
+        "primary_en": "Mariner 5 Venus Flyby Probe",
+        "orbit_type_cn": "直接地-金转移 + 金星近距无线电掩星飞越",
+        "orbit_type_en": "Direct Transfer + Close Venus Radio Occultation Flyby",
+        "tour_label": "近距夜侧飞越 + S 波段无线电掩星 (1967-10-19)",
+        "description_cn": (
+            "由水手 4 号火星备份星改装而成。1967 年 6 月 14 日发射，6 月 19 日实施中途修正，"
+            "10 月 19 日（苏联金星 4 号进入大气次日）以约 3,228–3,990 km 高度近距飞越金星夜侧，"
+            "通过 S 波段无线电掩星首次精确反演金星超折射致密二氧化碳大气与电离层剖面，并借力进入内日心轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 244.9, "dry_mass_kg": 231.0, "area_m2": 4.4, "cr": 1.35, "cd": 2.2,
+            "engine_name": "JPL 50-lbf (225 N) 单组元联氨中途修正发动机", "main_thrust_n": 225.0, "isp_s": 235.0,
+        },
+        "references": [
+            {"title": "NASA SP-190 (1969), Mariner-Venus 1967 Final Project Report", "url": "https://science.nasa.gov/mission/mariner-5/"},
+            {"title": "Kliore et al. (1967), Mariner V S-Band Radio Occultation, Science 158:1683", "url": "https://doi.org/10.1126/science.158.3809.1683"},
+        ],
+    },
+    "PIONEER_VENUS_1": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "先驱者金星 1 号 (Pioneer Venus 1)",
+        "name_en": "Pioneer Venus 1 (Orbiter)",
+        "country": "美国",
+        "agency": "NASA Ames",
+        "agency_full": "NASA Ames Research Center",
+        "cospar_id": "1978-051A",
+        "year": 1978,
+        "launch_vehicle": "Atlas-Centaur SLV-3D",
+        "launch_site": "卡纳维拉尔角 LC-36A",
+        "primary_cn": "先驱者金星 1 号极轨轨道器",
+        "primary_en": "Pioneer Venus Orbiter (Pioneer 12)",
+        "orbit_type_cn": "II 类地-金转移 + Star 24 固体 VOI + 24h 极轨雷达轨",
+        "orbit_type_en": "Type-II Transfer + Star 24 SRM VOI + 24h Polar Radar Orbit",
+        "tour_label": "179×66,899 km 24h 极轨 (服役近 14 年)",
+        "description_cn": (
+            "美国首颗长期环金星科学轨道器（亦称先驱者 12 号）。1978 年 5 月 20 日发射，"
+            "12 月 4 日点燃 Star 24 固体火箭发动机（17.8 kN）制动进入 24 小时大椭圆极轨（i≈104–106°），"
+            "随后将近金点精修至约 179 km 开展全球雷达测高与高层电离层探测，连续在轨运行近 14 年直至 1992 年 10 月坠入大气烧毁。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 553.0, "dry_mass_kg": 342.0, "area_m2": 4.9, "cr": 1.30, "cd": 2.2,
+            "engine_name": "Thiokol Star 24 固体 VOI (17.8 kN) + 2×4.4 N 联氨 RCS", "main_thrust_n": 17800.0, "isp_s": 287.0,
+        },
+        "references": [
+            {"title": "NASA NSSDCA — Pioneer Venus Orbiter (1978-051A)", "url": "https://nssdc.gsfc.nasa.gov/planetary/pioneer_venus.html"},
+            {"title": "Colin, L. (1980), The Pioneer Venus Program, JGR 85(A13):7575-7598", "url": "https://doi.org/10.1029/JA085iA13p07575"},
+        ],
+    },
+    "IKAROS": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "伊卡洛斯号 (IKAROS)",
+        "name_en": "IKAROS Solar Sail",
+        "country": "日本",
+        "agency": "JAXA",
+        "agency_full": "JAXA / ISAS",
+        "cospar_id": "2010-020E",
+        "year": 2010,
+        "launch_vehicle": "H-IIA F17 (与破晓号同箭)",
+        "launch_site": "种子岛宇宙中心 LP-1",
+        "primary_cn": "IKAROS 星际太阳帆演示器",
+        "primary_en": "IKAROS Interplanetary Solar Sail",
+        "orbit_type_cn": "14×14 m 聚酰亚胺太阳帆光子连续推进 + 金星飞越",
+        "orbit_type_en": "14×14 m Polyimide Solar Sail Photonic Propulsion + Venus Flyby",
+        "tour_label": "人类首个星际太阳帆 (1.14 mN 光压 · 累计 103.9 m/s)",
+        "description_cn": (
+            "人类首个成功在行星际空间展开并实现光子推进与液晶变反射率姿控的太阳帆探测器。"
+            "2010 年 5 月 20 日随破晓号同箭发射，6 月 9 日离心展开 14×14 m（196 m²）超薄聚酰亚胺帆面，"
+            "依靠约 1.14 mN 持续太阳光压在半年内累计获得 ~103.9 m/s 无工质 Δv，于 2010 年 12 月 8 日距金星约 80,416 km 成功飞越。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 307.0, "dry_mass_kg": 295.0, "area_m2": 196.0, "cr": 1.28, "cd": 2.2,
+            "engine_name": "14×14 m 太阳光压帆 (1.14 mN @ 1 AU) + 2 N RCS", "main_thrust_n": 2.0, "isp_s": 210.0,
+        },
+        "references": [
+            {"title": "Tsuda, Y. et al. (2011), Flight status of IKAROS, Acta Astronautica 69:833-840", "url": "https://doi.org/10.1016/j.actaastro.2011.06.005"},
+            {"title": "JAXA ISAS IKAROS Operations Report (Venus Flyby 80,800 km)", "url": "https://www.isas.jaxa.jp/home/IKAROS-blog/?itemid=783"},
+        ],
+    },
 }
 
 
@@ -4800,9 +4974,12 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1+2 mission packages (domain='inner')."""
     out_catalog: list[dict[str, Any]] = []
-    inner_ids = ("MARINER_10", "MESSENGER", "BEPICOLOMBO", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI")
+    inner_ids = (
+        "MARINER_10", "MESSENGER", "BEPICOLOMBO",
+        "MARINER_2", "MARINER_5", "PIONEER_VENUS_1", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS",
+    )
     print("10) Building Inner-Planet (Mercury & Venus) mission packages ...")
     for mid in inner_ids:
         if only_ids and mid not in only_ids:

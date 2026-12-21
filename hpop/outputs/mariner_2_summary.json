@@ -1,0 +1,55 @@
+{
+  "mission_id": "MARINER_2",
+  "name_cn": "水手 2 号 (Mariner 2 · 人类首次成功行星际飞越)",
+  "name_en": "NASA/JPL Mariner 2 (1962-041A)",
+  "cospar_id": "1962-041A",
+  "agency": "NASA / JPL",
+  "launch_utc": "1962-08-27T07:19:59.999Z",
+  "end_utc": "1963-01-03T06:59:59.999Z",
+  "c3_km2_s2": 9.005,
+  "total_tof_days": 128.986,
+  "initial_mass_kg": 203.6,
+  "dry_mass_kg": 192.0,
+  "final_mass_kg": 200.729,
+  "propellant_margin_kg": 8.729,
+  "total_dv_ms": 32.73,
+  "tcm1_target_err_km": 0.007,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1962-12-14T19:55:22.218Z",
+      "ca_jd_tdb": 2438013.330803,
+      "r_min_km": 40937.93,
+      "alt_km": 34886.13,
+      "r_min_radii": 6.7646,
+      "v_rel_kms": 6.745,
+      "inc_eq_deg": 133.1
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (Midcourse Correction)",
+      "jd_tdb": 2437912.451379428,
+      "epoch_utc": "1962-09-04T22:49:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "JPL 50-lbf (225 N) N2H4 Midcourse Motor",
+      "thrust_n": 225.0,
+      "isp_s": 235.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1962-09-04T22:49:00.000Z",
+      "cutoff_utc": "1962-09-04T22:49:29.409Z",
+      "burn_duration_s": 29.41,
+      "dv_mag_ms": 32.732,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 203.6,
+      "mass_after_kg": 200.729,
+      "propellant_used_kg": 2.8713
+    }
+  ],
+  "mission_history_note": "Launched 1962-08-27 UTC aboard Atlas-Agena B. Executed midcourse correction on 1962-09-04 with its 225 N monopropellant hydrazine motor and became humanity's first successful planetary encounter on 1962-12-14 (closest approach ~34,896 km altitude / 40,948 km center distance), confirming Venus's scorching ~700 K surface and lack of a strong intrinsic magnetic field. Final telemetry received 1963-01-03 UTC.",
+  "references": [
+    "NASA/JPL Horizons System, Mariner 2 Reconstructed Trajectory (-2, m2_620827_621231_ja_v1, J. D. Anderson)",
+    "NASA SP-59 (1965), 'Mariner-Venus 1962 Final Project Report', NASA Washington D.C.",
+    "Sonett, C. P. (1963), 'A Summary Review of the Scientific Findings of the Mariner Venus Mission', Space Sci. Rev. 2(6):751-777"
+  ]
+}

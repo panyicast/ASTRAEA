@@ -1,0 +1,63 @@
+{
+  "mission_id": "IKAROS",
+  "name_cn": "伊卡洛斯号 (IKAROS · 人类首个星际太阳帆)",
+  "name_en": "JAXA IKAROS (Interplanetary Kite-craft)",
+  "cospar_id": "2010-020E",
+  "agency": "JAXA / ISAS",
+  "launch_utc": "2010-05-20T21:58:21.999Z",
+  "end_utc": "2011-02-06T00:00:00.000Z",
+  "extended_mission_end_utc": "2015-05-21T00:00:00Z",
+  "c3_km2_s2": 18.54,
+  "total_tof_days": 261.084,
+  "initial_mass_kg": 307.0,
+  "dry_mass_kg": 295.0,
+  "final_mass_kg": 306.616,
+  "propellant_margin_kg": 11.616,
+  "total_dv_ms": 2.58,
+  "solar_sail": {
+    "sail_area_m2": 196.0,
+    "reflectivity_cr": 1.28,
+    "deployment_utc": "2010-06-09T06:59:59.999Z",
+    "srp_force_1au_mn": 1.144,
+    "cumulative_photonic_dv_ms": 103.9
+  },
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "2010-12-08T08:14:47.629Z",
+      "ca_jd_tdb": 2455538.844373,
+      "r_min_km": 80415.76,
+      "alt_km": 74363.96,
+      "r_min_radii": 13.2879,
+      "v_rel_kms": 4.341,
+      "inc_eq_deg": 15.92
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "Sail-Deployment Trim",
+      "jd_tdb": 2455363.000766024,
+      "epoch_utc": "2010-06-15T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "IKAROS RCS Trim (2 N)",
+      "thrust_n": 2.0,
+      "isp_s": 210.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "2010-06-15T12:00:00.000Z",
+      "cutoff_utc": "2010-06-15T12:06:35.675Z",
+      "burn_duration_s": 395.68,
+      "dv_mag_ms": 2.579,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 307.0,
+      "mass_after_kg": 306.616,
+      "propellant_used_kg": 0.3843
+    }
+  ],
+  "mission_history_note": "Launched 2010-05-20 UTC aboard H-IIA F17 alongside Akatsuki. On 2010-06-09 IKAROS deployed its 14x14 m (196 m^2) 7.5-micron polyimide solar sail via centrifugal force, becoming the first spacecraft to achieve interplanetary photonic propulsion (1.12 mN measured at 1 AU; ~100 m/s cumulative solar-sail delta-v). Passed Venus at 80,800 km on 2010-12-08T07:39Z (16:39 JST) and continued extended solar-sail operations until May 2015.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('IKAROS', '2010-020E') and JAXA DARTS: no public SPK kernel exists for IKAROS; validated quantitatively against JAXA ISAS IKAROS Daily Report (2010-12-08T07:39Z, 80,800 km Venus flyby) and Tsuda et al. (2011) Acta Astronautica.",
+  "references": [
+    "Tsuda, Y. et al. (2011), 'Flight status of IKAROS deep space solar sail demonstrator', Acta Astronautica 69(9-10):833-840",
+    "Mori, O. et al. (2010), 'First Solar Power Sail Demonstration by IKAROS', Trans. JSASS Aerospace Tech. Japan 8:To_4_25-To_4_31",
+    "JAXA ISAS IKAROS Official Operations Blog (2010-12-10 Daily Report: Venus Flyby 80,800 km)"
+  ]
+}

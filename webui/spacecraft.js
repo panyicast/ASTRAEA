@@ -2255,6 +2255,192 @@ function buildAkatsukiModel() {
   return { model: root, plume, parts: {} };
 }
 
+// 6.7 NASA/JPL Mariner 2 (Hexagonal Ranger-derived bus, pyramidal superstructure, 5.05 m twin wings + Dacron vane, bottom HGA)
+function buildMariner2Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.14, 6), MAT.goldFoil);
+  root.add(bus);
+
+  // Tall pyramidal tubular mast superstructure with radiometer & magnetometer
+  const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.18, 0.62, 6, 1, true), MAT.silverMetal);
+  tower.position.y = 0.38;
+  root.add(tower);
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 8), MAT.whiteThermal);
+  topCap.position.y = 0.70;
+  root.add(topCap);
+  const radiometer = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 12), MAT.silverMetal);
+  radiometer.rotation.z = Math.PI / 2;
+  radiometer.position.set(0.11, 0.36, 0);
+  root.add(radiometer);
+
+  // Two 5.05 m solar wings + Dacron solar-pressure balance vane on left tip
+  const wingL = createSolarWing(-1, 3, 0.62, 0.17, { yokeLen: 0.10 });
+  wingL.position.set(-0.22, -0.02, 0);
+  const wingR = createSolarWing(1, 3, 0.62, 0.17, { yokeLen: 0.10 });
+  wingR.position.set(0.22, -0.02, 0);
+  root.add(wingL, wingR);
+
+  const dacronVane = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.01, 0.15), MAT.whiteThermal);
+  dacronVane.position.set(-1.00, -0.02, 0);
+  root.add(dacronVane);
+
+  // Bottom-mounted articulated 1.2 m parabolic dish HGA
+  const hga = createParabolicDish(0.22, 0.055, MAT.whiteThermal);
+  hga.rotation.x = Math.PI * 0.72;
+  hga.position.set(0, -0.26, 0.12);
+  root.add(hga);
+
+  const { group: eng, plume } = createEngineNozzle(0.024, 0.048, 0.09);
+  eng.position.y = -0.11;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.8 NASA/JPL Mariner 5 (Octagonal Mariner-4 bus, 4 cruciform solar wings + solar vanes, elliptical HGA dish)
+function buildMariner5Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.18, 8), MAT.silverMetal);
+  root.add(bus);
+  const louverBand = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.265, 0.08, 8), MAT.goldFoil);
+  root.add(louverBand);
+
+  // Four symmetric cruciform solar wings
+  for (let k = 0; k < 4; k++) {
+    const arm = new THREE.Group();
+    arm.rotation.y = (k * Math.PI) / 2;
+    const w = createSolarWing(1, 2, 0.44, 0.18, { yokeLen: 0.08 });
+    w.position.set(0.24, 0.02, 0);
+    arm.add(w);
+    const vane = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.01, 0.16), MAT.whiteThermal);
+    vane.position.set(0.80, 0.02, 0);
+    arm.add(vane);
+    root.add(arm);
+  }
+
+  // Elliptical HGA dish + low-gain waveguide mast on top
+  const hga = createParabolicDish(0.24, 0.05, MAT.whiteThermal);
+  hga.scale.set(1.2, 1.0, 0.75);
+  hga.rotation.x = -0.35;
+  hga.position.set(0, 0.24, 0.12);
+  root.add(hga);
+
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.48, 8), MAT.silverMetal);
+  mast.position.set(0, 0.32, 0);
+  root.add(mast);
+
+  const { group: eng, plume } = createEngineNozzle(0.024, 0.048, 0.09);
+  eng.position.y = -0.14;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.9 NASA Pioneer Venus 1 Orbiter (2.5 m cylindrical solar drum, tall despun HGA dish, 4.7 m magnetometer boom, Star 24 SRM)
+function buildPioneerVenus1Model() {
+  const root = new THREE.Group();
+  // Iconic 2.5 m flat spin-stabilized cylindrical solar drum
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 24), MAT.solarBlue);
+  root.add(drum);
+  const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.02, 24), MAT.goldFoil);
+  topDeck.position.y = 0.13;
+  root.add(topDeck);
+  const botDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.02, 24), MAT.silverMetal);
+  botDeck.position.y = -0.13;
+  root.add(botDeck);
+
+  // Tall antenna mast with 1.09 m despun parabolic dish HGA
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.56, 12), MAT.silverMetal);
+  mast.position.y = 0.40;
+  root.add(mast);
+  const hga = createParabolicDish(0.24, 0.06, MAT.whiteThermal);
+  hga.rotation.x = Math.PI / 2 - 0.15;
+  hga.position.set(0, 0.52, 0.06);
+  root.add(hga);
+
+  // Small surface radar mapper dish on forward shelf
+  const radar = createParabolicDish(0.11, 0.03, MAT.silverMetal);
+  radar.rotation.x = Math.PI / 2;
+  radar.position.set(0.24, 0.18, 0.18);
+  root.add(radar);
+
+  // 4.7 m magnetometer boom extending radially
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.012, 0.85, 8), MAT.silverMetal);
+  boom.rotation.z = Math.PI / 2;
+  boom.position.set(-0.76, 0.04, 0);
+  root.add(boom);
+  const magSensor = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), MAT.goldFoil);
+  magSensor.position.set(-1.18, 0.04, 0);
+  root.add(magSensor);
+
+  // Star 24 solid VOI motor nozzle at aft
+  const { group: eng, plume } = createEngineNozzle(0.045, 0.095, 0.16);
+  eng.position.y = -0.15;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.10 JAXA IKAROS (Iconic 14x14 m translucent golden-amber polyimide solar sail + central cylindrical drum bus)
+function buildIkarosModel() {
+  const root = new THREE.Group();
+  // Central 1.6 m diameter cylindrical drum spacecraft
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.10, 16), MAT.silverMetal);
+  root.add(drum);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.02, 16), MAT.goldFoil);
+  cap.position.y = 0.06;
+  root.add(cap);
+
+  // 14 m x 14 m square polyimide solar sail membrane (scaled prominently for 3D clarity)
+  const sailMat = new THREE.MeshStandardMaterial({
+    color: 0xf5c85b,
+    emissive: 0x3a2404,
+    metalness: 0.72,
+    roughness: 0.24,
+    transparent: true,
+    opacity: 0.84,
+    side: THREE.DoubleSide,
+  });
+  const sail = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.45), sailMat);
+  sail.rotation.x = -Math.PI / 2;
+  sail.rotation.z = Math.PI / 4;
+  root.add(sail);
+
+  // Diagonal structural tethers & 4 corner tip masses (centrifugal deployment weights)
+  const diagLen = 1.45 * Math.SQRT2;
+  for (const ang of [0, Math.PI / 2]) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.010, 0.012), MAT.silverMetal);
+    rib.rotation.y = ang;
+    root.add(rib);
+  }
+  const halfDiag = diagLen * 0.5;
+  const corners = [[halfDiag, 0], [-halfDiag, 0], [0, halfDiag], [0, -halfDiag]];
+  for (const [cx, cz] of corners) {
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), MAT.whiteThermal);
+    tip.position.set(cx, 0, cz);
+    root.add(tip);
+  }
+
+  // Thin-film amorphous solar cells & LCD reflectivity control strips along sail perimeter
+  const lcdMat = new THREE.MeshStandardMaterial({
+    color: 0x2563eb,
+    metalness: 0.55,
+    roughness: 0.30,
+    side: THREE.DoubleSide,
+  });
+  for (let k = 0; k < 4; k++) {
+    const g = new THREE.Group();
+    g.rotation.y = Math.PI / 4 + (k * Math.PI) / 2;
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.09), lcdMat);
+    strip.rotation.x = -Math.PI / 2;
+    strip.position.set(0, 0.008, 0.56);
+    g.add(strip);
+    root.add(g);
+  }
+
+  const { group: eng, plume } = createEngineNozzle(0.018, 0.036, 0.06);
+  eng.position.y = -0.07;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -2319,6 +2505,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "AKATSUKI") {
     return buildAkatsukiModel();
+  }
+  if (id === "MARINER_2") {
+    return buildMariner2Model();
+  }
+  if (id === "MARINER_5") {
+    return buildMariner5Model();
+  }
+  if (id === "PIONEER_VENUS_1") {
+    return buildPioneerVenus1Model();
+  }
+  if (id === "IKAROS") {
+    return buildIkarosModel();
   }
   if (id === "TIANWEN_1") {
     return buildTianwen1OrbiterModel();

@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 76,
+  "mission_count": 80,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -1188,6 +1188,70 @@
       "tof_days": 2422.96,
       "total_dv_ms": 2367.8,
       "phase_count": 41,
+      "converged": true
+    },
+    {
+      "mission_id": "MARINER_2",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "水手 2 号 (Mariner 2)",
+      "name_en": "Mariner 2",
+      "agency": "NASA / JPL",
+      "year": 1962,
+      "launch_utc": "1962-08-27T07:19:59.999Z",
+      "orbit_type_cn": "直接地-金转移 + TCM-1 + 34,886 km 金星飞越",
+      "tof_days": 128.99,
+      "total_dv_ms": 32.7,
+      "phase_count": 6,
+      "converged": true
+    },
+    {
+      "mission_id": "MARINER_5",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "水手 5 号 (Mariner 5)",
+      "name_en": "Mariner 5",
+      "agency": "NASA / JPL",
+      "year": 1967,
+      "launch_utc": "1967-06-14T06:00:59.999Z",
+      "orbit_type_cn": "直接地-金转移 + 金星近距无线电掩星飞越",
+      "tof_days": 172.75,
+      "total_dv_ms": 46.5,
+      "phase_count": 6,
+      "converged": true
+    },
+    {
+      "mission_id": "PIONEER_VENUS_1",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "先驱者金星 1 号 (Pioneer Venus 1)",
+      "name_en": "Pioneer Venus 1 (Orbiter)",
+      "agency": "NASA Ames",
+      "year": 1978,
+      "launch_utc": "1978-05-20T13:12:59.999Z",
+      "orbit_type_cn": "II 类地-金转移 + Star 24 固体 VOI + 24h 极轨雷达轨",
+      "tof_days": 205.71,
+      "total_dv_ms": 1081.6,
+      "phase_count": 11,
+      "converged": true
+    },
+    {
+      "mission_id": "IKAROS",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "伊卡洛斯号 (IKAROS)",
+      "name_en": "IKAROS Solar Sail",
+      "agency": "JAXA",
+      "year": 2010,
+      "launch_utc": "2010-05-20T21:58:21.999Z",
+      "orbit_type_cn": "14×14 m 聚酰亚胺太阳帆光子连续推进 + 金星飞越",
+      "tof_days": 261.08,
+      "total_dv_ms": 2.6,
+      "phase_count": 7,
       "converged": true
     }
   ]

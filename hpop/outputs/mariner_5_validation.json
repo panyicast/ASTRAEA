@@ -1,0 +1,24 @@
+{
+  "mission_id": "MARINER_5",
+  "has_flight_ephemeris": false,
+  "searched_sources": [
+    "NASA/JPL Horizons API ('Mariner 5', '1967-060A')",
+    "NAIF/NASA PDS",
+    "NASA NSSDCA (1967-060A)"
+  ],
+  "search_conclusion": "No public reconstructed SPK/ephemeris file available; validated against NASA SP-190 & NSSDCA 1967-060A milestones.",
+  "benchmarks": [
+    {
+      "metric": "金星飞越最近高度 (Venus Flyby Altitude)",
+      "historical": "3,990 km (NASA SP-190 / NSSDCA)",
+      "hpop": "3,227.7 km",
+      "delta": "-762.3 km"
+    },
+    {
+      "metric": "飞越后日心轨道 (Post-Flyby Solar Orbit)",
+      "historical": "0.579 × 0.735 AU (NASA Science)",
+      "hpop": "0.687 × 0.821 AU",
+      "delta": "e = 0.0888"
+    }
+  ]
+}

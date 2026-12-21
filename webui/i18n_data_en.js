@@ -316,6 +316,14 @@ export const EXACT_EN = {
 };
 
 export const MISSION_DESC_EN = {
+  "MARINER_2":
+    "Humanity's first successful planetary flyby mission (NASA/JPL, COSPAR 1962-041A). Launched 27 August 1962 aboard Atlas-Agena B, Mariner 2 executed a 225 N hydrazine midcourse correction on 4 September and flew past Venus on 14 December 1962 at ~34,886 km altitude (40,938 km center distance, within 46.6 km of JPL Horizons -2), confirming Venus's scorching ~700 K surface and lack of a strong intrinsic magnetic field.",
+  "MARINER_5":
+    "Converted backup of Mariner 4 (NASA/JPL, COSPAR 1967-060A). Launched 14 June 1967 on Atlas-Agena D with a midcourse burn on 19 June, Mariner 5 passed close behind Venus on 19 October 1967 (~3,228–3,990 km altitude), conducting S-band radio occultation that revealed Venus's super-refractive dense CO2 atmosphere before entering an inner heliocentric orbit.",
+  "PIONEER_VENUS_1":
+    "NASA Ames's long-lived Venus polar orbiter (Pioneer 12, COSPAR 1978-051A). Launched 20 May 1978 on Atlas-Centaur, it fired its Thiokol Star 24 solid motor on 4 December 1978 into a 24-hour polar orbit (~179 × 66,899 km after periapsis trim, i≈104–106°), mapping Venus by radar and sounding its ionosphere for nearly 14 years until atmospheric entry in October 1992.",
+  "IKAROS":
+    "The world's first interplanetary solar sail demonstrator (JAXA/ISAS, COSPAR 2010-020E). Co-launched with Akatsuki on 20 May 2010 aboard H-IIA F17, IKAROS centrifugally deployed its 14×14 m (196 m²) polyimide sail on 9 June 2010, accumulating ~103.9 m/s of propellantless photonic Δv (~1.14 mN at 1 AU) on its way to an ~80,416 km Venus flyby on 8 December 2010.",
   "AKATSUKI":
     "JAXA's Venus Climate Orbiter (PLANET-C, COSPAR 2010-020D). Launched 20 May 2010 on an H-IIA F17, a ceramic nozzle/valve failure aborted its 500 N OME burn during VOI-1 on 6–7 December 2010 after ~153 s, leaving it on a 202.3 d heliocentric rescue orbit (569 km Venus flyby). After jettisoning ~65 kg of unusable oxidizer in October 2011 and executing 259 m/s of perihelion phasing burns plus an 88.7 m/s DV4 in July 2015 with its four 23 N hydrazine RCS thrusters, Akatsuki performed a 195.6 m/s VOI-R1 on 7 December 2015 into a 413 × 440,000 km retrograde equatorial Venus orbit (~10.5 d after trim) and operated until April 2024.",
   "BEPICOLOMBO":

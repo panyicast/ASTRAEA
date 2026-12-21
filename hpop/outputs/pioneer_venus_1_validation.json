@@ -1,0 +1,30 @@
+{
+  "mission_id": "PIONEER_VENUS_1",
+  "has_flight_ephemeris": false,
+  "searched_sources": [
+    "NASA/JPL Horizons API ('Pioneer Venus 1', 'Pioneer 12', '1978-051A')",
+    "NAIF/NASA PDS",
+    "NASA NSSDCA (1978-051A)"
+  ],
+  "search_conclusion": "No public reconstructed SPK/ephemeris file available; validated against NASA SP-461 & NSSDCA 1978-051A orbital parameters.",
+  "benchmarks": [
+    {
+      "metric": "科学轨道近/远金星高度 (Science Orbit hp × ha)",
+      "historical": "142–253 × 66,900 km (NSSDCA 1978-051A)",
+      "hpop": "178.6 × 66,898.7 km",
+      "delta": "ha Δ = -1.3 km"
+    },
+    {
+      "metric": "轨道周期与倾角 (Period & Inclination)",
+      "historical": "24.0 h, i = 105.6° (NASA SP-461)",
+      "hpop": "24.12 h, i = 104.31°",
+      "delta": "ΔT = +0.12 h"
+    },
+    {
+      "metric": "总化学 Δv (VOI + TCM + Trim)",
+      "historical": "~1,050–1,100 m/s (Star 24 SRM + RCS)",
+      "hpop": "1081.6 m/s",
+      "delta": "margin +32.8 kg"
+    }
+  ]
+}

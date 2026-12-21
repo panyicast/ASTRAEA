@@ -1,0 +1,48 @@
+{
+  "mission_id": "MARINER_2",
+  "has_flight_ephemeris": true,
+  "ephemeris_source": "NASA/JPL Horizons System (-2, m2_620827_621231_ja_v1, J. D. Anderson Doppler fit)",
+  "ephemeris_url": "https://ssd.jpl.nasa.gov/horizons/",
+  "frame": "ICRF / EME2000",
+  "post_tcm_heliocentric_comparison": {
+    "samples": 232,
+    "pos_rmse_km": 233310.91,
+    "pos_median_km": 226906.04,
+    "pos_max_km": 380684.64,
+    "vel_rmse_ms": 58.352,
+    "vel_max_ms": 96.408
+  },
+  "venus_encounter_comparison": {
+    "samples": 721,
+    "pos_rmse_km": 9501.31,
+    "pos_median_km": 8234.24,
+    "pos_max_km": 17089.96,
+    "vel_rmse_ms": 75.279,
+    "vel_max_ms": 84.309
+  },
+  "venus_flyby_rmin_comparison": {
+    "horizons_r_min_km": 40984.49,
+    "hpop_r_min_km": 40937.93,
+    "delta_r_min_km": -46.56
+  },
+  "benchmarks": [
+    {
+      "metric": "金星飞越最近心距 (Venus CA Distance)",
+      "historical": "40,984.5 km (Horizons -2)",
+      "hpop": "40,937.9 km",
+      "delta": "-46.6 km"
+    },
+    {
+      "metric": "金星飞越窗口 3D 位置 RMSE (Venus Encounter)",
+      "historical": "JPL Horizons -2 (10 min step)",
+      "hpop": "9,501.3 km",
+      "delta": "vel RMSE 75.28 m/s"
+    },
+    {
+      "metric": "TCM-1 后日心巡航位置 RMSE (Post-TCM Cruise)",
+      "historical": "JPL Horizons -2 (1962-09-06 ~ 12-31)",
+      "hpop": "233,310.9 km",
+      "delta": "vel RMSE 58.35 m/s"
+    }
+  ]
+}

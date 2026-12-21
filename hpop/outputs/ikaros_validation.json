@@ -1,0 +1,30 @@
+{
+  "mission_id": "IKAROS",
+  "has_flight_ephemeris": false,
+  "searched_sources": [
+    "NASA/JPL Horizons API ('IKAROS', '2010-020E')",
+    "JAXA DARTS PDS3",
+    "JAXA ISAS IKAROS Operations Blog"
+  ],
+  "search_conclusion": "No public SPK/ephemeris kernel archived for IKAROS; validated against JAXA IKAROS Daily Report (2010-12-08) & Tsuda et al. (2011).",
+  "benchmarks": [
+    {
+      "metric": "金星飞越最近心距 (Venus Flyby Distance)",
+      "historical": "80,800 km (JAXA 2010-12-10 Report)",
+      "hpop": "80,415.8 km",
+      "delta": "-384.2 km (-0.48%)"
+    },
+    {
+      "metric": "1 AU 太阳帆光压推力 (Solar Sail SRP Force)",
+      "historical": "1.12 mN measured (JAXA 2010-07-09)",
+      "hpop": "1.144 mN (196 m², Cr=1.28)",
+      "delta": "+0.024 mN"
+    },
+    {
+      "metric": "累计光子太阳帆 Δv (Cumulative Photonic Δv)",
+      "historical": "~100 m/s (Tsuda et al. 2011)",
+      "hpop": "103.9 m/s",
+      "delta": "+3.9 m/s"
+    }
+  ]
+}
