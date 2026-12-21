@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_12",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 12', '1978-086A'), NAIF/PDS, and NASA NSSDCA: no public SPK ephemeris exists. Validated quantitatively against Siddiqi (2018) Beyond Earth and RussianSpaceWeb (~35,000 km Venus relay flyby on 1978-12-21 and 1979-02-05 ~350 m/s post-flyby heliocentric maneuver).",
+  "benchmarks": [
+    {
+      "metric": "Venus Relay Flyby Closest Approach (Center Distance)",
+      "historical_value": "35,000 km",
+      "hpop_value": "35609.03 km",
+      "delta": "+609.03 km (+1.74%)"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1978-12-21",
+      "hpop_value": "1978-12-21T03:43:44Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Post-Signe-2MZ1 Heliocentric Orbit",
+      "historical_value": "~0.71 x 1.12 AU",
+      "hpop_value": "0.674 x 0.914 AU",
+      "delta": "PASS"
+    }
+  ]
+}

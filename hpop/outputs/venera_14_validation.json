@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_14",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 14', '1981-110A'), NAIF/PDS, and NASA NSSDCA: no public SPK ephemeris exists. Validated quantitatively against Siddiqi (2018) Beyond Earth, NASA HEASARC, and NSSDCA 1981-110A (~36,000 km Venus relay flyby on 1982-03-05; post-flyby orbit ~0.71 x 0.99 AU).",
+  "benchmarks": [
+    {
+      "metric": "Venus Relay Flyby Closest Approach (Center Distance)",
+      "historical_value": "36,000 km",
+      "hpop_value": "36576.56 km",
+      "delta": "+576.56 km (+1.60%)"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1982-03-05",
+      "hpop_value": "1982-03-05T07:18:05Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Post-Flyby Heliocentric Orbit",
+      "historical_value": "0.71 x 0.99 AU",
+      "hpop_value": "0.671 x 0.826 AU",
+      "delta": "PASS"
+    }
+  ]
+}

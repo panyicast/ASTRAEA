@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_16",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 16', '1983-054A'), NAIF/PDS, and NASA NSSDCA: no public SPK ephemeris exists (PDS/PPI hosts radar/ROE science datasets only). Validated quantitatively against PDS/PPI and Siddiqi (2018) orbital parameters (r_p=7,080 km, r_a=72,080 km, T=24 h, i=92.5 deg).",
+  "benchmarks": [
+    {
+      "metric": "Polar SAR Orbit Periapsis Altitude (hp)",
+      "historical_value": "1,028.2 km (r_p=7,080 km)",
+      "hpop_value": "1027.8 km",
+      "delta": "-0.4 km"
+    },
+    {
+      "metric": "Polar SAR Orbit Apoapsis Altitude (ha)",
+      "historical_value": "66,028.2 km (r_a=72,080 km)",
+      "hpop_value": "66028.0 km",
+      "delta": "-0.2 km"
+    },
+    {
+      "metric": "Orbital Period & Polar Inclination",
+      "historical_value": "24.0 h / 92.5 deg",
+      "hpop_value": "24.11 h / 91.92 deg",
+      "delta": "+0.11 h / -0.58 deg"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "mission_id": "VENERA_14",
+  "name_cn": "金星 14 号 (Venera 14 · 彩色玄武岩全景与钻探分析)",
+  "name_en": "Venera 14 (Flyby Relay Bus & Color Basalt Surface Lander)",
+  "cospar_id": "1981-110A",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1981-11-04T05:30:59.999Z",
+  "end_utc": "1982-05-05T00:00:00.000Z",
+  "extended_mission_end_utc": "1983-04-09T00:00:00Z",
+  "c3_km2_s2": 16.216,
+  "total_tof_days": 181.77,
+  "initial_mass_kg": 4394.5,
+  "descent_module_mass_kg": 1643.72,
+  "lander_mass_kg": 760.0,
+  "descent_separation_utc": "1982-03-03T03:59:59.999Z",
+  "dry_mass_kg": 1632.71,
+  "final_mass_kg": 2505.001,
+  "propellant_margin_kg": 872.291,
+  "total_dv_ms": 255.61,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1982-03-05T07:18:05.532Z",
+      "r_min_km": 36576.56,
+      "alt_km": 30524.76,
+      "r_min_radii": 6.044,
+      "v_rel_kms": 5.908,
+      "historical_r_min_km": 36000.0
+    }
+  },
+  "heliocentric_orbit": {
+    "a_au": 0.7484,
+    "e": 0.10333,
+    "perihelion_au": 0.6711,
+    "aphelion_au": 0.8257,
+    "inc_eq_deg": 27.47
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KTDU-425A Midcourse Correction 1)",
+      "jd_tdb": 2444923.000684985,
+      "epoch_utc": "1981-11-14T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1981-11-14T12:00:00.000Z",
+      "cutoff_utc": "1981-11-14T12:00:11.745Z",
+      "burn_duration_s": 11.75,
+      "dv_mag_ms": 50.907,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 4394.5,
+      "mass_after_kg": 4322.673,
+      "propellant_used_kg": 71.8268
+    },
+    {
+      "name": "TCM-2 (KTDU-425A Lander Entry Targeting)",
+      "jd_tdb": 2445026.000685015,
+      "epoch_utc": "1982-02-25T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1982-02-25T12:00:00.000Z",
+      "cutoff_utc": "1982-02-25T12:00:00.999Z",
+      "burn_duration_s": 1.0,
+      "dv_mag_ms": 4.373,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 4322.673,
+      "mass_after_kg": 4316.558,
+      "propellant_used_kg": 6.1151
+    },
+    {
+      "name": "Bus Deflection Burn (Post-Lander Sep -> 36,000 km Relay Flyby)",
+      "jd_tdb": 2445031.667351683,
+      "epoch_utc": "1982-03-03T03:59:59.999Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1982-03-03T03:59:59.999Z",
+      "cutoff_utc": "1982-03-03T04:00:27.446Z",
+      "burn_duration_s": 27.45,
+      "dv_mag_ms": 200.334,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 2672.838,
+      "mass_after_kg": 2505.001,
+      "propellant_used_kg": 167.8374
+    }
+  ],
+  "mission_history_note": "Launched 1981-11-04T05:31:00Z aboard Proton-K/D-1 (4V-1M No. 761) from Baikonur Site 200/39. After TCMs on 1981-11-14 and 1982-02-25, the 1,643.72 kg descent sphere (760 kg lander) separated on 1982-03-03 while the bus deflected into a ~36,000 km Venus relay flyby on 1982-03-05. The lander touched down at 13.055S, 310.19E (07:00:10Z), survived 57 minutes, analyzed tholeiitic basalt, and returned color panoramas (bus extended cruise lasted until 1983-04-09).",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 14', '1981-110A'), NAIF/PDS, and NASA NSSDCA: no public SPK ephemeris exists. Validated quantitatively against Siddiqi (2018) Beyond Earth, NASA HEASARC, and NSSDCA 1981-110A (~36,000 km Venus relay flyby on 1982-03-05; post-flyby orbit ~0.71 x 0.99 AU).",
+  "references": [
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, NASA SP-2018-4041",
+    "NASA HEASARC: Venera 13 & 14 Mission Summary (1981-110A)",
+    "Huntress, W. T. & Marov, M. Ya. (2011), Soviet Robots in the Solar System, Springer Praxis"
+  ]
+}

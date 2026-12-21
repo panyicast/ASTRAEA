@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_10",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 10', '1975-054A'), NAIF/PDS, and NASA NSSDCA: no public SPK ephemeris exists (NSSDCA hosts plasma/summary data only). Validated quantitatively against Siddiqi (2018) Beyond Earth and RussianSpaceWeb (1,620 x 113,000 km alt, 49.4 h period, 29.5 deg inclination).",
+  "benchmarks": [
+    {
+      "metric": "Venus Orbit Periapsis Altitude (hp)",
+      "historical_value": "1,620 km",
+      "hpop_value": "1555.1 km",
+      "delta": "-64.9 km"
+    },
+    {
+      "metric": "Venus Orbit Apoapsis Altitude (ha)",
+      "historical_value": "113,000 km",
+      "hpop_value": "113002.3 km",
+      "delta": "+2.3 km"
+    },
+    {
+      "metric": "Orbital Period & Inclination",
+      "historical_value": "49.4 h / 29.5 deg",
+      "hpop_value": "48.80 h / 29.36 deg",
+      "delta": "-0.60 h / -0.14 deg"
+    }
+  ]
+}

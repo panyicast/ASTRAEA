@@ -592,6 +592,51 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "Wikimedia Commons · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:Vega_Solar_System_Probe_Bus_and_Landing_Apparatus.jpg",
     },
+    "VENERA_10": {
+        "file": "VENERA_10.jpg",
+        "tag_cn": "实拍全景",
+        "tag_en": "Venera 10 Archive",
+        "caption_cn": "苏联金星 10 号（Venera 10 / 4V-1 No. 661）轨道器与表面全景着陆器纪念档案（1975）",
+        "caption_en": "Soviet Venera 10 (4V-1 No. 661) Venus orbiter and surface panorama lander archive (1975)",
+        "credit": "Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%22%D0%92%D0%B5%D0%BD%D0%B5%D1%80%D0%B0-10%22.jpg",
+    },
+    "VENERA_11": {
+        "file": "VENERA_11.jpg",
+        "tag_cn": "官方纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 11 号与 12 号（4V-1 No. 360/361）飞越中继母船与着陆器官方纪念档案（1978）",
+        "caption_en": "Soviet Venera 11 & 12 (4V-1 No. 360/361) flyby relay bus and lander commemorative archive (1978)",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venus_12.jpg",
+    },
+    "VENERA_12": {
+        "file": "VENERA_12.jpg",
+        "tag_cn": "剖面展品实拍",
+        "tag_en": "Museum Cutaway",
+        "caption_cn": "苏联金星 12 号（Venera 12 / 4V-1 No. 361）耐高温高压钛合金着陆舱结构剖面展品（1978）",
+        "caption_en": "Cut-away museum model of the Soviet Venera 12 (4V-1 No. 361) Venus descent lander (1978)",
+        "credit": "Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cut-away_model_of_a_Soviet_Venera_12_lander.jpg",
+    },
+    "VENERA_14": {
+        "file": "VENERA_14.jpg",
+        "tag_cn": "官方纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 14 号（Venera 14 / 4V-1M No. 761）飞越中继母船与彩色玄武岩钻探着陆器纪念档案（1982）",
+        "caption_en": "Soviet Venera 14 (4V-1M No. 761) flyby bus and basalt-drilling surface lander archive (1982)",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:1982_CPA_5278.jpg",
+    },
+    "VENERA_16": {
+        "file": "VENERA_16.jpg",
+        "tag_cn": "雷达测绘成果",
+        "tag_en": "Polyus-V SAR Map",
+        "caption_cn": "苏联金星 15/16 号（4V-2 No. 860/861）Polyus-V 合成孔径雷达极轨测绘获得的金星北半球地形图（1983–1985）",
+        "caption_en": "Northern hemisphere Venus radar topography mapped by Soviet Venera 15 & 16 (4V-2) Polyus-V SAR orbiters",
+        "credit": "IKI / USSR Academy of Sciences / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:VenusTopoVenera.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -690,6 +735,8 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("tcm_vga_trim", "金星借力 B 平面微调", "Pre-Venus B-Plane Trim", "#f59e0b"),
     ("venus_flyby", "金星近距飞越 / 引力借力", "Venus Flyby / Gravity Assist", "#fde047"),
     ("heliocentric_post_flyby", "金星飞越后日心巡航段", "Post-Flyby Heliocentric Cruise", "#a78bfa"),
+    ("finite_burn_post_flyby", "飞越后日心变轨机动 (Signe-2MZ1)", "Post-Flyby Heliocentric Trim Burn", "#f97316"),
+    ("heliocentric_extended_cruise", "日心拓展巡航段", "Extended Heliocentric Cruise", "#c084fc"),
     ("stowed_cruise", "发射后折叠巡航段", "Stowed Early Cruise", "#38bdf8"),
     ("sail_deployment", "14×14 m 太阳帆离心展开段", "14×14 m Solar Sail Deployment", "#facc15"),
     ("solar_sail_cruise", "太阳帆光子推进日心巡航", "Photonic Solar-Sail Cruise", "#fbbf24"),
@@ -5309,6 +5356,171 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "NASA NTRS 19870005923: VEGA Pathfinder Navigation for 1P/Halley Encounter", "url": "https://ntrs.nasa.gov/api/citations/19870005923/downloads/19870005923.pdf?attachment=true"},
         ],
     },
+    "VENERA_10": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 10 号 (Venera 10)",
+        "name_en": "Venera 10",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1975-054A",
+        "year": 1975,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 81/24",
+        "primary_cn": "金星 10 号 4V-1 轨道器（含全景着陆舱分离）",
+        "primary_en": "Venera 10 (4V-1 Venus Orbiter & Surface Panorama Lander)",
+        "orbit_type_cn": "着陆舱分离偏转 + VOI 捕获 → 1,555×113,002 km 环金星 48.8 h 轨道",
+        "orbit_type_en": "Lander Separation + VOI Capture → 1,555×113,002 km (48.8 h) Venus Orbit",
+        "tour_label": "第二颗金星轨道器 (48.8 h) · 65 分钟表面岩石全景回传",
+        "description_cn": (
+            "苏联 4V-1 系列第二颗金星轨道器与全景着陆姊妹任务（No. 661 / COSPAR 1975-054A）。1975 年 6 月 14 日发射，"
+            "经两次 KTDU-425A 中途修正后于 10 月 23 日释放 1,560 kg 着陆舱，轨道器随即执行偏转与 10 月 25 日 VOI 制动，"
+            "进入 1,555×113,002 km、倾角 29.4°、周期 48.8 h 的环金星轨道（历史 1,620×113,000 km / 49.4 h / 29.5°）；"
+            "着陆器在 15.42°N, 291.51°E 成功软着陆并回传 65 分钟玄武岩平原全景与实测气象数据。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 5033.0, "dry_mass_kg": 2230.0, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 10", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "NSSDCA Master Catalog: Venera 10 Orbiter (1975-054A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-054A"},
+        ],
+    },
+    "VENERA_11": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 11 号 (Venera 11)",
+        "name_en": "Venera 11",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1978-084A",
+        "year": 1978,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 81/23",
+        "primary_cn": "金星 11 号 4V-1 飞越中继母船（含着陆器与 Signe-2MZ1 伽马暴仪）",
+        "primary_en": "Venera 11 (4V-1 Flyby Relay Bus, Lander & Signe-2MZ1)",
+        "orbit_type_cn": "着陆器分离偏转 + 35,506 km 金星中继飞越 + 350 m/s 日心变轨",
+        "orbit_type_en": "Lander Separation + 35,506 km Venus Relay Flyby + 350 m/s Heliocentric Burn",
+        "tour_label": "35,506 km 金星中继飞越 · 首次探测金星雷电声学信号",
+        "description_cn": (
+            "苏联 4V-1 飞越中继架构首发任务（No. 360 / COSPAR 1978-084A）。1978 年 9 月 9 日发射，"
+            "12 月 23 日释放 1,645 kg 着陆舱后偏转机动，12 月 25 日以 35,506 km（历史 ~35,000 km）飞越金星中继数据；"
+            "着陆器在 14°S, 299°E 工作 95 分钟，首次测得金星大气高频闪电与雷声信号；母船于 1979 年 2 月 7 日执行约 350 m/s 日心变轨，"
+            "开展苏法合作 Signe-2MZ1 深空伽马射线暴三角定位观测直至 1980 年 2 月。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4447.3, "dry_mass_kg": 1600.0, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 11", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "NSSDCA Master Catalog: Venera 11 (1978-084A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-084A"},
+        ],
+    },
+    "VENERA_12": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 12 号 (Venera 12)",
+        "name_en": "Venera 12",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1978-086A",
+        "year": 1978,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 81/24",
+        "primary_cn": "金星 12 号 4V-1 飞越中继母船（110 分钟表面续航着陆器）",
+        "primary_en": "Venera 12 (4V-1 Flyby Relay Bus & 110-min Surface Lander)",
+        "orbit_type_cn": "着陆器分离偏转 + 35,609 km 金星中继飞越 + 350 m/s 日心变轨",
+        "orbit_type_en": "Lander Separation + 35,609 km Venus Relay Flyby + 350 m/s Heliocentric Burn",
+        "tour_label": "35,609 km 金星飞越 · 着陆器 110 分钟续航与大气质谱分析",
+        "description_cn": (
+            "金星 11 号姊妹探测器（4V-1 No. 361 / COSPAR 1978-086A），1978 年 9 月 14 日发射却以更快转移轨道提前四天抵达金星。"
+            "12 月 19 日释放 1,645 kg 着陆舱，12 月 21 日母船以 35,609 km（历史 ~35,000 km）中继飞越；"
+            "着陆器在 7°S, 294°E 创下当时 110 分钟表面工作纪录并记录超过千次金星放电脉冲；母船于 1979 年 2 月 5 日变轨 350 m/s "
+            "继续执行日心伽马暴联测与太阳风探测直至 1980 年 4 月。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4457.9, "dry_mass_kg": 1600.0, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 12", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "NSSDCA Master Catalog: Venera 12 (1978-086A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-086A"},
+        ],
+    },
+    "VENERA_14": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 14 号 (Venera 14)",
+        "name_en": "Venera 14",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1981-110A",
+        "year": 1981,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 200/39",
+        "primary_cn": "金星 14 号 4V-1M 飞越中继母船（含彩色玄武岩钻探着陆器）",
+        "primary_en": "Venera 14 (4V-1M Flyby Relay Bus & Basalt Drill Lander)",
+        "orbit_type_cn": "着陆器分离偏转 + 36,577 km 金星中继飞越 → 日心巡航",
+        "orbit_type_en": "Lander Separation + 36,577 km Venus Relay Flyby → Heliocentric",
+        "tour_label": "36,577 km 金星飞越 · 57 分钟拉斑玄武岩钻探与彩色全景",
+        "description_cn": (
+            "金星 13 号 4V-1M 姊妹任务（No. 761 / COSPAR 1981-110A）。1981 年 11 月 4 日发射，经两次 KTDU-425A 中途修正后于 "
+            "1982 年 3 月 3 日释放 1,643.7 kg 着陆舱并偏转进入 36,577 km（历史 ~36,000 km）金星中继飞越；"
+            "着陆器于 3 月 5 日在 13.055°S, 310.19°E 软着陆，在 465 °C / 94 bar 极端环境中工作 57 分钟，"
+            "回传高清晰度彩色表面全景并完成与地球洋中脊拉斑玄武岩高度相似的岩石 X 射线荧光光谱分析。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4394.5, "dry_mass_kg": 1632.71, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "NASA HEASARC: Venera 13 & 14 Mission Summary (1981-110A)", "url": "https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/venera1314.html"},
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 14", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+        ],
+    },
+    "VENERA_16": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 16 号 (Venera 16)",
+        "name_en": "Venera 16",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1983-054A",
+        "year": 1983,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 200/40",
+        "primary_cn": "金星 16 号 4V-2 Polyus-V 合成孔径雷达极轨测绘器",
+        "primary_en": "Venera 16 (4V-2 Polyus-V SAR Polar Mapping Orbiter)",
+        "orbit_type_cn": "双次中途修正 + VOI 捕获 → 1,028×66,028 km 24 h 近极轨 SAR 测绘轨",
+        "orbit_type_en": "2×TCM + VOI Capture → 1,028×66,028 km (24 h, 91.9°) Polar SAR Orbit",
+        "tour_label": "1,028×66,028 km 极轨双星协同 SAR 测绘（与金星 15 号经度错位 4°）",
+        "description_cn": (
+            "苏联 4V-2 合成孔径雷达双星极轨测绘计划的姊妹星（No. 861 / COSPAR 1983-054A）。1983 年 6 月 7 日发射，"
+            "以加长推进剂贮箱与 6×1.4 m Polyus-V 合成孔径雷达取代着陆舱，10 月 14 日经 KTDU-425A 制动精确进入 "
+            "1,028×66,028 km、周期 24.1 h、倾角 91.9° 的近极轨（与历史 PDS 基准误差 <0.5 km），"
+            "与金星 15 号保持约 4° 轨道面经度错位协同完成北纬 30° 以北 1–2 km 分辨率全球首幅高精金星雷达地形图。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 5300.0, "dry_mass_kg": 2807.0, "area_m2": 16.5, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "NASA PDS/PPI Archive: Venera 15 & 16 Polar SAR Mission Profile", "url": "https://pds-ppi.igpp.ucla.edu/"},
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 16", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+        ],
+    },
 }
 
 
@@ -5317,12 +5529,13 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1+2+3+4 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1+2+3+4+5 mission packages (domain='inner')."""
     out_catalog: list[dict[str, Any]] = []
     inner_ids = (
         "MARINER_10", "MESSENGER", "BEPICOLOMBO",
-        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9",
-        "PIONEER_VENUS_1", "PIONEER_VENUS_2", "VENERA_13", "VENERA_15",
+        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9", "VENERA_10",
+        "PIONEER_VENUS_1", "PIONEER_VENUS_2", "VENERA_11", "VENERA_12",
+        "VENERA_13", "VENERA_14", "VENERA_15", "VENERA_16",
         "VEGA_1", "VEGA_2", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS", "SHIN_EN",
     )
     print("10) Building Inner-Planet (Mercury & Venus) mission packages ...")

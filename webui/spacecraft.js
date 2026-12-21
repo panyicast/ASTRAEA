@@ -2774,6 +2774,198 @@ function buildVega2Model() {
   return { model: root, plume, parts: {} };
 }
 
+function buildVenera10Model() {
+  // Soviet 4V-1 No. 661 Venus orbiter + 2.4 m spherical descent capsule (distinct thermal hood & helix relay)
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.36, 16), MAT.darkMetal);
+  root.add(bus);
+  const radBand = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.07, 16), MAT.whitePaint);
+  radBand.position.y = -0.05;
+  root.add(radBand);
+  const tankRing = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.045, 10, 20), MAT.silverMetal);
+  tankRing.rotation.x = Math.PI / 2;
+  tankRing.position.y = -0.15;
+  root.add(tankRing);
+  // Top descent sphere with golden polar thermal cap
+  const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 14), MAT.whitePaint);
+  capsule.position.y = 0.33;
+  root.add(capsule);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.194, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.35), MAT.goldFoil);
+  cap.position.y = 0.33;
+  root.add(cap);
+  // Angled HGA dish + opposite helical UHF relay mast
+  const dish = createParabolicDish(0.19, 0.06, MAT.whitePaint);
+  dish.position.set(0.0, 0.04, 0.26);
+  dish.rotation.x = Math.PI / 2.2;
+  root.add(dish);
+  const helix = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28, 10), MAT.goldFoil);
+  helix.position.set(0.0, 0.12, -0.24);
+  helix.rotation.x = -0.4;
+  root.add(helix);
+  const wingL = createSolarWing(-1, 2, 0.48, 0.19, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingL.position.set(-0.20, 0.0, 0);
+  const wingR = createSolarWing(1, 2, 0.48, 0.19, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingR.position.set(0.20, 0.0, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.24;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildVenera11Model() {
+  // Soviet 4V-1 No. 360 flyby relay bus + lander + Signe-2MZ1 French/Soviet GRB drum
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.34, 12), MAT.silverMetal);
+  root.add(bus);
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.042, 10, 18), MAT.goldFoil);
+  belt.rotation.x = Math.PI / 2;
+  belt.position.y = -0.14;
+  root.add(belt);
+  // Descent sphere with equatorial aero-drag collar
+  const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.185, 20, 14), MAT.whitePaint);
+  capsule.position.y = 0.32;
+  root.add(capsule);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.022, 8, 20), MAT.amberAccent);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 0.28;
+  root.add(collar);
+  // Side Signe-2MZ1 gamma-ray burst detector drum on boom
+  const grbBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 8), MAT.silverMetal);
+  grbBoom.position.set(-0.14, -0.04, 0.18);
+  grbBoom.rotation.x = Math.PI / 2.4;
+  root.add(grbBoom);
+  const grbDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.09, 12), MAT.goldFoil);
+  grbDrum.position.set(-0.18, -0.04, 0.30);
+  grbDrum.rotation.x = Math.PI / 2;
+  root.add(grbDrum);
+  const dish = createParabolicDish(0.18, 0.055, MAT.whitePaint);
+  dish.position.set(0.12, 0.04, 0.24);
+  dish.rotation.x = Math.PI / 2.3;
+  root.add(dish);
+  const wingL = createSolarWing(-1, 2, 0.46, 0.18, { yokeLen: 0.08, frameMat: MAT.darkMetal });
+  wingL.position.set(-0.19, 0.0, 0);
+  const wingR = createSolarWing(1, 2, 0.46, 0.18, { yokeLen: 0.08, frameMat: MAT.darkMetal });
+  wingR.position.set(0.19, 0.0, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.23;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildVenera12Model() {
+  // Soviet 4V-1 No. 361 flyby relay bus (gold MLI wrap + twin plasma/GRB booms)
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.34, 16), MAT.goldFoil);
+  root.add(bus);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.18, 0.09, 16), MAT.darkMetal);
+  skirt.position.y = -0.15;
+  root.add(skirt);
+  const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.185, 20, 14), MAT.silverTile);
+  capsule.position.y = 0.32;
+  root.add(capsule);
+  const heatBand = new THREE.Mesh(new THREE.TorusGeometry(0.186, 0.018, 8, 20), MAT.darkMetal);
+  heatBand.rotation.x = Math.PI / 2;
+  heatBand.position.y = 0.30;
+  root.add(heatBand);
+  const dish = createParabolicDish(0.19, 0.058, MAT.silverMetal);
+  dish.position.set(0.0, 0.04, 0.25);
+  dish.rotation.x = Math.PI / 2.2;
+  root.add(dish);
+  const wingL = createSolarWing(-1, 2, 0.48, 0.18, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingL.position.set(-0.19, 0.02, 0);
+  const wingR = createSolarWing(1, 2, 0.48, 0.18, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingR.position.set(0.19, 0.02, 0);
+  root.add(wingL, wingR);
+  // Wingtip plasma-wave sensors
+  for (const s of [-1, 1]) {
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.26, 6), MAT.amberAccent);
+    tip.position.set(s * 0.74, 0.14, 0);
+    tip.rotation.z = -s * 0.2;
+    root.add(tip);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.24;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildVenera14Model() {
+  // Soviet 4V-1M No. 761 flyby relay bus + basalt-drilling descent sphere
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.35, 16), MAT.blueAccent);
+  root.add(bus);
+  const mliBand = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.12, 16), MAT.goldFoil);
+  mliBand.position.y = -0.02;
+  root.add(mliBand);
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.045, 10, 20), MAT.silverMetal);
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.15;
+  root.add(torus);
+  const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 14), MAT.whitePaint);
+  capsule.position.y = 0.33;
+  root.add(capsule);
+  const brakeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.026, 16), MAT.goldFoil);
+  brakeCollar.position.y = 0.26;
+  root.add(brakeCollar);
+  const dish = createParabolicDish(0.20, 0.06, MAT.whitePaint);
+  dish.position.set(-0.08, 0.05, 0.26);
+  dish.rotation.x = Math.PI / 2.2;
+  root.add(dish);
+  const uhf = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 10), MAT.goldFoil);
+  uhf.position.set(0.14, 0.10, 0.20);
+  uhf.rotation.x = Math.PI / 2.5;
+  root.add(uhf);
+  const wingL = createSolarWing(-1, 2, 0.48, 0.19, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingL.position.set(-0.20, 0.0, 0);
+  const wingR = createSolarWing(1, 2, 0.48, 0.19, { yokeLen: 0.08, frameMat: MAT.silverTile });
+  wingR.position.set(0.20, 0.0, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.24;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+function buildVenera16Model() {
+  // Soviet 4V-2 No. 861 twin polar SAR orbiter (extended propellant cylinder + 6x1.4 m Polyus-V SAR dish)
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.56, 16), MAT.silverTile);
+  root.add(bus);
+  const tankCollar = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.048, 10, 20), MAT.goldFoil);
+  tankCollar.rotation.x = Math.PI / 2;
+  tankCollar.position.y = -0.20;
+  root.add(tankCollar);
+  // Signature 6.0 x 1.4 m rectangular Polyus-V SAR parabolic trough antenna on top
+  const sarPlate = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.032, 0.17), MAT.silverMetal);
+  sarPlate.position.set(0, 0.34, 0.04);
+  sarPlate.rotation.x = 0.25;
+  root.add(sarPlate);
+  const sarFeed = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), MAT.goldFoil);
+  sarFeed.position.set(0, 0.42, 0.08);
+  root.add(sarFeed);
+  // Secondary Omega radar altimeter dish + side 2.6 m comms HGA dish
+  const altDish = createParabolicDish(0.11, 0.035, MAT.goldFoil);
+  altDish.position.set(0.18, 0.22, 0.18);
+  altDish.rotation.x = Math.PI / 2.6;
+  root.add(altDish);
+  const hgaDish = createParabolicDish(0.21, 0.065, MAT.whitePaint);
+  hgaDish.position.set(0, -0.02, 0.26);
+  hgaDish.rotation.x = Math.PI / 2;
+  root.add(hgaDish);
+  // Large twin 3-panel polar SAR solar arrays
+  const wingL = createSolarWing(-1, 3, 0.62, 0.20, { yokeLen: 0.08, frameMat: MAT.darkMetal });
+  wingL.position.set(-0.19, 0.0, 0);
+  const wingR = createSolarWing(1, 3, 0.62, 0.20, { yokeLen: 0.08, frameMat: MAT.darkMetal });
+  wingR.position.set(0.19, 0.0, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.34;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -2874,6 +3066,21 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "VEGA_2") {
     return buildVega2Model();
+  }
+  if (id === "VENERA_10") {
+    return buildVenera10Model();
+  }
+  if (id === "VENERA_11") {
+    return buildVenera11Model();
+  }
+  if (id === "VENERA_12") {
+    return buildVenera12Model();
+  }
+  if (id === "VENERA_14") {
+    return buildVenera14Model();
+  }
+  if (id === "VENERA_16") {
+    return buildVenera16Model();
   }
   if (id === "TIANWEN_1") {
     return buildTianwen1OrbiterModel();
