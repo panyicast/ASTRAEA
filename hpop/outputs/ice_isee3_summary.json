@@ -1,0 +1,52 @@
+{
+  "mission_id": "ICE_ISEE3",
+  "name_cn": "国际彗星探测器 (ICE / ISEE-3)",
+  "name_en": "NASA ICE / ISEE-3 (21P/Giacobini-Zinner)",
+  "cospar_id": "1978-079A",
+  "launch_utc": "1978-08-12T15:12:00Z",
+  "end_utc": "1986-01-09T11:01:59.998Z",
+  "c3_km2_s2": 1760.256,
+  "total_tof_days": 465.46,
+  "initial_mass_kg": 479.0,
+  "dry_mass_kg": 390.0,
+  "final_mass_kg": 434.99,
+  "propellant_margin_kg": 44.99,
+  "total_dv_ms": 0.05,
+  "converged": true,
+  "flybys": {
+    "21P_giacobini_zinner": {
+      "ca_utc": "1985-09-11T11:02:00.000Z",
+      "distance_km": 7899.3,
+      "historical_distance_km": 7862.0,
+      "v_rel_kms": 48.758,
+      "historical_v_rel_kms": 20.7
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "21P Tail-Crossing TCM (1985-06-05)",
+      "jd_tdb": 2446221.500685009,
+      "epoch_utc": "1985-06-05T00:00:00.000Z",
+      "frame": "HELIOCENTRIC_ICRF",
+      "engine_name": "Hydrazine Monopropellant RCS (12 thrusters, est.)",
+      "thrust_n": 22.0,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1985-06-05T00:00:00.000Z",
+      "cutoff_utc": "1985-06-05T00:00:00.999Z",
+      "burn_duration_s": 1.0,
+      "dv_mag_ms": 0.051,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 435.0,
+      "mass_after_kg": 434.99,
+      "propellant_used_kg": 0.0102
+    }
+  ],
+  "heliocentric_orbit": {
+    "perihelion_au": 0.002,
+    "aphelion_au": 2.1677,
+    "eccentricity": 0.99819,
+    "period_days": 412.7
+  },
+  "note": "Reconstructs the final <1-rev comet-intercept phase (anchored 1984-10-01 post-1983-12-22 lunar escape) targeting real JPL Horizons 21P/Giacobini-Zinner (90000319). Launch was 1978-08-12 (Sun-Earth L1 halo 1978-1982)."
+}

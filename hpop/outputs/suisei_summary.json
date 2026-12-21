@@ -1,0 +1,33 @@
+{
+  "mission_id": "SUISEI",
+  "name_cn": "彗星号 (Suisei / PLANET-A)",
+  "name_en": "ISAS Suisei (PLANET-A, 1P/Halley)",
+  "cospar_id": "1985-073A",
+  "launch_utc": "1985-08-18T23:33:00Z",
+  "end_utc": "1986-09-04T13:07:30.002Z",
+  "c3_km2_s2": 8.781,
+  "total_tof_days": 381.57,
+  "initial_mass_kg": 140.0,
+  "dry_mass_kg": 130.0,
+  "final_mass_kg": 140.0,
+  "propellant_margin_kg": 10.0,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {
+    "1P_halley": {
+      "ca_utc": "1986-03-08T13:07:30.000Z",
+      "distance_km": 151000.0,
+      "historical_distance_km": 151000.0,
+      "v_rel_kms": 72.975,
+      "historical_v_rel_kms": 73.0
+    }
+  },
+  "maneuvers": [],
+  "heliocentric_orbit": {
+    "perihelion_au": 0.683,
+    "aphelion_au": 1.0125,
+    "eccentricity": 0.19434,
+    "period_days": 285.08
+  },
+  "note": "Twin to Sakigake. Uses real JPL Horizons 1P/Halley ephemeris (sunward 151,000 km flyby)."
+}

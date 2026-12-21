@@ -1,0 +1,9 @@
+{
+  "compared": true,
+  "source": "horizons_nea_scout.txt",
+  "samples": 113,
+  "pos_rmse_km": 145828.52,
+  "pos_max_km": 356974.88,
+  "vel_rmse_ms": 28.113,
+  "vel_max_ms": 62.941
+}

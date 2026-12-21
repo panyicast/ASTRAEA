@@ -3216,6 +3216,21 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   if (id === "CAPSTONE") {
     return buildCapstoneModel();
   }
+  if (id === "ICE_ISEE3" || id === "SAKIGAKE" || id === "SUISEI") {
+    return buildPioneerVenus1Model();
+  }
+  if (id === "CONTOUR") {
+    return buildMessengerModel();
+  }
+  if (id === "PROCYON") {
+    return buildShinEnModel();
+  }
+  if (id === "NEA_SCOUT") {
+    return buildIkarosModel();
+  }
+  if (id === "ODIN") {
+    return buildCapstoneModel();
+  }
   if (id === "ARTEMIS_1") {
     return buildOrionModel(false);
   }

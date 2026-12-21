@@ -1,0 +1,34 @@
+{
+  "mission_id": "ODIN",
+  "name_cn": "奥丁号 (Odin / Brokkr-2)",
+  "name_en": "AstroForge Odin (IM-2 NEA Probe)",
+  "cospar_id": "2025-038D",
+  "launch_utc": "2025-02-27T00:16:32Z",
+  "end_utc": "2026-02-28T23:58:50.814Z",
+  "c3_km2_s2": 0.0,
+  "total_tof_days": 366.0,
+  "initial_mass_kg": 120.0,
+  "dry_mass_kg": 119.9,
+  "final_mass_kg": 120.0,
+  "propellant_margin_kg": 0.1,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {},
+  "maneuvers": [],
+  "horizons_validation": {
+    "compared": true,
+    "source": "horizons_odin.txt",
+    "samples": 92,
+    "pos_rmse_km": 43945.99,
+    "pos_max_km": 77970.19,
+    "vel_rmse_ms": 7.886,
+    "vel_max_ms": 14.511
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.9911,
+    "aphelion_au": 1.0641,
+    "eccentricity": 0.03551,
+    "period_days": 380.5
+  },
+  "note": "Propagated from real JPL Horizons -10001001 (Astroforge_2022OB5_2025Feb27_OPM; lost 2025-03-06)."
+}

@@ -1,0 +1,44 @@
+{
+  "mission_id": "PROCYON",
+  "name_cn": "南河三号 (PROCYON)",
+  "name_en": "JAXA/UTokyo PROCYON (I-COUPS SEP Microsat)",
+  "cospar_id": "2014-076D",
+  "launch_utc": "2014-12-03T04:22:04Z",
+  "end_utc": "2015-12-03T03:59:59.999Z",
+  "c3_km2_s2": 7.003,
+  "total_tof_days": 364.98,
+  "initial_mass_kg": 67.0,
+  "dry_mass_kg": 64.5,
+  "final_mass_kg": 66.95,
+  "propellant_margin_kg": 2.45,
+  "total_dv_ms": 6.81,
+  "converged": true,
+  "flybys": {},
+  "maneuvers": [
+    {
+      "name": "I-COUPS Ion Test Arc (Pre-Short Failure)",
+      "jd_tdb": 2457075.500777607,
+      "epoch_utc": "2015-02-22T00:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "I-COUPS Xenon Ion Thruster (330 uN, Isp 1,000 s)",
+      "thrust_n": 0.0,
+      "isp_s": 1000.0,
+      "attitude_law": "PROGRADE_VNB",
+      "ignition_utc": "2015-02-22T00:00:00.000Z",
+      "cutoff_utc": "2015-03-10T00:00:00.000Z",
+      "burn_duration_s": 1382400.0,
+      "dv_mag_ms": 6.811,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 67.0,
+      "mass_after_kg": 66.953,
+      "propellant_used_kg": 0.0465
+    }
+  ],
+  "heliocentric_orbit": {
+    "perihelion_au": 0.9071,
+    "aphelion_au": 1.0597,
+    "eccentricity": 0.07757,
+    "period_days": 356.2
+  },
+  "note": "Co-launched with Hayabusa2 on H-IIA F26. Fired I-COUPS 330 uN Xenon thruster from 2015-02-22 until grid short failure on 2015-03-10; no public ephemeris exists in Horizons/NAIF/DARTS."
+}

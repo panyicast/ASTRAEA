@@ -1,0 +1,9 @@
+{
+  "compared": true,
+  "source": "horizons_odin.txt",
+  "samples": 92,
+  "pos_rmse_km": 43945.99,
+  "pos_max_km": 77970.19,
+  "vel_rmse_ms": 7.886,
+  "vel_max_ms": 14.511
+}

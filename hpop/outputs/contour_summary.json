@@ -1,0 +1,34 @@
+{
+  "mission_id": "CONTOUR",
+  "name_cn": "彗星核巡游者 (CONTOUR)",
+  "name_en": "NASA CONTOUR (Breakup / Fragment A)",
+  "cospar_id": "2002-034A",
+  "launch_utc": "2002-07-03T06:47:41Z",
+  "end_utc": "2003-08-28T23:58:55.817Z",
+  "c3_km2_s2": 0.0,
+  "total_tof_days": 378.0,
+  "initial_mass_kg": 775.0,
+  "dry_mass_kg": 327.9,
+  "final_mass_kg": 328.0,
+  "propellant_margin_kg": 0.1,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {},
+  "maneuvers": [],
+  "horizons_validation": {
+    "compared": true,
+    "source": "horizons_contour_a.txt",
+    "samples": 127,
+    "pos_rmse_km": 25018.31,
+    "pos_max_km": 39309.24,
+    "vel_rmse_ms": 5.161,
+    "vel_max_ms": 8.287
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.8774,
+    "aphelion_au": 1.1332,
+    "eccentricity": 0.12724,
+    "period_days": 368.15
+  },
+  "note": "Destroyed on 2002-08-15T08:49Z during Star 30BP Earth-escape burn. Propagates post-breakup CONTOUR-A heliocentric debris orbit directly against real JPL Horizons -204 (OD20A)."
+}

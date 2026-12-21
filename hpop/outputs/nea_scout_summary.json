@@ -1,0 +1,34 @@
+{
+  "mission_id": "NEA_SCOUT",
+  "name_cn": "近地小行星侦察兵 (NEA Scout)",
+  "name_en": "NASA NEA Scout (Artemis I 6U Solar Sail)",
+  "cospar_id": "2022-156H",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "end_utc": "2023-06-28T23:58:50.815Z",
+  "c3_km2_s2": 0.0,
+  "total_tof_days": 224.0,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.7,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 1.3,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {},
+  "maneuvers": [],
+  "horizons_validation": {
+    "compared": true,
+    "source": "horizons_nea_scout.txt",
+    "samples": 113,
+    "pos_rmse_km": 145828.52,
+    "pos_max_km": 356974.88,
+    "vel_rmse_ms": 28.113,
+    "vel_max_ms": 62.941
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.9979,
+    "aphelion_au": 1.0617,
+    "eccentricity": 0.03096,
+    "period_days": 381.7
+  },
+  "note": "Propagated from real JPL Horizons -182 (neas_trj_ops_od000v4, predicted post-launch; no comms established)."
+}

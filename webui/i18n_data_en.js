@@ -472,6 +472,20 @@ export const MISSION_DESC_EN = {
     "The farthest human-made object from Earth. Launched 5 September 1977 on a Titan IIIE/Centaur (C3 = 105.2 km²/s²), it flew past Jupiter on 5 March 1979 and Saturn/Titan on 12 November 1980, deflecting 35° north of the ecliptic; after capturing the iconic 'Pale Blue Dot' portrait in 1990, it crossed the heliopause into interstellar space on 25 August 2012 and reached ~172.6 AU by late 2026.",
   "VOYAGER_2":
     "The only spacecraft in history to visit all four giant planets (Jupiter, Saturn, Uranus, and Neptune). Exploiting a once-in-175-year outer-planet alignment on 20 August 1977, it executed gravity assists at Jupiter (1979), Saturn (1981), Uranus (1986), and Neptune/Triton (1989, 29,613 km closest approach) to complete the epic Grand Tour, crossing into interstellar space on 5 November 2018 and reaching ~144.8 AU by late 2026.",
+  "ICE_ISEE3":
+    "Humanity's first Sun-Earth L1 halo orbiter and first spacecraft to fly past a comet. After five lunar swingbys in 1983 (decisive 119.4 km pass on 22 December 1983), it flew 7,862 km past 21P/Giacobini-Zinner on 11 September 1985. Reconstructed from the final <1-rev comet-intercept arc (1984-10-01) using real JPL Horizons 90000319 ephemeris.",
+  "SAKIGAKE":
+    "ISAS Sakigake (MS-T5), Japan's first deep-space probe. Launched 7 January 1985 on M-3SII-1, it performed a sunward 6.99M km flyby of 1P/Halley on 11 March 1986. Reconstructed directly against real JPL Horizons 1P/Halley ephemeris.",
+  "SUISEI":
+    "ISAS Suisei (PLANET-A), twin to Sakigake. Launched 18 August 1985 on M-3SII-2, it imaged Halley's hydrogen coma and flew 151,000 km sunward of 1P/Halley on 8 March 1986. Reconstructed directly against real JPL Horizons 1P/Halley ephemeris.",
+  "CONTOUR":
+    "NASA's Discovery-class Comet Nucleus Tour spacecraft, lost on 15 August 2002 during its Star 30BP solid-rocket Earth-escape burn. Propagates the post-breakup CONTOUR-A debris orbit directly against real JPL Horizons -204 (OD20A).",
+  "PROCYON":
+    "A 67 kg JAXA/University of Tokyo deep-space microsat co-launched with Hayabusa2 on H-IIA F26 (3 December 2014). It fired its I-COUPS 330 uN xenon ion thruster from 22 February to 10 March 2015 before a grid short aborted its 2000 DP107 flyby. No public ephemeris exists in Horizons/NAIF/DARTS.",
+  "NEA_SCOUT":
+    "NASA's 6U solar-sail CubeSat deployed from Artemis I on 16 November 2022 to target near-Earth asteroid 2020 GE; no communications were established after deployment. Reconstructed from the predicted JPL Horizons -182 trajectory (neas_trj_ops_od000v4).",
+  "ODIN":
+    "AstroForge's commercial near-Earth asteroid probe (target 2022 OB5), launched 27 February 2025 as an IM-2 rideshare on Falcon 9 and declared lost on 6 March 2025. Reconstructed from the predicted JPL Horizons -10001001 trajectory.",
 };
 
 export function translateDataStringToEn(raw) {

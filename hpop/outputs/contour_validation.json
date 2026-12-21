@@ -1,0 +1,9 @@
+{
+  "compared": true,
+  "source": "horizons_contour_a.txt",
+  "samples": 127,
+  "pos_rmse_km": 25018.31,
+  "pos_max_km": 39309.24,
+  "vel_rmse_ms": 5.161,
+  "vel_max_ms": 8.287
+}
