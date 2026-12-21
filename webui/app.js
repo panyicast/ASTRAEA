@@ -120,6 +120,8 @@ const state = {
 // Cached DOM references for 60fps hot paths (eliminates per-frame getElementById/querySelectorAll)
 const dom = {
   workspace: document.querySelector(".workspace"),
+  sidebar: document.getElementById("sidebar"),
+  sidebarBackdrop: document.getElementById("sidebar-backdrop"),
   btnToggleSidebar: document.getElementById("btn-toggle-sidebar"),
   btnShortcuts: document.getElementById("btn-shortcuts"),
   shortcutsModal: document.getElementById("shortcuts-modal"),
@@ -2577,7 +2579,11 @@ function renderMissionList() {
       state.filter = "all";
       state.search = "";
       document.getElementById("mission-search").value = "";
-      document.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      document.querySelectorAll(".pill").forEach((b) => {
+        const active = b.dataset.filter === "all";
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       renderMissionList();
     });
     return;
@@ -2585,12 +2591,13 @@ function renderMissionList() {
 
   listEl.innerHTML = filtered
     .map((m) => {
+      const isSelected = m.mission_id === state.activeMissionId;
       const tofLabel =
         m.tof_days >= 1000
           ? `${(m.tof_days / 365.25).toFixed(1)} ${isEn ? "yr" : "年"}`
           : `${m.tof_days.toFixed(1)} d`;
       return `
-    <div class="mission-card ${m.mission_id === state.activeMissionId ? "active" : ""}" data-id="${escapeHtml(m.mission_id)}" data-cat="${escapeHtml(m.category || "")}">
+    <div class="mission-card ${isSelected ? "active" : ""}" role="option" tabindex="0" aria-selected="${isSelected ? "true" : "false"}" data-id="${escapeHtml(m.mission_id)}" data-cat="${escapeHtml(m.category || "")}">
       <div class="mc-top">
         <span class="mc-name">${escapeHtml(isEn ? m.name_en : m.name_cn)}</span>
         <span class="mc-year">${escapeHtml(m.year)}</span>
@@ -2610,7 +2617,9 @@ function updateMissionSelectionUI(missionId) {
   const listEl = document.getElementById("mission-list");
   if (!listEl) return;
   listEl.querySelectorAll(".mission-card").forEach((card) => {
-    card.classList.toggle("active", card.dataset.id === missionId);
+    const active = card.dataset.id === missionId;
+    card.classList.toggle("active", active);
+    card.setAttribute("aria-selected", String(active));
   });
 }
 
@@ -2626,10 +2635,10 @@ function renderBranchSwitcher() {
   }
   group.style.display = "";
   sw.innerHTML = m.branches
-    .map(
-      (b) =>
-        `<button class="seg-btn ${b.branch_id === state.activeBranchId ? "active" : ""}" data-branch="${escapeHtml(b.branch_id)}">${escapeHtml(getBranchDisplayName(m, b))}</button>`
-    )
+    .map((b) => {
+      const active = b.branch_id === state.activeBranchId;
+      return `<button type="button" class="seg-btn ${active ? "active" : ""}" aria-pressed="${active ? "true" : "false"}" data-branch="${escapeHtml(b.branch_id)}">${escapeHtml(getBranchDisplayName(m, b))}</button>`;
+    })
     .join("");
   sw.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -3599,6 +3608,8 @@ function renderDossier() {
   });
 }
 
+let lastFocusedBeforeModal = null;
+
 function openSpacecraftLightbox(scImg) {
   const modal = document.getElementById("sc-lightbox");
   const img = document.getElementById("sc-lightbox-img");
@@ -3606,6 +3617,7 @@ function openSpacecraftLightbox(scImg) {
   const capEn = document.getElementById("sc-lightbox-cap-en");
   const creditEl = document.getElementById("sc-lightbox-credit");
   if (!modal || !img) return;
+  lastFocusedBeforeModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const isEn = getLang() === "en";
   const mainCap = isEn ? (scImg.caption_en || scImg.caption_cn || "") : (scImg.caption_cn || scImg.caption_en || "");
   const subCap = isEn ? "" : (scImg.caption_en || "");
@@ -3620,20 +3632,44 @@ function openSpacecraftLightbox(scImg) {
     creditEl.textContent = creditTxt;
   }
   modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("sc-lightbox-close")?.focus();
 }
 
 function closeSpacecraftLightbox() {
   const modal = document.getElementById("sc-lightbox");
-  if (modal) modal.classList.add("hidden");
+  if (!modal || modal.classList.contains("hidden")) return;
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus();
+    lastFocusedBeforeModal = null;
+  }
 }
 
 function closeShortcutsModal() {
-  dom.shortcutsModal?.classList.add("hidden");
+  if (!dom.shortcutsModal || dom.shortcutsModal.classList.contains("hidden")) return;
+  dom.shortcutsModal.classList.add("hidden");
+  dom.shortcutsModal.setAttribute("aria-hidden", "true");
+  dom.btnShortcuts?.setAttribute("aria-expanded", "false");
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus();
+    lastFocusedBeforeModal = null;
+  }
 }
 
 function toggleShortcutsModal() {
   if (!dom.shortcutsModal) return;
-  dom.shortcutsModal.classList.toggle("hidden");
+  const opening = dom.shortcutsModal.classList.contains("hidden");
+  if (opening) {
+    lastFocusedBeforeModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dom.shortcutsModal.classList.remove("hidden");
+    dom.shortcutsModal.setAttribute("aria-hidden", "false");
+    dom.btnShortcuts?.setAttribute("aria-expanded", "true");
+    document.getElementById("shortcuts-close")?.focus();
+  } else {
+    closeShortcutsModal();
+  }
 }
 
 document.getElementById("sc-lightbox-close")?.addEventListener("click", closeSpacecraftLightbox);
@@ -3673,11 +3709,18 @@ function syncUrlParams() {
   }
 }
 
+function isMobileViewport() {
+  return window.matchMedia("(max-width: 768px)").matches;
+}
+
 function setSidebarCollapsed(collapsed, persist = true) {
   state.sidebarCollapsed = collapsed;
   dom.workspace?.classList.toggle("sidebar-collapsed", collapsed);
   dom.btnToggleSidebar?.classList.toggle("active", !collapsed);
-  if (persist) {
+  dom.btnToggleSidebar?.setAttribute("aria-expanded", String(!collapsed));
+  dom.sidebar?.setAttribute("aria-hidden", String(collapsed));
+  dom.sidebarBackdrop?.classList.toggle("visible", !collapsed && isMobileViewport());
+  if (persist && !isMobileViewport()) {
     try {
       localStorage.setItem("astraea_sidebar_collapsed", collapsed ? "1" : "0");
     } catch {
@@ -3691,12 +3734,16 @@ function setSidebarCollapsed(collapsed, persist = true) {
 dom.btnToggleSidebar?.addEventListener("click", () => {
   setSidebarCollapsed(!state.sidebarCollapsed);
 });
+dom.sidebarBackdrop?.addEventListener("click", () => {
+  if (!state.sidebarCollapsed) setSidebarCollapsed(true, false);
+});
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (state.zenMode) setZenMode(false);
     closeSpacecraftLightbox();
     closeShortcutsModal();
+    if (isMobileViewport() && !state.sidebarCollapsed) setSidebarCollapsed(true, false);
     return;
   }
   const tag = (e.target && e.target.tagName) || "";
@@ -3715,8 +3762,7 @@ window.addEventListener("keydown", (e) => {
     document.getElementById("btn-grid")?.click();
   } else if (key === " ") {
     e.preventDefault();
-    state.playing = !state.playing;
-    playBtn.textContent = state.playing ? "❚❚" : "▶";
+    setPlaying(!state.playing);
   } else if (key === "ArrowLeft" || key === "ArrowRight") {
     e.preventDefault();
     const step = e.shiftKey ? 0.002 : 0.015;
@@ -3937,7 +3983,9 @@ async function selectMission(missionId, opts = {}) {
     if (!marsMode && !outerMode && !innerMode && !solarHelioMode && !smallBodyMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
   }
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.frame === state.frame);
+    const active = b.dataset.frame === state.frame;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
   });
   updateMissionHeaderUI(data);
   dom.pbStart.textContent = data.trajectory.utc[0].slice(0, 10);
@@ -3959,10 +4007,20 @@ async function selectMission(missionId, opts = {}) {
 
 function switchView(view) {
   state.activeView = view;
-  document.getElementById("tab-3d").classList.toggle("active", view === "3d");
-  document.getElementById("tab-dossier").classList.toggle("active", view === "dossier");
-  document.getElementById("view-3d").classList.toggle("active", view === "3d");
-  document.getElementById("view-dossier").classList.toggle("active", view === "dossier");
+  const tab3d = document.getElementById("tab-3d");
+  const tabDossier = document.getElementById("tab-dossier");
+  const view3d = document.getElementById("view-3d");
+  const viewDossier = document.getElementById("view-dossier");
+  tab3d.classList.toggle("active", view === "3d");
+  tabDossier.classList.toggle("active", view === "dossier");
+  tab3d.setAttribute("aria-selected", String(view === "3d"));
+  tabDossier.setAttribute("aria-selected", String(view === "dossier"));
+  tab3d.tabIndex = view === "3d" ? 0 : -1;
+  tabDossier.tabIndex = view === "dossier" ? 0 : -1;
+  view3d.classList.toggle("active", view === "3d");
+  viewDossier.classList.toggle("active", view === "dossier");
+  view3d.setAttribute("aria-hidden", String(view !== "3d"));
+  viewDossier.setAttribute("aria-hidden", String(view !== "dossier"));
   syncUrlParams();
   if (view === "dossier") {
     stopRenderLoop();
@@ -3983,10 +4041,21 @@ function switchView(view) {
 }
 
 // ==================== UI EVENT BINDINGS ====================
-document.getElementById("mission-list").addEventListener("click", (e) => {
+const missionListEl = document.getElementById("mission-list");
+missionListEl.addEventListener("click", (e) => {
   const card = e.target.closest(".mission-card");
   if (card && card.dataset.id) {
     selectMission(card.dataset.id);
+    if (isMobileViewport() && !state.sidebarCollapsed) setSidebarCollapsed(true, false);
+  }
+});
+missionListEl.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".mission-card");
+  if (card && card.dataset.id) {
+    e.preventDefault();
+    selectMission(card.dataset.id);
+    if (isMobileViewport() && !state.sidebarCollapsed) setSidebarCollapsed(true, false);
   }
 });
 document.getElementById("tab-3d").addEventListener("click", () => switchView("3d"));
@@ -3995,8 +4064,12 @@ document.getElementById("btn-open-dossier").addEventListener("click", () => swit
 
 document.querySelectorAll(".pill").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".pill").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     state.filter = btn.dataset.filter;
     renderMissionList();
   });
@@ -4009,8 +4082,12 @@ document.getElementById("mission-search").addEventListener("input", (e) => {
 
 document.querySelectorAll("#frame-switcher .seg-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     state.frame = btn.dataset.frame;
     rebuildOrbitScene();
     focusCamera("overview");
@@ -4024,6 +4101,7 @@ document.querySelectorAll("[data-cam]").forEach((btn) => {
 document.getElementById("btn-scale").addEventListener("click", (e) => {
   state.visualScale = !state.visualScale;
   e.target.classList.toggle("toggle-on", !state.visualScale);
+  e.target.setAttribute("aria-pressed", String(!state.visualScale));
   e.target.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   updateBodyScales();
 });
@@ -4031,12 +4109,14 @@ document.getElementById("btn-scale").addEventListener("click", (e) => {
 document.getElementById("btn-burns").addEventListener("click", (e) => {
   state.showBurns = !state.showBurns;
   e.target.classList.toggle("toggle-on", state.showBurns);
+  e.target.setAttribute("aria-pressed", String(state.showBurns));
   burnMeshes.forEach((m) => (m.visible = state.showBurns));
 });
 
 document.getElementById("btn-atmo").addEventListener("click", (e) => {
   state.showAtmosphere = !state.showAtmosphere;
   e.target.classList.toggle("toggle-on", state.showAtmosphere);
+  e.target.setAttribute("aria-pressed", String(state.showAtmosphere));
   earthAtmoGroup.visible = state.showAtmosphere;
   marsAtmoGroup.visible = state.showAtmosphere;
   venusAtmoGroup.visible = state.showAtmosphere;
@@ -4046,13 +4126,16 @@ document.getElementById("btn-atmo").addEventListener("click", (e) => {
 document.getElementById("btn-grid")?.addEventListener("click", (e) => {
   state.showGrid = !state.showGrid;
   e.target.classList.toggle("toggle-on", state.showGrid);
+  e.target.setAttribute("aria-pressed", String(state.showGrid));
   gridHelper.visible = state.showGrid;
 });
 
 function setZenMode(enabled) {
   state.zenMode = enabled;
   document.getElementById("app")?.classList.toggle("zen-mode", enabled);
-  document.getElementById("btn-zen")?.classList.toggle("active", enabled);
+  const zenBtn = document.getElementById("btn-zen");
+  zenBtn?.classList.toggle("active", enabled);
+  zenBtn?.setAttribute("aria-pressed", String(enabled));
   document.getElementById("btn-zen-exit")?.classList.toggle("hidden", !enabled);
   setTimeout(onResize, 60);
 }
@@ -4094,8 +4177,12 @@ document.getElementById("btn-next-burn")?.addEventListener("click", () => jumpTo
 
 function setPhasePanelVisible(visible) {
   state.showPhasePanel = visible;
-  document.getElementById("hud-phase-panel").classList.toggle("is-hidden", !visible);
-  document.getElementById("btn-phase-panel").classList.toggle("toggle-on", visible);
+  const panel = document.getElementById("hud-phase-panel");
+  const btn = document.getElementById("btn-phase-panel");
+  panel.classList.toggle("is-hidden", !visible);
+  panel.setAttribute("aria-hidden", String(!visible));
+  btn.classList.toggle("toggle-on", visible);
+  btn.setAttribute("aria-pressed", String(visible));
 }
 
 document.getElementById("btn-phase-panel").addEventListener("click", () => {
@@ -4113,10 +4200,14 @@ document.getElementById("btn-all-phases").addEventListener("click", () => {
 });
 
 const playBtn = document.getElementById("btn-play");
-playBtn.textContent = "❚❚";
-playBtn.addEventListener("click", () => {
-  state.playing = !state.playing;
+function setPlaying(playing) {
+  state.playing = playing;
   playBtn.textContent = state.playing ? "❚❚" : "▶";
+  playBtn.setAttribute("aria-pressed", String(state.playing));
+}
+setPlaying(state.playing);
+playBtn.addEventListener("click", () => {
+  setPlaying(!state.playing);
 });
 
 document.getElementById("time-scrubber").addEventListener("input", (e) => {
@@ -4271,7 +4362,10 @@ document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
 async function init() {
   applyStaticI18n();
   try {
-    if (localStorage.getItem("astraea_sidebar_collapsed") === "1") {
+    if (isMobileViewport()) {
+      setSidebarCollapsed(true, false);
+      setPhasePanelVisible(false);
+    } else if (localStorage.getItem("astraea_sidebar_collapsed") === "1") {
       setSidebarCollapsed(true, false);
     } else {
       dom.btnToggleSidebar?.classList.add("active");
@@ -4293,11 +4387,7 @@ async function init() {
   const qFrame = (params.get("frame") || "").toUpperCase();
 
   if (qView === "dossier") {
-    state.activeView = "dossier";
-    document.getElementById("tab-3d").classList.remove("active");
-    document.getElementById("tab-dossier").classList.add("active");
-    document.getElementById("view-3d").classList.remove("active");
-    document.getElementById("view-dossier").classList.add("active");
+    switchView("dossier");
   }
 
   if (state.catalog.length > 0) {

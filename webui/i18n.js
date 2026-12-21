@@ -34,7 +34,9 @@ export function setLang(lang) {
   document.documentElement.lang = next === "en" ? "en" : "zh-CN";
   document.title = t("doc_title");
   document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lang === next);
+    const active = btn.dataset.lang === next;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   return next;
 }
@@ -293,6 +295,11 @@ const DICT = {
     btn_jump_3d: "3D 定位",
     th_action: "定位",
     mars_edl_label: "直接进入着陆 (EDL)",
+    skip_to_main: "跳至主内容",
+    aria_view_tabs: "视图切换",
+    aria_filter_group: "任务分类筛选",
+    aria_canvas_3d: "3D 轨道可视化画布",
+    aria_time_scrubber: "任务时间轴",
   },
 
   en: {
@@ -548,6 +555,11 @@ const DICT = {
     btn_jump_3d: "3D Jump",
     th_action: "3D",
     mars_edl_label: "Direct Atmospheric Entry (EDL)",
+    skip_to_main: "Skip to main content",
+    aria_view_tabs: "View switcher",
+    aria_filter_group: "Mission category filters",
+    aria_canvas_3d: "3D orbital visualization canvas",
+    aria_time_scrubber: "Mission timeline scrubber",
   },
 };
 
@@ -677,6 +689,8 @@ export function applyStaticI18n() {
   });
 
   document.querySelectorAll("#lang-switcher .lang-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    const active = btn.dataset.lang === currentLang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
 }

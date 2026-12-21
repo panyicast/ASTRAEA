@@ -6,7 +6,9 @@
     "earth_clouds.png": true,
     "moon_color.jpg": true,
     "starfield_j2000.jpg": true,
-    "mars_color.jpg": true
+    "mars_color.jpg": true,
+    "mercury_color.jpg": true,
+    "venus_color.jpg": true
   },
   "mission_count": 164,
   "missions": [

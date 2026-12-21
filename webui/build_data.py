@@ -512,6 +512,15 @@ APOLLO_DESCRIPTIONS: dict[str, tuple[str, str, str]] = {
 }
 
 
+def collect_texture_status() -> dict[str, bool]:
+    """Return availability status of all expected planetary/starfield textures on disk."""
+    expected = (*TEXTURE_SOURCES.keys(), "mars_color.jpg", "mercury_color.jpg", "venus_color.jpg")
+    return {
+        fname: (TEX_OUT / fname).exists() and (TEX_OUT / fname).stat().st_size > 10_000
+        for fname in expected
+    }
+
+
 def download_textures() -> dict[str, bool]:
     """Download real NASA/Three.js Earth and Moon textures to webui/assets/textures/."""
     TEX_OUT.mkdir(parents=True, exist_ok=True)
@@ -6763,6 +6772,7 @@ if __name__ == "__main__":
             prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
             catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "CHANDRAYAAN_1"]
             catalog.extend(build_chandrayaan1_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -6778,6 +6788,7 @@ if __name__ == "__main__":
             prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
             catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "DANURI"]
             catalog.extend(build_danuri_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -6797,6 +6808,7 @@ if __name__ == "__main__":
             else:
                 catalog = [m for m in prev.get("missions", []) if m.get("category") != "outer"]
             catalog.extend(build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -6816,6 +6828,7 @@ if __name__ == "__main__":
             else:
                 catalog = [m for m in prev.get("missions", []) if m.get("category") != "small_body"]
             catalog.extend(build_small_body_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -6837,6 +6850,7 @@ if __name__ == "__main__":
             else:
                 catalog = [m for m in prev.get("missions", []) if m.get("domain") != "inner" and m.get("category") not in ("mercury", "venus")]
             catalog.extend(build_inner_planet_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -6855,6 +6869,7 @@ if __name__ == "__main__":
             wave_ids = {m["mission_id"] for m in wave_items}
             catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in wave_ids]
             catalog.extend(wave_items)
+            prev["textures"] = collect_texture_status()
             prev["mission_count"] = len(catalog)
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")

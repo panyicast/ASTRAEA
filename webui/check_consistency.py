@@ -22,6 +22,7 @@ REGISTRY_DIR = WEBUI / "registry"
 CATALOG_PATH = WEBUI / "data" / "catalog.json"
 MISSIONS_DIR = WEBUI / "data" / "missions"
 SPACECRAFT_DIR = WEBUI / "assets" / "spacecraft"
+TEXTURES_DIR = WEBUI / "assets" / "textures"
 TODO_PATH = ROOT / "MISSIONS_TODO.md"
 
 REQUIRED_MISSION_FIELDS = (
@@ -77,6 +78,23 @@ def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
         return [f"Missing catalog file: {CATALOG_PATH}"], set()
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    textures = catalog.get("textures", {})
+    if not isinstance(textures, dict):
+        errors.append("catalog.json textures field must be a JSON object")
+    else:
+        app_js_text = (WEBUI / "app.js").read_text(encoding="utf-8")
+        referenced_textures = sorted(set(re.findall(r"\./assets/textures/([A-Za-z0-9_.-]+)", app_js_text)))
+        missing_tex_keys = [t for t in referenced_textures if t not in textures]
+        false_tex_keys = [t for t, ok in textures.items() if ok and not (TEXTURES_DIR / t).exists()]
+        if missing_tex_keys:
+            errors.append(f"catalog.json textures missing app.js-referenced keys: {missing_tex_keys}")
+        if false_tex_keys:
+            errors.append(f"catalog.json textures declared true but missing on disk: {false_tex_keys}")
+        print(
+            f"[CHECK] WebUI textures={len(textures)} catalog keys, "
+            f"referenced={len(referenced_textures)}, missing_keys={len(missing_tex_keys)}"
+        )
+
     missions = catalog.get("missions", [])
     declared_count = catalog.get("mission_count")
     if declared_count != len(missions):
