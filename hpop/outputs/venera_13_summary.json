@@ -1,0 +1,93 @@
+{
+  "mission_id": "VENERA_13",
+  "name_cn": "金星 13 号 (Venera 13 · 首张金星彩色全景与土壤钻探)",
+  "name_en": "Venera 13 (Flyby Relay Bus & First Color Venus Panorama)",
+  "cospar_id": "1981-106A",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1981-10-30T06:03:59.999Z",
+  "end_utc": "1982-04-25T00:00:00.000Z",
+  "extended_mission_end_utc": "1983-04-25T00:00:00Z",
+  "c3_km2_s2": 16.264,
+  "total_tof_days": 176.747,
+  "initial_mass_kg": 4397.8,
+  "descent_module_mass_kg": 1600.0,
+  "lander_mass_kg": 760.0,
+  "descent_separation_utc": "1982-02-27T03:59:59.999Z",
+  "dry_mass_kg": 1643.72,
+  "final_mass_kg": 2547.917,
+  "propellant_margin_kg": 904.197,
+  "total_dv_ms": 260.74,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1982-03-01T04:12:53.728Z",
+      "r_min_km": 36573.97,
+      "alt_km": 30522.17,
+      "r_min_radii": 6.043,
+      "v_rel_kms": 6.176,
+      "historical_r_min_km": 36000.0
+    }
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KTDU-425A Midcourse Correction 1)",
+      "jd_tdb": 2444919.000684984,
+      "epoch_utc": "1981-11-10T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1981-11-10T12:00:00.000Z",
+      "cutoff_utc": "1981-11-10T12:00:10.274Z",
+      "burn_duration_s": 10.27,
+      "dv_mag_ms": 44.45,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 4397.8,
+      "mass_after_kg": 4334.972,
+      "propellant_used_kg": 62.8276
+    },
+    {
+      "name": "TCM-2 (KTDU-425A Lander Entry Targeting)",
+      "jd_tdb": 2445022.000685014,
+      "epoch_utc": "1982-02-21T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1982-02-21T12:00:00.000Z",
+      "cutoff_utc": "1982-02-21T12:00:00.999Z",
+      "burn_duration_s": 1.0,
+      "dv_mag_ms": 4.361,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 4334.972,
+      "mass_after_kg": 4328.857,
+      "propellant_used_kg": 6.1151
+    },
+    {
+      "name": "Bus Deflection Burn (Post-Lander Sep -> 36,000 km Relay Flyby)",
+      "jd_tdb": 2445027.667351682,
+      "epoch_utc": "1982-02-27T03:59:59.999Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KTDU-425A (18.89 kN)",
+      "thrust_n": 18890.0,
+      "isp_s": 315.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1982-02-27T03:59:59.999Z",
+      "cutoff_utc": "1982-02-27T04:00:29.589Z",
+      "burn_duration_s": 29.59,
+      "dv_mag_ms": 211.933,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 2728.857,
+      "mass_after_kg": 2547.917,
+      "propellant_used_kg": 180.9401
+    }
+  ],
+  "mission_history_note": "Launched 1981-10-30T06:04Z aboard Proton-K/D-1 (4V-1M No. 760). After TCMs on 1981-11-10 and 1982-02-21, the 1,600 kg descent sphere (760 kg lander) separated on 1982-02-27 while the bus deflected into a ~36,000 km Venus relay flyby on 1982-03-01. The lander touched down at 7.5S, 303E (Phoebe Regio), survived a record 127 minutes, drilled surface basalt, and returned humanity's first color panoramas of Venus.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 13', '1981-106A') and NAIF/PDS: no public SPK kernel exists. Validated quantitatively against Siddiqi (2018) Beyond Earth and NSSDCA 1981-106A (launch 1981-10-30, TCMs Nov 10 & Feb 21, lander sep Feb 27, ~36,000 km Venus flyby on 1982-03-01).",
+  "references": [
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, NASA SP-2018-4041",
+    "Huntress, W. T. & Marov, M. Ya. (2011), Soviet Robots in the Solar System, Springer Praxis"
+  ]
+}

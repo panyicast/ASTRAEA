@@ -1,0 +1,41 @@
+{
+  "mission_id": "SHIN_EN",
+  "name_cn": "深渊号 (SHIN'EN / UNITEC-1 · 全球首颗高校深空探测器)",
+  "name_en": "SHIN'EN / UNITEC-1 (First University Deep-Space Probe)",
+  "cospar_id": "2010-020F",
+  "agency": "UNISEC Japan (20+ Universities)",
+  "launch_utc": "2010-05-20T21:58:21.999Z",
+  "end_utc": "2011-01-15T00:00:00.000Z",
+  "loss_of_signal_utc": "2010-05-21T15:43:00Z",
+  "loss_of_signal_earth_dist_km": 320142.7,
+  "c3_km2_s2": 18.249,
+  "total_tof_days": 239.084,
+  "initial_mass_kg": 20.0,
+  "dry_mass_kg": 20.0,
+  "final_mass_kg": 20.0,
+  "propellant_margin_kg": 0.0,
+  "total_dv_ms": 0.0,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "2010-12-09T10:29:59.999Z",
+      "r_min_km": 377780.1,
+      "alt_km": 371728.3,
+      "r_min_radii": 62.42,
+      "v_rel_kms": 3.536,
+      "historical_note": "Passive ballistic Dec 2010 Venus flyby (untracked after 2010-05-21 LOS at ~320,000 km)"
+    }
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.721,
+    "aphelion_au": 1.083,
+    "historical_benchmark": "0.72 x 1.07 AU, i ~ 2.0 deg"
+  },
+  "maneuvers": [],
+  "mission_history_note": "Co-launched 2010-05-20T21:58:22Z aboard H-IIA F17 alongside Akatsuki and IKAROS as a 20 kg passive ballistic technology demonstrator built by 20+ Japanese universities (UNISEC). Last radio signal received 2010-05-21T15:43Z at ~320,000 km from Earth; continued passively on its Venus transfer trajectory (0.72 x 1.07 AU) past Venus in December 2010.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('UNITEC-1', 'SHIN-EN', '2010-020F') and JAXA DARTS: no public SPK kernel exists (signal lost 18 h after launch). Validated against UNISEC/JAXA H-IIA F17 launch injection state, 2010-05-21T15:43Z LOS distance (~320,000 km), and 0.72 x 1.07 AU transfer orbit.",
+  "references": [
+    "UNISEC UNITEC-1 (SHIN'EN) Mission Archive & H-IIA F17 Secondary Payload Report (2010)",
+    "Gunter's Space Page / NSSDCA 2010-020F: UNITEC-1 (SHIN'EN) Specifications"
+  ]
+}

@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 84,
+  "mission_count": 88,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -1316,6 +1316,70 @@
       "tof_days": 475.61,
       "total_dv_ms": 477.9,
       "phase_count": 14,
+      "converged": true
+    },
+    {
+      "mission_id": "PIONEER_VENUS_2",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "先驱者金星 2 号 (Pioneer Venus 2)",
+      "name_en": "Pioneer Venus 2 (Multiprobe)",
+      "agency": "NASA / Ames",
+      "year": 1978,
+      "launch_utc": "1978-08-08T07:32:59.999Z",
+      "orbit_type_cn": "金星多点大气进入 (4 探头分时释放 + 母船无防热盾再入)",
+      "tof_days": 123.55,
+      "total_dv_ms": 46.8,
+      "phase_count": 8,
+      "converged": true
+    },
+    {
+      "mission_id": "VENERA_13",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "金星 13 号 (Venera 13)",
+      "name_en": "Venera 13",
+      "agency": "USSR / NPO Lavochkin",
+      "year": 1981,
+      "launch_utc": "1981-10-30T06:03:59.999Z",
+      "orbit_type_cn": "着陆器分离偏转 + 36,574 km 金星中继飞越 → 日心巡航",
+      "tof_days": 176.75,
+      "total_dv_ms": 260.7,
+      "phase_count": 10,
+      "converged": true
+    },
+    {
+      "mission_id": "VEGA_2",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "维加 2 号 (Vega 2)",
+      "name_en": "Vega 2",
+      "agency": "USSR / NPO Lavochkin / IKI",
+      "year": 1984,
+      "launch_utc": "1984-12-21T09:13:51.999Z",
+      "orbit_type_cn": "金星着陆与热气球释放 + 29,550 km 金星引力借力 → 1P/哈雷飞越",
+      "tof_days": 474.62,
+      "total_dv_ms": 733.0,
+      "phase_count": 14,
+      "converged": true
+    },
+    {
+      "mission_id": "SHIN_EN",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "深渊号 (SHIN'EN / UNITEC-1)",
+      "name_en": "SHIN'EN (UNITEC-1)",
+      "agency": "UNISEC / Kagoshima Univ.",
+      "year": 2010,
+      "launch_utc": "2010-05-20T21:58:21.999Z",
+      "orbit_type_cn": "无动力纯弹道赴金星日心转移 (0.72 × 1.08 AU)",
+      "tof_days": 239.08,
+      "total_dv_ms": 0.0,
+      "phase_count": 4,
       "converged": true
     }
   ]

@@ -1,0 +1,25 @@
+{
+  "mission_id": "SHIN_EN",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('UNITEC-1', 'SHIN-EN', '2010-020F') and JAXA DARTS: no public SPK kernel exists (signal lost 18 h after launch). Validated against UNISEC/JAXA H-IIA F17 launch injection state, 2010-05-21T15:43Z LOS distance (~320,000 km), and 0.72 x 1.07 AU transfer orbit.",
+  "benchmarks": [
+    {
+      "metric": "Earth Distance at Historical LOS (2010-05-21T15:43Z)",
+      "historical_value": "~320,000 km",
+      "hpop_value": "320142.7 km",
+      "delta": "+142.7 km"
+    },
+    {
+      "metric": "Passive Heliocentric Transfer Orbit",
+      "historical_value": "0.72 x 1.07 AU",
+      "hpop_value": "0.721 x 1.083 AU",
+      "delta": "Matched"
+    },
+    {
+      "metric": "December 2010 Ballistic Venus Flyby",
+      "historical_value": "Dec 2010 encounter",
+      "hpop_value": "2010-12-09 (377780 km)",
+      "delta": "PASS"
+    }
+  ]
+}

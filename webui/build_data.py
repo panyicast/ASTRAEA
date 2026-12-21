@@ -556,6 +556,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "Wikimedia Commons · CC BY-SA 3.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Vega_model_-_Udvar-Hazy_Center.JPG",
     },
+    "PIONEER_VENUS_2": {
+        "file": "PIONEER_VENUS_2.jpg",
+        "tag_cn": "NASA 档案",
+        "tag_en": "NASA Ames",
+        "caption_cn": "美国先驱者金星 2 号（Pioneer Venus Multiprobe）运载母船与 4 路大气探头总装照（1978）",
+        "caption_en": "NASA Pioneer Venus 2 Multiprobe Bus carrying the Large Probe and three Small Probes (1978)",
+        "credit": "NASA Ames Research Center / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Venus_Multiprobe_(ARC-1978-AC78-9245).jpg",
+    },
+    "SHIN_EN": {
+        "file": "SHIN_EN.jpg",
+        "tag_cn": "发射现场",
+        "tag_en": "JAXA H-IIA F17",
+        "caption_cn": "日本 H-IIA F17 运载火箭搭载晓号、伊卡洛斯号及高校深空微小卫星“深渊号”（UNITEC-1 / Shin'en）发射升空（2010）",
+        "caption_en": "JAXA H-IIA F17 launching Akatsuki, IKAROS, and university deep-space probe SHIN'EN (UNITEC-1) on 20 May 2010",
+        "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:H-IIA_F17_launching_AKATSUKI.jpg",
+    },
+    "VENERA_13": {
+        "file": "VENERA_13.jpg",
+        "tag_cn": "实拍全景",
+        "tag_en": "Venera 13 Surface",
+        "caption_cn": "苏联金星 13 号（Venera 13 / 4V-1M No. 760）着陆器于 1982 年 3 月 1 日拍摄的人类首张金星表面彩色全景图",
+        "caption_en": "First color panorama of the Venusian surface returned by Soviet Venera 13 lander on 1 March 1982",
+        "credit": "USSR Academy of Sciences / LPI / Wikimedia Commons · CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Surface_of_Venus_from_Venera_13.jpg",
+    },
+    "VEGA_2": {
+        "file": "VEGA_2.jpg",
+        "tag_cn": "博物馆实拍",
+        "tag_en": "NASM Archive",
+        "caption_cn": "苏联维加 2 号（Vega 2 / 5VK No. 902）金星着陆/气球组合体与 1P/哈雷彗星飞越母船结构展示",
+        "caption_en": "Soviet Vega 2 (5VK No. 902) Venus descent apparatus and 1P/Halley flyby probe bus assembly",
+        "credit": "Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Vega_Solar_System_Probe_Bus_and_Landing_Apparatus.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -664,13 +700,15 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("heliocentric_cruise_1", "日心巡航段 1 (TCM-1 前)", "Heliocentric Cruise 1 (Pre-TCM-1)", "#38bdf8"),
     ("heliocentric_cruise_2", "日心巡航段 2 (金星进近)", "Heliocentric Cruise 2 (Venus Transfer)", "#60a5fa"),
     ("venus_entry_approach", "金星大气直接再入进近段 (135 km 界面)", "Venus Direct Atmospheric Entry Approach", "#ef4444"),
+    ("probe_release_sequence", "多路大气探头依次释放段 (1 大 3 小)", "Multiprobe Release Sequence (1 Large + 3 Small)", "#fb923c"),
+    ("ballistic_venus_transfer", "无动力纯弹道赴金星日心转移", "Unpowered Ballistic Venus Transfer", "#38bdf8"),
     ("lander_release_approach", "着陆舱分离前金星进近段", "Pre-Separation Lander Approach", "#fb923c"),
     ("finite_burn_deflection", "分离后轨道器/母船偏转机动", "Post-Separation Deflection Burn", "#f97316"),
     ("venus_to_halley_cruise", "金星借力后赴哈雷彗星日心巡航", "Venus-to-Halley Heliocentric Cruise", "#38bdf8"),
     ("finite_burn_halley_tcm1", "哈雷巡航中途修正 (TCM-1)", "Halley Cruise Trim (TCM-1)", "#f59e0b"),
     ("finite_burn_halley_tcm2", "哈雷探路者终末修正 (E-24d TCM)", "Halley Pathfinder Final Trim (E-24d)", "#f97316"),
     ("halley_approach", "1P/哈雷彗星近距进近段", "1P/Halley Encounter Approach", "#c084fc"),
-    ("halley_flyby", "1P/哈雷彗星高速飞越 (79.2 km/s)", "1P/Halley High-Speed Flyby", "#fde047"),
+    ("halley_flyby", "1P/哈雷彗星近距高速飞越", "1P/Halley High-Speed Flyby", "#fde047"),
     ("post_halley_cruise", "哈雷飞越后日心拓展巡航", "Post-Halley Heliocentric Cruise", "#a78bfa"),
     ("venus_to_earth1", "金星→地球 1 号借力巡航", "Venus to Earth-1 Cruise", "#60a5fa"),
     ("tcm_pre_ega1", "地球 1 号借力瞄准修正 (TCM-4)", "Earth-1 GA Targeting (TCM-4)", "#f59e0b"),
@@ -5139,6 +5177,137 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "NASA NTRS 19870005923: VEGA Pathfinder Navigation for 1P/Halley Encounter", "url": "https://ntrs.nasa.gov/api/citations/19870005923/downloads/19870005923.pdf?attachment=true"},
         ],
     },
+    "PIONEER_VENUS_2": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "先驱者金星 2 号 (Pioneer Venus 2)",
+        "name_en": "Pioneer Venus 2 (Multiprobe)",
+        "country": "美国",
+        "agency": "NASA / Ames",
+        "agency_full": "美国国家航空航天局艾姆斯研究中心 (NASA Ames)",
+        "cospar_id": "1978-078A",
+        "year": 1978,
+        "launch_vehicle": "宇宙神-半人马座 SLV-3D",
+        "launch_site": "卡纳维拉尔角 LC-36A",
+        "primary_cn": "先驱者金星 2 号多探头运载母船 (1 大 3 小 4 路大气探头)",
+        "primary_en": "Pioneer Venus 2 Multiprobe Bus (1 Large + 3 Small Probes)",
+        "orbit_type_cn": "金星多点大气进入 (4 探头分时释放 + 母船无防热盾再入)",
+        "orbit_type_en": "Multi-Point Venus Atmospheric Entry (4 Probes + Bus Entry)",
+        "tour_label": "4 路探头多点齐射 + 母船减速 11.58 km/s 再入金星大气",
+        "description_cn": (
+            "美国 NASA 艾姆斯研究中心研制的金星多探头大气探测任务（Pioneer 13 / COSPAR 1978-078A）。1978 年 8 月 8 日发射，"
+            "11 月 16 日与 20 日先后释放 1 颗 315 kg 大型探头与 3 颗各 90 kg 小型探头，母船随后执行减速制动机动拉大进入时差，"
+            "于 1978 年 12 月 9 日五箭齐发进入金星昼夜半球不同纬度大气（母船 135 km 界面速度 11.58 km/s，倾角 -35.6°），"
+            "完整测绘了金星云层与大气热力学剖面。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 904.0, "dry_mass_kg": 290.0, "area_m2": 5.0, "cr": 1.25, "cd": 2.2,
+            "engine_name": "7×4.4 N Hydrazine Thruster Cluster (30.8 N, Isp 220 s)", "main_thrust_n": 30.8, "isp_s": 220.0,
+        },
+        "references": [
+            {"title": "NASA SP-461: Pioneer Venus (Fimmel, Colin & Burgess, 1983)", "url": "https://ntrs.nasa.gov/citations/19830016169"},
+            {"title": "NSSDCA Master Catalog: Pioneer Venus Multiprobe Bus (1978-078A)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078A"},
+        ],
+    },
+    "SHIN_EN": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "深渊号 (SHIN'EN / UNITEC-1)",
+        "name_en": "SHIN'EN (UNITEC-1)",
+        "country": "日本",
+        "agency": "UNISEC / Kagoshima Univ.",
+        "agency_full": "日本大学空间工程联合体 (UNISEC)",
+        "cospar_id": "2010-020F",
+        "year": 2010,
+        "launch_vehicle": "H-IIA F17 (同箭搭载)",
+        "launch_site": "种子岛宇宙中心 LA-Y1",
+        "primary_cn": "深渊号 20 kg 高校深空技术试验微卫星（无动力纯弹道）",
+        "primary_en": "SHIN'EN / UNITEC-1 20 kg University Deep-Space Probe",
+        "orbit_type_cn": "无动力纯弹道赴金星日心转移 (0.72 × 1.08 AU)",
+        "orbit_type_en": "Unpowered Ballistic Heliocentric Venus Transfer (0.72 × 1.08 AU)",
+        "tour_label": "人类首颗高校深空微小卫星 · 20 kg 无动力弹道赴金星",
+        "description_cn": (
+            "日本大学空间工程联合体（UNISEC）20 余所高校联合研制的人类首颗高校深空探测器（UNITEC-1 / COSPAR 2010-020F），"
+            "整星质量仅 20 kg、无推进系统。2010 年 5 月 20 日随晓号与伊卡洛斯号同箭由 H-IIA F17 发射进入赴金星日心转移轨道，"
+            "在距地约 320,000 km 处（5 月 21 日）完成最后一次有效信标通信后失联，沿 0.721 × 1.083 AU 纯弹道轨道于 2010 年 12 月飞越金星附近。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 20.0, "dry_mass_kg": 20.0, "area_m2": 0.60, "cr": 1.30, "cd": 2.2,
+            "engine_name": "None (Passive Ballistic, 0 N)", "main_thrust_n": 0.0, "isp_s": 1.0,
+        },
+        "references": [
+            {"title": "UNISEC / IAA: UNITEC-1 (SHIN'EN) Deep Space Competition Flight Results", "url": "https://www.unisec.jp/unitec-1/en/"},
+            {"title": "NSSDCA Master Catalog: UNITEC-1 / Shin'en (2010-020F)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2010-020F"},
+        ],
+    },
+    "VENERA_13": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 13 号 (Venera 13)",
+        "name_en": "Venera 13",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1981-106A",
+        "year": 1981,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 200/39",
+        "primary_cn": "金星 13 号 4V-1M 飞越中继母船（含首张彩色全景着陆器）",
+        "primary_en": "Venera 13 (4V-1M Flyby Relay Bus & Color Panorama Lander)",
+        "orbit_type_cn": "着陆器分离偏转 + 36,574 km 金星中继飞越 → 日心巡航",
+        "orbit_type_en": "Lander Separation + 36,574 km Venus Relay Flyby → Heliocentric",
+        "tour_label": "36,574 km 金星中继飞越 · 回传 127 分钟首张金星彩色全景",
+        "description_cn": (
+            "苏联第四代 4V-1M 金星飞越中继与着陆探测任务（No. 760 / COSPAR 1981-106A）。1981 年 10 月 30 日发射，"
+            "经两次 KTDU-425A 中途修正后，于 1982 年 2 月 27 日释放 1,600 kg 着陆舱并执行偏转机动，3 月 1 日以 36,574 km（历史 ~36,000 km）"
+            "飞越金星充当高速数据中继；着陆器在菲比高原东侧（7.5°S, 303°E）顶住 457 °C / 89 bar 极端环境工作 127 分钟，"
+            "拍下人类首张金星表面彩色全景图并首次钻取分析金星岩石样本。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4397.8, "dry_mass_kg": 1643.72, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "NSSDCA Master Catalog: Venera 13 Flyby Bus (1981-106A) & Descent Craft", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1981-106A"},
+            {"title": "Surkov et al., 1984: New Data on the Composition of Venusian Rocks (Venera 13/14)", "url": "https://doi.org/10.1029/JB089iS02p0B393"},
+        ],
+    },
+    "VEGA_2": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "维加 2 号 (Vega 2)",
+        "name_en": "Vega 2",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin / IKI",
+        "agency_full": "苏联拉沃契金设计局 / IKI (多国合作)",
+        "cospar_id": "1984-128A",
+        "year": 1984,
+        "launch_vehicle": "质子-K / Blok D",
+        "launch_site": "拜科努尔发射场 Site 200/39",
+        "primary_cn": "维加 2 号 5VK 彗星飞越母船（含金星着陆/气球释放）",
+        "primary_en": "Vega 2 (5VK Venus Carrier & 1P/Halley Flyby Probe)",
+        "orbit_type_cn": "金星着陆与热气球释放 + 29,550 km 金星引力借力 → 1P/哈雷飞越",
+        "orbit_type_en": "Venus Lander/Balloon Release + Venus GA (29,550 km) → 1P/Halley Flyby (8,801 km)",
+        "tour_label": "金星气球+着陆 + 引力借力 76.8 km/s 飞越哈雷彗星",
+        "description_cn": (
+            "苏联“金星-哈雷”双目标姊妹旗舰任务（5VK No. 902 / COSPAR 1984-128A）。1984 年 12 月 21 日发射，"
+            "1985 年 6 月 13 日释放 1,500 kg 金星着陆/热气球组合体后偏转飞越金星（最近距 29,550 km，历史 30,500 km），"
+            "借力奔赴 1P/哈雷彗星；于 1986 年 3 月 9 日以 76.785 km/s（历史 76.8 km/s）在 8,801 km（历史 8,030 km）近距掠过彗核，"
+            "获取高清晰度彗核光学图像与尘埃质谱，并为欧洲乔托号提供关键“探路者”光学导航基准。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4840.0, "dry_mass_kg": 2415.0, "area_m2": 18.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "JPL TDA Progress Report 42-93: VEGA Venus Flyby & Pathfinder Navigation", "url": "https://tmo.jpl.nasa.gov/progress_report/42-93/93Y.PDF"},
+            {"title": "NASA NTRS 19870005923: VEGA Pathfinder Navigation for 1P/Halley Encounter", "url": "https://ntrs.nasa.gov/api/citations/19870005923/downloads/19870005923.pdf?attachment=true"},
+        ],
+    },
 }
 
 
@@ -5147,12 +5316,13 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1+2+3 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1+2+3+4 mission packages (domain='inner')."""
     out_catalog: list[dict[str, Any]] = []
     inner_ids = (
         "MARINER_10", "MESSENGER", "BEPICOLOMBO",
-        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9", "PIONEER_VENUS_1",
-        "VENERA_15", "VEGA_1", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS",
+        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9",
+        "PIONEER_VENUS_1", "PIONEER_VENUS_2", "VENERA_13", "VENERA_15",
+        "VEGA_1", "VEGA_2", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS", "SHIN_EN",
     )
     print("10) Building Inner-Planet (Mercury & Venus) mission packages ...")
     for mid in inner_ids:

@@ -1,0 +1,25 @@
+{
+  "mission_id": "PIONEER_VENUS_2",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Pioneer Venus 2', '1978-078A') and NAIF/PDS: no public Multiprobe Bus SPK kernel exists. Validated quantitatively against NASA SP-461 Pioneer Venus Mission Report (launch 1978-08-08, probe releases Nov 16 & Nov 20, entry 1978-12-09 at ~11.54 km/s).",
+  "benchmarks": [
+    {
+      "metric": "Venus Atmospheric Entry Interface Altitude",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Venus Entry Velocity (v_EI)",
+      "historical_value": "11.54 km/s",
+      "hpop_value": "11.583 km/s",
+      "delta": "+0.043 km/s"
+    },
+    {
+      "metric": "Bus Propellant Margin (Dry Mass 290 kg)",
+      "historical_value": "> 0 kg",
+      "hpop_value": "+11.38 kg",
+      "delta": "PASS"
+    }
+  ]
+}

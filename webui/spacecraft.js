@@ -2619,6 +2619,123 @@ function buildVega1Model() {
   return { model: root, plume, parts: {} };
 }
 
+// 6.15 NASA Pioneer Venus 2 Multiprobe (2.5 m spin-stabilized cylinder + 1 Large Probe + 3 Small Probes)
+function buildPioneerVenus2Model() {
+  const root = new THREE.Group();
+  // Main spin-stabilized cylindrical bus wrapped in dark solar cells
+  const bus = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.95, 0.95, 0.65, 32),
+    new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.55, roughness: 0.35 })
+  );
+  root.add(bus);
+  // Gold MLI lower equipment deck
+  const deck = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.92, 0.85, 0.22, 32),
+    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.28 })
+  );
+  deck.position.y = -0.42;
+  root.add(deck);
+  // Central Large Probe (1.5 m conical carbon-phenolic aeroshell)
+  const largeProbe = new THREE.Mesh(
+    new THREE.ConeGeometry(0.58, 0.55, 24),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.45 })
+  );
+  largeProbe.position.set(0, 0.62, 0);
+  root.add(largeProbe);
+  // Three Small Probes mounted around the top deck at 120° intervals
+  const smallMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.65, roughness: 0.35 });
+  for (let i = 0; i < 3; i++) {
+    const a = (i * 2 * Math.PI) / 3 + Math.PI / 6;
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.30, 18), smallMat);
+    sp.position.set(0.66 * Math.cos(a), 0.46, 0.66 * Math.sin(a));
+    root.add(sp);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.14, 0.24, 0xfbbf24);
+  eng.position.y = -0.62;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.16 UNISEC SHIN'EN / UNITEC-1 (20 kg compact university deep-space cube, passive ballistic)
+function buildShinEnModel() {
+  const root = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.75, 0.68, 0.68),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.32 })
+  );
+  root.add(body);
+  // Solar cell patches on faces + gold thermal frame
+  const panelMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.5, roughness: 0.28 });
+  for (const s of [-1, 1]) {
+    const px = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.54, 0.54), panelMat);
+    px.position.x = s * 0.39;
+    root.add(px);
+  }
+  const goldCap = new THREE.Mesh(
+    new THREE.BoxGeometry(0.62, 0.06, 0.62),
+    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.85, roughness: 0.25 })
+  );
+  goldCap.position.y = 0.36;
+  root.add(goldCap);
+  // Patch & whip telemetry antennas
+  const whip = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.015, 0.015, 0.85, 8),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.2 })
+  );
+  whip.position.set(0.18, 0.72, 0.18);
+  root.add(whip);
+  return { model: root, plume: null, parts: {} };
+}
+
+// 6.17 Soviet Venera 13 (4V-1M flyby relay bus + spherical 2.4 m descent aeroshell + twin solar wings)
+function buildVenera13Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.54, 0.58, 1.55, 28),
+    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.32 })
+  );
+  root.add(bus);
+  // Gold MLI lower instrument torus
+  const torus = new THREE.Mesh(
+    new THREE.TorusGeometry(0.74, 0.20, 16, 32),
+    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.26 })
+  );
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.56;
+  root.add(torus);
+  // Top 2.4 m white thermal-shield spherical descent module (color panorama lander inside)
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.72, 24, 18),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.45 })
+  );
+  sphere.position.y = 1.25;
+  root.add(sphere);
+  // Parabolic side HGA dish
+  const dish = new THREE.Mesh(
+    new THREE.SphereGeometry(0.55, 20, 12, 0, Math.PI * 2, 0, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.38, side: THREE.DoubleSide })
+  );
+  dish.position.set(0, 0.15, 0.78);
+  dish.rotation.x = Math.PI / 2;
+  root.add(dish);
+  // Twin solar wings
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.55, roughness: 0.32 });
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.72, 0.06), wingMat);
+    wing.position.set(s * 1.65, -0.05, 0);
+    root.add(wing);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.24, 0.40, 0x38bdf8);
+  eng.position.y = -0.96;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.18 Soviet Vega 2 (5VK sister flagship, reusing Vega 5VK architecture with distinct thermal accent)
+function buildVega2Model() {
+  return buildVega1Model();
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -2707,6 +2824,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "VEGA_1") {
     return buildVega1Model();
+  }
+  if (id === "PIONEER_VENUS_2") {
+    return buildPioneerVenus2Model();
+  }
+  if (id === "SHIN_EN") {
+    return buildShinEnModel();
+  }
+  if (id === "VENERA_13") {
+    return buildVenera13Model();
+  }
+  if (id === "VEGA_2") {
+    return buildVega2Model();
   }
   if (id === "TIANWEN_1") {
     return buildTianwen1OrbiterModel();

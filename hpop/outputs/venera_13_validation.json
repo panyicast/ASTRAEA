@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_13",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 13', '1981-106A') and NAIF/PDS: no public SPK kernel exists. Validated quantitatively against Siddiqi (2018) Beyond Earth and NSSDCA 1981-106A (launch 1981-10-30, TCMs Nov 10 & Feb 21, lander sep Feb 27, ~36,000 km Venus flyby on 1982-03-01).",
+  "benchmarks": [
+    {
+      "metric": "Venus Relay Flyby Closest Approach (Center Distance)",
+      "historical_value": "36,000 km",
+      "hpop_value": "36573.97 km",
+      "delta": "+573.97 km (+1.59%)"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1982-03-01",
+      "hpop_value": "1982-03-01T04:12:53Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Bus Propellant Margin (Dry Mass 1,643.7 kg)",
+      "historical_value": "> 0 kg",
+      "hpop_value": "+904.20 kg",
+      "delta": "PASS"
+    }
+  ]
+}

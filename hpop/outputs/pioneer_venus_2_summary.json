@@ -1,0 +1,72 @@
+{
+  "mission_id": "PIONEER_VENUS_2",
+  "name_cn": "先驱者金星 2 号 (Pioneer Venus 2 · 4 路多探头大气进入)",
+  "name_en": "Pioneer Venus 2 (Multiprobe Bus & 4 Atmospheric Probes)",
+  "cospar_id": "1978-078A",
+  "agency": "NASA Ames",
+  "launch_utc": "1978-08-08T07:32:59.999Z",
+  "end_utc": "1978-12-09T20:52:01.192Z",
+  "c3_km2_s2": 8.545,
+  "total_tof_days": 123.555,
+  "initial_mass_kg": 904.0,
+  "large_probe_mass_kg": 315.0,
+  "small_probes_total_mass_kg": 270.0,
+  "dry_mass_kg": 290.0,
+  "final_mass_kg": 301.38,
+  "propellant_margin_kg": 11.38,
+  "total_dv_ms": 46.78,
+  "converged": true,
+  "entry_interface": {
+    "entry_utc": "1978-12-09T20:52:01.192Z",
+    "entry_alt_km": 135.0,
+    "entry_velocity_kms": 11.583,
+    "entry_fpa_deg": -35.64,
+    "historical_entry_utc": "1978-12-09T20:21:52Z",
+    "historical_large_probe_entry_utc": "1978-12-09T18:45:32Z",
+    "historical_entry_velocity_kms": 11.54
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (Multiprobe Entry Corridor Targeting)",
+      "jd_tdb": 2443737.000684987,
+      "epoch_utc": "1978-08-16T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "7x 4.4 N Hydrazine RCS Cluster (30.8 N)",
+      "thrust_n": 30.8,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1978-08-16T12:00:00.000Z",
+      "cutoff_utc": "1978-08-16T12:19:30.109Z",
+      "burn_duration_s": 1170.11,
+      "dv_mag_ms": 40.239,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 904.0,
+      "mass_after_kg": 887.295,
+      "propellant_used_kg": 16.7045
+    },
+    {
+      "name": "Bus Retardation & Entry Trim Burn",
+      "jd_tdb": 2443834.000684987,
+      "epoch_utc": "1978-11-21T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "7x 4.4 N Hydrazine RCS Cluster (30.8 N)",
+      "thrust_n": 30.8,
+      "isp_s": 220.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1978-11-21T12:00:00.000Z",
+      "cutoff_utc": "1978-11-21T12:01:04.103Z",
+      "burn_duration_s": 64.1,
+      "dv_mag_ms": 6.541,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 302.295,
+      "mass_after_kg": 301.38,
+      "propellant_used_kg": 0.9151
+    }
+  ],
+  "mission_history_note": "Launched 1978-08-08T07:33Z aboard Atlas-Centaur SLV-3D. Carried four atmospheric entry probes (Large Sounder 315 kg released Nov 16; three 90 kg Small Probes North/Day/Night released Nov 20) before executing a bus retardation burn to enter Venus's upper atmosphere ~1.5 h later on 1978-12-09T20:21:52Z (~11.54 km/s), sampling the ionosphere down to ~110 km before burn-up.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Pioneer Venus 2', '1978-078A') and NAIF/PDS: no public Multiprobe Bus SPK kernel exists. Validated quantitatively against NASA SP-461 Pioneer Venus Mission Report (launch 1978-08-08, probe releases Nov 16 & Nov 20, entry 1978-12-09 at ~11.54 km/s).",
+  "references": [
+    "Fimmel, R. O. et al. (1983), Pioneer Venus, NASA SP-461",
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, NASA SP-2018-4041"
+  ]
+}
