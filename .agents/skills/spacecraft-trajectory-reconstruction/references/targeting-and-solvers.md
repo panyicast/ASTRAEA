@@ -1,6 +1,6 @@
 # Targeting & Differential Corrector Recipes
 
-Copy-adaptable solver architectures proven across ASTRAEA's 34 reconstructed lunar missions (`targeting.py`, `propagator.py`, `capstone_mission.py`, `artemis_missions.py`, `ce5_full_mission.py`, `us_lunar_missions.py`, `intl_lunar_missions.py`).
+Copy-adaptable solver architectures proven across ASTRAEA's 88 reconstructed multi-domain missions (`targeting.py`, `propagator.py`, `interplanetary.py`, `venus_wave*_missions.py`, `mercury_classic_missions.py`, `bepicolombo_mission.py`, `small_body_*.py`, and outer-planet/lunar modules).
 
 ## Universal Two-Stage Warm-Start Pattern
 
@@ -158,3 +158,52 @@ Source: `propagator.py:SpacecraftBranch`, `apollo_missions.py`, `us_lunar_missio
 - Every `SpacecraftBranch` records `parent_branch_id`, `split_utc`, `split_jd`, optional `rejoin_jd`, `sc_config`, `termination_reason`, `segments`, and `maneuvers`.
 - **Mass conservation check**: At every split epoch, verify `m_parent_after + m_child_initial <= m_parent_before` (exact equality when no jettison occurs; explicit stage-jettison record otherwise).
 - For rendezvous/docking (Apollo LM/CSM, CE-5/CE-6 ascender/orbiter), document the mass jump in the maneuver/phase name (e.g., `docking`, `rendezvous`, `sample_transfer`) so trajectory auditors distinguish legitimate mass transfers from bugs.
+
+---
+
+## Recipe 9: Interplanetary Multi-GA Transfers & SOI Patching
+
+Source: `interplanetary.py`, `mercury_classic_missions.py`, `bepicolombo_mission.py`, `cassini_mission.py`, `galileo_mission.py`, `juice_mission.py`, `europa_clipper_mission.py`.
+
+1. **Heliocentric ICRF cruise**: Integrate multi-month/multi-year legs in Sun-centered ICRF (`DE440s` planetary perturbations + solar SRP + 1PN Sun correction) using Lambert/patched-conic warm starts to seed launch $v_\infty$ and inter-encounter DSMs.
+2. **B-plane / flyby targeting**: Target signed closest-approach distance and inclination (`r_min`, `inc_eq` or B-plane `(B·T, B·R)`) via finite-burn TCMs placed ~10–30 days before encounter.
+3. **Planetocentric SOI switch**: When crossing inside `r < 1..3 * R_SOI` of a target planet (e.g., Venus `616,000 km`, Mars `577,000 km`, Mercury `112,000 km`), switch center body to the target planet for high-precision periapsis capture (VOI/MOI), aerobraking, or orbiter science revolutions, then transform back cleanly for unified CSV/OEM export.
+
+---
+
+## Recipe 10: Direct Planetary Atmospheric Entry & Multiprobe Release
+
+Source: `venus_wave3_missions.py` (Venera 7), `venus_wave4_missions.py` (Pioneer Venus 2).
+
+- **Avoid atmospheric drag in backward propagation**: Never backpropagate from `< 300 km` altitude inside a dense planetary atmosphere (e.g., Venus VIRA / Mars drag)—exponential density growth makes backward `DOP853` unstable.
+- **Steep-hyperbola entry interface aim (`_backprop_entry_interface_aim`)**:
+  1. Construct an analytical steep impact hyperbola (`r_p_virt ≈ 4,500 km` for Venus) intersecting the entry interface (`alt = 135 km` for Venus) with target inertial `v_ei` and flight-path angle (`FPA ≈ -35°..-38°`).
+  2. Backpropagate **drag-free** from the `135 km` entry interface to the pre-entry SOI boundary to obtain the exact arrival asymptote.
+  3. Shoot Earth-departure + cruise TCM(s) to hit that SOI state, then integrate forward through the entry interface.
+- **Multiprobe sequential release (Pioneer Venus 2)**: Drop probe masses cleanly at documented release epochs (`Large Probe`, `3× Small Probes`), then fire a centered finite bus retardation burn to establish the historical entry time lag before the bus itself enters at `135 km`.
+
+---
+
+## Recipe 11: Lander/Balloon Separation + 4-Pass Damped Bus Deflection
+
+Source: `venus_wave3_missions.py` (Venera 9, Vega 1), `venus_wave4_missions.py` (Venera 13, Vega 2).
+
+1. **Pre-separation safe-altitude entry targeting**: Target the combined bus + descent module to a safe pre-deflection altitude (`R_body + 400.0 km`, safely above VIRA drag) at separation + 2 days so the cruise solver stays smooth and drag-free.
+2. **Instantaneous mass drop at separation epoch**: Deduct descent module mass (`1,500–1,600 kg`) cleanly at `jd_sep` (`E - 2 d`) before starting the bus deflection burn.
+3. **4-pass damped `v_inf_ref` deflection iteration**: Because the finite deflection burn (`KTDU-425A`, `18.89 kN`) shifts the post-burn incoming asymptote `v_inf` relative to the planet, iterate 4 passes:
+   ```python
+   v_inf_ref = 0.5 * v_inf_ref + 0.5 * (seg_defl.v_kms[-1] - v_planet_sep)
+   ```
+   re-solving the deflection burn direction/duration until the resulting flyby/GA periapsis (e.g., `36,000 km` relay flyby for Venera 13, `30,500 km` Venus GA for Vega 2, or `1,500 km` VOI periapsis for Venera 9) locks within tolerance.
+
+---
+
+## Recipe 12: High-Speed Comet / Small-Body Flybys & Photonic / Passive Probes
+
+Source: `venus_wave2_missions.py` (IKAROS), `venus_wave3_missions.py` (Vega 1), `venus_wave4_missions.py` (Vega 2, SHIN'EN), `small_body_missions.py`.
+
+- **High-speed comet encounters (`60–80 km/s`, e.g., 1P/Halley)**:
+  - Load local JPL Horizons target ephemeris tables (`hpop/data/flight_ephem/giotto/horizons_1p_halley_1h.txt`) interpolated via cubic spline.
+  - Enforce **`dense_step_s = 15.0` s** across `jd_ca ± 0.15 d` so the closest approach (`8,030–8,889 km`) and relative speed (`76.8–79.2 km/s`) are captured without coarse-step overshoot.
+- **Photonic solar-sail cruise (IKAROS)**: Model continuous propellantless radiation-pressure thrust (`a_sail = f(r_sun, sail_area, reflectivity, cone_angle)`) with constant mass (`mdot = 0`), accumulating verified photonic $\Delta v$ (`~103.9 m/s`) while tracking deployed-sail phase transitions (`stowed_cruise` -> `sail_deployment` -> `solar_sail_cruise`).
+- **Passive 0-burn ballistic probes (SHIN'EN / UNITEC-1)**: Propagate with zero maneuvers (`dv = 0`, `m_final == m_initial = dry_mass`) under full N-body + SRP perturbations; audit with `--dry-mass (dry_mass - 0.1)` (or rely on `audit_trajectory.py`'s `-0.5 kg` tolerance).

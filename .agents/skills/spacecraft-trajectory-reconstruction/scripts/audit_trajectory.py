@@ -6,7 +6,9 @@ Checks:
   2. Zero NaN/Inf values in numeric columns.
   3. Strictly monotonic increasing jd_tdb (catches finite-burn splice overlaps).
   4. Mass sanity (mass_kg > 0, optional --dry-mass lower bound, unexpected mass increases).
-  5. Sub-surface penetration (Earth R=6378.137 km, Moon R=1737.4 km, 5 km tolerance).
+  5. Sub-surface penetration (Earth R=6378.137 km, Moon R=1737.4 km, plus optional
+     interplanetary columns Venus R=6051.8 km, Mars R=3389.5 km, Mercury R=2439.7 km;
+     5 km tolerance, 25 km terminal impact/entry grace).
   6. Sampling / LLO aliasing (dt > 0.35 * T_local for close non-surface arcs).
   7. Position continuity (|dr| > max(50.0, 2.5 * v_max * dt_s)).
 
@@ -30,7 +32,16 @@ GM_EARTH = 398600.4418
 GM_MOON = 4902.800066
 R_EARTH = 6378.137
 R_MOON = 1737.4
+R_VENUS = 6051.8
+R_MARS = 3389.5
+R_MERCURY = 2439.7
 SECONDS_PER_DAY = 86400.0
+
+OPTIONAL_PLANET_COLS: list[tuple[str, str, float]] = [
+    ("r_venus_km", "Venus", R_VENUS),
+    ("r_mars_km", "Mars", R_MARS),
+    ("r_mercury_km", "Mercury", R_MERCURY),
+]
 
 REQUIRED_COLS = [
     "epoch_utc",
@@ -51,7 +62,7 @@ NUMERIC_COLS = [c for c in REQUIRED_COLS if c not in ("epoch_utc", "phase")]
 
 SURFACE_KEYWORDS = ("surface", "sampling", "stay", "landed", "descent", "ascent", "touchdown")
 MASS_GAIN_KEYWORDS = ("dock", "rendezvous", "rejoin", "mate", "capture_sample", "sample_transfer")
-IMPACT_KEYWORDS = ("impact", "reentry", "landing", "touchdown", "crash", "splashdown", "ei")
+IMPACT_KEYWORDS = ("impact", "reentry", "entry", "landing", "touchdown", "crash", "splashdown", "ei")
 
 
 def _has_keyword(phase: str, keywords: tuple[str, ...]) -> bool:
@@ -87,10 +98,13 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
             "warnings": [],
         }
 
+    present_planet_cols = [item for item in OPTIONAL_PLANET_COLS if item[0] in fieldnames]
+    active_numeric_cols = NUMERIC_COLS + [col for col, _, _ in present_planet_cols]
+
     phases = [r["phase"] for r in raw_rows]
     cols: dict[str, np.ndarray] = {}
     nan_issues: list[str] = []
-    for c in NUMERIC_COLS:
+    for c in active_numeric_cols:
         vals = np.empty(n, dtype=float)
         bad_idx: list[int] = []
         for i, r in enumerate(raw_rows):
@@ -172,6 +186,20 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
             examples = [f"row {i} (r={r_moon[i]:.2f} km, {phases[i]})" for i in bad_m[:5]]
             errors.append(f"Moon sub-surface penetration at {len(bad_m)} row(s): " + ", ".join(examples))
 
+    min_r_planets: dict[str, float] = {}
+    for col_name, body_name, r_body in present_planet_cols:
+        r_body_arr = cols[col_name]
+        min_r_planets[body_name.lower()] = round(float(np.min(r_body_arr)), 2)
+        body_pen = np.where(r_body_arr < r_body - 5.0)[0]
+        if len(body_pen) > 0:
+            bad_b = [
+                int(i) for i in body_pen
+                if not (i == n - 1 and _has_keyword(phases[i], IMPACT_KEYWORDS) and r_body_arr[i] >= r_body - 25.0)
+            ]
+            if bad_b:
+                examples = [f"row {i} (r={r_body_arr[i]:.2f} km, {phases[i]})" for i in bad_b[:5]]
+                errors.append(f"{body_name} sub-surface penetration at {len(bad_b)} row(s): " + ", ".join(examples))
+
     # 6. Sampling / LLO aliasing & 7. Position continuity
     alias_count = 0
     alias_examples: list[str] = []
@@ -237,6 +265,7 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
         "mass_range_kg": [round(float(np.min(mass)), 2), round(float(np.max(mass)), 2)],
         "min_r_earth_km": round(float(np.min(r_earth)), 2),
         "min_r_moon_km": round(float(np.min(r_moon)), 2),
+        **({"min_r_planets_km": min_r_planets} if min_r_planets else {}),
         "errors": errors,
         "warnings": warnings,
     }

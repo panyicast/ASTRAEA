@@ -10,7 +10,7 @@
 
 本项目致力于构建一套**统一高精度轨道动力学重构平台与 3D 交互展示系统**，核心目标包括：
 
-1. **全生命周期高精度动力学重构人类所有地外航天任务**：从月球探测任务起步（已覆盖中国 10 次探月任务与美国 9 次阿波罗载人登月任务），逐步扩展至国际探月任务（美/日/俄/印/欧/韩）及行星际深空探测任务。**废止“仅仿真转移段”的限制**——凡有权威文献、官方飞行报告或实测轨道数据支撑的在轨阶段（包括发射与转移、捕获/飞越、长期工作轨道驻留、多星/组合体分离、月面着陆/起飞交会与月地返回、拓展任务变轨、受控撞月或任务终结），均持续仿真至有据可查的最终任务阶段。
+1. **全生命周期高精度动力学重构人类所有地外航天任务**：已覆盖地月系（中/美/日/欧/印/韩）、火星、金星、水星、外行星与星际、小天体六大天体域（最新计数以 `MISSIONS_TODO.md` 为唯一真值）。**废止“仅仿真转移段”的限制**——凡有权威文献、官方飞行报告或实测轨道数据支撑的在轨阶段（包括发射与转移、捕获/飞越、引力借力、长期工作轨道驻留、多星/着陆器/探头分离、着陆/采样返回、拓展任务、大气制动/再入或受控撞击），均持续仿真至有据可查的最终任务阶段。
 2. **全真实工程参数**：航天器发射质量、干重、各级分离质量、发动机推力与比冲 ($I_{sp}$)、光压/气动参数与历史历元均严格取材于权威文献与官方飞行报告，拒绝编造占位参数。
 3. **高还原度全阶段轨道机动策略**：以 7D 变质量有限推力积分还原真实点火序列（TLI、MCC、LOI、HOI、DRO 入轨与分离后拓展变轨、TEI、PC+2、自由返回、日地 L2/小行星飞越、再入界面、受控撞月等），忠实复现历史飞行事件与特殊轨控策略。
 4. **精美 3D WebUI 与详实工程数据展示**：提供交互式 3D 轨道可视化与航天任务控制室风格的工程数据面板，将高精度仿真轨迹、实时遥测、机动明细、历史偏差对比与权威文献溯源融为一体。
@@ -24,39 +24,36 @@
 ├── AGENTS.md                         # 本指南
 ├── MISSIONS_TODO.md                  # 人类已发射地外航天任务重构总表与平台待办清单（实时维护）
 ├── .agents/skills/spacecraft-trajectory-reconstruction/  # 航天器高精度轨道动力学重构 Skill（求解器配方、避坑手册与质检脚本）
-│   ├── SKILL.md                      # 端到端重构流程、任务架构→求解器决策表与高频避坑速查
-│   ├── references/                   # 力学数值、8类打靶配方、15条踩坑诊断与导出校验规范
-│   └── scripts/audit_trajectory.py   # 轨迹 CSV 质检脚本（单调性/NaN/质量/穿地/LLO混叠/跳变）
+│   ├── SKILL.md                      # 端到端重构流程、12类任务架构→求解器决策表与高频避坑速查
+│   ├── references/                   # 力学数值、12类打靶配方、22条踩坑诊断与导出校验规范
+│   └── scripts/audit_trajectory.py   # 轨迹 CSV 质检脚本（单调性/NaN/质量/地月及金火水穿地/LLO混叠/跳变）
 ├── hpop/                             # 核心 Python 高精度轨道动力学包 (lunar-hpop, Python >= 3.12, uv 管理)
 │   ├── pyproject.toml                # 依赖与构建配置 (numpy, scipy, jplephem, matplotlib, pypdf)
 │   ├── src/lunar_hpop/
 │   │   ├── constants.py              # 天文与物理常数 (km, s, kg)
-│   │   ├── time_frames.py            # UTC/JD TDB 转换、地月旋转系 (Synodic)、VNB 坐标系、天体自转矩阵
+│   │   ├── time_frames.py            # UTC/JD TDB 转换、地月/日地旋转系 (Synodic)、VNB 坐标系、天体自转矩阵
 │   │   ├── elements.py               # 轨道根数与笛卡尔状态互转 (coe_to_rv / rv_to_coe)
 │   │   ├── ephemeris.py              # JPL DE440s 星历读取与 C2 三次样条滑窗缓存
 │   │   ├── gravity.py                # Pines 无极点奇异归一化球谐引力场计算器
-│   │   ├── forces.py                 # 统一 HPOP 力学模型 (球谐/三体/双锥形光压/分段指数大气/1PN 相对论)
+│   │   ├── forces.py                 # 统一 HPOP 力学模型 (球谐/多体/双锥形光压/平滑大气/1PN 相对论)
 │   │   ├── propagator.py             # DOP853 积分器、7D 变质量有限推力引擎、CSV & CCSDS OEM v2.0 导出
 │   │   ├── targeting.py              # 微分修正打靶器 (直飞入轨/自由返回/L2 Halo/DRO/有限推力转移)
-│   │   ├── missions.py               # 中国 10 次探月任务定义与全流程重构
-│   │   ├── apollo_missions.py        # 阿波罗 9 次载人登月任务全过程重构 (NASA SP-2000-4029)
+│   │   ├── interplanetary.py         # 行星际日心/行星中心 HPOP、SOI 切换、多体借力与内行星/外行星通用工具
+│   │   ├── missions.py / apollo_missions.py / us_lunar_missions.py / intl_lunar_missions.py ... # 月球任务族
+│   │   ├── mars_missions.py / magellan_mission.py / venus_*_missions.py / mercury_*.py / bepicolombo_mission.py # 内行星任务族
+│   │   ├── pioneer_missions.py / voyager_missions.py / galileo_mission.py / cassini_mission.py / juno_mission.py / juice_mission.py / europa_clipper_mission.py / new_horizons_mission.py # 外行星任务族
+│   │   ├── small_body_missions.py / small_body_wave4.py # 小天体任务族（含 7D SEP 电推）
 │   │   └── plotting.py               # 静态验证与对比绘图
-│   ├── scripts/
-│   │   ├── setup_data.py             # 拉取/构建 DE440s 星历与地球/月球球谐重力场模型
-│   │   ├── verify_hpop.py            # 物理与数值精度校验套件 (每次改动核心动力学必跑)
-│   │   ├── run_all_missions.py       # 批量运行中国探月任务并导出轨迹、图件与摘要报告
-│   │   ├── run_apollo_missions.py    # 批量运行阿波罗任务并导出轨迹、图件与摘要报告
-│   │   ├── extract_paper_params.py   # 从论文中提取工程与轨道参数
-│   │   └── download_intl_papers.py   # 按清单下载国际探月开放获取论文
-│   ├── data/                         # 星历、重力场与实测参考轨道数据 (大文件不入 Git)
-│   │   ├── ephemeris/de440s.bsp
-│   │   ├── gravity/{earth_gravity.json, moon_gravity.json}
-│   │   └── flight_ephem/             # 各任务公开真实飞行轨道/星历缓存 (SPICE .bsp / Horizons / OEM 等)
-│   └── outputs/                      # 仿真产物 (CSV, CCSDS OEM, PNG, JSON/MD 摘要)
+│   ├── scripts/                      # setup_data.py, verify_hpop.py, fetch_inner_horizons.py 及各任务/批次 run_*.py 与 validate_*.py
+│   ├── data/                         # 星历 (de440s.bsp)、重力场与实测参考轨道缓存 flight_ephem/ (大文件不入 Git)
+│   └── outputs/                      # 仿真产物 (trajectories/*.csv, oem/*.oem, figures/*.png, reports/*_summary.md, *_summary.json, *_validation.json)
 ├── papers/                           # 权威文献索引与本地论文库 (仅索引与脚本入 Git，PDF 原文不入库)
-│   ├── README.md                     # 中国探月任务论文索引
-│   └── 国际月球探测任务论文索引.md     # 国际探月任务论文索引 (美/日/俄/印/欧/韩)
-└── webui/                            # [规划/建设中] 3D 轨道可视化与工程数据展示 WebUI
+└── webui/                            # 3D 轨道可视化与工程数据展示 WebUI (Three.js + 中英双语 + 实时遥测)
+    ├── build_data.py                 # 增量数据包构建器（支持 --only-inner / --only-small-body 等过滤参数）
+    ├── spacecraft.js                 # 程序化 3D 航天器模型库与分支装配工厂
+    ├── i18n_data_en.js               # 英文任务简介与双语本地化字典
+    ├── assets/spacecraft/            # 官方/公有领域航天器与任务实拍档案图 (<MISSION_ID>.jpg)
+    └── data/                         # 前端消费的 catalog.json 与 missions/<MISSION_ID>.json
 ```
 
 ---
@@ -114,8 +111,17 @@
 2. **HPOP 全生命周期轨迹与机动重构**：在 `hpop/src/lunar_hpop/`（或未来按天体域拆分的任务模块）实现有文献/官方报告/实测数据支撑的**全生命周期真实时间线**（发射、转移、捕获/飞越、长期工作轨道驻留、多星分离/交会对接、拓展任务、返回/再入、受控撞月或任务终结），在每个任务分段与元数据中注明数据截止依据，并确保与历史关键节点偏差可控且 `converged == True`。
 3. **标准化产物导出**：输出完整轨迹 `.csv`、标准 `CCSDS OEM v2.0` (`.oem`)、验证图件 `.png` 以及包含“真实飞行数据/历史值 vs HPOP 复现值”定量对照与数据源溯源的 `summary.json` / `summary.md`（若无公开轨迹数据，则写入已检索数据源清单并降级为官方报告/论文关键节点与轨道根数对比）。
 4. **物理、实测对比与回归校验**：运行 `verify_hpop.py` 及对应任务脚本，并对每条导出的轨迹 CSV 运行 `.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py`，同时核查 HPOP 结果与所下载真实飞行轨道数据（完整或部分）的同基准定量对比指标，确认无回归、无数值发散、时间戳严格单调、质量与推进剂消耗物理自洽（剩余质量严格大于干重）。
-5. **接入 3D WebUI 目录**：生成面向前端的轻量化轨迹与工程数据 JSON，在 WebUI 中验证 3D 轨道渲染、时间轴播放、机动弧段高亮与工程参数面板展示无误。
-6. **同步更新 `MISSIONS_TODO.md`**：在同一次变更中将对应任务勾选为 `[x]`、补全任务 ID（如 ``(`MISSION_ID`)``），并同步更新顶部“进度总览”表格中的已完成/待重构计数。
+5. **接入 3D WebUI 目录（4 文件强制清单 + 零回退校验）**：
+   - 下载官方/公有领域航天器档案图至 `webui/assets/spacecraft/<MISSION_ID>.jpg`（通过 Wikimedia Commons API 并携带合规 `User-Agent`，禁止盗链或失效链接）。
+   - 更新 `webui/build_data.py` 四处注册表：`SPACECRAFT_IMAGES`、`PHASE_STYLE_RULES`（先从新生成的 CSV 提取全部唯一 `phase`，确保 100% 具备中英双语标签与配色，零 raw snake_case 回退）、`*_MISSION_META` 与对应 `*_ids` 列表。
+   - 在 `webui/spacecraft.js` 新增程序化 3D 航天器模型并在 `createSpacecraftAssembly` 注册分发；在 `webui/i18n_data_en.js` 补全英文任务简介。
+   - 运行增量构建（如 `.\hpop\.venv\Scripts\python.exe webui\build_data.py --only-inner <IDS>`），并执行 `node --check webui\spacecraft.js && node --check webui\i18n_data_en.js` 校验前端语法与 `catalog.json` 计数一致。
+6. **同步更新 `MISSIONS_TODO.md` 并提交**：在同一次变更中将对应任务勾选为 `[x]`、补全任务 ID（如 ``(`MISSION_ID`)``），刷新顶部“进度总览”计数后以清晰 commit 提交。
+
+### 4.1 多 Agent 并行批次推进规范（Wave 模式）
+批量重构同类任务（每批建议 3–4 项任务）时，推荐采用“**并行只读调研 + 统一本地求解集成**”模式：
+1. **并行子 Agent 调研**：按任务拆分 2–4 个只读子 Agent，各自核验权威工程参数（发射/干重/分离质量/推力/$I_{sp}$/历史历元/轨道目标）、检索 JPL Horizons / NSSDCA / NASA NTRS 实测星历与基准，以及定位 Wikimedia Commons 精确文件名。
+2. **主 Agent 统一落盘**：复用同域最新已验证 Wave 模块与脚本导入（避免手写过时函数名），批量运行 HPOP → 全量 `audit_trajectory.py` → 4 文件 WebUI 补丁与增量构建 → `node --check` → 同步 `MISSIONS_TODO.md` → 单次原子提交。
 
 ---
 
@@ -150,28 +156,24 @@ WebUI 是项目面向公众与专业用户的核心窗口，开发与迭代须�
 
 ## 6. 开发环境与常用命令
 
-Python 计算后端位于 `hpop/`，使用 `uv` 管理虚拟环境（要求 Python `>= 3.12`）：
+Python 计算后端位于 `hpop/`，使用 `uv` 管理虚拟环境（要求 Python `>= 3.12`）。在 Windows 仓库根目录可直接调用 `.\hpop\.venv\Scripts\python.exe`（或进入 `hpop/` 使用 `uv run python`）：
 
 ```bash
-cd hpop
+# 1. 安装/同步依赖与初始化 DE440s 星历（hpop/ 目录下）
+cd hpop && uv sync && uv run python scripts/setup_data.py
 
-# 1. 安装/同步依赖
-uv sync
+# 2. 核心动力学物理与数值精度校验套件（修改核心算法后必跑）
+.\hpop\.venv\Scripts\python.exe hpop\scripts\verify_hpop.py
 
-# 2. 初始化 JPL DE440s 星历与地球/月球重力场模型
-uv run python scripts/setup_data.py
+# 3. 批量运行任务波次（示例：金星 Wave 4）
+.\hpop\.venv\Scripts\python.exe hpop\scripts\run_venus_wave4.py
 
-# 3. 运行 HPOP 物理与数值精度校验套件（修改核心算法后必跑）
-uv run python scripts/verify_hpop.py
+# 4. 轨迹 CSV 自动化质检（新增或修改任务后必跑；无动力纯弹道任务传 dry_mass - 0.1）
+.\hpop\.venv\Scripts\python.exe .agents\skills\spacecraft-trajectory-reconstruction\scripts\audit_trajectory.py hpop\outputs\trajectories\<MISSION>_full.csv --dry-mass <DRY_KG>
 
-# 4. 运行中国 10 次探月任务全流程重构
-uv run python scripts/run_all_missions.py
-
-# 5. 运行阿波罗 9 次载人登月任务全流程重构
-uv run python scripts/run_apollo_missions.py
-
-# 6. 运行轨迹 CSV 自动化质检（新增或修改任务后必跑）
-uv run python ../.agents/skills/spacecraft-trajectory-reconstruction/scripts/audit_trajectory.py outputs/trajectories/<MISSION>_full.csv --dry-mass <DRY_KG>
+# 5. WebUI 增量构建与前端语法校验
+.\hpop\.venv\Scripts\python.exe webui\build_data.py --only-inner <MISSION_IDS...>
+node --check webui\spacecraft.js && node --check webui\i18n_data_en.js
 ```
 
 ---

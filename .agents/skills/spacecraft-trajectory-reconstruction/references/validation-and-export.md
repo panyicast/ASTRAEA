@@ -40,33 +40,29 @@ Check mission summary metrics (`historical` vs. `reconstructed`):
 ## 3. Standardized Artifact Export Contract
 
 ### 3.1 Trajectory CSV Columns
-Every primary (`<MISSION>_full.csv`) and branch (`<MISSION>__<branch_id>.csv`) CSV uses these exact 21 columns:
-
-```text
-epoch_utc,jd_tdb,phase,mass_kg,
-x_eme2000_km,y_eme2000_km,z_eme2000_km,
-vx_eme2000_kms,vy_eme2000_kms,vz_eme2000_kms,
-x_lci_km,y_lci_km,z_lci_km,
-vx_lci_kms,vy_lci_kms,vz_lci_kms,
-x_synodic_km,y_synodic_km,z_synodic_km,
-r_earth_km,r_moon_km
-```
+- **Lunar / Cislunar CSV** (`<MISSION>_full.csv` & `<MISSION>__<branch_id>.csv`): 21 columns (`epoch_utc, jd_tdb, phase, mass_kg`, EME2000 `r/v`, LCI `r/v`, Synodic `r`, `r_earth_km, r_moon_km`).
+- **Interplanetary / Inner-Planet / Small-Body CSV**: Retains the core required columns (`epoch_utc, jd_tdb, phase, mass_kg`, EME2000 `r/v`, `r_earth_km, r_moon_km`) plus heliocentric ICRF state and target-body radial distances (e.g., `r_sun_km`, `r_venus_km`, `r_mars_km`, `r_mercury_km`, `r_target_km`). `audit_trajectory.py` automatically detects and checks sub-surface penetration on any present planetary distance column (`Earth`, `Moon`, `Venus`, `Mars`, `Mercury`).
 
 ### 3.2 Companion Outputs
 - **`CCSDS OEM v2.0` (`.oem`)**: Standard ephemeris exchange file for external validation / STK / GMAT interop.
 - **Verification plot (`.png`)**: Overview in EME2000 + Synodic + LCI + altitude/mass profiles.
 - **Summary report (`summary.json` & `summary.md`)**: Bilingual (CN/EN) metadata, spacecraft parameters with provenance labels (measured vs. engineering estimate), sorted `maneuvers` list (`maneuver_to_dict`), and historical-vs-HPOP `benchmarks` table.
 
-## 4. 3D WebUI Integration (`webui/`)
+## 4. 3D WebUI Integration (4-File Checklist & Gate)
 
-1. Register phase metadata (bilingual `name_cn`/`name_en` and color) and optional authoritative spacecraft image metadata in `webui/build_data.py`.
-2. Run from `hpop/`:
+1. **Authoritative Photo**: Download official/public-domain spacecraft imagery into `webui/assets/spacecraft/<MISSION_ID>.jpg` via the Wikimedia Commons API (`action=query&prop=imageinfo&iiprop=url&iiurlwidth=1200`) with an explicit `User-Agent` header.
+2. **`webui/build_data.py` (4 Registries)**:
+   - `SPACECRAFT_IMAGES`: file, CN/EN tags & captions, credit, source URL.
+   - `PHASE_STYLE_RULES`: extract all unique `phase` values from the new CSV(s) first and register bilingual `(phase, name_cn, name_en, color)` entries for every new phase.
+   - `*_MISSION_META`: bilingual metadata, spacecraft specs, and clickable references.
+   - `*_ids`: append mission IDs in chronological order.
+3. **`webui/spacecraft.js` & `webui/i18n_data_en.js`**: Add procedural 3D model + `createSpacecraftAssembly` dispatch in `spacecraft.js`, and English mission description in `i18n_data_en.js`.
+4. **Incremental Build & Gate Verification** (from repo root):
    ```bash
-   uv run python ../webui/build_data.py
+   .\hpop\.venv\Scripts\python.exe webui\build_data.py --only-inner <MISSION_IDS...>
+   node --check webui\spacecraft.js && node --check webui\i18n_data_en.js
    ```
-   (Confirm `_adaptive_downsample` preserves all phase boundaries and keeps point budgets smooth for 60 fps.)
-3. If any coarse arcs show chord artifacts, verify `webui/smooth_trajectories.py` runs cleanly without spiking LLO or moving surface phases.
-4. Visually verify in browser: EME2000 / LCI / Earth-Moon Synodic / Sun-Earth Synodic switching, timeline scrubbing across maneuver burns, branch selector (if multi-spacecraft), telemetry panel (`tabular-nums`), and literature citations.
+   Confirm `webui/data/catalog.json` mission count matches `MISSIONS_TODO.md` and every new `webui/data/missions/<ID>.json` has **zero** fallback phase labels (`p['name_cn'] != p['phase']`).
 
 ## 5. Repository Sync & Hygiene
 

@@ -1,6 +1,6 @@
-# Pitfalls & Diagnostics Catalog (15 Real Lessons from ASTRAEA)
+# Pitfalls & Diagnostics Catalog (22 Real Lessons from ASTRAEA)
 
-Every entry below comes directly from bugs, solver failures, or numerical instabilities encountered while building and verifying ASTRAEA's 34 lunar mission reconstructions.
+Every entry below comes directly from bugs, solver failures, or numerical instabilities encountered while building and verifying ASTRAEA's 88 multi-domain mission reconstructions (Lunar, Mars, Venus, Mercury, Outer Planets, and Small Bodies).
 
 ---
 
@@ -94,3 +94,38 @@ Every entry below comes directly from bugs, solver failures, or numerical instab
 - **Root Cause**: Forgetting to deduct stage dry mass/jettisons, passing stale `mass_kg` into a post-burn segment instead of `seg_burn.final_mass`, or double-counting fuel during finite-burn shooting.
 - **Exact Fix**: Thread `m_cur = seg.final_mass` strictly sequentially through every segment; explicitly record stage separations and branch splits; assert `m_final >= sc.dry_mass_kg` (with a clear tolerance for engineering-estimated initial wet masses).
 - **Guard**: Run `audit_trajectory.py --dry-mass <kg>` on every mission CSV.
+
+### 16. Backpropagating Inside Dense Planetary Atmospheres (VIRA / Mars Drag Explosion)
+- **Symptom**: Backward shooting from a Venus (`h < 300 km`) or Mars entry interface stalls, diverges, or blows up `DOP853` step control.
+- **Root Cause**: Exponential atmospheric drag acts as anti-damping (exponential energy amplification) when integrated backward in time.
+- **Exact Fix**: Never backprop inside `< 300 km` with drag enabled. Use `R_body + 400.0 km` for pre-deflection lander targeting, or use drag-free steep-hyperbola backpropagation (`_backprop_entry_interface_aim`, `r_p_virt = 4500 km` starting at `135 km`) for direct entry missions (Venera 7, Pioneer Venus 2).
+
+### 17. Single-Pass Bus Deflection Drift After Lander Separation
+- **Symptom**: Post-separation bus deflection burn misses the target Venus relay flyby (`36,000 km`), gravity-assist periapsis (`30,500–45,200 km`), or VOI periapsis (`1,500 km`) by thousands of kilometers.
+- **Root Cause**: Computing the deflection vector once from pre-burn `v_inf` ignores the finite-burn velocity rotation and gravity bend during the burn.
+- **Exact Fix**: Use a **4-pass damped `v_inf_ref` iteration** (`v_inf_ref = 0.5 * old + 0.5 * (seg_defl.v_kms[-1] - v_planet_sep)`) as proven in Venera 9, Venera 13, Vega 1, and Vega 2.
+
+### 18. High-Speed Comet / Asteroid Flyby Overshoot (`60–80 km/s`)
+- **Symptom**: Closest approach distance to a fast comet (e.g., 1P/Halley at `76.8–79.2 km/s`) reports tens of thousands of km error even though the actual trajectory passed within `8,000 km`.
+- **Root Cause**: Cruise sampling steps of `1–6 h` travel `280,000–1,700,000 km` per sample—completely straddling the encounter window.
+- **Exact Fix**: Split a dedicated flyby segment over `jd_ca ± 0.15 d` with `dense_step_s = 15.0` s (and evaluate exact spline minimum for summary reporting).
+
+### 19. Passive 0-Burn Spacecraft (`wet == dry`) & Exact-Margin Audits
+- **Symptom**: Unpowered probes (e.g., SHIN'EN `20.0 kg`) or tight-margin missions trigger false mass warnings if audited with strict `mass > dry_mass`.
+- **Root Cause**: Floating-point representation or zero propellant consumption leaves `min(mass_kg) == dry_mass_kg`.
+- **Exact Fix**: `audit_trajectory.py` enforces `mass >= dry_mass - 0.5 kg`; for passive ballistic missions verify `dv == 0.0` and constant `mass_kg == initial_mass_kg`.
+
+### 20. Stale Export Imports in New Wave Runner Scripts
+- **Symptom**: Newly created `run_<planet>_waveN.py` fails immediately on `ImportError` (e.g., trying to import `export_venus_csv` instead of `export_inner_planet_trajectory_csv`).
+- **Root Cause**: Guessing helper names from memory instead of copying the latest verified wave runner.
+- **Exact Fix**: Always inspect and mirror the exact import block of the most recent passing runner in the same domain (e.g., `run_venus_wave4.py`).
+
+### 21. Unregistered `phase` Strings Silently Falling Back to Raw `snake_case` in WebUI
+- **Symptom**: 3D WebUI timeline or legend displays raw internal IDs like `probe_release_sequence` or `ballistic_venus_transfer` with generic gray color.
+- **Root Cause**: New solver phase labels were exported to CSV but not added to `PHASE_STYLE_RULES` in `webui/build_data.py`.
+- **Exact Fix**: Before rebuilding WebUI, dump all unique `phase` values from the new CSVs, register bilingual `(phase, name_cn, name_en, color)` rules in `PHASE_STYLE_RULES`, and verify zero fallback labels (`name_cn == phase`) in the generated `webui/data/missions/<ID>.json`.
+
+### 22. Full WebUI Rebuild Waste & Unchecked Frontend JS Syntax
+- **Symptom**: Rebuilding all 88+ missions takes minutes per wave, or a missing comma/brace in `webui/spacecraft.js` or `webui/i18n_data_en.js` silently breaks the 3D frontend.
+- **Root Cause**: Calling `webui/build_data.py` without `--only-*` filters and skipping JS syntax checks.
+- **Exact Fix**: Always use incremental flags (`webui/build_data.py --only-inner <IDS>`, etc.) and run `node --check webui/spacecraft.js && node --check webui/i18n_data_en.js` after every WebUI edit.

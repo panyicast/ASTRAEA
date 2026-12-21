@@ -13,7 +13,7 @@ description: >-
 
 # Spacecraft Trajectory Reconstruction Skill
 
-Battle-tested engineering playbook distilled from **ASTRAEA (星轨志)**'s 34 reconstructed lunar missions (China's 10 Chang'e/Queqiao/DRO missions, 9 Apollo missions, and 15 US/Japan/ESA/India lunar missions), designed to make future lunar and interplanetary reconstructions faster, cleaner, and numerically rock-solid.
+Battle-tested engineering playbook distilled from **ASTRAEA (星轨志)**'s **88 reconstructed multi-domain missions** (Lunar, Mars, Venus, Mercury, Outer Planets/Interstellar, and Small Bodies including 7D SEP & solar sails), designed to make future cislunar and interplanetary reconstructions faster, cleaner, and numerically rock-solid.
 
 ## Core Ironclad Invariants
 
@@ -51,6 +51,10 @@ Read [targeting-and-solvers.md](./references/targeting-and-solvers.md) for the e
 | Sun-Earth L1/L2 extended mission | Backward manifold / 4-body shooting + post-separation avoidance burn (`hp_earth >= 800 km`) | Recipe 5 |
 | Low-thrust SEP spiral | 3-body RK45 7D continuous thrust -> Oberth perigee-centered thrusting -> full-HPOP lunar resonance capture | Recipe 6 |
 | Powered descent, controlled impact & multi-branch | Wait-guarded event crossing -> 7D lunar-retrograde gravity turn with low-alt radial blend -> `surface_ev`; `SpacecraftBranch` mass/epoch split | Recipes 7 & 8 |
+| Interplanetary multi-GA & SOI patching (Mercury/Venus/Outer) | Heliocentric ICRF cruise (`interplanetary.py`) + B-plane/TCM differential correction + planetocentric SOI switch for capture/aerobraking | Recipe 9 |
+| Direct planetary atmospheric entry & multiprobe release | Steep impact hyperbola (`_backprop_entry_interface_aim`, `r_p_virt ~ 4500 km`, starting at `135 km`, drag-free backprop) + sequential probe mass drops + bus retardation burn | Recipe 10 |
+| Lander/balloon separation + bus deflection / relay flyby | Pre-deflection safe-altitude target (`R_body + 400 km`, avoiding VIRA/Mars drag backprop) + **4-pass damped `v_inf_ref` iteration** for post-separation deflection burn | Recipe 11 |
+| High-speed comet/small-body flyby & photonic/passive probes | Local Horizons target ephemeris + `dense_step_s = 15.0 s` over `jd_ca ± 0.15 d` (`60–80 km/s` encounters); continuous photonic SRP acceleration (IKAROS) or 0-burn ballistic (SHIN'EN) | Recipe 12 |
 
 ### Phase 4: Full-Lifecycle Propagation & 7D Finite-Burn Splicing
 - Center major apsis burns around the nominal node by propagating `-0.5 * t_burn` backward, integrating 7D forward for `t_burn`, and trimming the preceding coast segment via `trim_segment_before_epoch` so timestamps stay strictly monotonic.
@@ -71,32 +75,38 @@ Read [validation-and-export.md](./references/validation-and-export.md) for pass 
    ```
 3. Verify the mission's historical vs. reconstructed benchmark table (epochs, perilune/apolune, inclination, $\Delta v$, propellant margin > 0 kg, EI FPA / landing lat-lon, `converged == True`).
 
-### Phase 6: Standardized Export, WebUI Integration & Tracking
-- Export `.csv`, `CCSDS OEM v2.0` (`.oem`), verification `.png`, and `summary.json` / `summary.md` (bilingual CN/EN fields).
-- Rebuild frontend packages via `webui/build_data.py` (preserving maneuver/phase boundaries) and smooth coarse arcs with `webui/smooth_trajectories.py`.
+### Phase 6: Standardized Export, 4-File WebUI Gate & Tracking
+- Export `.csv`, `CCSDS OEM v2.0` (`.oem`), verification `.png`, `validation.json`, and `summary.json` / `summary.md` (bilingual CN/EN fields).
+- **4-File WebUI Gate**:
+  1. Download official spacecraft photo to `webui/assets/spacecraft/<ID>.jpg` (via Wikimedia Commons API with explicit `User-Agent`).
+  2. Register all 4 blocks in `webui/build_data.py` (`SPACECRAFT_IMAGES`, `PHASE_STYLE_RULES` for every unique CSV `phase`, `*_MISSION_META`, `*_ids`).
+  3. Add procedural 3D model + factory dispatch in `webui/spacecraft.js` and English description in `webui/i18n_data_en.js`.
+  4. Run incremental rebuild (e.g., `webui/build_data.py --only-inner <IDS>`), verify `node --check webui/spacecraft.js && node --check webui/i18n_data_en.js`, and assert zero fallback phase labels (`name_cn != phase`).
 - Synchronize `MISSIONS_TODO.md` in the same change (check off `[x]`, add mission ID, refresh top summary counts).
 
-## Top 10 High-Frequency Pitfalls (Quick Reference)
+## Top High-Frequency Pitfalls (Quick Reference)
 
-For all 15 detailed entries and code guards, read [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md).
+For all 22 detailed entries and code guards, read [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md).
 
 | Symptom | Root Cause | Immediate Fix |
 | --- | --- | --- |
 | Solver hangs or crashes in shooting loop | Uncaught surface impact / tiny RK step | Attach `make_impact_events`; catch `RuntimeError` and return penalty vector `1e4` |
-| `least_squares` diverges across LOI | Semi-major axis `a` blows up at `e = 1` | Residualize on `1/a` or specific energy $\varepsilon$ instead of `a` |
+| `least_squares` diverges across LOI/VOI | Semi-major axis `a` blows up at `e = 1` | Residualize on `1/a` or specific energy $\varepsilon$ instead of `a` |
 | EI return solver oscillates wildly | Discontinuous cliff when `hp > 121.92 km` | Target smooth vacuum perigee `hp_e`, then 1-step outer FPA update |
 | Halo/Lissajous drifts away in < 1 rev | Missing `(d_dot/d) * r_syn` or Sun tide | Use pulsating synodic velocity AND enable `use_sun_and_planets=True` |
 | WSB/BLT Jacobian fails to converge | Moon gravity chaos on 100-day arc | Run 4-stage homotopy starting from no-Moon (`Earth+Sun`) scan |
-| Transfer $\Delta v$ absurdly high / wrong plane | Checked only 1 Moon declination nodal branch | Evaluate both `u1` and `u2 = pi - u1` candidates |
-| Apsis/latitude event fires at `t = 0` | State already on/near zero-crossing | Pre-propagate `min_wait_s` or return negative sentinel before `min_t_s` |
+| Backprop inside Venus/Mars atmosphere explodes | VIRA/Mars drag destabilizes backward `DOP853` (`h < 300 km`) | Target `R_body + 400 km` pre-deflection, or drag-free steep-hyperbola `_backprop_entry_interface_aim` |
+| Post-separation bus deflection misses flyby distance | Single-pass `v_inf` estimate shifts under finite burn | Run 4-pass damped `v_inf_ref` iteration (`0.5 * old + 0.5 * (v_defl_end - v_planet_sep)`) |
+| High-speed comet flyby (`77–79 km/s`) misses CA | Coarse cruise step skips narrow closest approach | Force `dense_step_s = 15.0` across `jd_ca ± 0.15 d` |
 | Timestamp jump/overlap at finite burn | Coast segment overlaps centered burn start | Call `trim_segment_before_epoch(prev_seg, jd_ign, r_ign, v_ign, mass_kg)` |
 | 22–44 N LOI impacts Moon or hits `max_burn_s` | Long burn gravity loss pulls perilune down | Aim higher pre-LOI perilune (175–200 km), raise `max_burn_s`, trim at apolune |
+| WebUI shows raw `snake_case` phase names | New CSV `phase` missing from `PHASE_STYLE_RULES` | Extract unique `phase` from CSVs and register bilingual labels before `build_data.py` |
 | WebUI shows 100,000 km spikes in LLO | Multi-orbit gap (`dt > 0.35 * T_local`) fed to RK4 | Increase LLO sampling density (`audit_trajectory.py` flags this); guard RK4 |
 
 ## Reference Map
 
 - [force-model-and-numerics.md](./references/force-model-and-numerics.md) — Ephemeris caching, Pines gravity, smooth SRP/drag, DOP853/RK45 tiering, 7D finite burns, interplanetary scaling.
-- [targeting-and-solvers.md](./references/targeting-and-solvers.md) — 8 battle-tested shooting & continuation recipes covering every lunar/cislunar mission archetype.
-- [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md) — Full 15-item catalog of real bugs and numerical traps mined from ASTRAEA.
-- [validation-and-export.md](./references/validation-and-export.md) — Verification thresholds, benchmark tolerances, CSV/OEM/JSON/WebUI contracts, and TODO sync.
-- [audit_trajectory.py](./scripts/audit_trajectory.py) — Standalone CLI trajectory CSV auditor (NaN/Inf, monotonicity, mass, sub-surface, LLO aliasing, jump checks).
+- [targeting-and-solvers.md](./references/targeting-and-solvers.md) — 12 battle-tested shooting & continuation recipes covering cislunar, inner/outer planetary, entry, deflection, comet, and sail archetypes.
+- [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md) — Full 22-item catalog of real bugs and numerical traps mined from ASTRAEA.
+- [validation-and-export.md](./references/validation-and-export.md) — Verification thresholds, benchmark tolerances, lunar & interplanetary CSV/OEM/JSON/WebUI contracts, and TODO sync.
+- [audit_trajectory.py](./scripts/audit_trajectory.py) — Standalone CLI trajectory CSV auditor (NaN/Inf, monotonicity, mass, Earth/Moon/Venus/Mars/Mercury sub-surface, LLO aliasing, jump checks).
