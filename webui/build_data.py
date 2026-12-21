@@ -32,6 +32,7 @@ from lunar_hpop.constants import (
 )
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
+from lunar_hpop.time_frames import eme2000_to_synodic
 
 WEBUI_DIR = ROOT / "webui"
 DATA_OUT = WEBUI_DIR / "data"
@@ -2437,8 +2438,10 @@ def read_voyager_csv_trajectory(
     ephem: DE440Ephemeris,
     max_points: int = 5000,
     include_lunar_frames: bool = False,
+    include_se_synodic: bool = False,
+    include_mars_frames: bool = False,
 ) -> dict[str, Any]:
-    """Read outer-planet / wave CSV with bounded per-phase resampling and optional true LCI/Synodic frames."""
+    """Read outer-planet / wave CSV with bounded per-phase resampling and optional LCI/Synodic/SE-Synodic/Mars frames."""
     rows: list[dict[str, Any]] = []
     with csv_path.open("r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -2516,6 +2519,8 @@ def read_voyager_csv_trajectory(
     jd_arr, utc_arr, phase_idx_arr, mass_arr = [], [], [], []
     r_eme, v_eme, r_helio, v_helio = [], [], [], []
     r_lci, v_lci, r_syn = [], [], []
+    r_se_syn, r_moon_se_syn = [], []
+    r_mars_helio, r_mci, v_mci, r_mars_arr = [], [], [], []
     r_earth_helio, r_jupiter_helio, r_saturn_helio, r_uranus_helio, r_neptune_helio = [], [], [], [], []
     r_moon_eme = []
     r_sun_arr, r_earth_arr, r_moon_arr = [], [], []
@@ -2549,12 +2554,39 @@ def read_voyager_csv_trajectory(
             ve_np = np.asarray(row["ve"], dtype=float)
             r_lci_v = re_np - rm_pos
             v_lci_v = ve_np - vm_vel
-            r_syn_v = earth_moon_synodic_pos(re_np, rm_pos, vm_vel)
+            r_syn_v = eme2000_to_synodic(re_np, rm_pos, vm_vel)
             r_lci.append([round(float(c), 1) for c in r_lci_v])
             v_lci.append([round(float(c), 4) for c in v_lci_v])
             r_syn.append([round(float(c), 1) for c in r_syn_v])
         else:
             rm_pos = ephem.moon_geocentric_pos(jd)
+        if include_se_synodic:
+            r_sun_g, v_sun_g = ephem.sun_geocentric_state(jd)
+            d_sun = float(np.linalg.norm(r_sun_g))
+            if d_sun > 1.0:
+                x_se = -r_sun_g / d_sun
+                h_se = np.cross(r_sun_g, v_sun_g)
+                h_norm = float(np.linalg.norm(h_se))
+                z_se = h_se / h_norm if h_norm > 0 else np.array([0.0, 0.0, 1.0])
+                y_se = np.cross(z_se, x_se)
+                rot_se = np.column_stack((x_se, y_se, z_se))
+                sc_se = rot_se.T @ np.asarray(row["re"], dtype=float)
+                mn_se = rot_se.T @ np.asarray(rm_pos, dtype=float)
+                r_se_syn.append([round(float(sc_se[0]), 1), round(float(sc_se[1]), 1), round(float(sc_se[2]), 1)])
+                r_moon_se_syn.append([round(float(mn_se[0]), 1), round(float(mn_se[1]), 1), round(float(mn_se[2]), 1)])
+            else:
+                r_se_syn.append([round(c, 1) for c in row["re"]])
+                r_moon_se_syn.append([round(float(c), 1) for c in rm_pos])
+        if include_mars_frames:
+            rmars_h, vmars_h = ephem.mars_heliocentric_state(jd)
+            rh_np = np.asarray(row["rh"], dtype=float)
+            vh_np = np.asarray(row["vh"], dtype=float)
+            r_mci_v = rh_np - rmars_h
+            v_mci_v = vh_np - vmars_h
+            r_mars_helio.append([round(float(c), 1) for c in rmars_h])
+            r_mci.append([round(float(c), 1) for c in r_mci_v])
+            v_mci.append([round(float(c), 4) for c in v_mci_v])
+            r_mars_arr.append(round(float(np.linalg.norm(r_mci_v)), 1))
         r_jupiter_helio.append([round(float(c), 1) for c in rj])
         r_saturn_helio.append([round(float(c), 1) for c in rs])
         r_uranus_helio.append([round(float(c), 1) for c in ru])
@@ -2595,8 +2627,16 @@ def read_voyager_csv_trajectory(
         series_dict["r_lci"] = r_lci
         series_dict["v_lci"] = v_lci
         series_dict["r_synodic"] = r_syn
+    if include_se_synodic:
+        series_dict["r_se_synodic"] = r_se_syn
+        series_dict["r_moon_se_synodic"] = r_moon_se_syn
+    if include_mars_frames:
+        series_dict["r_mars_helio"] = r_mars_helio
+        series_dict["r_mci"] = r_mci
+        series_dict["v_mci"] = v_mci
+        series_dict["r_mars_km"] = r_mars_arr
 
-    return {
+    out: dict[str, Any] = {
         "raw_count": len(rows),
         "sampled_count": len(rows_out),
         "start_utc": rows[0]["utc"],
@@ -2605,6 +2645,10 @@ def read_voyager_csv_trajectory(
         "end_jd": rows[-1]["jd"],
         "tof_days": round(rows[-1]["jd"] - rows[0]["jd"], 2),
         "min_r_earth_km": round(min(r["r_earth"] for r in rows), 1),
+        "min_r_moon_km": round(min(r["r_moon"] for r in rows), 1),
+        "min_r_sun_au": round(min(r["r_sun"] for r in rows) / 149_597_870.7, 3),
+        "max_r_sun_au": round(max(r["r_sun"] for r in rows) / 149_597_870.7, 3),
+        "final_dist_au": round(rows[-1]["r_sun"] / 149_597_870.7, 3),
         "min_r_jupiter_km": round(min(r["r_jupiter"] for r in rows), 1),
         "min_r_saturn_km": round(min(r["r_saturn"] for r in rows), 1),
         "min_r_uranus_km": round(min(r["r_uranus"] for r in rows), 1),
@@ -2614,6 +2658,9 @@ def read_voyager_csv_trajectory(
         "phases": phases_summary,
         "series": series_dict,
     }
+    if include_mars_frames and r_mars_arr:
+        out["min_r_mars_km"] = round(min(r_mars_arr), 1)
+    return out
 
 
 def build_voyager_packages(
@@ -5529,7 +5576,11 @@ def build_wave_packages(
         val = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
         domain, cat, cat_cn, orbit_cn, orbit_en, color = batch_map[batch]
         tr = read_voyager_csv_trajectory(
-            csv_path, ephem=ephem, include_lunar_frames=(batch == "lunar_modern_wave1")
+            csv_path,
+            ephem=ephem,
+            include_lunar_frames=(batch == "lunar_modern_wave1"),
+            include_se_synodic=(batch in ("solar_l1_l2_wave1", "solar_helio_wave2")),
+            include_mars_frames=(batch == "mars_wave1"),
         )
         min_jd, max_jd = tr["start_jd"], tr["end_jd"]
         e_jds = np.linspace(min_jd, min_jd + 365.25, 96)
@@ -5585,6 +5636,7 @@ def build_wave_packages(
             "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
             "helio_orbits": helio_orbits,
             "spacecraft": {
+                "initial_mass_kg": wet_kg,
                 "wet_mass_kg": wet_kg,
                 "dry_mass_kg": dry_kg,
                 "final_mass_kg": fin_kg,
@@ -5597,6 +5649,11 @@ def build_wave_packages(
                 "spacecraft_dv_ms": round(dv_val, 2),
                 "propellant_used_kg": round(max(0.0, wet_kg - fin_kg), 2),
                 "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
+                "min_sun_au": tr["min_r_sun_au"],
+                "max_sun_au": tr["max_r_sun_au"],
+                "final_dist_au": tr["final_dist_au"],
+                **({"min_mars_alt_km": round(max(0.0, tr["min_r_mars_km"] - R_MARS), 1)} if "min_r_mars_km" in tr else {}),
+                **({"min_lunar_alt_km": round(max(0.0, tr["min_r_moon_km"] - R_MOON), 1)} if batch == "lunar_modern_wave1" else {}),
                 "mass_initial_kg": wet_kg,
                 "mass_final_kg": fin_kg,
             },

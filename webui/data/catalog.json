@@ -1716,7 +1716,7 @@
       "total_dv_ms": 241.6,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "ADITYA_L1",
@@ -1732,7 +1732,7 @@
       "total_dv_ms": 29.8,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "BIOSENTINEL",
@@ -1748,7 +1748,7 @@
       "total_dv_ms": 15.8,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "CARRUTHERS",
@@ -1764,7 +1764,7 @@
       "total_dv_ms": 63.6,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "CUSP",
@@ -1780,7 +1780,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "DSCOVR",
@@ -1796,7 +1796,7 @@
       "total_dv_ms": 264.5,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "ESCAPADE_BLUE",
@@ -1812,7 +1812,7 @@
       "total_dv_ms": 2137.6,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "ESCAPADE_GOLD",
@@ -1828,7 +1828,7 @@
       "total_dv_ms": 2136.9,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "EUCLID",
@@ -1844,7 +1844,7 @@
       "total_dv_ms": 13.5,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "GAIA",
@@ -1860,7 +1860,7 @@
       "total_dv_ms": 131.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "GENESIS",
@@ -1876,7 +1876,7 @@
       "total_dv_ms": 62.7,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "HELIOS_1",
@@ -1892,7 +1892,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "HELIOS_2",
@@ -1908,7 +1908,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "HERSCHEL",
@@ -1924,7 +1924,7 @@
       "total_dv_ms": 178.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "IM1_ODYSSEUS",
@@ -1955,7 +1955,7 @@
       "total_dv_ms": 198.8,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "INSIGHT",
@@ -1971,7 +1971,7 @@
       "total_dv_ms": 6.2,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "JWST",
@@ -1987,7 +1987,7 @@
       "total_dv_ms": 21.2,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "KEPLER",
@@ -2003,7 +2003,7 @@
       "total_dv_ms": 11.9,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "LISA_PATHFINDER",
@@ -2019,7 +2019,7 @@
       "total_dv_ms": 6.4,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "LUNAR_FLASHLIGHT",
@@ -2065,7 +2065,7 @@
       "total_dv_ms": 10.4,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MARCO_B_EVA",
@@ -2081,7 +2081,7 @@
       "total_dv_ms": 21.4,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MARS_CLIMATE_ORBITER",
@@ -2097,7 +2097,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MARS_GLOBAL_SURVEYOR",
@@ -2113,7 +2113,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MARS_PATHFINDER",
@@ -2129,7 +2129,7 @@
       "total_dv_ms": 0.2,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MARS_POLAR_LANDER",
@@ -2145,7 +2145,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MER_A_SPIRIT",
@@ -2161,7 +2161,7 @@
       "total_dv_ms": 22.8,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MER_B_OPPORTUNITY",
@@ -2177,7 +2177,7 @@
       "total_dv_ms": 17.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MMX",
@@ -2193,7 +2193,7 @@
       "total_dv_ms": 0.3,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "MSL_CURIOSITY",
@@ -2209,7 +2209,7 @@
       "total_dv_ms": 6.9,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "NOZOMI_PLANET_B",
@@ -2225,7 +2225,7 @@
       "total_dv_ms": 137.9,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "PARKER_SOLAR_PROBE",
@@ -2241,7 +2241,7 @@
       "total_dv_ms": 167.5,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PEREGRINE_M1",
@@ -2272,7 +2272,7 @@
       "total_dv_ms": 23.3,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "PIONEER_5",
@@ -2288,7 +2288,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PIONEER_6",
@@ -2304,7 +2304,7 @@
       "total_dv_ms": 19.2,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PIONEER_7",
@@ -2320,7 +2320,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PIONEER_8",
@@ -2336,7 +2336,7 @@
       "total_dv_ms": 12.2,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PIONEER_9",
@@ -2352,7 +2352,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "PLANCK",
@@ -2368,7 +2368,7 @@
       "total_dv_ms": 146.7,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "ROMAN",
@@ -2384,7 +2384,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "SOHO",
@@ -2400,7 +2400,7 @@
       "total_dv_ms": 56.1,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "SOLAR_ORBITER",
@@ -2416,7 +2416,7 @@
       "total_dv_ms": 94.3,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "SPEKTR_RG",
@@ -2432,7 +2432,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "SPITZER",
@@ -2448,7 +2448,7 @@
       "total_dv_ms": 20.5,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "STEREO_A",
@@ -2464,7 +2464,7 @@
       "total_dv_ms": 378.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "STEREO_B",
@@ -2480,7 +2480,7 @@
       "total_dv_ms": 284.3,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "SWFO_L1",
@@ -2496,7 +2496,7 @@
       "total_dv_ms": 180.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "TESS",
@@ -2512,7 +2512,7 @@
       "total_dv_ms": 8043.6,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "ULYSSES",
@@ -2528,7 +2528,7 @@
       "total_dv_ms": 145.5,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "VIKING_1",
@@ -2544,7 +2544,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "VIKING_2",
@@ -2560,7 +2560,7 @@
       "total_dv_ms": 0.0,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "mars"
     },
     {
       "mission_id": "WIND",
@@ -2576,7 +2576,7 @@
       "total_dv_ms": 1398.8,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     },
     {
       "mission_id": "WMAP",
@@ -2592,7 +2592,7 @@
       "total_dv_ms": 30.3,
       "phase_count": 1,
       "converged": true,
-      "domain": "outer"
+      "domain": "solar_helio"
     }
   ]
 }

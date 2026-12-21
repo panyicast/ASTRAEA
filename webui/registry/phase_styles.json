@@ -2398,5 +2398,1187 @@
     "日地 L2 转移段",
     "Sun-Earth L2 Transfer",
     "#818cf8"
+  ],
+  [
+    "aam_bennu",
+    "贝努小行星接近机动 (AAM)",
+    "Bennu Asteroid Approach Maneuver (AAM)",
+    "#ef4444"
+  ],
+  [
+    "apex_perihelion_cruise",
+    "APEX 近日点深空巡航",
+    "APEX Perihelion Cruise",
+    "#38bdf8"
+  ],
+  [
+    "apex_to_apophis",
+    "APEX 赴阿波菲斯转移段",
+    "APEX Transfer to Apophis",
+    "#38bdf8"
+  ],
+  [
+    "apex_to_ega3",
+    "APEX 赴第三次地球借力",
+    "APEX Cruise to EGA-3",
+    "#60a5fa"
+  ],
+  [
+    "apex_cruise",
+    "APEX 拓展任务巡航",
+    "APEX Extended Mission Cruise",
+    "#38bdf8"
+  ],
+  [
+    "apex_dsm1",
+    "APEX 深空机动 DSM-1",
+    "APEX Deep-Space Maneuver 1",
+    "#ef4444"
+  ],
+  [
+    "apex_dsm2",
+    "APEX 深空机动 DSM-2",
+    "APEX Deep-Space Maneuver 2",
+    "#ef4444"
+  ],
+  [
+    "apex_dsm3",
+    "APEX 深空机动 DSM-3",
+    "APEX Deep-Space Maneuver 3",
+    "#ef4444"
+  ],
+  [
+    "apex_ega1",
+    "APEX 地球 1 号引力借力",
+    "APEX Earth Gravity Assist #1",
+    "#f59e0b"
+  ],
+  [
+    "apex_ega2",
+    "APEX 地球 2 号引力借力",
+    "APEX Earth Gravity Assist #2",
+    "#f59e0b"
+  ],
+  [
+    "apex_ega3",
+    "APEX 地球 3 号引力借力",
+    "APEX Earth Gravity Assist #3",
+    "#f59e0b"
+  ],
+  [
+    "apophis_arrival",
+    "阿波菲斯小行星抵达机动",
+    "Apophis Arrival Maneuver",
+    "#f97316"
+  ],
+  [
+    "apophis_rendezvous",
+    "阿波菲斯小行星伴飞探测",
+    "Apophis Rendezvous & Escort",
+    "#10b981"
+  ],
+  [
+    "bennu_departure",
+    "贝努小行星离轨返航机动",
+    "Bennu Departure Burn",
+    "#ef4444"
+  ],
+  [
+    "bennu_insertion",
+    "贝努小行星入轨制动",
+    "Bennu Orbit Insertion",
+    "#f97316"
+  ],
+  [
+    "bennu_proximity",
+    "贝努小行星近距伴飞与采样",
+    "Bennu Proximity Operations",
+    "#10b981"
+  ],
+  [
+    "bennu_tag_trim",
+    "贝努触碰采样调姿修正 (TAG)",
+    "Bennu TAG Trim Maneuver",
+    "#ef4444"
+  ],
+  [
+    "cruise_to_bennu",
+    "赴贝努小行星巡航段",
+    "Cruise to Bennu",
+    "#38bdf8"
+  ],
+  [
+    "outbound_cruise",
+    "深空外行巡航段",
+    "Outbound Interplanetary Cruise",
+    "#38bdf8"
+  ],
+  [
+    "brm_1",
+    "双小行星交会制动 BRM-1",
+    "Binary Rendezvous Maneuver 1",
+    "#ef4444"
+  ],
+  [
+    "brm_2",
+    "双小行星交会制动 BRM-2",
+    "Binary Rendezvous Maneuver 2",
+    "#ef4444"
+  ],
+  [
+    "cruise_to_didymos",
+    "赴迪迪莫斯双小行星巡航",
+    "Cruise to Didymos",
+    "#38bdf8"
+  ],
+  [
+    "didymos_approach",
+    "迪迪莫斯双小行星抵近段",
+    "Didymos Approach",
+    "#f59e0b"
+  ],
+  [
+    "didymos_rendezvous",
+    "迪迪莫斯双小行星伴飞探测",
+    "Didymos Rendezvous Operations",
+    "#10b981"
+  ],
+  [
+    "mars_to_didymos",
+    "火星借力后赴迪迪莫斯段",
+    "Mars-to-Didymos Transfer",
+    "#60a5fa"
+  ],
+  [
+    "terminal_approach",
+    "末段光学自主逼近",
+    "Terminal Optical Approach",
+    "#f97316"
+  ],
+  [
+    "terminal_impact",
+    "动能撞击末段",
+    "Terminal Kinetic Impact",
+    "#ef4444"
+  ],
+  [
+    "comet_67p_approach",
+    "67P 彗星抵近交会段",
+    "Comet 67P Approach",
+    "#f59e0b"
+  ],
+  [
+    "comet_67p_escort",
+    "67P 彗星伴飞科学探测",
+    "Comet 67P Science Escort",
+    "#10b981"
+  ],
+  [
+    "comet_escort_ins",
+    "67P 彗星伴飞入轨机动",
+    "Comet 67P Escort Insertion",
+    "#ef4444"
+  ],
+  [
+    "comet_escort_trim",
+    "67P 彗星伴飞微调机动",
+    "Comet 67P Escort Trim",
+    "#f97316"
+  ],
+  [
+    "dsm_hibernation",
+    "深空休眠前轨道机动",
+    "Pre-Hibernation DSM",
+    "#ef4444"
+  ],
+  [
+    "hibernation_wakeup",
+    "深空休眠苏醒与彗星抵近",
+    "Hibernation Wakeup & Approach",
+    "#38bdf8"
+  ],
+  [
+    "lutetia_and_hibernation",
+    "飞越鲁特西亚与深空休眠",
+    "Lutetia Flyby & Deep-Space Hibernation",
+    "#6366f1"
+  ],
+  [
+    "mars_to_ega2",
+    "火星借力赴第二次地球借力",
+    "Mars to Earth Gravity Assist #2",
+    "#60a5fa"
+  ],
+  [
+    "ocm_rendezvous_1",
+    "彗星交会制动 OCM-1",
+    "Comet Rendezvous Burn OCM-1",
+    "#ef4444"
+  ],
+  [
+    "ocm_rendezvous_2",
+    "彗星交会制动 OCM-2",
+    "Comet Rendezvous Burn OCM-2",
+    "#ef4444"
+  ],
+  [
+    "ocm_rendezvous_3",
+    "彗星交会制动 OCM-3",
+    "Comet Rendezvous Burn OCM-3",
+    "#ef4444"
+  ],
+  [
+    "cruise_to_l5_patroclus",
+    "赴 L5 帕特罗克洛斯巡航段",
+    "Cruise to L5 Patroclus-Menoetius",
+    "#38bdf8"
+  ],
+  [
+    "dinkinesh_loop",
+    "丁基内什小行星飞越回路",
+    "Dinkinesh Flyby Loop",
+    "#60a5fa"
+  ],
+  [
+    "donaldjohanson_to_l4",
+    "唐纳德约翰森赴 L4 群转移",
+    "Donaldjohanson to L4 Trojans",
+    "#38bdf8"
+  ],
+  [
+    "l4_to_ega3",
+    "L4 特洛伊群赴第三次地球借力",
+    "L4 Trojans to EGA-3",
+    "#60a5fa"
+  ],
+  [
+    "l4_trojan_tour",
+    "木星 L4 特洛伊小行星群巡游",
+    "L4 Jupiter Trojan Tour",
+    "#10b981"
+  ],
+  [
+    "cruise_to_eros",
+    "赴爱神星巡航段",
+    "Cruise to Eros",
+    "#38bdf8"
+  ],
+  [
+    "cruise_to_mathilde",
+    "赴马蒂尔德小行星巡航段",
+    "Cruise to Mathilde",
+    "#38bdf8"
+  ],
+  [
+    "eros_final_approach",
+    "爱神星末段抵近",
+    "Eros Final Approach",
+    "#f59e0b"
+  ],
+  [
+    "eros_oim",
+    "爱神星入轨制动 (OIM)",
+    "Eros Orbit Insertion Maneuver",
+    "#ef4444"
+  ],
+  [
+    "eros_om",
+    "爱神星轨道机动 (OM)",
+    "Eros Orbit Maneuver",
+    "#f97316"
+  ],
+  [
+    "eros_orbit_ops",
+    "爱神星环绕科学探测",
+    "Eros Orbital Operations",
+    "#10b981"
+  ],
+  [
+    "eros_recovery_loop",
+    "爱神星错失后重访调相环",
+    "Eros Recovery Phasing Loop",
+    "#60a5fa"
+  ],
+  [
+    "eros_soft_landing",
+    "爱神星表面受控软着陆",
+    "Eros Controlled Soft Landing",
+    "#a855f7"
+  ],
+  [
+    "mathilde_to_ega",
+    "马蒂尔德飞越后赴地球借力",
+    "Mathilde to Earth Gravity Assist",
+    "#60a5fa"
+  ],
+  [
+    "cruise_to_grigg_skjellerup",
+    "赴格里格-斯基勒鲁普彗星巡航",
+    "Cruise to Grigg-Skjellerup",
+    "#38bdf8"
+  ],
+  [
+    "cruise_to_halley",
+    "赴哈雷彗星巡航段",
+    "Cruise to Halley's Comet",
+    "#38bdf8"
+  ],
+  [
+    "grigg_skjellerup_approach",
+    "格里格-斯基勒鲁普彗星抵近",
+    "Grigg-Skjellerup Approach",
+    "#f59e0b"
+  ],
+  [
+    "ega_approach",
+    "地球引力借力抵近段",
+    "Earth Gravity Assist Approach",
+    "#f59e0b"
+  ],
+  [
+    "erm_post_halley",
+    "哈雷飞越后地球重返机动",
+    "Post-Halley Earth Return Maneuver",
+    "#ef4444"
+  ],
+  [
+    "hibernation_cruise",
+    "深空休眠巡航段",
+    "Deep-Space Hibernation Cruise",
+    "#6366f1"
+  ],
+  [
+    "post_gem_coast",
+    "GEM 拓展任务后滑行段",
+    "Post-GEM Coast",
+    "#94a3b8"
+  ],
+  [
+    "cruise_to_hartley2",
+    "赴哈特雷二号彗星巡航",
+    "Cruise to Comet Hartley 2",
+    "#38bdf8"
+  ],
+  [
+    "cruise_to_tempel1",
+    "赴坦普尔一号彗星巡航",
+    "Cruise to Comet Tempel 1",
+    "#38bdf8"
+  ],
+  [
+    "dsm_ega2",
+    "第二次地球借力深空机动",
+    "EGA-2 Deep-Space Maneuver",
+    "#ef4444"
+  ],
+  [
+    "dsm_epoxi",
+    "EPOXI 拓展任务深空机动",
+    "EPOXI Deep-Space Maneuver",
+    "#ef4444"
+  ],
+  [
+    "ega1_to_ega2",
+    "EGA-1 至 EGA-2 调相巡航",
+    "EGA-1 to EGA-2 Cruise",
+    "#60a5fa"
+  ],
+  [
+    "ega2_to_ega3",
+    "EGA-2 至 EGA-3 调相巡航",
+    "EGA-2 to EGA-3 Cruise",
+    "#60a5fa"
+  ],
+  [
+    "epoxi_extended_cruise",
+    "EPOXI 拓展任务深空巡航",
+    "EPOXI Extended Cruise",
+    "#10b981"
+  ],
+  [
+    "tempel1_to_ega1",
+    "坦普尔一号飞越后赴地球借力",
+    "Tempel 1 to EGA-1 Cruise",
+    "#60a5fa"
+  ],
+  [
+    "next_dsm3",
+    "NExT 拓展任务深空机动 DSM-3",
+    "NExT Deep-Space Maneuver 3",
+    "#ef4444"
+  ],
+  [
+    "next_phasing_loop",
+    "NExT 拓展调相巡航环",
+    "NExT Phasing Loop",
+    "#60a5fa"
+  ],
+  [
+    "outbound_loop1",
+    "星尘号外行调相环",
+    "Outbound Phasing Loop 1",
+    "#38bdf8"
+  ],
+  [
+    "wild2_encounter_loop",
+    "维尔德二号彗星交会回路",
+    "Wild 2 Encounter Loop",
+    "#10b981"
+  ],
+  [
+    "ceres_orbit_ops",
+    "谷神星环绕科学探测",
+    "Ceres Orbital Science Operations",
+    "#10b981"
+  ],
+  [
+    "vesta_orbit_ops",
+    "灶神星环绕科学探测",
+    "Vesta Orbital Science Operations",
+    "#10b981"
+  ],
+  [
+    "itokawa_ops",
+    "丝川小行星近距探测与采样",
+    "Itokawa Proximity & Sampling Ops",
+    "#10b981"
+  ],
+  [
+    "ryugu_ops",
+    "龙宫小行星近距探测与采样",
+    "Ryugu Proximity & Sampling Ops",
+    "#10b981"
+  ],
+  [
+    "kamooalewa_insertion",
+    "2016 HO3 伴飞捕获机动",
+    "Kamo'oalewa Rendezvous Insertion",
+    "#ef4444"
+  ],
+  [
+    "kamooalewa_ops",
+    "2016 HO3 近距伴飞与采样",
+    "Kamo'oalewa Proximity & Sampling",
+    "#10b981"
+  ],
+  [
+    "earth_ga_src",
+    "地球飞越释放返回舱 (SRC)",
+    "Earth Flyby & SRC Release",
+    "#f59e0b"
+  ],
+  [
+    "edvega_coast1",
+    "EDVEGA 滑行段 1",
+    "EDVEGA Coast Arc 1",
+    "#60a5fa"
+  ],
+  [
+    "edvega_coast2",
+    "EDVEGA 滑行段 2",
+    "EDVEGA Coast Arc 2",
+    "#60a5fa"
+  ],
+  [
+    "post_torifune_cruise",
+    "飞越 2001 CC21 后拓展巡航",
+    "Post-Torifune Extended Cruise",
+    "#38bdf8"
+  ],
+  [
+    "sep_checkout",
+    "太阳能电推在轨测试 (SEP)",
+    "SEP Commissioning & Checkout",
+    "#a855f7"
+  ],
+  [
+    "sep_earth_spiral_out",
+    "太阳能电推地球螺旋升轨",
+    "SEP Earth Spiral-Out Transfer",
+    "#a855f7"
+  ],
+  [
+    "sep_lunar_spiral_down",
+    "太阳能电推环月螺旋降轨",
+    "SEP Lunar Spiral-Down",
+    "#a855f7"
+  ],
+  [
+    "sep_edvega",
+    "太阳能电推 EDVEGA 巡航",
+    "SEP EDVEGA Cruise",
+    "#a855f7"
+  ],
+  [
+    "sep_hyperextended",
+    "太阳能电推超拓展深空巡航",
+    "SEP Hyper-Extended Cruise",
+    "#a855f7"
+  ],
+  [
+    "sep_kamooalewa_transfer",
+    "电推赴 2016 HO3 转移段",
+    "SEP Transfer to Kamo'oalewa",
+    "#a855f7"
+  ],
+  [
+    "sep_to_311p_stage1",
+    "电推赴 311P 主带彗星一期",
+    "SEP Transfer to 311P (Stage 1)",
+    "#a855f7"
+  ],
+  [
+    "sep_to_311p_stage2",
+    "电推赴 311P 主带彗星二期",
+    "SEP Transfer to 311P (Stage 2)",
+    "#a855f7"
+  ],
+  [
+    "sep_to_borrelly",
+    "电推赴博雷利彗星转移段",
+    "SEP Transfer to Comet Borrelly",
+    "#a855f7"
+  ],
+  [
+    "sep_to_braille",
+    "电推赴布莱叶小行星转移段",
+    "SEP Transfer to Asteroid Braille",
+    "#a855f7"
+  ],
+  [
+    "sep_to_ceres",
+    "电推赴谷神星螺旋转移",
+    "SEP Transfer to Ceres",
+    "#a855f7"
+  ],
+  [
+    "sep_to_itokawa",
+    "电推赴丝川小行星转移",
+    "SEP Transfer to Itokawa",
+    "#a855f7"
+  ],
+  [
+    "sep_to_psyche",
+    "电推赴灵神星转移段",
+    "SEP Transfer to Psyche",
+    "#a855f7"
+  ],
+  [
+    "sep_to_ryugu",
+    "电推赴龙宫小行星转移",
+    "SEP Transfer to Ryugu",
+    "#a855f7"
+  ],
+  [
+    "sep_to_torifune",
+    "电推赴 2001 CC21 转移段",
+    "SEP Transfer to Torifune",
+    "#a855f7"
+  ],
+  [
+    "sep_to_vesta",
+    "电推赴灶神星螺旋转移",
+    "SEP Transfer to Vesta",
+    "#a855f7"
+  ],
+  [
+    "cruise_to_ega1",
+    "赴第一次地球引力借力巡航",
+    "Cruise to Earth Gravity Assist #1",
+    "#38bdf8"
+  ],
+  [
+    "cruise_to_ega",
+    "赴地球引力借力深空巡航",
+    "Cruise to Earth Gravity Assist",
+    "#38bdf8"
+  ],
+  [
+    "inner_cruise",
+    "内太阳系巡航调相段",
+    "Inner Solar System Cruise",
+    "#38bdf8"
+  ],
+  [
+    "earth_ega1",
+    "地球 1 号引力借力 (EGA-1)",
+    "Earth Gravity Assist #1",
+    "#f59e0b"
+  ],
+  [
+    "earth_ega2",
+    "地球 2 号引力借力 (EGA-2)",
+    "Earth Gravity Assist #2",
+    "#f59e0b"
+  ],
+  [
+    "earth_ega3",
+    "地球 3 号引力借力 (EGA-3)",
+    "Earth Gravity Assist #3",
+    "#f59e0b"
+  ],
+  [
+    "earth_ga",
+    "地球引力借力飞越",
+    "Earth Gravity Assist Flyby",
+    "#f59e0b"
+  ],
+  [
+    "mars_ga",
+    "火星引力借力飞越",
+    "Mars Gravity Assist Flyby",
+    "#f97316"
+  ],
+  [
+    "dsm_1",
+    "深空机动 DSM-1",
+    "Deep-Space Maneuver 1",
+    "#ef4444"
+  ],
+  [
+    "dsm_2",
+    "深空机动 DSM-2",
+    "Deep-Space Maneuver 2",
+    "#ef4444"
+  ],
+  [
+    "dsm_3",
+    "深空机动 DSM-3",
+    "Deep-Space Maneuver 3",
+    "#ef4444"
+  ],
+  [
+    "dsm_4",
+    "深空机动 DSM-4",
+    "Deep-Space Maneuver 4",
+    "#ef4444"
+  ],
+  [
+    "dsm_5",
+    "深空机动 DSM-5",
+    "Deep-Space Maneuver 5",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_avoidance_sel2",
+    "日地 L2 规避机动",
+    "Sun-Earth L2 Avoidance Burn",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_sel2_inj",
+    "日地 L2 Halo 入轨机动",
+    "Sun-Earth L2 Insertion Burn",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_sel2_sk",
+    "日地 L2 轨道维持机动",
+    "Sun-Earth L2 Station-Keeping Burn",
+    "#f97316"
+  ],
+  [
+    "finite_burn_toutatis_dep",
+    "离日地 L2 赴图塔蒂斯机动",
+    "Sun-Earth L2 Departure to Toutatis",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_iridum_dip",
+    "虹湾近距成像降轨机动",
+    "Sinus Iridum Low-Perilune Burn",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_iridum_rec",
+    "虹湾成像后恢复 100 km 轨机动",
+    "Post-Iridum Orbit Recovery Burn",
+    "#f97316"
+  ],
+  [
+    "finite_burn_lunar_escape",
+    "环月逃逸赴日地 L2 机动",
+    "Lunar Escape Burn to Sun-Earth L2",
+    "#ef4444"
+  ],
+  [
+    "sinus_iridum_imaging_orbit",
+    "15×100 km 虹湾高分成像轨道",
+    "15×100 km Sinus Iridum Imaging Orbit",
+    "#10b981"
+  ],
+  [
+    "sel2_lissajous_orbit",
+    "日地 L2 丽莎如/晕轨道驻留",
+    "Sun-Earth L2 Lissajous / Halo Orbit",
+    "#10b981"
+  ],
+  [
+    "sel2_transfer",
+    "赴日地 L2 拓展转移段",
+    "Sun-Earth L2 Extended Transfer",
+    "#60a5fa"
+  ],
+  [
+    "toutatis_deep_space_transfer",
+    "赴 4179 图塔蒂斯小行星深空转移",
+    "Deep-Space Transfer to 4179 Toutatis",
+    "#38bdf8"
+  ],
+  [
+    "heliocentric_deep_space_escape",
+    "飞越图塔蒂斯后日心深空逃逸",
+    "Post-Toutatis Heliocentric Escape",
+    "#6366f1"
+  ],
+  [
+    "moon_to_l2_transfer",
+    "近月借力赴地月 L2 转移段",
+    "Moon-to-EML2 Transfer",
+    "#60a5fa"
+  ],
+  [
+    "pre_circ_trim_1",
+    "环月圆化前微调准备段 1",
+    "Pre-Circularization Trim Coast 1",
+    "#94a3b8"
+  ],
+  [
+    "pre_circ_trim_2",
+    "环月圆化前微调准备段 2",
+    "Pre-Circularization Trim Coast 2",
+    "#94a3b8"
+  ],
+  [
+    "finite_burn_trim_1",
+    "环月圆化修正机动 1",
+    "Lunar Orbit Trim Burn 1",
+    "#f97316"
+  ],
+  [
+    "finite_burn_trim_2",
+    "环月圆化修正机动 2",
+    "Lunar Orbit Trim Burn 2",
+    "#f97316"
+  ],
+  [
+    "finite_burn_skm",
+    "轨道维持机动 (SKM)",
+    "Station-Keeping Maneuver (SKM)",
+    "#f97316"
+  ],
+  [
+    "finite_burn_sk",
+    "地月 L2 Halo 轨道维持机动",
+    "EML2 Halo Station-Keeping Burn",
+    "#f97316"
+  ],
+  [
+    "finite_burn_prm",
+    "周期缩减/近月修正机动 (PRM)",
+    "Period Reduction Maneuver (PRM)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_deboost1",
+    "着陆器首次降轨制动 (Deboost-1)",
+    "Lander Deboost Burn 1",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_deboost2",
+    "着陆器二次降轨制动 (Deboost-2)",
+    "Lander Deboost Burn 2",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_ebn",
+    "绕地变轨加速机动 (EBN)",
+    "Earth-Bound Orbit Raising Burn (EBN)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_lbn",
+    "环月降轨制动机动 (LBN)",
+    "Lunar-Bound Orbit Lowering Burn (LBN)",
+    "#ef4444"
+  ],
+  [
+    "earth_bound_orbit_",
+    "绕地调相大椭圆轨道",
+    "Earth-Bound Phasing Orbit",
+    "#38bdf8"
+  ],
+  [
+    "vikram_free_flight",
+    "维克拉姆着陆器分离自由飞行",
+    "Vikram Lander Free Flight",
+    "#60a5fa"
+  ],
+  [
+    "vikram_deboost1_orbit",
+    "维克拉姆一次降轨过渡轨",
+    "Vikram Post-Deboost-1 Orbit",
+    "#f59e0b"
+  ],
+  [
+    "vikram_pre_landing_orbit",
+    "维克拉姆着陆前准备轨 (25×134 km)",
+    "Vikram Pre-Landing Orbit",
+    "#f97316"
+  ],
+  [
+    "finite_burn_alo",
+    "远月点降轨机动 (ALO)",
+    "Apolune Lowering Maneuver (ALO)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_plo",
+    "近月点降轨机动 (PLO)",
+    "Perilune Lowering Maneuver (PLO)",
+    "#ef4444"
+  ],
+  [
+    "circular_orbit_600km",
+    "600 km 环月圆轨道",
+    "600 km Circular Lunar Orbit",
+    "#10b981"
+  ],
+  [
+    "wsb_outbound",
+    "弱稳定边界外行转移段 (WSB)",
+    "WSB Outbound Transfer",
+    "#38bdf8"
+  ],
+  [
+    "wsb_inbound",
+    "弱稳定边界回返月球段 (WSB)",
+    "WSB Inbound Return",
+    "#60a5fa"
+  ],
+  [
+    "wsb_lunar_approach",
+    "WSB 低能近月逼近捕获段",
+    "WSB Low-Energy Lunar Approach",
+    "#f59e0b"
+  ],
+  [
+    "finite_burn_wsb_dsm",
+    "WSB 深空轨迹修正机动",
+    "WSB Deep-Space Maneuver",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_sep_resonance",
+    "电推月球共振入轨机动",
+    "SEP Lunar Resonance Maneuver",
+    "#a855f7"
+  ],
+  [
+    "finite_burn_sep_science",
+    "电推科学轨道调整机动",
+    "SEP Science Orbit Maneuver",
+    "#a855f7"
+  ],
+  [
+    "lunar_resonance_phasing",
+    "月球引力共振调相段",
+    "Lunar Resonance Phasing",
+    "#60a5fa"
+  ],
+  [
+    "lunar_resonance_coast",
+    "月球引力共振滑行段",
+    "Lunar Resonance Coast",
+    "#38bdf8"
+  ],
+  [
+    "polar_science_orbit",
+    "环月极地科学工作轨道",
+    "Polar Lunar Science Orbit",
+    "#10b981"
+  ],
+  [
+    "polar_science_100km",
+    "100 km 环月极地科学轨道",
+    "100 km Polar Science Orbit",
+    "#10b981"
+  ],
+  [
+    "polar_mapping_100km",
+    "100 km 环月极轨测绘轨道",
+    "100 km Polar Mapping Orbit",
+    "#10b981"
+  ],
+  [
+    "polar_mapping_5h",
+    "5 小时环月极轨测绘轨道",
+    "5-Hour Polar Mapping Orbit",
+    "#10b981"
+  ],
+  [
+    "extended_low_orbit_50km",
+    "50 km 拓展低月轨科学探测",
+    "50 km Extended Low Lunar Orbit",
+    "#10b981"
+  ],
+  [
+    "extended_mapping_23km",
+    "23 km 超低轨拓展重力测绘",
+    "23 km Extended Gravity Mapping",
+    "#10b981"
+  ],
+  [
+    "extended_mapping_40km",
+    "40 km 拓展低轨测绘",
+    "40 km Extended Mapping Orbit",
+    "#10b981"
+  ],
+  [
+    "ultra_low_mapping_30km",
+    "30 km 超低轨收官测绘",
+    "30 km Ultra-Low Mapping Orbit",
+    "#10b981"
+  ],
+  [
+    "ultra_low_science_orbit",
+    "超低月轨大气科学探测",
+    "Ultra-Low Lunar Science Orbit",
+    "#10b981"
+  ],
+  [
+    "gravity_mapping_55km",
+    "55 km 主任务重力场测绘轨",
+    "55 km Primary Gravity Mapping",
+    "#10b981"
+  ],
+  [
+    "commissioning_orbit_250km",
+    "250 km 在轨调试轨道",
+    "250 km Commissioning Orbit",
+    "#60a5fa"
+  ],
+  [
+    "extended_transfer_23km",
+    "降至 23 km 拓展轨过渡段",
+    "Transfer to 23 km Extended Orbit",
+    "#f59e0b"
+  ],
+  [
+    "extended_transfer_30km",
+    "降至 30 km 拓展轨过渡段",
+    "Transfer to 30 km Extended Orbit",
+    "#f59e0b"
+  ],
+  [
+    "extended_transfer_40km",
+    "降至 40 km 拓展轨过渡段",
+    "Transfer to 40 km Extended Orbit",
+    "#f59e0b"
+  ],
+  [
+    "xm_transfer_50km",
+    "降至 50 km 拓展轨过渡段",
+    "Transfer to 50 km Extended Orbit",
+    "#f59e0b"
+  ],
+  [
+    "intermediate_orbit_2400km",
+    "2,400 km 环月过渡轨道",
+    "2,400 km Intermediate Lunar Orbit",
+    "#60a5fa"
+  ],
+  [
+    "intermediate_orbit_800km",
+    "800 km 环月过渡轨道",
+    "800 km Intermediate Lunar Orbit",
+    "#60a5fa"
+  ],
+  [
+    "intermediate_orbit_4h",
+    "4 小时环月过渡轨道",
+    "4-Hour Intermediate Lunar Orbit",
+    "#60a5fa"
+  ],
+  [
+    "intermediate_orbit_3.5h",
+    "3.5 小时环月过渡轨道",
+    "3.5-Hour Intermediate Lunar Orbit",
+    "#60a5fa"
+  ],
+  [
+    "period_reduction_5h",
+    "5 小时周期缩减过渡轨",
+    "5-Hour Period Reduction Orbit",
+    "#60a5fa"
+  ],
+  [
+    "period_reduction_2.7h",
+    "2.7 小时周期缩减过渡轨",
+    "2.7-Hour Period Reduction Orbit",
+    "#60a5fa"
+  ],
+  [
+    "phasing_loop_",
+    "地球调相大椭圆环",
+    "Earth Phasing Loop",
+    "#38bdf8"
+  ],
+  [
+    "phasing_orbit_",
+    "绕地调相轨道",
+    "Earth Phasing Orbit",
+    "#38bdf8"
+  ],
+  [
+    "lunar_transfer_approach",
+    "地月转移近月逼近段",
+    "Lunar Transfer Approach",
+    "#60a5fa"
+  ],
+  [
+    "lunar_transfer",
+    "地月转移轨道段",
+    "Translunar Transfer",
+    "#38bdf8"
+  ],
+  [
+    "l2_lissajous_orbit",
+    "地月 L2 丽莎如轨道驻留",
+    "Earth-Moon L2 Lissajous Orbit",
+    "#10b981"
+  ],
+  [
+    "equatorial_lunar_science_orbit",
+    "环月赤道科学轨道",
+    "Equatorial Lunar Science Orbit",
+    "#10b981"
+  ],
+  [
+    "science_transfer",
+    "入科学轨道过渡段",
+    "Science Orbit Transfer",
+    "#60a5fa"
+  ],
+  [
+    "mapping_trim_coast",
+    "测绘轨道维持滑行段",
+    "Mapping Trim Coast",
+    "#94a3b8"
+  ],
+  [
+    "deorbit_align",
+    "受控撞月离轨对准段",
+    "Deorbit Alignment Coast",
+    "#f97316"
+  ],
+  [
+    "post_lod_geocentric_loop",
+    "离月后绕地拓展环",
+    "Post-LOD Geocentric Loop",
+    "#6366f1"
+  ],
+  [
+    "finite_burn_lod",
+    "离月逃逸机动 (LOD)",
+    "Lunar Orbit Departure Burn (LOD)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_lti",
+    "月球转移入轨机动 (LTI)",
+    "Lunar Transfer Insertion Burn (LTI)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_map_trim",
+    "测绘轨道修整机动",
+    "Mapping Orbit Trim Burn",
+    "#f97316"
+  ],
+  [
+    "finite_burn_peri_trim",
+    "近月点高度修整机动",
+    "Perilune Trim Burn",
+    "#f97316"
+  ],
+  [
+    "finite_burn_olm",
+    "环月降轨机动 (OLM)",
+    "Orbit Lowering Maneuver (OLM)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_om30",
+    "30 km 轨道降轨机动",
+    "30 km Orbit Maneuver",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_om40",
+    "40 km 轨道降轨机动",
+    "40 km Orbit Maneuver",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_p1",
+    "地球调相加速机动 P1",
+    "Phasing Perigee Burn P1",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_p2",
+    "地球调相加速机动 P2",
+    "Phasing Perigee Burn P2",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_pm",
+    "调相变轨机动 (PM)",
+    "Phasing Maneuver (PM)",
+    "#ef4444"
+  ],
+  [
+    "finite_burn_xm",
+    "拓展任务降轨机动 (XM)",
+    "Extended Mission Burn (XM)",
+    "#f97316"
+  ],
+  [
+    "farside_impact",
+    "月背受控撞击末段",
+    "Lunar Farside Impact",
+    "#ef4444"
+  ],
+  [
+    "gill_crater_impact",
+    "吉尔陨石坑受控撞月",
+    "Gill Crater Controlled Impact",
+    "#ef4444"
+  ],
+  [
+    "lacus_excellentiae_impact",
+    "卓越湖受控撞月",
+    "Lacus Excellentiae Impact",
+    "#ef4444"
+  ],
+  [
+    "north_pole_impact",
+    "月球北极受控撞击",
+    "Lunar North Pole Impact",
+    "#ef4444"
+  ],
+  [
+    "south_pole_impact",
+    "月球南极受控撞击",
+    "Lunar South Pole Impact",
+    "#ef4444"
+  ],
+  [
+    "lunar_surface_impact",
+    "受控撞击月面末段",
+    "Lunar Surface Impact",
+    "#ef4444"
   ]
 ]

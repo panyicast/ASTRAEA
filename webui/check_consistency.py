@@ -126,17 +126,19 @@ def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
             schema_missing.append(f"{mid}.trajectory(empty)")
 
         for ph in data.get("phases", []):
-            pid = str(ph.get("id", ""))
+            pid = str(ph.get("phase") or ph.get("id") or "")
             cn = str(ph.get("name_cn", ""))
             en = str(ph.get("name_en", ""))
             if "_" in pid and (cn == pid or en == pid):
                 raw_phase_fallbacks.append(f"{mid}:{pid}")
 
         img = data.get("spacecraft_image")
-        if isinstance(img, dict) and img.get("path"):
-            img_path = WEBUI / img["path"]
-            if not img_path.exists():
-                missing_images.append(f"{mid}:{img['path']}")
+        if isinstance(img, dict):
+            raw_img = img.get("url") or img.get("path")
+            if isinstance(raw_img, str) and raw_img.strip():
+                rel = raw_img.strip().removeprefix("./").removeprefix("/")
+                if not (WEBUI / rel).exists():
+                    missing_images.append(f"{mid}:{raw_img}")
 
     if schema_missing:
         errors.append(f"Schema violations ({len(schema_missing)}): {schema_missing[:10]}")
@@ -181,18 +183,28 @@ def check_missions_todo(catalog_ids: set[str]) -> list[str]:
             f"MISSIONS_TODO.md summary table sum ({domain_sum_done}/{domain_sum_todo}) != 合计 {declared_total}"
         )
 
-    # Verify every checked-off (`MISSION_ID`) tag in MISSIONS_TODO.md exists in catalog.json
-    checked_ids: list[str] = []
+    # Verify every catalog mission ID is checked off in MISSIONS_TODO.md and summary matches catalog count
+    checked_ids: set[str] = set()
     id_re = re.compile(r"`([A-Z0-9][A-Z0-9_a-z]+)`")
     for line in lines:
         if line.lstrip().startswith("- [x] "):
             for tok in id_re.findall(line):
                 if tok in catalog_ids:
-                    checked_ids.append(tok)
+                    checked_ids.add(tok)
+
+    if domain_sum_done != len(catalog_ids):
+        errors.append(
+            f"MISSIONS_TODO.md done count ({domain_sum_done}) != catalog.json count ({len(catalog_ids)})"
+        )
+    missing_in_todo = sorted(catalog_ids - checked_ids)
+    if missing_in_todo:
+        errors.append(
+            f"Catalog missions missing [x] entry in MISSIONS_TODO.md ({len(missing_in_todo)}): {missing_in_todo[:10]}"
+        )
 
     print(
         f"[CHECK] MISSIONS_TODO.md summary={domain_sum_done} done / {domain_sum_todo} pending "
-        f"(total {domain_sum_done + domain_sum_todo}; {len(checked_ids)} catalog IDs linked)"
+        f"(total {domain_sum_done + domain_sum_todo}; {len(checked_ids)}/{len(catalog_ids)} catalog IDs linked)"
     )
     return errors
 
