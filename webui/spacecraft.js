@@ -2441,299 +2441,337 @@ function buildIkarosModel() {
   return { model: root, plume, parts: {} };
 }
 
-// 6.11 Soviet Venera 7 (3V bus + 1m titanium spherical descent capsule + umbrella HGA + twin solar panels)
+// 6.11 Soviet Venera 7 (3V compact bus + 1m titanium egg-shaped pressure lander + umbrella-ribbed HGA + domed-tip wings)
 function buildVenera7Model() {
   const root = new THREE.Group();
-  const bus = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.42, 0.48, 1.35, 24),
-    new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.65, roughness: 0.35 })
-  );
+  const oliveBusMat = new THREE.MeshStandardMaterial({ color: 0x6b7c6e, metalness: 0.58, roughness: 0.38 });
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.36, 20), oliveBusMat);
   root.add(bus);
-  // Iconic spherical titanium pressure-hull lander on top
-  const lander = new THREE.Mesh(
-    new THREE.SphereGeometry(0.50, 24, 18),
-    new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.72, roughness: 0.28 })
-  );
-  lander.position.y = 1.05;
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.05, 20), MAT.goldFoil);
+  collar.position.y = 0.14;
+  root.add(collar);
+  // Iconic 1 m dark titanium egg-shaped pressure-hull lander on top
+  const lander = new THREE.Mesh(new THREE.SphereGeometry(0.16, 22, 16), MAT.titanium);
+  lander.scale.set(1.0, 1.12, 1.0);
+  lander.position.y = 0.33;
   root.add(lander);
-  // Side-mounted parabolic umbrella HGA
-  const dish = new THREE.Mesh(
-    new THREE.SphereGeometry(0.65, 24, 12, 0, Math.PI * 2, 0, 0.55),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
-  );
-  dish.position.set(0.85, 0.05, 0);
+  // Side-mounted folding umbrella-ribbed parabolic HGA dish (signature 3V feature)
+  const dish = createParabolicDish(0.27, 0.085, MAT.silverMetal, { ribs: 8, rimMat: MAT.whiteThermal, feedScale: 0.9 });
+  dish.position.set(0.24, 0.02, 0);
   dish.rotation.z = -Math.PI / 2;
   root.add(dish);
-  // Twin solar wings
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.5, roughness: 0.35 });
+  // Twin short solar wings with hemispherical thermal-radiator end domes
+  const wingL = createSolarWing(-1, 2, 0.34, 0.16, { yokeLen: 0.08 });
+  wingL.position.set(0, -0.02, -0.14);
+  wingL.rotation.y = Math.PI / 2;
+  const wingR = createSolarWing(1, 2, 0.34, 0.16, { yokeLen: 0.08 });
+  wingR.position.set(0, -0.02, 0.14);
+  wingR.rotation.y = Math.PI / 2;
+  root.add(wingL, wingR);
   for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.75, 1.45), wingMat);
-    wing.position.set(0, -0.1, s * 1.18);
-    root.add(wing);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), MAT.whiteThermal);
+    dome.position.set(0, -0.02, s * 0.58);
+    root.add(dome);
   }
-  const { group: eng, plume } = makeEngineNozzle(0.18, 0.32, 0xf97316);
-  eng.position.y = -0.82;
+  const { group: eng, plume } = createEngineNozzle(0.024, 0.048, 0.09);
+  eng.position.y = -0.20;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.12 Soviet Venera 9 (4V-1 heavy toroidal propellant bus + 2.4m spherical descent shell + twin large solar arrays)
+// 6.12 Soviet Venera 9 (4V-1 heavy orbiter + olive-green pressurized torus + 2.4m white spherical lander + side HGA)
 function buildVenera9Model() {
   const root = new THREE.Group();
-  const cyl = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.55, 0.58, 1.55, 28),
-    new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.6, roughness: 0.35 })
-  );
+  const oliveTorusMat = new THREE.MeshStandardMaterial({ color: 0x4d6b53, metalness: 0.52, roughness: 0.42 });
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.40, 24), MAT.whiteThermal);
   root.add(cyl);
-  // Iconic 4V-1 lower toroidal instrument bay
-  const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(0.72, 0.24, 16, 32),
-    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.75, roughness: 0.3 })
-  );
+  // Iconic 4V-1 lower pressurized toroidal instrument bay
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.072, 14, 28), oliveTorusMat);
   torus.rotation.x = Math.PI / 2;
-  torus.position.y = -0.58;
+  torus.position.y = -0.16;
   root.add(torus);
-  // Upper spherical descent module aeroshell (2.4 m diameter)
-  const sphere = new THREE.Mesh(
-    new THREE.SphereGeometry(0.76, 28, 20),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.45 })
-  );
-  sphere.position.y = 1.32;
+  // Dark metallic separation adapter + upper 2.4 m white spherical descent aeroshell
+  const adapter = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.08, 20), MAT.titanium);
+  adapter.position.y = 0.23;
+  root.add(adapter);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), MAT.whiteThermal);
+  sphere.position.y = 0.46;
   root.add(sphere);
-  // Side 1.6 m HGA dish
-  const dish = new THREE.Mesh(
-    new THREE.SphereGeometry(0.58, 24, 12, 0, Math.PI * 2, 0, 0.55),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.5, roughness: 0.38, side: THREE.DoubleSide })
-  );
-  dish.position.set(0.92, 0.15, 0);
+  const seam = new THREE.Mesh(new THREE.TorusGeometry(0.242, 0.010, 8, 24), MAT.goldFoil);
+  seam.rotation.x = Math.PI / 2;
+  seam.position.y = 0.46;
+  root.add(seam);
+  // Side 1.6 m parabolic HGA dish
+  const dish = createParabolicDish(0.22, 0.065, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  dish.position.set(0.26, 0.04, 0);
   dish.rotation.z = -Math.PI / 2;
   root.add(dish);
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.3 });
-  for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.85, 2.0), wingMat);
-    wing.position.set(0, 0.0, s * 1.58);
-    root.add(wing);
-  }
-  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0xfb923c);
-  eng.position.y = -0.98;
+  const wingL = createSolarWing(-1, 2, 0.44, 0.20, { yokeLen: 0.10 });
+  wingL.position.set(0, -0.02, -0.18);
+  wingL.rotation.y = Math.PI / 2;
+  const wingR = createSolarWing(1, 2, 0.44, 0.20, { yokeLen: 0.10 });
+  wingR.position.set(0, -0.02, 0.18);
+  wingR.rotation.y = Math.PI / 2;
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.24;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.13 Soviet Venera 15 (4V-2 extended bus + iconic 6m x 1.4m Polyus-V SAR parabolic radar antenna + 2.6m HGA)
+// 6.13 Soviet Venera 15 (4V-2 elongated bus + iconic 6m x 1.4m Polyus-V curved SAR mesh antenna + 1m altimeter dish, NO lander)
 function buildVenera15Model() {
   const root = new THREE.Group();
-  const cyl = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.54, 0.58, 1.95, 28),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.32 })
-  );
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.50, 24), MAT.silverMetal);
   root.add(cyl);
-  const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(0.74, 0.24, 16, 32),
-    new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.78, roughness: 0.28 })
-  );
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.068, 14, 28), MAT.goldFoil);
   torus.rotation.x = Math.PI / 2;
-  torus.position.y = -0.78;
+  torus.position.y = -0.20;
   root.add(torus);
-  // Iconic top-mounted Polyus-V SAR cylindrical-parabolic radar antenna (6m x 1.4m)
-  const sar = new THREE.Mesh(
-    new THREE.BoxGeometry(2.4, 0.55, 0.12),
-    new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.68, roughness: 0.35 })
+  // Iconic top-mounted Polyus-V 6m x 1.4m curved cylindrical-parabolic SAR radar antenna
+  const sarGroup = new THREE.Group();
+  sarGroup.position.set(0, 0.40, 0);
+  sarGroup.rotation.x = 0.24;
+  const sarMeshMat = new THREE.MeshStandardMaterial({
+    color: 0xeab308, metalness: 0.72, roughness: 0.34, side: THREE.DoubleSide,
+  });
+  const sarCurve = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.32, 0.96, 20, 1, true, -0.52, 1.04),
+    sarMeshMat
   );
-  sar.position.set(0, 1.38, 0);
-  sar.rotation.x = 0.22;
-  root.add(sar);
+  sarCurve.rotation.z = Math.PI / 2;
+  sarCurve.position.y = -0.20;
+  sarGroup.add(sarCurve);
+  // Structural backing ribs & feed waveguide bar
+  for (const xOff of [-0.36, 0, 0.36]) {
+    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.14, 0.025), MAT.titanium);
+    strut.position.set(xOff, -0.06, 0);
+    sarGroup.add(strut);
+  }
+  const feedBar = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.024, 0.024), MAT.whiteThermal);
+  feedBar.position.set(0, 0.16, 0);
+  sarGroup.add(feedBar);
+  root.add(sarGroup);
+  // Secondary 1 m radio-altimeter dish on forward deck
+  const altDish = createParabolicDish(0.12, 0.035, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  altDish.position.set(0.14, 0.26, 0.16);
+  altDish.rotation.x = 0.4;
+  root.add(altDish);
   // Side 2.6 m communications HGA dish
-  const hga = new THREE.Mesh(
-    new THREE.SphereGeometry(0.68, 24, 12, 0, Math.PI * 2, 0, 0.55),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
-  );
-  hga.position.set(0.95, 0.2, 0);
+  const hga = createParabolicDish(0.24, 0.072, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  hga.position.set(0.26, 0.04, 0);
   hga.rotation.z = -Math.PI / 2;
   root.add(hga);
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.55, roughness: 0.32 });
-  for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.92, 2.2), wingMat);
-    wing.position.set(0, 0.05, s * 1.72);
-    root.add(wing);
-  }
-  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0xf97316);
-  eng.position.y = -1.16;
+  const wingL = createSolarWing(-1, 2, 0.42, 0.19, { yokeLen: 0.10 });
+  wingL.position.set(0, 0.0, -0.18);
+  wingL.rotation.y = Math.PI / 2;
+  const wingR = createSolarWing(1, 2, 0.42, 0.19, { yokeLen: 0.10 });
+  wingR.position.set(0, 0.0, 0.18);
+  wingR.rotation.y = Math.PI / 2;
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.28;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.14 Soviet Vega 1 (5VK comet flyby bus + Whipple dust bumper shields + ASP-G scan platform + twin wide solar wings)
+// 6.14 Soviet Vega 1 (5VK Venus+Halley flagship: dark Whipple comet dust shields, wide 10m 3-panel wings, ASP-G optical platform, Venus sphere)
 function buildVega1Model() {
   const root = new THREE.Group();
-  const bus = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.52, 0.56, 1.65, 28),
-    new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.65, roughness: 0.32 })
-  );
+  const dustMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.36 });
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.44, 24), MAT.silverMetal);
   root.add(bus);
-  // Gold MLI lower torus + dual-layer Halley comet dust shield
-  const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(0.72, 0.22, 16, 32),
-    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.25 })
-  );
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.065, 14, 28), MAT.goldFoil);
   torus.rotation.x = Math.PI / 2;
-  torus.position.y = -0.62;
+  torus.position.y = -0.16;
   root.add(torus);
-  const dustShield = new THREE.Mesh(
-    new THREE.BoxGeometry(1.5, 1.35, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.4 })
-  );
-  dustShield.position.set(0, 0.05, 0.72);
-  root.add(dustShield);
-  // ASP-G optical tracking platform boom (for 1P/Halley nucleus imaging)
-  const boom = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.05, 0.05, 1.1, 12),
-    new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.3 })
-  );
-  boom.position.set(0.85, -0.35, 0.35);
+  // Signature dual-layer Whipple Halley comet dust bumper shields wrapping front & sides
+  const frontShield = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.42, 0.025), dustMat);
+  frontShield.position.set(0, 0.02, 0.24);
+  root.add(frontShield);
+  for (const s of [-1, 1]) {
+    const sideShield = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.38, 0.34), dustMat);
+    sideShield.position.set(s * 0.24, 0.02, 0.08);
+    sideShield.rotation.y = s * 0.18;
+    root.add(sideShield);
+  }
+  // Top spherical Venus lander + balloon capsule (pre-release stack)
+  const venusPod = new THREE.Mesh(new THREE.SphereGeometry(0.21, 22, 16), MAT.whiteThermal);
+  venusPod.position.y = 0.42;
+  root.add(venusPod);
+  // Articulated ASP-G optical Halley tracking scan platform on side boom
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.38, 10), MAT.silverMetal);
+  boom.position.set(0.28, -0.10, 0.12);
   boom.rotation.z = -Math.PI / 3;
   root.add(boom);
-  const camHead = new THREE.Mesh(
-    new THREE.BoxGeometry(0.32, 0.28, 0.36),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.35 })
-  );
-  camHead.position.set(1.32, -0.62, 0.42);
+  const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.10, 0.13), MAT.goldFoil);
+  camHead.position.set(0.44, -0.20, 0.14);
   root.add(camHead);
-  // Top HGA dish
-  const dish = new THREE.Mesh(
-    new THREE.SphereGeometry(0.62, 24, 12, 0, Math.PI * 2, 0, 0.55),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
-  );
-  dish.position.set(0, 1.05, 0);
-  root.add(dish);
-  // Iconic 10 m span twin angled solar arrays
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.3 });
-  for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.85, 0.06), wingMat);
-    wing.position.set(s * 1.85, 0.15, -0.15);
-    root.add(wing);
-  }
-  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0x38bdf8);
-  eng.position.y = -1.02;
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.06, 12), MAT.titanium);
+  lens.rotation.x = Math.PI / 2;
+  lens.position.set(0.44, -0.20, 0.22);
+  root.add(lens);
+  // Iconic 10 m span wide 3-panel twin solar arrays
+  const wingL = createSolarWing(-1, 3, 0.66, 0.22, { yokeLen: 0.10 });
+  wingL.position.set(-0.22, 0.04, -0.04);
+  const wingR = createSolarWing(1, 3, 0.66, 0.22, { yokeLen: 0.10 });
+  wingR.position.set(0.22, 0.04, -0.04);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.26;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.15 NASA Pioneer Venus 2 Multiprobe (2.5 m spin-stabilized cylinder + 1 Large Probe + 3 Small Probes)
+// 6.15 NASA Pioneer Venus 2 Multiprobe (Matches Pioneer Venus 1 scale: 2.5m solar drum + 1 white Large Probe + 3 gold Small Probes)
 function buildPioneerVenus2Model() {
   const root = new THREE.Group();
-  // Main spin-stabilized cylindrical bus wrapped in dark solar cells
-  const bus = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.95, 0.95, 0.65, 32),
-    new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.55, roughness: 0.35 })
-  );
+  // Spin-stabilized 2.5 m cylindrical solar drum (same scale as Pioneer Venus 1)
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.20, 28), MAT.solarBlue);
   root.add(bus);
-  // Gold MLI lower equipment deck
-  const deck = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.92, 0.85, 0.22, 32),
-    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.28 })
-  );
-  deck.position.y = -0.42;
-  root.add(deck);
-  // Central Large Probe (1.5 m conical carbon-phenolic aeroshell)
-  const largeProbe = new THREE.Mesh(
-    new THREE.ConeGeometry(0.58, 0.55, 24),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.45 })
-  );
-  largeProbe.position.set(0, 0.62, 0);
+  const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.025, 28), MAT.goldFoil);
+  topDeck.position.y = 0.11;
+  root.add(topDeck);
+  const botDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.28, 0.06, 28), MAT.silverMetal);
+  botDeck.position.y = -0.13;
+  root.add(botDeck);
+  // Central 1.5 m conical Large Probe (white aeroshell + dark carbon-phenolic heatshield ring)
+  const largeProbe = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.18, 24), MAT.whiteThermal);
+  largeProbe.position.set(0, 0.22, 0);
   root.add(largeProbe);
-  // Three Small Probes mounted around the top deck at 120° intervals
-  const smallMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.65, roughness: 0.35 });
+  const largeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.18, 0.025, 24), MAT.titanium);
+  largeBase.position.set(0, 0.135, 0);
+  root.add(largeBase);
+  // Three Small Probes mounted symmetrically at 120° around top deck
   for (let i = 0; i < 3; i++) {
     const a = (i * 2 * Math.PI) / 3 + Math.PI / 6;
-    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.30, 18), smallMat);
-    sp.position.set(0.66 * Math.cos(a), 0.46, 0.66 * Math.sin(a));
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.10, 18), MAT.goldFoil);
+    sp.position.set(0.23 * Math.cos(a), 0.17, 0.23 * Math.sin(a));
     root.add(sp);
   }
-  const { group: eng, plume } = makeEngineNozzle(0.14, 0.24, 0xfbbf24);
-  eng.position.y = -0.62;
+  const { group: eng, plume } = createEngineNozzle(0.022, 0.044, 0.08);
+  eng.position.y = -0.17;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.16 UNISEC SHIN'EN / UNITEC-1 (20 kg compact university deep-space cube, passive ballistic)
+// 6.16 UNISEC SHIN'EN / UNITEC-1 (20 kg compact 35cm university deep-space micro-cube, passive ballistic)
 function buildShinEnModel() {
   const root = new THREE.Group();
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.75, 0.68, 0.68),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.32 })
-  );
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.22), MAT.titanium);
   root.add(body);
-  // Solar cell patches on faces + gold thermal frame
-  const panelMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.5, roughness: 0.28 });
+  // Solar cell patches on 4 side faces + gold thermal top plate
   for (const s of [-1, 1]) {
-    const px = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.54, 0.54), panelMat);
-    px.position.x = s * 0.39;
-    root.add(px);
+    const px = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.17, 0.17), MAT.solarBlue);
+    px.position.x = s * 0.125;
+    const pz = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.17, 0.015), MAT.solarBlue);
+    pz.position.z = s * 0.115;
+    root.add(px, pz);
   }
-  const goldCap = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.06, 0.62),
-    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.85, roughness: 0.25 })
-  );
-  goldCap.position.y = 0.36;
+  const goldCap = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.02, 0.20), MAT.goldFoil);
+  goldCap.position.y = 0.12;
   root.add(goldCap);
-  // Patch & whip telemetry antennas
-  const whip = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.015, 0.015, 0.85, 8),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.2 })
-  );
-  whip.position.set(0.18, 0.72, 0.18);
-  root.add(whip);
+  // Four delicate canted whip telemetry antennas
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    const whip = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.30, 6), MAT.silverMetal);
+    whip.position.set(0.14 * Math.cos(a), 0.20, 0.14 * Math.sin(a));
+    whip.rotation.z = -Math.cos(a) * 0.45;
+    whip.rotation.x = Math.sin(a) * 0.45;
+    root.add(whip);
+  }
   return { model: root, plume: null, parts: {} };
 }
 
-// 6.17 Soviet Venera 13 (4V-1M flyby relay bus + spherical 2.4 m descent aeroshell + twin solar wings)
+// 6.17 Soviet Venera 13 (4V-1M gold-MLI flyby relay bus + striped 2.4m descent sphere + braking ring + magnetometer boom)
 function buildVenera13Model() {
   const root = new THREE.Group();
-  const bus = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.54, 0.58, 1.55, 28),
-    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.32 })
-  );
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.38, 24), MAT.goldFoil);
   root.add(bus);
-  // Gold MLI lower instrument torus
-  const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(0.74, 0.20, 16, 32),
-    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.26 })
-  );
+  // Metallic silver lower instrument torus (visually distinct from Venera 9's olive torus)
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.064, 14, 28), MAT.silverMetal);
   torus.rotation.x = Math.PI / 2;
-  torus.position.y = -0.56;
+  torus.position.y = -0.15;
   root.add(torus);
-  // Top 2.4 m white thermal-shield spherical descent module (color panorama lander inside)
-  const sphere = new THREE.Mesh(
-    new THREE.SphereGeometry(0.72, 24, 18),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.45 })
-  );
-  sphere.position.y = 1.25;
+  // Top 2.4 m white thermal-shield spherical descent module + aerodynamic ring
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 18), MAT.whiteThermal);
+  sphere.position.y = 0.42;
   root.add(sphere);
-  // Parabolic side HGA dish
-  const dish = new THREE.Mesh(
-    new THREE.SphereGeometry(0.55, 20, 12, 0, Math.PI * 2, 0, 0.55),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.38, side: THREE.DoubleSide })
-  );
-  dish.position.set(0, 0.15, 0.78);
-  dish.rotation.x = Math.PI / 2;
+  const aeroRing = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.018, 10, 24), MAT.titanium);
+  aeroRing.rotation.x = Math.PI / 2;
+  aeroRing.position.y = 0.36;
+  root.add(aeroRing);
+  // Large tilted white parabolic HGA dish on front
+  const dish = createParabolicDish(0.25, 0.072, MAT.whiteThermal, { rimMat: MAT.goldFoil });
+  dish.position.set(0, 0.04, 0.25);
+  dish.rotation.x = Math.PI / 2 - 0.15;
   root.add(dish);
-  // Twin solar wings
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.55, roughness: 0.32 });
-  for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.72, 0.06), wingMat);
-    wing.position.set(s * 1.65, -0.05, 0);
-    root.add(wing);
-  }
-  const { group: eng, plume } = makeEngineNozzle(0.24, 0.40, 0x38bdf8);
-  eng.position.y = -0.96;
+  // Extended solar-wind / magnetometer boom on opposite side
+  const magBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.010, 0.56, 8), MAT.silverMetal);
+  magBoom.rotation.x = Math.PI / 2;
+  magBoom.position.set(0, -0.04, -0.44);
+  root.add(magBoom);
+  const magTip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), MAT.goldFoil);
+  magTip.position.set(0, -0.04, -0.72);
+  root.add(magTip);
+  // Twin angled solar wings
+  const wingL = createSolarWing(-1, 2, 0.46, 0.20, { yokeLen: 0.10 });
+  wingL.position.set(-0.18, -0.02, 0);
+  const wingR = createSolarWing(1, 2, 0.46, 0.20, { yokeLen: 0.10 });
+  wingR.position.set(0.18, -0.02, 0);
+  root.add(wingL, wingR);
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.22;
   root.add(eng);
   return { model: root, plume, parts: {} };
 }
 
-// 6.18 Soviet Vega 2 (5VK sister flagship, reusing Vega 5VK architecture with distinct thermal accent)
+// 6.18 Soviet Vega 2 (5VK Halley-cruise post-Venus configuration: open gold lander adapter ring + silver Whipple shield + dual plasma-wave booms)
 function buildVega2Model() {
-  return buildVega1Model();
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.44, 24), MAT.whiteThermal);
+  root.add(bus);
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.065, 14, 28), MAT.goldFoil);
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.16;
+  root.add(torus);
+  // Open gold-rimmed lander adapter ring (post-Venus deployment) + top HGA dish
+  const adapterRing = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.022, 10, 24), MAT.goldFoil);
+  adapterRing.rotation.x = Math.PI / 2;
+  adapterRing.position.y = 0.24;
+  root.add(adapterRing);
+  const dish = createParabolicDish(0.22, 0.065, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  dish.position.set(0, 0.27, 0.06);
+  dish.rotation.x = 0.25;
+  root.add(dish);
+  // Angled silver-titanium Whipple comet dust shield
+  const shield = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.42, 0.024), MAT.silverTile);
+  shield.position.set(0, 0.02, 0.24);
+  root.add(shield);
+  // Articulated ASP-G optical tracking platform rotated forward
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.40, 10), MAT.silverMetal);
+  boom.position.set(-0.28, -0.08, 0.14);
+  boom.rotation.z = Math.PI / 3;
+  root.add(boom);
+  const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.10, 0.14), MAT.goldFoil);
+  camHead.position.set(-0.45, -0.18, 0.16);
+  root.add(camHead);
+  // Wide 10 m 3-panel twin solar arrays + wingtip APV-N plasma-wave antenna booms
+  const wingL = createSolarWing(-1, 3, 0.66, 0.22, { yokeLen: 0.10, frameMat: MAT.silverTile });
+  wingL.position.set(-0.22, 0.04, -0.04);
+  const wingR = createSolarWing(1, 3, 0.66, 0.22, { yokeLen: 0.10, frameMat: MAT.silverTile });
+  wingR.position.set(0.22, 0.04, -0.04);
+  root.add(wingL, wingR);
+  for (const s of [-1, 1]) {
+    const plasmaBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 6), MAT.goldFoil);
+    plasmaBoom.position.set(s * 0.96, 0.24, -0.04);
+    plasmaBoom.rotation.z = -s * 0.25;
+    root.add(plasmaBoom);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.y = -0.26;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
 }
 
 // ==================== PUBLIC FACTORY ====================

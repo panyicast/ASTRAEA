@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createSpacecraftAssembly } from "./spacecraft.js?v=5";
+import { createSpacecraftAssembly } from "./spacecraft.js?v=7";
 import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js?v=13";
 import {
   astroMat3ToThreeElements,
@@ -1329,7 +1329,7 @@ function getPointPos(traj, idx, frame) {
   if (frame === "MECI") return (traj.r_target || traj.r_meci || traj.r_eme2000)[idx];
   if (frame === "VCI") return (traj.r_target || traj.r_vci || traj.r_eme2000)[idx];
   if (frame === "MCI") return (traj.r_mci || traj.r_eme2000)[idx];
-  if (frame === "LCI") return traj.r_lci[idx];
+  if (frame === "LCI") return (traj.r_lci || traj.r_target || traj.r_eme2000)[idx];
   if (frame === "SYNODIC") {
     const p = traj.r_synodic[idx];
     const rm = traj.r_moon_eme2000[idx];
@@ -1794,9 +1794,9 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   const pIdx = traj.phase_idx[i0];
   const ph = (phases || mission.phases)[pIdx] || { name_cn: "—", color: "#94a3b8", phase: "" };
   const ve = traj.v_eme2000[i0];
-  const vl = traj.v_lci[i0];
+  const vl = (traj.v_lci || traj.v_target || traj.v_eme2000)[i0];
   const vh = (traj.v_helio || traj.v_eme2000)[i0];
-  const vm = (traj.v_target || traj.v_mci || traj.v_lci)[i0];
+  const vm = (traj.v_target || traj.v_mci || traj.v_lci || traj.v_eme2000)[i0];
 
   if (state.frame === "HELIO") {
     astroToThreeInto(vh, _dirVec);
@@ -3436,7 +3436,7 @@ function renderDossier() {
   requestAnimationFrame(() => {
     const tDays = tr.jd.map((j) => j - tr.jd[0]);
     const vEci = ((marsMode || outerMode || innerMode) && tr.v_helio ? tr.v_helio : tr.v_eme2000).map((v) => Math.hypot(v[0], v[1], v[2]));
-    const vLci = (innerMode && tr.v_target ? tr.v_target : marsMode && tr.v_mci ? tr.v_mci : tr.v_lci).map((v) => Math.hypot(v[0], v[1], v[2]));
+    const vLci = (innerMode && tr.v_target ? tr.v_target : marsMode && tr.v_mci ? tr.v_mci : (tr.v_lci || tr.v_target || tr.v_eme2000)).map((v) => Math.hypot(v[0], v[1], v[2]));
 
     const cDist = document.getElementById("chart-dist");
     const cVel = document.getElementById("chart-vel");

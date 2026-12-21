@@ -4708,6 +4708,7 @@ def read_inner_planet_csv_trajectory(
             "v_helio": v_helio,
             "r_target": r_target,
             "v_target": v_target,
+            "v_lci": v_target,
             "r_earth_helio": r_earth_helio,
             "r_mercury_helio": r_mercury_helio,
             "r_venus_helio": r_venus_helio,
