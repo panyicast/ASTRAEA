@@ -1817,9 +1817,9 @@ def reconstruct_messenger(
     raw_t_12h = coe_12h["period_s"] if math.isfinite(coe_12h["period_s"]) else 12.0 * 3600.0
     t_12h_s = max(3600.0, min(24.0 * 3600.0, raw_t_12h))
 
-    # 10. Propagate ~5 densely-sampled 12h polar science orbits (dense_step_s=180)
+    # 10. Propagate ~4.5 densely-sampled 12h polar science orbits (ending near apoapsis)
     seg_12h = prop_m.propagate(
-        jd_cur, r_cur, v_cur, 5.0 * t_12h_s,
+        jd_cur, r_cur, v_cur, 4.5 * t_12h_s,
         mass_kg=mass_kg, phase="science_orbit_12h",
         rtol=1e-11, atol=1e-11, dense_step_s=180.0, events=[imp_ev],
     )
@@ -1827,8 +1827,6 @@ def reconstruct_messenger(
     jd_cur, r_cur, v_cur = seg_12h.final_jd, seg_12h.final_r, seg_12h.final_v
 
     def peri_next_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 1800.0:
-            return -1.0
         return float(np.dot(y[:3], y[3:6]))
 
     peri_next_ev.terminal = True

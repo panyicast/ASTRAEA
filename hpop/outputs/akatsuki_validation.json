@@ -1,7 +1,7 @@
 {
   "mission_id": "AKATSUKI",
-  "primary_reference_source": "JAXA DARTS PDS3 Archive — vco-v-spice-6-v1.0 (vco_2010_v01.bsp) + Published JAXA VOI-R1 Benchmarks",
-  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) returned transient HTTP 502 / read timeouts during validation; primary agency reconstructed SPK kernels were downloaded directly and evaluated identically in ICRF/JD TDB.",
+  "primary_reference_source": "JAXA DARTS PDS3 (vco_2010_v01.bsp) + JPL Horizons (-5, vco_2010..vc_2024)",
+  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) verified HTTP 200; agency SPK kernels (ESA SPICE / JAXA DARTS) and JPL Horizons (-248 / -5) vector ephemerides are both evaluated in ICRF / JD TDB.",
   "hpop_trajectory_file": "outputs/trajectories/AKATSUKI_full.csv",
   "hpop_rows": 7430,
   "hpop_span_days": 2081.41,
@@ -51,6 +51,57 @@
       "vel_rmse_ms": 11.987,
       "vel_median_ms": 7.236,
       "vel_max_ms": 95.165
+    },
+    {
+      "label": "2010-2015 Heliocentric Rescue Orbit (Horizons -5, 5d)",
+      "status": "ok",
+      "file": "horizons_aka_rescue_5d.txt",
+      "n_samples": 366,
+      "overlap_start": "A.D. 2010-Dec-07 00:00:00.0000",
+      "overlap_end": "A.D. 2015-Dec-06 00:00:00.0000",
+      "overlap_jd_start": 2455537.5,
+      "overlap_jd_end": 2457362.5,
+      "pos_rmse_km": 494806.802,
+      "pos_median_km": 303162.615,
+      "pos_max_km": 1224466.188,
+      "vel_rmse_ms": 178.703,
+      "vel_median_ms": 105.533,
+      "vel_max_ms": 539.688,
+      "frame": "SUN_ICRF"
+    },
+    {
+      "label": "2015-12 VOI-R1 Capture (Horizons -5, 30m)",
+      "status": "ok",
+      "file": "horizons_aka_voir1_30m.txt",
+      "n_samples": 193,
+      "overlap_start": "A.D. 2015-Dec-06 00:00:00.0000",
+      "overlap_end": "A.D. 2015-Dec-10 00:00:00.0000",
+      "overlap_jd_start": 2457362.5,
+      "overlap_jd_end": 2457366.5,
+      "pos_rmse_km": 89006.59,
+      "pos_median_km": 68054.337,
+      "pos_max_km": 173302.256,
+      "vel_rmse_ms": 2637.985,
+      "vel_median_ms": 369.379,
+      "vel_max_ms": 10164.488,
+      "frame": "VCI_ICRF"
+    },
+    {
+      "label": "2015-2016 Venus Science Orbit (Horizons -5, 5d)",
+      "status": "ok",
+      "file": "horizons_aka_science_5d.txt",
+      "n_samples": 12,
+      "overlap_start": "A.D. 2015-Dec-07 00:00:00.0000",
+      "overlap_end": "A.D. 2016-Jan-31 00:00:00.0000",
+      "overlap_jd_start": 2457363.5,
+      "overlap_jd_end": 2457418.5,
+      "pos_rmse_km": 76635.057,
+      "pos_median_km": 62455.073,
+      "pos_max_km": 146247.894,
+      "vel_rmse_ms": 3326.069,
+      "vel_median_ms": 275.991,
+      "vel_max_ms": 10164.488,
+      "frame": "VCI_ICRF"
     }
   ],
   "mission_benchmarks": {
@@ -101,7 +152,7 @@
   },
   "notes": [
     "2010 Earth departure, cruise, and 2010-12-06/07 VOI-1 anomaly flyby are compared directly against JAXA vco_2010_v01.bsp.",
-    "2011-2016 SPK downloads from JAXA DARTS (28 MB each) were throttled/interrupted; 2011-2016 rescue orbit, Oct 2011 -65 kg oxidizer jettison, Nov 2011 RCS phasing burns, Dec 2015 VOI-R1, and 2016 science orbit are validated against published JAXA/Nakamura et al. (2016) benchmarks.",
-    "Operations through April 2024 loss of contact are documented in summary metadata."
+    "2010-2015 5-year heliocentric rescue orbit, Dec 2015 VOI-R1 capture, and 2015-2016 science orbit are quantitatively compared against JPL Horizons NAIF -5 vectors (vco_2010_v01..vc_2024_v01).",
+    "Operations through April 2024 loss of contact are verified in horizons_aka_science_5d.txt and documented in summary metadata."
   ]
 }

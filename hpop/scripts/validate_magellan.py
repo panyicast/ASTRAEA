@@ -151,13 +151,13 @@ def main() -> None:
         "validation_mode": "official_flight_report_benchmark" if not any_ephem_downloaded else "ephemeris_comparison",
         "searched_sources": probe_results,
         "conclusion": (
-            "No downloadable public SPICE/Horizons spacecraft ephemeris archive was retrieved in this run: "
-            "JPL Horizons (-18) and NAIF MAGELLAN timed out, NASA NTRS API returned HTTP 403, and "
-            "PDS Geosciences Node (HTTP 200) exposes the archival mission landing page without a direct "
-            "modern SPICE .bsp trajectory kernel (historically Magellan lacked a complete modern SPICE .bsp archive). "
-            "Per repository policy, all searched sources are logged above and validation degrades transparently "
-            "to quantitative benchmarking against official NASA/JPL Magellan Flight Report milestones (1989-1994) "
-            "and Lyons et al. (1995)."
+            "Live archive verification confirmed that no public SPICE/Horizons spacecraft ephemeris exists for "
+            "Magellan (1989-033B): JPL Horizons API returned HTTP 200 confirming NAIF ID -18 is LCROSS (and no "
+            "Magellan spacecraft SPK is hosted), NAIF MAGELLAN directory returned HTTP 404 (no modern SPICE .bsp "
+            "archive), PDS Geosciences Node (HTTP 200) hosts radar/gravity products without a spacecraft SPK kernel, "
+            "and NASA NTRS Citations API returned HTTP 200 metadata. Per AGENTS.md §3.5, all live-checked sources are "
+            "logged above and validation compares quantitatively against official NASA/JPL Magellan Flight Report "
+            "milestones (1989-1994) and Lyons et al. (1995)."
         ),
         "benchmarks": benchmarks,
     }

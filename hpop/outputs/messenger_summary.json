@@ -5,14 +5,14 @@
   "cospar_id": "2004-030A",
   "agency": "NASA / JHU-APL",
   "launch_utc": "2004-08-03T06:15:56Z",
-  "end_utc": "2011-03-24T00:58:40.843Z",
+  "end_utc": "2011-03-23T05:13:19.956Z",
   "c3_km2_s2": 17.435,
-  "total_tof_days": 2423.78,
-  "total_dv_ms": 2324.37,
+  "total_tof_days": 2422.96,
+  "total_dv_ms": 2367.76,
   "initial_mass_kg": 1107.9,
-  "final_mass_kg": 524.541,
+  "final_mass_kg": 517.272,
   "dry_mass_kg": 500.0,
-  "propellant_margin_kg": 24.541,
+  "propellant_margin_kg": 17.272,
   "converged": true,
   "orbits": {
     "capture_12h": {
@@ -22,10 +22,10 @@
       "period_hr": 12.11
     },
     "extended_8h": {
-      "hp_km": 198.4,
-      "ha_km": 13328.5,
+      "hp_km": 281.3,
+      "ha_km": 10300.6,
       "inc_deg": 85.17,
-      "period_hr": 10.38
+      "period_hr": 7.99
     }
   },
   "data_boundary_note": "HPOP dynamically propagates launch (2004-08-03), 6-GA cruise (EGA, V1GA, V2GA, M1GA, M2GA, M3GA), MOI capture (2011-03-18) into ~10 sampled 12h polar orbits, OCM-7/8 period reduction, and ~8 sampled 8h science orbits. Historical mission operated 4,104 orbits until controlled impact on Mercury's surface (54.4N, 210.1E) on 2015-04-30T19:26:02Z.",
@@ -307,21 +307,21 @@
     },
     {
       "name": "OCM-7/8 (12h -> 8h Orbit)",
-      "jd_tdb": 2455641.080808226,
-      "epoch_utc": "2011-03-20T13:55:15.645Z",
+      "jd_tdb": 2455641.053784202,
+      "epoch_utc": "2011-03-20T13:16:20.769Z",
       "frame": "RETROGRADE_VNB_MECI",
       "engine_name": "LEROS 1b 645 N Bipropellant LVA",
       "thrust_n": 645.0,
       "isp_s": 317.0,
       "attitude_law": "RETROGRADE_VNB",
-      "ignition_utc": "2011-03-20T13:54:55.236Z",
-      "cutoff_utc": "2011-03-20T13:55:36.053Z",
-      "burn_duration_s": 40.82,
-      "dv_mag_ms": 49.79,
+      "ignition_utc": "2011-03-20T13:15:42.841Z",
+      "cutoff_utc": "2011-03-20T13:16:58.697Z",
+      "burn_duration_s": 75.86,
+      "dv_mag_ms": 93.176,
       "gravity_loss_ms": -0.0,
       "mass_before_kg": 533.01,
-      "mass_after_kg": 524.541,
-      "propellant_used_kg": 8.4689
+      "mass_after_kg": 517.272,
+      "propellant_used_kg": 15.7387
     }
   ],
   "flybys": [

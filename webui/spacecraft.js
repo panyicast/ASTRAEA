@@ -2029,6 +2029,232 @@ function buildTianwen1LanderModel() {
   return { model: root, plume, parts: {} };
 }
 
+// ==================== 6. INNER PLANET (MERCURY & VENUS) SPACECRAFT ====================
+
+// 6.1 Mariner 10 (Octagonal bus, dual canted solar wings, 1.37 m HGA dish, 6 m mag boom)
+function buildMariner10Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 8), MAT.goldFoil);
+  root.add(bus);
+
+  const sunshade = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.02, 8), MAT.whiteThermal);
+  sunshade.position.y = -0.12;
+  root.add(sunshade);
+
+  const dish = createParabolicDish(0.24, 0.075, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  dish.position.set(0.18, 0.24, 0.08);
+  dish.rotation.set(0.55, 0, -0.45);
+  root.add(dish);
+
+  const lgaMast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.42, 8), MAT.silverMetal);
+  lgaMast.position.set(-0.08, 0.30, -0.06);
+  root.add(lgaMast);
+
+  const wingL = createSolarWing(-1, 2, 0.34, 0.24, { yokeLen: 0.14 });
+  wingL.position.set(-0.22, 0.02, 0);
+  wingL.rotation.x = 0.28;
+  const wingR = createSolarWing(1, 2, 0.34, 0.24, { yokeLen: 0.14 });
+  wingR.position.set(0.22, 0.02, 0);
+  wingR.rotation.x = -0.28;
+  root.add(wingL, wingR);
+
+  // 6 m magnetometer boom
+  const magBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.010, 0.85, 6), MAT.titanium);
+  magBoom.rotation.z = Math.PI / 2;
+  magBoom.rotation.y = 0.5;
+  magBoom.position.set(0.45, -0.04, -0.26);
+  root.add(magBoom);
+
+  const { group: eng, plume } = createEngineNozzle(0.028, 0.055, 0.10);
+  eng.position.y = -0.13;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
+// 6.2 MESSENGER (Curved white ceramic sunshade, compact composite bus, dual mirrored wings, 3.6 m boom)
+function buildMessengerModel() {
+  const root = new THREE.Group();
+  // Iconic curved Nextel ceramic sunshade facing +Z
+  const shield = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.38, 0.38, 0.56, 20, 1, true, -Math.PI * 0.38, Math.PI * 0.76),
+    MAT.whiteThermal
+  );
+  shield.position.set(0, 0.02, -0.08);
+  root.add(shield);
+
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.30, 0.26), MAT.darkCarbon);
+  bus.position.set(0, 0.0, -0.05);
+  root.add(bus);
+
+  const topDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.06, 8), MAT.goldFoil);
+  topDeck.position.set(0, 0.18, -0.05);
+  root.add(topDeck);
+
+  const wingL = createSolarWing(-1, 2, 0.36, 0.22, { yokeLen: 0.16, frameMat: MAT.silverTile });
+  wingL.position.set(-0.16, 0.02, -0.05);
+  wingL.rotation.x = 0.35;
+  const wingR = createSolarWing(1, 2, 0.36, 0.22, { yokeLen: 0.16, frameMat: MAT.silverTile });
+  wingR.position.set(0.16, 0.02, -0.05);
+  wingR.rotation.x = 0.35;
+  root.add(wingL, wingR);
+
+  // 3.6 m magnetometer boom extending aft (-Z)
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.78, 6), MAT.silverMetal);
+  boom.rotation.x = Math.PI / 2;
+  boom.position.set(0, 0.02, -0.54);
+  root.add(boom);
+
+  const { group: eng, plume } = createEngineNozzle(0.036, 0.072, 0.13);
+  eng.position.set(0, -0.15, -0.05);
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
+// 6.3 BepiColombo Cruise Stack (MTM + Twin 14 m Solar Wings + MPO + MOSIF/Mio)
+function buildBepiColomboModel() {
+  const root = new THREE.Group();
+  // Rear MTM (Mercury Transfer Module)
+  const mtm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 0.36), MAT.darkCarbon);
+  mtm.position.y = -0.22;
+  root.add(mtm);
+
+  // Huge MTM twin solar wings (5 panels each)
+  const wingL = createSolarWing(-1, 4, 0.34, 0.22, { yokeLen: 0.14 });
+  wingL.position.set(-0.18, -0.22, 0);
+  const wingR = createSolarWing(1, 4, 0.34, 0.22, { yokeLen: 0.14 });
+  wingR.position.set(0.18, -0.22, 0);
+  root.add(wingL, wingR);
+
+  // Middle MPO (Mercury Planetary Orbiter — white high-temp thermal radiator)
+  const mpo = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.32), MAT.whiteThermal);
+  mpo.position.y = 0.06;
+  root.add(mpo);
+
+  const hga = createParabolicDish(0.17, 0.05, MAT.whiteThermal, { rimMat: MAT.titanium });
+  hga.position.set(0.24, 0.12, 0.06);
+  hga.rotation.z = -Math.PI / 2.6;
+  root.add(hga);
+
+  // Upper MOSIF sunshield & octagonal Mio (MMO)
+  const mosif = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.16, 12), MAT.silverTile);
+  mosif.position.y = 0.28;
+  root.add(mosif);
+
+  const mio = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.10, 8), MAT.goldFoil);
+  mio.position.y = 0.40;
+  root.add(mio);
+
+  // Quad QinetiQ T6 ion thruster cluster on MTM base
+  const { group: eng, plume } = createEngineNozzle(0.035, 0.068, 0.11);
+  eng.position.y = -0.35;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
+// 6.4 Magellan (3.7 m Voyager-spare white SAR dish, 10-sided bus, twin square solar wings, Star 48B)
+function buildMagellanModel() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.26, 10), MAT.whiteThermal);
+  bus.position.y = -0.02;
+  root.add(bus);
+
+  const equip = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.24), MAT.goldFoil);
+  equip.position.y = 0.18;
+  root.add(equip);
+
+  // Signature 3.7 m white SAR HGA dish on top
+  const sarDish = createParabolicDish(0.42, 0.13, MAT.whiteThermal, { rimMat: MAT.silverMetal, feedScale: 1.1 });
+  sarDish.position.y = 0.28;
+  root.add(sarDish);
+
+  // Medium-gain altimeter horn on side
+  const altHorn = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.08), MAT.silverMetal);
+  altHorn.position.set(0.22, 0.22, 0.05);
+  root.add(altHorn);
+
+  const wingL = createSolarWing(-1, 1, 0.44, 0.38, { yokeLen: 0.16 });
+  wingL.position.set(-0.20, 0.16, 0);
+  const wingR = createSolarWing(1, 1, 0.44, 0.38, { yokeLen: 0.16 });
+  wingR.position.set(0.20, 0.16, 0);
+  root.add(wingL, wingR);
+
+  // Star 48B spherical solid motor / aft propulsion adapter
+  const star48 = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), MAT.titanium);
+  star48.position.y = -0.26;
+  root.add(star48);
+
+  const { group: eng, plume } = createEngineNozzle(0.045, 0.095, 0.16);
+  eng.position.y = -0.38;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
+// 6.5 ESA Venus Express (Gold-MLI Mars-Express cubic bus, 1.3 m white HGA, reflective short solar wings)
+function buildVenusExpressModel() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.30), MAT.goldFoil);
+  root.add(bus);
+
+  const dish = createParabolicDish(0.24, 0.075, MAT.whiteThermal, { rimMat: MAT.silverMetal });
+  dish.position.set(0, 0.02, 0.18);
+  dish.rotation.x = Math.PI / 2;
+  root.add(dish);
+
+  // High-flux Venus solar arrays with silver optical solar reflector strips
+  const wingL = createSolarWing(-1, 2, 0.30, 0.24, { yokeLen: 0.12, frameMat: MAT.silverTile });
+  wingL.position.set(-0.16, 0.02, 0);
+  const wingR = createSolarWing(1, 2, 0.30, 0.24, { yokeLen: 0.12, frameMat: MAT.silverTile });
+  wingR.position.set(0.16, 0.02, 0);
+  root.add(wingL, wingR);
+
+  const { group: eng, plume } = createEngineNozzle(0.032, 0.068, 0.12);
+  eng.position.y = -0.18;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
+// 6.6 JAXA Akatsuki / PLANET-C (Gold boxy bus, flat 1.6 m radial-line waveguide HGA, twin paddle wings)
+function buildAkatsukiModel() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.30), MAT.goldFoil);
+  root.add(bus);
+
+  // White thermal radiator baffles on sides
+  const rad1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.24, 0.24), MAT.whiteThermal);
+  rad1.position.set(0.17, 0.0, 0);
+  const rad2 = rad1.clone();
+  rad2.position.x = -0.17;
+  root.add(rad1, rad2);
+
+  // Iconic 1.6 m flat radial-line slotted waveguide plate HGA (distinctive Akatsuki feature!)
+  const flatHga = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.025, 24), MAT.whiteThermal);
+  flatHga.rotation.x = Math.PI / 2;
+  flatHga.position.set(0, 0.04, 0.20);
+  root.add(flatHga);
+
+  const hgaRim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.010, 8, 24), MAT.silverMetal);
+  hgaRim.position.set(0, 0.04, 0.20);
+  root.add(hgaRim);
+
+  // Twin short paddle solar arrays
+  const wingL = createSolarWing(-1, 2, 0.28, 0.22, { yokeLen: 0.14 });
+  wingL.position.set(-0.18, 0.0, 0);
+  const wingR = createSolarWing(1, 2, 0.28, 0.22, { yokeLen: 0.14 });
+  wingR.position.set(0.18, 0.0, 0);
+  root.add(wingL, wingR);
+
+  const { group: eng, plume } = createEngineNozzle(0.034, 0.070, 0.12);
+  eng.position.y = -0.16;
+  root.add(eng);
+
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -2076,6 +2302,24 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
 
   // --- Mission-Specific Primary Spacecraft ---
+  if (id === "MARINER_10") {
+    return buildMariner10Model();
+  }
+  if (id === "MESSENGER") {
+    return buildMessengerModel();
+  }
+  if (id === "BEPICOLOMBO") {
+    return buildBepiColomboModel();
+  }
+  if (id === "MAGELLAN") {
+    return buildMagellanModel();
+  }
+  if (id === "VENUS_EXPRESS") {
+    return buildVenusExpressModel();
+  }
+  if (id === "AKATSUKI") {
+    return buildAkatsukiModel();
+  }
   if (id === "TIANWEN_1") {
     return buildTianwen1OrbiterModel();
   }

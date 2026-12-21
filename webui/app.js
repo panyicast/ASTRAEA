@@ -464,15 +464,27 @@ function createFallbackMercuryTexture() {
 
 const mercuryGroup = new THREE.Group();
 const mercuryTex = createFallbackMercuryTexture();
+const mercuryMat = new THREE.MeshStandardMaterial({
+  map: mercuryTex,
+  bumpMap: mercuryTex,
+  bumpScale: 0.025,
+  roughness: 0.94,
+  metalness: 0.04,
+});
+texLoader.load(
+  "./assets/textures/mercury_color.jpg",
+  (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    mercuryMat.map = t;
+    mercuryMat.bumpMap = t;
+    mercuryMat.needsUpdate = true;
+  },
+  undefined,
+  () => {}
+);
 const mercuryMesh = new THREE.Mesh(
   new THREE.SphereGeometry(1, 56, 42),
-  new THREE.MeshStandardMaterial({
-    map: mercuryTex,
-    bumpMap: mercuryTex,
-    bumpScale: 0.025,
-    roughness: 0.94,
-    metalness: 0.04,
-  })
+  mercuryMat
 );
 mercuryGroup.add(mercuryMesh);
 const mercuryRimMat = new THREE.ShaderMaterial({
@@ -547,13 +559,24 @@ function createFallbackVenusTexture() {
 
 const venusGroup = new THREE.Group();
 const venusTex = createFallbackVenusTexture();
+const venusMat = new THREE.MeshStandardMaterial({
+  map: venusTex,
+  roughness: 0.72,
+  metalness: 0.02,
+});
+texLoader.load(
+  "./assets/textures/venus_color.jpg",
+  (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    venusMat.map = t;
+    venusMat.needsUpdate = true;
+  },
+  undefined,
+  () => {}
+);
 const venusMesh = new THREE.Mesh(
   new THREE.SphereGeometry(1, 64, 48),
-  new THREE.MeshStandardMaterial({
-    map: venusTex,
-    roughness: 0.72,
-    metalness: 0.02,
-  })
+  venusMat
 );
 venusGroup.add(venusMesh);
 const venusAtmoGroup = new THREE.Group();

@@ -430,6 +430,60 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "NASA / Ames · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:An_artist%27s_impression_of_a_Pioneer_spacecraft_on_its_way_to_interstellar_space.jpg",
     },
+    "MARINER_10": {
+        "file": "MARINER_10.jpg",
+        "tag_cn": "官方工程图",
+        "tag_en": "Official NASA Photo",
+        "caption_cn": "NASA/JPL 水手 10 号探测器飞行构型（八角形机身、双倾斜太阳翼、1.37 m 抛物面天线与 6 m 磁强计伸杆）",
+        "caption_en": "NASA/JPL Mariner 10 Spacecraft Flight Configuration (Octagonal Bus, Dual Solar Wings & Magnetometer Boom)",
+        "credit": "NASA / JPL · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_10.jpg",
+    },
+    "MESSENGER": {
+        "file": "MESSENGER.jpg",
+        "tag_cn": "官方概念图",
+        "tag_en": "Official NASA/APL",
+        "caption_cn": "NASA/JHU-APL 信使号水星探测器在轨构型（标志性陶瓷纤维遮阳罩、双翼光学反射太阳帆板与磁强计长杆）",
+        "caption_en": "NASA/JHU-APL MESSENGER Spacecraft in Mercury Orbit (Ceramic Sunshade, Mirrored Solar Arrays & Magnetometer Boom)",
+        "credit": "NASA / JHU-APL / CIW · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:MESSENGER_-_spacecraft_at_mercury_-_atmercury_lg.jpg",
+    },
+    "BEPICOLOMBO": {
+        "file": "BEPICOLOMBO.jpg",
+        "tag_cn": "总装实拍",
+        "tag_en": "ESA ESTEC Photo",
+        "caption_cn": "ESA/JAXA 贝皮可伦坡号三舱堆叠组合体（MTM 电推转移舱 + MPO 行星轨道器 + MOSIF/Mio 磁层轨道器）",
+        "caption_en": "ESA/JAXA BepiColombo Stacked Cruise Composite at ESTEC (MTM + MPO + MOSIF/Mio)",
+        "credit": "ESA – C. Carreau · CC BY-SA 3.0 IGO",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BepiColombo_spacecraft_stack_ESA380846.jpg",
+    },
+    "MAGELLAN": {
+        "file": "MAGELLAN.jpg",
+        "tag_cn": "在轨实拍",
+        "tag_en": "STS-30 Deployment",
+        "caption_cn": "亚特兰蒂斯号航天飞机（STS-30）货舱释放麦哲伦号金星雷达测绘器与 IUS 上面级实拍（3.7 m SAR 主天线）",
+        "caption_en": "Magellan Venus Radar Mapper & IUS Upper Stage Deployed from Space Shuttle Atlantis (STS-30)",
+        "credit": "NASA · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Magellan_deploy.jpg",
+    },
+    "VENUS_EXPRESS": {
+        "file": "VENUS_EXPRESS.jpg",
+        "tag_cn": "官方概念图",
+        "tag_en": "Official ESA Concept",
+        "caption_cn": "ESA 金星快车号在轨构型（火星快车继承型立方机身、1.3 m 高增益天线与耐高温双面反射太阳翼）",
+        "caption_en": "ESA Venus Express Spacecraft in Polar Venus Orbit (1.3 m HGA & High-Flux Reflective Solar Arrays)",
+        "credit": "ESA / AOES Medialab · CC BY-SA 3.0 IGO",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venus_Express_in_orbit.jpg",
+    },
+    "AKATSUKI": {
+        "file": "AKATSUKI.jpg",
+        "tag_cn": "官方模型/实拍",
+        "tag_en": "JAXA Spacecraft",
+        "caption_cn": "JAXA 破晓号（PLANET-C）金星气候轨道器（1.6 m 平板径向波导高增益天线与五波段金星大气相机）",
+        "caption_en": "JAXA Akatsuki (PLANET-C) Venus Climate Orbiter with 1.6 m Flat Radial-Line Slotted Waveguide HGA",
+        "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Akatsuki-1.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -594,6 +648,34 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("lunar_intermediate_3h", "3.5 小时环月极轨过渡轨", "3.5-hr Intermediate Polar Orbit", "#c084fc"),
     ("lunar_polar_science_100km", "100 km 环月极轨科学轨", "100 km Polar Science Orbit", "#10b981"),
     # Inner Planet (Mercury & Venus) Wave 1 Phases
+    ("cruise_earth_to_venus", "地-金星际巡航段", "Earth–Venus Cruise", "#60a5fa"),
+    ("cruise_venus_to_m1", "金星→水星1号巡航段", "Venus to Mercury-1 Cruise", "#818cf8"),
+    ("cruise_earth_to_ega", "发射→地球借力巡航", "Launch to Earth GA Cruise", "#60a5fa"),
+    ("cruise_ega_to_v1", "地球→金星1号巡航", "Earth to Venus-1 GA Cruise", "#38bdf8"),
+    ("cruise_v1_to_v2", "金星1号→金星2号巡航", "Venus-1 to Venus-2 Cruise", "#f59e0b"),
+    ("cruise_v2_to_m1", "金星2号→水星1号巡航", "Venus-2 to Mercury-1 Cruise", "#818cf8"),
+    ("cruise_m1_to_m2", "水星1号→水星2号共振巡航", "Mercury-1 to Mercury-2 Cruise", "#a78bfa"),
+    ("cruise_m2_to_m3", "水星2号→水星3号共振巡航", "Mercury-2 to Mercury-3 Cruise", "#c084fc"),
+    ("cruise_m3_to_moi", "水星3号→水星捕获巡航", "Mercury-3 to MOI Cruise", "#2dd4bf"),
+    ("sep_commissioning", "SEP 电推在轨调试段", "SEP Commissioning Phase", "#38bdf8"),
+    ("cruise_to_v1ga", "赴金星1号借力巡航", "Cruise to Venus-1 GA", "#60a5fa"),
+    ("cruise_to_v2ga", "赴金星2号借力巡航", "Cruise to Venus-2 GA", "#38bdf8"),
+    ("cruise_to_m1ga", "赴水星1号借力巡航", "Cruise to Mercury-1 GA", "#818cf8"),
+    ("cruise_to_m2ga", "赴水星2号借力巡航", "Cruise to Mercury-2 GA", "#a78bfa"),
+    ("cruise_to_m3ga", "赴水星3号借力巡航", "Cruise to Mercury-3 GA", "#818cf8"),
+    ("cruise_to_m4ga", "赴水星4号借力巡航", "Cruise to Mercury-4 GA", "#a78bfa"),
+    ("cruise_to_m5ga", "赴水星5号借力巡航", "Cruise to Mercury-5 GA", "#818cf8"),
+    ("cruise_to_m6ga", "赴水星6号借力巡航", "Cruise to Mercury-6 GA", "#c084fc"),
+    ("cruise_to_moi", "末段赴水星捕获巡航", "Final Cruise to Mercury MOI", "#2dd4bf"),
+    ("heliocentric_cruise_leg1", "1.5 圈地-金日心巡航 (第一段)", "1.5-Rev Earth–Venus Cruise (Leg 1)", "#60a5fa"),
+    ("heliocentric_cruise_leg2", "1.5 圈地-金日心巡航 (第二段)", "1.5-Rev Earth–Venus Cruise (Leg 2)", "#818cf8"),
+    ("heliocentric_cruise_leg3", "1.5 圈地-金日心巡航 (进近段)", "1.5-Rev Earth–Venus Cruise (Leg 3)", "#a78bfa"),
+    ("interplanetary_cruise_2010_pre_tcm1", "2010 地-金巡航 (TCM-1 前)", "2010 Earth–Venus Cruise (Pre-TCM-1)", "#38bdf8"),
+    ("interplanetary_cruise_2010_leg1", "2010 地-金巡航 (第一段)", "2010 Earth–Venus Cruise (Leg 1)", "#60a5fa"),
+    ("interplanetary_cruise_2010_leg2", "2010 地-金巡航 (第二段)", "2010 Earth–Venus Cruise (Leg 2)", "#818cf8"),
+    ("interplanetary_cruise_pre_tcm1", "地-金巡航段 (TCM-1 前)", "Earth–Venus Cruise (Pre-TCM-1)", "#38bdf8"),
+    ("interplanetary_cruise_leg1", "地-金日心巡航段 (第一段)", "Earth–Venus Cruise (Leg 1)", "#60a5fa"),
+    ("interplanetary_cruise_leg2", "地-金日心巡航段 (第二段)", "Earth–Venus Cruise (Leg 2)", "#818cf8"),
     ("mercury1_flyby", "水星 1 号飞越 (M1GA)", "Mercury-1 Flyby (M1GA)", "#facc15"),
     ("mercury2_flyby", "水星 2 号飞越 (M2GA)", "Mercury-2 Flyby (M2GA)", "#fde047"),
     ("mercury3_flyby", "水星 3 号飞越 (M3GA)", "Mercury-3 Flyby (M3GA)", "#eab308"),
@@ -622,7 +704,7 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("mercury_arrival_descent", "水星引力阱进近段", "Mercury Arrival Descent", "#c084fc"),
     ("mercury_approach", "水星捕获进近段", "Mercury Approach", "#c084fc"),
     ("science_orbit_12h", "12h 环水星极轨科学轨", "12-h Mercury Polar Orbit", "#10b981"),
-    ("science_orbit_8h", "8–10h 环水星拓展科学轨", "Extended Mercury Science Orbit", "#34d399"),
+    ("science_orbit_8h", "8h 环水星拓展科学轨", "8-h Extended Mercury Science Orbit", "#34d399"),
     ("finite_burn_ocm_8h", "周期缩减机动 (OCM-7/8)", "Period Reduction (OCM-7/8)", "#f97316"),
     ("finite_burn_tcm_moi", "MOI 前 B 平面锁定修正", "Pre-MOI B-Plane Lock TCM", "#f59e0b"),
     ("finite_burn_voi1_anomaly", "VOI-1 异常提前关机点火", "VOI-1 Anomaly Aborted Burn", "#ef4444"),
@@ -1263,6 +1345,8 @@ def download_textures() -> dict[str, bool]:
                 print(f"[TEX RETRY] {fname} failed from {url}: {exc}")
         status[fname] = ok
     status["mars_color.jpg"] = ensure_mars_texture()
+    status["mercury_color.jpg"] = ensure_mercury_texture()
+    status["venus_color.jpg"] = ensure_venus_texture()
     return status
 
 
@@ -1308,6 +1392,82 @@ def ensure_mars_texture() -> bool:
     rgb = np.stack((r, g, b), axis=-1).astype(np.uint8)
     Image.fromarray(rgb, mode="RGB").save(dst, quality=92)
     print(f"[TEX OK] mars_color.jpg ({dst.stat().st_size / 1024:.1f} KB) <- procedural Martian albedo map")
+    return True
+
+
+def ensure_mercury_texture() -> bool:
+    """Generate a realistic equirectangular Mercury albedo texture (MESSENGER-inspired) if missing."""
+    dst = TEX_OUT / "mercury_color.jpg"
+    if dst.exists() and dst.stat().st_size > 15_000:
+        return True
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    TEX_OUT.mkdir(parents=True, exist_ok=True)
+    w, h = 1024, 512
+    lon = np.linspace(-np.pi, np.pi, w, endpoint=False)[None, :]
+    lat = np.linspace(0.5 * np.pi, -0.5 * np.pi, h)[:, None]
+    n1 = np.sin(2.0 * lon + 0.9) * np.cos(2.0 * lat - 0.3) * 0.45
+    n2 = np.sin(5.0 * lon - 1.7) * np.cos(5.0 * lat + 0.6) * 0.25
+    n3 = np.sin(13.0 * lon + 0.5) * np.cos(11.0 * lat - 1.1) * 0.14
+    n4 = np.sin(29.0 * lon - 2.1) * np.sin(23.0 * lat + 0.8) * 0.08
+    detail = n1 + n2 + n3 + n4
+    # Caloris Basin (~168°E, 30°N) bright smooth volcanic plain + Rembrandt (~87°E, -33°N)
+    caloris = np.exp(-(((lon - np.radians(168.0)) / 0.28) ** 2 + ((lat - np.radians(30.0)) / 0.22) ** 2))
+    rembrandt = np.exp(-(((lon - np.radians(87.0)) / 0.16) ** 2 + ((lat - np.radians(-33.0)) / 0.14) ** 2))
+    borealis = np.clip((lat - np.radians(52.0)) / np.radians(24.0), 0.0, 1.0)
+    # Deterministic impact crater field (rings + ejecta rays)
+    rng = np.random.default_rng(19740329)
+    crater_map = np.zeros((h, w), dtype=np.float32)
+    for _ in range(140):
+        clon = rng.uniform(-np.pi, np.pi)
+        clat = rng.uniform(-1.35, 1.35)
+        rad = rng.uniform(0.025, 0.12)
+        dlon = np.arctan2(np.sin(lon - clon), np.cos(lon - clon)) * np.cos(clat)
+        d = np.sqrt(dlon ** 2 + (lat - clat) ** 2)
+        floor = np.exp(-((d / (0.55 * rad)) ** 2)) * (-0.28)
+        rim = np.exp(-(((d - 0.92 * rad) / (0.18 * rad)) ** 2)) * 0.32
+        crater_map += (floor + rim).astype(np.float32)
+    base = 132.0 + 24.0 * detail + 26.0 * caloris + 16.0 * rembrandt + 12.0 * borealis + 32.0 * crater_map
+    r = np.clip(base * 1.03, 52, 222)
+    g = np.clip(base * 0.99, 48, 214)
+    b = np.clip(base * 0.93, 44, 204)
+    rgb = np.stack((r, g, b), axis=-1).astype(np.uint8)
+    Image.fromarray(rgb, mode="RGB").save(dst, quality=92)
+    print(f"[TEX OK] mercury_color.jpg ({dst.stat().st_size / 1024:.1f} KB) <- procedural Mercury albedo map")
+    return True
+
+
+def ensure_venus_texture() -> bool:
+    """Generate a realistic equirectangular Venus sulfuric-acid cloud albedo texture if missing."""
+    dst = TEX_OUT / "venus_color.jpg"
+    if dst.exists() and dst.stat().st_size > 15_000:
+        return True
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    TEX_OUT.mkdir(parents=True, exist_ok=True)
+    w, h = 1024, 512
+    lon = np.linspace(-np.pi, np.pi, w, endpoint=False)[None, :]
+    lat = np.linspace(0.5 * np.pi, -0.5 * np.pi, h)[:, None]
+    # Iconic Y-shaped / chevron super-rotating UV sulfuric cloud bands (Akatsuki/VEX morphology)
+    chevron_phase = lon + 1.65 * (lat ** 2)
+    y_wave = np.sin(chevron_phase) * np.cos(1.3 * lat) * 0.42
+    zonal = np.cos(6.0 * lat + 0.35 * np.sin(2.0 * lon)) * 0.24
+    streaks = np.sin(3.0 * chevron_phase + 0.8) * np.cos(9.0 * lat) * 0.16
+    fine = np.sin(7.0 * lon - 4.0 * lat) * np.sin(15.0 * lat + 1.2) * 0.08
+    # Bright cold polar collars (~65°-82° lat) and darker polar dipole core
+    collar = np.exp(-(((np.abs(lat) - np.radians(72.0)) / np.radians(10.0)) ** 2)) * 0.32
+    pole_dark = np.clip((np.abs(lat) - np.radians(82.0)) / np.radians(8.0), 0.0, 1.0) * 0.25
+    cloud = y_wave + zonal + streaks + fine + collar - pole_dark
+    r = np.clip(226.0 + 24.0 * cloud, 158, 252)
+    g = np.clip(192.0 + 28.0 * cloud, 126, 238)
+    b = np.clip(126.0 + 26.0 * cloud, 78, 198)
+    rgb = np.stack((r, g, b), axis=-1).astype(np.uint8)
+    Image.fromarray(rgb, mode="RGB").save(dst, quality=92)
+    print(f"[TEX OK] venus_color.jpg ({dst.stat().st_size / 1024:.1f} KB) <- procedural Venus cloud-top albedo map")
     return True
 
 
@@ -4318,6 +4478,8 @@ def read_inner_planet_csv_trajectory(
     phases_summary: list[dict[str, Any]] = []
     for seg_idx, (phase_name, seg_rows) in enumerate(segments_raw):
         pm = phase_meta(phase_name)
+        if tgt == "mercury" and phase_name == "finite_burn_moi":
+            pm = {**pm, "name_cn": "近水制动捕获 (MOI)", "name_en": "Mercury Orbit Insertion (MOI)"}
         dur_h = (seg_rows[-1]["jd"] - seg_rows[0]["jd"]) * 24.0
         dm = seg_rows[0]["mass"] - seg_rows[-1]["mass"]
         r_e_vals = [r["r_earth"] for r in seg_rows]
@@ -6165,6 +6327,8 @@ if __name__ == "__main__":
     elif "--only-inner" in sys.argv:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        ensure_mercury_texture()
+        ensure_venus_texture()
         only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:

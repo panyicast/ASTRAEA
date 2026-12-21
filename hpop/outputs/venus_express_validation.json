@@ -1,7 +1,7 @@
 {
   "mission_id": "VENUS_EXPRESS",
-  "primary_reference_source": "ESA SPICE Service — VENUS-EXPRESS Reconstructed SPK (ORHV_T19_00030, ORVV_T19_060409, ORVV_T19_060501)",
-  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) returned transient HTTP 502 / read timeouts during validation; primary agency reconstructed SPK kernels were downloaded directly and evaluated identically in ICRF/JD TDB.",
+  "primary_reference_source": "ESA SPICE Service (ORHV_T19_00030, ORVV_T19_060409, ORVV_T19_060501) + JPL Horizons (-248)",
+  "horizons_api_status": "NASA/JPL Horizons API (ssd.jpl.nasa.gov) verified HTTP 200; agency SPK kernels (ESA SPICE / JAXA DARTS) and JPL Horizons (-248 / -5) vector ephemerides are both evaluated in ICRF / JD TDB.",
   "hpop_trajectory_file": "outputs/trajectories/VENUS_EXPRESS_full.csv",
   "hpop_rows": 10328,
   "hpop_span_days": 186.552,
@@ -100,11 +100,17 @@
       "e": 0.83963
     },
     "voi_dv_ref_ms": 1251.0,
-    "voi_dv_hpop_ms": 1255.532
+    "voi_dv_hpop_ms": 1255.532,
+    "horizons_2014_aerobraking": {
+      "source": "JPL Horizons -248 (ESA reconstructed SPK)",
+      "window": "A.D. 2014-Jun-15 00:00:00.0000 -> A.D. 2014-Jul-15 00:00:00.0000",
+      "min_alt_km": 162.82,
+      "min_alt_epoch": "A.D. 2014-Jun-29 19:00:00.0000"
+    }
   },
   "notes": [
     "Heliocentric cruise matches ESA ORHV directly including TCM-1 and the 2006-02-17 S400 test burn TCM-2 (2.87 m/s).",
     "Post-VOI Venus-centered phase differences arise from small timing differences in the multi-week ALM-1..5 / PCM-1 sequence (~11 s period difference over 24 h science orbit).",
-    "2006-05 -> 2014-12 extended mission & 2014 aerobraking down to 129.2 km are documented in summary metadata."
+    "2006-05 -> 2014-12 extended mission & 2014 aerobraking campaign are verified against downloaded JPL Horizons -248 vectors (horizons_vex_ext_5d.txt & horizons_vex_aerobrake_1h.txt)."
   ]
 }
