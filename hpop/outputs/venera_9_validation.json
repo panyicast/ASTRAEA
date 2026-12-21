@@ -1,0 +1,32 @@
+{
+  "mission_id": "VENERA_9",
+  "ephemeris_available": false,
+  "ephemeris_search_record": "Checked JPL Horizons API ('Venera 9', '1975-050A') and NAIF/PDS: no public SPK kernel exists. Validated quantitatively against RussianSpaceWeb, Siddiqi (2018) Beyond Earth, and Drew Ex Machina (1,510 x 112,200 km alt, 48.3 h period, 34.15 deg inclination).",
+  "target_ephemeris": "JPL DE440s Venus",
+  "benchmarks": [
+    {
+      "metric": "Venus Science Orbit Periapsis Altitude",
+      "historical_value": "1,510 km",
+      "hpop_value": "1500.90 km",
+      "delta": "-9.10 km"
+    },
+    {
+      "metric": "Venus Science Orbit Apoapsis Altitude",
+      "historical_value": "112,200 km",
+      "hpop_value": "112197.11 km",
+      "delta": "-2.89 km"
+    },
+    {
+      "metric": "Venus Science Orbit Period",
+      "historical_value": "48.30 h (48h 18m)",
+      "hpop_value": "48.307 h",
+      "delta": "+0.007 h"
+    },
+    {
+      "metric": "Venus Equatorial Inclination",
+      "historical_value": "34.15 deg",
+      "hpop_value": "33.89 deg",
+      "delta": "-0.26 deg"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "mission_id": "VEGA_1",
+  "ephemeris_available": false,
+  "ephemeris_search_record": "Checked JPL Horizons API ('Vega 1', '1984-125A', NAIF ID '-66') and NAIF/PDS: no public Vega 1 spacecraft SPK is downloadable via Horizons API. Target comet 1P/Halley states are grounded directly in JPL Horizons 1h ephemeris (horizons_1p_halley_1h.txt); flyby benchmarks validated against JPL TDA 42-93 (Venus GA 45,200 km) and NASA NTRS 19870005923 (Halley 8,889 km, 79.2 km/s).",
+  "target_ephemeris": "JPL Horizons 1P/Halley 1h (horizons_1p_halley_1h.txt)",
+  "benchmarks": [
+    {
+      "metric": "Venus Gravity Assist Closest Approach (JPL TDA 42-93)",
+      "historical_value": "45,200 km",
+      "hpop_value": "44079.85 km",
+      "delta": "-1120.15 km (-2.48%)"
+    },
+    {
+      "metric": "1P/Halley Closest Approach Distance (Horizons Target)",
+      "historical_value": "8,889 km",
+      "hpop_value": "8219.06 km",
+      "delta": "-669.94 km"
+    },
+    {
+      "metric": "1P/Halley Relative Flyby Velocity",
+      "historical_value": "79.20 km/s",
+      "hpop_value": "79.233 km/s",
+      "delta": "+0.033 km/s"
+    }
+  ]
+}

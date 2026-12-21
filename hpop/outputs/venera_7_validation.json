@@ -1,0 +1,26 @@
+{
+  "mission_id": "VENERA_7",
+  "ephemeris_available": false,
+  "ephemeris_search_record": "Checked JPL Horizons API ('Venera 7', '1970-060A'), NAIF/PDS, and ESA archives: no public SPK kernel exists. Validated quantitatively against Siddiqi (2018) Beyond Earth, NPO Lavochkin archive, and Drew Ex Machina entry benchmarks (1970-12-15T04:58:44Z, ~11.5 km/s).",
+  "target_ephemeris": "JPL DE440s Venus",
+  "benchmarks": [
+    {
+      "metric": "Venus Atmospheric Entry Interface Altitude (1970-12-15)",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Venus Atmospheric Entry Velocity",
+      "historical_value": "11.50 km/s",
+      "hpop_value": "11.507 km/s",
+      "delta": "+0.007 km/s"
+    },
+    {
+      "metric": "Propellant Margin (Dry Mass 1,145 kg)",
+      "historical_value": "> 0 kg",
+      "hpop_value": "+5.09 kg",
+      "delta": "PASS"
+    }
+  ]
+}

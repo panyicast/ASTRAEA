@@ -520,6 +520,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:IKAROS_solar_sail.jpg",
     },
+    "VENERA_7": {
+        "file": "VENERA_7.jpg",
+        "tag_cn": "全尺寸展品实拍",
+        "tag_en": "Full-Scale Model",
+        "caption_cn": "苏联金星 7 号（Venera 7 / 3V No. 630）探测器与钛合金耐压着陆球全尺寸展品（人类首次地外行星软着陆）",
+        "caption_en": "Soviet Venera 7 (3V No. 630) spacecraft and titanium pressure-hull lander — first soft landing on another planet (1970)",
+        "credit": "Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venera-7.jpg",
+    },
+    "VENERA_9": {
+        "file": "VENERA_9.jpg",
+        "tag_cn": "全尺寸展品实拍",
+        "tag_en": "Museum Model",
+        "caption_cn": "苏联金星 9 号（Venera 9 / 4V-1 No. 660）轨道器与球形着陆舱全尺寸展品（首颗金星轨道器与首张金星表面全景）",
+        "caption_en": "Soviet Venera 9 (4V-1 No. 660) orbiter and spherical descent module — first Venus orbiter and surface panorama (1975)",
+        "credit": "Wikimedia Commons · CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venera_9_Space_Probe_01.jpg",
+    },
+    "VENERA_15": {
+        "file": "VENERA_15.jpg",
+        "tag_cn": "官方纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 15 号（Venera 15 / 4V-2 No. 860）Polyus-V 合成孔径雷达极轨测绘器（1983–1985）",
+        "caption_en": "Soviet Venera 15 (4V-2 No. 860) Polyus-V Synthetic Aperture Radar polar mapping orbiter (1983–1985)",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:1984_CPA_5560.jpg",
+    },
+    "VEGA_1": {
+        "file": "VEGA_1.jpg",
+        "tag_cn": "博物馆实拍",
+        "tag_en": "NASM Udvar-Hazy",
+        "caption_cn": "苏联维加 1 号（Vega 1 / 5VK No. 901）金星着陆/气球母船与哈雷彗星飞越探测器模型（美国国家航空航天博物馆）",
+        "caption_en": "Soviet Vega 1 (5VK No. 901) Venus lander/balloon carrier & 1P/Halley flyby spacecraft model at Udvar-Hazy Center",
+        "credit": "Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Vega_model_-_Udvar-Hazy_Center.JPG",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -627,6 +663,15 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("venus_capture_orbit", "环金星初始捕获轨", "Venus Initial Capture Orbit", "#fbbf24"),
     ("heliocentric_cruise_1", "日心巡航段 1 (TCM-1 前)", "Heliocentric Cruise 1 (Pre-TCM-1)", "#38bdf8"),
     ("heliocentric_cruise_2", "日心巡航段 2 (金星进近)", "Heliocentric Cruise 2 (Venus Transfer)", "#60a5fa"),
+    ("venus_entry_approach", "金星大气直接再入进近段 (135 km 界面)", "Venus Direct Atmospheric Entry Approach", "#ef4444"),
+    ("lander_release_approach", "着陆舱分离前金星进近段", "Pre-Separation Lander Approach", "#fb923c"),
+    ("finite_burn_deflection", "分离后轨道器/母船偏转机动", "Post-Separation Deflection Burn", "#f97316"),
+    ("venus_to_halley_cruise", "金星借力后赴哈雷彗星日心巡航", "Venus-to-Halley Heliocentric Cruise", "#38bdf8"),
+    ("finite_burn_halley_tcm1", "哈雷巡航中途修正 (TCM-1)", "Halley Cruise Trim (TCM-1)", "#f59e0b"),
+    ("finite_burn_halley_tcm2", "哈雷探路者终末修正 (E-24d TCM)", "Halley Pathfinder Final Trim (E-24d)", "#f97316"),
+    ("halley_approach", "1P/哈雷彗星近距进近段", "1P/Halley Encounter Approach", "#c084fc"),
+    ("halley_flyby", "1P/哈雷彗星高速飞越 (79.2 km/s)", "1P/Halley High-Speed Flyby", "#fde047"),
+    ("post_halley_cruise", "哈雷飞越后日心拓展巡航", "Post-Halley Heliocentric Cruise", "#a78bfa"),
     ("venus_to_earth1", "金星→地球 1 号借力巡航", "Venus to Earth-1 Cruise", "#60a5fa"),
     ("tcm_pre_ega1", "地球 1 号借力瞄准修正 (TCM-4)", "Earth-1 GA Targeting (TCM-4)", "#f59e0b"),
     ("tcm_ega1_trim", "地球 1 号 B 平面微调 (TCM-8)", "Pre-EGA-1 B-Plane Trim", "#f59e0b"),
@@ -4966,6 +5011,134 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "JAXA ISAS IKAROS Operations Report (Venus Flyby 80,800 km)", "url": "https://www.isas.jaxa.jp/home/IKAROS-blog/?itemid=783"},
         ],
     },
+    "VENERA_7": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 7 号 (Venera 7)",
+        "name_en": "Venera 7",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金设计局 (NPO Lavochkin)",
+        "cospar_id": "1970-060A",
+        "year": 1970,
+        "launch_vehicle": "闪电-M (Molniya-M / Blok L)",
+        "launch_site": "拜科努尔发射场 Site 31/6",
+        "primary_cn": "金星 7 号 3V 探测器与耐压着陆球",
+        "primary_en": "Venera 7 (3V Bus & Titanium Lander)",
+        "orbit_type_cn": "地-金直接转移 + 135 km 陡峭再入界面 (首次地外行星软着陆)",
+        "orbit_type_en": "Direct Earth–Venus Transfer + 135 km Atmospheric Entry (First Planetary Soft Landing)",
+        "tour_label": "人类首次地外行星软着陆 (11.5 km/s 再入 · 23 min 回传)",
+        "description_cn": (
+            "人类首个在另一颗行星表面实现软着陆并成功回传实测数据的探测器（3V No. 630）。"
+            "1970 年 8 月 17 日由闪电-M 火箭发射，经 10 月与 11 月两次 KDU-414 中途修正后，"
+            "于 1970 年 12 月 15 日以 11.5 km/s 陡峭再入金星夜面大气，500 kg 钛合金耐压着陆球软着陆于 5°S, 351°E，持续回传 23 分钟表面温度（475 °C）与气压（92 bar）数据。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1180.0, "dry_mass_kg": 1145.0, "area_m2": 6.5, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Siddiqi, A. A. (2018), Beyond Earth, NASA SP-2018-4041 (Venera 7)", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "Drew Ex Machina: Venera 7 — The First Landing on Another Planet", "url": "https://www.drewexmachina.com/2020/12/15/venera-7-the-first-landing-on-another-planet/"},
+        ],
+    },
+    "VENERA_9": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 9 号 (Venera 9)",
+        "name_en": "Venera 9",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金设计局 (NPO Lavochkin)",
+        "cospar_id": "1975-050A",
+        "year": 1975,
+        "launch_vehicle": "质子-K / Blok D",
+        "launch_site": "拜科努尔发射场 Site 81/23",
+        "primary_cn": "金星 9 号 4V-1 轨道器（含 1,560 kg 着陆舱分离）",
+        "primary_en": "Venera 9 (4V-1 Orbiter + Descent Module Release)",
+        "orbit_type_cn": "地-金转移 + 着陆舱分离偏转 + 48.3 h 环金星科学轨道",
+        "orbit_type_en": "Earth–Venus Transfer + Lander Sep/Deflection + 48.3 h Venus Science Orbit",
+        "tour_label": "首颗金星轨道器 (1,510×112,200 km · 首张表面全景)",
+        "description_cn": (
+            "人类第一颗环绕金星运行的人造卫星（4V-1 No. 660），并首次传回另一颗行星表面的全景照片。"
+            "1975 年 6 月 8 日由质子-K/D 发射，10 月 20 日在抵达金星前两天释放 1,560 kg 球形着陆舱并执行轨道器偏转机动，"
+            "10 月 22 日 KTDU-425A 点火入轨（1,501×112,197 km，周期 48.31 h，倾角 33.9°），为表面工作 53 分钟的着陆器提供实时中继。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4936.0, "dry_mass_kg": 2231.0, "area_m2": 14.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "RussianSpaceWeb: Venera-9 and Venera-10 (4V-1 No. 660) Mission & Maneuver Log", "url": "https://www.russianspaceweb.com/venera75.html"},
+            {"title": "Drew Ex Machina: Venera 9 and 10 to Venus (1975)", "url": "https://www.drewexmachina.com/2015/10/22/venera-9-and-10-to-venus/"},
+        ],
+    },
+    "VENERA_15": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 15 号 (Venera 15)",
+        "name_en": "Venera 15",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金设计局 (NPO Lavochkin)",
+        "cospar_id": "1983-053A",
+        "year": 1983,
+        "launch_vehicle": "质子-K / Blok D-1",
+        "launch_site": "拜科努尔发射场 Site 200/39",
+        "primary_cn": "金星 15 号 4V-2 合成孔径雷达极轨测绘器",
+        "primary_en": "Venera 15 (4V-2 Polyus-V SAR Polar Orbiter)",
+        "orbit_type_cn": "地-金转移 + KTDU-425A 极轨捕获 (24 h 92.5° SAR 测绘轨)",
+        "orbit_type_en": "Earth–Venus Transfer + KTDU-425A Polar Capture (24 h 92.5° SAR Orbit)",
+        "tour_label": "首颗金星 SAR 雷达测绘器 (24 h 极轨 · 1–2 km 分辨率)",
+        "description_cn": (
+            "人类首颗专门用于穿透金星浓密云层开展合成孔径雷达（Polyus-V SAR）地形测绘的极轨探测器（4V-2 No. 860）。"
+            "1983 年 6 月 2 日由质子-K/D-1 发射，取消着陆舱改配加长储箱（2,443 kg 推进剂）与 6 m×1.4 m 抛物面雷达天线，"
+            "10 月 10 日进入 24 小时近极轨（1,028×66,028 km，倾角 92.5°），在 8 个月内以 1–2 km 分辨率完成金星北纬 30° 以北地形测绘。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 5250.0, "dry_mass_kg": 2807.0, "area_m2": 16.5, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "NASA PDS/PPI Archive: Venera 15 & 16 Mission Profile", "url": "https://search-pdsppi.igpp.ucla.edu/mission/VENERA_15_AND_16"},
+            {"title": "NSSDCA Dataset PSPG-00456: Venera 15/16 Radar Image Mosaics", "url": "https://nssdc.gsfc.nasa.gov/nmc/dataset/display.action?id=PSPG-00456"},
+        ],
+    },
+    "VEGA_1": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "维加 1 号 (Vega 1)",
+        "name_en": "Vega 1",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin / IKI",
+        "agency_full": "苏联拉沃契金设计局 / IKI (多国合作)",
+        "cospar_id": "1984-125A",
+        "year": 1984,
+        "launch_vehicle": "质子-K / Blok D",
+        "launch_site": "拜科努尔发射场 Site 200/39",
+        "primary_cn": "维加 1 号 5VK 彗星飞越母船（含金星着陆/气球释放）",
+        "primary_en": "Vega 1 (5VK Venus Carrier & 1P/Halley Flyby Probe)",
+        "orbit_type_cn": "金星着陆与热气球释放 + 44,080 km 金星引力借力 → 1P/哈雷彗星飞越",
+        "orbit_type_en": "Venus Lander/Balloon Release + Venus GA (44,080 km) → 1P/Halley Flyby (8,219 km)",
+        "tour_label": "金星气球+着陆 + 引力借力 79.2 km/s 飞越哈雷彗星",
+        "description_cn": (
+            "苏联极具传奇色彩的“金星-哈雷”双目标深空旗舰任务（5VK No. 901）。1984 年 12 月 15 日发射，"
+            "1985 年 6 月 9 日释放 1,500 kg 金星着陆/气球组合体（21 kg 氦气球在 54 km 云层漂浮 48 小时）并偏转飞越金星（最近距 ~44,080 km），"
+            "借力转入赴哈雷彗星轨道，于 1986 年 3 月 6 日以 79.23 km/s 相对速度在 8,219 km（历史 8,889 km）近距飞越 1P/哈雷彗星，首次拍到彗核真容。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 4840.0, "dry_mass_kg": 2415.0, "area_m2": 18.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KTDU-425A (18.89 kN, Isp 315 s)", "main_thrust_n": 18890.0, "isp_s": 315.0,
+        },
+        "references": [
+            {"title": "JPL TDA Progress Report 42-93: VEGA Venus Flyby & Pathfinder Navigation", "url": "https://tmo.jpl.nasa.gov/progress_report/42-93/93Y.PDF"},
+            {"title": "NASA NTRS 19870005923: VEGA Pathfinder Navigation for 1P/Halley Encounter", "url": "https://ntrs.nasa.gov/api/citations/19870005923/downloads/19870005923.pdf?attachment=true"},
+        ],
+    },
 }
 
 
@@ -4974,11 +5147,12 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1+2 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1+2+3 mission packages (domain='inner')."""
     out_catalog: list[dict[str, Any]] = []
     inner_ids = (
         "MARINER_10", "MESSENGER", "BEPICOLOMBO",
-        "MARINER_2", "MARINER_5", "PIONEER_VENUS_1", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS",
+        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9", "PIONEER_VENUS_1",
+        "VENERA_15", "VEGA_1", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS",
     )
     print("10) Building Inner-Planet (Mercury & Venus) mission packages ...")
     for mid in inner_ids:

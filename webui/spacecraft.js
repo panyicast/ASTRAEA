@@ -2441,6 +2441,184 @@ function buildIkarosModel() {
   return { model: root, plume, parts: {} };
 }
 
+// 6.11 Soviet Venera 7 (3V bus + 1m titanium spherical descent capsule + umbrella HGA + twin solar panels)
+function buildVenera7Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.42, 0.48, 1.35, 24),
+    new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.65, roughness: 0.35 })
+  );
+  root.add(bus);
+  // Iconic spherical titanium pressure-hull lander on top
+  const lander = new THREE.Mesh(
+    new THREE.SphereGeometry(0.50, 24, 18),
+    new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.72, roughness: 0.28 })
+  );
+  lander.position.y = 1.05;
+  root.add(lander);
+  // Side-mounted parabolic umbrella HGA
+  const dish = new THREE.Mesh(
+    new THREE.SphereGeometry(0.65, 24, 12, 0, Math.PI * 2, 0, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
+  );
+  dish.position.set(0.85, 0.05, 0);
+  dish.rotation.z = -Math.PI / 2;
+  root.add(dish);
+  // Twin solar wings
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.5, roughness: 0.35 });
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.75, 1.45), wingMat);
+    wing.position.set(0, -0.1, s * 1.18);
+    root.add(wing);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.18, 0.32, 0xf97316);
+  eng.position.y = -0.82;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.12 Soviet Venera 9 (4V-1 heavy toroidal propellant bus + 2.4m spherical descent shell + twin large solar arrays)
+function buildVenera9Model() {
+  const root = new THREE.Group();
+  const cyl = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55, 0.58, 1.55, 28),
+    new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.6, roughness: 0.35 })
+  );
+  root.add(cyl);
+  // Iconic 4V-1 lower toroidal instrument bay
+  const torus = new THREE.Mesh(
+    new THREE.TorusGeometry(0.72, 0.24, 16, 32),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.75, roughness: 0.3 })
+  );
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.58;
+  root.add(torus);
+  // Upper spherical descent module aeroshell (2.4 m diameter)
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.76, 28, 20),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.45 })
+  );
+  sphere.position.y = 1.32;
+  root.add(sphere);
+  // Side 1.6 m HGA dish
+  const dish = new THREE.Mesh(
+    new THREE.SphereGeometry(0.58, 24, 12, 0, Math.PI * 2, 0, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.5, roughness: 0.38, side: THREE.DoubleSide })
+  );
+  dish.position.set(0.92, 0.15, 0);
+  dish.rotation.z = -Math.PI / 2;
+  root.add(dish);
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.3 });
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.85, 2.0), wingMat);
+    wing.position.set(0, 0.0, s * 1.58);
+    root.add(wing);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0xfb923c);
+  eng.position.y = -0.98;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.13 Soviet Venera 15 (4V-2 extended bus + iconic 6m x 1.4m Polyus-V SAR parabolic radar antenna + 2.6m HGA)
+function buildVenera15Model() {
+  const root = new THREE.Group();
+  const cyl = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.54, 0.58, 1.95, 28),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.32 })
+  );
+  root.add(cyl);
+  const torus = new THREE.Mesh(
+    new THREE.TorusGeometry(0.74, 0.24, 16, 32),
+    new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.78, roughness: 0.28 })
+  );
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.78;
+  root.add(torus);
+  // Iconic top-mounted Polyus-V SAR cylindrical-parabolic radar antenna (6m x 1.4m)
+  const sar = new THREE.Mesh(
+    new THREE.BoxGeometry(2.4, 0.55, 0.12),
+    new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.68, roughness: 0.35 })
+  );
+  sar.position.set(0, 1.38, 0);
+  sar.rotation.x = 0.22;
+  root.add(sar);
+  // Side 2.6 m communications HGA dish
+  const hga = new THREE.Mesh(
+    new THREE.SphereGeometry(0.68, 24, 12, 0, Math.PI * 2, 0, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
+  );
+  hga.position.set(0.95, 0.2, 0);
+  hga.rotation.z = -Math.PI / 2;
+  root.add(hga);
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.55, roughness: 0.32 });
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.92, 2.2), wingMat);
+    wing.position.set(0, 0.05, s * 1.72);
+    root.add(wing);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0xf97316);
+  eng.position.y = -1.16;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
+// 6.14 Soviet Vega 1 (5VK comet flyby bus + Whipple dust bumper shields + ASP-G scan platform + twin wide solar wings)
+function buildVega1Model() {
+  const root = new THREE.Group();
+  const bus = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.52, 0.56, 1.65, 28),
+    new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.65, roughness: 0.32 })
+  );
+  root.add(bus);
+  // Gold MLI lower torus + dual-layer Halley comet dust shield
+  const torus = new THREE.Mesh(
+    new THREE.TorusGeometry(0.72, 0.22, 16, 32),
+    new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.25 })
+  );
+  torus.rotation.x = Math.PI / 2;
+  torus.position.y = -0.62;
+  root.add(torus);
+  const dustShield = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 1.35, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.4 })
+  );
+  dustShield.position.set(0, 0.05, 0.72);
+  root.add(dustShield);
+  // ASP-G optical tracking platform boom (for 1P/Halley nucleus imaging)
+  const boom = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.05, 0.05, 1.1, 12),
+    new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.3 })
+  );
+  boom.position.set(0.85, -0.35, 0.35);
+  boom.rotation.z = -Math.PI / 3;
+  root.add(boom);
+  const camHead = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.28, 0.36),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.35 })
+  );
+  camHead.position.set(1.32, -0.62, 0.42);
+  root.add(camHead);
+  // Top HGA dish
+  const dish = new THREE.Mesh(
+    new THREE.SphereGeometry(0.62, 24, 12, 0, Math.PI * 2, 0, 0.55),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.45, roughness: 0.4, side: THREE.DoubleSide })
+  );
+  dish.position.set(0, 1.05, 0);
+  root.add(dish);
+  // Iconic 10 m span twin angled solar arrays
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.3 });
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.85, 0.06), wingMat);
+    wing.position.set(s * 1.85, 0.15, -0.15);
+    root.add(wing);
+  }
+  const { group: eng, plume } = makeEngineNozzle(0.24, 0.42, 0x38bdf8);
+  eng.position.y = -1.02;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -2517,6 +2695,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "IKAROS") {
     return buildIkarosModel();
+  }
+  if (id === "VENERA_7") {
+    return buildVenera7Model();
+  }
+  if (id === "VENERA_9") {
+    return buildVenera9Model();
+  }
+  if (id === "VENERA_15") {
+    return buildVenera15Model();
+  }
+  if (id === "VEGA_1") {
+    return buildVega1Model();
   }
   if (id === "TIANWEN_1") {
     return buildTianwen1OrbiterModel();

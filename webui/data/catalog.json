@@ -8,7 +8,7 @@
     "starfield_j2000.jpg": true,
     "mars_color.jpg": true
   },
-  "mission_count": 80,
+  "mission_count": 84,
   "missions": [
     {
       "mission_id": "01_CE1",
@@ -1252,6 +1252,70 @@
       "tof_days": 261.08,
       "total_dv_ms": 2.6,
       "phase_count": 7,
+      "converged": true
+    },
+    {
+      "mission_id": "VENERA_7",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "金星 7 号 (Venera 7)",
+      "name_en": "Venera 7",
+      "agency": "USSR / NPO Lavochkin",
+      "year": 1970,
+      "launch_utc": "1970-08-17T05:38:22.000Z",
+      "orbit_type_cn": "地-金直接转移 + 135 km 陡峭再入界面 (首次地外行星软着陆)",
+      "tof_days": 119.99,
+      "total_dv_ms": 68.5,
+      "phase_count": 7,
+      "converged": true
+    },
+    {
+      "mission_id": "VENERA_9",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "金星 9 号 (Venera 9)",
+      "name_en": "Venera 9",
+      "agency": "USSR / NPO Lavochkin",
+      "year": 1975,
+      "launch_utc": "1975-06-08T02:37:59.999Z",
+      "orbit_type_cn": "地-金转移 + 着陆舱分离偏转 + 48.3 h 环金星科学轨道",
+      "tof_days": 146.19,
+      "total_dv_ms": 887.8,
+      "phase_count": 10,
+      "converged": true
+    },
+    {
+      "mission_id": "VENERA_15",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "金星 15 号 (Venera 15)",
+      "name_en": "Venera 15",
+      "agency": "USSR / NPO Lavochkin",
+      "year": 1983,
+      "launch_utc": "1983-06-02T02:38:38.999Z",
+      "orbit_type_cn": "地-金转移 + KTDU-425A 极轨捕获 (24 h 92.5° SAR 测绘轨)",
+      "tof_days": 136.13,
+      "total_dv_ms": 1087.4,
+      "phase_count": 9,
+      "converged": true
+    },
+    {
+      "mission_id": "VEGA_1",
+      "domain": "inner",
+      "category": "venus",
+      "category_cn": "金星探测",
+      "name_cn": "维加 1 号 (Vega 1)",
+      "name_en": "Vega 1",
+      "agency": "USSR / NPO Lavochkin / IKI",
+      "year": 1984,
+      "launch_utc": "1984-12-15T09:16:24.000Z",
+      "orbit_type_cn": "金星着陆与热气球释放 + 44,080 km 金星引力借力 → 1P/哈雷彗星飞越",
+      "tof_days": 475.61,
+      "total_dv_ms": 477.9,
+      "phase_count": 14,
       "converged": true
     }
   ]
