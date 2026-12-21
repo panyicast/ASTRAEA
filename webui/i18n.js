@@ -59,6 +59,7 @@ const DICT = {
     filter_mars: "火星探测",
     filter_outer: "外行星 / 星际",
     filter_small_body: "小天体探测",
+    filter_solar_helio: "太阳 / 深空天文台",
     search_placeholder: "搜索任务名 / 年份 / 轨道...",
 
     hud_frame: "轨道参考系",
@@ -312,6 +313,7 @@ const DICT = {
     filter_mars: "Mars",
     filter_outer: "Outer / Interstellar",
     filter_small_body: "Small Bodies",
+    filter_solar_helio: "Solar / Deep-Space",
     search_placeholder: "Search mission / year / orbit...",
 
     hud_frame: "Reference Frame",

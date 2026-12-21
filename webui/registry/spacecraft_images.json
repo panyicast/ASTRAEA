@@ -1,0 +1,733 @@
+{
+  "01_CE1": {
+    "file": "01_CE1.jpg",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "嫦娥一号卫星 1:1 工程展示模型（北京航天城）",
+    "caption_en": "Chang'e-1 Spacecraft 1:1 Mockup (BASM)",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-1_mockup_at_BASM.jpg"
+  },
+  "02_CE2": {
+    "file": "02_CE2.jpg",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "嫦娥二号探测器 1:1 工程展示模型（东方红二号平台）",
+    "caption_en": "Chang'e-2 Spacecraft 1:1 Mockup",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-2_mockup_at_BASM.jpg"
+  },
+  "03_CE3": {
+    "file": "03_CE3.jpg",
+    "tag_cn": "月面实拍",
+    "caption_cn": "玉兔号月球车在虹湾月面行驶实拍（嫦娥三号着陆器拍摄）",
+    "caption_en": "Yutu Lunar Rover on Sinus Iridum (Imaged by Chang'e-3 Lander)",
+    "credit": "CNSA / Wikimedia Commons · CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg"
+  },
+  "04_CE5T1": {
+    "file": "04_CE5T1.jpg",
+    "tag_cn": "构型渲染",
+    "caption_cn": "嫦娥五号 T1 服务舱（DFH-3A）与“小飞”再入返回试验器构型",
+    "caption_en": "Chang'e-5T1 Service Module & Xiaofei Return Capsule Render",
+    "credit": "ASTRAEA (星轨志) Technical Render",
+    "source_url": ""
+  },
+  "05_Queqiao": {
+    "file": "05_Queqiao.jpg",
+    "tag_cn": "在轨实拍",
+    "caption_cn": "鹊桥号中继星轨返分离监视相机实拍（金色隔热层与展开前构型）",
+    "caption_en": "Queqiao Relay Satellite Post-Separation Flight Imagery",
+    "credit": "CNSA / Wikimedia Commons · CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Separation_of_Queqiao.jpg"
+  },
+  "06_CE4": {
+    "file": "06_CE4.jpg",
+    "tag_cn": "月背实拍",
+    "caption_cn": "玉兔二号巡视器驶离嫦娥四号着陆器实拍（冯·卡门撞击坑）",
+    "caption_en": "Yutu-2 Rover Leaving Chang'e-4 Lander in Von Kármán Crater",
+    "credit": "CNSA / CLEP · CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yutu-2_leaving_Chang_e-4-iau1901a.jpg"
+  },
+  "07_CE5": {
+    "file": "07_CE5.jpg",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "嫦娥五号四器组合体 1:1 全尺寸模型（轨/返/着/上串联构型）",
+    "caption_en": "Chang'e-5 Four-Module Stack 1:1 Mockup (Zhuhai Airshow)",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e-5_mockup_at_ZHAL_01.jpg"
+  },
+  "08_DRO_AB": {
+    "file": "08_DRO_AB.jpg",
+    "tag_cn": "构型渲染",
+    "caption_cn": "中科院 DRO-A / DRO-B 远距离逆行轨道双星编队构型",
+    "caption_en": "CAS DRO-A & DRO-B Twin Spacecraft Formation Render",
+    "credit": "ASTRAEA (星轨志) Technical Render",
+    "source_url": ""
+  },
+  "09_Queqiao2": {
+    "file": "09_Queqiao2.png",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "鹊桥二号中继星模型（4.2 米镀金钼丝网状抛物面天线）",
+    "caption_en": "Queqiao-2 Relay Satellite Model (4.2 m Mesh Parabolic Antenna)",
+    "credit": "Wikimedia Commons · CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Queqiao_2_relay_satellite_model.png"
+  },
+  "10_CE6": {
+    "file": "10_CE6.jpg",
+    "tag_cn": "工程模型",
+    "caption_cn": "嫦娥六号月球背面采样返回四器组合体模型（IAC 2024 展陈）",
+    "caption_en": "Chang'e-6 Lunar Far-Side Sample Return Stack Model (IAC 2024)",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e_6_mockup_at_IAC_2024_02.jpg"
+  },
+  "APOLLO_08": {
+    "file": "APOLLO_08.jpg",
+    "tag_cn": "NASA 档案",
+    "caption_cn": "阿波罗8号指令/服务舱 (CSM-103) 与 S-IVB 第三级轨道构型 (S68-51304)",
+    "caption_en": "Apollo 8 CSM-103 & S-IVB Configuration Artwork (S68-51304)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/S68-51304"
+  },
+  "APOLLO_10": {
+    "file": "APOLLO_10.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗10号登月舱“史努比”(LM-4 Snoopy) 环月分离实拍 (AS10-34-5112)",
+    "caption_en": "Apollo 10 Lunar Module \"Snoopy\" in Lunar Orbit (AS10-34-5112)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as10-34-5112"
+  },
+  "APOLLO_11": {
+    "file": "APOLLO_11.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗11号登月舱“鹰号”(LM-5 Eagle) 月面起飞与地出实拍 (AS11-44-6642)",
+    "caption_en": "Apollo 11 LM \"Eagle\" Ascent Stage & Earthrise (AS11-44-6642)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as11-44-6642"
+  },
+  "APOLLO_12": {
+    "file": "APOLLO_12.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗12号登月舱“无畏号”(LM-6 Intrepid) 环月飞行实拍 (AS12-51-7507)",
+    "caption_en": "Apollo 12 LM \"Intrepid\" in Lunar Orbit (AS12-51-7507)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as12-51-7507"
+  },
+  "APOLLO_13": {
+    "file": "APOLLO_13.jpg",
+    "tag_cn": "在轨实拍",
+    "caption_cn": "阿波罗13号受损服务舱“奥德赛”(SM-109) 抛离后实拍（4 号面板炸裂）",
+    "caption_en": "Damaged Apollo 13 Service Module (SM-109) After Jettison",
+    "credit": "NASA / Wikimedia Commons · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as13-59-8500"
+  },
+  "APOLLO_14": {
+    "file": "APOLLO_14.jpg",
+    "tag_cn": "月面实拍",
+    "caption_cn": "阿波罗14号登月舱“心宿二”(LM-8 Antares) 弗拉·毛罗月面实拍 (AS14-66-9306)",
+    "caption_en": "Apollo 14 LM \"Antares\" at Fra Mauro Highlands (AS14-66-9306)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as14-66-9306"
+  },
+  "APOLLO_15": {
+    "file": "APOLLO_15.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗15号指令/服务舱“奋进号”(CSM-112) 环月实拍（含 SIM 科学舱）",
+    "caption_en": "Apollo 15 CSM \"Endeavour\" with SIM Bay in Lunar Orbit (AS15-88-11974)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as15-88-11974"
+  },
+  "APOLLO_16": {
+    "file": "APOLLO_16.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗16号指令/服务舱“卡斯珀号”(CSM-113) 环月对接视角实拍 (AS16-113-18282)",
+    "caption_en": "Apollo 16 CSM \"Casper\" in Lunar Orbit (AS16-113-18282)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as16-113-18282"
+  },
+  "APOLLO_17": {
+    "file": "APOLLO_17.jpg",
+    "tag_cn": "环月实拍",
+    "caption_cn": "阿波罗17号登月舱“挑战者号”(LM-12 Challenger) 环月实拍 (AS17-149-22857)",
+    "caption_en": "Apollo 17 LM \"Challenger\" in Lunar Orbit (AS17-149-22857)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/as17-149-22857"
+  },
+  "CAPSTONE": {
+    "file": "CAPSTONE.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "CAPSTONE 12U 深空立方星在 9:2 近直线晕轨道 (NRHO) 官方概念图",
+    "caption_en": "CAPSTONE 12U CubeSat in Near-Rectilinear Halo Orbit (ACD22-0003-003)",
+    "credit": "NASA Ames · Public Domain",
+    "source_url": "https://images.nasa.gov/details/ACD22-0003-003"
+  },
+  "ARTEMIS_1": {
+    "file": "ARTEMIS_1.jpg",
+    "tag_cn": "绕月实拍",
+    "caption_cn": "阿尔忒弥斯一号“猎户座”飞船与欧洲服务舱 (ESM-1) 绕月实拍",
+    "caption_en": "Artemis I Orion Spacecraft & ESM-1 with Crescent Moon (art001e000670)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://images.nasa.gov/details/art001e000670"
+  },
+  "ARTEMIS_2": {
+    "file": "ARTEMIS_2.jpg",
+    "tag_cn": "总装实拍",
+    "caption_cn": "阿尔忒弥斯二号“猎户座”飞船 (CM-003 Integrity / ESM-2) 太阳翼总装实拍",
+    "caption_en": "Artemis II Orion (CM-003 Integrity / ESM-2) Solar Array Wings Installed",
+    "credit": "NASA JSC · Public Domain",
+    "source_url": "https://images.nasa.gov/details/jsc2025e016293"
+  },
+  "LRO": {
+    "file": "LRO.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "月球勘测轨道器 (LRO) 环月极轨测绘官方概念图 (NASA PIA18163)",
+    "caption_en": "Lunar Reconnaissance Orbiter (LRO) Polar Mapping Concept (PIA18163)",
+    "credit": "NASA GSFC · Public Domain",
+    "source_url": "https://images.nasa.gov/details/PIA18163"
+  },
+  "LCROSS": {
+    "file": "LCROSS.jpg",
+    "tag_cn": "总装实拍",
+    "caption_cn": "LCROSS“牧羊犬”航天器（基于 ESPA 次级载荷适配器）总装实拍",
+    "caption_en": "LCROSS Shepherding Spacecraft (S-S/C) During Assembly",
+    "credit": "NASA Ames · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:LCROSS_-_Shepherding_Spacecraft.jpg"
+  },
+  "CLEMENTINE": {
+    "file": "CLEMENTINE.jpg",
+    "tag_cn": "深空成像",
+    "caption_cn": "克莱门汀号 (Clementine / DSPSE) 环月极轨任务官方影像 (NASA PIA00304)",
+    "caption_en": "Clementine (DSPSE) Lunar Polar Mapping Mission Imagery (PIA00304)",
+    "credit": "NASA / BMDO / NRL · Public Domain",
+    "source_url": "https://images.nasa.gov/details/PIA00304"
+  },
+  "LUNAR_PROSPECTOR": {
+    "file": "LUNAR_PROSPECTOR.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "月球勘探者号 (Lunar Prospector) 100 km 极轨自旋稳定探测概念图 (NASA PIA18162)",
+    "caption_en": "Lunar Prospector Spin-Stabilized Polar Orbiter Concept (PIA18162)",
+    "credit": "NASA Ames · Public Domain",
+    "source_url": "https://images.nasa.gov/details/PIA18162"
+  },
+  "GRAIL": {
+    "file": "GRAIL.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "圣杯号双星 (GRAIL Ebb & Flow) 55 km 编队重力场测绘概念图 (NASA PIA13966)",
+    "caption_en": "GRAIL Twin Spacecraft (Ebb & Flow) Science Formation Concept (PIA13966)",
+    "credit": "NASA / JPL-Caltech · Public Domain",
+    "source_url": "https://images.nasa.gov/details/PIA13966"
+  },
+  "LADEE": {
+    "file": "LADEE.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "月球大气与尘埃环境探测器 (LADEE) 环月逆行超低轨官方概念图",
+    "caption_en": "Lunar Atmosphere and Dust Environment Explorer (LADEE) in Lunar Orbit",
+    "credit": "NASA Ames · Public Domain",
+    "source_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001394"
+  },
+  "ARTEMIS_P1": {
+    "file": "ARTEMIS_P1.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "THEMIS / ARTEMIS P1·P2 双星在轨探测构型（长伸杆磁强计与电场探针）",
+    "caption_en": "THEMIS / ARTEMIS P1 & P2 Spacecraft Orbital Concept",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:THEMIS.jpg"
+  },
+  "HITEN": {
+    "file": "HITEN.jpg",
+    "tag_cn": "工程模型",
+    "caption_cn": "日本飞天号 (Hiten / MUSES-A) 工学试验卫星 1/5 比例展示模型",
+    "caption_en": "Hiten (MUSES-A, 1990-007A) 1/5 Scale Spacecraft Model",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scale_model_of_the_Hiten_(MUSES-A,_1990-007A)_exhibited_at_Noshiro_City_Children%27s_Center.jpg"
+  },
+  "KAGUYA": {
+    "file": "KAGUYA.jpg",
+    "tag_cn": "发射实拍",
+    "caption_cn": "日本 H-IIA F13 运载火箭发射“辉夜姬”(Kaguya / SELENE) 绕月探测器实拍",
+    "caption_en": "H-IIA F13 Launching KAGUYA (SELENE) Lunar Orbiter",
+    "credit": "Naritama / Wikimedia Commons · CC BY 2.1 JP",
+    "source_url": "https://commons.wikimedia.org/wiki/File:H-IIA_F13_launching_KAGUYA.jpg"
+  },
+  "CHANDRAYAAN_3": {
+    "file": "CHANDRAYAAN_3.jpg",
+    "tag_cn": "官方构型",
+    "caption_cn": "印度月船三号 (Chandrayaan-3) “智慧号”(Pragyan) 月球南极巡视器官方构型",
+    "caption_en": "Chandrayaan-3 Pragyan Lunar Rover Official Configuration",
+    "credit": "ISRO · GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chandrayaan-3_Pragyan_rover.png"
+  },
+  "SLIM": {
+    "file": "SLIM.jpg",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "日本 SLIM 精准着陆器与 LEV-1 / LEV-2 微型月球车全尺寸模型（JAXA 相模原园区）",
+    "caption_en": "SLIM Lander, LEV-1 & LEV-2 Life-Size Models (JAXA Sagamihara)",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SLIM-LEV1-LEV2-JAXA-SagamiharaCampus-AdvancedFacilityForSpaceExploration-SpaceExplorationField.jpg"
+  },
+  "SMART_1": {
+    "file": "SMART_1.jpg",
+    "tag_cn": "官方概念图",
+    "caption_cn": "欧空局 SMART-1 太阳能电推（68 mN 霍尔推力器）绕月探测器概念图 (ESA231855)",
+    "caption_en": "ESA SMART-1 Solar-Electric Propulsion Mission at the Moon (ESA231855)",
+    "credit": "ESA · CC BY-SA 3.0 IGO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SMART-1_mission_at_the_Moon_ESA231855.jpg"
+  },
+  "TIANWEN_1": {
+    "file": "TIANWEN_1.jpg",
+    "tag_cn": "火面实拍",
+    "tag_en": "Mars Surface Photo",
+    "caption_cn": "天问一号着陆平台与“祝融号”火星车在乌托邦平原南部合影实拍（分离式相机）",
+    "caption_en": "Tianwen-1 Lander & Zhurong Rover Group Selfie on Mars (Utopia Planitia)",
+    "credit": "CNSA / Wikimedia Commons · CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zhurong-with-lander-selfie-flat.jpg"
+  },
+  "MAVEN": {
+    "file": "MAVEN.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA MAVEN 火星大气与挥发物演化探测器环绕火星高层大气概念图",
+    "caption_en": "NASA MAVEN Spacecraft Above the Limb of Mars (Artist's Concept)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_MAVEN_spacecraft_and_the_limb_of_Mars.jpg"
+  },
+  "HOPE": {
+    "file": "HOPE.jpg",
+    "tag_cn": "模型实拍",
+    "tag_en": "Spacecraft Mockup",
+    "caption_cn": "阿联酋希望号火星探测器（Emirates Mars Mission / Al-Amal）全尺寸展示模型（IAC 2021）",
+    "caption_en": "Emirates Mars Mission (Hope / Al-Amal) Spacecraft Mockup at IAC 2021",
+    "credit": "BugWarp / Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emirates_Mars_Mission_mockup_at_IAC_2021_01_(cropped).jpg"
+  },
+  "MARS_EXPRESS": {
+    "file": "MARS_EXPRESS.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "欧空局火星快车（Mars Express）环绕火星运行官方概念图（ESA392355）",
+    "caption_en": "ESA Mars Express Spacecraft Orbiting Mars (Artist's Impression, ESA392355)",
+    "credit": "ESA · CC BY-SA 3.0 IGO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Express_ESA392355.jpg"
+  },
+  "MOM": {
+    "file": "MOM.jpg",
+    "tag_cn": "官方图件",
+    "tag_en": "Official Spacecraft",
+    "caption_cn": "印度 ISRO 曼加里安号火星轨道探测器（Mars Orbiter Mission / MOM）官方构型图",
+    "caption_en": "ISRO Mars Orbiter Mission (Mangalyaan / MOM) Spacecraft",
+    "credit": "ISRO · GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Orbiter_Mission_Spacecraft.jpg"
+  },
+  "MRO": {
+    "file": "MRO.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA 火星勘测轨道飞行器（MRO / HiRISE）环绕火星官方概念图（PIA04916）",
+    "caption_en": "NASA Mars Reconnaissance Orbiter (MRO) Above Mars (PIA04916)",
+    "credit": "NASA / JPL / Corby Waste · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Reconnaissance_Orbiter.jpg"
+  },
+  "MARS_ODYSSEY": {
+    "file": "MARS_ODYSSEY.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA 2001 火星奥德赛号探测器飞越火星南极上空官方概念图（PIA04816）",
+    "caption_en": "NASA 2001 Mars Odyssey Passing Over Mars's South Pole (PIA04816)",
+    "credit": "NASA / JPL / Corby Waste · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Odyssey_over_South_Pole_artist_concept_(PIA04816).jpg"
+  },
+  "EXOMARS_TGO": {
+    "file": "EXOMARS_TGO.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "欧空局 ExoMars 痕量气体轨道器（TGO）火星大气制动与科学探测官方概念图",
+    "caption_en": "ESA ExoMars Trace Gas Orbiter (TGO) in Mars Orbit (Artist's Impression)",
+    "credit": "ESA / ATG medialab · CC BY-SA 3.0 IGO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ExoMars_Trace_Gas_Orbiter.jpg"
+  },
+  "MARS_2020": {
+    "file": "MARS_2020.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA 火星 2020 毅力号火星车（Perseverance）在杰泽罗陨石坑探测官方图",
+    "caption_en": "NASA Mars 2020 Perseverance Rover on the Martian Surface",
+    "credit": "NASA / JPL-Caltech · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NASA%27s_Mars_2020_Perseverance_rover.jpg"
+  },
+  "VOYAGER_1": {
+    "file": "VOYAGER_1.jpg",
+    "tag_cn": "官方实拍图",
+    "tag_en": "Official NASA Photo",
+    "caption_cn": "NASA/JPL 旅行者号深空探测器构型实拍（3.7 m 高增益抛物面天线与十边形本体）",
+    "caption_en": "NASA/JPL Voyager Deep-Space Probe Showing 3.7 m High-Gain Antenna and Decagonal Bus",
+    "credit": "NASA / JPL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Voyager.jpg"
+  },
+  "VOYAGER_2": {
+    "file": "VOYAGER_2.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA/JPL 旅行者号深空探测器飞行姿态官方概念图（PIA04495）",
+    "caption_en": "NASA/JPL Artist's Concept of Voyager Spacecraft in Deep-Space Flight (PIA04495)",
+    "credit": "NASA / JPL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft.jpg"
+  },
+  "PIONEER_10": {
+    "file": "PIONEER_10.jpg",
+    "tag_cn": "官方实拍图",
+    "tag_en": "Official NASA Photo",
+    "caption_cn": "NASA/Ames 先驱者 10 号深空探测器总装测试实拍（2.74 m 抛物面天线与 SNAP-19 核电池桁架）",
+    "caption_en": "NASA/Ames Pioneer 10 Spacecraft During Final Integration Checkout (2.74 m HGA & SNAP-19 RTG Booms)",
+    "credit": "NASA / Ames · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_10_(18427352949).jpg"
+  },
+  "PIONEER_11": {
+    "file": "PIONEER_11.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official Concept",
+    "caption_cn": "NASA/Ames 先驱者 11 号星际飞行官方概念图（穿越木星极区与土星环面飞往星际空间）",
+    "caption_en": "NASA/Ames Artist's Concept of Pioneer 11 on Its Trajectory to Interstellar Space",
+    "credit": "NASA / Ames · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:An_artist%27s_impression_of_a_Pioneer_spacecraft_on_its_way_to_interstellar_space.jpg"
+  },
+  "MARINER_10": {
+    "file": "MARINER_10.jpg",
+    "tag_cn": "官方工程图",
+    "tag_en": "Official NASA Photo",
+    "caption_cn": "NASA/JPL 水手 10 号探测器飞行构型（八角形机身、双倾斜太阳翼、1.37 m 抛物面天线与 6 m 磁强计伸杆）",
+    "caption_en": "NASA/JPL Mariner 10 Spacecraft Flight Configuration (Octagonal Bus, Dual Solar Wings & Magnetometer Boom)",
+    "credit": "NASA / JPL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_10.jpg"
+  },
+  "MESSENGER": {
+    "file": "MESSENGER.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official NASA/APL",
+    "caption_cn": "NASA/JHU-APL 信使号水星探测器在轨构型（标志性陶瓷纤维遮阳罩、双翼光学反射太阳帆板与磁强计长杆）",
+    "caption_en": "NASA/JHU-APL MESSENGER Spacecraft in Mercury Orbit (Ceramic Sunshade, Mirrored Solar Arrays & Magnetometer Boom)",
+    "credit": "NASA / JHU-APL / CIW · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MESSENGER_-_spacecraft_at_mercury_-_atmercury_lg.jpg"
+  },
+  "BEPICOLOMBO": {
+    "file": "BEPICOLOMBO.jpg",
+    "tag_cn": "总装实拍",
+    "tag_en": "ESA ESTEC Photo",
+    "caption_cn": "ESA/JAXA 贝皮可伦坡号三舱堆叠组合体（MTM 电推转移舱 + MPO 行星轨道器 + MOSIF/Mio 磁层轨道器）",
+    "caption_en": "ESA/JAXA BepiColombo Stacked Cruise Composite at ESTEC (MTM + MPO + MOSIF/Mio)",
+    "credit": "ESA – C. Carreau · CC BY-SA 3.0 IGO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BepiColombo_spacecraft_stack_ESA380846.jpg"
+  },
+  "MAGELLAN": {
+    "file": "MAGELLAN.jpg",
+    "tag_cn": "在轨实拍",
+    "tag_en": "STS-30 Deployment",
+    "caption_cn": "亚特兰蒂斯号航天飞机（STS-30）货舱释放麦哲伦号金星雷达测绘器与 IUS 上面级实拍（3.7 m SAR 主天线）",
+    "caption_en": "Magellan Venus Radar Mapper & IUS Upper Stage Deployed from Space Shuttle Atlantis (STS-30)",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Magellan_deploy.jpg"
+  },
+  "VENUS_EXPRESS": {
+    "file": "VENUS_EXPRESS.jpg",
+    "tag_cn": "官方概念图",
+    "tag_en": "Official ESA Concept",
+    "caption_cn": "ESA 金星快车号在轨构型（火星快车继承型立方机身、1.3 m 高增益天线与耐高温双面反射太阳翼）",
+    "caption_en": "ESA Venus Express Spacecraft in Polar Venus Orbit (1.3 m HGA & High-Flux Reflective Solar Arrays)",
+    "credit": "ESA / AOES Medialab · CC BY-SA 3.0 IGO",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venus_Express_in_orbit.jpg"
+  },
+  "AKATSUKI": {
+    "file": "AKATSUKI.jpg",
+    "tag_cn": "官方模型/实拍",
+    "tag_en": "JAXA Spacecraft",
+    "caption_cn": "JAXA 破晓号（PLANET-C）金星气候轨道器（1.6 m 平板径向波导高增益天线与五波段金星大气相机）",
+    "caption_en": "JAXA Akatsuki (PLANET-C) Venus Climate Orbiter with 1.6 m Flat Radial-Line Slotted Waveguide HGA",
+    "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Akatsuki-1.jpg"
+  },
+  "MARINER_2": {
+    "file": "MARINER_2.jpg",
+    "tag_cn": "NASA 官方实拍",
+    "tag_en": "NASA Archival Photo",
+    "caption_cn": "NASA/JPL 水手 2 号（Mariner R-2）工程飞行件（六边形机身、5.05 m 太阳翼与底部抛物面高增益天线）",
+    "caption_en": "NASA/JPL Mariner 2 Spacecraft — Humanity's First Successful Interplanetary Venus Flyby (1962)",
+    "credit": "NASA / JPL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_2.jpg"
+  },
+  "MARINER_5": {
+    "file": "MARINER_5.jpg",
+    "tag_cn": "NASA 官方实拍",
+    "tag_en": "NASA Archival Photo",
+    "caption_cn": "NASA/JPL 水手 5 号（Mariner 67E）金星近距飞越探测器（八边形机身、十字四翼与无线电掩星天线）",
+    "caption_en": "NASA/JPL Mariner 5 Spacecraft — Close Venus S-Band Radio Occultation Flyby (1967)",
+    "credit": "NASA / JPL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_5.jpg"
+  },
+  "PIONEER_VENUS_1": {
+    "file": "PIONEER_VENUS_1.jpg",
+    "tag_cn": "KSC 装调实拍",
+    "tag_en": "NASA KSC Photo",
+    "caption_cn": "NASA 先驱者金星 1 号（Pioneer Venus Orbiter / Pioneer 12）肯尼迪航天中心装调实拍（2.5 m 圆柱自旋体与 1.09 m 消旋天线）",
+    "caption_en": "NASA Pioneer Venus 1 Orbiter (Pioneer 12) during pre-launch integration at Kennedy Space Center (1978)",
+    "credit": "NASA / KSC · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Venus_1_at_KSC.jpg"
+  },
+  "IKAROS": {
+    "file": "IKAROS.jpg",
+    "tag_cn": "JAXA 官方构型图",
+    "tag_en": "JAXA Official Depiction",
+    "caption_cn": "JAXA 伊卡洛斯号（IKAROS）人类首个星际太阳帆（14×14 m 聚酰亚胺超薄光压帆面与中心圆柱本体）",
+    "caption_en": "JAXA IKAROS — World's First Interplanetary Solar Sail Demonstrator (14×14 m Polyimide Membrane, 2010)",
+    "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IKAROS_solar_sail.jpg"
+  },
+  "VENERA_7": {
+    "file": "VENERA_7.jpg",
+    "tag_cn": "全尺寸展品实拍",
+    "tag_en": "Full-Scale Model",
+    "caption_cn": "苏联金星 7 号（Venera 7 / 3V No. 630）探测器与钛合金耐压着陆球全尺寸展品（人类首次地外行星软着陆）",
+    "caption_en": "Soviet Venera 7 (3V No. 630) spacecraft and titanium pressure-hull lander — first soft landing on another planet (1970)",
+    "credit": "Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venera-7.jpg"
+  },
+  "VENERA_9": {
+    "file": "VENERA_9.jpg",
+    "tag_cn": "全尺寸展品实拍",
+    "tag_en": "Museum Model",
+    "caption_cn": "苏联金星 9 号（Venera 9 / 4V-1 No. 660）轨道器与球形着陆舱全尺寸展品（首颗金星轨道器与首张金星表面全景）",
+    "caption_en": "Soviet Venera 9 (4V-1 No. 660) orbiter and spherical descent module — first Venus orbiter and surface panorama (1975)",
+    "credit": "Wikimedia Commons · CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venera_9_Space_Probe_01.jpg"
+  },
+  "VENERA_15": {
+    "file": "VENERA_15.jpg",
+    "tag_cn": "官方纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 15 号（Venera 15 / 4V-2 No. 860）Polyus-V 合成孔径雷达极轨测绘器（1983–1985）",
+    "caption_en": "Soviet Venera 15 (4V-2 No. 860) Polyus-V Synthetic Aperture Radar polar mapping orbiter (1983–1985)",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1984_CPA_5560.jpg"
+  },
+  "VEGA_1": {
+    "file": "VEGA_1.jpg",
+    "tag_cn": "博物馆实拍",
+    "tag_en": "NASM Udvar-Hazy",
+    "caption_cn": "苏联维加 1 号（Vega 1 / 5VK No. 901）金星着陆/气球母船与哈雷彗星飞越探测器模型（美国国家航空航天博物馆）",
+    "caption_en": "Soviet Vega 1 (5VK No. 901) Venus lander/balloon carrier & 1P/Halley flyby spacecraft model at Udvar-Hazy Center",
+    "credit": "Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vega_model_-_Udvar-Hazy_Center.JPG"
+  },
+  "PIONEER_VENUS_2": {
+    "file": "PIONEER_VENUS_2.jpg",
+    "tag_cn": "NASA 档案",
+    "tag_en": "NASA Ames",
+    "caption_cn": "美国先驱者金星 2 号（Pioneer Venus Multiprobe）运载母船与 4 路大气探头总装照（1978）",
+    "caption_en": "NASA Pioneer Venus 2 Multiprobe Bus carrying the Large Probe and three Small Probes (1978)",
+    "credit": "NASA Ames Research Center / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Venus_Multiprobe_(ARC-1978-AC78-9245).jpg"
+  },
+  "SHIN_EN": {
+    "file": "SHIN_EN.jpg",
+    "tag_cn": "发射现场",
+    "tag_en": "JAXA H-IIA F17",
+    "caption_cn": "日本 H-IIA F17 运载火箭搭载晓号、伊卡洛斯号及高校深空微小卫星“深渊号”（UNITEC-1 / Shin'en）发射升空（2010）",
+    "caption_en": "JAXA H-IIA F17 launching Akatsuki, IKAROS, and university deep-space probe SHIN'EN (UNITEC-1) on 20 May 2010",
+    "credit": "JAXA / Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:H-IIA_F17_launching_AKATSUKI.jpg"
+  },
+  "VENERA_13": {
+    "file": "VENERA_13.jpg",
+    "tag_cn": "实拍全景",
+    "tag_en": "Venera 13 Surface",
+    "caption_cn": "苏联金星 13 号（Venera 13 / 4V-1M No. 760）着陆器于 1982 年 3 月 1 日拍摄的人类首张金星表面彩色全景图",
+    "caption_en": "First color panorama of the Venusian surface returned by Soviet Venera 13 lander on 1 March 1982",
+    "credit": "USSR Academy of Sciences / LPI / Wikimedia Commons · CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Surface_of_Venus_from_Venera_13.jpg"
+  },
+  "VEGA_2": {
+    "file": "VEGA_2.jpg",
+    "tag_cn": "博物馆实拍",
+    "tag_en": "NASM Archive",
+    "caption_cn": "苏联维加 2 号（Vega 2 / 5VK No. 902）金星着陆/气球组合体与 1P/哈雷彗星飞越母船结构展示",
+    "caption_en": "Soviet Vega 2 (5VK No. 902) Venus descent apparatus and 1P/Halley flyby probe bus assembly",
+    "credit": "Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vega_Solar_System_Probe_Bus_and_Landing_Apparatus.jpg"
+  },
+  "VENERA_10": {
+    "file": "VENERA_10.jpg",
+    "tag_cn": "实拍全景",
+    "tag_en": "Venera 10 Archive",
+    "caption_cn": "苏联金星 10 号（Venera 10 / 4V-1 No. 661）轨道器与表面全景着陆器纪念档案（1975）",
+    "caption_en": "Soviet Venera 10 (4V-1 No. 661) Venus orbiter and surface panorama lander archive (1975)",
+    "credit": "Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%22%D0%92%D0%B5%D0%BD%D0%B5%D1%80%D0%B0-10%22.jpg"
+  },
+  "VENERA_11": {
+    "file": "VENERA_11.jpg",
+    "tag_cn": "官方纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 11 号与 12 号（4V-1 No. 360/361）飞越中继母船与着陆器官方纪念档案（1978）",
+    "caption_en": "Soviet Venera 11 & 12 (4V-1 No. 360/361) flyby relay bus and lander commemorative archive (1978)",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venus_12.jpg"
+  },
+  "VENERA_12": {
+    "file": "VENERA_12.jpg",
+    "tag_cn": "剖面展品实拍",
+    "tag_en": "Museum Cutaway",
+    "caption_cn": "苏联金星 12 号（Venera 12 / 4V-1 No. 361）耐高温高压钛合金着陆舱结构剖面展品（1978）",
+    "caption_en": "Cut-away museum model of the Soviet Venera 12 (4V-1 No. 361) Venus descent lander (1978)",
+    "credit": "Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cut-away_model_of_a_Soviet_Venera_12_lander.jpg"
+  },
+  "VENERA_14": {
+    "file": "VENERA_14.jpg",
+    "tag_cn": "官方纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 14 号（Venera 14 / 4V-1M No. 761）飞越中继母船与彩色玄武岩钻探着陆器纪念档案（1982）",
+    "caption_en": "Soviet Venera 14 (4V-1M No. 761) flyby bus and basalt-drilling surface lander archive (1982)",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1982_CPA_5278.jpg"
+  },
+  "VENERA_16": {
+    "file": "VENERA_16.jpg",
+    "tag_cn": "雷达测绘成果",
+    "tag_en": "Polyus-V SAR Map",
+    "caption_cn": "苏联金星 15/16 号（4V-2 No. 860/861）Polyus-V 合成孔径雷达极轨测绘获得的金星北半球地形图（1983–1985）",
+    "caption_en": "Northern hemisphere Venus radar topography mapped by Soviet Venera 15 & 16 (4V-2) Polyus-V SAR orbiters",
+    "credit": "IKI / USSR Academy of Sciences / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:VenusTopoVenera.jpg"
+  },
+  "VENERA_4": {
+    "file": "VENERA_4.jpg",
+    "tag_cn": "博物馆原型",
+    "tag_en": "Museum Model",
+    "caption_cn": "苏联金星 4 号（Venera 4 / 1V No. 310）博物馆全尺寸模型，人类首个回传地外行星大气原位数据的探测器（1967）",
+    "caption_en": "Full-scale museum model of Soviet Venera 4 (1V No. 310), humanity's first in-situ Venus atmospheric probe (1967)",
+    "credit": "Wikimedia Commons · CC / Public Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venera-4_model_in_museum.JPG"
+  },
+  "VENERA_5": {
+    "file": "VENERA_5.jpg",
+    "tag_cn": "苏联纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 5 号（Venera 5 / 2V No. 330）强化耐压着陆舱与轨道示意纪念邮票档案（1969）",
+    "caption_en": "Soviet 1969 commemorative archive depicting Venera 5 (2V No. 330) reinforced atmospheric probe and transfer orbit",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3821_stamp_(Space_Probe,_Space_Capsule_and_Orbits).jpg"
+  },
+  "VENERA_6": {
+    "file": "VENERA_6.jpg",
+    "tag_cn": "苏联纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 6 号（Venera 6 / 2V No. 331）双星夜面大气探测与深空测控纪念档案（1969）",
+    "caption_en": "Soviet 1969 commemorative archive depicting Venera 5/6 deep-space communication and Venus emblem capsules",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3820_stamp_(USSR_Emblems_Dropped_on_Venus,_Radiotelescope_and_Orbits).jpg"
+  },
+  "VENERA_8": {
+    "file": "VENERA_8.jpg",
+    "tag_cn": "苏联纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联金星 8 号（Venera 8 / 3V No. 670）人类首次金星昼面软着陆与光度探测纪念档案（1972）",
+    "caption_en": "Soviet 1972 commemorative archive celebrating Venera 8 (3V No. 670), the first dayside soft landing on Venus",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1972-Stamp-0.06._Venera-8.jpg"
+  },
+  "VENERA_1": {
+    "file": "VENERA_1.jpg",
+    "tag_cn": "博物馆实物模型",
+    "tag_en": "Museum Replica",
+    "caption_cn": "莫斯科宇航博物馆展出的苏联金星 1 号（Venera 1 / 1VA No. 2）1:1 模型，人类首个行星际飞越探测器（1961）",
+    "caption_en": "Full-scale replica of Soviet Venera 1 (1VA No. 2) at the Memorial Museum of Astronautics, Moscow",
+    "credit": "Wikimedia Commons · CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venera_1_(a)_(Memorial_Museum_of_Astronautics).JPG"
+  },
+  "ZOND_1": {
+    "file": "ZOND_1.jpg",
+    "tag_cn": "同系列构型参考",
+    "tag_en": "Sister-Bus Ref",
+    "caption_cn": "苏联 3MV 系列姐妹型探测器档案照（Zond 2 替代图；Wikimedia Commons 暂无 Zond 1 独立实拍）",
+    "caption_en": "Soviet 3MV sister-series probe reference (Zond 2 stand-in; no dedicated Zond 1 photo on Commons)",
+    "credit": "Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond_2.jpg"
+  },
+  "VENERA_2": {
+    "file": "VENERA_2.jpg",
+    "tag_cn": "同系列构型参考",
+    "tag_en": "Sister-Bus Ref",
+    "caption_cn": "苏联 3MV-4 系列构型参考照（Zond 2 替代图，与俄语维基 Venera 2 词条采用同源 3MV 档案图）",
+    "caption_en": "Soviet 3MV-4 bus configuration reference (Zond 2 stand-in, matching the RU Wikipedia Venera 2 image)",
+    "credit": "Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond_2.jpg"
+  },
+  "VENERA_3": {
+    "file": "VENERA_3.jpg",
+    "tag_cn": "苏联纪念档案",
+    "tag_en": "Soviet Archive",
+    "caption_cn": "苏联 1966 年纪念金星 3 号（Venera 3 / 3MV-3 No. 1）人类首次撞击另一颗行星的历史邮票档案",
+    "caption_en": "Soviet 1966 commemorative stamp archive honoring Venera 3 (3MV-3 No. 1), the first spacecraft to impact another planet",
+    "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1966_CPA_3379.jpg"
+  },
+  "ICE_ISEE3": {
+    "file": "ICE_ISEE3.jpg",
+    "tag_cn": "官方档案照",
+    "tag_en": "Archival Photo",
+    "caption_cn": "NASA 国际彗星探测器（ICE / ISEE-3）动态测试舱实拍，1985 年完成人类首次彗星飞越（21P）",
+    "caption_en": "NASA ICE / ISEE-3 in the dynamic test chamber prior to its historic 1985 flyby of 21P/Giacobini-Zinner",
+    "credit": "NASA / Wikimedia Commons · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ISEE-C_(ISEE_3)_in_dynamic_test_chamber.jpg"
+  },
+  "SAKIGAKE": {
+    "file": "SAKIGAKE.jpg",
+    "tag_cn": "官方档案图",
+    "tag_en": "Official Archive",
+    "caption_cn": "日本 ISAS 先驱号（Sakigake / MS-T5），日本首个深空探测器，1986 年远距飞越哈雷彗星",
+    "caption_en": "ISAS Sakigake (MS-T5), Japan's first deep-space probe, which made a sunward 6.99M km flyby of 1P/Halley",
+    "credit": "ISAS / JAXA · Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sakigake.gif"
+  },
+  "SUISEI": {
+    "file": "SUISEI.jpg",
+    "tag_cn": "官方档案图",
+    "tag_en": "Official Archive",
+    "caption_cn": "日本 ISAS 彗星号（Suisei / PLANET-A），1986 年在向阳侧 151,000 km 飞越哈雷彗星",
+    "caption_en": "ISAS Suisei (PLANET-A), twin to Sakigake, which flew 151,000 km past 1P/Halley on 8 March 1986",
+    "credit": "ISAS / JAXA · Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Suisei.gif"
+  },
+  "CONTOUR": {
+    "file": "CONTOUR.jpg",
+    "tag_cn": "官方档案照",
+    "tag_en": "Archival Photo",
+    "caption_cn": "NASA 彗星核巡游者（CONTOUR）发射前实拍，2002-08-15 点火 Star 30BP 时解体",
+    "caption_en": "NASA CONTOUR pre-launch; fragmented during its 15 August 2002 Star 30BP Earth-escape burn",
+    "credit": "NASA / JHU APL · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CONTOUR_pre-launch.jpg"
+  },
+  "PROCYON": {
+    "file": "PROCYON.jpg",
+    "tag_cn": "发射箭参考",
+    "tag_en": "Launch Ref",
+    "caption_cn": "H-IIA 运载火箭发射参考照（PROCYON 于 2014-12-03 搭乘 H-IIA F26 与隼鸟二号同箭发射，无独立公有照片）",
+    "caption_en": "H-IIA launch vehicle reference (PROCYON co-launched on H-IIA F26 with Hayabusa2; no dedicated public photo)",
+    "credit": "JAXA / Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:H-IIA_F12_launching_IGS-R2.jpg"
+  },
+  "NEA_SCOUT": {
+    "file": "NEA_SCOUT.jpg",
+    "tag_cn": "官方渲染图",
+    "tag_en": "Official Render",
+    "caption_cn": "NASA 近地小行星侦察兵（NEA Scout）6U 太阳帆概念图，2022 年随 Artemis I 发射后未建立通信",
+    "caption_en": "NASA NEA Scout 6U solar-sail spacecraft concept; deployed from Artemis I in November 2022 with no comms",
+    "credit": "NASA · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Near_Earth_Asteroid_Scout.jpg"
+  },
+  "ODIN": {
+    "file": "CAPSTONE.jpg",
+    "tag_cn": "同类构型参考",
+    "tag_en": "Class Ref",
+    "caption_cn": "小型商业深空搭车探测器构型参考（CAPSTONE 替代图；AstroForge Odin 于 2025-03-06 失联，无公开实拍图）",
+    "caption_en": "Small deep-space rideshare spacecraft reference (CAPSTONE stand-in; no public photo of AstroForge Odin)",
+    "credit": "NASA / Terran Orbital · Public Domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CAPSTONE_spacecraft.png"
+  }
+}

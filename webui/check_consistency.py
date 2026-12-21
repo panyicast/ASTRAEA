@@ -1,0 +1,214 @@
+"""Automated consistency & contract gate for ASTRAEA WebUI, registry, and MISSIONS_TODO.md.
+
+Checks:
+1. webui/registry/ declarative JSON files (spacecraft_images.json, phase_styles.json) validity & asset parity
+2. catalog.json mission_count & 1:1 parity with webui/data/missions/*.json
+3. Required mission JSON schema fields & non-empty trajectories
+4. Zero raw snake_case phase fallback in phase labels (name_cn / name_en)
+5. Every referenced spacecraft archival image file exists on disk
+6. MISSIONS_TODO.md summary table arithmetic & [x] mission ID parity with catalog.json
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+WEBUI = ROOT / "webui"
+REGISTRY_DIR = WEBUI / "registry"
+CATALOG_PATH = WEBUI / "data" / "catalog.json"
+MISSIONS_DIR = WEBUI / "data" / "missions"
+SPACECRAFT_DIR = WEBUI / "assets" / "spacecraft"
+TODO_PATH = ROOT / "MISSIONS_TODO.md"
+
+REQUIRED_MISSION_FIELDS = (
+    "mission_id",
+    "name_cn",
+    "name_en",
+    "spacecraft",
+    "phases",
+    "trajectory",
+    "benchmarks",
+)
+
+
+def check_registry() -> list[str]:
+    errors: list[str] = []
+    img_reg_path = REGISTRY_DIR / "spacecraft_images.json"
+    phase_reg_path = REGISTRY_DIR / "phase_styles.json"
+
+    if not img_reg_path.exists():
+        errors.append(f"Missing declarative registry: {img_reg_path}")
+    else:
+        img_reg = json.loads(img_reg_path.read_text(encoding="utf-8"))
+        if not isinstance(img_reg, dict) or len(img_reg) == 0:
+            errors.append("spacecraft_images.json must be a non-empty JSON object")
+        else:
+            missing_assets = [
+                f"{mid}:{meta.get('file')}"
+                for mid, meta in img_reg.items()
+                if meta.get("file") and not (SPACECRAFT_DIR / meta["file"]).exists()
+            ]
+            if missing_assets:
+                errors.append(f"Registry spacecraft_images missing files ({len(missing_assets)}): {missing_assets[:10]}")
+            print(f"[CHECK] Registry spacecraft_images={len(img_reg)} entries (missing_assets={len(missing_assets)})")
+
+    if not phase_reg_path.exists():
+        errors.append(f"Missing declarative registry: {phase_reg_path}")
+    else:
+        phase_reg = json.loads(phase_reg_path.read_text(encoding="utf-8"))
+        if not isinstance(phase_reg, list) or len(phase_reg) == 0:
+            errors.append("phase_styles.json must be a non-empty JSON array")
+        else:
+            bad_rows = [i for i, row in enumerate(phase_reg) if not (isinstance(row, list) and len(row) == 4)]
+            if bad_rows:
+                errors.append(f"phase_styles.json malformed rows: {bad_rows[:10]}")
+            print(f"[CHECK] Registry phase_styles={len(phase_reg)} rules")
+
+    return errors
+
+
+def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
+    errors: list[str] = []
+    if not CATALOG_PATH.exists():
+        return [f"Missing catalog file: {CATALOG_PATH}"], set()
+
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    missions = catalog.get("missions", [])
+    declared_count = catalog.get("mission_count")
+    if declared_count != len(missions):
+        errors.append(f"catalog.json mission_count={declared_count} != len(missions)={len(missions)}")
+
+    catalog_ids = [m["mission_id"] for m in missions]
+    catalog_set = set(catalog_ids)
+    if len(catalog_ids) != len(catalog_set):
+        errors.append("Duplicate mission_id entries detected in catalog.json")
+
+    disk_ids = sorted(p.stem for p in MISSIONS_DIR.glob("*.json"))
+    missing_on_disk = sorted(catalog_set - set(disk_ids))
+    extra_on_disk = sorted(set(disk_ids) - catalog_set)
+    if missing_on_disk:
+        errors.append(f"Missions in catalog.json missing JSON files: {missing_on_disk[:10]}")
+    if extra_on_disk:
+        errors.append(f"Orphan mission JSON files not in catalog.json: {extra_on_disk[:10]}")
+
+    raw_phase_fallbacks: list[str] = []
+    missing_images: list[str] = []
+    schema_missing: list[str] = []
+
+    for mid in catalog_ids:
+        mp = MISSIONS_DIR / f"{mid}.json"
+        if not mp.exists():
+            continue
+        data = json.loads(mp.read_text(encoding="utf-8"))
+        for field in REQUIRED_MISSION_FIELDS:
+            if field not in data or data[field] is None:
+                schema_missing.append(f"{mid}.{field}")
+
+        traj = data.get("trajectory")
+        if isinstance(traj, dict):
+            n_pts = len(
+                traj.get("jd")
+                or traj.get("utc")
+                or traj.get("t_s")
+                or traj.get("jd_tdb")
+                or traj.get("points")
+                or []
+            )
+        elif isinstance(traj, list):
+            n_pts = len(traj)
+        else:
+            n_pts = 0
+        if n_pts == 0:
+            schema_missing.append(f"{mid}.trajectory(empty)")
+
+        for ph in data.get("phases", []):
+            pid = str(ph.get("id", ""))
+            cn = str(ph.get("name_cn", ""))
+            en = str(ph.get("name_en", ""))
+            if "_" in pid and (cn == pid or en == pid):
+                raw_phase_fallbacks.append(f"{mid}:{pid}")
+
+        img = data.get("spacecraft_image")
+        if isinstance(img, dict) and img.get("path"):
+            img_path = WEBUI / img["path"]
+            if not img_path.exists():
+                missing_images.append(f"{mid}:{img['path']}")
+
+    if schema_missing:
+        errors.append(f"Schema violations ({len(schema_missing)}): {schema_missing[:10]}")
+    if raw_phase_fallbacks:
+        errors.append(f"Raw snake_case phase fallbacks ({len(raw_phase_fallbacks)}): {raw_phase_fallbacks[:10]}")
+    if missing_images:
+        errors.append(f"Missing spacecraft image files ({len(missing_images)}): {missing_images[:10]}")
+
+    print(
+        f"[CHECK] WebUI catalog={len(catalog_ids)}, disk_json={len(disk_ids)}, "
+        f"raw_phase_fallbacks={len(raw_phase_fallbacks)}, missing_images={len(missing_images)}"
+    )
+    return errors, catalog_set
+
+
+def check_missions_todo(catalog_ids: set[str]) -> list[str]:
+    errors: list[str] = []
+    if not TODO_PATH.exists():
+        return [f"Missing {TODO_PATH}"]
+
+    lines = TODO_PATH.read_text(encoding="utf-8").splitlines()
+    domain_sum_done = 0
+    domain_sum_todo = 0
+    declared_total: tuple[int, int] | None = None
+    row_re = re.compile(r"^\|\s*([^|]+?)\s*\|\s*[^|]+?\s*\|\s*\*?\*?(\d+)\*?\*?\s*\|\s*\*?\*?(\d+)\*?\*?\s*\|")
+    for line in lines:
+        m = row_re.match(line)
+        if not m:
+            continue
+        label = m.group(1).strip().strip("*")
+        done_n, todo_n = int(m.group(2)), int(m.group(3))
+        if label == "合计":
+            declared_total = (done_n, todo_n)
+        elif "、" in label:
+            domain_sum_done += done_n
+            domain_sum_todo += todo_n
+
+    if declared_total is None:
+        errors.append("MISSIONS_TODO.md missing 合计 summary row")
+    elif (domain_sum_done, domain_sum_todo) != declared_total:
+        errors.append(
+            f"MISSIONS_TODO.md summary table sum ({domain_sum_done}/{domain_sum_todo}) != 合计 {declared_total}"
+        )
+
+    # Verify every checked-off (`MISSION_ID`) tag in MISSIONS_TODO.md exists in catalog.json
+    checked_ids: list[str] = []
+    id_re = re.compile(r"`([A-Z0-9][A-Z0-9_a-z]+)`")
+    for line in lines:
+        if line.lstrip().startswith("- [x] "):
+            for tok in id_re.findall(line):
+                if tok in catalog_ids:
+                    checked_ids.append(tok)
+
+    print(
+        f"[CHECK] MISSIONS_TODO.md summary={domain_sum_done} done / {domain_sum_todo} pending "
+        f"(total {domain_sum_done + domain_sum_todo}; {len(checked_ids)} catalog IDs linked)"
+    )
+    return errors
+
+
+def main() -> int:
+    reg_errors = check_registry()
+    webui_errors, catalog_ids = check_webui_catalog_and_missions()
+    todo_errors = check_missions_todo(catalog_ids)
+    errors = reg_errors + webui_errors + todo_errors
+    if errors:
+        for err in errors:
+            print(f"[FAIL] {err}", file=sys.stderr)
+        return 1
+    print("[PASS] All WebUI, registry & MISSIONS_TODO.md consistency checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

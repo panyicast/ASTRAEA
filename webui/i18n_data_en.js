@@ -313,6 +313,203 @@ export const EXACT_EN = {
   "近月 100 km 借力进入 L2 流形": "100 km lunar flyby into L2 manifold",
   "飞行 4.74 天到达近月点": "4.74 days transit to perilune",
   "飞越 254.0 km": "254.0 km flyby",
+
+  // Countries
+  "欧洲": "Europe",
+  "欧洲 / 日本": "Europe / Japan",
+  "美国 / 德国": "USA / Germany",
+  "美国 / 意大利": "USA / Italy",
+  "美国 / 欧洲 / 意大利": "USA / Europe / Italy",
+  "苏联": "USSR",
+  "韩国": "South Korea",
+
+  // Agencies
+  "国家航天局 / 中国空间技术研究院 (CNSA / CAST)": "CNSA / CAST",
+  "日本大学空间工程联合体 (UNISEC)": "UNISEC (Japan)",
+  "欧洲空间局 (ESA)": "ESA",
+  "美国国家航空航天局艾姆斯研究中心 (NASA Ames)": "NASA Ames Research Center",
+  "苏联拉沃契金科研生产联合体 (NPO Lavochkin)": "NPO Lavochkin (USSR)",
+  "苏联拉沃契金设计局 (NPO Lavochkin)": "NPO Lavochkin (USSR)",
+  "苏联拉沃契金设计局 / IKI (多国合作)": "NPO Lavochkin / IKI (International)",
+  "苏联第一设计局 (OKB-1)": "OKB-1 (USSR)",
+
+  // Launch Vehicles
+  "H-IIA F17 (与破晓号同箭)": "H-IIA F17 (co-launched with Akatsuki)",
+  "H-IIA F17 (同箭搭载)": "H-IIA F17 (rideshare)",
+  "亚特兰蒂斯号航天飞机 (STS-30 / IUS)": "Space Shuttle Atlantis (STS-30 / IUS)",
+  "宇宙神-半人马座 SLV-3D": "Atlas-Centaur SLV-3D",
+  "德尔塔 II 7925H (Delta II 7925H)": "Delta II 7925H",
+  "猎鹰 9 号 (Falcon 9 Block 5, F9-169)": "Falcon 9 Block 5 (F9-169)",
+  "联盟-弗雷加特 (Soyuz-FG / Fregat)": "Soyuz-FG / Fregat",
+  "质子-K / Blok D": "Proton-K / Blok D",
+  "质子-K / Blok D-1": "Proton-K / Blok D-1",
+  "长征三号乙遥一一〇 (LM-3B Y110)": "Long March 3B Y110 (LM-3B Y110)",
+  "闪电-M (8K78M) / Blok L": "Molniya-M (8K78M) / Blok L",
+  "闪电-M (Molniya-M / Blok L)": "Molniya-M / Blok L",
+  "闪电-M (Molniya-M 8K78M)": "Molniya-M (8K78M)",
+  "闪电号 (Molniya 8K78)": "Molniya (8K78)",
+  "闪电号 (Molniya 8K78M)": "Molniya (8K78M)",
+  "阿丽亚娜 5 ECA (Ariane 5 ECA)": "Ariane 5 ECA",
+
+  // Launch Sites
+  "中国西昌卫星发射中心": "Xichang Satellite Launch Center, China",
+  "内之浦宇宙空间观测所": "Uchinoura Space Center, Japan",
+  "内之浦宇宙空间观测所 M1": "Uchinoura Space Center M1, Japan",
+  "卡纳维拉尔角 LC-12": "Cape Canaveral LC-12, USA",
+  "卡纳维拉尔角 LC-36A": "Cape Canaveral LC-36A, USA",
+  "卡纳维拉尔角 LC-36B": "Cape Canaveral LC-36B, USA",
+  "印度萨迪什·达万航天中心 SLP": "Satish Dhawan Space Centre SLP, India",
+  "库鲁圭亚那航天中心 ELA-3": "Guiana Space Centre ELA-3, Kourou",
+  "拜科努尔发射场 Site 1": "Baikonur Cosmodrome Site 1",
+  "拜科努尔发射场 Site 1/5": "Baikonur Cosmodrome Site 1/5",
+  "拜科努尔发射场 Site 200/39": "Baikonur Cosmodrome Site 200/39",
+  "拜科努尔发射场 Site 200/40": "Baikonur Cosmodrome Site 200/40",
+  "拜科努尔发射场 Site 31/6": "Baikonur Cosmodrome Site 31/6",
+  "拜科努尔发射场 Site 81/23": "Baikonur Cosmodrome Site 81/23",
+  "拜科努尔发射场 Site 81/24": "Baikonur Cosmodrome Site 81/24",
+  "拜科努尔航天发射场": "Baikonur Cosmodrome",
+  "日本内之浦宇宙空间观测所": "Uchinoura Space Center, Japan",
+  "日本种子岛航天中心 LP-1": "Tanegashima Space Center LP-1, Japan",
+  "法属圭亚那库鲁 ELA-3": "Guiana Space Centre ELA-3, Kourou",
+  "法属圭亚那库鲁航天中心 ELA-1": "Guiana Space Centre ELA-1, Kourou",
+  "法属圭亚那库鲁航天中心 ELA-3": "Guiana Space Centre ELA-3, Kourou",
+  "种子岛宇宙中心 LP-1": "Tanegashima Space Center LP-1, Japan",
+  "美国卡纳维拉尔角 LC-40": "Cape Canaveral LC-40, USA",
+  "美国卡纳维拉尔角 SLC-17A": "Cape Canaveral SLC-17A, USA",
+  "美国卡纳维拉尔角 SLC-17B": "Cape Canaveral SLC-17B, USA",
+  "美国卡纳维拉尔角 SLC-40": "Cape Canaveral SLC-40, USA",
+  "美国卡纳维拉尔角 SLC-41": "Cape Canaveral SLC-41, USA",
+  "美国肯尼迪航天中心 LC-39A": "Kennedy Space Center LC-39A, USA",
+  "美国肯尼迪航天中心 LC-39B": "Kennedy Space Center LC-39B, USA",
+  "美国范登堡太空军基地 SLC-4E": "Vandenberg Space Force Base SLC-4E, USA",
+
+  // Engines
+  "14×14 m 太阳光压帆 (1.14 mN @ 1 AU) + 2 N RCS": "14×14 m Solar Sail (1.14 mN @ 1 AU) + 2 N RCS",
+  "222 N 联氨单组元发动机 (Isp 235 s)": "222 N Hydrazine Monopropellant Engine (Isp 235 s)",
+  "24×27.5 N 双组元推力器阵列 (8 台并联 JOI 220 N, Isp 305 s 工程估算)": "24×27.5 N Bipropellant Array (8-thruster JOI 220 N, Isp 305 s eng. est.)",
+  "2× QinetiQ T6 离子电推 (290 mN, Isp 4300 s) + MPO 400 N": "2× QinetiQ T6 Ion Thrusters (290 mN, Isp 4,300 s) + MPO 400 N",
+  "2×4.4 N Aerojet MR-111C 联氨单组元轨控推力器 (8.8 N, Isp 220 s 工程估算)": "2×4.4 N Aerojet MR-111C Hydrazine Thrusters (8.8 N, Isp 220 s eng. est.)",
+  "425 N 双组元主发动机 (MMH/MON, Isp 318 s 工程估算) + 8×22 N 推力器": "425 N Bipropellant Main Engine (MMH/MON, Isp 318 s eng. est.) + 8×22 N Thrusters",
+  "4×30 N 联氨轨控发动机 OMT (120 N, Isp 225 s 工程估算) + 4×5 N ACT": "4×30 N Hydrazine OMT (120 N, Isp 225 s eng. est.) + 4×5 N ACT",
+  "500 N OME (故障) + 4×23 N 联氨 RCS (92 N, Isp 230 s)": "500 N OME (failed) + 4×23 N Hydrazine RCS (92 N, Isp 230 s)",
+  "ArianeGroup S400 400 N 双组元主发 (Isp 319 s)": "ArianeGroup S400 400 N Bipropellant Main Engine (Isp 319 s)",
+  "ISRO 440 N 液体远地点发动机 LAM (MON-3/MMH, Isp 315 s) + 8×22 N AOCS": "ISRO 440 N Liquid Apogee Motor LAM (MON-3/MMH, Isp 315 s) + 8×22 N AOCS",
+  "JPL 50-lbf (225 N) 单组元联氨中途修正发动机": "JPL 50-lbf (225 N) Hydrazine Monopropellant Midcourse Engine",
+  "LEROS 1b 645 N 双组元 LVA (Isp 317 s)": "LEROS 1b 645 N Bipropellant LVA (Isp 317 s)",
+  "LEROS 1b 645 N 双组元主发动机 (Isp 318.6 s, AIAA 2014-4149) + 12×RCS": "LEROS 1b 645 N Bipropellant Main Engine (Isp 318.6 s, AIAA 2014-4149) + 12×RCS",
+  "MBB 400 N 双组元逆推模块 (RPM, Isp 308 s 工程估算) + 12×10 N RCS": "MBB 400 N Bipropellant Retro-Propulsion Module (RPM, Isp 308 s eng. est.) + 12×10 N RCS",
+  "Marquardt R-4D-11 445 N 双组元主发动机 (Isp 317 s, AIAA 1996-2864) + 16×RCS": "Marquardt R-4D-11 445 N Bipropellant Main Engine (Isp 317 s, AIAA 1996-2864) + 16×RCS",
+  "Thiokol Star 24 固体 VOI (17.8 kN) + 2×4.4 N 联氨 RCS": "Thiokol Star 24 Solid VOI Motor (17.8 kN) + 2×4.4 N Hydrazine RCS",
+  "Thiokol Star 48B 固体发动机 (68.6 kN, Isp 292 s)": "Thiokol Star 48B Solid Rocket Motor (68.6 kN, Isp 292 s)",
+
+  // HPOP Force Models
+  "EGM96 8×8 (Pines 非奇异球谐，离地逃逸与地球借力段)": "EGM96 8×8 (Pines non-singular harmonics, Earth departure & flybys)",
+  "HgM005 J2 (IAU 2015 水星极轴)": "HgM005 J2 (IAU 2015 Mercury pole)",
+  "JPL DE440s (日心 ICRF 全八大行星精密星历)": "JPL DE440s (Heliocentric ICRF full 8-planet ephemeris)",
+  "MGNP180U J2 (IAU 2015 金星逆行极轴)": "MGNP180U J2 (IAU 2015 Venus retrograde pole)",
+  "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力 DSM/OCM/TCM 微分修正打靶)": "SciPy DOP853 (rtol=1e-11, 7D variable-mass finite-burn DSM/OCM/TCM targeting)",
+  "SciPy DOP853 (rtol=1e-11, 7D 变质量有限推力)": "SciPy DOP853 (rtol=1e-11, 7D variable-mass finite burn)",
+  "双锥形太阳光压 (SRP) + 1PN 相对论 (地心弧段)": "Dual-cone SRP + 1PN General Relativity (geocentric arcs)",
+  "圆锥影太阳光压 (SRP) + 1PN 广义相对论": "Conical-shadow SRP + 1PN General Relativity",
+  "圆锥影太阳光压 (SRP) + 1PN 广义相对论 + VIRA 平滑金星大气阻力": "Conical-shadow SRP + 1PN General Relativity + smooth VIRA Venusian drag",
+  "太阳、月球与主要行星 N 体引力摄动": "Sun, Moon & major planet N-body gravitational perturbations",
+
+  // References
+  "CNSA (2025-05-29) — 天问二号探测器成功发射官方公报": "CNSA (2025-05-29) — Official Launch Communiqué for Tianwen-2",
+
+  // Additional Benchmarks
+  "1 AU 太阳帆光压推力 (Solar Sail SRP Force)": "1 AU Solar Sail SRP Force",
+  "100 km 环月极轨科学轨 + MIP (34 kg) 分离": "100 km polar lunar science orbit + MIP (34 kg) release",
+  "1241.14 m/s (440 N LAM 7D 有限推力)": "1,241.14 m/s (440 N LAM 7D finite burn)",
+  "198.7 天捕获轨 (含木卫三进近制动 ~900 m/s, SSR 221:22)": "198.7 d capture orbit (incl. Ganymede approach assist ~900 m/s, SSR 221:22)",
+  "1P/哈雷彗星近距飞越 (1986-03-14)": "1P/Halley Close Flyby (1986-03-14)",
+  "1P/哈雷彗星飞越 (1986-03-08)": "1P/Halley Flyby (1986-03-08)",
+  "1P/哈雷彗星飞越 (1986-03-11)": "1P/Halley Flyby (1986-03-11)",
+  "200 × 200 km 圆极轨 (2009-05-19, ISRO)": "200 × 200 km circular polar orbit (2009-05-19, ISRO)",
+  "200.0 × 207.9 km (双次霍曼抬轨 44.44 m/s)": "200.0 × 207.9 km (2-burn Hohmann raise 44.44 m/s)",
+  "2004-05-19 06:22 UTC, ~3,700 km 高度 (JAXA)": "2004-05-19 06:22 UTC, ~3,700 km alt (JAXA)",
+  "2009 年 5 月热控抬轨 (100 → 200 km)": "May 2009 Thermal Orbit Raising (100 → 200 km)",
+  "2010-06-13 13:51 UTC 释放 16.3 kg 返回舱再入伍默拉": "2010-06-13 13:51 UTC release of 16.3 kg SRC to Woomera",
+  "207.37 m/s (425 N 主发动机有限推力)": "207.37 m/s (425 N main engine finite burn)",
+  "21P/贾科比尼-津纳彗星飞越 (1985-09-11)": "21P/Giacobini-Zinner Comet Flyby (1985-09-11)",
+  "26P/格里格-斯基勒鲁普飞越 (1992-07-10)": "26P/Grigg-Skjellerup Flyby (1992-07-10)",
+  "375 m/s → 抬升近木点至 ~10.7 R_J (NASA SP-4231)": "375 m/s → perijove raise to ~10.7 R_J (NASA SP-4231)",
+  "451.96 m/s (R-4D-11 445 N 有限推力)": "451.96 m/s (R-4D-11 445 N finite burn)",
+  "452 m/s, ~88 min 点火 (AIAA 1998-4224)": "452 m/s, ~88 min burn (AIAA 1998-4224)",
+  "5 次环月捕获与降轨总 Δv (LOI + LBN-1..4)": "Total 5-Burn Lunar Capture & Lowering Δv (LOI + LBN-1..4)",
+  "5 次近地点地球调相总 Δv (EBN-1..5)": "Total 5-Burn Earth Perigee Phasing Δv (EBN-1..5)",
+  "53.5 天极轨 (~90°), ~35 min 点火 (JPL)": "53.5 d polar orbit (~90°), ~35 min burn (JPL)",
+  "6.145 km/s 撞击 (NASA/APL NTRS 20230015804)": "6.145 km/s impact (NASA/APL NTRS 20230015804)",
+  "626 m/s, 96 min 点火 → 117 天捕获轨 (ESA Bulletin 120)": "626 m/s, 96 min burn → 117 d capture orbit (ESA Bulletin 120)",
+  "645 m/s, 49 min 点火 → 198 天捕获轨 (AIAA 1997-2946; 含木卫一借力)": "645 m/s, 49 min burn → 198 d capture orbit (AIAA 1997-2946; incl. Io assist)",
+  "735.21 m/s (LEROS 1b 645 N 双次有限推力)": "735.21 m/s (LEROS 1b 645 N dual finite burns)",
+  "Artemis I 部署 (Horizons -182 预测轨)": "Artemis I deployment (Horizons -182 predicted)",
+  "BLT / WSB 远地点 (日地 L1 弱稳定边界)": "BLT / WSB Apogee (Sun-Earth L1 Weak Stability Boundary)",
+  "DE440s DOP853 弹道重构": "DE440s DOP853 ballistic reconstruction",
+  "Horizons (-86) 仅含 2016–2022 雷达重发现弧段，无 2008–2009 运行星历；按 ISRO Space India (2008) & ISSFD 2009 精密定轨基准标定": "Horizons (-86) covers only 2016–2022 radar rediscovery; calibrated to ISRO Space India (2008) & ISSFD 2009 OD benchmarks",
+  "Horizons 无可用星历记录 / 需后续接入 NAIF SPK": "No public Horizons ephemeris / pending NAIF SPK ingestion",
+  "IM-2 搭载逃逸 (Horizons -10001001 预测轨)": "IM-2 rideshare escape (Horizons -10001001 predicted)",
+  "JOI 1374.12 m/s (8×27.5 N 220 N 有限推力) → T = 198.69 天": "JOI 1,374.12 m/s (8×27.5 N 220 N finite burn) → T = 198.69 d",
+  "JOI 1391.65 m/s (无木卫三模型全推进捕获) → T = 180.00 天": "JOI 1,391.65 m/s (all-propulsive capture without Ganymede assist) → T = 180.00 d",
+  "JOI 732.95 m/s (MBB 400 N 有限推力) → T = 200.00 天": "JOI 732.95 m/s (MBB 400 N finite burn) → T = 200.00 d",
+  "L1 Halo 逃逸 (1983-12-22 月球借力 119.4 km)": "L1 Halo escape (1983-12-22 119.4 km lunar swingby)",
+  "LEGA 地球借力飞越 (2024-08-20)": "LEGA Earth Gravity-Assist Flyby (2024-08-20)",
+  "LEGA 月球借力飞越 (2024-08-19)": "LEGA Lunar Gravity-Assist Flyby (2024-08-19)",
+  "M-3SII-1 直接逃逸 (ISAS, 1985)": "M-3SII-1 direct escape (ISAS, 1985)",
+  "M-3SII-2 直接逃逸 (ISAS, 1985)": "M-3SII-2 direct escape (ISAS, 1985)",
+  "PRM 311.54 m/s → rp = 10.70 R_J (剩余质量 1396.9 kg)": "PRM 311.54 m/s → rp = 10.70 R_J (remaining mass 1,396.9 kg)",
+  "SOI 615.04 m/s → T = 117.01 天, i = 11.19°": "SOI 615.04 m/s → T = 117.01 d, i = 11.19°",
+  "Star 30BP 逃逸点火解体 (Horizons -204)": "Star 30BP escape burn breakup (Horizons -204)",
+  "T = 53.50 天, i = 90.31° (JOI 546.01 m/s)": "T = 53.50 d, i = 90.31° (JOI 546.01 m/s)",
+  "TCM-1 后日心巡航位置 RMSE (Post-TCM Cruise)": "Post-TCM-1 Heliocentric Cruise Pos RMSE",
+  "TCM-1 后日心巡航Pos RMSE (Post-TCM Cruise)": "Post-TCM-1 Heliocentric Cruise Pos RMSE",
+  "~100 km 圆极轨 (T ≈ 118 min, KARI)": "~100 km circular polar orbit (T ≈ 118 min, KARI)",
+  "~11.8 R_J (~843,000 km, 198.7d 捕获轨)": "~11.8 R_J (~843,000 km, 198.7 d capture orbit)",
+  "~12.8 R_J (~918,000 km, 180d 捕获轨)": "~12.8 R_J (~918,000 km, 180 d capture orbit)",
+  "~17,000 km 高度释放返回舱 (~80 kg 工程估算), 09:15 UTC 着陆": "SRC release at ~17,000 km alt (~80 kg eng. est.), 09:15 UTC landing",
+  "~180 天捕获轨 (含木卫三进近借力制动, ESA)": "~180 d capture orbit (incl. Ganymede approach assist, ESA)",
+  "~2,000 km 级借力切入阿波菲斯交会 (JPL -64)": "~2,000 km-class flyby targeting Apophis rendezvous (JPL -64)",
+  "~20.6 km²/s² (LM-3B Y110, 张荣桥等 2026 规划基准)": "~20.6 km²/s² (LM-3B Y110, Zhang et al. 2026 baseline)",
+  "~200 m/s, 43 min 点火 (ESA)": "~200 m/s, 43 min burn (ESA)",
+  "~75,600 km (1.06 R_J, 53.5 天 90° 极轨)": "~75,600 km (1.06 R_J, 53.5 d 90° polar orbit)",
+  "三次近月制动总 Δv (LOI-1 + LOI-2 + LOI-4)": "Total 3-Burn Lunar Orbit Insertion Δv (LOI-1 + LOI-2 + LOI-4)",
+  "与隼鸟二号同箭逃逸 (H-IIA F26)": "Co-launched Earth escape with Hayabusa2 (H-IIA F26)",
+  "公开实测星历排查结论": "Public Ephemeris Archive Audit",
+  "公开星历排查记录": "Public Ephemeris Archive Audit",
+  "历史向阳侧最近距离 151,000 km, 相对速度 73.0 km/s": "Historical sunward CA 151,000 km, rel. speed 73.0 km/s",
+  "历史向阳侧最近距离 6,990,000 km, 相对速度 75.3 km/s": "Historical sunward CA 6,990,000 km, rel. speed 75.3 km/s",
+  "历史最近距离 7,862 km, 相对速度 20.7 km/s": "Historical CA 7,862 km, rel. speed 20.7 km/s",
+  "土星入轨制动与初始捕获轨 (SOI)": "Saturn Orbit Insertion & Initial Capture Orbit (SOI)",
+  "土星入轨近土点 (2004-07-01)": "Saturn Orbit Insertion Perikrone (2004-07-01)",
+  "地心距 22,730 km / 高度 ~16,359 km (ESA GEM)": "Geocentric distance 22,730 km / alt ~16,359 km (ESA GEM)",
+  "地球引力借力与返回舱释放 (2027-11-29 规划)": "Earth Gravity Assist & SRC Release (2027-11-29 planned)",
+  "地球样品返回与飞越 (2006-01-15)": "Earth Sample Return & Flyby (2006-01-15)",
+  "地球样品返回与飞越 (2023-09-24)": "Earth Sample Return & Flyby (2023-09-24)",
+  "地球返回与样品舱再入界面 (2010-06-13)": "Earth Return & SRC Re-Entry Interface (2010-06-13)",
+  "地球返回与样品舱分离飞越 (2020-12-05)": "Earth Return & SRC Separation Flyby (2020-12-05)",
+  "大型巡航深空机动 (DSM-1, 2023-11-17)": "Large Cruise Deep-Space Maneuver (DSM-1, 2023-11-17)",
+  "总化学 Δv (VOI + TCM + Trim)": "Total Chemical Δv (VOI + TCM + Trim)",
+  "最终环月极轨科学轨": "Final Polar Lunar Science Orbit",
+  "木星入轨制动 (JOI, 1995-12-07)": "Jupiter Orbit Insertion Burn (JOI, 1995-12-07)",
+  "木星极轨捕获周期与倾角 (JOI)": "Jupiter Polar Capture Period & Inclination (JOI)",
+  "木星近木点入轨 (2016-07-05)": "Jupiter Perijove Insertion (2016-07-05)",
+  "火星超低空借力 (2007-02-25)": "Ultra-Low Mars Gravity Assist (2007-02-25)",
+  "科学轨道近/远金星高度 (Science Orbit hp × ha)": "Science Orbit Periapsis × Apoapsis Altitude",
+  "累计光子太阳帆 Δv (Cumulative Photonic Δv)": "Cumulative Photonic Solar Sail Δv",
+  "轨道周期与倾角 (Period & Inclination)": "Orbital Period & Inclination",
+  "近地飞越释放 16 kg 返回舱 (2020-12-05 17:29 UTC)": "Near-Earth flyby releasing 16 kg SRC (2020-12-05 17:29 UTC)",
+  "远日点深空机动 (DSM, 1998-12-03)": "Aphelion Deep-Space Maneuver (DSM, 1998-12-03)",
+  "远日点深空机动 (DSM-1 + DSM-2)": "Aphelion Deep-Space Maneuvers (DSM-1 + DSM-2)",
+  "远木点抬升近木点机动 (PRM, 1996-03-14)": "Perijove Raise Maneuver (PRM, 1996-03-14)",
+  "迪莫弗斯动能撞击 (2022-09-26)": "Dimorphos Kinetic Impact (2022-09-26)",
+  "释放 45.8 kg SRC (12.9 km/s 再入)": "Released 45.8 kg SRC (12.9 km/s re-entry)",
+  "释放 46 kg SRC 后飞越地球 (NASA/JPL)": "Earth flyby after releasing 46 kg SRC (NASA/JPL)",
+  "金星飞越最近心距 (Venus CA Distance)": "Venus Flyby Closest-Approach Distance",
+  "金星飞越最近心距 (Venus Flyby Distance)": "Venus Flyby Closest Distance",
+  "金星飞越最近高度 (Venus Flyby Altitude)": "Venus Flyby Closest Altitude",
+  "金星飞越窗口 3D 位置 RMSE (Venus Encounter)": "Venus Encounter Window 3D Pos RMSE",
+  "金星飞越窗口 3D Pos RMSE (Venus Encounter)": "Venus Encounter Window 3D Pos RMSE",
+  "飞越后日心轨道 (Post-Flyby Solar Orbit)": "Post-Flyby Heliocentric Orbit",
 };
 
 export const MISSION_DESC_EN = {
@@ -486,6 +683,108 @@ export const MISSION_DESC_EN = {
     "NASA's 6U solar-sail CubeSat deployed from Artemis I on 16 November 2022 to target near-Earth asteroid 2020 GE; no communications were established after deployment. Reconstructed from the predicted JPL Horizons -182 trajectory (neas_trj_ops_od000v4).",
   "ODIN":
     "AstroForge's commercial near-Earth asteroid probe (target 2022 OB5), launched 27 February 2025 as an IM-2 rideshare on Falcon 9 and declared lost on 6 March 2025. Reconstructed from the predicted JPL Horizons -10001001 trajectory.",
+  "NEW_HORIZONS":
+    "Humanity's first spacecraft to visit the Pluto-Charon system and a Kuiper Belt object (486958 Arrokoth). Launched in January 2006 at a record C3 = 157.75 km²/s², it gained ~4 km/s via a February 2007 Jupiter gravity assist, flew past Pluto in July 2015 and Arrokoth on New Year's Day 2019, and reached ~66.3 AU by late 2026. Full-lifecycle DE440s HPOP reconstruction with four 7D finite burns matches JPL Horizons (-98, 1,144 pts) to 0.0004% median relative error.",
+  "DANURI":
+    "South Korea's first deep-space and lunar mission (Korea Pathfinder Lunar Orbiter). Launched 4 August 2022 on Falcon 9 onto a low-energy Ballistic Lunar Transfer (BLT) out to ~1.55M km near Sun-Earth L1, it executed three combined 4×30 N lunar orbit insertion burns (LOI-1/2/4) in December 2022 into a 100 km polar science orbit. Reconstructed 134-day BLT matches JPL Horizons (-155, 535 pts) to 0.61% median relative error (Vel RMSE 8.21 m/s).",
+  "JUNO":
+    "First solar-powered spacecraft to enter polar orbit around Jupiter. Launched in August 2011 on Atlas V 551, Juno performed two aphelion LEROS 1b deep-space maneuvers (DSM-1/2, 735.2 m/s) in Aug–Sep 2012, a 556 km Earth gravity assist on 9 October 2013, and a 37-minute JOI burn (546.0 m/s) on 5 July 2016 into a 53.5-day 90.3° polar orbit. The 5-year heliocentric cruise matches JPL Horizons (-61, 360 pts) to 0.0031% median relative error (Vel RMSE 3.65 m/s).",
+  "CHANDRAYAAN_1":
+    "India's first lunar mission (ISRO), whose M³ spectrometer confirmed water ice on the Moon. Launched 22 October 2008 on PSLV-C11, it used its 440 N LAM for five Earth orbit-raising burns (EBN-1..5), entered a 100 km polar lunar orbit via LOI and four lowering burns (LBN-1..4), released the 34 kg Moon Impact Probe (MIP) into Shackleton crater, and raised to 200 km in May 2009. Reconstructed with 12 finite burns from Vighnesam (ISSFD 2009) OD state vectors.",
+  "CASSINI":
+    "Joint NASA/ESA/ASI flagship Saturn orbiter and Huygens Titan probe carrier. Launched 15 October 1997 on Titan IVB/Centaur onto a VVEJGA trajectory—flying past Venus twice (1998, 1999), Earth (1999), and Jupiter (2000) with a 452 m/s aphelion DSM—it executed a 95.5-minute R-4D-11 Saturn Orbit Insertion (615.0 m/s) on 1 July 2004 into a 117.0-day capture orbit. The 6.7-year cruise matches JPL Horizons (-82, 491 pts) to 0.0050% median relative error.",
+  "GALILEO":
+    "Humanity's first Jupiter orbiter and atmospheric entry probe carrier. Deployed from Space Shuttle Atlantis (STS-34/IUS-19) on 18 October 1989 onto a VEEGA path past Venus (1990), Earth (1990, 1992), and asteroid 951 Gaspra, it released its 339 kg probe in July 1995, fired its MBB 400 N engine for JOI (732.95 m/s) on 7 December 1995 into a 200-day orbit, and executed PRM (311.54 m/s) in March 1996 to raise perijove to 10.70 R_J. Cruise matches JPL Horizons (-77, 449 pts) to 0.0510%.",
+  "JUICE":
+    "ESA's flagship Jupiter Icy Moons Explorer targeting Ganymede, Callisto, and Europa. Launched 14 April 2023 on Ariane 5 (VA-260), it executed DSM-1 (207.4 m/s) in Nov 2023, humanity's first Lunar-Earth Gravity Assist (LEGA) in Aug 2024, and Venus/Earth flybys (2025, 2026, 2029) before a 425 N JOI burn on 21 July 2031 into a 180-day Jovian capture orbit. The 8.3-year cruise matches JPL Horizons (-28, 604 pts) to 0.0116% (Vel RMSE 8.93 m/s).",
+  "EUROPA_CLIPPER":
+    "NASA's largest planetary exploration spacecraft (102 m² solar arrays), built to assess Europa's habitability via repeated flybys. Launched 14 October 2024 on Falcon Heavy (C3 = 40.66 km²/s²), it flew past Mars on 1 March 2025 (r_min 4,495 km), returns for an Earth gravity assist on 3 December 2026, and executes JOI on 11 April 2030 with eight parallel 27.5 N thrusters into a 198.7-day capture orbit. The 5.5-year MEGA cruise matches JPL Horizons (-159, 402 pts) to 0.0264%.",
+  "DART":
+    "Humanity's first planetary defense kinetic impactor test (NASA/APL). Launched 24 November 2021, it deployed Italy's LICIACube CubeSat and impacted Dimorphos, moonlet of binary asteroid 65803 Didymos, at 6.14 km/s on 26 September 2022, shortening its orbital period by ~33 minutes.",
+  "HERA":
+    "ESA's planetary defense follow-up mission to the Didymos system. Launched in October 2024, Hera executed a March 2025 Mars gravity assist (also observing Deimos) and two deep-space maneuvers en route to late-2026 arrival at Didymos/Dimorphos to survey the DART crater and deploy two CubeSats.",
+  "OSIRIS_REX":
+    "NASA's first asteroid sample-return mission. Launched in 2016, it used a 2017 Earth gravity assist to rendezvous with near-Earth asteroid 101955 Bennu, collected 121.6 g of regolith via TAG sampling, and returned the capsule to Earth in September 2023 before continuing as OSIRIS-APEX via 2025/2027/2029 Earth flybys to meet 99942 Apophis in April 2029.",
+  "STARDUST":
+    "Humanity's first comet coma and interstellar dust sample-return mission. Launched in 1999 with a 2001 Earth flyby, it flew 237 km past 81P/Wild 2 in 2004 and returned its capsule at a record 12.9 km/s in January 2006; the bus continued as Stardust-NExT via a 2009 Earth flyby to encounter comet 9P/Tempel 1 in February 2011.",
+  "ROSETTA":
+    "First spacecraft to orbit a comet and soft-land a probe on its nucleus (ESA). Launched in 2004, Rosetta flew three Earth and one 250 km Mars gravity assists, visited asteroids Steins and Lutetia, awoke from 31-month hibernation to rendezvous with 67P/Churyumov-Gerasimenko in August 2014, deployed Philae in November 2014, and ended with a controlled descent onto the nucleus in September 2016.",
+  "LUCY":
+    "NASA's first mission dedicated to Jupiter's Trojan asteroids. Launched in October 2021, Lucy uses three Earth gravity assists across a 12-year tour to fly past main-belt asteroids Dinkinesh (discovering contact binary Selam) and Donaldjohanson, four L4 Trojans, and the L5 binary system Patroclus-Menoetius.",
+  "NEAR_SHOEMAKER":
+    "First spacecraft to orbit and soft-land on a near-Earth asteroid (NASA Discovery). Launched in 1996, it flew past 253 Mathilde (1997) and Earth (540 km, 1998); after an aborted rendezvous burn in late 1998, a 932 m/s recovery burn in January 1999 led to 433 Eros orbit insertion on Valentine's Day 2000 and touchdown in February 2001.",
+  "DEEP_IMPACT":
+    "NASA's comet impactor and extended EPOXI mission. On 4 July 2005 it released a 372 kg copper-core impactor into comet 9P/Tempel 1 at 10.2 km/s; the flyby bus then used Earth gravity assists in 2007, 2008, and 2010 to fly 694 km past comet 103P/Hartley 2 in November 2010 and cruised until August 2013.",
+  "DEEP_SPACE_1":
+    "First interplanetary spacecraft to use solar electric propulsion (NSTAR 30 cm xenon ion engine, 19–92 mN, Isp ~2,900 s) as primary propulsion. Launched in 1998, it flew 24 continuous 7D variable-mass thrust arcs to encounter asteroid 9969 Braille in July 1999 and, after star-tracker recovery, comet 19P/Borrelly in September 2001.",
+  "DAWN":
+    "First spacecraft to orbit two extraterrestrial bodies—main-belt protoplanet 4 Vesta and dwarf planet 1 Ceres. Launched in 2007 with three NSTAR xenon ion thrusters (425 kg xenon), Dawn used a 542 km Mars flyby in February 2009, orbited Vesta for 14 months (2011–2012), and spiraled to Ceres in March 2015, operating until October 2018.",
+  "PSYCHE":
+    "First deep-space mission beyond the Earth-Moon system powered by high-power Hall-effect thrusters (four SPT-140 units, 1,085.5 kg xenon, ~75 m² solar arrays). Launched October 2023 on Falcon Heavy, Psyche completed a 4,609 km Mars gravity assist on 15 May 2026 and is spiraling toward metal-rich asteroid 16 Psyche for 2029 arrival.",
+  "HAYABUSA2":
+    "JAXA's carbonaceous asteroid 162173 Ryugu sample-return and extended Hayabusa2# mission. Launched in December 2014 with four μ10 microwave ion engines, it used a 3,142 km Earth flyby (2015), sampled Ryugu twice after deploying MASCOT/MINERVA-II and the SCI impactor (2018–2019), released its 16 kg return capsule at Earth on 5 December 2020, and flew ~744 m past asteroid 98943 Torifune on 5 July 2026.",
+  "GIOTTO":
+    "ESA's first deep-space probe. Launched 2 July 1985 and injected by its Mage 1S solid motor, Giotto flew 596 km past comet 1P/Halley at 68.37 km/s on 14 March 1986; after hibernation, it performed humanity's first deep-space Earth gravity assist on 2 July 1990 and flew ~200 km past comet 26P/Grigg-Skjellerup on 10 July 1992.",
+  "HAYABUSA":
+    "First mission to return samples from an asteroid (JAXA). Launched 9 May 2003 on M-V-5 with four μ10 ion thrusters, it performed an EDVEGA Earth swingby in May 2004, sampled near-Earth asteroid 25143 Itokawa in 2005, overcame reaction-wheel and chemical-thruster failures on ion power alone (2009–2010 return aligned to JPL Horizons -130), and delivered its 16.3 kg capsule to Woomera on 13 June 2010.",
+  "TIANWEN_2":
+    "China's first asteroid sample-return and main-belt comet mission (CNSA). Launched 28 May 2025 on Long March 3B (~2,100 kg), it targets Earth quasi-satellite 469219 Kamoʻoalewa (arrival July 2026, sampling Dec 2026), returns its sample capsule during a planned 29 November 2027 Earth flyby, and spirals via electric propulsion to main-belt comet 311P/PANSTARRS in January 2035. (Dry mass 1,050 kg, 240 mN / 3,500 s SEP, and 80 kg SRC are transparent engineering estimates.)",
+  "ACE": "Advanced Composition Explorer (NASA, 2006): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-92), position RMSE 7,369.10 km.",
+  "ADITYA_L1": "Aditya-L1 (ISRO, 2024): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-156), position RMSE 367.60 km.",
+  "BIOSENTINEL": "BioSentinel (NASA Ames, 2022): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-70007), position RMSE 4,702.61 km.",
+  "CARRUTHERS": "Carruthers Geocorona Observatory (NASA, 2025): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-171), position RMSE 1,339.54 km.",
+  "CUSP": "CuSP Solar Particle CubeSat (NASA/SwRI, 2022): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "DSCOVR": "Deep Space Climate Observatory (NOAA/NASA, 2015): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-78), position RMSE 2,100.01 km.",
+  "ESCAPADE_BLUE": "ESCAPADE Blue (NASA/UC Berkeley, 2025): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-9), position RMSE 3,206.15 km.",
+  "ESCAPADE_GOLD": "ESCAPADE Gold (NASA/UC Berkeley, 2025): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-10), position RMSE 8,320.88 km.",
+  "EUCLID": "Euclid Space Telescope (ESA, 2023): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-680), position RMSE 1,567.89 km.",
+  "GAIA": "Gaia Space Telescope (ESA, 2014): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-139479), position RMSE 885.32 km.",
+  "GENESIS": "Genesis (NASA/JPL, 2001): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-47), position RMSE 6,652.42 km.",
+  "HELIOS_1": "Helios 1 (NASA/DFVLR, 1974): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "HELIOS_2": "Helios 2 (NASA/DFVLR, 1976): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "HERSCHEL": "Herschel Space Observatory (ESA, 2009): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-486), position RMSE 16,474.75 km.",
+  "IM1_ODYSSEUS": "IM-1 Odysseus (Intuitive Machines/NASA, 2024): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "IMAP": "Interstellar Mapping and Acceleration Probe (NASA/Princeton, 2025): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-43), position RMSE 3,566.87 km.",
+  "INSIGHT": "InSight (NASA/JPL, 2018): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-189), position RMSE 700.39 km.",
+  "JWST": "James Webb Space Telescope (NASA/ESA/CSA, 2022): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-170), position RMSE 22.09 km.",
+  "KEPLER": "Kepler Space Telescope (NASA, 2009): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-227), position RMSE 2,535.39 km.",
+  "LISA_PATHFINDER": "LISA Pathfinder (ESA, 2015): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-141043), position RMSE 418.57 km.",
+  "LUNAR_FLASHLIGHT": "Lunar Flashlight (NASA/JPL, 2022): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-164), position RMSE 346.56 km.",
+  "LUNAR_TRAILBLAZER": "Lunar Trailblazer (NASA/Caltech, 2025): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "MARCO_A_WALLE": "MarCO-A (Wall-E) (NASA/JPL, 2018): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-65), position RMSE 2,400.94 km.",
+  "MARCO_B_EVA": "MarCO-B (Eva) (NASA/JPL, 2018): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-66), position RMSE 3,462.69 km.",
+  "MARS_CLIMATE_ORBITER": "Mars Climate Orbiter (NASA/JPL, 1998): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "MARS_GLOBAL_SURVEYOR": "Mars Global Surveyor (NASA/JPL, 1996): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "MARS_PATHFINDER": "Mars Pathfinder (NASA/JPL, 1997): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-530), position RMSE 29.85 km.",
+  "MARS_POLAR_LANDER": "Mars Polar Lander (NASA/JPL, 1999): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "MER_A_SPIRIT": "MER-A Spirit (NASA/JPL, 2003): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-254), position RMSE 4,535.27 km.",
+  "MER_B_OPPORTUNITY": "MER-B Opportunity (NASA/JPL, 2003): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-253), position RMSE 4,482.93 km.",
+  "MMX": "JAXA Martian Moons eXploration (MMX, 2026): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-239), position RMSE 55.44 km.",
+  "MSL_CURIOSITY": "MSL Curiosity (NASA/JPL, 2011): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-76), position RMSE 2,337.69 km.",
+  "NOZOMI_PLANET_B": "Nozomi (PLANET-B, ISAS/JAXA, 1999): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-178), position RMSE 22,642.53 km.",
+  "PARKER_SOLAR_PROBE": "Parker Solar Probe (NASA/APL, 2018): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-96), position RMSE 3,480.08 km.",
+  "PEREGRINE_M1": "Peregrine Mission One (Astrobotic/NASA, 2024): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "PHOENIX": "Phoenix Mars Lander (NASA/U.Arizona, 2007): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-84), position RMSE 12,029.45 km.",
+  "PIONEER_5": "Pioneer 5 (NASA/DoD, 1960): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "PIONEER_6": "Pioneer 6 (NASA, 1996): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-6), position RMSE 9,641.63 km.",
+  "PIONEER_7": "Pioneer 7 (NASA, 1966): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "PIONEER_8": "Pioneer 8 (NASA, 1997): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-20), position RMSE 8,665.98 km.",
+  "PIONEER_9": "Pioneer 9 (NASA, 1968): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "PLANCK": "Planck Space Observatory (ESA, 2009): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-489), position RMSE 757.92 km.",
+  "ROMAN": "Nancy Grace Roman Space Telescope (NASA/GSFC, 2026): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "SOHO": "SOHO (ESA/NASA, 1996): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-21), position RMSE 736.11 km.",
+  "SOLAR_ORBITER": "Solar Orbiter (ESA/NASA, 2020): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-144), position RMSE 5,890.68 km.",
+  "SPEKTR_RG": "Spektr-RG (Roscosmos/DLR, 2019): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "SPITZER": "Spitzer Space Telescope (NASA/JPL, 2003): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-79), position RMSE 7,637.86 km.",
+  "STEREO_A": "STEREO-A (Ahead) (NASA, 2007): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-234) + 6h 2023-08 flyby splice, position RMSE 3,253.89 km.",
+  "STEREO_B": "STEREO-B (Behind) (NASA, 2007): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-235), position RMSE 6,275.59 km.",
+  "SWFO_L1": "SWFO-L1 (SOLAR-1) (NOAA/NASA, 2025): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-231), position RMSE 10,190.84 km.",
+  "TESS": "TESS (NASA/MIT, 2018): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-95), position RMSE 13,258.02 km.",
+  "ULYSSES": "Ulysses (ESA/NASA, 1990): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-55), position RMSE 49,144.59 km.",
+  "VIKING_1": "Viking 1 (NASA/JPL, 1975): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "VIKING_2": "Viking 2 (NASA/JPL, 1975): Ballistic trajectory reconstructed with the unified DE440s / DOP853 HPOP force model; pending additional NAIF/PDS SPK comparison.",
+  "WIND": "Wind (NASA, 2004): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-8), position RMSE 14,918.49 km.",
+  "WMAP": "WMAP (NASA, 2001): Trajectory reconstructed with the unified DE440s / DOP853 HPOP force model. Aligned with JPL Horizons (-165), position RMSE 247.69 km.",
 };
 
 export function translateDataStringToEn(raw) {
@@ -495,21 +794,54 @@ export function translateDataStringToEn(raw) {
   if (!/[\u4e00-\u9fff]/.test(raw)) return raw;
 
   let s = raw;
+  // Normalize common metric prefixes first so downstream regexes match both raw and pre-normalized strings
+  s = s.replace(/中位相对误差 /g, "Median rel. error ");
+  s = s.replace(/位置 RMSE /g, "Pos RMSE ");
+  s = s.replace(/速度 RMSE /g, "Vel RMSE ");
   // Parametric benchmark & metric patterns
   s = s.replace(/^JPL Horizons 巡航实测比对 \((\d+) 点\)$/, "JPL Horizons Cruise Ephemeris Comparison ($1 pts)");
   s = s.replace(/^JPL Horizons 行星巡游段实测比对 \((\d+) 点\)$/, "JPL Horizons Planetary Tour Comparison ($1 pts)");
   s = s.replace(/^JPL Horizons (\d{4}) 年末星际位置 \((\d+) 点\)$/, "JPL Horizons End-$1 Interstellar Position ($2 pts)");
+  s = s.replace(/^JPL Horizons 分段定轨残差 \((\d+) 弧段\)$/, "JPL Horizons Piecewise OD Residual ($1 arcs)");
+  s = s.replace(/^JPL Horizons \((-\d+)\) 全生命周期实飞比对 \((\d+) 点, (\d+) 天\)$/, "JPL Horizons ($1) Full-Lifecycle Comparison ($2 pts, $3 d)");
+  s = s.replace(/^JPL Horizons \((-\d+)\) ([\d.]+) 天 (.+?)实飞比对 \((\d+) 点\)$/, "JPL Horizons ($1) $2 d $3Comparison ($4 pts)");
+  s = s.replace(/^JPL Horizons \((-\d+)\) ([\d.]+) 年 (.+?)实飞比对 \((\d+) 点\)$/, "JPL Horizons ($1) $2 yr $3Comparison ($4 pts)");
+  s = s.replace(/^JPL Horizons (\d+) 年全段实飞比对 \((\d+) 点\)$/, "JPL Horizons $1-Yr Full-Mission Comparison ($2 pts)");
+  s = s.replace(/^日心全周期实测对比 \((\d+) 点, (\d+) 天\)$/, "Heliocentric Full-Lifecycle Comparison ($1 pts, $2 d)");
   s = s.replace(/^初始捕获轨道 \(Horizons (-\d+)\)$/, "Initial Capture Orbit (Horizons $1)");
   s = s.replace(/^离地逃逸能量 C3 \(Horizons (-\d+)\)$/, "Earth Escape Energy C3 (Horizons $1)");
-  s = s.replace(/中位相对误差 /g, "Median rel. error ");
-  s = s.replace(/位置 RMSE /g, "Pos RMSE ");
-  s = s.replace(/速度 RMSE /g, "Vel RMSE ");
+  s = s.replace(/^Pos RMSE ([\d.,]+) km \(最大 ([\d.,]+) km\), Vel RMSE ([\d.,]+) m\/s$/, "Pos RMSE $1 km (max $2 km), Vel RMSE $3 m/s");
+  s = s.replace(/^RMSE ([\d.,]+) km \(中位 ([\d.,]+) km\), Vel RMSE ([\d.,]+) m\/s$/, "RMSE $1 km (median $2 km), Vel RMSE $3 m/s");
+  s = s.replace(/^中位位置误差 ([\d.,]+) km \(([^)]+)\), Vel RMSE ([\d.,]+) m\/s$/, "Median Pos Error $1 km ($2), Vel RMSE $3 m/s");
+  s = s.replace(/^中位误差 ([\d.,]+) km \(([^)]+)\), Vel RMSE ([\d.,]+) m\/s$/, "Median Error $1 km ($2), Vel RMSE $3 m/s");
+  s = s.replace(/^高度 ([\d.,]+) km \(([^)]+)\)$/, "Alt $1 km ($2)");
+  s = s.replace(/^([~]?[\d.,–-]+) km 高度(.*)$/, "$1 km alt$2");
+  s = s.replace(/^飞越 ([A-Z0-9_]+)$/, "Flyby $1");
+  s = s.replace(/^地球 (\d+) 号引力借力 \(([^)]+)\)$/, "Earth Gravity Assist #$1 ($2)");
+  s = s.replace(/^地球 (\d+) 号引力借力赴 L5 \(([^)]+)\)$/, "Earth Gravity Assist #$1 to L5 ($2)");
+  s = s.replace(/^APEX 地球 (\d+) 号借力 \(([^)]+)\)$/, "APEX Earth Flyby #$1 ($2)");
+  s = s.replace(/^EPOXI 地球 (\d+) 号借力 \(([^)]+)\)$/, "EPOXI Earth Flyby #$1 ($2)");
+  s = s.replace(/^NExT 地球 (\d+) 号借力 \(([^)]+)\)$/, "NExT Earth Flyby #$1 ($2)");
+  s = s.replace(/^地球引力借力 \(([^)]+)\)$/, "Earth Gravity Assist ($1)");
+  s = s.replace(/^地球引力借力飞越 \(([^)]+)\)$/, "Earth Gravity-Assist Flyby ($1)");
+  s = s.replace(/^首次地球引力借力 \(([^)]+)\)$/, "First Earth Gravity Assist ($1)");
+  s = s.replace(/^地球引力借力 EDVEGA \(([^)]+)\)$/, "Earth Gravity Assist EDVEGA ($1)");
+  s = s.replace(/^金星 (\d+) 号借力飞越 \(([^)]+)\)$/, "Venus Gravity-Assist Flyby #$1 ($2)");
+  s = s.replace(/^金星引力借力飞越 \(([^)]+)\)$/, "Venus Gravity-Assist Flyby ($1)");
+  s = s.replace(/^火星引力借力 \(([^)]+)\)$/, "Mars Gravity Assist ($1)");
+  s = s.replace(/^火星引力借力飞越 \(([^)]+)\)$/, "Mars Gravity-Assist Flyby ($1)");
+  s = s.replace(/^木星引力借力飞越 \(([^)]+)\)$/, "Jupiter Gravity-Assist Flyby ($1)");
+  s = s.replace(/^木星入轨近木点 \(([^)]+)\)$/, "Jupiter Orbit Insertion Perijove ($1)");
+  s = s.replace(/^木星入轨制动与捕获轨 \(([^)]+)\)$/, "Jupiter Orbit Insertion & Capture Orbit ($1)");
+  s = s.replace(/转移段/g, "Transfer ");
+  s = s.replace(/巡航/g, "Cruise ");
   s = s.replace(/\(偏差 ([^)]+)\)/g, "(offset $1)");
   s = s.replace(/\(余量 ([^)]+)\)/g, "(margin $1)");
   s = s.replace(/\(分离 ([^)]+)\)/g, "(sep $1)");
   s = s.replace(/\(耗油 ([^)]+)\)/g, "(prop $1)");
   s = s.replace(/\(高度 ([^)]+)\)/g, "(alt $1)");
   s = s.replace(/\(距地 ([^)]+)\)/g, "($1 from Earth)");
+  s = s.replace(/(\d+) 点\)/g, "$1 pts)");
   s = s.replace(/气动 Δv=/g, "Aero Δv=");
   s = s.replace(/0 kg 油/g, "0 kg prop");
   return s;

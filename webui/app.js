@@ -34,6 +34,23 @@ const KM_PER_UNIT = 10000.0; // 1 scene unit = 10,000 km (Earth/Moon/Mars/Mercur
 const KM_PER_UNIT_HELIO = 10000000.0; // 1 scene unit = 10,000,000 km in Heliocentric ICRF (Mars/Inner)
 const KM_PER_UNIT_OUTER_HELIO = 100000000.0; // 1 scene unit = 100,000,000 km (~0.668 AU) for Outer Planets
 
+function escapeHtml(val) {
+  if (val === null || val === undefined) return "";
+  return String(val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeHref(url) {
+  if (typeof url !== "string") return "#";
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
+  return "#";
+}
+
 function isInnerMission(m) {
   return !!(m && (m.domain === "inner" || m.category === "mercury" || m.category === "venus"));
 }
@@ -50,8 +67,18 @@ function isMarsMission(m) {
   return !!(m && (m.domain === "mars" || m.category === "mars"));
 }
 
+function isSolarHelioMission(m) {
+  return !!(m && (m.domain === "solar_helio" || m.category === "solar_helio"));
+}
+
+function isSmallBodyMission(m) {
+  return !!(m && (m.domain === "small_body" || m.category === "small_body"));
+}
+
 function isOuterMission(m) {
-  return !!(m && (m.domain === "outer" || m.category === "outer"));
+  if (!m) return false;
+  if (m.category === "mars" || m.category === "solar_helio" || m.category === "small_body") return false;
+  return !!(m.domain === "outer" || m.category === "outer");
 }
 
 function getKmPerUnit() {
@@ -1170,13 +1197,28 @@ function astroToThreeInto(v, out) {
   return out.set(v[0] / s, v[2] / s, -v[1] / s);
 }
 
+function disposeMaterialWithTextures(mat) {
+  if (!mat) return;
+  for (const key of ["map", "emissiveMap", "alphaMap", "bumpMap", "normalMap", "roughnessMap", "metalnessMap"]) {
+    if (mat[key] && typeof mat[key].dispose === "function") {
+      mat[key].dispose();
+    }
+  }
+  if (typeof mat.dispose === "function") mat.dispose();
+}
+
 function clearGroup(group) {
   while (group.children.length > 0) {
     const child = group.children.pop();
-    if (child.geometry) child.geometry.dispose();
+    if (child.children && child.children.length > 0) {
+      clearGroup(child);
+    }
+    if (child.geometry && typeof child.geometry.dispose === "function") {
+      child.geometry.dispose();
+    }
     if (child.material) {
-      if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-      else child.material.dispose();
+      if (Array.isArray(child.material)) child.material.forEach(disposeMaterialWithTextures);
+      else disposeMaterialWithTextures(child.material);
     }
   }
 }
@@ -2068,7 +2110,7 @@ function updateAtProgress() {
   const phaseKey = `${state.activeMissionId}:${state.activeBranchId}:${pIdx}:${lang}`;
   if (phaseKey !== lastTelemPhaseKey) {
     lastTelemPhaseKey = phaseKey;
-    dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${ph.color};color:${ph.color}"></span>${pick(ph, "name_cn", "name_en")}`;
+    dom.tPhase.innerHTML = `<span class="phase-swatch" style="background:${escapeHtml(ph.color)};color:${escapeHtml(ph.color)}"></span>${escapeHtml(pick(ph, "name_cn", "name_en"))}`;
   }
 
   const telemKind = isOuterTelem ? "outer" : isMarsTelem ? "mars" : isMercuryTelem ? "mercury" : isVenusTelem ? "venus" : "lunar";
@@ -2247,8 +2289,8 @@ function renderTimelineMarkers() {
       const compact = pct - lastLabeledPct < 7.2;
       if (!compact) lastLabeledPct = pct;
       const cls = `tl-marker ${ev.kind === "phase" ? "tl-phase" : "tl-burn"}${compact ? " tl-compact" : ""}`;
-      return `<div class="${cls}" style="left:${pct.toFixed(2)}%" data-progress="${ev.progress.toFixed(6)}" title="${ev.title.replace(/"/g, "&quot;")}">
-        <span class="tl-label">${ev.label}</span>
+      return `<div class="${cls}" style="left:${pct.toFixed(2)}%" data-progress="${ev.progress.toFixed(6)}" title="${escapeHtml(ev.title)}">
+        <span class="tl-label">${escapeHtml(ev.label)}</span>
         <span class="tl-dot"></span>
       </div>`;
     })
@@ -2445,6 +2487,8 @@ renderer.domElement.addEventListener("dblclick", (ev) => {
   raycaster.setFromCamera(mouseNDC, camera);
   const targets = [
     { group: sunBodyGroup, mode: "sun" },
+    { group: mercuryGroup, mode: "mercury" },
+    { group: venusGroup, mode: "venus" },
     { group: earthGroup, mode: "earth" },
     { group: moonGroup, mode: "moon" },
     { group: marsGroup, mode: "mars" },
@@ -3005,8 +3049,9 @@ function renderDossier() {
     ? `${Number(met.final_hp_moon_km).toFixed(1)} × ${Number(met.final_ha_moon_km).toFixed(1)} km (i=${Number(met.final_inc_moon_deg).toFixed(2)}°)`
     : t("kpi_min_lunar_fallback", { v: fmtNum(met.min_lunar_alt_km) });
 
+  const initMassKg = sc.initial_mass_kg ?? sc.wet_mass_kg;
   const massRows = [
-    [t("kv_init_mass"), `${fmtNum(sc.initial_mass_kg)} kg`],
+    [t("kv_init_mass"), `${fmtNum(initMassKg)} kg`],
     [t("kv_dry_mass"), `${fmtNum(sc.dry_mass_kg)} kg`],
   ];
   if (sc.csm_lm_loi_mass_kg) massRows.push([t("kv_csm_lm_mass"), `${fmtNum(sc.csm_lm_loi_mass_kg)} kg`]);
@@ -3018,16 +3063,16 @@ function renderDossier() {
   if (sc.tcm_thrust_n) {
     massRows.push([t("kv_tcm_prop"), `${fmtNum(sc.tcm_thrust_n)} N / ${sc.tcm_isp_s ?? "—"} s`]);
   }
-  if (typeof sc.main_thrust_n === "number" && typeof sc.initial_mass_kg === "number" && sc.initial_mass_kg > 0) {
-    const a0 = sc.main_thrust_n / sc.initial_mass_kg;
+  if (typeof sc.main_thrust_n === "number" && typeof initMassKg === "number" && initMassKg > 0) {
+    const a0 = sc.main_thrust_n / initMassKg;
     const ve = typeof sc.isp_s === "number" ? sc.isp_s * 9.80665 : null;
     massRows.push([
       t("kv_init_accel"),
       `${a0.toFixed(3)} m/s² (${(a0 / 9.80665).toFixed(4)} g)${ve ? ` / ${Math.round(ve).toLocaleString()} m/s` : ""}`,
     ]);
   }
-  if (typeof sc.area_m2 === "number" && typeof sc.initial_mass_kg === "number" && sc.initial_mass_kg > 0) {
-    const amr = sc.area_m2 / sc.initial_mass_kg;
+  if (typeof sc.area_m2 === "number" && typeof initMassKg === "number" && initMassKg > 0) {
+    const amr = sc.area_m2 / initMassKg;
     massRows.push([t("kv_area_amr"), `${sc.area_m2.toFixed(1)} m² / ${amr.toFixed(5)} m²/kg`]);
   }
   massRows.push([t("kv_cr_cd"), `${sc.cr ?? "—"} / ${sc.cd ?? "—"}${t("kv_cr_cd_note")}`]);
@@ -3159,14 +3204,14 @@ function renderDossier() {
   const trajPts = tr.jd ? tr.jd.length : 0;
 
   const creditHtml = scImg.source_url
-    ? `<a class="sc-cap-credit" href="${scImg.source_url}" target="_blank" rel="noopener">${scCreditText} ↗</a>`
-    : `<span class="sc-cap-credit">${scCreditText}</span>`;
+    ? `<a class="sc-cap-credit" href="${safeHref(scImg.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(scCreditText)} ↗</a>`
+    : `<span class="sc-cap-credit">${escapeHtml(scCreditText)}</span>`;
 
   el.innerHTML = `
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${heroPrimary}${heroSecondary ? `<span class="hero-en">${heroSecondary}</span>` : ""}</h1>
+          <h1 class="hero-title">${escapeHtml(heroPrimary)}${heroSecondary ? `<span class="hero-en">${escapeHtml(heroSecondary)}</span>` : ""}</h1>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge ${m.converged ? "badge-emerald" : "badge-amber"}">${m.converged ? t("dossier_pass") : t("dossier_check")}</span>
@@ -3176,25 +3221,25 @@ function renderDossier() {
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-meta-row">
-            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${localizeDataText(m.country)} · ${localizeDataText(m.agency)}</strong></span>
-            <span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${m.cospar_id}</strong></span>
-            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${localizeDataText(m.launch_vehicle)}</strong></span>
-            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${localizeDataText(m.launch_site)}</strong></span>
-            <span class="meta-chip">${ico("calendar")}${t("meta_launch")}<strong class="mono">${m.launch_utc}</strong></span>
-            <span class="meta-chip">${ico("orbit")}${t("meta_orbit_type")}<strong>${pick(m, "orbit_type_cn", "orbit_type_en")}</strong></span>
+            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${escapeHtml(localizeDataText(m.country))} · ${escapeHtml(localizeDataText(m.agency))}</strong></span>
+            <span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${escapeHtml(m.cospar_id)}</strong></span>
+            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${escapeHtml(localizeDataText(m.launch_vehicle))}</strong></span>
+            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${escapeHtml(localizeDataText(m.launch_site))}</strong></span>
+            <span class="meta-chip">${ico("calendar")}${t("meta_launch")}<strong class="mono">${escapeHtml(m.launch_utc)}</strong></span>
+            <span class="meta-chip">${ico("orbit")}${t("meta_orbit_type")}<strong>${escapeHtml(pick(m, "orbit_type_cn", "orbit_type_en"))}</strong></span>
           </div>
-          <p class="hero-desc">${localizeDescription(m)}</p>
+          <p class="hero-desc">${escapeHtml(localizeDescription(m))}</p>
         </div>
         <figure class="spacecraft-figure-card">
-          <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="${t("sc_zoom_title")}">
-            <img class="spacecraft-img" src="${scImg.url}" alt="${scCapMain}" loading="eager" />
-            <span class="sc-img-tag">${scTag}</span>
+          <div class="spacecraft-img-wrap" id="dossier-sc-img-wrap" title="${escapeHtml(t("sc_zoom_title"))}">
+            <img class="spacecraft-img" src="${escapeHtml(scImg.url)}" alt="${escapeHtml(scCapMain)}" loading="eager" onerror="this.style.display='none'" />
+            <span class="sc-img-tag">${escapeHtml(scTag)}</span>
             <button type="button" class="sc-zoom-btn" id="btn-sc-zoom">${t("sc_zoom_btn")}</button>
           </div>
           <figcaption class="spacecraft-caption">
-            <div class="sc-cap-cn">${scCapMain}</div>
+            <div class="sc-cap-cn">${escapeHtml(scCapMain)}</div>
             <div class="sc-cap-meta">
-              <span>${scCapSub}</span>
+              <span>${escapeHtml(scCapSub)}</span>
               ${creditHtml}
             </div>
           </figcaption>
@@ -3291,7 +3336,7 @@ function renderDossier() {
           <canvas id="chart-vel" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
-          <div class="chart-title">${marsMode ? t("chart_alt_mars") : mercMode ? t("chart_alt_mercury") : venMode ? t("chart_alt_venus") : t("chart_alt_lunar")}</div>
+          <div class="chart-title">${outerMode ? t("chart_dist_outer") : marsMode ? t("chart_alt_mars") : mercMode ? t("chart_alt_mercury") : venMode ? t("chart_alt_venus") : t("chart_alt_lunar")}</div>
           <canvas id="chart-alt" class="chart-canvas"></canvas>
         </div>
         <div class="chart-box">
@@ -3313,7 +3358,7 @@ function renderDossier() {
           <thead><tr><th>${t("th_metric")}</th><th>${t("th_hist")}</th><th>${t("th_recon")}</th></tr></thead>
           <tbody>
             ${m.benchmarks
-              .map((b) => `<tr><td><strong>${localizeDataText(pick(b, "metric", "metric_en", b.metric))}</strong></td><td class="mono">${localizeDataText(b.historical)}</td><td class="mono" style="color:var(--emerald)">${localizeDataText(b.reconstructed)}</td></tr>`)
+              .map((b) => `<tr><td><strong>${escapeHtml(localizeDataText(pick(b, "metric", "metric_en", b.metric)))}</strong></td><td class="mono">${escapeHtml(localizeDataText(b.historical))}</td><td class="mono" style="color:var(--emerald)">${escapeHtml(localizeDataText(b.reconstructed))}</td></tr>`)
               .join("")}
           </tbody>
         </table>
@@ -3378,12 +3423,12 @@ function renderDossier() {
                 const dur = typeof p.duration_h === "number" ? p.duration_h.toFixed(2) : "—";
                 return `
               <tr>
-                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${p.color}"></span><strong>${pick(p, "name_cn", "name_en")}</strong></td>
-                <td class="mono">${(p.start_utc || "").slice(0, 19)}Z</td>
-                <td class="mono">${(p.end_utc || "").slice(0, 19)}Z</td>
+                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${escapeHtml(p.color)}"></span><strong>${escapeHtml(pick(p, "name_cn", "name_en"))}</strong></td>
+                <td class="mono">${escapeHtml((p.start_utc || "").slice(0, 19))}Z</td>
+                <td class="mono">${escapeHtml((p.end_utc || "").slice(0, 19))}Z</td>
                 <td class="mono">${dur}</td>
                 <td class="mono">${fmtInt(minE)} ~ ${fmtInt(maxE)}</td>
-                <td class="mono">${fmtInt(minM)} ~ ${fmtInt(maxM)}</td>
+                <td class="mono">${outerMode ? `${fmtNum(minM, 2)} ~ ${fmtNum(maxM, 2)}` : `${fmtInt(minM)} ~ ${fmtInt(maxM)}`}</td>
                 <td class="mono">${fmtNum(m0)} → ${fmtNum(m1)}</td>
                 <td><button type="button" class="jump-3d-btn" data-jump-phase="${idx}">${t("btn_jump_3d")}</button></td>
               </tr>`;
@@ -3397,7 +3442,7 @@ function renderDossier() {
     <div class="card">
       <div class="card-title"><span class="card-title-left"><span class="card-ico">${ico("book")}</span>${t("card_refs")}</span></div>
       <ul class="ref-list">
-        ${m.references.map((r) => `<li>${ico("book")} <a href="${r.url}" target="_blank" rel="noopener">${localizeDataText(r.title)}</a></li>`).join("")}
+        ${m.references.map((r) => `<li>${ico("book")} <a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(localizeDataText(r.title))}</a></li>`).join("")}
       </ul>
     </div>
   `;
@@ -3702,15 +3747,17 @@ function renderDossierLoading(catItem) {
 function renderDossierError(missionId, err) {
   const el = document.getElementById("dossier-content");
   if (!el) return;
+  const safeId = escapeHtml(missionId);
+  const safeMsg = escapeHtml(err && err.message ? err.message : err);
   el.innerHTML = `
     <div class="dossier-hero">
       <div class="hero-top">
         <div>
-          <h1 class="hero-title">${t("err_title")}<span class="hero-en">${missionId}</span></h1>
+          <h1 class="hero-title">${t("err_title")}<span class="hero-en">${safeId}</span></h1>
         </div>
         <button id="btn-retry-mission" class="link-btn">${t("err_retry")}</button>
       </div>
-      <p class="hero-desc">${t("err_desc")} <code>./data/missions/${missionId}.json</code>: ${String(err && err.message ? err.message : err)}</p>
+      <p class="hero-desc">${t("err_desc")} <code>./data/missions/${safeId}.json</code>: ${safeMsg}</p>
     </div>
   `;
   document.getElementById("btn-retry-mission")?.addEventListener("click", () => selectMission(missionId));
@@ -3811,24 +3858,37 @@ async function selectMission(missionId, opts = {}) {
   const mercMode = isMercuryMission(data);
   const venMode = isVenusMission(data);
   const marsMode = isMarsMission(data);
+  const solarHelioMode = isSolarHelioMission(data);
+  const smallBodyMode = isSmallBodyMission(data);
   const outerMode = isOuterMission(data);
   const mercFrames = new Set(["HELIO", "MECI", "EME2000"]);
   const venFrames = new Set(["HELIO", "VCI", "EME2000"]);
   const marsFrames = new Set(["HELIO", "MCI", "EME2000"]);
+  const solarHelioFrames = new Set(["HELIO", "SE_SYNODIC", "EME2000"]);
   const outerFrames = new Set(["HELIO", "EME2000"]);
   const lunarFrames = new Set(["EME2000", "LCI", "SYNODIC", "SE_SYNODIC"]);
-  const allowedFrames = outerMode ? outerFrames : mercMode ? mercFrames : venMode ? venFrames : marsMode ? marsFrames : lunarFrames;
+  const allowedFrames = solarHelioMode
+    ? solarHelioFrames
+    : outerMode || smallBodyMode
+    ? outerFrames
+    : mercMode
+    ? mercFrames
+    : venMode
+    ? venFrames
+    : marsMode
+    ? marsFrames
+    : lunarFrames;
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((btn) => {
     const f = btn.dataset.frame;
     btn.style.display = allowedFrames.has(f) ? "" : "none";
   });
   document.querySelectorAll("[data-cam]").forEach((btn) => {
     const c = btn.dataset.cam;
-    if (c === "sun") btn.style.display = (marsMode || outerMode || innerMode) ? "" : "none";
+    if (c === "sun") btn.style.display = (marsMode || outerMode || innerMode || solarHelioMode || smallBodyMode) ? "" : "none";
     if (c === "mercury") btn.style.display = innerMode ? "" : "none";
     if (c === "venus") btn.style.display = innerMode ? "" : "none";
-    if (c === "mars") btn.style.display = marsMode ? "" : "none";
-    if (c === "moon") btn.style.display = (marsMode || outerMode || innerMode) ? "none" : "";
+    if (c === "mars") btn.style.display = (marsMode || smallBodyMode) ? "" : "none";
+    if (c === "moon") btn.style.display = (marsMode || outerMode || innerMode || solarHelioMode || smallBodyMode) ? "none" : "";
     if (c === "jupiter" || c === "saturn" || c === "uranus" || c === "neptune") {
       btn.style.display = outerMode ? "" : "none";
     }
@@ -3836,8 +3896,8 @@ async function selectMission(missionId, opts = {}) {
   if (opts.preferredFrame && allowedFrames.has(opts.preferredFrame)) {
     state.frame = opts.preferredFrame;
   } else {
-    if ((marsMode || outerMode || innerMode) && (!allowedFrames.has(state.frame) || state.frame === "EME2000")) state.frame = "HELIO";
-    if (!marsMode && !outerMode && !innerMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
+    if ((marsMode || outerMode || innerMode || solarHelioMode || smallBodyMode) && (!allowedFrames.has(state.frame) || state.frame === "EME2000")) state.frame = "HELIO";
+    if (!marsMode && !outerMode && !innerMode && !solarHelioMode && !smallBodyMode && !lunarFrames.has(state.frame)) state.frame = "EME2000";
   }
   document.querySelectorAll("#frame-switcher .seg-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.frame === state.frame);
