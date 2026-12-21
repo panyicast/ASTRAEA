@@ -34,8 +34,8 @@ Battle-tested engineering playbook distilled from **ASTRAEA (星轨志)**'s **16
 ### Phase 2: Force Model & Warm-Start Hierarchy Setup
 Read [force-model-and-numerics.md](./references/force-model-and-numerics.md) when configuring or tuning the propagator:
 - Use JPL `DE440s` (or full `DE440` for early 1958–1960s / outer-planet missions) with a $C^2$ cubic-spline sliding-window cache.
-- Use non-singular Pines normalized spherical harmonics (pole-safe Cartesian recursion) with distance-adaptive truncation during cislunar cruise.
-- Ensure all perturbations inside DOP853 are smooth ($C^1$ `PchipInterpolator` on `log(rho)` with `tanh` clamping below 100 km; dual Earth+Moon conical umbra/penumbra shadow).
+- Use non-singular Pines normalized spherical harmonics (pole-safe Cartesian recursion, `threading.local()` thread-safe workspaces) with $C^1$ Hermite smooth degree fade (`10–12 r_ref` for $n>2$, `26–30 r_ref` for $n=2$) during cislunar cruise.
+- Ensure all perturbations inside DOP853 are smooth ($C^1$ `PchipInterpolator` on `log(rho)` with `tanh` clamping below 100 km and WGS-84 / IAU 2015 oblate-ellipsoid altitude for Earth & Mars; dual Earth+Moon conical umbra/penumbra shadow).
 - Keep a lightweight fast propagator (`_make_fast_propagator`, `RK45` + `save_dense=False`) for shooting iterations, and promote final arcs to full HPOP (`DOP853`, `rtol=1e-10..1e-11`, `save_dense=True`).
 
 ### Phase 3: Select Solver Recipe by Mission Archetype
@@ -57,10 +57,11 @@ Read [targeting-and-solvers.md](./references/targeting-and-solvers.md) for the e
 | High-speed comet/small-body flyby & photonic/passive probes | Local Horizons target ephemeris + `dense_step_s = 15.0 s` over `jd_ca ± 0.15 d` (`60–80 km/s` encounters); continuous photonic SRP acceleration (IKAROS) or 0-burn ballistic (SHIN'EN) | Recipe 12 |
 
 ### Phase 4: Full-Lifecycle Propagation & 7D Finite-Burn Splicing
-- Center major apsis burns around the nominal node by propagating `-0.5 * t_burn` backward, integrating 7D forward for `t_burn`, and trimming the preceding coast segment via `trim_segment_before_epoch` so timestamps stay strictly monotonic.
+- Center major apsis burns around the nominal node by propagating `-0.5 * t_burn` backward, integrating 7D forward for `t_burn`, and trimming the preceding coast segment via `trim_segment_before_epoch` (which guards `jd_cutoff <= seg.jd_tdb[0]`) so timestamps stay strictly monotonic.
 - Always guard `solve_ivp` shooting evaluations with `make_impact_events` and catch `RuntimeError` inside residual callbacks (returning `np.full(n, 1e4)`).
-- Guard apsis/latitude/plane-crossing events against immediate `t = 0` firing by propagating `min_wait_s` first or gating on `t_s`.
+- **Never** use discontinuous step-gated event callbacks (`if t_s < min_t_s: return ±1e5`)—SciPy's root-finder can false-trigger at `min_t_s`. Always guard apsis/latitude/plane-crossing events via **two-phase wait-arc propagation** (`min_wait_s` without events, then attach terminal event) or **smooth non-terminal events** (`terminal=False`) with post-filtering.
 - Track separated modules/subsatellites with independent `SpacecraftBranch` records (`<MISSION>__<branch>.csv`) conserving `m_parent_after + m_child = m_parent_before`.
+- `export_ccsds_oem` automatically splits trajectories into separate `META_START..META_STOP` blocks across impulsive velocity jumps, finite-thrust burns, and time gaps (CCSDS 502.0-B-2).
 
 ### Phase 5: Automated Physics & Trajectory QC
 Read [validation-and-export.md](./references/validation-and-export.md) for pass thresholds and export contracts.
@@ -81,16 +82,17 @@ Read [validation-and-export.md](./references/validation-and-export.md) for pass 
   1. Download official spacecraft photo to `webui/assets/spacecraft/<ID>.jpg` (via Wikimedia Commons API with explicit `User-Agent`).
   2. Register all 4 blocks in `webui/build_data.py` (`SPACECRAFT_IMAGES`, `PHASE_STYLE_RULES` for every unique CSV `phase`, `*_MISSION_META`, `*_ids`).
   3. Add procedural 3D model + factory dispatch in `webui/spacecraft.js` and English description in `webui/i18n_data_en.js`.
-  4. Run incremental rebuild (e.g., `webui/build_data.py --only-inner <IDS>`), verify `node --check webui/spacecraft.js && node --check webui/i18n_data_en.js`, and assert zero fallback phase labels (`name_cn != phase`).
+  4. Run incremental rebuild (e.g., `webui/build_data.py --only-inner <IDS>`), verify chained single-file `node --check webui/app.js && node --check webui/astro.js && node --check webui/spacecraft.js && node --check webui/i18n_data_en.js`, and assert zero fallback phase labels (`name_cn != phase`).
 - Synchronize `MISSIONS_TODO.md` in the same change (check off `[x]`, add mission ID, refresh top summary counts).
 
 ## Top High-Frequency Pitfalls (Quick Reference)
 
-For all 22 detailed entries and code guards, read [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md).
+For all 24 detailed entries and code guards, read [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md).
 
 | Symptom | Root Cause | Immediate Fix |
 | --- | --- | --- |
 | Solver hangs or crashes in shooting loop | Uncaught surface impact / tiny RK step | Attach `make_impact_events`; catch `RuntimeError` and return penalty vector `1e4` |
+| Event false-triggers at `t_min` boundary | Discontinuous `if t_s < t_min: return ±1e5` gate | Use two-phase wait-arc propagation or smooth `terminal=False` event with post-filtering |
 | `least_squares` diverges across LOI/VOI | Semi-major axis `a` blows up at `e = 1` | Residualize on `1/a` or specific energy $\varepsilon$ instead of `a` |
 | EI return solver oscillates wildly | Discontinuous cliff when `hp > 121.92 km` | Target smooth vacuum perigee `hp_e`, then 1-step outer FPA update |
 | Halo/Lissajous drifts away in < 1 rev | Missing `(d_dot/d) * r_syn` or Sun tide | Use pulsating synodic velocity AND enable `use_sun_and_planets=True` |
@@ -107,6 +109,6 @@ For all 22 detailed entries and code guards, read [pitfalls-and-diagnostics.md](
 
 - [force-model-and-numerics.md](./references/force-model-and-numerics.md) — Ephemeris caching, Pines gravity, smooth SRP/drag, DOP853/RK45 tiering, 7D finite burns, interplanetary scaling.
 - [targeting-and-solvers.md](./references/targeting-and-solvers.md) — 12 battle-tested shooting & continuation recipes covering cislunar, inner/outer planetary, entry, deflection, comet, and sail archetypes.
-- [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md) — Full 22-item catalog of real bugs and numerical traps mined from ASTRAEA.
+- [pitfalls-and-diagnostics.md](./references/pitfalls-and-diagnostics.md) — Full 24-item catalog of real bugs and numerical traps mined from ASTRAEA.
 - [validation-and-export.md](./references/validation-and-export.md) — Verification thresholds, benchmark tolerances, lunar & interplanetary CSV/OEM/JSON/WebUI contracts, and TODO sync.
 - [audit_trajectory.py](./scripts/audit_trajectory.py) — Standalone CLI trajectory CSV auditor (NaN/Inf, monotonicity, mass, Earth/Moon/Venus/Mars/Mercury/Jupiter/Saturn/Uranus/Neptune/Sun sub-surface, LLO aliasing, jump checks).

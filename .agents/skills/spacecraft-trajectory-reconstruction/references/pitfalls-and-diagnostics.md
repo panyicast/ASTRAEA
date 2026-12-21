@@ -1,6 +1,6 @@
-# Pitfalls & Diagnostics Catalog (22 Real Lessons from ASTRAEA)
+# Pitfalls & Diagnostics Catalog (24 Real Lessons from ASTRAEA)
 
-Every entry below comes directly from bugs, solver failures, or numerical instabilities encountered while building and verifying ASTRAEA's 88 multi-domain mission reconstructions (Lunar, Mars, Venus, Mercury, Outer Planets, and Small Bodies).
+Every entry below comes directly from bugs, solver failures, or numerical instabilities encountered while building and verifying ASTRAEA's 164 multi-domain mission reconstructions (Lunar, Mars, Venus, Mercury, Outer Planets/Interstellar, Small Bodies, and Solar/Deep-Space Observatories).
 
 ---
 
@@ -48,16 +48,16 @@ Every entry below comes directly from bugs, solver failures, or numerical instab
 - **Root Cause**: For a given Earth launch inclination `inc_e` and Moon declination `dec_m`, `sin(u) = sin(dec_m) / sin(inc_e)` has **two** valid solutions: `u1 = asin(sin_u)` (ascending) and `u2 = pi - u1` (descending). Checking only one picks the wrong node.
 - **Exact Fix**: Generate and score **both** `u1` and `u2` branches in `_build_transfer_candidates`, including small `dargp` offsets (`-4°, +2°`), before starting `least_squares`.
 
-### 8. Immediate False Event Trigger at `t = 0`
-- **Symptom**: Apsis (`perilune`/`perigee`), latitude-crossing, or `y_syn = 0` event terminates immediately with `t_end ≈ 0.0 s`.
-- **Root Cause**: The spacecraft starts numerically on (or within floating-point tolerance of) the zero-crossing surface, or passes it during the very first step.
-- **Exact Fix**: Either **pre-propagate `min_wait_s` without events** before attaching the terminal event (`_propagate_to_lunar_apsis`, `_propagate_to_earth_apsis`), or guard the event callback with `if t_s < min_t_s: return -1e5` (keeping the sign consistent with `direction`).
+### 8. Immediate False Event Trigger at `t = 0` & Step-Gated Event False Roots
+- **Symptom**: Apsis (`perilune`/`perigee`), latitude-crossing, or `y_syn = 0` event terminates immediately with `t_end ≈ 0.0 s`, or false-triggers right at `t_min` when guarded by `if t_s < t_min: return ±1e5`.
+- **Root Cause**: Starting numerically on the zero-crossing surface trips `t = 0`, while a discontinuous `if t_s < t_min: return ±1e5` branch creates an artificial sign flip at `t_min` that SciPy's Brent root-finder misinterprets as a root.
+- **Exact Fix**: **Never** use discontinuous `t_s < t_min` step gates inside `solve_ivp` event callbacks. Always either **pre-propagate `min_wait_s` without events** before attaching the smooth ungated terminal event (`propagate_to_perilune`, `solve_l2_halo_orbit`, `eval_mars_arrival`), or make the smooth event **non-terminal (`terminal = False`)** and post-filter `seg.t_events[0]` for `t_ev > min_wait_s` (`shoot_free_return`).
 - **Guard**: Verify event crossing time `t_ev >= min_wait_s` and check `len(seg.t_events[0]) > 0` before trusting the event state.
 
 ### 9. Non-Monotonic / Overlapping Timestamps at Centered Finite Burns
 - **Symptom**: Trajectory plots show backward zig-zags, WebUI scrubber glitches, or CSV monotonicity audit fails right before a major burn.
-- **Root Cause**: A centered finite burn starts at `jd_p - 0.5 * t_burn`, overlapping the end of the preceding coast segment that ran all the way to `jd_p`.
-- **Exact Fix**: Always call `trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg)` on the prior coast segment and skip index `0` when concatenating consecutive event legs (`seg_find.jd_tdb[1:]`).
+- **Root Cause**: A centered finite burn starts at `jd_p - 0.5 * t_burn`, overlapping the end of the preceding coast segment that ran all the way to `jd_p` (or `jd_cutoff <= seg.jd_tdb[0]` creating a reversed 2-point array).
+- **Exact Fix**: Always call `trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg)` (which safely returns a 1-point segment if `jd_cutoff <= seg.jd_tdb[0]`) and skip index `0` when concatenating consecutive event legs (`seg_find.jd_tdb[1:]`).
 - **Guard**: Run `audit_trajectory.py` to catch any `dt <= 0` row.
 
 ### 10. Low-Thrust (22–44 N) Finite-Burn LOI Crashing or Saturating `max_burn_s`
@@ -126,6 +126,16 @@ Every entry below comes directly from bugs, solver failures, or numerical instab
 - **Exact Fix**: Before rebuilding WebUI, dump all unique `phase` values from the new CSVs, register bilingual `(phase, name_cn, name_en, color)` rules in `PHASE_STYLE_RULES`, and verify zero fallback labels (`name_cn == phase`) in the generated `webui/data/missions/<ID>.json`.
 
 ### 22. Full WebUI Rebuild Waste & Unchecked Frontend JS Syntax
-- **Symptom**: Rebuilding all 88+ missions takes minutes per wave, or a missing comma/brace in `webui/spacecraft.js` or `webui/i18n_data_en.js` silently breaks the 3D frontend.
-- **Root Cause**: Calling `webui/build_data.py` without `--only-*` filters and skipping JS syntax checks.
-- **Exact Fix**: Always use incremental flags (`webui/build_data.py --only-inner <IDS>`, etc.) and run `node --check webui/spacecraft.js && node --check webui/i18n_data_en.js` after every WebUI edit.
+- **Symptom**: Rebuilding all 164+ missions takes minutes per wave, or a missing comma/brace in `webui/app.js`, `webui/astro.js`, `webui/spacecraft.js`, or `webui/i18n_data_en.js` silently breaks the 3D frontend (passing multiple filenames to one `node --check` call only checks the first file).
+- **Root Cause**: Calling `webui/build_data.py` without `--only-*` filters and skipping per-file JS syntax checks.
+- **Exact Fix**: Always use incremental flags (`webui/build_data.py --only-inner <IDS>`, etc.) and chain single-file checks: `node --check webui/app.js && node --check webui/astro.js && node --check webui/spacecraft.js && node --check webui/i18n_data_en.js`.
+
+### 23. Constant Drift, Hardcoded `gravity_loss_ms`, & OS-Specific Paths in Scripts
+- **Symptom**: Validation scripts report a 6.69 km Mars altitude offset (`R_MARS = 3389.5` vs `3396.19`), summary JSONs report `"gravity_loss_ms": 0.0` despite real finite-burn gravity loss, or scripts fail on Linux/macOS due to hardcoded `D:\...` or `curl.exe`.
+- **Root Cause**: Redefining planetary radii locally instead of importing `lunar_hpop.constants`, hardcoding `0.0` in serializer dicts, or assuming Windows paths.
+- **Exact Fix**: Always import planetary constants (`R_MARS`, `F_EARTH`, `F_MARS`, etc.) from `lunar_hpop.constants`, read `getattr(m, "gravity_loss_ms", 0.0)` when serializing maneuvers, and use `Path(__file__).resolve()` + `shutil.which("curl")`.
+
+### 24. TDB-as-UTC Drift (~69 s) & Single-Block OEM Interpolation Across Maneuvers
+- **Symptom**: Historical 1960s–2020s timestamps shift by up to 69 s (e.g., `smooth_trajectories.py` treating `JD TDB` as UTC or `astro.js` hardcoding `37.0 s` leap seconds), or external OEM consumers (STK/GMAT) ring across burn epochs when Lagrange-5 interpolates over a single block.
+- **Root Cause**: Omitting historical leap-second / ΔT tables or exporting multi-maneuver trajectories under one `META_START..META_STOP` header.
+- **Exact Fix**: Always convert epochs with `time_frames.jd_tdb_to_utc_iso` (and keep `webui/astro.js` synced to IERS Bulletin C + USNO 1957–1972 ΔT knots), and rely on `export_ccsds_oem`'s automatic multi-block splitting across impulsive jumps, finite burns, and gaps.

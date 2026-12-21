@@ -1,6 +1,6 @@
 # Targeting & Differential Corrector Recipes
 
-Copy-adaptable solver architectures proven across ASTRAEA's 88 reconstructed multi-domain missions (`targeting.py`, `propagator.py`, `interplanetary.py`, `venus_wave*_missions.py`, `mercury_classic_missions.py`, `bepicolombo_mission.py`, `small_body_*.py`, and outer-planet/lunar modules).
+Copy-adaptable solver architectures proven across ASTRAEA's 164 reconstructed multi-domain missions (`targeting.py`, `propagator.py`, `interplanetary.py`, `venus_wave*_missions.py`, `mercury_classic_missions.py`, `bepicolombo_mission.py`, `small_body_*.py`, and outer-planet/lunar modules).
 
 ## Universal Two-Stage Warm-Start Pattern
 
@@ -8,7 +8,7 @@ Never run finite-difference shooting straight inside full 8×8 HPOP with `DOP853
 
 1. **Fast warm-start**: `_make_fast_propagator(prop)` (Earth + Moon DE440s point mass, `use_earth_harmonics=False`, `use_moon_harmonics=False`, `use_sun_and_planets=False`, `use_srp=False`, `use_drag=False`, `use_relativity=False`), using `RK45`, `rtol=1e-6..1e-8`, `save_dense=False`.
    - **Exception**: For Earth-Moon L1/L2 Lissajous, Halo, NRHO, Sun-Earth L1/L2, or WSB/BLT transfers, set `use_sun_and_planets=True` even in the warm-start propagator—Sun tidal gravity is essential for stability.
-2. **Full-HPOP polish**: Seed `scipy.optimize.least_squares` with `sol_fast.x` under full 8×8 HPOP (`RK45`, `rtol=1e-8..1e-9`, `max_nfev=6..15`), then run one final forward `DOP853` (`rtol=1e-10..1e-11`, `save_dense=True`) for export.
+2. **Full-HPOP polish**: Seed `scipy.optimize.least_squares` with `sol_fast.x` under full 8×8 HPOP (`RK45`, `rtol=1e-8..1e-9`, `max_nfev=20..25`), verify `sol.success` (or residual norm tolerance) and surface `"converged"` in the returned dict, then run one final forward `DOP853` (`rtol=1e-10..1e-11`, `save_dense=True`) for export.
 3. **Optimizer hygiene**:
    - Explicitly scale variables (`x_scale`) so angles (`deg`), distances (`km`), and velocities (`km/s`) have comparable Jacobian columns.
    - Normalize every residual component to order `O(1)` near target (e.g., `(hp - target) / 10.0`, `(inc - target) / 0.5`).
@@ -21,14 +21,15 @@ Never run finite-difference shooting straight inside full 8×8 HPOP with `DOP853
 
 Best for: Apollo, CE-1/2/3/4/5/6, LRO, Clementine, Lunar Prospector, LADEE, Kaguya.
 
-1. **Dual nodal branch candidates** (`_build_transfer_candidates`):
+1. **Dual nodal branch candidates & universal perigee state** (`_build_transfer_candidates`, `_perigee_state_from_vp`):
    - Evaluate Moon declination `dec_m` and right ascension `ra_m` at nominal arrival `jd_arr = jd_tli + tof_days`.
    - Enforce `inc_e = max(inc_earth_deg, |dec_m| + 1.5°)` so `sin(u) = sin(dec_m) / sin(inc_e)` stays inside `[-0.995, 0.995]`.
    - Generate **both** branches: `u1 = asin(sin_u)` and `u2 = pi - u1`. Test small `dargp` offsets (`-4°, +2°`) in `fast_prop` and pick the closest Moon miss.
+   - Construct `(r0, v0)` directly at perigee via `_perigee_state_from_vp(rp_e, vp, inc_e, raan, argp)` rather than `coe_to_rv(a, e, ...)`—this smoothly supports elliptic ($e < 1$), parabolic ($e = 1$), and hyperbolic escape ($e > 1$) TLI trajectories without `a` blowing up.
 2. **Stage 1A — Smooth 3D Cartesian Moon-center hit**:
    - Target `r_moon(jd_arr) + aim_off` where `aim_off = [3500*cos(inc_m), 0, 3500*sin(inc_m)]` km biases the incoming asymptote toward the desired lunar inclination without singular orbital elements.
 3. **Stage 1B/2 — Perilune orbital-element polish**:
-   - Propagate via `propagate_to_perilune` (terminal event `dot(r_lci, v_lci) = 0`, `direction=+1.0`, guarded by `t_s >= min_days * 86400`).
+   - Propagate via `propagate_to_perilune` (two-phase wait-arc to `min_days`, then smooth ungated terminal event `dot(r_lci, v_lci) = 0`, `direction=+1.0`).
    - Residuals: `[(hp_m - target_hp)/25, (inc_m - target_inc)/0.5, third_err]` where `third_err` is `argp_m` or `(tof - tof_days)`.
    - Warm-start in `fast_prop`, then polish in full HPOP.
 4. **Midcourse TCM polish**:
@@ -63,7 +64,7 @@ Source: `targeting.py:shoot_free_return`, `artemis_missions.py:_shoot_return_to_
 
 - **The EI-event cliff**: An Earth Entry Interface terminal event at `alt = 121.92 km` becomes discontinuous when a trial trajectory misses Earth slightly (`hp > 121.92 km`), causing `least_squares` Jacobians to jump catastrophically.
 - **Smooth vacuum-perigee proxy**:
-  1. First shoot the return burn (or free-return TLI) to hit a **vacuum Earth perigee** `hp_e` (`dot(r, v) = 0, direction=+1.0`, guarded by `t_s > 2..5.5 d`). For example, `hp_e ≈ 47.0 km` produces `FPA ≈ -6.10°` at `121.92 km` EI for Artemis-class returns.
+  1. First shoot the return burn (or free-return TLI) to hit a **vacuum Earth perigee** `hp_e` using a smooth non-terminal event (`dot(r, v) = 0, direction=+1.0, terminal=False`) and post-filtering crossings with `t_ev > 5.5 d` (or two-phase wait-arc propagation). For example, `hp_e ≈ 47.0 km` produces `FPA ≈ -6.10°` at `121.92 km` EI for Artemis-class returns.
   2. Test the converged state against the actual `EI_ALT_KM` terminal event and measure `fpa_chk`.
   3. If `|fpa_chk - target_fpa_deg| > 0.08°`, perform a **1-step outer sensitivity update**:
      ```python

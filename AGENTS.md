@@ -10,7 +10,7 @@
 
 本项目致力于构建一套**统一高精度轨道动力学重构平台与 3D 交互展示系统**，核心目标包括：
 
-1. **全生命周期高精度动力学重构人类所有地外航天任务**：已覆盖地月系（中/美/日/欧/印/韩）、火星、金星、水星、外行星与星际、小天体六大天体域（最新计数以 `MISSIONS_TODO.md` 为唯一真值）。**废止“仅仿真转移段”的限制**——凡有权威文献、官方飞行报告或实测轨道数据支撑的在轨阶段（包括发射与转移、捕获/飞越、引力借力、长期工作轨道驻留、多星/着陆器/探头分离、着陆/采样返回、拓展任务、大气制动/再入或受控撞击），均持续仿真至有据可查的最终任务阶段。
+1. **全生命周期高精度动力学重构人类所有地外航天任务**：已覆盖地月系（中/美/日/欧/印/韩）、火星、金星、水星、外行星与星际、小天体、太阳与深空观测站**七大天体域**（最新计数以 `MISSIONS_TODO.md` 为唯一真值）。**废止“仅仿真转移段”的限制**——凡有权威文献、官方飞行报告或实测轨道数据支撑的在轨阶段（包括发射与转移、捕获/飞越、引力借力、长期工作轨道驻留、多星/着陆器/探头分离、着陆/采样返回、拓展任务、大气制动/再入或受控撞击），均持续仿真至有据可查的最终任务阶段。
 2. **全真实工程参数**：航天器发射质量、干重、各级分离质量、发动机推力与比冲 ($I_{sp}$)、光压/气动参数与历史历元均严格取材于权威文献与官方飞行报告，拒绝编造占位参数。
 3. **高还原度全阶段轨道机动策略**：以 7D 变质量有限推力积分还原真实点火序列（TLI、MCC、LOI、HOI、DRO 入轨与分离后拓展变轨、TEI、PC+2、自由返回、日地 L2/小行星飞越、再入界面、受控撞月等），忠实复现历史飞行事件与特殊轨控策略。
 4. **精美 3D WebUI 与详实工程数据展示**：提供交互式 3D 轨道可视化与航天任务控制室风格的工程数据面板，将高精度仿真轨迹、实时遥测、机动明细、历史偏差对比与权威文献溯源融为一体。
@@ -25,10 +25,10 @@
 ├── MISSIONS_TODO.md                  # 人类已发射地外航天任务重构总表与平台待办清单（实时维护）
 ├── .agents/skills/spacecraft-trajectory-reconstruction/  # 航天器高精度轨道动力学重构 Skill（求解器配方、避坑手册与质检脚本）
 │   ├── SKILL.md                      # 端到端重构流程、12类任务架构→求解器决策表与高频避坑速查
-│   ├── references/                   # 力学数值、12类打靶配方、22条踩坑诊断与导出校验规范
-│   └── scripts/audit_trajectory.py   # 轨迹 CSV 质检脚本（单调性/NaN/质量/地月及金火水穿地/LLO混叠/跳变）
+│   ├── references/                   # 力学数值、12类打靶配方、24条踩坑诊断与导出校验规范
+│   └── scripts/audit_trajectory.py   # 轨迹 CSV 质检脚本（单调性/NaN/质量/地月及金火水木土天海/太阳穿体/LLO混叠/跳变）
 ├── hpop/                             # 核心 Python 高精度轨道动力学包 (lunar-hpop, Python >= 3.12, uv 管理)
-│   ├── pyproject.toml                # 依赖与构建配置 (numpy, scipy, jplephem, matplotlib, pypdf)
+│   ├── pyproject.toml                # 依赖与构建配置 (numpy, scipy, jplephem, matplotlib; 可选 [papers]: pypdf)
 │   ├── src/lunar_hpop/
 │   │   ├── constants.py              # 天文与物理常数 (km, s, kg)
 │   │   ├── time_frames.py            # UTC/JD TDB 转换、地月/日地旋转系 (Synodic)、VNB 坐标系、天体自转矩阵
@@ -50,7 +50,9 @@
 ├── papers/                           # 权威文献索引与本地论文库 (仅索引与脚本入 Git，PDF 原文不入库)
 └── webui/                            # 3D 轨道可视化与工程数据展示 WebUI (Three.js + 中英双语 + 实时遥测)
     ├── build_data.py                 # 增量数据包构建器（支持 --only-inner / --only-small-body 等过滤参数）
-    ├── spacecraft.js                 # 程序化 3D 航天器模型库与分支装配工厂
+    ├── serve.py                      # 多线程安全本地预览服务器（禁目录列表、禁脚本/隐藏文件访问）
+    ├── astro.js                      # 前端历史闰秒/ΔT 表（1957–2026+）与天体自转角计算
+    ├── spacecraft.js                 # 程序化 3D 航天器模型库、按域通用回退模型与分支装配工厂
     ├── i18n_data_en.js               # 英文任务简介与双语本地化字典
     ├── assets/spacecraft/            # 官方/公有领域航天器与任务实拍档案图 (<MISSION_ID>.jpg)
     └── data/                         # 前端消费的 catalog.json 与 missions/<MISSION_ID>.json
@@ -65,13 +67,14 @@
 ### 3.1 单位制、坐标系与时间基准
 - **内部计算单位**：严格统一为 `km`、`s`、`kg`；仅在界面展示或报告汇总时按规范换算（如 $\Delta v$ 使用 `m/s`，推力使用 `N`）。
 - **坐标系**：动力学积分默认在**地心 EME2000/ICRF**（扩展至行星际任务时支持日心/目标天体中心 ICRF）进行；可视化与分析支持向地月/日地旋转会合系（Synodic）及 VNB 轨道系无损转换。
-- **时间基准**：动力学积分与星历查询使用 `JD TDB`；任务历史事件、日志与导出文件统一使用 `UTC ISO-8601`（带 `Z` 后缀）。
+- **时间基准**：动力学积分与星历查询使用 `JD TDB`；任务历史事件、日志与导出文件统一使用 `UTC ISO-8601`（带 `Z` 后缀）。TDB↔UTC 转换统一采用内置 **IERS 历史闰秒表（1972–2026+）与 USNO 1957–1972 $\Delta T$ 节点**（`time_frames.py` 与前端 `webui/astro.js` 保持同源同步，严禁硬编码 `37.0` 秒或将 TDB 当作 UTC 直接格式化）。
+- **物理常数唯一真值**：行星半径、扁率、引力常数等必须从 `lunar_hpop.constants` 导入（如 `R_MARS = 3396.19`、`F_EARTH`、`F_MARS`），严禁在脚本或校验器中私自重定义导致高度漂移。
 
 ### 3.2 统一高精度力学模型 (HPOP)
 - **精密星历**：基于 JPL `DE440s`（必要时扩展至 `DE440`），涵盖地球、月球、太阳及主要行星（金/火/木/土，行星际任务按需扩展）。
-- **非球形引力场**：使用无极点奇异的 Pines 归一化笛卡尔球谐算法（地球 EGM96 $8\times 8$、月球 LP165P/GRAIL $8\times 8$，可根据任务精度需要提升阶次或引入目标行星重力场）。
-- **完整摄动项**：中心体与非球形引力、多体三体引力、双锥形本影/半影太阳光压（SRP）、平滑 $C^1$ US76/Vallado 高层大气阻力（$h < 1000\text{ km}$）、地球 1PN 广义相对论修正。
-- **数值积分**：默认采用自适应 8 阶 Dormand-Prince（`scipy.integrate.solve_ivp(..., method="DOP853")`），终段高精度输出保持 `rtol=1e-10 ~ 1e-11`。
+- **非球形引力场**：使用无极点奇异的 Pines 归一化笛卡尔球谐算法（地球 EGM96 $8\times 8$、月球 LP165P/GRAIL $8\times 8$、火星 GMM-3 $8\times 8$、金星 MGNP180U $6\times 6$、水星 HgM008 $6\times 6$）；工作区缓冲区通过 `threading.local()` 实现线程安全，自适应截断在 `10–12 r_ref` 与 `26–30 r_ref` 区间采用 $C^1$ 三次 Hermite 平滑淡出，避免高阶积分器遭遇 $C^0$ 跳变。
+- **完整摄动项**：中心体与非球形引力、多体三体引力、双锥形本影/半影太阳光压（SRP）、平滑 $C^1$ 高层大气阻力（地球/火星均按 WGS-84 / IAU 2015 扁球面半径估算高度，消除极区 ~20 km 偏差）、1PN 广义相对论修正。
+- **数值积分、事件与 OEM 导出**：默认采用自适应 8 阶 Dormand-Prince（`scipy.integrate.solve_ivp(..., method="DOP853")`），终段高精度输出保持 `rtol=1e-10 ~ 1e-11`。**严禁**在 `solve_ivp` 事件回调中编写阶跃门控（如 `if t_s < t_min: return ±1e5`），须改为两阶段等待弧段积分或平滑非终止事件（`terminal=False`）后筛；`export_ccsds_oem` 跨脉冲/有限推力机动与时间断层自动拆分为多块 `META_START..META_STOP`（遵循 CCSDS 502.0-B-2）。
 
 ### 3.3 真实工程数据与溯源原则
 - **零编造原则**：任何航天器的初始质量、干重、分级分离质量、推进系统推力与比冲 ($I_{sp}$)、发射与机动历元、目标轨道根数都必须来自权威数据源（如 NASA SP/NTRS、JPL DESCANSO、`papers/` 收录的同行评审论文、各国航天局官方公报）。
@@ -151,6 +154,10 @@ WebUI 是项目面向公众与专业用户的核心窗口，开发与迭代须�
   - 航天器档案卡：发动机参数、质量预算分解、阶段质量变化曲线。
   - 机动与精度校验表：逐次点火明细 + 真实飞行轨道实测对比指标（位置/速度误差、根数差及数据源溯源链接）与历史实测 vs HPOP 复现误差对照 + 可点击文献溯源链接。
 - **克制且不遮挡主体**：面板支持折叠/展开，确保 3D 轨道始终是视觉焦点，兼顾桌面端与常见宽屏分辨率。
+- **前端工程与性能纪律**：
+  - `webui/app.js` 播放循环中避免同帧重复调用 `updateViewDependentScales()`，切换至 `dossier` 档案视图时暂停 RAF 渲染循环，真实行星纹理加载完成后及时 `.dispose()` 回退纹理。
+  - `webui/spacecraft.js` 已内置深空探测器 / 空间望远镜 / 立方星 / 行星轨道器四类按域通用回退模型，但新增任务仍须注册专属 3D 模型。
+  - `webui/smooth_trajectories.py` 必须通过 `time_frames.jd_tdb_to_utc_iso` 转换 UTC，且默认仅处理月球任务 JSON，避免误改深空/行星际数据包。
 
 ---
 
@@ -171,9 +178,9 @@ cd hpop && uv sync && uv run python scripts/setup_data.py
 # 4. 轨迹 CSV 自动化质检（新增或修改任务后必跑；无动力纯弹道任务传 dry_mass - 0.1）
 .\hpop\.venv\Scripts\python.exe .agents\skills\spacecraft-trajectory-reconstruction\scripts\audit_trajectory.py hpop\outputs\trajectories\<MISSION>_full.csv --dry-mass <DRY_KG>
 
-# 5. WebUI 增量构建与前端语法校验
+# 5. WebUI 增量构建与前端语法校验（注意 node --check 每次仅检查单个文件，须用 && 串联）
 .\hpop\.venv\Scripts\python.exe webui\build_data.py --only-inner <MISSION_IDS...>
-node --check webui\spacecraft.js && node --check webui\i18n_data_en.js
+node --check webui\app.js && node --check webui\astro.js && node --check webui\spacecraft.js && node --check webui\i18n_data_en.js
 ```
 
 ---
@@ -182,8 +189,8 @@ node --check webui\spacecraft.js && node --check webui\i18n_data_en.js
 
 - **实时维护 `MISSIONS_TODO.md`（强制同步）**：`MISSIONS_TODO.md` 是本项目的唯一进度与待办真值表。每当完成任意航天任务的 HPOP 重构、完成核心引擎/3D WebUI 平台待办项、或人类新发射了地外航天任务时，必须在**同一次开发/提交中**实时更新 `MISSIONS_TODO.md`（勾选 `[x]`、追加新发射任务条目、并同步刷新顶部“进度总览”统计数字与统计截止日期），确保清单状态与代码库实际产出始终严格一致。
 - **验证优先**：修改 `ephemeris.py`、`gravity.py`、`forces.py`、`propagator.py`、`targeting.py` 后，必须先运行 `verify_hpop.py` 确保 Pines 引力梯度误差（含南北极点）`< 1e-8`、二体守恒与星历校验全部 `PASS`。
-- **路径可移植性**：严禁在代码、脚本或配置中硬编码本机绝对路径（如 `D:\...`），统一基于 `pathlib.Path(__file__).resolve()` 或配置项解析相对路径。
+- **路径与平台可移植性**：严禁在代码、脚本或配置中硬编码本机绝对路径（如 `D:\...`）或 Windows 专有命令（如硬编码 `curl.exe`、`.venv/Lib/site-packages`），统一基于 `pathlib.Path(__file__).resolve()` 与 `shutil.which` 解析。
 - **开源版权与大文件治理**：
-  - 严禁将受版权保护或未知许可的 PDF 论文原文提交到公共 Git 仓库；仓库中仅保留论文索引 Markdown（含 DOI/官方出处）及按需下载脚本。
-  - `.venv/`、`__pycache__/`、大型二进制星历（如 `de440s.bsp`）、`hpop/data/flight_ephem/` 下下载的大体积真实飞行轨道/星历文件（如 SPICE `.bsp` 或原始跟踪归档）与临时缓存必须纳入 `.gitignore`，通过 `setup_data.py` 或可复现下载脚本自动化重建；Git 仓库中仅保留轻量级对比摘要、元数据索引与脚本。
+  - 严禁将受版权保护或未知许可的 PDF 论文原文提交到公共 Git 仓库；仓库中仅保留论文索引 Markdown（含 DOI/官方出处）及按需下载脚本，且 `papers/README.md` 不得残留指向被 `.gitignore` 拦截 `.pdf` 文件的 404 死链。
+  - `.venv/`、`__pycache__/`、`*.log`、`videos/`、`*.mp4`、`*.wav`、大型二进制星历（如 `de440s.bsp`）、`hpop/data/flight_ephem/` 下下载的大体积真实飞行轨道/星历文件（如 SPICE `.bsp` 或原始跟踪归档）与临时缓存必须纳入 `.gitignore`，通过 `setup_data.py` 或可复现下载脚本自动化重建；Git 仓库中仅保留轻量级对比摘要、元数据索引与脚本。
 - **中英双语友好**：核心元数据（任务名、阶段名、发动机名、指标说明）保持中英双语字段，便于面向全球航天开源社区发布与协作。

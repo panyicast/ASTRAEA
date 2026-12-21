@@ -8,6 +8,7 @@ Proven numerical patterns extracted from `hpop/src/lunar_hpop/` (`constants.py`,
 - **Time baseline**:
   - Dynamics & ephemeris queries: `JD TDB`.
   - Event logs, CSV `epoch_utc`, maneuver records, and CCSDS OEM epochs: `UTC ISO-8601` with trailing `Z`.
+  - TDB↔UTC conversion uses the built-in **IERS Bulletin C leap-second table (1972–2026+)** + **USNO 1957–1972 ΔT knots** in `time_frames.py` (mirrored identically in `webui/astro.js`). Never hardcode `37.0 s` or treat `JD TDB` as UTC.
 - **Reference frames**:
   - **Integration frame**: Geocentric `EME2000/ICRF` for Earth-Moon missions (switch to heliocentric ICRF for interplanetary cruise; planetocentric ICRF inside a target planet's SOI).
   - **Lunar-centered inertial (`LCI`)**: `r_lci = r_eme - r_moon_eme`, `v_lci = v_eme - v_moon_eme`.
@@ -52,19 +53,19 @@ Calling `jplephem.SPK.compute_and_differentiate()` on every DOP853 RHS evaluatio
 Standard associated Legendre formulations divide by $\cos\phi = \sqrt{x^2 + y^2}/r$, causing singularities at exact lunar/Earth polar orbits (`inc = 90°`).
 
 - **Use Pines normalized Cartesian recursion** parameterized by $(s, t, u) = (x/r, y/r, z/r)$ and $\rho = R_{\text{ref}}/r$. Valid everywhere including exact north/south poles `(0, 0, ±r)`.
-- **CPython hot-loop optimization**: Copy recursion tables and scratch buffers (`_R_l`, `_I_l`, `_A_l`, `_dA_l`) into native Python `list[float]` rather than indexing small NumPy arrays inside nested `(n, m)` loops.
-- **Distance-adaptive degree truncation** (`effective_degree`):
-  - `r / r_ref < 0.99`: return `0` (safety guard inside body radius).
-  - `r / r_ref <= 12.0`: full requested degree (e.g., 8×8 EGM96 / LP165P-GRAIL).
-  - `12.0 < r / r_ref <= 30.0`: truncate to degree `2` ($J_2$ dominant).
-  - `r / r_ref > 30.0`: return `0` (point-mass monopole only; disabled in `forces.py` beyond `30 * R`).
-- Note: Set `adaptive_harmonics=False` in strict numerical verification tests (`verify_hpop.py`) so central finite-difference gradient checks don't straddle a degree-truncation boundary.
+- **CPython hot-loop & thread safety**: Copy recursion tables into native Python `list[float]` and allocate per-thread scratch buffers (`R`, `I`, `A`, `dA`) via `threading.local()` (`_get_workspace()`) rather than mutating shared instance buffers—retaining zero per-call allocation while remaining thread-safe.
+- **Distance-adaptive $C^1$ smooth degree fade**:
+  - `r / r_ref < 0.99`: return `0` (Brillouin-sphere safety guard inside body radius).
+  - `n > 2` terms: weight `1.0` for `r / r_ref <= 10.0`, $C^1$ cubic Hermite smooth fade to `0.0` over `[10.0, 12.0]`, omitted beyond `12.0`.
+  - `n = 2` ($J_2/C_{22}$) terms: weight `1.0` for `r / r_ref <= 26.0`, $C^1$ cubic Hermite smooth fade to `0.0` over `[26.0, 30.0]`, omitted beyond `30.0`.
+- Note: Set `adaptive_harmonics=False` in strict numerical verification tests (`verify_hpop.py`) so central finite-difference gradient checks evaluate exact unmodified harmonics at any altitude.
 
 ## 4. Smooth Perturbations for High-Order RK (`forces.py`)
 
 High-order adaptive integrators like `DOP853` collapse their step size to milliseconds if acceleration derivatives jump discontinuously.
 
-- **Atmospheric drag ($h < 1000\text{ km}$)**:
+- **Atmospheric drag (Earth $h < 1000\text{ km}$, Mars $h < 300\text{ km}$)**:
+  - Compute altitude above the **oblate reference ellipsoid** (`F_EARTH` WGS-84, `F_MARS` IAU 2015 from `constants.py`) using body-fixed $z$ (`r_surf = R_eq*(1-f)/sqrt((1-f)^2*(1-sin^2 lat) + sin^2 lat)`), eliminating ~20 km polar altitude bias; only transform to body-fixed inside the atmosphere envelope (`r < R_eq + h_max + 50 km`).
   - Build a **$C^1$ `PchipInterpolator`** over `log(rho)` from the US76/Vallado table (`100..1000 km`).
   - Below `100 km`, smoothly clamp altitude with `alt_km = 100.0 - 10.0 * math.tanh((100.0 - alt_km) / 10.0)` so re-entry grazing during shooting never overflows `exp(...)`.
   - Use co-rotating atmosphere velocity `v_atm = [-OMEGA_EARTH * y, OMEGA_EARTH * x, 0]`.
@@ -87,6 +88,7 @@ High-order adaptive integrators like `DOP853` collapse their step size to millis
 | Verification / reversibility | `DOP853` | `1e-12` / `1e-13` | `True` | Strict round-trip check |
 
 - **`solve_ivp` dense-output rule with `events`**: SciPy ignores `t_eval` after a terminal event triggers cleanly if you want the exact event endpoint. When `events is not None` and `save_dense=True`, pass `t_eval=None, dense_output=True`, then manually evaluate `sol.sol(np.linspace(0.0, float(sol.t[-1]), n_ev_steps))`.
+- **No discontinuous step-gated events**: Never gate a `solve_ivp` event callback with `if t_s < t_min: return ±1e5`—SciPy's Brent root-finder sees a sign jump right at `t_min` and can false-trigger. Always use **two-phase wait-arc propagation** (propagate `t_min` with no event, then attach the smooth ungated terminal event) or **smooth non-terminal events** (`terminal=False`) with post-filtering.
 - **Terminal impact guards during shooting**: Attach `make_impact_events(ephem, jd0)` (`moon_impact` at `500 km` radius, `earth_impact` at `R_EARTH + 40 km`, both `terminal=True, direction=-1.0`). Prevents integration inside the central-body singularity when an optimizer trial step dives through the Moon or Earth.
 
 ## 6. 7D Variable-Mass Finite Burns
