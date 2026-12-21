@@ -36,40 +36,65 @@ from .constants import (
 )
 from .ephemeris import DE440Ephemeris
 from .gravity import SphericalHarmonicsGravity
-from .time_frames import earth_rotation_matrix, mars_rotation_matrix, moon_rotation_matrix
+from .time_frames import (
+    earth_rotation_matrix,
+    mars_rotation_matrix,
+    mercury_rotation_matrix,
+    moon_rotation_matrix,
+    venus_rotation_matrix,
+)
 
-# Piecewise exponential US76 / Vallado atmospheric density table (h0 km, rho0 kg/m^3, H km)
-_ATMOS_TABLE: list[tuple[float, float, float]] = [
-    (0.0, 1.225, 8.5),
-    (100.0, 5.297e-7, 5.877),
-    (150.0, 2.070e-9, 26.82),
-    (200.0, 2.789e-10, 37.105),
-    (250.0, 7.248e-11, 45.546),
-    (300.0, 2.418e-11, 53.628),
-    (350.0, 9.518e-12, 53.298),
-    (400.0, 3.725e-12, 58.515),
-    (450.0, 1.585e-12, 60.828),
-    (500.0, 6.967e-13, 63.822),
-    (600.0, 1.454e-13, 71.835),
-    (700.0, 3.614e-14, 88.667),
-    (800.0, 1.170e-14, 124.64),
-    (900.0, 5.245e-15, 181.05),
-    (1000.0, 3.019e-15, 268.00),
+# US76 / Vallado atmospheric density knots (h km, rho kg/m^3), full 0–1000 km coverage
+_ATMOS_TABLE: list[tuple[float, float]] = [
+    (0.0, 1.225),
+    (10.0, 4.135e-1),
+    (20.0, 8.891e-2),
+    (30.0, 1.841e-2),
+    (40.0, 3.996e-3),
+    (50.0, 1.027e-3),
+    (60.0, 3.097e-4),
+    (70.0, 8.283e-5),
+    (80.0, 1.846e-5),
+    (90.0, 3.416e-6),
+    (100.0, 5.297e-7),
+    (150.0, 2.070e-9),
+    (200.0, 2.789e-10),
+    (250.0, 7.248e-11),
+    (300.0, 2.418e-11),
+    (350.0, 9.518e-12),
+    (400.0, 3.725e-12),
+    (450.0, 1.585e-12),
+    (500.0, 6.967e-13),
+    (600.0, 1.454e-13),
+    (700.0, 3.614e-14),
+    (800.0, 1.170e-14),
+    (900.0, 5.245e-15),
+    (1000.0, 3.019e-15),
 ]
 
 
-_ATMOS_H = np.array([row[0] for row in _ATMOS_TABLE[1:]], dtype=float)
-_ATMOS_RHO = np.array([row[1] for row in _ATMOS_TABLE[1:]], dtype=float)
+_ATMOS_H = np.array([row[0] for row in _ATMOS_TABLE], dtype=float)
+_ATMOS_RHO = np.array([row[1] for row in _ATMOS_TABLE], dtype=float)
 _LOG_RHO_INTERP = PchipInterpolator(_ATMOS_H, np.log(_ATMOS_RHO), extrapolate=True)
 
 
+def _c1_taper(alt_km: float, h_start: float, h_end: float) -> float:
+    """Smooth C1 cosine taper from 1.0 at h_start to 0.0 at h_end."""
+    if alt_km <= h_start:
+        return 1.0
+    if alt_km >= h_end:
+        return 0.0
+    return 0.5 * (1.0 + math.cos(math.pi * (alt_km - h_start) / (h_end - h_start)))
+
+
 def exponential_atmosphere_density(alt_km: float) -> float:
-    """Return smooth C1 atmospheric density (kg/m^3) for geometric altitude alt_km (< 1000 km)."""
+    """Return smooth C1 atmospheric density (kg/m^3) for geometric altitude alt_km (0–1000 km)."""
     if alt_km >= 1000.0:
         return 0.0
-    if alt_km < 100.0:
-        alt_km = 100.0 - 10.0 * math.tanh((100.0 - alt_km) / 10.0)
-    return float(math.exp(float(_LOG_RHO_INTERP(alt_km))))
+    if alt_km < 0.0:
+        alt_km = -2.0 * math.tanh(-alt_km / 2.0)
+    rho = float(math.exp(float(_LOG_RHO_INTERP(alt_km))))
+    return rho * _c1_taper(alt_km, 950.0, 1000.0)
 
 
 # Mars-GRAM / NASA Mars reference atmosphere density knots (h_km, rho kg/m^3)
@@ -82,17 +107,22 @@ _MARS_LOG_RHO_INTERP = PchipInterpolator(_MARS_ATMOS_H, np.log(_MARS_ATMOS_RHO),
 
 
 def mars_atmosphere_density(alt_km: float) -> float:
-    """Return smooth C1 Mars atmospheric density (kg/m^3) for altitude alt_km (< 300 km)."""
+    """Return smooth C1 Mars atmospheric density (kg/m^3) for altitude alt_km (0–300 km)."""
     if alt_km >= 300.0:
         return 0.0
     if alt_km < 0.0:
         alt_km = -5.0 * math.tanh(-alt_km / 5.0)
-    return float(math.exp(float(_MARS_LOG_RHO_INTERP(alt_km))))
+    rho = float(math.exp(float(_MARS_LOG_RHO_INTERP(alt_km))))
+    return rho * _c1_taper(alt_km, 280.0, 300.0)
 
 
-# VIRA / Magellan reference Venus upper-atmosphere density knots (h_km, rho kg/m^3)
-_VENUS_ATMOS_H = np.array([100.0, 120.0, 130.0, 135.0, 140.0, 150.0, 160.0, 180.0, 200.0, 250.0], dtype=float)
+# VIRA / Magellan reference Venus atmosphere density knots (h_km, rho kg/m^3), full 0–250 km coverage
+_VENUS_ATMOS_H = np.array([
+    0.0, 20.0, 40.0, 60.0, 70.0, 80.0, 90.0,
+    100.0, 120.0, 130.0, 135.0, 140.0, 150.0, 160.0, 180.0, 200.0, 250.0,
+], dtype=float)
 _VENUS_ATMOS_RHO = np.array([
+    65.0, 20.4, 4.42, 4.70e-1, 7.80e-2, 1.35e-2, 1.80e-3,
     3.5e-4, 1.5e-6, 1.2e-7, 3.0e-8, 7.5e-9,
     6.0e-10, 8.0e-11, 2.5e-12, 1.2e-13, 2.0e-15,
 ], dtype=float)
@@ -100,12 +130,13 @@ _VENUS_LOG_RHO_INTERP = PchipInterpolator(_VENUS_ATMOS_H, np.log(_VENUS_ATMOS_RH
 
 
 def venus_atmosphere_density(alt_km: float) -> float:
-    """Return smooth C1 Venus atmospheric density (kg/m^3) for altitude alt_km (< 250 km)."""
+    """Return smooth C1 Venus atmospheric density (kg/m^3) for altitude alt_km (0–250 km)."""
     if alt_km >= 250.0:
         return 0.0
-    if alt_km < 100.0:
-        alt_km = 100.0 - 10.0 * math.tanh((100.0 - alt_km) / 10.0)
-    return float(math.exp(float(_VENUS_LOG_RHO_INTERP(alt_km))))
+    if alt_km < 0.0:
+        alt_km = -2.0 * math.tanh(-alt_km / 2.0)
+    rho = float(math.exp(float(_VENUS_LOG_RHO_INTERP(alt_km))))
+    return rho * _c1_taper(alt_km, 230.0, 250.0)
 
 
 def _pole_unit_vector(ra_deg: float, dec_deg: float) -> np.ndarray:
@@ -159,6 +190,8 @@ def conical_shadow_factor(r_sc_rel_body: np.ndarray, r_sun_rel_body: np.ndarray,
     if a > b and c <= a - b:
         # Annular eclipse
         return max(0.0, 1.0 - (b * b) / (a * a))
+    if c <= 1e-15:
+        return 0.0 if b >= a else max(0.0, 1.0 - (b * b) / (a * a))
 
     # Partial / penumbral overlap of two disks of angular radii a and b separated by c
     x = (c * c + a * a - b * b) / (2.0 * c)
@@ -191,10 +224,14 @@ class ForceModelConfig:
     earth_degree: int = 8
     moon_degree: int = 8
     mars_degree: int = 8
+    venus_degree: int = 6
+    mercury_degree: int = 6
     use_earth_harmonics: bool = True
     use_moon: bool = True
     use_moon_harmonics: bool = True
     use_mars_harmonics: bool = True
+    use_venus_harmonics: bool = True
+    use_mercury_harmonics: bool = True
     use_mercury_j2: bool = True
     use_venus_j2: bool = True
     use_sun_and_planets: bool = True
@@ -217,11 +254,15 @@ class HPOPForceModel:
         sc_config: SpacecraftConfig | None = None,
         force_config: ForceModelConfig | None = None,
         mars_gravity: SphericalHarmonicsGravity | None = None,
+        venus_gravity: SphericalHarmonicsGravity | None = None,
+        mercury_gravity: SphericalHarmonicsGravity | None = None,
     ) -> None:
         self.ephem = ephemeris
         self.earth_grav = earth_gravity
         self.moon_grav = moon_gravity
         self.mars_grav = mars_gravity
+        self.venus_grav = venus_gravity
+        self.mercury_grav = mercury_gravity
         self.sc = sc_config or SpacecraftConfig()
         self.cfg = force_config or ForceModelConfig()
 
@@ -243,6 +284,11 @@ class HPOPForceModel:
             return self._acceleration_mercury_centered(jd_tdb, r_km, v_kms, m_kg)
         if cb == "venus":
             return self._acceleration_venus_centered(jd_tdb, r_km, v_kms, m_kg)
+        if cb != "earth":
+            raise ValueError(
+                f"Unsupported central_body: {self.cfg.central_body!r}. "
+                "Expected one of 'earth', 'sun', 'mars', 'mercury', 'venus'."
+            )
 
         r_mag = _norm3(r_km)
         inv_r3 = 1.0 / (r_mag * r_mag * r_mag)
@@ -399,6 +445,26 @@ class HPOPForceModel:
                         r_mat_m @ r_rel_m, degree_limit=self.cfg.mars_degree, adaptive=True
                     )
                     acc = acc + (r_mat_m.T @ a_mbf)
+
+            # Venus nonspherical harmonics (MGNP180U) when within 30 Venus radii
+            if self.cfg.use_venus_harmonics and self.venus_grav is not None and self.cfg.venus_degree >= 2:
+                r_rel_v = r_km - bodies["venus"]
+                if _norm3(r_rel_v) <= 30.0 * R_VENUS:
+                    r_mat_v = venus_rotation_matrix(jd_tdb)
+                    a_vbf = self.venus_grav.accel_perturbation(
+                        r_mat_v @ r_rel_v, degree_limit=self.cfg.venus_degree, adaptive=True
+                    )
+                    acc = acc + (r_mat_v.T @ a_vbf)
+
+            # Mercury nonspherical harmonics (HgM008) when within 30 Mercury radii
+            if self.cfg.use_mercury_harmonics and self.mercury_grav is not None and self.cfg.mercury_degree >= 2:
+                r_rel_me = r_km - bodies["mercury"]
+                if _norm3(r_rel_me) <= 30.0 * R_MERCURY:
+                    r_mat_me = mercury_rotation_matrix(jd_tdb)
+                    a_mebf = self.mercury_grav.accel_perturbation(
+                        r_mat_me @ r_rel_me, degree_limit=self.cfg.mercury_degree, adaptive=True
+                    )
+                    acc = acc + (r_mat_me.T @ a_mebf)
         else:
             bodies = {}
 
@@ -527,8 +593,16 @@ class HPOPForceModel:
         r_mag = _norm3(r_km)
         acc = -GM_MERCURY / (r_mag * r_mag * r_mag) * r_km
 
-        # Exact non-singular Cartesian J2 oblateness using IAU 2015 spin pole
-        if self.cfg.use_mercury_j2 and (
+        # Mercury nonspherical harmonics (Pines HgM008 if provided; fallback to exact Cartesian J2)
+        if self.cfg.use_mercury_harmonics and self.mercury_grav is not None and self.cfg.mercury_degree >= 2 and (
+            (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_MERCURY)
+        ):
+            r_mat_me = mercury_rotation_matrix(jd_tdb)
+            a_mebf = self.mercury_grav.accel_perturbation(
+                r_mat_me @ r_km, degree_limit=self.cfg.mercury_degree, adaptive=self.cfg.adaptive_harmonics
+            )
+            acc = acc + (r_mat_me.T @ a_mebf)
+        elif self.cfg.use_mercury_j2 and (
             (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_MERCURY)
         ):
             r_dot_p = float(np.dot(r_km, _MERCURY_POLE_HAT))
@@ -592,8 +666,16 @@ class HPOPForceModel:
         r_mag = _norm3(r_km)
         acc = -GM_VENUS / (r_mag * r_mag * r_mag) * r_km
 
-        # Exact non-singular Cartesian J2 oblateness using IAU 2015 spin pole
-        if self.cfg.use_venus_j2 and (
+        # Venus nonspherical harmonics (Pines MGNP180U if provided; fallback to exact Cartesian J2)
+        if self.cfg.use_venus_harmonics and self.venus_grav is not None and self.cfg.venus_degree >= 2 and (
+            (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_VENUS)
+        ):
+            r_mat_v = venus_rotation_matrix(jd_tdb)
+            a_vbf = self.venus_grav.accel_perturbation(
+                r_mat_v @ r_km, degree_limit=self.cfg.venus_degree, adaptive=self.cfg.adaptive_harmonics
+            )
+            acc = acc + (r_mat_v.T @ a_vbf)
+        elif self.cfg.use_venus_j2 and (
             (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_VENUS)
         ):
             r_dot_p = float(np.dot(r_km, _VENUS_POLE_HAT))

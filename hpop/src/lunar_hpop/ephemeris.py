@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pathlib
+import threading
 import numpy as np
 from jplephem.spk import SPK
 from scipy.interpolate import CubicSpline
@@ -36,16 +37,30 @@ class DE440Ephemeris:
         self._c_nseg = 0
 
         # Heliocentric C2 cubic-spline cache for interplanetary & Mars-centered propagation
-        self._h_dt = 0.05
+        self._default_h_dt = 0.05
+        self._h_dt = self._default_h_dt
         self._h_inv_dt = 1.0 / self._h_dt
         self._h_jd0 = 0.0
         self._h_jd1 = -1.0
         self._h_nseg = 0
+        self._lock = threading.Lock()
+        self._spk_jd_min = float(getattr(self._s03, "start_jd", 2287184.5))
+        self._spk_jd_max = float(getattr(self._s03, "end_jd", 2688976.5))
+
+    def __enter__(self) -> "DE440Ephemeris":
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self.close()
 
     def _build_helio_cache(self, jd_ref: float) -> None:
         """Build a C2 cubic-spline heliocentric cache [jd_ref-150d, jd_ref+350d] with 0.05d knots."""
+        self._h_dt = self._default_h_dt
+        self._h_inv_dt = 1.0 / self._h_dt
         dt = self._h_dt
-        jd_grid = np.arange(jd_ref - 150.0, jd_ref + 350.0 + 0.5 * dt, dt, dtype=float)
+        jd_lo = max(self._spk_jd_min + 1.0, jd_ref - 150.0)
+        jd_hi = min(self._spk_jd_max - 1.0, jd_ref + 350.0)
+        jd_grid = np.arange(jd_lo, jd_hi + 0.5 * dt, dt, dtype=float)
         r_sun = self._s0_10.compute(jd_grid).T
         r_emb = self._s03.compute(jd_grid).T
         r_e_rel = self._s3_399.compute(jd_grid).T
@@ -112,7 +127,9 @@ class DE440Ephemeris:
 
     def _ensure_helio_cache(self, jd_tdb: float) -> tuple[int, float]:
         if not (self._h_jd0 <= jd_tdb <= self._h_jd1):
-            self._build_helio_cache(jd_tdb)
+            with self._lock:
+                if not (self._h_jd0 <= jd_tdb <= self._h_jd1):
+                    self._build_helio_cache(jd_tdb)
         idx = int((jd_tdb - self._h_jd0) * self._h_inv_dt)
         if idx < 0:
             idx = 0
@@ -124,7 +141,9 @@ class DE440Ephemeris:
     def _build_cache(self, jd_ref: float) -> None:
         """Build a C2 cubic-spline sliding-window cache [jd_ref-100d, jd_ref+140d] with 0.01d knots."""
         dt = self._c_dt
-        jd_grid = np.arange(jd_ref - 100.0, jd_ref + 140.0 + 0.5 * dt, dt, dtype=float)
+        jd_lo = max(self._spk_jd_min + 1.0, jd_ref - 100.0)
+        jd_hi = min(self._spk_jd_max - 1.0, jd_ref + 140.0)
+        jd_grid = np.arange(jd_lo, jd_hi + 0.5 * dt, dt, dtype=float)
         r_emb = self._s03.compute(jd_grid).T
         r_e_rel = self._s3_399.compute(jd_grid).T
         r_m_rel = self._s3_301.compute(jd_grid).T

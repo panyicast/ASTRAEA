@@ -21,7 +21,7 @@ from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.juno_mission import run_juno_mission
-from lunar_hpop.propagator import export_ccsds_oem, export_outer_planet_trajectory_csv
+from lunar_hpop.propagator import export_ccsds_oem, export_outer_planet_trajectory_csv, transform_segments_to_frame
 from lunar_hpop.voyager_missions import OuterPlanetMissionResult
 
 
@@ -106,7 +106,7 @@ def main() -> None:
     traj_csv = ROOT / "outputs" / "trajectories" / "JUNO_full.csv"
     export_outer_planet_trajectory_csv(res.segments, fm_ref, traj_csv, max_points_per_phase=1800)
 
-    sun_segs = [seg for seg, nf in res.segments if nf == "sun"]
+    sun_segs = transform_segments_to_frame(res.segments, ephem, target_frame="sun")
     oem_path = ROOT / "outputs" / "oem" / "JUNO.oem"
     export_ccsds_oem(sun_segs, oem_path, res.name_en, s["cospar_id"], center_name="SUN")
 

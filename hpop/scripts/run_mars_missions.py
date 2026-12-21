@@ -23,7 +23,7 @@ from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.mars_missions import MARS_MISSION_RUNNERS, MarsMissionResult
-from lunar_hpop.propagator import export_ccsds_oem, export_mars_trajectory_csv
+from lunar_hpop.propagator import export_ccsds_oem, export_mars_trajectory_csv, transform_segments_to_frame
 
 
 def plot_mars_mission(res: MarsMissionResult, ephem: DE440Ephemeris, out_png: pathlib.Path) -> None:
@@ -141,9 +141,9 @@ def _run_one_mission_worker(mid: str) -> tuple[str, dict]:
         for b in res.branches:
             b_csv = ROOT / "outputs" / "trajectories" / f"{res.mission_id}__{b['branch_id']}.csv"
             export_mars_trajectory_csv(b["segments"], fm_ref, b_csv, max_points_per_phase=1200)
-        mars_only_segs = [seg for seg, nf in res.segments if nf == "mars"]
+        mars_all_segs = transform_segments_to_frame(res.segments, ephem, target_frame="mars")
         oem_path = ROOT / "outputs" / "oem" / f"{res.mission_id}.oem"
-        export_ccsds_oem(mars_only_segs, oem_path, res.name_en, s.get("cospar_id", "2020-049A"), center_name="MARS")
+        export_ccsds_oem(mars_all_segs, oem_path, res.name_en, s.get("cospar_id", "2020-049A"), center_name="MARS")
         png_path = ROOT / "outputs" / "figures" / f"{res.mission_id}_overview.png"
         plot_mars_mission(res, ephem, png_path)
         branch_meta = [{k: v for k, v in b.items() if k != "segments"} for b in res.branches]

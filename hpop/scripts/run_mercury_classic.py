@@ -22,7 +22,7 @@ from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.mercury_classic_missions import MERCURY_CLASSIC_RUNNERS
-from lunar_hpop.propagator import export_ccsds_oem, export_inner_planet_trajectory_csv
+from lunar_hpop.propagator import export_ccsds_oem, export_inner_planet_trajectory_csv, transform_segments_to_frame
 from lunar_hpop.voyager_missions import OuterPlanetMissionResult
 
 
@@ -114,8 +114,8 @@ def run_one(mid: str, ephem: DE440Ephemeris, eg: SphericalHarmonicsGravity, mg: 
         res.segments, fm_ref, traj_csv, target_body="mercury", max_points_per_phase=2500
     )
 
-    # Export CCSDS OEM in primary mission frame (SUN for Mariner 10; SUN cruise segments for MESSENGER)
-    sun_segs = [seg for seg, nf in res.segments if nf == "sun"]
+    # Export CCSDS OEM in unified SUN frame preserving all Earth/Sun/Mercury arcs
+    sun_segs = transform_segments_to_frame(res.segments, ephem, target_frame="sun")
     oem_path = ROOT / "outputs" / "oem" / f"{mid}.oem"
     export_ccsds_oem(sun_segs, oem_path, res.name_en, s["cospar_id"], center_name="SUN")
 

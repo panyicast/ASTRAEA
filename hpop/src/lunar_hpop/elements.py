@@ -132,14 +132,14 @@ def b_plane_params(r_lci: np.ndarray, v_lci: np.ndarray, mu_moon: float) -> dict
         return {"v_inf_kms": 0.0, "b_mag_km": h_mag / max(v_mag, 1e-9), "b_t_km": 0.0, "b_r_km": 0.0}
 
     v_inf = math.sqrt(2.0 * energy)
+    if h_mag <= 1e-12:
+        return {"v_inf_kms": v_inf, "b_mag_km": 0.0, "b_t_km": 0.0, "b_r_km": 0.0}
     a = -mu_moon / (2.0 * energy)
     beta = math.acos(max(-1.0, min(1.0, 1.0 / e)))
     p_hat = e_vec / e
     q_hat = np.cross(h / h_mag, p_hat)
-    # Incoming asymptote direction S_hat
-    s_hat = math.cos(beta) * p_hat - math.sin(beta) * q_hat
-    if float(np.dot(s_hat, r_lci)) > 0:
-        s_hat = math.cos(beta) * p_hat + math.sin(beta) * q_hat
+    # Incoming asymptote unit vector S_hat in perifocal frame (exact for all e > 1)
+    s_hat = math.cos(beta) * p_hat + math.sin(beta) * q_hat
     k_ref = np.array([0.0, 0.0, 1.0])
     t_hat = np.cross(s_hat, k_ref)
     t_norm = float(np.linalg.norm(t_hat))

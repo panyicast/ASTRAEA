@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 import math
 import pathlib
 from typing import Callable
@@ -12,6 +13,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
 
 from .constants import G0_KM_S2, GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, SECONDS_PER_DAY
+from .ephemeris import DE440Ephemeris
 from .forces import HPOPForceModel
 from .time_frames import eme2000_to_synodic, jd_tdb_to_utc_iso, vnb_frame
 
@@ -304,6 +306,7 @@ class HPOPPropagator:
         atol: float = 1e-11,
         dense_step_s: float = 30.0,
         method: str = "DOP853",
+        dry_mass_kg: float = 0.0,
     ) -> PropagationSegment:
         """Propagate 7D state [r, v, m] under constant-thrust finite burn with real attitude law."""
         if burn_sec <= 1e-3:
@@ -319,6 +322,14 @@ class HPOPPropagator:
         u_norm = float(np.linalg.norm(u_dir))
         u_dir = u_dir / u_norm if u_norm > 1e-12 else np.array([1.0, 0.0, 0.0])
         mdot = -thrust_n / (isp_s * 9.80665)  # kg/s
+        m_end_pred = mass0_kg + mdot * burn_sec
+        min_allowed_mass = max(1.0, float(dry_mass_kg))
+        if m_end_pred < min_allowed_mass:
+            raise ValueError(
+                f"Propellant exhausted in finite burn ({phase}): predicted end mass "
+                f"{m_end_pred:.2f} kg < minimum allowed {min_allowed_mass:.2f} kg "
+                f"(m0={mass0_kg:.2f} kg, burn_sec={burn_sec:.2f} s, mdot={mdot:.4f} kg/s)"
+            )
         y0 = np.concatenate((r0_km, v0_kms, [mass0_kg]))
         law = attitude_law.upper()
 
@@ -589,7 +600,38 @@ class HPOPPropagator:
         ve = isp_s * G0_KM_S2
         mdot = thrust_n / (isp_s * 9.80665)
         m_prop = mass_kg * (1.0 - math.exp(-dv_mag_kms / ve))
-        t_burn = max(0.2, m_prop / mdot)
+        t_burn = m_prop / mdot
+        if t_burn <= 1e-3:
+            seg_burn = PropagationSegment(
+                phase=phase,
+                jd_tdb=np.array([jd_center], dtype=float),
+                r_km=np.asarray(r_center, dtype=float).reshape(1, 3),
+                v_kms=np.asarray(v_center, dtype=float).reshape(1, 3),
+                mass_kg=np.array([mass_kg], dtype=float),
+            )
+            rec = ManeuverRecord(
+                name=name,
+                jd_tdb=jd_center,
+                epoch_utc=jd_tdb_to_utc_iso(jd_center),
+                frame="INERTIAL_VEC",
+                dv_vec_kms=dv_iner,
+                dv_mag_ms=0.0,
+                mass_before_kg=mass_kg,
+                mass_after_kg=mass_kg,
+                r_km=r_center.copy(),
+                v_before_kms=v_center.copy(),
+                v_after_kms=v_center.copy(),
+                engine_name=engine_name,
+                thrust_n=thrust_n,
+                isp_s=isp_s,
+                attitude_law="INERTIAL_VEC",
+                ignition_utc=jd_tdb_to_utc_iso(jd_center),
+                cutoff_utc=jd_tdb_to_utc_iso(jd_center),
+                burn_duration_s=0.0,
+                propellant_used_kg=0.0,
+                gravity_loss_ms=0.0,
+            )
+            return seg_burn, rec, prev_segment
 
         seg_back = self.propagate(
             jd_center, r_center, v_center, -0.5 * t_burn, mass_kg=mass_kg, phase="back_ign_t", rtol=1e-10, atol=1e-10, dense_step_s=max(30.0, t_burn / 4.0)
@@ -600,8 +642,15 @@ class HPOPPropagator:
             attitude_law="INERTIAL_VEC", dir_vec=u_iner, phase=phase,
             rtol=1e-11, atol=1e-11, dense_step_s=max(10.0, t_burn / 40.0),
         )
+        # Open-loop constant-attitude finite burn: compare achieved inertial velocity delta
+        # against ideal Tsiolkovsky propellant delta-v (gravity + steering loss estimate).
         m_after = seg_burn.final_mass
         dv_actual_ms = isp_s * 9.80665 * math.log(mass_kg / m_after)
+        seg_coast = self.propagate(
+            jd_ign, r_ign, v_ign, t_burn, mass_kg=mass_kg, phase="coast_ref", rtol=1e-9, atol=1e-9, dense_step_s=max(30.0, t_burn / 4.0)
+        )
+        dv_net_ms = float(np.linalg.norm(seg_burn.final_v - seg_coast.final_v)) * 1000.0
+        grav_loss_ms = max(0.0, dv_actual_ms - dv_net_ms)
 
         rec = ManeuverRecord(
             name=name,
@@ -623,7 +672,7 @@ class HPOPPropagator:
             cutoff_utc=jd_tdb_to_utc_iso(seg_burn.final_jd),
             burn_duration_s=t_burn,
             propellant_used_kg=mass_kg - m_after,
-            gravity_loss_ms=dv_actual_ms - dv_mag_kms * 1000.0,
+            gravity_loss_ms=grav_loss_ms,
         )
         trimmed_prev = trim_segment_before_epoch(prev_segment, jd_ign, r_ign, v_ign, mass_kg) if prev_segment is not None else None
         return seg_burn, rec, trimmed_prev
@@ -1008,6 +1057,74 @@ def export_inner_planet_trajectory_csv(
                 )
 
 
+def _body_helio_state(
+    ephem: DE440Ephemeris, body: str, jd: float
+) -> tuple[np.ndarray, np.ndarray]:
+    b = body.lower()
+    if b == "sun":
+        z = np.zeros(3, dtype=float)
+        return z, z
+    if b == "earth":
+        return ephem.earth_heliocentric_state(jd)
+    if b == "mercury":
+        return ephem.mercury_heliocentric_state(jd)
+    if b == "venus":
+        return ephem.venus_heliocentric_state(jd)
+    if b == "mars":
+        return ephem.mars_heliocentric_state(jd)
+    if b == "jupiter":
+        return ephem.jupiter_heliocentric_state(jd)
+    if b == "saturn":
+        return ephem.saturn_heliocentric_state(jd)
+    if b == "uranus":
+        return ephem.uranus_heliocentric_state(jd)
+    if b == "neptune":
+        return ephem.neptune_heliocentric_state(jd)
+    if b == "pluto":
+        return ephem.pluto_heliocentric_state(jd)
+    raise ValueError(f"Unsupported frame center body for transform_segments_to_frame: {body!r}")
+
+
+def transform_segments_to_frame(
+    segments: list[tuple[PropagationSegment, str]],
+    ephem: DE440Ephemeris,
+    target_frame: str = "sun",
+) -> list[PropagationSegment]:
+    """Convert multi-frame ``(PropagationSegment, native_frame)`` list into a single target ICRF frame.
+
+    Preserves every arc without silently dropping segments integrated in a different
+    central-body frame (e.g. Earth departure, planetary capture, or heliocentric cruise).
+    """
+    tf = target_frame.lower()
+    out: list[PropagationSegment] = []
+    for seg, native_frame in segments:
+        nf = native_frame.lower()
+        if nf == tf:
+            out.append(seg)
+            continue
+        n = len(seg.jd_tdb)
+        r_new = np.empty_like(seg.r_km, dtype=float)
+        v_new = np.empty_like(seg.v_kms, dtype=float)
+        for i in range(n):
+            jd = float(seg.jd_tdb[i])
+            r_src, v_src = _body_helio_state(ephem, nf, jd)
+            r_dst, v_dst = _body_helio_state(ephem, tf, jd)
+            r_new[i] = seg.r_km[i] + r_src - r_dst
+            v_new[i] = seg.v_kms[i] + v_src - v_dst
+        out.append(
+            PropagationSegment(
+                phase=seg.phase,
+                jd_tdb=seg.jd_tdb.copy(),
+                r_km=r_new,
+                v_kms=v_new,
+                mass_kg=seg.mass_kg.copy(),
+                t_events=list(seg.t_events),
+                y_events=list(seg.y_events),
+            )
+        )
+    return out
+
+
 def export_ccsds_oem(
     segments: list[PropagationSegment],
     out_path: str | pathlib.Path,
@@ -1020,7 +1137,7 @@ def export_ccsds_oem(
     path.parent.mkdir(parents=True, exist_ok=True)
     t_start = jd_tdb_to_utc_iso(float(segments[0].jd_tdb[0]))
     t_stop = jd_tdb_to_utc_iso(float(segments[-1].jd_tdb[-1]))
-    creation = "2026-12-19T12:00:00.000Z"
+    creation = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
     lines = [
         "CCSDS_OEM_VERS = 2.0",

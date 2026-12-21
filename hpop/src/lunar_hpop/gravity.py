@@ -101,7 +101,8 @@ class SphericalHarmonicsGravity:
         """
         x, y, z = float(pos_bf_km[0]), float(pos_bf_km[1]), float(pos_bf_km[2])
         r = math.sqrt(x * x + y * y + z * z)
-        if r <= 0.0:
+        # Unconditional Brillouin-sphere divergence guard (prevents (R_ref/r)^n blow-up during trial impacts)
+        if r < 0.99 * self.r_ref:
             return 0.0, np.zeros(3, dtype=float)
 
         nmax = (

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pathlib
 import numpy as np
 
-from lunar_hpop.constants import GM_EARTH, GM_MARS, R_EARTH, R_MARS, R_MOON
+from lunar_hpop.constants import GM_EARTH, GM_MARS, R_EARTH, R_MARS, R_MERCURY, R_MOON, R_VENUS
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import (
@@ -18,7 +18,17 @@ from lunar_hpop.forces import (
 )
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.propagator import HPOPPropagator
-from lunar_hpop.time_frames import mars_rotation_matrix, utc_to_jd_tdb
+from lunar_hpop.time_frames import (
+    earth_rotation_matrix,
+    jd_tdb_to_utc_iso,
+    mars_rotation_matrix,
+    mercury_rotation_matrix,
+    moon_rotation_matrix,
+    parse_utc,
+    tai_minus_utc,
+    utc_to_jd_tdb,
+    venus_rotation_matrix,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -42,7 +52,7 @@ def check_pines_gradient(grav: SphericalHarmonicsGravity, label: str, r_base: fl
         ("north_pole", np.array([0.0, 0.0, r_base])),
         ("south_pole", np.array([0.0, 0.0, -r_base])),
     ]
-    h = 1e-4  # km
+    h = max(1e-4, 2e-7 * r_base)  # km; optimal float64 central-diff step for low-J2 bodies like Venus
     for tag, pt in pts:
         _, a_ana = grav.potential_and_accel_perturbation(pt, adaptive=False)
         assert np.all(np.isfinite(a_ana)), f"{label} {tag} non-finite!"
@@ -182,13 +192,122 @@ def check_mars_and_interplanetary(
     )
 
 
+def check_historical_time_frames() -> None:
+    """Validate 1957–2026+ historical Delta-T, IERS leap seconds, round-trip UTC, and rotation matrices."""
+    # Exact IERS Bulletin C leap seconds (1972–2026)
+    assert tai_minus_utc(parse_utc("1972-03-03T01:49:04Z")) == 10.0
+    assert tai_minus_utc(parse_utc("1977-09-05T12:56:00Z")) == 16.0
+    assert tai_minus_utc(parse_utc("1985-07-02T11:23:00Z")) == 23.0
+    assert tai_minus_utc(parse_utc("1988-01-01T00:00:00Z")) == 24.0
+    assert tai_minus_utc(parse_utc("2024-05-03T09:27:00Z")) == 37.0
+
+    # Historical reference JD_TDB checks (Luna 1, Apollo 11, Pioneer 10, Voyager 1)
+    ref_cases = [
+        ("Luna 1 (1959)", "1959-01-02T16:41:21Z", 2436571.195760, 1e-5),
+        ("Apollo 11 (1969)", "1969-07-16T13:32:00Z", 2440419.064349, 1e-5),
+        ("Pioneer 10 (1972)", "1972-03-03T01:49:04Z", 2441379.576229, 2e-6),
+        ("Voyager 1 (1977)", "1977-09-05T12:56:00Z", 2443392.039447, 2e-6),
+    ]
+    for label, iso, expected_jd, tol in ref_cases:
+        jd = utc_to_jd_tdb(iso)
+        err = abs(jd - expected_jd)
+        assert err < tol, f"{label}: JD_TDB={jd:.6f}, expected={expected_jd:.6f} (err={err:.2e})"
+
+    # Round-trip UTC <-> JD_TDB including 5 s after a historical leap-second boundary
+    rt_epochs = [
+        "1959-01-02T16:41:21.000Z",
+        "1969-07-16T13:32:00.000Z",
+        "1972-07-01T00:00:05.000Z",
+        "1977-09-05T12:56:00.000Z",
+        "2024-05-03T09:27:00.000Z",
+    ]
+    for iso in rt_epochs:
+        back = jd_tdb_to_utc_iso(utc_to_jd_tdb(iso))
+        dt_err = abs((parse_utc(back) - parse_utc(iso)).total_seconds())
+        assert dt_err < 0.005, f"Round-trip UTC failed for {iso}: got {back} (err={dt_err:.4f}s)"
+
+    # Rotation matrix orthogonality across historical & modern epochs
+    for jd_test in (utc_to_jd_tdb("1969-07-16T13:32:00Z"), utc_to_jd_tdb("2024-05-03T09:27:00Z")):
+        for name, fn in (
+            ("Earth", earth_rotation_matrix),
+            ("Moon", moon_rotation_matrix),
+            ("Mars", mars_rotation_matrix),
+            ("Venus", venus_rotation_matrix),
+            ("Mercury", mercury_rotation_matrix),
+        ):
+            rot = fn(jd_test)
+            ortho_err = float(np.linalg.norm(rot.T @ rot - np.eye(3)))
+            assert ortho_err < 1e-14, f"{name} rotation orthogonality err={ortho_err:.3e}"
+    print("[PASS] Historical time frames (1959/1969/1972/1977), leap-second round-trips & planetary rotation matrices")
+
+
+def check_venus_and_mercury(
+    ephem: DE440Ephemeris,
+    eg: SphericalHarmonicsGravity,
+    mg: SphericalHarmonicsGravity,
+    venus_g: SphericalHarmonicsGravity | None,
+    mercury_g: SphericalHarmonicsGravity | None,
+) -> None:
+    if venus_g is not None:
+        check_pines_gradient(venus_g, "Venus_MGNP180U_6x6", R_VENUS + 300.0)
+        jd_v = utc_to_jd_tdb("1990-08-15T00:00:00Z")
+        cfg_v = ForceModelConfig(
+            central_body="venus",
+            venus_degree=6,
+            use_venus_harmonics=True,
+            use_sun_and_planets=True,
+            use_srp=True,
+            use_venus_drag=False,
+            use_relativity=True,
+            adaptive_harmonics=False,
+        )
+        fm_v = HPOPForceModel(ephem, eg, mg, SpacecraftConfig(mass_kg=1035.0, area_m2=12.0), cfg_v, venus_gravity=venus_g)
+        prop_v = HPOPPropagator(fm_v)
+        r0_v = np.array([R_VENUS + 350.0, 0.0, 0.0])
+        v0_v = np.array([0.0, 7.15, 0.5])
+        dt = 2.0 * 86400.0
+        fwd_v = prop_v.propagate(jd_v, r0_v, v0_v, dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+        bwd_v = prop_v.propagate(fwd_v.final_jd, fwd_v.final_r, fwd_v.final_v, -dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+        pos_err_v = float(np.linalg.norm(bwd_v.final_r - r0_v))
+        assert pos_err_v < 5e-2, f"Venus-centered reversibility err={pos_err_v:.3e} km"
+        print(f"[PASS] Venus MGNP180U 6x6 VCI 2-day reversibility: pos_err={pos_err_v:.3e} km")
+
+    if mercury_g is not None:
+        check_pines_gradient(mercury_g, "Mercury_HgM008_6x6", R_MERCURY + 250.0)
+        jd_me = utc_to_jd_tdb("2011-03-20T00:00:00Z")
+        cfg_me = ForceModelConfig(
+            central_body="mercury",
+            mercury_degree=6,
+            use_mercury_harmonics=True,
+            use_sun_and_planets=True,
+            use_srp=True,
+            use_relativity=True,
+            adaptive_harmonics=False,
+        )
+        fm_me = HPOPForceModel(ephem, eg, mg, SpacecraftConfig(mass_kg=513.0, area_m2=6.0), cfg_me, mercury_gravity=mercury_g)
+        prop_me = HPOPPropagator(fm_me)
+        r0_me = np.array([R_MERCURY + 300.0, 0.0, 0.0])
+        v0_me = np.array([0.0, 2.85, 0.35])
+        dt = 2.0 * 86400.0
+        fwd_me = prop_me.propagate(jd_me, r0_me, v0_me, dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+        bwd_me = prop_me.propagate(fwd_me.final_jd, fwd_me.final_r, fwd_me.final_v, -dt, rtol=1e-12, atol=1e-12, dense_step_s=1800.0)
+        pos_err_me = float(np.linalg.norm(bwd_me.final_r - r0_me))
+        assert pos_err_me < 5e-2, f"Mercury-centered reversibility err={pos_err_me:.3e} km"
+        print(f"[PASS] Mercury HgM008 6x6 MeCI 2-day reversibility: pos_err={pos_err_me:.3e} km")
+
+
 def main() -> None:
     ephem = DE440Ephemeris(ROOT / "data" / "ephemeris" / "de440s.bsp")
     eg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "earth_gravity.json")
     mg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "moon_gravity.json")
     mars_grav_path = ROOT / "data" / "gravity" / "mars_gravity.json"
     mars_g = SphericalHarmonicsGravity.from_json(mars_grav_path) if mars_grav_path.exists() else None
+    venus_grav_path = ROOT / "data" / "gravity" / "venus_gravity.json"
+    venus_g = SphericalHarmonicsGravity.from_json(venus_grav_path) if venus_grav_path.exists() else None
+    mercury_grav_path = ROOT / "data" / "gravity" / "mercury_gravity.json"
+    mercury_g = SphericalHarmonicsGravity.from_json(mercury_grav_path) if mercury_grav_path.exists() else None
     try:
+        check_historical_time_frames()
         check_de440(ephem)
         check_pines_gradient(eg, "Earth_8x8", R_EARTH + 500.0)
         check_pines_gradient(mg, "Moon_8x8", R_MOON + 100.0)
@@ -197,6 +316,7 @@ def main() -> None:
         check_shadow_and_drag()
         if mars_g is not None:
             check_mars_and_interplanetary(ephem, eg, mg, mars_g)
+        check_venus_and_mercury(ephem, eg, mg, venus_g, mercury_g)
         print("ALL HPOP PHYSICS & NUMERICAL CHECKS PASSED.")
     finally:
         ephem.close()

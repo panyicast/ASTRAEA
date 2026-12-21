@@ -8,8 +8,23 @@ import numpy as np
 
 from .constants import JD_J2000, SECONDS_PER_DAY, TT_MINUS_TAI
 
-# Leap seconds (TAI - UTC) table valid across 1988–2026+
+# Complete IERS Bulletin C 72 leap seconds (TAI - UTC) table valid 1972-01-01 through 2026+
+# Primary sources: IERS Leap_Second.dat / Bulletin C 72, USNO tai-utc.dat
 _LEAP_SECOND_EPOCHS: list[tuple[datetime, int]] = [
+    (datetime(1972, 1, 1, tzinfo=timezone.utc), 10),
+    (datetime(1972, 7, 1, tzinfo=timezone.utc), 11),
+    (datetime(1973, 1, 1, tzinfo=timezone.utc), 12),
+    (datetime(1974, 1, 1, tzinfo=timezone.utc), 13),
+    (datetime(1975, 1, 1, tzinfo=timezone.utc), 14),
+    (datetime(1976, 1, 1, tzinfo=timezone.utc), 15),
+    (datetime(1977, 1, 1, tzinfo=timezone.utc), 16),
+    (datetime(1978, 1, 1, tzinfo=timezone.utc), 17),
+    (datetime(1979, 1, 1, tzinfo=timezone.utc), 18),
+    (datetime(1980, 1, 1, tzinfo=timezone.utc), 19),
+    (datetime(1981, 7, 1, tzinfo=timezone.utc), 20),
+    (datetime(1982, 7, 1, tzinfo=timezone.utc), 21),
+    (datetime(1983, 7, 1, tzinfo=timezone.utc), 22),
+    (datetime(1985, 7, 1, tzinfo=timezone.utc), 23),
     (datetime(1988, 1, 1, tzinfo=timezone.utc), 24),
     (datetime(1990, 1, 1, tzinfo=timezone.utc), 25),
     (datetime(1991, 1, 1, tzinfo=timezone.utc), 26),
@@ -26,6 +41,51 @@ _LEAP_SECOND_EPOCHS: list[tuple[datetime, int]] = [
     (datetime(2017, 1, 1, tzinfo=timezone.utc), 37),
 ]
 
+# USNO historic_deltat.data half-year knots for pre-1972 Delta-T = TT - UT1 (seconds)
+# Covers 1957.000 (Sputnik/Luna era) through 1972.000 (< 0.03 s piecewise-linear accuracy)
+_HISTORICAL_DELTA_T_KNOTS: list[tuple[float, float]] = [
+    (1957.0, 31.677), (1957.5, 31.923),
+    (1958.0, 32.166), (1958.5, 32.449),
+    (1959.0, 32.671), (1959.5, 32.919),
+    (1960.0, 33.150), (1960.5, 33.397),
+    (1961.0, 33.584), (1961.5, 33.804),
+    (1962.0, 33.992), (1962.5, 34.240),
+    (1963.0, 34.466), (1963.5, 34.731),
+    (1964.0, 35.030), (1964.5, 35.400),
+    (1965.0, 35.738), (1965.5, 36.147),
+    (1966.0, 36.546), (1966.5, 36.995),
+    (1967.0, 37.429), (1967.5, 37.879),
+    (1968.0, 38.291), (1968.5, 38.753),
+    (1969.0, 39.204), (1969.5, 39.707),
+    (1970.0, 40.182), (1970.5, 40.706),
+    (1971.0, 41.170), (1971.5, 41.686),
+    (1972.0, 42.227),
+]
+_UTC_LEAP_ERA_START = _LEAP_SECOND_EPOCHS[0][0]
+
+
+def _decimal_year_utc(dt_utc: datetime) -> float:
+    """Convert an aware UTC datetime to calendar decimal year."""
+    y = dt_utc.year
+    y0 = datetime(y, 1, 1, tzinfo=timezone.utc)
+    y1 = datetime(y + 1, 1, 1, tzinfo=timezone.utc)
+    return y + (dt_utc - y0).total_seconds() / (y1 - y0).total_seconds()
+
+
+def historical_delta_t_seconds(decimal_year: float) -> float:
+    """Return piecewise-linear USNO historical Delta-T (TT - UT1) in seconds for pre-1972 epochs."""
+    if decimal_year <= _HISTORICAL_DELTA_T_KNOTS[0][0]:
+        return _HISTORICAL_DELTA_T_KNOTS[0][1]
+    if decimal_year >= _HISTORICAL_DELTA_T_KNOTS[-1][0]:
+        return _HISTORICAL_DELTA_T_KNOTS[-1][1]
+    for i in range(len(_HISTORICAL_DELTA_T_KNOTS) - 1):
+        y0, dt0 = _HISTORICAL_DELTA_T_KNOTS[i]
+        y1, dt1 = _HISTORICAL_DELTA_T_KNOTS[i + 1]
+        if y0 <= decimal_year <= y1:
+            frac = (decimal_year - y0) / (y1 - y0)
+            return dt0 + frac * (dt1 - dt0)
+    return _HISTORICAL_DELTA_T_KNOTS[-1][1]
+
 
 def parse_utc(iso_utc: str) -> datetime:
     """Parse an ISO-8601 UTC string into an aware UTC datetime."""
@@ -38,13 +98,22 @@ def parse_utc(iso_utc: str) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def tai_minus_utc(dt_utc: datetime) -> int:
-    """Return TAI - UTC (leap seconds) for a UTC datetime."""
-    val = 27
+def tai_minus_utc(dt_utc: datetime) -> float:
+    """Return TAI - UTC (seconds) for a UTC datetime.
+
+    - For >= 1972-01-01T00:00:00Z: exact IERS Bulletin C integer leap seconds (10..37).
+    - For < 1972-01-01T00:00:00Z (pre-leap-second era): USNO historical Delta-T(TT - UT1)
+      minus TT_MINUS_TAI (32.184 s), ensuring accurate historical TT/TDB conversion.
+    """
+    if dt_utc < _UTC_LEAP_ERA_START:
+        return historical_delta_t_seconds(_decimal_year_utc(dt_utc)) - TT_MINUS_TAI
+    val = 10
     for epoch, ls in _LEAP_SECOND_EPOCHS:
         if dt_utc >= epoch:
             val = ls
-    return val
+        else:
+            break
+    return float(val)
 
 
 def datetime_to_jd(dt: datetime) -> float:
@@ -100,17 +169,41 @@ def utc_to_jd_tdb(iso_utc: str) -> float:
 
 
 def jd_tdb_to_utc_iso(jd_tdb: float) -> str:
-    """Convert Julian Date TDB to ISO-8601 UTC string (within ~1 ms)."""
+    """Convert Julian Date TDB to ISO-8601 UTC string (within ~1 ms, 1957–2026+)."""
     t_cent = (jd_tdb - JD_J2000) / 36525.0
     g = math.radians(357.53 + 35999.050 * t_cent)
     tdb_minus_tt = 0.001657 * math.sin(g) + 0.000014 * math.sin(2.0 * g)
     jd_tt = jd_tdb - tdb_minus_tt / SECONDS_PER_DAY
-    # Approximate leap second lookup using jd_tt - 69.184 s
-    approx_utc = jd_tt - (37.0 + TT_MINUS_TAI) / SECONDS_PER_DAY
-    dt_approx = parse_utc(jd_to_utc_iso(approx_utc))
-    ls = tai_minus_utc(dt_approx)
-    jd_utc = jd_tt - (ls + TT_MINUS_TAI) / SECONDS_PER_DAY
+    # Two-step fixed-point iteration eliminates boundary lag near historical leap seconds
+    offset_sec = _tt_minus_ut1_approx_from_jd_tt(jd_tt)
+    jd_utc = jd_tt - offset_sec / SECONDS_PER_DAY
+    for _ in range(2):
+        dt_approx = parse_utc(jd_to_utc_iso(jd_utc))
+        ls = tai_minus_utc(dt_approx)
+        jd_utc = jd_tt - (ls + TT_MINUS_TAI) / SECONDS_PER_DAY
     return jd_to_utc_iso(jd_utc)
+
+
+# Precomputed (jd_tt_boundary, tt_minus_utc_sec) table for fast O(1)/O(28) numeric lookup in ODE loops
+_LEAP_SECOND_JD_TT: list[tuple[float, float]] = [
+    (datetime_to_jd(epoch) + (ls + TT_MINUS_TAI) / SECONDS_PER_DAY, float(ls) + TT_MINUS_TAI)
+    for epoch, ls in _LEAP_SECOND_EPOCHS
+]
+_JD_TT_1972 = _LEAP_SECOND_JD_TT[0][0]
+
+
+def _tt_minus_ut1_approx_from_jd_tt(jd_tt: float) -> float:
+    """Fast numeric TT - UT1/UTC approximation (seconds) without datetime allocations."""
+    if jd_tt < _JD_TT_1972:
+        year_approx = 2000.0 + (jd_tt - JD_J2000) / 365.25
+        return historical_delta_t_seconds(year_approx)
+    val = _LEAP_SECOND_JD_TT[0][1]
+    for jd_bound, off_s in _LEAP_SECOND_JD_TT:
+        if jd_tt >= jd_bound:
+            val = off_s
+        else:
+            break
+    return val
 
 
 def _rot_x(angle: float) -> np.ndarray:
@@ -134,19 +227,27 @@ def earth_rotation_matrix(jd_tdb: float) -> np.ndarray:
     zeta = (2306.2181 * t + 0.30188 * t * t + 0.017998 * t**3) * arcsec_to_rad
     z = (2306.2181 * t + 1.09468 * t * t + 0.018203 * t**3) * arcsec_to_rad
     theta = (2004.3109 * t - 0.42665 * t * t - 0.041833 * t**3) * arcsec_to_rad
-    # Precession matrix from J2000 to mean equator/equinox of date
-    p_mat = _rot_z(-z) @ _rot_x(0.0)
-    # Standard R_z(-z) @ R_y(theta) @ R_z(-zeta)
+    # Precession matrix from J2000 to mean equator/equinox of date (MOD): R_z(-z) @ R_y(theta) @ R_z(-zeta)
     cy, sy = math.cos(theta), math.sin(theta)
     r_y = np.array([[cy, 0.0, -sy], [0.0, 1.0, 0.0], [sy, 0.0, cy]], dtype=float)
     p_mat = _rot_z(-z) @ r_y @ _rot_z(-zeta)
 
-    # Approximate UT1 via TDB - 69.184 s (sub-second accuracy)
-    jd_ut1 = jd_tdb - (37.0 + TT_MINUS_TAI) / SECONDS_PER_DAY
+    # Epoch-accurate UT1 via dynamic TT - UT1/UTC (sub-second accuracy across 1957–2026+)
+    delta_t_sec = _tt_minus_ut1_approx_from_jd_tt(jd_tdb)
+    jd_ut1 = jd_tdb - delta_t_sec / SECONDS_PER_DAY
     d_ut1 = jd_ut1 - JD_J2000
     era = 2.0 * math.pi * (0.7790572732640 + 1.00273781191135448 * d_ut1)
-    era %= 2.0 * math.pi
-    return _rot_z(era) @ p_mat
+    # IAU 2006 GMST (Capitaine et al. 2003 / SOFA iauGmst06) matches MOD mean-equinox frame
+    gmst = era + (
+        0.014506
+        + 4612.156534 * t
+        + 1.3915817 * t * t
+        - 0.00000044 * (t**3)
+        - 0.000029956 * (t**4)
+        - 0.0000000368 * (t**5)
+    ) * arcsec_to_rad
+    gmst %= 2.0 * math.pi
+    return _rot_z(gmst) @ p_mat
 
 
 def moon_rotation_matrix(jd_tdb: float) -> np.ndarray:
@@ -231,6 +332,43 @@ def mars_rotation_matrix(jd_tdb: float) -> np.ndarray:
     alpha0_deg = 317.68143 - 0.1061 * t
     delta0_deg = 52.88650 - 0.0609 * t
     w_deg = (176.630 + 350.89198226 * d) % 360.0
+    alpha0 = math.radians(alpha0_deg)
+    delta0 = math.radians(delta0_deg)
+    w = math.radians(w_deg)
+    return _rot_z(w) @ _rot_x(math.pi / 2.0 - delta0) @ _rot_z(math.pi / 2.0 + alpha0)
+
+
+def venus_rotation_matrix(jd_tdb: float) -> np.ndarray:
+    """Return 3x3 rotation matrix from EME2000/ICRF to IAU 2015 Venus body-fixed frame.
+
+    Source: Archinal et al. (2018) / NAIF pck00011.tpc (Venus retrograde rotation).
+    """
+    d = jd_tdb - JD_J2000
+    alpha0 = math.radians(272.76)
+    delta0 = math.radians(67.16)
+    w = math.radians((160.20 - 1.4813688 * d) % 360.0)
+    return _rot_z(w) @ _rot_x(math.pi / 2.0 - delta0) @ _rot_z(math.pi / 2.0 + alpha0)
+
+
+def mercury_rotation_matrix(jd_tdb: float) -> np.ndarray:
+    """Return 3x3 rotation matrix from EME2000/ICRF to IAU 2015 Mercury body-fixed frame.
+
+    Source: Archinal et al. (2018) / NAIF pck00011.tpc including principal libration terms.
+    """
+    d = jd_tdb - JD_J2000
+    t = d / 36525.0
+    alpha0_deg = 281.0103 - 0.0328 * t
+    delta0_deg = 61.4155 - 0.0049 * t
+    m1 = math.radians(174.7910857 + 4.092335 * d)
+    w_deg = (
+        329.5988
+        + 6.1385108 * d
+        + 0.01067257 * math.sin(m1)
+        - 0.00112309 * math.sin(2.0 * m1)
+        - 0.00011040 * math.sin(3.0 * m1)
+        - 0.00002539 * math.sin(4.0 * m1)
+        - 0.00000571 * math.sin(5.0 * m1)
+    ) % 360.0
     alpha0 = math.radians(alpha0_deg)
     delta0 = math.radians(delta0_deg)
     w = math.radians(w_deg)

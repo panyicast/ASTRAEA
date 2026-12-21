@@ -694,9 +694,10 @@ def solve_lunar_dro_state(
 
     def dro_syn_to_iner(vy_rot: float) -> tuple[np.ndarray, np.ndarray]:
         r_rel_syn = np.array([dro_radius_km, 0.0, 0.0])
-        r_sc = rm + rot_t @ r_rel_syn
+        r_rel_i = rot_t @ r_rel_syn
+        r_sc = rm + r_rel_i
         v_syn_i = rot_t @ np.array([0.0, vy_rot, 0.0])
-        v_sc = v_syn_i + np.cross(omega * z_hat, r_sc)
+        v_sc = vm + v_syn_i + np.cross(omega * z_hat, r_rel_i)
         return r_sc, v_sc
 
     def make_res(p_obj: HPOPPropagator, rtol: float, method: str):
@@ -715,5 +716,5 @@ def solve_lunar_dro_state(
         return dro_res
 
     sol_fast = least_squares(make_res(fast_prop, 1e-7, "RK45"), np.array([v_rot_guess]), diff_step=1e-4, ftol=1e-5, xtol=1e-5, max_nfev=15)
-    sol = least_squares(make_res(prop, 1e-8, "RK45"), sol_fast.x, diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=8)
+    sol = least_squares(make_res(prop, 1e-8, "RK45"), sol_fast.x, diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=20)
     return dro_syn_to_iner(float(sol.x[0]))

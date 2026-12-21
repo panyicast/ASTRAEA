@@ -21,7 +21,7 @@ from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.magellan_mission import InnerPlanetMissionResult, run_magellan_mission
-from lunar_hpop.propagator import export_ccsds_oem, export_inner_planet_trajectory_csv
+from lunar_hpop.propagator import export_ccsds_oem, export_inner_planet_trajectory_csv, transform_segments_to_frame
 
 
 def plot_magellan(res: InnerPlanetMissionResult, ephem: DE440Ephemeris, out_png: pathlib.Path) -> None:
@@ -189,33 +189,8 @@ def main() -> None:
         res.segments, fm_ref, traj_csv, target_body="venus", max_points_per_phase=2500
     )
 
-    # Export CCSDS OEM v2.0 in Venus-centered frame for orbital phase (or Sun-centered cruise)
-    # Include the full heliocentric trajectory projected cleanly as Sun-centered for OEM continuity
-    sun_segs = []
-    from lunar_hpop.propagator import PropagationSegment
-    for seg, nf in res.segments:
-        if nf == "sun":
-            sun_segs.append(seg)
-        elif nf == "earth":
-            r_list, v_list = [], []
-            for j, r, v in zip(seg.jd_tdb, seg.r_km, seg.v_kms):
-                re_h, ve_h = ephem.earth_heliocentric_state(float(j))
-                r_list.append(r + re_h)
-                v_list.append(v + ve_h)
-            sun_segs.append(PropagationSegment(
-                phase=seg.phase, jd_tdb=seg.jd_tdb,
-                r_km=np.asarray(r_list), v_kms=np.asarray(v_list), mass_kg=seg.mass_kg,
-            ))
-        elif nf == "venus":
-            r_list, v_list = [], []
-            for j, r, v in zip(seg.jd_tdb, seg.r_km, seg.v_kms):
-                rv_h, vv_h = ephem.venus_heliocentric_state(float(j))
-                r_list.append(r + rv_h)
-                v_list.append(v + vv_h)
-            sun_segs.append(PropagationSegment(
-                phase=seg.phase, jd_tdb=seg.jd_tdb,
-                r_km=np.asarray(r_list), v_kms=np.asarray(v_list), mass_kg=seg.mass_kg,
-            ))
+    # Export CCSDS OEM v2.0 in unified SUN frame preserving all Earth/Sun/Venus arcs
+    sun_segs = transform_segments_to_frame(res.segments, ephem, target_frame="sun")
 
     oem_path = ROOT / "outputs" / "oem" / "MAGELLAN.oem"
     export_ccsds_oem(sun_segs, oem_path, res.name_en, s["cospar_id"], center_name="SUN")

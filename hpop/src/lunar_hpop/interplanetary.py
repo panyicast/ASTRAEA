@@ -53,6 +53,9 @@ def solve_lambert_universal(
     else:
         dnu = 2.0 * math.pi - math.acos(cos_dnu) if cross_z >= 0.0 else math.acos(cos_dnu)
 
+    if 1.0 - cos_dnu < 1e-14:
+        raise ValueError("Lambert transfer angle is singular (0 deg)")
+
     A = math.sin(dnu) * math.sqrt(r1_mag * r2_mag / (1.0 - cos_dnu))
     if abs(A) < 1e-12:
         raise ValueError("Lambert transfer angle is singular (0 or pi)")
@@ -70,19 +73,33 @@ def solve_lambert_universal(
     # Bracket z where y(z) > 0 and tof(z) crosses tof_s
     z_low = -4.0 * math.pi * math.pi
     z_high = 4.0 * math.pi * math.pi - 1e-3
-    # Ensure y(z_low) > 0
-    while tof_of_z(z_low)[1] <= 0.0 and z_low < z_high:
+    # Ensure y(z_low) > 0 (bounded iterations to prevent float64 stalls)
+    for _ in range(120):
+        if tof_of_z(z_low)[1] > 0.0 or (z_high - z_low) < 1e-14:
+            break
         z_low = 0.5 * (z_low + z_high)
-    # Bracket strictly
-    t_lo, _, _, _ = tof_of_z(z_low)
+    # Dynamically expand z_low downward for fast hyperbolic transfers
+    t_lo, y_lo, _, _ = tof_of_z(z_low)
+    for _ in range(40):
+        if y_lo <= 0.0 or t_lo <= tof_s or z_low < -1e6:
+            break
+        z_cand = z_low * 2.0
+        t_c, y_c, _, _ = tof_of_z(z_cand)
+        if y_c <= 0.0:
+            break
+        z_low, t_lo, y_lo = z_cand, t_c, y_c
+    # Bracket upper bound strictly (bounded iterations)
     t_hi, _, _, _ = tof_of_z(z_high)
-    while t_hi < tof_s and z_high < (2.0 * math.pi) ** 2 - 1e-7:
-        z_high = 0.5 * (z_high + (2.0 * math.pi) ** 2)
+    z_max = (2.0 * math.pi) ** 2
+    for _ in range(120):
+        if t_hi >= tof_s or z_high >= z_max - 1e-7:
+            break
+        z_high = 0.5 * (z_high + z_max)
         t_hi, _, _, _ = tof_of_z(z_high)
 
-    # Bisection + secant polish for rock-solid convergence
+    # Bisection polish for rock-solid convergence
     z = 0.5 * (z_low + z_high)
-    for _ in range(100):
+    for _ in range(120):
         t_cur, y_cur, C, S = tof_of_z(z)
         if y_cur <= 0.0 or t_cur < tof_s:
             z_low = z
@@ -92,7 +109,11 @@ def solve_lambert_universal(
         if abs(t_cur - tof_s) < 1e-6 or (z_high - z_low) < 1e-13:
             break
 
-    _, y, C, S = tof_of_z(z)
+    t_final, y, C, S = tof_of_z(z)
+    if y <= 0.0 or abs(t_final - tof_s) > max(1.0, 1e-3 * tof_s):
+        raise RuntimeError(
+            f"Lambert solver did not converge to target TOF: got {t_final:.3f} s vs {tof_s:.3f} s"
+        )
     f = 1.0 - y / r1_mag
     g = A * math.sqrt(y / mu)
     g_dot = 1.0 - y / r2_mag
@@ -122,13 +143,24 @@ def build_earth_hyperbolic_departure_state(
     beta = math.acos(max(-1.0, min(1.0, 1.0 / e)))  # angle between r_p_hat and s_hat
 
     # Choose orbital angular momentum unit vector h_hat perpendicular to s_hat
-    # and close to a prograde inclination near inc_deg
+    # satisfying h_hat . z_axis = cos(inc_deg) whenever inc_deg >= |dec(s_hat)|.
     z_axis = np.array([0.0, 0.0, 1.0])
-    # Project z_axis onto plane perpendicular to s_hat
     h_proj = z_axis - float(np.dot(z_axis, s_hat)) * s_hat
-    if float(np.linalg.norm(h_proj)) < 1e-6:
+    cos_dec = float(np.linalg.norm(h_proj))
+    if cos_dec < 1e-6:
         h_proj = np.array([0.0, 1.0, 0.0]) - s_hat[1] * s_hat
-    h_hat = h_proj / float(np.linalg.norm(h_proj))
+        h_hat = h_proj / float(np.linalg.norm(h_proj))
+    else:
+        e1 = h_proj / cos_dec  # meridian unit vector perp to s_hat (e1_z = cos_dec)
+        e2 = np.cross(s_hat, e1)  # horizontal unit vector perp to s_hat (e2_z = 0)
+        e2_norm = float(np.linalg.norm(e2))
+        if e2_norm > 1e-12:
+            e2 = e2 / e2_norm
+        cos_inc = math.cos(math.radians(inc_deg))
+        alpha = max(-1.0, min(1.0, cos_inc / cos_dec))
+        beta_h = math.sqrt(max(0.0, 1.0 - alpha * alpha))
+        h_hat = alpha * e1 + beta_h * e2
+        h_hat = h_hat / float(np.linalg.norm(h_hat))
 
     # Build orthonormal basis in orbit plane: s_hat and q_hat = h_hat x s_hat
     q_hat = np.cross(h_hat, s_hat)
