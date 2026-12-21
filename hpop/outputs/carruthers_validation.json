@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-171)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/CARRUTHERS.txt",
+  "center": "earth",
+  "n_horizons_pts": 226,
+  "n_arcs": 38,
+  "arc_pos_rmse_km": 1339.54,
+  "arc_pos_max_km": 7900.97,
+  "arc_vel_rmse_ms": 6.09,
+  "arc_vel_max_ms": 34.394
+}

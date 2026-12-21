@@ -1,0 +1,23 @@
+{
+  "mission_id": "HELIOS_2",
+  "batch": "solar_helio_wave2",
+  "name_cn": "太阳神 2 号",
+  "name_en": "Helios 2",
+  "agency": "NASA/DFVLR",
+  "cospar_id": "1976-003A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1976-01-15T05:34:00.000Z",
+  "end_utc": "1977-01-20T05:33:59.999Z",
+  "total_tof_days": 371.0,
+  "initial_mass_kg": 374.0,
+  "dry_mass_kg": 368.0,
+  "final_mass_kg": 374.0,
+  "propellant_margin_kg": 6.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "0.29x0.98 AU, P=185.6 d (NAIF HELIOS SPK cataloged); DE440s N-body HPOP."
+  }
+}

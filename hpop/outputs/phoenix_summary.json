@@ -1,0 +1,31 @@
+{
+  "mission_id": "PHOENIX",
+  "batch": "mars_wave1",
+  "name_cn": "凤凰号",
+  "name_en": "Phoenix Mars Lander",
+  "agency": "NASA/U.Arizona",
+  "cospar_id": "2007-034A",
+  "horizons_id": "-84",
+  "center": "sun",
+  "launch_utc": "2007-08-04T23:58:54.816Z",
+  "end_utc": "2008-05-21T23:58:54.814Z",
+  "total_tof_days": 291.0,
+  "initial_mass_kg": 670.0,
+  "dry_mass_kg": 350.0,
+  "final_mass_kg": 663.125,
+  "propellant_margin_kg": 313.125,
+  "inferred_arc_dv_sum_ms": 23.27,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-84)",
+    "cached_file": "data/flight_ephem/mars_wave1/PHOENIX.txt",
+    "center": "sun",
+    "n_horizons_pts": 98,
+    "n_arcs": 10,
+    "arc_pos_rmse_km": 12029.45,
+    "arc_pos_max_km": 37836.21,
+    "arc_vel_rmse_ms": 5.611,
+    "arc_vel_max_ms": 17.297
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-84)",
+  "cached_file": "data/flight_ephem/mars_wave1/PHOENIX.txt",
+  "center": "sun",
+  "n_horizons_pts": 98,
+  "n_arcs": 10,
+  "arc_pos_rmse_km": 12029.45,
+  "arc_pos_max_km": 37836.21,
+  "arc_vel_rmse_ms": 5.611,
+  "arc_vel_max_ms": 17.297
+}

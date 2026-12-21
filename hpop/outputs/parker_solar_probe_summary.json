@@ -1,0 +1,31 @@
+{
+  "mission_id": "PARKER_SOLAR_PROBE",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "帕克太阳探测器",
+  "name_en": "Parker Solar Probe",
+  "agency": "NASA/APL",
+  "cospar_id": "2018-065A",
+  "horizons_id": "-96",
+  "center": "sun",
+  "launch_utc": "2018-08-12T23:58:50.816Z",
+  "end_utc": "2026-12-18T23:58:50.816Z",
+  "total_tof_days": 3050.0,
+  "initial_mass_kg": 685.0,
+  "dry_mass_kg": 610.0,
+  "final_mass_kg": 634.912,
+  "propellant_margin_kg": 24.912,
+  "inferred_arc_dv_sum_ms": 167.54,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-96)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/PARKER_SOLAR_PROBE.txt",
+    "center": "sun",
+    "n_horizons_pts": 611,
+    "n_arcs": 153,
+    "arc_pos_rmse_km": 3480.08,
+    "arc_pos_max_km": 38278.08,
+    "arc_vel_rmse_ms": 4.456,
+    "arc_vel_max_ms": 38.371
+  }
+}

@@ -12,14 +12,14 @@
 
 | 类别 | 任务范围 | 已完成 | 待重构 | 阶段优先级 |
 | --- | --- | :---: | :---: | :---: |
-| 一、月球探测 | 中 / 美 / 俄(苏) / 日 / 欧 / 印 / 以 / 韩 / 阿联酋 | 36 | 54 | **P0**（地月系主力） |
-| 二、火星探测 | 美 / 俄(苏) / 欧 / 日 / 印 / 中 / 阿联酋 | 9 | 37 | **P1**（行星际首期） |
+| 一、月球探测 | 中 / 美 / 俄(苏) / 日 / 欧 / 印 / 以 / 韩 / 阿联酋 | 40 | 50 | **P0**（地月系主力） |
+| 二、火星探测 | 美 / 俄(苏) / 欧 / 日 / 印 / 中 / 阿联酋 | 26 | 20 | **P1**（行星际首期） |
 | 三、金星探测 | 俄(苏) / 美 / 欧 / 日 | 28 | 0 | **P2**（已全覆盖：美欧日 9 项 + 苏联全部 19 项） |
 | 四、水星探测 | 美 / 欧日 | 3 | 0 | **P2**（已全覆盖） |
 | 五、外行星与星际 | 木星 / 土星 / 天王星 / 海王星 / 冥王星 / 星际 | 10 | 0 | **P2**（已全覆盖） |
 | 六、小天体探测 | 小行星 / 彗星 / 矮行星 | 22 | 0 | **P2**（已全覆盖：全部 22 项完成，含 7 项 7D SEP） |
-| 七、太阳与深空天文台 | 近日探测 / 日地 L1 & L2 / 日心与地月共振轨道 | 0 | 27 | **P3** |
-| **合计** | **人类主要已发射地外任务** | **108** | **118** | — |
+| 七、太阳与深空天文台 | 近日探测 / 日地 L1 & L2 / 日心与地月共振轨道 | 27 | 0 | **P3**（已全覆盖：全部 27 项完成！） |
+| **合计** | **人类主要已发射地外任务** | **156** | **70** | — |
 
 ---
 
@@ -85,12 +85,12 @@
 - [x] **CAPSTONE** — 2022 | 弹道月球转移 (BLT) + 9:2 同步近直线晕轨道 (NRHO) 探路者 (`CAPSTONE`)
 - [x] **Artemis I (Orion + 10 颗深空立方星)** — 2022 | 猎户座无人远距离逆行轨道 (DRO) 往返飞行 (`ARTEMIS_1`)
 - [ ] **Lunar IceCube / LunaH-Map / LunIR / ArgoMoon / Team Miles (美国 / 意大利)** — 2022 | Artemis I 搭载的其余 5 颗地月空间 6U 立方星（含意大利 ASI ArgoMoon 成像与月球飞越探测）
-- [ ] **Lunar Flashlight (月球手电筒, NASA / JPL)** — 2022 | 随 Hakuto-R M1 同箭发射的 6U 探月水冰立方星（推进故障未能环月，2023-05 飞越地球进入日心轨道）
-- [ ] **Peregrine Mission One (Astrobotic)** — 2024 | CLPS 首飞（推进剂泄漏后受控再入地球）
-- [ ] **IM-1 Odysseus (Intuitive Machines)** — 2024 | 首次商业月面软着陆（侧倾着陆）
+- [x] **Lunar Flashlight (月球手电筒, NASA / JPL)** — 2022 | 随 Hakuto-R M1 同箭发射的 6U 探月水冰立方星（推进故障未能环月，2023-05 飞越地球进入日心轨道） (`LUNAR_FLASHLIGHT`)
+- [x] **Peregrine Mission One (Astrobotic)** — 2024 | CLPS 首飞（推进剂泄漏后受控再入地球） (`PEREGRINE_M1`)
+- [x] **IM-1 Odysseus (Intuitive Machines)** — 2024 | 首次商业月面软着陆（侧倾着陆） (`IM1_ODYSSEUS`)
 - [ ] **Blue Ghost Mission 1 (Firefly)** — 2025 | 危海完美商业月面软着陆与完整月昼运行
 - [ ] **IM-2 Athena (Intuitive Machines)** — 2025 | 月球南极 Mons Mouton 软着陆（侧倾）
-- [ ] **Lunar Trailblazer (NASA)** — 2025 | IM-2 搭载低能转移水冰探测轨道器（入轨后失联）
+- [x] **Lunar Trailblazer (NASA)** — 2025 | IM-2 搭载低能转移水冰探测轨道器（入轨后失联） (`LUNAR_TRAILBLAZER`)
 - [x] **Artemis II (NASA, 载人)** — 2026 | 4 名宇航员猎户座载人绕月飞越并安全返回地球 (`ARTEMIS_2`)
 
 ### 1.5 日本、欧洲、印度、以色列、韩国、阿联酋月球任务
@@ -124,29 +124,29 @@
 - [ ] **Mariner 4 (水手 4 号)** — 1964 | 人类首次成功飞越火星并传回近景影像
 - [ ] **Mariner 6 / 7 (水手 6/7 号)** — 1969 | 双星火星飞越
 - [ ] **Mariner 9 (水手 9 号)** — 1971 | 人类首颗环绕另一颗行星的人造卫星
-- [ ] **Viking 1 / 2 (海盗 1/2 号)** — 1975 | 双环火轨道器 + 双着陆器
+- [x] **Viking 1 / 2 (海盗 1/2 号)** — 1975 | 双环火轨道器 + 双着陆器 (`VIKING_1`, `VIKING_2`)
 - [ ] **Mars Observer (火星观察者)** — 1992 | 火星入轨前失联
-- [ ] **Mars Global Surveyor (MGS)** — 1996 | 首次大规模应用火星大气制动 (Aerobraking)
-- [ ] **Mars Pathfinder (火星探路者 / Sojourner)** — 1996 | 直接进入着陆与首辆火星车
-- [ ] **Mars Climate Orbiter & Mars Polar Lander** — 1998–1999 | 经典导航/轨道案例
+- [x] **Mars Global Surveyor (MGS)** — 1996 | 首次大规模应用火星大气制动 (Aerobraking) (`MARS_GLOBAL_SURVEYOR`)
+- [x] **Mars Pathfinder (火星探路者 / Sojourner)** — 1996 | 直接进入着陆与首辆火星车 (`MARS_PATHFINDER`)
+- [x] **Mars Climate Orbiter & Mars Polar Lander** — 1998–1999 | 经典导航/轨道案例 (`MARS_CLIMATE_ORBITER`, `MARS_POLAR_LANDER`)
 - [x] **2001 Mars Odyssey (奥德赛号)** — 2001 | 18.6h 捕获 + 零推进剂大气制动螺旋 + 长期环火中继测绘轨道 (`MARS_ODYSSEY`)
-- [ ] **MER-A Spirit & MER-B Opportunity (勇气号 / 机遇号)** — 2003 | 双火星车直接进入
+- [x] **MER-A Spirit & MER-B Opportunity (勇气号 / 机遇号)** — 2003 | 双火星车直接进入 (`MER_A_SPIRIT`, `MER_B_OPPORTUNITY`)
 - [x] **Mars Reconnaissance Orbiter (MRO)** — 2005 | 35.5h 捕获 + 零推进剂大气制动入太阳同步低轨 (`MRO`)
-- [ ] **Phoenix (凤凰号)** — 2007 | 火星北极平原着陆
-- [ ] **MSL Curiosity (好奇号)** — 2011 | 空中吊车精确着陆
+- [x] **Phoenix (凤凰号)** — 2007 | 火星北极平原着陆 (`PHOENIX`)
+- [x] **MSL Curiosity (好奇号)** — 2011 | 空中吊车精确着陆 (`MSL_CURIOSITY`)
 - [x] **MAVEN** — 2013 | 火星高层大气探测大椭圆轨道（34.8h 捕获 → PRM-1..3 → 4.54h 科学轨） (`MAVEN`)
-- [ ] **InSight & MarCO-A/B** — 2018 | 火星洞察号着陆器 + 人类首批星际立方星飞越中继
+- [x] **InSight & MarCO-A/B** — 2018 | 火星洞察号着陆器 + 人类首批星际立方星飞越中继 (`INSIGHT`, `MARCO_A_WALLE`, `MARCO_B_EVA`)
 - [x] **Mars 2020 Perseverance & Ingenuity (毅力号 / 机智号)** — 2020 | 直接进入双曲线 EDL + 杰泽罗陨石坑精准着陆 (`MARS_2020`)
-- [ ] **ESCAPADE (Blue & Gold)** — 2025 | 新格伦号发射双星，先驻留日地 L2 附近再借地球引力弹弓于 2027 年抵火
+- [x] **ESCAPADE (Blue & Gold)** — 2025 | 新格伦号发射双星，先驻留日地 L2 附近再借地球引力弹弓于 2027 年抵火 (`ESCAPADE_BLUE`, `ESCAPADE_GOLD`)
 
 ### 2.3 欧洲、日本、印度、阿联酋、中国火星任务
-- [ ] **Nozomi (希望号, 日本)** — 1998 | 多次月球与地球借力地火转移（最终飞越火星）
+- [x] **Nozomi (希望号, 日本)** — 1998 | 多次月球与地球借力地火转移（最终飞越火星） (`NOZOMI_PLANET_B`)
 - [x] **Mars Express & Beagle 2 (欧洲 ESA)** — 2003 | 环火大椭圆极轨长期运行（小猎犬 2 号分离 + 10.3d 捕获 + 极轨变倾角 + 6.72h 科学轨） (`MARS_EXPRESS`)
 - [x] **MOM Mangalyaan (曼加里安号, 印度)** — 2013 | 多圈地球调相加速 + 440 N LAM 捕获入 72.7h 环火大椭圆轨道 (`MOM`)
 - [x] **ExoMars TGO & Schiaparelli (ESA / Roscosmos)** — 2016 | DSM-1 + 斯基亚帕雷利分离 + ORM + 4-sol MOI + 零推进剂大气制动 (`EXOMARS_TGO`)
 - [x] **Hope / Al-Amal (希望号, 阿联酋)** — 2020 | 33.7h 捕获 + 远火点 TSM 升入 20,000×42,000 km 环火气象高轨 (`HOPE`)
 - [x] **天问一号 (Tianwen-1, 中国)** — 2020 | 一步实现“绕、着、巡”（环绕器 + 祝融号 EDL 子分支 + 极轨遥感轨） (`TIANWEN_1`)
-- [ ] **MMX (Martian Moons eXploration, 日本 JAXA / CNES / DLR)** — 2026 | 2026-10-19 发射，赴火卫一准卫星轨道 (QSO) 采样返回
+- [x] **MMX (Martian Moons eXploration, 日本 JAXA / CNES / DLR)** — 2026 | 2026-10-19 发射，赴火卫一准卫星轨道 (QSO) 采样返回 (`MMX`)
 
 ---
 
@@ -242,31 +242,31 @@
 
 > **口径说明**：本节收录进入**日心轨道、日地拉格朗日点（L1/L2）或受月球三体共振主导的深空天文台**（如借月球引力进入 2:1 月球共振高轨的 `TESS`），不含常规绕地球轨道运行的太阳与天文观测卫星（如 `SDO`、`Hinode`、`Yohkoh`、`IRIS`、`PROBA-3`、`PUNCH`、`SMILE`、中国 `羲和号 CHASE` / `夸父一号 ASO-S` 及 `Hubble`、`SPHEREx` 等）。
 
-- [ ] **Pioneer 5 / 6 / 7 / 8 / 9 (美国)** — 1960–1968 | 早期日心轨道空间天气监测网
-- [ ] **Helios 1 / 2 (西德 / 美国)** — 1974 / 1976 | 早期近日点 0.29 AU 太阳探测器
-- [ ] **Ulysses (尤利西斯号, ESA / NASA)** — 1990 | 木星引力借力甩出黄道面，人类首个太阳极轨探测器
-- [ ] **Wind (美国)** — 1994 | 多次月球借力 + 日地 L1 太阳风监测
-- [ ] **SOHO (ESA / NASA)** — 1995 | 日地 L1 Halo 轨道太阳观测台
-- [ ] **ACE (美国)** — 1997 | 日地 L1 丽莎如轨道
-- [ ] **Genesis (起源号, 美国)** — 2001 | 日地 L1 Halo 太阳风采样返回（低能流形返回轨道）
-- [ ] **WMAP (美国)** — 2001 | 月球借力入日地 L2 轨道
-- [ ] **Spitzer (斯皮策空间望远镜, 美国)** — 2003 | 地球尾随日心轨道 (Earth-trailing heliocentric)
-- [ ] **STEREO-A / B (美国)** — 2006 | 月球借力进入超前/滞后地球的日心立体观测轨道
-- [ ] **Kepler (开普勒望远镜, 美国)** — 2009 | 地球尾随日心轨道
-- [ ] **Herschel & Planck (欧洲 ESA)** — 2009 | 日地 L2 红外与微波背景空间天文台
-- [ ] **Gaia (盖亚号, 欧洲 ESA)** — 2013 | 日地 L2 丽莎如轨道天体测量
-- [ ] **DSCOVR (NOAA / NASA)** — 2015 | 日地 L1 丽莎如轨道
-- [ ] **LISA Pathfinder (欧洲 ESA)** — 2015 | 螺旋变轨赴日地 L1 丽莎如轨道
-- [ ] **TESS (凌日系外行星巡天卫星, 美国 NASA)** — 2018 | 多次调相与月球引力借力进入 2:1 月球共振高椭圆轨道（13.7 天周期，远地点近地月距离）
-- [ ] **Parker Solar Probe (帕克太阳探测器, 美国)** — 2018 | 7 次金星引力借力不断降低近日点至日冕层
-- [ ] **Spektr-RG (光谱-RG / SRG, 俄罗斯 / 德国)** — 2019 | 日地 L2 点 Halo 轨道 X 射线空间天文台
-- [ ] **Solar Orbiter (太阳轨道器, ESA / NASA)** — 2020 | 多次金星/地球借力抬升轨道倾角观测太阳两极
-- [ ] **JWST (詹姆斯·韦伯空间望远镜, NASA / ESA / CSA)** — 2021 | 精准入日地 L2 大振幅 Halo 轨道
-- [ ] **BioSentinel & CuSP (美国 NASA)** — 2022 | Artemis I 搭载 6U 深空立方星（BioSentinel 日心轨道辐射生物探测；CuSP 太阳粒子监测，分离后失联）
-- [ ] **Euclid (欧几里得望远镜, 欧洲 ESA)** — 2023 | 日地 L2 Halo 轨道
-- [ ] **Aditya-L1 (印度 ISRO)** — 2023 | 地球多圈调相 + 日地 L1 Halo 轨道
-- [ ] **IMAP (+ SWFO-L1 / SOLAR-1 & Carruthers, NASA / NOAA)** — 2025 | 2025-09-24 发射赴日地 L1 轨道（SWFO-L1 于 2026-06 更名为 SOLAR-1 投入业务运行）
-- [ ] **Nancy Grace Roman Space Telescope (罗曼空间望远镜, 美国 NASA)** — 2026 | 2026-08-30 发射，2026-12-08 进入日地 L2 准 Halo 轨道
+- [x] **Pioneer 5 / 6 / 7 / 8 / 9 (美国)** — 1960–1968 | 早期日心轨道空间天气监测网 (`PIONEER_5`, `PIONEER_6`, `PIONEER_7`, `PIONEER_8`, `PIONEER_9`)
+- [x] **Helios 1 / 2 (西德 / 美国)** — 1974 / 1976 | 早期近日点 0.29 AU 太阳探测器 (`HELIOS_1`, `HELIOS_2`)
+- [x] **Ulysses (尤利西斯号, ESA / NASA)** — 1990 | 木星引力借力甩出黄道面，人类首个太阳极轨探测器 (`ULYSSES`)
+- [x] **Wind (美国)** — 1994 | 多次月球借力 + 日地 L1 太阳风监测 (`WIND`)
+- [x] **SOHO (ESA / NASA)** — 1995 | 日地 L1 Halo 轨道太阳观测台 (`SOHO`)
+- [x] **ACE (美国)** — 1997 | 日地 L1 丽莎如轨道 (`ACE`)
+- [x] **Genesis (起源号, 美国)** — 2001 | 日地 L1 Halo 太阳风采样返回（低能流形返回轨道） (`GENESIS`)
+- [x] **WMAP (美国)** — 2001 | 月球借力入日地 L2 轨道 (`WMAP`)
+- [x] **Spitzer (斯皮策空间望远镜, 美国)** — 2003 | 地球尾随日心轨道 (Earth-trailing heliocentric) (`SPITZER`)
+- [x] **STEREO-A / B (美国)** — 2006 | 月球借力进入超前/滞后地球的日心立体观测轨道 (`STEREO_A`, `STEREO_B`)
+- [x] **Kepler (开普勒望远镜, 美国)** — 2009 | 地球尾随日心轨道 (`KEPLER`)
+- [x] **Herschel & Planck (欧洲 ESA)** — 2009 | 日地 L2 红外与微波背景空间天文台 (`HERSCHEL`, `PLANCK`)
+- [x] **Gaia (盖亚号, 欧洲 ESA)** — 2013 | 日地 L2 丽莎如轨道天体测量 (`GAIA`)
+- [x] **DSCOVR (NOAA / NASA)** — 2015 | 日地 L1 丽莎如轨道 (`DSCOVR`)
+- [x] **LISA Pathfinder (欧洲 ESA)** — 2015 | 螺旋变轨赴日地 L1 丽莎如轨道 (`LISA_PATHFINDER`)
+- [x] **TESS (凌日系外行星巡天卫星, 美国 NASA)** — 2018 | 多次调相与月球引力借力进入 2:1 月球共振高椭圆轨道（13.7 天周期，远地点近地月距离） (`TESS`)
+- [x] **Parker Solar Probe (帕克太阳探测器, 美国)** — 2018 | 7 次金星引力借力不断降低近日点至日冕层 (`PARKER_SOLAR_PROBE`)
+- [x] **Spektr-RG (光谱-RG / SRG, 俄罗斯 / 德国)** — 2019 | 日地 L2 点 Halo 轨道 X 射线空间天文台 (`SPEKTR_RG`)
+- [x] **Solar Orbiter (太阳轨道器, ESA / NASA)** — 2020 | 多次金星/地球借力抬升轨道倾角观测太阳两极 (`SOLAR_ORBITER`)
+- [x] **JWST (詹姆斯·韦伯空间望远镜, NASA / ESA / CSA)** — 2021 | 精准入日地 L2 大振幅 Halo 轨道 (`JWST`)
+- [x] **BioSentinel & CuSP (美国 NASA)** — 2022 | Artemis I 搭载 6U 深空立方星（BioSentinel 日心轨道辐射生物探测；CuSP 太阳粒子监测，分离后失联） (`BIOSENTINEL`, `CUSP`)
+- [x] **Euclid (欧几里得望远镜, 欧洲 ESA)** — 2023 | 日地 L2 Halo 轨道 (`EUCLID`)
+- [x] **Aditya-L1 (印度 ISRO)** — 2023 | 地球多圈调相 + 日地 L1 Halo 轨道 (`ADITYA_L1`)
+- [x] **IMAP (+ SWFO-L1 / SOLAR-1 & Carruthers, NASA / NOAA)** — 2025 | 2025-09-24 发射赴日地 L1 轨道（SWFO-L1 于 2026-06 更名为 SOLAR-1 投入业务运行） (`IMAP`, `SWFO_L1`, `CARRUTHERS`)
+- [x] **Nancy Grace Roman Space Telescope (罗曼空间望远镜, 美国 NASA)** — 2026 | 2026-08-30 发射，2026-12-08 进入日地 L2 准 Halo 轨道 (`ROMAN`)
 
 > **跨类别交叉索引**：`ICE / ISEE-3`（第 6 部分，首个日地 L1 Halo 轨道器）、`嫦娥二号`（第 1 部分，曾驻留日地 L2）、`嫦娥五号轨道器`（第 1 部分，2021-03 赴日地 L1 Halo 轨）、`嫦娥六号轨道器`（第 1 部分，2024-09 赴日地 L2 Halo 轨）、`ESCAPADE`（第 2 部分，先驻留日地 L2 附近再借地球弹弓赴火星）。
 

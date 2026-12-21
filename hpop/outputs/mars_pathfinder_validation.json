@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-530)",
+  "cached_file": "data/flight_ephem/mars_wave1/MARS_PATHFINDER.txt",
+  "center": "sun",
+  "n_horizons_pts": 75,
+  "n_arcs": 8,
+  "arc_pos_rmse_km": 29.85,
+  "arc_pos_max_km": 81.55,
+  "arc_vel_rmse_ms": 0.04,
+  "arc_vel_max_ms": 0.111
+}

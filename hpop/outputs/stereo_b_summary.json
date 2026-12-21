@@ -1,0 +1,31 @@
+{
+  "mission_id": "STEREO_B",
+  "batch": "solar_helio_wave2",
+  "name_cn": "STEREO-B (Behind)",
+  "name_en": "STEREO-B (Behind)",
+  "agency": "NASA",
+  "cospar_id": "2006-047B",
+  "horizons_id": "-235",
+  "center": "sun",
+  "launch_utc": "2007-01-21T23:58:54.815Z",
+  "end_utc": "2018-10-15T23:58:50.817Z",
+  "total_tof_days": 4285.0,
+  "initial_mass_kg": 620.0,
+  "dry_mass_kg": 547.0,
+  "final_mass_kg": 547.001,
+  "propellant_margin_kg": 0.001,
+  "inferred_arc_dv_sum_ms": 284.29,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-235)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/STEREO_B.txt",
+    "center": "sun",
+    "n_horizons_pts": 858,
+    "n_arcs": 429,
+    "arc_pos_rmse_km": 6275.59,
+    "arc_pos_max_km": 98958.31,
+    "arc_vel_rmse_ms": 4.925,
+    "arc_vel_max_ms": 57.612
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "mission_id": "PIONEER_6",
+  "batch": "solar_helio_wave2",
+  "name_cn": "先驱者 6 号",
+  "name_en": "Pioneer 6",
+  "agency": "NASA",
+  "cospar_id": "1965-105A",
+  "horizons_id": "-6",
+  "center": "sun",
+  "launch_utc": "1996-01-01T23:58:57.816Z",
+  "end_utc": "1999-12-21T23:58:55.816Z",
+  "total_tof_days": 1450.0,
+  "initial_mass_kg": 62.14,
+  "dry_mass_kg": 62.0,
+  "final_mass_kg": 62.001,
+  "propellant_margin_kg": 0.001,
+  "inferred_arc_dv_sum_ms": 19.18,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-6)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/PIONEER_6.txt",
+    "center": "sun",
+    "n_horizons_pts": 146,
+    "n_arcs": 10,
+    "arc_pos_rmse_km": 9641.63,
+    "arc_pos_max_km": 14817.9,
+    "arc_vel_rmse_ms": 2.422,
+    "arc_vel_max_ms": 4.21
+  }
+}

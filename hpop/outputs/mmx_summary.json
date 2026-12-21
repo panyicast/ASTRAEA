@@ -1,0 +1,31 @@
+{
+  "mission_id": "MMX",
+  "batch": "mars_wave1",
+  "name_cn": "火星卫星探测 (MMX)",
+  "name_en": "JAXA MMX",
+  "agency": "JAXA",
+  "cospar_id": "2026-236A",
+  "horizons_id": "-239",
+  "center": "sun",
+  "launch_utc": "2026-10-19T23:58:50.817Z",
+  "end_utc": "2027-01-14T23:58:50.815Z",
+  "total_tof_days": 87.0,
+  "initial_mass_kg": 4480.0,
+  "dry_mass_kg": 2100.0,
+  "final_mass_kg": 4479.618,
+  "propellant_margin_kg": 2379.618,
+  "inferred_arc_dv_sum_ms": 0.27,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-239)",
+    "cached_file": "data/flight_ephem/mars_wave1/MMX.txt",
+    "center": "sun",
+    "n_horizons_pts": 88,
+    "n_arcs": 9,
+    "arc_pos_rmse_km": 55.44,
+    "arc_pos_max_km": 162.72,
+    "arc_vel_rmse_ms": 0.063,
+    "arc_vel_max_ms": 0.184
+  }
+}

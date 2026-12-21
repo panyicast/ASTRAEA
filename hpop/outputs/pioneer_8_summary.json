@@ -1,0 +1,31 @@
+{
+  "mission_id": "PIONEER_8",
+  "batch": "solar_helio_wave2",
+  "name_cn": "先驱者 8 号",
+  "name_en": "Pioneer 8",
+  "agency": "NASA",
+  "cospar_id": "1967-123A",
+  "horizons_id": "-20",
+  "center": "sun",
+  "launch_utc": "1997-07-01T23:58:56.815Z",
+  "end_utc": "1999-12-28T23:58:55.816Z",
+  "total_tof_days": 910.0,
+  "initial_mass_kg": 65.36,
+  "dry_mass_kg": 65.2,
+  "final_mass_kg": 65.201,
+  "propellant_margin_kg": 0.001,
+  "inferred_arc_dv_sum_ms": 12.23,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-20)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/PIONEER_8.txt",
+    "center": "sun",
+    "n_horizons_pts": 92,
+    "n_arcs": 7,
+    "arc_pos_rmse_km": 8665.98,
+    "arc_pos_max_km": 9840.39,
+    "arc_vel_rmse_ms": 1.889,
+    "arc_vel_max_ms": 2.132
+  }
+}

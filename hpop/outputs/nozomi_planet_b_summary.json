@@ -1,0 +1,31 @@
+{
+  "mission_id": "NOZOMI_PLANET_B",
+  "batch": "mars_wave1",
+  "name_cn": "希望号 (Nozomi)",
+  "name_en": "Nozomi (PLANET-B)",
+  "agency": "ISAS/JAXA",
+  "cospar_id": "1998-041A",
+  "horizons_id": "-178",
+  "center": "sun",
+  "launch_utc": "1999-02-08T23:58:55.815Z",
+  "end_utc": "2003-12-08T23:58:55.816Z",
+  "total_tof_days": 1764.0,
+  "initial_mass_kg": 540.0,
+  "dry_mass_kg": 225.0,
+  "final_mass_kg": 516.053,
+  "propellant_margin_kg": 291.053,
+  "inferred_arc_dv_sum_ms": 137.9,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-178)",
+    "cached_file": "data/flight_ephem/mars_wave1/NOZOMI_PLANET_B.txt",
+    "center": "sun",
+    "n_horizons_pts": 253,
+    "n_arcs": 42,
+    "arc_pos_rmse_km": 22642.53,
+    "arc_pos_max_km": 144220.06,
+    "arc_vel_rmse_ms": 13.958,
+    "arc_vel_max_ms": 77.536
+  }
+}

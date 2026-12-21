@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-47)",
+  "cached_file": "data/flight_ephem/solar_helio_wave2/GENESIS.txt",
+  "center": "earth",
+  "n_horizons_pts": 281,
+  "n_arcs": 47,
+  "arc_pos_rmse_km": 6652.42,
+  "arc_pos_max_km": 44262.91,
+  "arc_vel_rmse_ms": 3.297,
+  "arc_vel_max_ms": 17.109
+}

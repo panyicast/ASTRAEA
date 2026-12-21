@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-165)",
+  "cached_file": "data/flight_ephem/solar_helio_wave2/WMAP.txt",
+  "center": "earth",
+  "n_horizons_pts": 686,
+  "n_arcs": 343,
+  "arc_pos_rmse_km": 247.69,
+  "arc_pos_max_km": 4530.8,
+  "arc_vel_rmse_ms": 0.452,
+  "arc_vel_max_ms": 8.137
+}

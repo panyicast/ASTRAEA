@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-156)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/ADITYA_L1.txt",
+  "center": "earth",
+  "n_horizons_pts": 540,
+  "n_arcs": 270,
+  "arc_pos_rmse_km": 367.6,
+  "arc_pos_max_km": 3498.32,
+  "arc_vel_rmse_ms": 0.453,
+  "arc_vel_max_ms": 3.589
+}

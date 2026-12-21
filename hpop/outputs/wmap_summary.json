@@ -1,0 +1,31 @@
+{
+  "mission_id": "WMAP",
+  "batch": "solar_helio_wave2",
+  "name_cn": "威尔金森各向异性探测器",
+  "name_en": "WMAP",
+  "agency": "NASA",
+  "cospar_id": "2001-027A",
+  "horizons_id": "-165",
+  "center": "earth",
+  "launch_utc": "2001-10-04T23:58:55.817Z",
+  "end_utc": "2009-04-05T23:58:53.814Z",
+  "total_tof_days": 2740.0,
+  "initial_mass_kg": 840.0,
+  "dry_mass_kg": 763.0,
+  "final_mass_kg": 828.299,
+  "propellant_margin_kg": 65.299,
+  "inferred_arc_dv_sum_ms": 30.26,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-165)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/WMAP.txt",
+    "center": "earth",
+    "n_horizons_pts": 686,
+    "n_arcs": 343,
+    "arc_pos_rmse_km": 247.69,
+    "arc_pos_max_km": 4530.8,
+    "arc_vel_rmse_ms": 0.452,
+    "arc_vel_max_ms": 8.137
+  }
+}

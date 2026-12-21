@@ -1,0 +1,31 @@
+{
+  "mission_id": "MER_B_OPPORTUNITY",
+  "batch": "mars_wave1",
+  "name_cn": "机遇号 (MER-B)",
+  "name_en": "MER-B Opportunity",
+  "agency": "NASA/JPL",
+  "cospar_id": "2003-032A",
+  "horizons_id": "-253",
+  "center": "sun",
+  "launch_utc": "2003-07-08T23:58:55.816Z",
+  "end_utc": "2004-01-22T23:58:55.815Z",
+  "total_tof_days": 198.0,
+  "initial_mass_kg": 1063.0,
+  "dry_mass_kg": 960.0,
+  "final_mass_kg": 1054.84,
+  "propellant_margin_kg": 94.84,
+  "inferred_arc_dv_sum_ms": 17.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-253)",
+    "cached_file": "data/flight_ephem/mars_wave1/MER_B_OPPORTUNITY.txt",
+    "center": "sun",
+    "n_horizons_pts": 100,
+    "n_arcs": 10,
+    "arc_pos_rmse_km": 4482.93,
+    "arc_pos_max_km": 14149.23,
+    "arc_vel_rmse_ms": 5.188,
+    "arc_vel_max_ms": 16.396
+  }
+}

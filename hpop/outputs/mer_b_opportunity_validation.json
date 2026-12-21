@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-253)",
+  "cached_file": "data/flight_ephem/mars_wave1/MER_B_OPPORTUNITY.txt",
+  "center": "sun",
+  "n_horizons_pts": 100,
+  "n_arcs": 10,
+  "arc_pos_rmse_km": 4482.93,
+  "arc_pos_max_km": 14149.23,
+  "arc_vel_rmse_ms": 5.188,
+  "arc_vel_max_ms": 16.396
+}

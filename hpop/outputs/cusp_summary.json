@@ -1,0 +1,23 @@
+{
+  "mission_id": "CUSP",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "CuSP 太阳粒子立方星",
+  "name_en": "CuSP",
+  "agency": "NASA/SwRI",
+  "cospar_id": "2022-156x",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "2022-11-16T06:47:43.999Z",
+  "end_utc": "2023-03-16T06:47:43.997Z",
+  "total_tof_days": 120.0,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 13.0,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 1.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "Artemis I rideshare lost ~1 h post-deploy; heliocentric DE440s N-body HPOP."
+  }
+}

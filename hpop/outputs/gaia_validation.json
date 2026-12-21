@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-139479)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/GAIA.txt",
+  "center": "earth",
+  "n_horizons_pts": 819,
+  "n_arcs": 409,
+  "arc_pos_rmse_km": 885.32,
+  "arc_pos_max_km": 15485.49,
+  "arc_vel_rmse_ms": 1.853,
+  "arc_vel_max_ms": 33.482
+}

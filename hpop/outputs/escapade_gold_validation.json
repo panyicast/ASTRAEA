@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-10)",
+  "cached_file": "data/flight_ephem/mars_wave1/ESCAPADE_GOLD.txt",
+  "center": "sun",
+  "n_horizons_pts": 664,
+  "n_arcs": 663,
+  "arc_pos_rmse_km": 8320.88,
+  "arc_pos_max_km": 200167.97,
+  "arc_vel_rmse_ms": 128.04,
+  "arc_vel_max_ms": 2719.815
+}

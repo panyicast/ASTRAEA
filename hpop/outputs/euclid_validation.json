@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-680)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/EUCLID.txt",
+  "center": "earth",
+  "n_horizons_pts": 317,
+  "n_arcs": 53,
+  "arc_pos_rmse_km": 1567.89,
+  "arc_pos_max_km": 11375.48,
+  "arc_vel_rmse_ms": 1.303,
+  "arc_vel_max_ms": 9.453
+}

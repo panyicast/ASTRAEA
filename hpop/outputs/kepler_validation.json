@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-227)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/KEPLER.txt",
+  "center": "sun",
+  "n_horizons_pts": 354,
+  "n_arcs": 30,
+  "arc_pos_rmse_km": 2535.39,
+  "arc_pos_max_km": 7462.99,
+  "arc_vel_rmse_ms": 0.568,
+  "arc_vel_max_ms": 1.859
+}

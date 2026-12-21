@@ -1,0 +1,23 @@
+{
+  "mission_id": "PIONEER_7",
+  "batch": "solar_helio_wave2",
+  "name_cn": "先驱者 7 号",
+  "name_en": "Pioneer 7",
+  "agency": "NASA",
+  "cospar_id": "1966-075A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1966-08-17T15:20:16.999Z",
+  "end_utc": "1967-09-24T15:20:17.000Z",
+  "total_tof_days": 403.0,
+  "initial_mass_kg": 62.75,
+  "dry_mass_kg": 62.5,
+  "final_mass_kg": 62.75,
+  "propellant_margin_kg": 0.25,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "1.01x1.12 AU, i=0.098 deg, P=402.9 d; DE440s N-body HPOP."
+  }
+}

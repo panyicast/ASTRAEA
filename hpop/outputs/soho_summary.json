@@ -1,0 +1,31 @@
+{
+  "mission_id": "SOHO",
+  "batch": "solar_helio_wave2",
+  "name_cn": "太阳和日球层探测器",
+  "name_en": "SOHO",
+  "agency": "ESA/NASA",
+  "cospar_id": "1995-065A",
+  "horizons_id": "-21",
+  "center": "earth",
+  "launch_utc": "1996-02-14T23:58:57.814Z",
+  "end_utc": "2026-12-17T23:58:50.816Z",
+  "total_tof_days": 11264.0,
+  "initial_mass_kg": 1864.0,
+  "dry_mass_kg": 1613.0,
+  "final_mass_kg": 1816.192,
+  "propellant_margin_kg": 203.192,
+  "inferred_arc_dv_sum_ms": 56.06,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-21)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/SOHO.txt",
+    "center": "earth",
+    "n_horizons_pts": 1409,
+    "n_arcs": 704,
+    "arc_pos_rmse_km": 736.11,
+    "arc_pos_max_km": 13799.32,
+    "arc_vel_rmse_ms": 0.397,
+    "arc_vel_max_ms": 8.744
+  }
+}

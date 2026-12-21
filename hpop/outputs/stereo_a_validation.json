@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-234) + 6h 2023-08 flyby splice",
+  "cached_file": "data/flight_ephem/solar_helio_wave2/STEREO_A.txt",
+  "center": "sun",
+  "n_horizons_pts": 1303,
+  "n_arcs": 700,
+  "arc_pos_rmse_km": 3253.89,
+  "arc_pos_max_km": 63471.42,
+  "arc_vel_rmse_ms": 4.403,
+  "arc_vel_max_ms": 61.474
+}

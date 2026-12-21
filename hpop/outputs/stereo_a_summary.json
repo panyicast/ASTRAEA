@@ -1,0 +1,31 @@
+{
+  "mission_id": "STEREO_A",
+  "batch": "solar_helio_wave2",
+  "name_cn": "STEREO-A (Ahead)",
+  "name_en": "STEREO-A (Ahead)",
+  "agency": "NASA",
+  "cospar_id": "2006-047A",
+  "horizons_id": "-234",
+  "center": "sun",
+  "launch_utc": "2007-01-21T23:58:54.815Z",
+  "end_utc": "2026-12-19T23:58:50.816Z",
+  "total_tof_days": 7272.0,
+  "initial_mass_kg": 620.0,
+  "dry_mass_kg": 547.0,
+  "final_mass_kg": 547.001,
+  "propellant_margin_kg": 0.001,
+  "inferred_arc_dv_sum_ms": 378.02,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-234) + 6h 2023-08 flyby splice",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/STEREO_A.txt",
+    "center": "sun",
+    "n_horizons_pts": 1303,
+    "n_arcs": 700,
+    "arc_pos_rmse_km": 3253.89,
+    "arc_pos_max_km": 63471.42,
+    "arc_vel_rmse_ms": 4.403,
+    "arc_vel_max_ms": 61.474
+  }
+}

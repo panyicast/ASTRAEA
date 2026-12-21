@@ -1,0 +1,31 @@
+{
+  "mission_id": "GENESIS",
+  "batch": "solar_helio_wave2",
+  "name_cn": "起源号",
+  "name_en": "Genesis",
+  "agency": "NASA/JPL",
+  "cospar_id": "2001-034A",
+  "horizons_id": "-47",
+  "center": "earth",
+  "launch_utc": "2001-08-11T23:58:55.817Z",
+  "end_utc": "2004-09-04T23:58:55.817Z",
+  "total_tof_days": 1120.0,
+  "initial_mass_kg": 636.0,
+  "dry_mass_kg": 494.0,
+  "final_mass_kg": 618.18,
+  "propellant_margin_kg": 124.18,
+  "inferred_arc_dv_sum_ms": 62.71,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-47)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/GENESIS.txt",
+    "center": "earth",
+    "n_horizons_pts": 281,
+    "n_arcs": 47,
+    "arc_pos_rmse_km": 6652.42,
+    "arc_pos_max_km": 44262.91,
+    "arc_vel_rmse_ms": 3.297,
+    "arc_vel_max_ms": 17.109
+  }
+}

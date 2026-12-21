@@ -1,0 +1,23 @@
+{
+  "mission_id": "MARS_POLAR_LANDER",
+  "batch": "mars_wave1",
+  "name_cn": "火星极地着陆者号",
+  "name_en": "Mars Polar Lander",
+  "agency": "NASA/JPL",
+  "cospar_id": "1999-001A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1999-01-03T20:21:10.000Z",
+  "end_utc": "1999-12-03T20:01:00.000Z",
+  "total_tof_days": 333.99,
+  "initial_mass_kg": 576.0,
+  "dry_mass_kg": 512.0,
+  "final_mass_kg": 576.0,
+  "propellant_margin_kg": 64.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "NAIF MPL SPK cataloged (mpl_cruise.bsp); heliocentric Lambert→DE440s HPOP cruise."
+  }
+}

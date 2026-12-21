@@ -1,0 +1,31 @@
+{
+  "mission_id": "ESCAPADE_BLUE",
+  "batch": "mars_wave1",
+  "name_cn": "ESCAPADE 蓝星",
+  "name_en": "ESCAPADE Blue",
+  "agency": "NASA/UC Berkeley",
+  "cospar_id": "2025-260A",
+  "horizons_id": "-9",
+  "center": "sun",
+  "launch_utc": "2025-11-13T23:58:50.817Z",
+  "end_utc": "2027-09-05T23:58:50.817Z",
+  "total_tof_days": 661.0,
+  "initial_mass_kg": 535.0,
+  "dry_mass_kg": 209.0,
+  "final_mass_kg": 267.811,
+  "propellant_margin_kg": 58.811,
+  "inferred_arc_dv_sum_ms": 2137.61,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-9)",
+    "cached_file": "data/flight_ephem/mars_wave1/ESCAPADE_BLUE.txt",
+    "center": "sun",
+    "n_horizons_pts": 662,
+    "n_arcs": 661,
+    "arc_pos_rmse_km": 3206.15,
+    "arc_pos_max_km": 80810.46,
+    "arc_vel_rmse_ms": 73.393,
+    "arc_vel_max_ms": 1883.954
+  }
+}

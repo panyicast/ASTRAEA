@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-96)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/PARKER_SOLAR_PROBE.txt",
+  "center": "sun",
+  "n_horizons_pts": 611,
+  "n_arcs": 153,
+  "arc_pos_rmse_km": 3480.08,
+  "arc_pos_max_km": 38278.08,
+  "arc_vel_rmse_ms": 4.456,
+  "arc_vel_max_ms": 38.371
+}

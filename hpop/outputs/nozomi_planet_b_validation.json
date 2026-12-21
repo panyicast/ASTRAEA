@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-178)",
+  "cached_file": "data/flight_ephem/mars_wave1/NOZOMI_PLANET_B.txt",
+  "center": "sun",
+  "n_horizons_pts": 253,
+  "n_arcs": 42,
+  "arc_pos_rmse_km": 22642.53,
+  "arc_pos_max_km": 144220.06,
+  "arc_vel_rmse_ms": 13.958,
+  "arc_vel_max_ms": 77.536
+}

@@ -1,0 +1,31 @@
+{
+  "mission_id": "MARS_PATHFINDER",
+  "batch": "mars_wave1",
+  "name_cn": "火星探路者",
+  "name_en": "Mars Pathfinder",
+  "agency": "NASA/JPL",
+  "cospar_id": "1996-068A",
+  "horizons_id": "-530",
+  "center": "sun",
+  "launch_utc": "1997-02-04T23:58:57.815Z",
+  "end_utc": "1997-07-02T23:58:56.815Z",
+  "total_tof_days": 148.0,
+  "initial_mass_kg": 890.0,
+  "dry_mass_kg": 800.0,
+  "final_mass_kg": 889.935,
+  "propellant_margin_kg": 89.935,
+  "inferred_arc_dv_sum_ms": 0.16,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-530)",
+    "cached_file": "data/flight_ephem/mars_wave1/MARS_PATHFINDER.txt",
+    "center": "sun",
+    "n_horizons_pts": 75,
+    "n_arcs": 8,
+    "arc_pos_rmse_km": 29.85,
+    "arc_pos_max_km": 81.55,
+    "arc_vel_rmse_ms": 0.04,
+    "arc_vel_max_ms": 0.111
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mission_id": "PEREGRINE_M1",
+  "batch": "lunar_modern_wave1",
+  "name_cn": "游隼一号 (Peregrine M1)",
+  "name_en": "Peregrine Mission One",
+  "agency": "Astrobotic/NASA",
+  "cospar_id": "2024-006A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2024-01-08T07:18:37.999Z",
+  "end_utc": "2024-01-18T19:18:37.999Z",
+  "total_tof_days": 10.5,
+  "initial_mass_kg": 1283.0,
+  "dry_mass_kg": 833.0,
+  "final_mass_kg": 1283.0,
+  "propellant_margin_kg": 450.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "Oxidizer leak reached lunar distance then reentered 2024-01-18; DE440s N-body HPOP."
+  }
+}

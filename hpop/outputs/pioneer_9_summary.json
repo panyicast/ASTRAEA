@@ -1,0 +1,23 @@
+{
+  "mission_id": "PIONEER_9",
+  "batch": "solar_helio_wave2",
+  "name_cn": "先驱者 9 号",
+  "name_en": "Pioneer 9",
+  "agency": "NASA",
+  "cospar_id": "1968-100A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1968-11-08T09:46:29.000Z",
+  "end_utc": "1969-09-02T09:46:29.000Z",
+  "total_tof_days": 298.0,
+  "initial_mass_kg": 65.36,
+  "dry_mass_kg": 65.1,
+  "final_mass_kg": 65.36,
+  "propellant_margin_kg": 0.26,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "0.75x0.99 AU, i=0.086 deg, P=297.6 d; DE440s N-body HPOP."
+  }
+}

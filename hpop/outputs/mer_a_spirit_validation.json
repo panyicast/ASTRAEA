@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-254)",
+  "cached_file": "data/flight_ephem/mars_wave1/MER_A_SPIRIT.txt",
+  "center": "sun",
+  "n_horizons_pts": 104,
+  "n_arcs": 11,
+  "arc_pos_rmse_km": 4535.27,
+  "arc_pos_max_km": 14451.41,
+  "arc_vel_rmse_ms": 5.233,
+  "arc_vel_max_ms": 16.316
+}

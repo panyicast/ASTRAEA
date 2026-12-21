@@ -1,0 +1,31 @@
+{
+  "mission_id": "ULYSSES",
+  "batch": "solar_helio_wave2",
+  "name_cn": "尤利西斯号",
+  "name_en": "Ulysses",
+  "agency": "ESA/NASA",
+  "cospar_id": "1990-090B",
+  "horizons_id": "-55",
+  "center": "sun",
+  "launch_utc": "1990-10-06T23:59:02.817Z",
+  "end_utc": "2009-06-20T23:58:53.815Z",
+  "total_tof_days": 6832.0,
+  "initial_mass_kg": 371.0,
+  "dry_mass_kg": 337.5,
+  "final_mass_kg": 346.804,
+  "propellant_margin_kg": 9.304,
+  "inferred_arc_dv_sum_ms": 145.51,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-55)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/ULYSSES.txt",
+    "center": "sun",
+    "n_horizons_pts": 489,
+    "n_arcs": 98,
+    "arc_pos_rmse_km": 49144.59,
+    "arc_pos_max_km": 447957.71,
+    "arc_vel_rmse_ms": 8.963,
+    "arc_vel_max_ms": 87.031
+  }
+}

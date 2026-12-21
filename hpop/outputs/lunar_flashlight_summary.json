@@ -1,0 +1,31 @@
+{
+  "mission_id": "LUNAR_FLASHLIGHT",
+  "batch": "lunar_modern_wave1",
+  "name_cn": "月球手电筒",
+  "name_en": "Lunar Flashlight",
+  "agency": "NASA/JPL",
+  "cospar_id": "2022-168B",
+  "horizons_id": "-164",
+  "center": "earth",
+  "launch_utc": "2022-12-11T23:58:50.816Z",
+  "end_utc": "2023-05-10T23:58:50.814Z",
+  "total_tof_days": 150.0,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.0,
+  "final_mass_kg": 13.892,
+  "propellant_margin_kg": 1.892,
+  "inferred_arc_dv_sum_ms": 16.69,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-164)",
+    "cached_file": "data/flight_ephem/lunar_modern_wave1/LUNAR_FLASHLIGHT.txt",
+    "center": "earth",
+    "n_horizons_pts": 151,
+    "n_arcs": 30,
+    "arc_pos_rmse_km": 346.56,
+    "arc_pos_max_km": 1343.58,
+    "arc_vel_rmse_ms": 1.349,
+    "arc_vel_max_ms": 5.559
+  }
+}

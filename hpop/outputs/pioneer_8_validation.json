@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-20)",
+  "cached_file": "data/flight_ephem/solar_helio_wave2/PIONEER_8.txt",
+  "center": "sun",
+  "n_horizons_pts": 92,
+  "n_arcs": 7,
+  "arc_pos_rmse_km": 8665.98,
+  "arc_pos_max_km": 9840.39,
+  "arc_vel_rmse_ms": 1.889,
+  "arc_vel_max_ms": 2.132
+}

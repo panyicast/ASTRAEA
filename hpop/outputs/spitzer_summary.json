@@ -1,0 +1,31 @@
+{
+  "mission_id": "SPITZER",
+  "batch": "solar_helio_wave2",
+  "name_cn": "斯皮策空间望远镜",
+  "name_en": "Spitzer Space Telescope",
+  "agency": "NASA/JPL",
+  "cospar_id": "2003-038A",
+  "horizons_id": "-79",
+  "center": "sun",
+  "launch_utc": "2003-08-25T23:58:55.817Z",
+  "end_utc": "2020-01-28T23:58:50.815Z",
+  "total_tof_days": 6000.0,
+  "initial_mass_kg": 950.0,
+  "dry_mass_kg": 884.0,
+  "final_mass_kg": 941.008,
+  "propellant_margin_kg": 57.008,
+  "inferred_arc_dv_sum_ms": 20.52,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-79)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/SPITZER.txt",
+    "center": "sun",
+    "n_horizons_pts": 401,
+    "n_arcs": 34,
+    "arc_pos_rmse_km": 7637.86,
+    "arc_pos_max_km": 38663.63,
+    "arc_vel_rmse_ms": 1.459,
+    "arc_vel_max_ms": 7.357
+  }
+}

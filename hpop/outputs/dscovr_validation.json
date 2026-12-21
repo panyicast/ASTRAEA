@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-78)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/DSCOVR.txt",
+  "center": "earth",
+  "n_horizons_pts": 865,
+  "n_arcs": 432,
+  "arc_pos_rmse_km": 2100.01,
+  "arc_pos_max_km": 33383.35,
+  "arc_vel_rmse_ms": 8.215,
+  "arc_vel_max_ms": 166.711
+}

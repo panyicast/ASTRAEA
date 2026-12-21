@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-95)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/TESS.txt",
+  "center": "earth",
+  "n_horizons_pts": 1556,
+  "n_arcs": 1555,
+  "arc_pos_rmse_km": 13258.02,
+  "arc_pos_max_km": 336071.96,
+  "arc_vel_rmse_ms": 119.472,
+  "arc_vel_max_ms": 3157.188
+}

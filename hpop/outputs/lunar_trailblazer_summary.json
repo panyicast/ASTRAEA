@@ -1,0 +1,23 @@
+{
+  "mission_id": "LUNAR_TRAILBLAZER",
+  "batch": "lunar_modern_wave1",
+  "name_cn": "月球开拓者号",
+  "name_en": "Lunar Trailblazer",
+  "agency": "NASA/Caltech",
+  "cospar_id": "2025-038C",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2025-02-27T00:16:29.999Z",
+  "end_utc": "2025-03-29T00:16:29.999Z",
+  "total_tof_days": 30.0,
+  "initial_mass_kg": 200.0,
+  "dry_mass_kg": 180.0,
+  "final_mass_kg": 200.0,
+  "propellant_margin_kg": 20.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "NAIF -243; IM-2 rideshare lost ~12 h post-launch; DE440s N-body HPOP."
+  }
+}

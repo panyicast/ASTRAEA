@@ -1,0 +1,31 @@
+{
+  "mission_id": "LISA_PATHFINDER",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "丽莎探路者",
+  "name_en": "LISA Pathfinder",
+  "agency": "ESA",
+  "cospar_id": "2015-070A",
+  "horizons_id": "-141043",
+  "center": "earth",
+  "launch_utc": "2015-12-14T23:58:51.816Z",
+  "end_utc": "2017-06-27T23:58:50.815Z",
+  "total_tof_days": 561.0,
+  "initial_mass_kg": 1906.0,
+  "dry_mass_kg": 1650.0,
+  "final_mass_kg": 1901.705,
+  "propellant_margin_kg": 251.705,
+  "inferred_arc_dv_sum_ms": 6.42,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-141043)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/LISA_PATHFINDER.txt",
+    "center": "earth",
+    "n_horizons_pts": 188,
+    "n_arcs": 32,
+    "arc_pos_rmse_km": 418.57,
+    "arc_pos_max_km": 2043.58,
+    "arc_vel_rmse_ms": 0.478,
+    "arc_vel_max_ms": 1.983
+  }
+}

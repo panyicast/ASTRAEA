@@ -1,0 +1,31 @@
+{
+  "mission_id": "MARCO_A_WALLE",
+  "batch": "mars_wave1",
+  "name_cn": "MarCO-A (Wall-E)",
+  "name_en": "MarCO-A (Wall-E)",
+  "agency": "NASA/JPL",
+  "cospar_id": "2018-042B",
+  "horizons_id": "-65",
+  "center": "sun",
+  "launch_utc": "2018-05-05T23:58:50.814Z",
+  "end_utc": "2018-12-19T23:58:50.816Z",
+  "total_tof_days": 228.0,
+  "initial_mass_kg": 13.5,
+  "dry_mass_kg": 11.5,
+  "final_mass_kg": 13.217,
+  "propellant_margin_kg": 1.717,
+  "inferred_arc_dv_sum_ms": 10.38,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-65)",
+    "cached_file": "data/flight_ephem/mars_wave1/MARCO_A_WALLE.txt",
+    "center": "sun",
+    "n_horizons_pts": 115,
+    "n_arcs": 12,
+    "arc_pos_rmse_km": 2400.94,
+    "arc_pos_max_km": 7275.07,
+    "arc_vel_rmse_ms": 1.41,
+    "arc_vel_max_ms": 3.595
+  }
+}

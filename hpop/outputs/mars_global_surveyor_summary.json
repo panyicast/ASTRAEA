@@ -1,0 +1,23 @@
+{
+  "mission_id": "MARS_GLOBAL_SURVEYOR",
+  "batch": "mars_wave1",
+  "name_cn": "火星全球探勘者号",
+  "name_en": "Mars Global Surveyor",
+  "agency": "NASA/JPL",
+  "cospar_id": "1996-062A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1996-11-07T17:00:00.000Z",
+  "end_utc": "1997-09-11T01:17:00.000Z",
+  "total_tof_days": 307.35,
+  "initial_mass_kg": 1030.5,
+  "dry_mass_kg": 670.0,
+  "final_mass_kg": 1030.5,
+  "propellant_margin_kg": 360.5,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "NAIF/PDS MGS SPK cataloged (mgsp_1000); heliocentric Lambert→DE440s HPOP cruise."
+  }
+}

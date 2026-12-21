@@ -1,0 +1,31 @@
+{
+  "mission_id": "MSL_CURIOSITY",
+  "batch": "mars_wave1",
+  "name_cn": "好奇号 (MSL)",
+  "name_en": "MSL Curiosity",
+  "agency": "NASA/JPL",
+  "cospar_id": "2011-070A",
+  "horizons_id": "-76",
+  "center": "sun",
+  "launch_utc": "2011-11-26T23:58:53.817Z",
+  "end_utc": "2012-08-04T23:58:52.816Z",
+  "total_tof_days": 252.0,
+  "initial_mass_kg": 3893.0,
+  "dry_mass_kg": 3400.0,
+  "final_mass_kg": 3880.759,
+  "propellant_margin_kg": 480.759,
+  "inferred_arc_dv_sum_ms": 6.89,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-76)",
+    "cached_file": "data/flight_ephem/mars_wave1/MSL_CURIOSITY.txt",
+    "center": "sun",
+    "n_horizons_pts": 85,
+    "n_arcs": 9,
+    "arc_pos_rmse_km": 2337.69,
+    "arc_pos_max_km": 6783.27,
+    "arc_vel_rmse_ms": 1.89,
+    "arc_vel_max_ms": 5.603
+  }
+}

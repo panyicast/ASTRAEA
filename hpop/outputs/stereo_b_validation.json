@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-235)",
+  "cached_file": "data/flight_ephem/solar_helio_wave2/STEREO_B.txt",
+  "center": "sun",
+  "n_horizons_pts": 858,
+  "n_arcs": 429,
+  "arc_pos_rmse_km": 6275.59,
+  "arc_pos_max_km": 98958.31,
+  "arc_vel_rmse_ms": 4.925,
+  "arc_vel_max_ms": 57.612
+}

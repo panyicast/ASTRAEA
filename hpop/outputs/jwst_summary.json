@@ -1,0 +1,31 @@
+{
+  "mission_id": "JWST",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "詹姆斯·韦伯望远镜",
+  "name_en": "James Webb Space Telescope",
+  "agency": "NASA/ESA/CSA",
+  "cospar_id": "2021-130A",
+  "horizons_id": "-170",
+  "center": "earth",
+  "launch_utc": "2022-01-24T23:58:50.815Z",
+  "end_utc": "2026-12-17T23:58:50.816Z",
+  "total_tof_days": 1788.0,
+  "initial_mass_kg": 6161.0,
+  "dry_mass_kg": 5860.0,
+  "final_mass_kg": 6115.224,
+  "propellant_margin_kg": 255.224,
+  "inferred_arc_dv_sum_ms": 21.21,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-170)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/JWST.txt",
+    "center": "earth",
+    "n_horizons_pts": 597,
+    "n_arcs": 298,
+    "arc_pos_rmse_km": 22.09,
+    "arc_pos_max_km": 148.31,
+    "arc_vel_rmse_ms": 0.087,
+    "arc_vel_max_ms": 0.546
+  }
+}

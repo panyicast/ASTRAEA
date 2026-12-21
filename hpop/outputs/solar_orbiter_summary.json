@@ -1,0 +1,31 @@
+{
+  "mission_id": "SOLAR_ORBITER",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "太阳轨道器",
+  "name_en": "Solar Orbiter",
+  "agency": "ESA/NASA",
+  "cospar_id": "2020-010A",
+  "horizons_id": "-144",
+  "center": "sun",
+  "launch_utc": "2020-02-10T23:58:50.814Z",
+  "end_utc": "2026-12-15T23:58:50.816Z",
+  "total_tof_days": 2500.0,
+  "initial_mass_kg": 1800.0,
+  "dry_mass_kg": 1550.0,
+  "final_mass_kg": 1741.31,
+  "propellant_margin_kg": 191.31,
+  "inferred_arc_dv_sum_ms": 94.27,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-144)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/SOLAR_ORBITER.txt",
+    "center": "sun",
+    "n_horizons_pts": 501,
+    "n_arcs": 100,
+    "arc_pos_rmse_km": 5890.68,
+    "arc_pos_max_km": 56263.57,
+    "arc_vel_rmse_ms": 4.301,
+    "arc_vel_max_ms": 38.586
+  }
+}

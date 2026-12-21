@@ -1,0 +1,31 @@
+{
+  "mission_id": "ACE",
+  "batch": "solar_helio_wave2",
+  "name_cn": "高级成分探测器",
+  "name_en": "ACE",
+  "agency": "NASA",
+  "cospar_id": "1997-045A",
+  "horizons_id": "-92",
+  "center": "earth",
+  "launch_utc": "2006-07-02T23:58:54.815Z",
+  "end_utc": "2026-12-14T23:58:50.816Z",
+  "total_tof_days": 7470.0,
+  "initial_mass_kg": 757.0,
+  "dry_mass_kg": 562.0,
+  "final_mass_kg": 676.802,
+  "propellant_margin_kg": 114.802,
+  "inferred_arc_dv_sum_ms": 241.6,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-92)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/ACE.txt",
+    "center": "earth",
+    "n_horizons_pts": 499,
+    "n_arcs": 83,
+    "arc_pos_rmse_km": 7369.1,
+    "arc_pos_max_km": 29834.72,
+    "arc_vel_rmse_ms": 3.986,
+    "arc_vel_max_ms": 16.409
+  }
+}

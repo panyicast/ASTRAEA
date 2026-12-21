@@ -1,0 +1,31 @@
+{
+  "mission_id": "BIOSENTINEL",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "生物哨兵",
+  "name_en": "BioSentinel",
+  "agency": "NASA Ames",
+  "cospar_id": "2022-156F",
+  "horizons_id": "-70007",
+  "center": "sun",
+  "launch_utc": "2022-11-16T23:58:50.817Z",
+  "end_utc": "2026-12-15T23:58:50.816Z",
+  "total_tof_days": 1490.0,
+  "initial_mass_kg": 13.0,
+  "dry_mass_kg": 12.0,
+  "final_mass_kg": 12.588,
+  "propellant_margin_kg": 0.588,
+  "inferred_arc_dv_sum_ms": 15.78,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-70007)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/BIOSENTINEL.txt",
+    "center": "sun",
+    "n_horizons_pts": 299,
+    "n_arcs": 30,
+    "arc_pos_rmse_km": 4702.61,
+    "arc_pos_max_km": 13751.73,
+    "arc_vel_rmse_ms": 0.863,
+    "arc_vel_max_ms": 2.484
+  }
+}

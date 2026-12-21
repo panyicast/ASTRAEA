@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-66)",
+  "cached_file": "data/flight_ephem/mars_wave1/MARCO_B_EVA.txt",
+  "center": "sun",
+  "n_horizons_pts": 115,
+  "n_arcs": 12,
+  "arc_pos_rmse_km": 3462.69,
+  "arc_pos_max_km": 7407.74,
+  "arc_vel_rmse_ms": 2.287,
+  "arc_vel_max_ms": 4.24
+}

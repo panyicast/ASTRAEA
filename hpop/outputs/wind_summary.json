@@ -1,0 +1,31 @@
+{
+  "mission_id": "WIND",
+  "batch": "solar_helio_wave2",
+  "name_cn": "风号",
+  "name_en": "Wind",
+  "agency": "NASA",
+  "cospar_id": "1994-071A",
+  "horizons_id": "-8",
+  "center": "earth",
+  "launch_utc": "2004-05-31T23:58:55.815Z",
+  "end_utc": "2026-12-14T23:58:50.816Z",
+  "total_tof_days": 8232.0,
+  "initial_mass_kg": 1250.0,
+  "dry_mass_kg": 950.0,
+  "final_mass_kg": 950.001,
+  "propellant_margin_kg": 0.001,
+  "inferred_arc_dv_sum_ms": 1398.79,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-8)",
+    "cached_file": "data/flight_ephem/solar_helio_wave2/WIND.txt",
+    "center": "earth",
+    "n_horizons_pts": 1373,
+    "n_arcs": 686,
+    "arc_pos_rmse_km": 14918.49,
+    "arc_pos_max_km": 293718.81,
+    "arc_vel_rmse_ms": 20.886,
+    "arc_vel_max_ms": 322.704
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mission_id": "MARS_CLIMATE_ORBITER",
+  "batch": "mars_wave1",
+  "name_cn": "火星气候轨道器",
+  "name_en": "Mars Climate Orbiter",
+  "agency": "NASA/JPL",
+  "cospar_id": "1998-073A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1998-12-11T18:45:51.000Z",
+  "end_utc": "1999-09-23T09:00:45.999Z",
+  "total_tof_days": 285.59,
+  "initial_mass_kg": 629.0,
+  "dry_mass_kg": 338.0,
+  "final_mass_kg": 629.0,
+  "propellant_margin_kg": 291.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "NAIF MCO SPK cataloged (mco_cruise.bsp); heliocentric Lambert→DE440s HPOP cruise."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "mission_id": "PLANCK",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "普朗克空间天文台",
+  "name_en": "Planck Space Observatory",
+  "agency": "ESA",
+  "cospar_id": "2009-026B",
+  "horizons_id": "-489",
+  "center": "earth",
+  "launch_utc": "2009-07-04T23:58:53.816Z",
+  "end_utc": "2013-10-20T23:58:52.817Z",
+  "total_tof_days": 1569.0,
+  "initial_mass_kg": 1950.0,
+  "dry_mass_kg": 1750.0,
+  "final_mass_kg": 1827.213,
+  "propellant_margin_kg": 77.213,
+  "inferred_arc_dv_sum_ms": 146.69,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-489)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/PLANCK.txt",
+    "center": "earth",
+    "n_horizons_pts": 524,
+    "n_arcs": 262,
+    "arc_pos_rmse_km": 757.92,
+    "arc_pos_max_km": 11201.71,
+    "arc_vel_rmse_ms": 6.458,
+    "arc_vel_max_ms": 102.789
+  }
+}

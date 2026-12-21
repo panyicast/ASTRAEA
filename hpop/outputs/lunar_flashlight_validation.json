@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-164)",
+  "cached_file": "data/flight_ephem/lunar_modern_wave1/LUNAR_FLASHLIGHT.txt",
+  "center": "earth",
+  "n_horizons_pts": 151,
+  "n_arcs": 30,
+  "arc_pos_rmse_km": 346.56,
+  "arc_pos_max_km": 1343.58,
+  "arc_vel_rmse_ms": 1.349,
+  "arc_vel_max_ms": 5.559
+}

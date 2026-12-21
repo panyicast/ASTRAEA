@@ -1,0 +1,23 @@
+{
+  "mission_id": "VIKING_2",
+  "batch": "mars_wave1",
+  "name_cn": "海盗 2 号",
+  "name_en": "Viking 2",
+  "agency": "NASA/JPL",
+  "cospar_id": "1975-083A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1975-09-09T18:38:59.999Z",
+  "end_utc": "1976-08-07T11:58:00.000Z",
+  "total_tof_days": 332.72,
+  "initial_mass_kg": 3530.0,
+  "dry_mass_kg": 1455.0,
+  "final_mass_kg": 3530.0,
+  "propellant_margin_kg": 2075.0,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "NAIF VIKING SPK cataloged (vl2.bsp, vo2_rcon.bsp); heliocentric Lambert→DE440s HPOP cruise."
+  }
+}

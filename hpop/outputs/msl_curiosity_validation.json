@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-76)",
+  "cached_file": "data/flight_ephem/mars_wave1/MSL_CURIOSITY.txt",
+  "center": "sun",
+  "n_horizons_pts": 85,
+  "n_arcs": 9,
+  "arc_pos_rmse_km": 2337.69,
+  "arc_pos_max_km": 6783.27,
+  "arc_vel_rmse_ms": 1.89,
+  "arc_vel_max_ms": 5.603
+}

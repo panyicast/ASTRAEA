@@ -1,0 +1,23 @@
+{
+  "mission_id": "HELIOS_1",
+  "batch": "solar_helio_wave2",
+  "name_cn": "太阳神 1 号",
+  "name_en": "Helios 1",
+  "agency": "NASA/DFVLR",
+  "cospar_id": "1974-097A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1974-12-10T07:11:00.999Z",
+  "end_utc": "1975-12-25T07:11:00.999Z",
+  "total_tof_days": 380.0,
+  "initial_mass_kg": 371.2,
+  "dry_mass_kg": 365.0,
+  "final_mass_kg": 371.2,
+  "propellant_margin_kg": 6.2,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "0.31x0.99 AU, P=190.15 d (NAIF HELIOS SPK cataloged); DE440s N-body HPOP."
+  }
+}

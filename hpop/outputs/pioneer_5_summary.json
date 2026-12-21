@@ -1,0 +1,23 @@
+{
+  "mission_id": "PIONEER_5",
+  "batch": "solar_helio_wave2",
+  "name_cn": "先驱者 5 号",
+  "name_en": "Pioneer 5",
+  "agency": "NASA/DoD",
+  "cospar_id": "1960-001A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1960-03-11T13:00:06.999Z",
+  "end_utc": "1960-06-26T13:00:07.001Z",
+  "total_tof_days": 107.0,
+  "initial_mass_kg": 43.2,
+  "dry_mass_kg": 43.0,
+  "final_mass_kg": 43.2,
+  "propellant_margin_kg": 0.2,
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+    "note": "0.806x0.992 AU, i=3.35 deg, P=311.6 d; DE440s N-body HPOP."
+  }
+}

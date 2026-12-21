@@ -1,0 +1,31 @@
+{
+  "mission_id": "GAIA",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "盖亚空间望远镜",
+  "name_en": "Gaia",
+  "agency": "ESA",
+  "cospar_id": "2013-074A",
+  "horizons_id": "-139479",
+  "center": "earth",
+  "launch_utc": "2014-01-09T23:58:52.815Z",
+  "end_utc": "2025-03-22T23:58:50.814Z",
+  "total_tof_days": 4090.0,
+  "initial_mass_kg": 2029.0,
+  "dry_mass_kg": 1600.0,
+  "final_mass_kg": 1912.049,
+  "propellant_margin_kg": 312.049,
+  "inferred_arc_dv_sum_ms": 130.99,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-139479)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/GAIA.txt",
+    "center": "earth",
+    "n_horizons_pts": 819,
+    "n_arcs": 409,
+    "arc_pos_rmse_km": 885.32,
+    "arc_pos_max_km": 15485.49,
+    "arc_vel_rmse_ms": 1.853,
+    "arc_vel_max_ms": 33.482
+  }
+}

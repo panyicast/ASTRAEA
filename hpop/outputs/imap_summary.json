@@ -1,0 +1,31 @@
+{
+  "mission_id": "IMAP",
+  "batch": "solar_l1_l2_wave1",
+  "name_cn": "星际测绘与加速探测器",
+  "name_en": "IMAP",
+  "agency": "NASA/Princeton",
+  "cospar_id": "2025-215A",
+  "horizons_id": "-43",
+  "center": "earth",
+  "launch_utc": "2025-09-24T23:58:50.817Z",
+  "end_utc": "2026-12-18T23:58:50.816Z",
+  "total_tof_days": 450.0,
+  "initial_mass_kg": 900.0,
+  "dry_mass_kg": 760.0,
+  "final_mass_kg": 822.457,
+  "propellant_margin_kg": 62.457,
+  "inferred_arc_dv_sum_ms": 198.8,
+  "converged": true,
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-43)",
+    "cached_file": "data/flight_ephem/solar_l1_l2_wave1/IMAP.txt",
+    "center": "earth",
+    "n_horizons_pts": 226,
+    "n_arcs": 38,
+    "arc_pos_rmse_km": 3566.87,
+    "arc_pos_max_km": 15786.66,
+    "arc_vel_rmse_ms": 25.812,
+    "arc_vel_max_ms": 157.901
+  }
+}

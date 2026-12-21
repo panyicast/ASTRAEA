@@ -1190,6 +1190,27 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("transearth", "月地返回滑行段", "Transearth Coast", "#818cf8"),
     ("return", "自由返回地球段", "Earth Return Leg", "#818cf8"),
     ("entry", "再入走廊段", "Earth Entry Corridor", "#f43f5e"),
+    # Mars Wave 1, Solar/L1-L2 Wave 1, Solar/Helio Wave 2 & Lunar Modern Wave 1
+    ("cislunar_flyby_escape", "地月飞掠逃逸段", "Cislunar Flyby & Escape", "#38bdf8"),
+    ("cislunar_transfer", "地月转移飞行段", "Cislunar Transfer", "#60a5fa"),
+    ("coronal_perihelion_orbit", "日冕近日点探测轨", "Coronal Perihelion Orbit", "#f59e0b"),
+    ("earth_trailing_heliocentric", "尾随地球日心轨", "Earth-Trailing Heliocentric", "#22d3ee"),
+    ("heliocentric_cruise", "日心巡航段", "Heliocentric Cruise", "#38bdf8"),
+    ("heliocentric_leading", "前导地球日心轨 (STEREO-A)", "Earth-Leading Heliocentric", "#10b981"),
+    ("heliocentric_trailing", "尾随地球日心轨 (STEREO-B)", "Earth-Trailing Heliocentric", "#06b6d4"),
+    ("inclined_heliocentric", "大倾角日心探测轨", "Inclined Heliocentric Orbit", "#a78bfa"),
+    ("interplanetary_cruise", "行星际巡航段", "Interplanetary Cruise", "#60a5fa"),
+    ("interplanetary_flyby", "行星际飞越段", "Interplanetary Flyby", "#f97316"),
+    ("l2_loiter_and_mars_cruise", "日地 L2 驻留与赴火巡航", "Sun-Earth L2 Loiter & Mars Cruise", "#fb7185"),
+    ("lunar_resonant_heo", "月球共振高椭圆轨 (TESS)", "Lunar-Resonant HEO (TESS)", "#2dd4bf"),
+    ("mars_cruise", "地火转移巡航段", "Earth-Mars Cruise", "#ef4444"),
+    ("solar_polar_orbit", "太阳极区大倾角轨", "Solar Polar Orbit", "#eab308"),
+    ("sun_earth_l1_halo", "日地 L1 Halo 轨道", "Sun-Earth L1 Halo Orbit", "#f59e0b"),
+    ("sun_earth_l1_halo_return", "日地 L1 Halo 与返回段", "Sun-Earth L1 Halo & Return", "#fb923c"),
+    ("sun_earth_l1_lissajous", "日地 L1 Lissajous 轨道", "Sun-Earth L1 Lissajous Orbit", "#facc15"),
+    ("sun_earth_l2_halo", "日地 L2 Halo 轨道", "Sun-Earth L2 Halo Orbit", "#34d399"),
+    ("sun_earth_l2_lissajous", "日地 L2 Lissajous 轨道", "Sun-Earth L2 Lissajous Orbit", "#10b981"),
+    ("sun_earth_l2_transfer", "日地 L2 转移段", "Sun-Earth L2 Transfer", "#818cf8"),
 ]
 
 
@@ -6581,6 +6602,155 @@ def build_chandrayaan1_package(ephem: DE440Ephemeris, traj_dir: pathlib.Path) ->
     }]
 
 
+def build_wave_packages(
+    ephem: DE440Ephemeris,
+    traj_dir: pathlib.Path,
+    only_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Build Mars Wave 1, Solar/L1-L2 Wave 1, Solar/Helio Wave 2 & Lunar Modern Wave 1 packages (56 missions)."""
+    out_catalog: list[dict[str, Any]] = []
+    batch_map = {
+        "mars_wave1": ("outer", "mars", "火星探测", "火星转移/飞掠重构轨", "Mars Transfer / Flyby", "#ef4444"),
+        "solar_l1_l2_wave1": ("outer", "solar_helio", "太阳 / 深空天文台", "日地 L1/L2 或日心科学轨", "Sun-Earth L1/L2 / Helio Science", "#f59e0b"),
+        "solar_helio_wave2": ("outer", "solar_helio", "太阳 / 深空天文台", "经典日心 / L1-L2 巡航轨", "Classic Helio / L1-L2 Cruise", "#10b981"),
+        "lunar_modern_wave1": (None, "intl_lunar", "国际探月", "现代商业/立方星探月轨", "Modern Commercial / CubeSat Lunar", "#38bdf8"),
+    }
+    print("11) Building Wave packages (Mars / Solar / Modern Lunar, 56 missions) ...")
+    summaries = sorted((HPOP_ROOT / "outputs").glob("*_summary.json"))
+    for sp in summaries:
+        item = json.loads(sp.read_text(encoding="utf-8"))
+        if not isinstance(item, dict):
+            continue
+        batch = item.get("batch")
+        if batch not in batch_map:
+            continue
+        mid = item["mission_id"]
+        if only_ids and mid not in only_ids:
+            continue
+        csv_path = traj_dir / f"{mid}_full.csv"
+        if not csv_path.exists():
+            print(f"  [SKIP] Missing CSV for {mid}")
+            continue
+        vp = HPOP_ROOT / "outputs" / f"{mid.lower()}_validation.json"
+        val = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
+        domain, cat, cat_cn, orbit_cn, orbit_en, color = batch_map[batch]
+        tr = read_voyager_csv_trajectory(csv_path, ephem=ephem)
+        min_jd, max_jd = tr["start_jd"], tr["end_jd"]
+        e_jds = np.linspace(min_jd, min_jd + 365.25, 96)
+        j_jds = np.linspace(min_jd, min_jd + 4332.6, 128)
+        helio_orbits = {
+            "earth": [[round(float(c), 1) for c in ephem.earth_heliocentric_state(float(j))[0]] for j in e_jds],
+            "jupiter": [[round(float(c), 1) for c in ephem.jupiter_heliocentric_state(float(j))[0]] for j in j_jds],
+        }
+        hz_val = item.get("horizons_validation") or val
+        benchmarks: list[dict[str, str]] = []
+        if hz_val.get("compared"):
+            benchmarks.append({
+                "metric": f"JPL Horizons 分段定轨残差 ({hz_val.get('n_arcs', '?')} 弧段)",
+                "historical": str(hz_val.get("source", "JPL Horizons")),
+                "reconstructed": (
+                    f"位置 RMSE {hz_val.get('arc_pos_rmse_km', 0):,.2f} km "
+                    f"(最大 {hz_val.get('arc_pos_max_km', 0):,.2f} km), "
+                    f"速度 RMSE {hz_val.get('arc_vel_rmse_ms', 0):.3f} m/s"
+                ),
+            })
+        else:
+            benchmarks.append({
+                "metric": "公开实测星历排查结论",
+                "historical": "Horizons 无可用星历记录 / 需后续接入 NAIF SPK",
+                "reconstructed": str(item.get("notes", "DE440s DOP853 弹道重构")),
+            })
+        dv_val = float(item.get("inferred_arc_dv_sum_ms", item.get("total_dv_ms", 0.0)))
+        wet_kg = float(item.get("initial_mass_kg", tr.get("mass_initial_kg", 0.0)))
+        dry_kg = float(item.get("dry_mass_kg", 0.0))
+        fin_kg = float(item.get("final_mass_kg", tr.get("mass_final_kg", wet_kg)))
+        year = int(str(item.get("launch_utc", "2000"))[:4])
+        pkg: dict[str, Any] = {
+            "mission_id": mid,
+            "category": cat,
+            "category_cn": cat_cn,
+            "name_cn": item.get("name_cn", mid),
+            "name_en": item.get("name_en", mid),
+            "agency": item.get("agency", ""),
+            "cospar_id": item.get("cospar_id", ""),
+            "year": year,
+            "launch_utc": item.get("launch_utc", ""),
+            "orbit_type_cn": orbit_cn,
+            "orbit_type_en": orbit_en,
+            "description_cn": (
+                f"{item.get('name_cn', mid)}（{item.get('agency', '')}，{year}）："
+                f"基于 DE440s / DOP853 统一高精度力学模型重构的轨迹数据。"
+                + (f" 对齐 {hz_val.get('source')}，位置 RMSE {hz_val.get('arc_pos_rmse_km', 0):,.2f} km。" if hz_val.get("compared") else " 当前为弹道重构版本，待后续接入更多 NAIF/PDS SPK 对比。")
+            ),
+            "converged": bool(item.get("converged", True)),
+            "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
+            "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
+            "helio_orbits": helio_orbits,
+            "spacecraft": {
+                "wet_mass_kg": wet_kg,
+                "dry_mass_kg": dry_kg,
+                "final_mass_kg": fin_kg,
+                "source": str(hz_val.get("source", "Mission Dossier / DE440s")),
+            },
+            "spacecraft_image": get_spacecraft_image_meta(mid),
+            "metrics": {
+                "tof_days": round(float(item.get("total_tof_days", tr["tof_days"])), 2),
+                "total_dv_ms": round(dv_val, 2),
+                "spacecraft_dv_ms": round(dv_val, 2),
+                "propellant_used_kg": round(max(0.0, wet_kg - fin_kg), 2),
+                "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 1),
+                "mass_initial_kg": wet_kg,
+                "mass_final_kg": fin_kg,
+            },
+            "benchmarks": benchmarks,
+            "maneuvers": [],
+            "phases": tr["phases"],
+            "references": [],
+            "hpop_model": {
+                "ephemeris": "JPL DE440s (ICRF)",
+                "earth_gravity": "EGM96 8×8 (Pines, Earth-centered arcs)",
+                "third_bodies": "太阳、月球与主要行星 N 体引力摄动",
+                "non_gravitational": "双锥形太阳光压 (SRP) + 1PN 相对论 (地心弧段)",
+                "integrator": "SciPy DOP853 (rtol=1e-10~1e-11)",
+            },
+            "trajectory": tr["series"],
+            "branches": [
+                {
+                    "branch_id": "primary",
+                    "name_cn": item.get("name_cn", mid),
+                    "name_en": item.get("name_en", mid),
+                    "is_primary": True,
+                    "color": color,
+                }
+            ],
+        }
+        if domain is not None:
+            pkg["domain"] = domain
+        (MISSIONS_OUT / f"{mid}.json").write_text(
+            json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        entry: dict[str, Any] = {
+            "mission_id": mid,
+            "category": cat,
+            "category_cn": cat_cn,
+            "name_cn": pkg["name_cn"],
+            "name_en": pkg["name_en"],
+            "agency": pkg["agency"],
+            "year": year,
+            "launch_utc": pkg["launch_utc"],
+            "orbit_type_cn": orbit_cn,
+            "tof_days": pkg["metrics"]["tof_days"],
+            "total_dv_ms": round(dv_val, 1),
+            "phase_count": len(tr["phases"]),
+            "converged": bool(pkg["converged"]),
+        }
+        if domain is not None:
+            entry["domain"] = domain
+        out_catalog.append(entry)
+        print(f"  [OK] {mid} ({pkg['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases")
+    return out_catalog
+
+
 def build_all(only_mars: bool = False) -> None:
     DATA_OUT.mkdir(parents=True, exist_ok=True)
     MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
@@ -7713,6 +7883,24 @@ if __name__ == "__main__":
             prev["missions"] = catalog
             cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"\nDone (--only-inner)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+        finally:
+            ephem.close()
+    elif "--only-waves" in sys.argv:
+        DATA_OUT.mkdir(parents=True, exist_ok=True)
+        MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
+        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
+        ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
+        try:
+            cat_path = DATA_OUT / "catalog.json"
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            wave_items = build_wave_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids)
+            wave_ids = {m["mission_id"] for m in wave_items}
+            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in wave_ids]
+            catalog.extend(wave_items)
+            prev["mission_count"] = len(catalog)
+            prev["missions"] = catalog
+            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"\nDone (--only-waves)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
         finally:
             ephem.close()
     else:

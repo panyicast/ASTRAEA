@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-486)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/HERSCHEL.txt",
+  "center": "earth",
+  "n_horizons_pts": 299,
+  "n_arcs": 50,
+  "arc_pos_rmse_km": 16474.75,
+  "arc_pos_max_km": 98221.25,
+  "arc_vel_rmse_ms": 16.901,
+  "arc_vel_max_ms": 110.003
+}

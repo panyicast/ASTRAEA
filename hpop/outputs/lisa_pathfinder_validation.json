@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-141043)",
+  "cached_file": "data/flight_ephem/solar_l1_l2_wave1/LISA_PATHFINDER.txt",
+  "center": "earth",
+  "n_horizons_pts": 188,
+  "n_arcs": 32,
+  "arc_pos_rmse_km": 418.57,
+  "arc_pos_max_km": 2043.58,
+  "arc_vel_rmse_ms": 0.478,
+  "arc_vel_max_ms": 1.983
+}
