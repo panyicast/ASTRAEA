@@ -28,6 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 papers = ["pypdf>=4.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://panyicast.github.io/ASTRAEA/"
@@ -36,3 +37,11 @@ Issues = "https://github.com/panyicast/ASTRAEA/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

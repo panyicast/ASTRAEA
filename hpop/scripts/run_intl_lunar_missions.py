@@ -159,6 +159,7 @@ def main() -> None:
     (out_dir / "intl_lunar_summary.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     if failures:
         log(f"DONE WITH FAILURES: {failures}")
+        sys.exit(1)
     else:
         log("ALL 6 INTERNATIONAL & ARTEMIS LUNAR MISSIONS CONVERGED AND EXPORTED SUCCESSFULLY.")
 
