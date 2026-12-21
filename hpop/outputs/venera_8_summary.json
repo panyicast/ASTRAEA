@@ -1,0 +1,62 @@
+{
+  "mission_id": "VENERA_8",
+  "name_cn": "金星 8 号 (Venera 8 · 首次金星昼面软着陆)",
+  "name_en": "Venera 8 (First Dayside Venus Soft Landing & Photometry)",
+  "cospar_id": "1972-021A",
+  "bus_series": "3V (V-72) No. 670",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1972-03-27T04:15:01.000Z",
+  "end_utc": "1972-07-22T08:56:02.884Z",
+  "c3_km2_s2": 12.742,
+  "total_tof_days": 117.195,
+  "initial_mass_kg": 1184.0,
+  "dry_mass_kg": 1149.0,
+  "lander_mass_kg": 495.0,
+  "final_mass_kg": 1171.141,
+  "propellant_margin_kg": 22.141,
+  "total_dv_ms": 29.13,
+  "converged": true,
+  "entry_interface": {
+    "entry_utc": "1972-07-22T08:56:02.884Z",
+    "entry_alt_km": 135.0,
+    "entry_velocity_kms": 11.63,
+    "entry_fpa_deg": -47.1,
+    "historical_entry_utc": "1972-07-22T08:37:00Z",
+    "historical_entry_velocity_kms": 11.58,
+    "historical_entry_fpa_deg": -77.0,
+    "capsule_separation_utc": "1972-07-22T07:40:00Z",
+    "historical_landing_utc": "1972-07-22T09:29:00Z",
+    "surface_survival_min": 50.18,
+    "coordinates": "10.70 deg S, 335.25 deg E (Vasilisa Regio, dayside morning terminator)",
+    "final_temp_c": 470.0,
+    "final_pressure_bar": "93 ± 1.5 bar"
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KDU-414 Midcourse Correction)",
+      "jd_tdb": 2441414.000685019,
+      "epoch_utc": "1972-04-06T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KDU-414 (1,960 N)",
+      "thrust_n": 1960.0,
+      "isp_s": 272.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1972-04-06T12:00:00.000Z",
+      "cutoff_utc": "1972-04-06T12:00:17.500Z",
+      "burn_duration_s": 17.5,
+      "dv_mag_ms": 29.129,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 1184.0,
+      "mass_after_kg": 1171.141,
+      "propellant_used_kg": 12.8594
+    }
+  ],
+  "mission_history_note": "Launched 1972-03-27T04:15:01Z aboard Molniya-M (8K78M + Blok L) from Baikonur Site 31/6. Executed a single KDU-414 midcourse correction on 1972-04-06. The pre-chilled (-15 C) 495 kg lander separated at 1972-07-22T07:40Z and entered Venus's sunlit hemisphere at 08:37Z (~11.6 km/s, -77 deg FPA). Touchdown occurred at 09:29-09:32Z in Vasilisa Regio (10.70S, 335.25E), transmitting 50 min 11 s of surface data (470 ± 8 C, 93 ± 1.5 bar) plus the first direct Venusian surface illumination and gamma-ray composition measurements. The carrier bus burned up in the atmosphere.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 8', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists. Validated quantitatively against Space-40 (1972-021A), Siddiqi (2018), Marov et al. (1973), and Drew Ex Machina entry benchmarks.",
+  "references": [
+    "Space-40 Database (Czech Academy of Sciences): 1972-021A Venera 8",
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, 1958-2016, NASA SP-2018-4041",
+    "LePage, A. (2022), Venera 8: The First Characterization of the Surface of Venus, Drew Ex Machina",
+    "Huntress, W. T. & Marov, M. Ya. (2011), Soviet Robots in the Solar System, Springer Praxis"
+  ]
+}

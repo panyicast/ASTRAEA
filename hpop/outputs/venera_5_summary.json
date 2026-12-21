@@ -1,0 +1,63 @@
+{
+  "mission_id": "VENERA_5",
+  "name_cn": "金星 5 号 (Venera 5 · 强化耐压金星大气探测)",
+  "name_en": "Venera 5 (Reinforced 2V Nightside Atmospheric Probe)",
+  "cospar_id": "1969-001A",
+  "bus_series": "2V (V-69) No. 330",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1969-01-05T06:28:08.000Z",
+  "end_utc": "1969-05-16T06:33:06.826Z",
+  "c3_km2_s2": 7.982,
+  "total_tof_days": 131.003,
+  "initial_mass_kg": 1130.0,
+  "dry_mass_kg": 1095.0,
+  "lander_mass_kg": 405.0,
+  "final_mass_kg": 1114.259,
+  "propellant_margin_kg": 19.259,
+  "total_dv_ms": 37.42,
+  "converged": true,
+  "entry_interface": {
+    "entry_utc": "1969-05-16T06:33:06.826Z",
+    "entry_alt_km": 135.0,
+    "entry_velocity_kms": 11.18,
+    "entry_fpa_deg": -43.0,
+    "historical_entry_utc": "1969-05-16T06:01:00Z",
+    "historical_entry_velocity_kms": 11.19,
+    "historical_entry_fpa_deg": -65.0,
+    "capsule_separation_distance_km": 37000.0,
+    "los_utc": "1969-05-16T06:54:56Z",
+    "final_altitude_km": 18.0,
+    "transmission_min": 53.0,
+    "coordinates": "3 deg S, 18 deg E (nightside, Tanatin Planitia)",
+    "final_temp_c": 327.0,
+    "final_pressure_bar": "26.1-27 bar",
+    "historical_tcm_dv_ms": 9.2
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KDU-414 Midcourse Correction)",
+      "jd_tdb": 2440295.000685018,
+      "epoch_utc": "1969-03-14T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KDU-414 (1,960 N)",
+      "thrust_n": 1960.0,
+      "isp_s": 272.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1969-03-14T12:00:00.000Z",
+      "cutoff_utc": "1969-03-14T12:00:21.422Z",
+      "burn_duration_s": 21.42,
+      "dv_mag_ms": 37.418,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 1130.0,
+      "mass_after_kg": 1114.259,
+      "propellant_used_kg": 15.7409
+    }
+  ],
+  "mission_history_note": "Launched 1969-01-05T06:28:08Z aboard Molniya-M (8K78M + Blok L) from Baikonur Site 1/5. Executed a single KDU-414 midcourse correction (1969-03-13/14, 9.2 m/s, 15.5M km from Earth). The reinforced 405 kg descent capsule (2.8 m main parachute) separated at 37,000 km and entered Venus's nightside atmosphere at 1969-05-16T06:01Z (~11.19 km/s, -65 deg FPA), transmitting for 53 min down to ~18 km altitude (320-327 C, 26.1-27 bar) before crushing. Carrier bus burned up.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 5', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists. Validated quantitatively against Siddiqi (2018), Avduevsky et al. (1970), and Drew Ex Machina entry benchmarks.",
+  "references": [
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, 1958-2016, NASA SP-2018-4041",
+    "Huntress, W. T. & Marov, M. Ya. (2011), Soviet Robots in the Solar System, Springer Praxis",
+    "LePage, A. (2019), Venera 5 & 6: Diving Towards the Surface of Venus, Drew Ex Machina"
+  ]
+}

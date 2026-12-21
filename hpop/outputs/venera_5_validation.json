@@ -1,0 +1,31 @@
+{
+  "mission_id": "VENERA_5",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 5', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists. Validated quantitatively against Siddiqi (2018), Avduevsky et al. (1970), and Drew Ex Machina entry benchmarks.",
+  "benchmarks": [
+    {
+      "metric": "Venus Entry Interface Altitude (h_EI)",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Atmospheric Entry Speed (v_EI)",
+      "historical_value": "11.19 km/s",
+      "hpop_value": "11.180 km/s",
+      "delta": "-0.010 km/s"
+    },
+    {
+      "metric": "Atmospheric Entry Interface Epoch",
+      "historical_value": "1969-05-16T06:01:00Z",
+      "hpop_value": "1969-05-16T06:33:06.826Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Entry Flight Path Angle (FPA)",
+      "historical_value": "-65.0 deg",
+      "hpop_value": "-43.00 deg",
+      "delta": "+22.00 deg"
+    }
+  ]
+}

@@ -2442,6 +2442,50 @@ function buildIkarosModel() {
 }
 
 // 6.11 Soviet Venera 7 (3V compact bus + 1m titanium egg-shaped pressure lander + umbrella-ribbed HGA + domed-tip wings)
+function buildEarlyVeneraModel({ busColor = 0x6b7c6e, capsuleColor = 0x4b5563, capsuleScale = 0.88, is3V = false } = {}) {
+  const root = new THREE.Group();
+  const busMat = new THREE.MeshStandardMaterial({ color: busColor, metalness: 0.56, roughness: 0.39 });
+  const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.145, 0.35, 20), busMat);
+  root.add(bus);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.045, 20), MAT.goldFoil);
+  collar.position.y = 0.135;
+  root.add(collar);
+  // Nearly spherical 1 m descent capsule on top (1V/2V/3V lineage)
+  const capMat = new THREE.MeshStandardMaterial({ color: capsuleColor, metalness: 0.62, roughness: 0.34 });
+  const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.16 * capsuleScale, 22, 16), capMat);
+  capsule.scale.set(1.0, is3V ? 1.08 : 1.02, 1.0);
+  capsule.position.y = 0.18 + 0.15 * capsuleScale;
+  root.add(capsule);
+  if (is3V) {
+    // Venera 8 external photometer / gamma-ray boom tip
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 8), MAT.goldFoil);
+    mast.position.set(0.0, 0.48, 0.0);
+    root.add(mast);
+  }
+  // Signature 2.3 m umbrella-ribbed parabolic HGA dish
+  const dish = createParabolicDish(0.26, 0.082, MAT.silverMetal, { ribs: 8, rimMat: MAT.whiteThermal, feedScale: 0.88 });
+  dish.position.set(0.23, 0.02, 0);
+  dish.rotation.z = -Math.PI / 2;
+  root.add(dish);
+  // Twin rectangular solar panels (>4 m span) with hemispherical thermal end domes
+  const wingL = createSolarWing(-1, 2, 0.34, 0.15, { yokeLen: 0.075 });
+  wingL.position.set(0, -0.02, -0.135);
+  wingL.rotation.y = Math.PI / 2;
+  const wingR = createSolarWing(1, 2, 0.34, 0.15, { yokeLen: 0.075 });
+  wingR.position.set(0, -0.02, 0.135);
+  wingR.rotation.y = Math.PI / 2;
+  root.add(wingL, wingR);
+  for (const s of [-1, 1]) {
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 10), MAT.whiteThermal);
+    dome.position.set(0, -0.02, s * 0.56);
+    root.add(dome);
+  }
+  const { group: eng, plume } = createEngineNozzle(0.024, 0.046, 0.088);
+  eng.position.y = -0.20;
+  root.add(eng);
+  return { model: root, plume, parts: {} };
+}
+
 function buildVenera7Model() {
   const root = new THREE.Group();
   const oliveBusMat = new THREE.MeshStandardMaterial({ color: 0x6b7c6e, metalness: 0.58, roughness: 0.38 });
@@ -3042,6 +3086,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "IKAROS") {
     return buildIkarosModel();
+  }
+  if (id === "VENERA_4") {
+    return buildEarlyVeneraModel({ busColor: 0x7a8068, capsuleColor: 0xc29c5a, capsuleScale: 0.86, is3V: false });
+  }
+  if (id === "VENERA_5") {
+    return buildEarlyVeneraModel({ busColor: 0x627366, capsuleColor: 0x8b6c4a, capsuleScale: 0.90, is3V: false });
+  }
+  if (id === "VENERA_6") {
+    return buildEarlyVeneraModel({ busColor: 0x5c6d75, capsuleColor: 0x7d6552, capsuleScale: 0.90, is3V: false });
+  }
+  if (id === "VENERA_8") {
+    return buildEarlyVeneraModel({ busColor: 0x697a6b, capsuleColor: 0x9aa4b0, capsuleScale: 0.98, is3V: true });
   }
   if (id === "VENERA_7") {
     return buildVenera7Model();

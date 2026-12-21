@@ -1,0 +1,63 @@
+{
+  "mission_id": "VENERA_4",
+  "name_cn": "金星 4 号 (Venera 4 · 首次金星大气原位探测)",
+  "name_en": "Venera 4 (First In-Situ Venus Atmospheric Telemetry)",
+  "cospar_id": "1967-058A",
+  "bus_series": "1V (V-67) No. 310",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1967-06-12T02:39:44.999Z",
+  "end_utc": "1967-10-18T05:42:16.670Z",
+  "c3_km2_s2": 8.842,
+  "total_tof_days": 128.127,
+  "initial_mass_kg": 1106.0,
+  "dry_mass_kg": 1051.0,
+  "lander_mass_kg": 383.0,
+  "final_mass_kg": 1064.143,
+  "propellant_margin_kg": 13.143,
+  "total_dv_ms": 102.91,
+  "converged": true,
+  "entry_interface": {
+    "entry_utc": "1967-10-18T05:42:16.670Z",
+    "entry_alt_km": 135.0,
+    "entry_velocity_kms": 10.705,
+    "entry_fpa_deg": -65.72,
+    "historical_entry_utc": "1967-10-18T04:39:00Z",
+    "historical_entry_velocity_kms": 10.7,
+    "historical_entry_fpa_deg": -80.0,
+    "capsule_separation_utc": "1967-10-18T04:34:00Z",
+    "capsule_separation_distance_km": 44800.0,
+    "los_utc": "1967-10-18T06:13:17Z",
+    "final_altitude_km": 26.0,
+    "transmission_min": 93.0,
+    "coordinates": "19 deg N, 38 deg E (nightside, between Eistla & Bell Regio)",
+    "final_temp_c": 262.0,
+    "final_pressure_bar": "18-22 bar"
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KDU-414 Midcourse Correction)",
+      "jd_tdb": 2439701.000684992,
+      "epoch_utc": "1967-07-29T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KDU-414 (1,960 N)",
+      "thrust_n": 1960.0,
+      "isp_s": 272.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1967-07-29T12:00:00.000Z",
+      "cutoff_utc": "1967-07-29T12:00:56.964Z",
+      "burn_duration_s": 56.96,
+      "dv_mag_ms": 102.91,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 1106.0,
+      "mass_after_kg": 1064.143,
+      "propellant_used_kg": 41.8572
+    }
+  ],
+  "mission_history_note": "Launched 1967-06-12T02:39:45Z aboard Molniya-M (8K78M + Blok L) from Baikonur Site 1/5. Executed a single KDU-414 midcourse correction on 1967-07-29 (12M km from Earth, 2nd MCC canceled). The 383 kg spherical descent capsule separated at 44,800 km (04:34Z) and entered Venus's nightside atmosphere on 1967-10-18 at ~10.7 km/s, transmitting 93 min of humanity's first direct in-situ measurements of another planet's atmosphere down to ~26 km altitude (262 C, 18-22 bar). The 723 kg carrier bus burned up in the atmosphere.",
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 4', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists (NSSDCA holds only MSU-TASPD energetic particle counts). Validated quantitatively against Siddiqi (2018) NASA SP-2018-4041 and Drew Ex Machina entry benchmarks.",
+  "references": [
+    "Siddiqi, A. A. (2018), Beyond Earth: A Chronicle of Deep Space Exploration, 1958-2016, NASA SP-2018-4041, p. 68",
+    "Huntress, W. T. & Marov, M. Ya. (2011), Soviet Robots in the Solar System, Springer Praxis",
+    "LePage, A. (2017), Venera 4: Probing the Atmosphere of Venus, Drew Ex Machina"
+  ]
+}

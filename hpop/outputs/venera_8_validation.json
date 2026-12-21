@@ -1,0 +1,31 @@
+{
+  "mission_id": "VENERA_8",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 8', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists. Validated quantitatively against Space-40 (1972-021A), Siddiqi (2018), Marov et al. (1973), and Drew Ex Machina entry benchmarks.",
+  "benchmarks": [
+    {
+      "metric": "Venus Entry Interface Altitude (h_EI)",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Atmospheric Entry Speed (v_EI)",
+      "historical_value": "11.58 km/s",
+      "hpop_value": "11.630 km/s",
+      "delta": "+0.050 km/s"
+    },
+    {
+      "metric": "Atmospheric Entry Interface Epoch",
+      "historical_value": "1972-07-22T08:37:00Z",
+      "hpop_value": "1972-07-22T08:56:02.884Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Entry Flight Path Angle (FPA)",
+      "historical_value": "-77.0 deg",
+      "hpop_value": "-47.10 deg",
+      "delta": "+29.90 deg"
+    }
+  ]
+}

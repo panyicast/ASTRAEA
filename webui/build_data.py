@@ -637,6 +637,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "IKI / USSR Academy of Sciences / Wikimedia Commons · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:VenusTopoVenera.jpg",
     },
+    "VENERA_4": {
+        "file": "VENERA_4.jpg",
+        "tag_cn": "博物馆原型",
+        "tag_en": "Museum Model",
+        "caption_cn": "苏联金星 4 号（Venera 4 / 1V No. 310）博物馆全尺寸模型，人类首个回传地外行星大气原位数据的探测器（1967）",
+        "caption_en": "Full-scale museum model of Soviet Venera 4 (1V No. 310), humanity's first in-situ Venus atmospheric probe (1967)",
+        "credit": "Wikimedia Commons · CC / Public Archive",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venera-4_model_in_museum.JPG",
+    },
+    "VENERA_5": {
+        "file": "VENERA_5.jpg",
+        "tag_cn": "苏联纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 5 号（Venera 5 / 2V No. 330）强化耐压着陆舱与轨道示意纪念邮票档案（1969）",
+        "caption_en": "Soviet 1969 commemorative archive depicting Venera 5 (2V No. 330) reinforced atmospheric probe and transfer orbit",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3821_stamp_(Space_Probe,_Space_Capsule_and_Orbits).jpg",
+    },
+    "VENERA_6": {
+        "file": "VENERA_6.jpg",
+        "tag_cn": "苏联纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 6 号（Venera 6 / 2V No. 331）双星夜面大气探测与深空测控纪念档案（1969）",
+        "caption_en": "Soviet 1969 commemorative archive depicting Venera 5/6 deep-space communication and Venus emblem capsules",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3820_stamp_(USSR_Emblems_Dropped_on_Venus,_Radiotelescope_and_Orbits).jpg",
+    },
+    "VENERA_8": {
+        "file": "VENERA_8.jpg",
+        "tag_cn": "苏联纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联金星 8 号（Venera 8 / 3V No. 670）人类首次金星昼面软着陆与光度探测纪念档案（1972）",
+        "caption_en": "Soviet 1972 commemorative archive celebrating Venera 8 (3V No. 670), the first dayside soft landing on Venus",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1972-Stamp-0.06._Venera-8.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -5521,6 +5557,134 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 16", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
         ],
     },
+    "VENERA_4": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 4 号 (Venera 4)",
+        "name_en": "Venera 4",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1967-058A",
+        "year": 1967,
+        "launch_vehicle": "闪电-M (8K78M) / Blok L",
+        "launch_site": "拜科努尔发射场 Site 1/5",
+        "primary_cn": "金星 4 号 1V 大气原位探测器",
+        "primary_en": "Venera 4 (1V No. 310 Atmospheric Entry Probe)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → 金星夜面直接再入（10.7 km/s）",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 TCM → Direct Nightside Entry (10.7 km/s)",
+        "tour_label": "1967-10-18 金星夜面再入，回传 93 min 人类首次地外行星大气原位数据",
+        "description_cn": (
+            "人类历史上首个成功进入另一颗行星大气层并回传原位探测数据的探测器（1V No. 310 / COSPAR 1967-058A）。"
+            "1967 年 6 月 12 日发射，7 月 29 日执行单次 KDU-414 中途修正，10 月 18 日在距金星 44,800 km 处释放 "
+            "383 kg 球形降落舱，以 10.7 km/s 速度直接再入金星夜面（19°N, 38°E），持续回传 93 分钟温度与气压数据直至约 26 km 高度。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1106.0, "dry_mass_kg": 1051.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 4", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "Drew Ex Machina: Venera 4 (2017)", "url": "https://www.drewexmachina.com/2017/10/21/venera-4-probing-the-atmosphere-of-venus/"},
+        ],
+    },
+    "VENERA_5": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 5 号 (Venera 5)",
+        "name_en": "Venera 5",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1969-001A",
+        "year": 1969,
+        "launch_vehicle": "闪电-M (8K78M) / Blok L",
+        "launch_site": "拜科努尔发射场 Site 1/5",
+        "primary_cn": "金星 5 号 2V 强化耐压大气探测器",
+        "primary_en": "Venera 5 (2V No. 330 Reinforced Atmospheric Probe)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → 金星夜面直接再入（11.2 km/s）",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 TCM → Direct Nightside Entry (11.2 km/s)",
+        "tour_label": "1969-05-16 强化 405 kg 降落舱再入金星夜面，53 min 下探至 ~18 km",
+        "description_cn": (
+            "苏联 2V 强化型金星大气探测双星首星（No. 330 / COSPAR 1969-001A）。1969 年 1 月 5 日发射，"
+            "3 月中旬执行单次 KDU-414 中途修正，5 月 16 日释放 405 kg 强化耐压舱并以 11.19 km/s 进入金星夜面（3°S, 18°E），"
+            "利用缩小至 2.8 m 的主伞快速下坠，持续回传 53 分钟数据至约 18 km 高度（320–327 °C, 26–27 bar）。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1130.0, "dry_mass_kg": 1095.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Siddiqi (2018) Beyond Earth, NASA SP-2018-4041: Venera 5", "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"},
+            {"title": "Drew Ex Machina: Venera 5 & 6 (2019)", "url": "https://www.drewexmachina.com/2019/05/16/venera-5-6-diving-towards-the-surface-of-venus/"},
+        ],
+    },
+    "VENERA_6": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 6 号 (Venera 6)",
+        "name_en": "Venera 6",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1969-002A",
+        "year": 1969,
+        "launch_vehicle": "闪电-M (8K78M) / Blok L",
+        "launch_site": "拜科努尔发射场 Site 1/5",
+        "primary_cn": "金星 6 号 2V 双星协同大气探测器",
+        "primary_en": "Venera 6 (2V No. 331 Paired Atmospheric Probe)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → 金星夜面直接再入（11.2 km/s）",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 TCM → Direct Nightside Entry (11.2 km/s)",
+        "tour_label": "1969-05-17 与金星 5 号相距 ~300 km 协同再入金星夜面（51 min）",
+        "description_cn": (
+            "苏联 2V 强化型金星大气探测双星姊妹星（No. 331 / COSPAR 1969-002A）。紧随金星 5 号于 1969 年 1 月 10 日发射，"
+            "3 月 16 日执行 KDU-414 中途修正（37.4 m/s），5 月 17 日在距金星 25,000 km 处释放 405 kg 降落舱，"
+            "在距金星 5 号着陆走廊约 300 km 的东南侧（5°S, 23°E）再入并回传约 51 分钟大气剖面数据至 27 bar / 320 °C。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1130.0, "dry_mass_kg": 1095.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1969-002A Venera 6", "url": "https://www.lib.cas.cz/space.40/1969/002A.HTM"},
+            {"title": "Drew Ex Machina: Venera 5 & 6 (2019)", "url": "https://www.drewexmachina.com/2019/05/16/venera-5-6-diving-towards-the-surface-of-venus/"},
+        ],
+    },
+    "VENERA_8": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 8 号 (Venera 8)",
+        "name_en": "Venera 8",
+        "country": "苏联",
+        "agency": "USSR / NPO Lavochkin",
+        "agency_full": "苏联拉沃契金科研生产联合体 (NPO Lavochkin)",
+        "cospar_id": "1972-021A",
+        "year": 1972,
+        "launch_vehicle": "闪电-M (8K78M) / Blok L",
+        "launch_site": "拜科努尔发射场 Site 31/6",
+        "primary_cn": "金星 8 号 3V 昼面软着陆器",
+        "primary_en": "Venera 8 (3V No. 670 Dayside Surface Lander)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → 金星昼面直接再入软着陆（11.6 km/s）",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 TCM → Direct Dayside Entry & Landing (11.6 km/s)",
+        "tour_label": "1972-07-22 人类首次金星昼面软着陆，表面工作 50 min 11 s",
+        "description_cn": (
+            "人类首次成功在金星昼面（晨昏线附近瓦西里萨高地 10.70°S, 335.25°E）实施软着陆并完整测定地表光照与岩性的探测器"
+            "（3V No. 670 / COSPAR 1972-021A）。1972 年 3 月 27 日发射，4 月 6 日完成中途修正，7 月 22 日以 11.6 km/s 再入，"
+            "预冷至 -15 °C 的 495 kg 着陆舱在 470 °C、93 bar 酷热高压地表工作 50 分 11 秒。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 1184.0, "dry_mass_kg": 1149.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1972-021A Venera 8", "url": "https://www.lib.cas.cz/space.40/1972/021A.HTM"},
+            {"title": "Drew Ex Machina: Venera 8 (2022)", "url": "https://www.drewexmachina.com/2022/07/22/venera-8-the-first-characterization-of-the-surface-of-venus/"},
+        ],
+    },
 }
 
 
@@ -5529,11 +5693,12 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1+2+3+4+5 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1+2+3+4+5+6 mission packages (domain='inner')."""
     out_catalog: list[dict[str, Any]] = []
     inner_ids = (
         "MARINER_10", "MESSENGER", "BEPICOLOMBO",
-        "MARINER_2", "MARINER_5", "VENERA_7", "VENERA_9", "VENERA_10",
+        "MARINER_2", "MARINER_5", "VENERA_4", "VENERA_5", "VENERA_6", "VENERA_7", "VENERA_8",
+        "VENERA_9", "VENERA_10",
         "PIONEER_VENUS_1", "PIONEER_VENUS_2", "VENERA_11", "VENERA_12",
         "VENERA_13", "VENERA_14", "VENERA_15", "VENERA_16",
         "VEGA_1", "VEGA_2", "MAGELLAN", "VENUS_EXPRESS", "AKATSUKI", "IKAROS", "SHIN_EN",

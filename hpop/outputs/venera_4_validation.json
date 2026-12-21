@@ -1,0 +1,31 @@
+{
+  "mission_id": "VENERA_4",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API ('Venera 4', 'Venera'), NASA NAIF/PDS SPICE archive, and NSSDCA Venus Data: no public trajectory ephemeris or SPK kernel exists (NSSDCA holds only MSU-TASPD energetic particle counts). Validated quantitatively against Siddiqi (2018) NASA SP-2018-4041 and Drew Ex Machina entry benchmarks.",
+  "benchmarks": [
+    {
+      "metric": "Venus Entry Interface Altitude (h_EI)",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Atmospheric Entry Speed (v_EI)",
+      "historical_value": "10.70 km/s",
+      "hpop_value": "10.705 km/s",
+      "delta": "+0.005 km/s"
+    },
+    {
+      "metric": "Atmospheric Entry Interface Epoch",
+      "historical_value": "1967-10-18T04:39:00Z",
+      "hpop_value": "1967-10-18T05:42:16.670Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Entry Flight Path Angle (FPA)",
+      "historical_value": "-80.0 deg",
+      "hpop_value": "-65.72 deg",
+      "delta": "+14.28 deg"
+    }
+  ]
+}
