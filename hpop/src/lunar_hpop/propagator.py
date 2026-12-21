@@ -1138,38 +1138,79 @@ def export_ccsds_oem(
     object_id: str,
     center_name: str = "EARTH",
 ) -> None:
-    """Export trajectory in CCSDS OEM v2.0 format (ICRF/EME2000, UTC)."""
+    """Export trajectory in CCSDS OEM v2.0 format (ICRF/EME2000, UTC).
+
+    Automatically splits into separate META_START..META_STOP ephemeris blocks across
+    impulsive maneuvers, finite-thrust burns, or epoch gaps so Lagrange interpolation
+    never bridges a dynamic discontinuity (CCSDS 502.0-B-2).
+    """
     path = pathlib.Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    t_start = jd_tdb_to_utc_iso(float(segments[0].jd_tdb[0]))
-    t_stop = jd_tdb_to_utc_iso(float(segments[-1].jd_tdb[-1]))
-    creation = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    valid_segs = [s for s in segments if len(s.jd_tdb) > 0]
+    if not valid_segs:
+        raise ValueError("export_ccsds_oem requires at least one non-empty segment")
 
+    def _is_powered(seg: PropagationSegment) -> bool:
+        return bool(len(seg.mass_kg) >= 2 and (float(seg.mass_kg[0]) - float(seg.mass_kg[-1])) > 1e-6)
+
+    # Group contiguous smooth segments into CCSDS OEM ephemeris blocks
+    blocks: list[list[PropagationSegment]] = [[valid_segs[0]]]
+    for seg in valid_segs[1:]:
+        prev = blocks[-1][-1]
+        dv_jump = float(np.linalg.norm(seg.v_kms[0] - prev.v_kms[-1]))
+        dr_jump = float(np.linalg.norm(seg.r_km[0] - prev.r_km[-1]))
+        dt_gap = abs(float(seg.jd_tdb[0]) - float(prev.jd_tdb[-1]))
+        if (
+            dv_jump > 1e-4
+            or dr_jump > 1e-3
+            or dt_gap > 1e-6
+            or _is_powered(seg)
+            or _is_powered(prev)
+        ):
+            blocks.append([seg])
+        else:
+            blocks[-1].append(seg)
+
+    creation = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     lines = [
         "CCSDS_OEM_VERS = 2.0",
         f"CREATION_DATE = {creation}",
         "ORIGINATOR = ASTRAEA-HPOP-PYTHON",
         "",
-        "META_START",
-        f"OBJECT_NAME = {object_name}",
-        f"OBJECT_ID = {object_id}",
-        f"CENTER_NAME = {center_name}",
-        "REF_FRAME = EME2000",
-        "TIME_SYSTEM = UTC",
-        f"START_TIME = {t_start}",
-        f"STOP_TIME = {t_stop}",
-        "INTERPOLATION = LAGRANGE",
-        "INTERPOLATION_DEGREE = 5",
-        "META_STOP",
-        "",
     ]
-    for seg_idx, seg in enumerate(segments):
-        start_i = 0 if seg_idx == 0 else 1
-        for i in range(start_i, len(seg.jd_tdb)):
-            utc = jd_tdb_to_utc_iso(float(seg.jd_tdb[i]))
-            r = seg.r_km[i]
-            v = seg.v_kms[i]
+
+    for blk in blocks:
+        pts: list[tuple[float, np.ndarray, np.ndarray]] = []
+        for seg_idx, seg in enumerate(blk):
+            start_i = 0 if seg_idx == 0 else 1
+            for i in range(start_i, len(seg.jd_tdb)):
+                pts.append((float(seg.jd_tdb[i]), seg.r_km[i], seg.v_kms[i]))
+        if not pts:
+            continue
+        t_start = jd_tdb_to_utc_iso(pts[0][0])
+        t_stop = jd_tdb_to_utc_iso(pts[-1][0])
+        lines.extend([
+            "META_START",
+            f"OBJECT_NAME = {object_name}",
+            f"OBJECT_ID = {object_id}",
+            f"CENTER_NAME = {center_name}",
+            "REF_FRAME = EME2000",
+            "TIME_SYSTEM = UTC",
+            f"START_TIME = {t_start}",
+            f"STOP_TIME = {t_stop}",
+        ])
+        if len(pts) >= 2:
+            deg = min(5, len(pts) - 1)
+            lines.extend([
+                "INTERPOLATION = LAGRANGE",
+                f"INTERPOLATION_DEGREE = {deg}",
+            ])
+        lines.extend(["META_STOP", ""])
+        for jd_val, r, v in pts:
+            utc = jd_tdb_to_utc_iso(jd_val)
             lines.append(
                 f"{utc} {r[0]:.6f} {r[1]:.6f} {r[2]:.6f} {v[0]:.9f} {v[1]:.9f} {v[2]:.9f}"
             )
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        lines.append("")
+
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

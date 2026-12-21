@@ -206,6 +206,42 @@ def propagate_to_perilune(
     return seg, float(seg.jd_tdb[best_i]), seg.r_km[best_i].copy(), seg.v_kms[best_i].copy()
 
 
+def _perigee_state_from_vp(
+    rp_km: float,
+    vp_kms: float,
+    inc_deg: float,
+    raan_deg: float,
+    argp_deg: float,
+    mu: float = GM_EARTH,
+) -> tuple[np.ndarray, np.ndarray, float, float]:
+    """Build inertial perigee (r0, v0) directly from (rp, vp, inc, raan, argp).
+
+    Handles elliptic (e < 1), parabolic (e = 1), and hyperbolic (e > 1) transfers smoothly.
+    """
+    inc = math.radians(inc_deg)
+    raan = math.radians(raan_deg % 360.0)
+    argp = math.radians(argp_deg % 360.0)
+    co, so = math.cos(raan), math.sin(raan)
+    cw, sw = math.cos(argp), math.sin(argp)
+    ci, si = math.cos(inc), math.sin(inc)
+
+    p_hat = np.array([
+        co * cw - so * sw * ci,
+        so * cw + co * sw * ci,
+        sw * si,
+    ], dtype=float)
+    q_hat = np.array([
+        -co * sw - so * cw * ci,
+        -so * sw + co * cw * ci,
+        cw * si,
+    ], dtype=float)
+
+    inv_a = 2.0 / rp_km - (vp_kms * vp_kms) / mu
+    a_km = math.inf if abs(inv_a) < 1e-12 else 1.0 / inv_a
+    ecc = 1.0 - rp_km * inv_a
+    return rp_km * p_hat, vp_kms * q_hat, a_km, ecc
+
+
 def shoot_direct_lunar_arrival(
     prop: HPOPPropagator,
     jd_tli: float,
@@ -236,9 +272,7 @@ def shoot_direct_lunar_arrival(
     best_dist = 1e18
     for inc_e, raan0, argp0, vp0 in cands:
         for dargp in (-4.0, 2.0):
-            a_t = 1.0 / (2.0 / rp_e - vp0 * vp0 / GM_EARTH)
-            e_t = 1.0 - rp_e / a_t
-            r0, v0 = coe_to_rv(a_t, e_t, inc_e, raan0, (argp0 + dargp) % 360.0, 0.0, GM_EARTH)
+            r0, v0, _, _ = _perigee_state_from_vp(rp_e, vp0, inc_e, raan0, argp0 + dargp, GM_EARTH)
             seg_t = fast_prop.propagate(jd_tli, r0, v0, dt_nom, mass_kg=mass_kg, rtol=1e-6, atol=1e-6, dense_step_s=14400.0, method="RK45")
             d_miss = float(np.linalg.norm(seg_t.final_r - rm_nom))
             if d_miss < best_dist:
@@ -249,28 +283,25 @@ def shoot_direct_lunar_arrival(
     # Smooth 3D Cartesian Moon-center hit in fast_prop (inclination-aware aim offset)
     inc_m_rad = math.radians(target_inc_moon_deg)
     aim_off = np.array([3500.0 * math.cos(inc_m_rad), 0.0, 3500.0 * math.sin(inc_m_rad)])
+    v_circ_e = math.sqrt(GM_EARTH / rp_e)
 
     def hit_moon_res(x: np.ndarray) -> np.ndarray:
         raan_v, argp_v, vp_v = x
-        a_v = 1.0 / (2.0 / rp_e - vp_v * vp_v / GM_EARTH)
-        if a_v <= rp_e:
+        if vp_v < v_circ_e:
             return np.array([1e4, 1e4, 1e4])
-        e_v = 1.0 - rp_e / a_v
-        r0, v0 = coe_to_rv(a_v, e_v, best_inc_e, raan_v % 360.0, argp_v % 360.0, 0.0, GM_EARTH)
+        r0, v0, _, _ = _perigee_state_from_vp(rp_e, vp_v, best_inc_e, raan_v, argp_v, GM_EARTH)
         seg_t = fast_prop.propagate(jd_tli, r0, v0, dt_nom, mass_kg=mass_kg, rtol=1e-6, atol=1e-6, dense_step_s=14400.0, method="RK45")
         return (seg_t.final_r - (rm_nom + aim_off)) / 1000.0
 
-    sol_hit = least_squares(hit_moon_res, best_x, diff_step=1e-3, ftol=1e-4, xtol=1e-4, max_nfev=16)
+    sol_hit = least_squares(hit_moon_res, best_x, diff_step=1e-3, ftol=1e-4, xtol=1e-4, max_nfev=20)
     best_x = sol_hit.x
 
     def make_residuals(p_obj: HPOPPropagator, rtol: float, method: str):
         def residuals(x: np.ndarray) -> np.ndarray:
             raan_val, argp_val, vp_val = x
-            a_val = 1.0 / (2.0 / rp_e - vp_val * vp_val / GM_EARTH)
-            if a_val <= rp_e:
+            if vp_val < v_circ_e:
                 return np.array([1e4, 1e4, 1e4])
-            e_val = 1.0 - rp_e / a_val
-            r0, v0 = coe_to_rv(a_val, e_val, best_inc_e, raan_val % 360.0, argp_val % 360.0, 0.0, GM_EARTH)
+            r0, v0, _, _ = _perigee_state_from_vp(rp_e, vp_val, best_inc_e, raan_val, argp_val, GM_EARTH)
             _, jd_p, rp_vec, vp_vec = propagate_to_perilune(
                 p_obj, jd_tli, r0, v0, mass_kg, max_days=tof_days + 0.9,
                 rtol=rtol, atol=rtol, dense_step_s=3600.0, method=method, save_dense=False,
@@ -293,17 +324,15 @@ def shoot_direct_lunar_arrival(
 
     sol_fast = least_squares(
         make_residuals(fast_prop, 1e-7, "RK45"), best_x,
-        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-5, xtol=1e-6, max_nfev=20,
+        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-5, xtol=1e-6, max_nfev=25,
     )
     sol = least_squares(
         make_residuals(prop, 1e-8, "RK45"), sol_fast.x,
-        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-4, xtol=1e-5, max_nfev=10,
+        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-4, xtol=1e-5, max_nfev=20,
     )
 
     raan_f, argp_f, vp_f = sol.x
-    a_f = 1.0 / (2.0 / rp_e - vp_f * vp_f / GM_EARTH)
-    e_f = 1.0 - rp_e / a_f
-    r0_f, v0_f = coe_to_rv(a_f, e_f, best_inc_e, raan_f % 360.0, argp_f % 360.0, 0.0, GM_EARTH)
+    r0_f, v0_f, a_f, e_f = _perigee_state_from_vp(rp_e, vp_f, best_inc_e, raan_f, argp_f, GM_EARTH)
 
     _, jd_p, rp_vec, vp_vec = propagate_to_perilune(
         prop, jd_tli, r0_f, v0_f, mass_kg, max_days=tof_days + 2.5, rtol=1e-10, atol=1e-10
@@ -347,8 +376,11 @@ def shoot_direct_lunar_arrival(
                 e3,
             ])
 
-        sol_tcm = least_squares(tcm_res, np.zeros(3), bounds=(-0.25, 0.25), x_scale=0.01, diff_step=1e-5, ftol=1e-6, xtol=1e-6, max_nfev=10)
+        sol_tcm = least_squares(tcm_res, np.zeros(3), bounds=(-0.25, 0.25), x_scale=0.01, diff_step=1e-5, ftol=1e-6, xtol=1e-6, max_nfev=20)
         tcm_dv_vnb = sol_tcm.x
+        tcm_ok = bool(sol_tcm.success or float(np.linalg.norm(sol_tcm.fun)) < 1.0)
+    else:
+        tcm_ok = True
 
     return {
         "inc_e_deg": best_inc_e,
@@ -361,6 +393,7 @@ def shoot_direct_lunar_arrival(
         "v0_kms": v0_f,
         "tcm_dt_s": float(tcm_dt_s),
         "tcm_dv_vnb_kms": tcm_dv_vnb,
+        "converged": bool((sol.success or float(np.linalg.norm(sol.fun)) < 1.0) and tcm_ok),
     }
 
 
@@ -379,12 +412,12 @@ def shoot_free_return(
     rp_e = R_EARTH + hp_earth_km
     impact_evs = make_impact_events(prop.fm.ephem, jd_tli)
 
+    v_circ_e = math.sqrt(GM_EARTH / rp_e)
+
     def eval_free_return(p_obj: HPOPPropagator, inc_val: float, raan_d: float, argp_d: float, vp_k: float, rtol: float, method: str) -> tuple[float, float, float, float]:
-        a_v = 1.0 / (2.0 / rp_e - vp_k * vp_k / GM_EARTH)
-        if a_v <= rp_e:
+        if vp_k < v_circ_e:
             return 1e6, 1e6, 0.0, 0.0
-        e_v = 1.0 - rp_e / a_v
-        r0, v0 = coe_to_rv(a_v, e_v, inc_val, raan_d % 360.0, argp_d % 360.0, 0.0, GM_EARTH)
+        r0, v0, _, _ = _perigee_state_from_vp(rp_e, vp_k, inc_val, raan_d, argp_d, GM_EARTH)
 
         def return_perigee_ev(t_s: float, y: np.ndarray) -> float:
             return float(np.dot(y[:3], y[3:6]))
@@ -465,17 +498,15 @@ def shoot_free_return(
 
     sol_fast = least_squares(
         make_res(fast_prop, 1e-7, "RK45"), best_x,
-        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=20,
+        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=25,
     )
     sol = least_squares(
         make_res(prop, 1e-8, "RK45"), sol_fast.x,
-        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-5, xtol=1e-5, max_nfev=8,
+        x_scale=[1.0, 1.0, 0.01], diff_step=1e-4, ftol=1e-5, xtol=1e-5, max_nfev=20,
     )
 
     raan_f, argp_f, vp_f = sol.x
-    a_f = 1.0 / (2.0 / rp_e - vp_f * vp_f / GM_EARTH)
-    e_f = 1.0 - rp_e / a_f
-    r0_f, v0_f = coe_to_rv(a_f, e_f, best_inc_saved, raan_f % 360.0, argp_f % 360.0, 0.0, GM_EARTH)
+    r0_f, v0_f, a_f, e_f = _perigee_state_from_vp(rp_e, vp_f, best_inc_saved, raan_f, argp_f, GM_EARTH)
     return {
         "inc_e_deg": best_inc_saved,
         "raan_e_deg": raan_f % 360.0,
@@ -485,6 +516,7 @@ def shoot_free_return(
         "e_e": float(e_f),
         "r0_km": r0_f,
         "v0_kms": v0_f,
+        "converged": bool(sol.success or float(np.linalg.norm(sol.fun)) < 1.0),
     }
 
 
@@ -717,7 +749,7 @@ def solve_l2_halo_orbit(
     )
     sol = least_squares(
         make_res(prop, 1e-8, "RK45"), sol_fast.x,
-        bounds=bounds_halo, x_scale=[1000.0, 0.01], diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=10,
+        bounds=bounds_halo, x_scale=[1000.0, 0.01], diff_step=1e-4, ftol=1e-6, xtol=1e-6, max_nfev=20,
     )
     r_hoi, v_hoi = syn_to_iner(np.array([sol.x[0], 0.0, z_syn_fixed]), sol.x[1])
     return r_hoi, v_hoi, float(np.linalg.norm(sol.fun))

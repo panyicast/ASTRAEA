@@ -10,6 +10,8 @@ from scipy.interpolate import PchipInterpolator
 from .constants import (
     AU_KM,
     C_LIGHT,
+    F_EARTH,
+    F_MARS,
     GM_EARTH,
     GM_JUPITER,
     GM_MARS,
@@ -371,9 +373,15 @@ class HPOPForceModel:
                 # Force points away from Sun
                 acc = acc - p_mag_kms2 * (r_sc_to_sun / d_sc_sun)
 
-        # 6. Earth atmospheric drag (below 1000 km altitude)
-        if self.cfg.use_drag and m_kg > 0.0:
-            alt_km = r_mag - R_EARTH
+        # 6. Earth atmospheric drag (below 1000 km oblate-ellipsoid altitude)
+        if self.cfg.use_drag and m_kg > 0.0 and r_mag < R_EARTH + 1050.0:
+            r_bf_e = earth_rotation_matrix(jd_tdb) @ r_km
+            sin2_lat = (float(r_bf_e[2]) / r_mag) ** 2
+            one_minus_f = 1.0 - F_EARTH
+            r_surf_e = (R_EARTH * one_minus_f) / math.sqrt(
+                (one_minus_f * one_minus_f) * (1.0 - sin2_lat) + sin2_lat
+            )
+            alt_km = r_mag - r_surf_e
             if alt_km < 1000.0:
                 rho = exponential_atmosphere_density(alt_km)  # kg/m^3
                 if rho > 0.0:
@@ -561,12 +569,18 @@ class HPOPForceModel:
                 )
                 acc = acc - p_mag_kms2 * (r_sc_to_sun / d_sc_sun)
 
-        if self.cfg.use_mars_drag and m_kg > 0.0:
-            alt_km = r_mag - R_MARS
+        if self.cfg.use_mars_drag and m_kg > 0.0 and r_mag < R_MARS + 350.0:
+            r_mat_m = mars_rotation_matrix(jd_tdb)
+            r_bf_m = r_mat_m @ r_km
+            sin2_lat = (float(r_bf_m[2]) / r_mag) ** 2
+            one_minus_f = 1.0 - F_MARS
+            r_surf_m = (R_MARS * one_minus_f) / math.sqrt(
+                (one_minus_f * one_minus_f) * (1.0 - sin2_lat) + sin2_lat
+            )
+            alt_km = r_mag - r_surf_m
             if alt_km < 300.0:
                 rho = mars_atmosphere_density(alt_km)
                 if rho > 0.0:
-                    r_mat_m = mars_rotation_matrix(jd_tdb)
                     omega_vec = r_mat_m.T @ np.array([0.0, 0.0, OMEGA_MARS], dtype=float)
                     v_atm = np.cross(omega_vec, r_km)
                     v_rel = v_kms - v_atm

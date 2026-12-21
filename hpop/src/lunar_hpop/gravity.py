@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import pathlib
+import threading
 import numpy as np
 
 
@@ -60,10 +61,31 @@ class SphericalHarmonicsGravity:
         self._subdiag_l = self._subdiag.tolist()
         self._alpha_l = self._alpha.tolist()
         self._beta_l = self._beta.tolist()
-        self._R_l = [0.0] * (nmax + 1)
-        self._I_l = [0.0] * (nmax + 1)
-        self._A_l = [[0.0] * (nmax + 1) for _ in range(nmax + 1)]
-        self._dA_l = [[0.0] * (nmax + 1) for _ in range(nmax + 1)]
+        # Thread-local mutable workspace buffers (zero per-call allocation, thread-safe)
+        self._tls = threading.local()
+
+    def _get_workspace(self) -> tuple[list[float], list[float], list[list[float]], list[list[float]]]:
+        ws = getattr(self._tls, "ws", None)
+        if ws is None:
+            nmax = self.max_degree
+            ws = (
+                [0.0] * (nmax + 1),
+                [0.0] * (nmax + 1),
+                [[0.0] * (nmax + 1) for _ in range(nmax + 1)],
+                [[0.0] * (nmax + 1) for _ in range(nmax + 1)],
+            )
+            self._tls.ws = ws
+        return ws
+
+    @staticmethod
+    def _smooth_fade(ratio: float, r_start: float, r_end: float) -> float:
+        """C1-smooth Hermite step from 1.0 (ratio <= r_start) to 0.0 (ratio >= r_end)."""
+        if ratio <= r_start:
+            return 1.0
+        if ratio >= r_end:
+            return 0.0
+        x = (ratio - r_start) / (r_end - r_start)
+        return 1.0 - x * x * (3.0 - 2.0 * x)
 
     @classmethod
     def from_json(cls, path: str | pathlib.Path, max_degree: int | None = None) -> "SphericalHarmonicsGravity":
@@ -119,9 +141,8 @@ class SphericalHarmonicsGravity:
         u = z * inv_r
         rho = self.r_ref * inv_r
 
-        # Reuse preallocated native Python list workspaces
-        R = self._R_l
-        I = self._I_l
+        # Reuse thread-local preallocated native Python list workspaces
+        R, I, A, dA = self._get_workspace()
         R[0] = 1.0
         I[0] = 0.0
         for m in range(1, nmax + 1):
@@ -131,8 +152,6 @@ class SphericalHarmonicsGravity:
             I[m] = s * im1 + t * rm1
 
         # Derived normalized Legendre polynomials A[n][m](u) and dA/du
-        A = self._A_l
-        dA = self._dA_l
         diag = self._diag_l
         subdiag = self._subdiag_l
         alpha_m = self._alpha_l
@@ -166,8 +185,20 @@ class SphericalHarmonicsGravity:
 
         C = self._C_l
         S = self._S_l
+        if adaptive:
+            ratio = r / self.r_ref
+            w_j2 = self._smooth_fade(ratio, 26.0, 30.0)
+            w_hi = self._smooth_fade(ratio, 10.0, 12.0)
+        else:
+            w_j2 = 1.0
+            w_hi = 1.0
+
         for n in range(2, nmax + 1):
             rho_n *= rho  # rho^n
+            w_n = w_j2 if n == 2 else w_hi
+            if w_n <= 0.0:
+                continue
+            rho_eff = rho_n * w_n
             Cn = C[n]
             Sn = S[n]
             An = A[n]
@@ -196,11 +227,11 @@ class SphericalHarmonicsGravity:
                 sum_e += m_anm * e_nm
                 sum_f += m_anm * f_nm
 
-            u_sum += rho_n * sum_d
-            a1 += rho_n * sum_e
-            a2 += rho_n * sum_f
-            a3 += rho_n * sum_du
-            a4 += (n + 1) * rho_n * sum_d
+            u_sum += rho_eff * sum_d
+            a1 += rho_eff * sum_e
+            a2 += rho_eff * sum_f
+            a3 += rho_eff * sum_du
+            a4 += (n + 1) * rho_eff * sum_d
 
         u_pert = mu_over_r * u_sum
         a1 *= mu_over_r
