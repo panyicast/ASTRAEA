@@ -1,0 +1,25 @@
+{
+  "mission_id": "ZOND_1",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris exists. Validated against Space-40 (1964-016D), Siddiqi (2018), and Drew Ex Machina (2020).",
+  "benchmarks": [
+    {
+      "metric": "Venus Flyby Closest Approach (Center Distance)",
+      "historical_value": "~100,000 km",
+      "hpop_value": "101,762.64 km",
+      "delta": "+1,762.64 km"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1964-07-19, ~100,000–110,000 km silent flyby",
+      "hpop_value": "1964-07-19T12:11:30Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Post-Flyby Heliocentric Orbit",
+      "historical_value": "Heliocentric derelict",
+      "hpop_value": "0.674 x 1.013 AU (283.0 d)",
+      "delta": "PASS"
+    }
+  ]
+}

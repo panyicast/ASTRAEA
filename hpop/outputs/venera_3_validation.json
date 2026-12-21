@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_3",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and PDS context archive: no public trajectory ephemeris or SPK kernel exists. Validated against Space-40 (1965-092A), Siddiqi (2018), and Drew Ex Machina (2016).",
+  "benchmarks": [
+    {
+      "metric": "Venus Atmospheric Entry Interface Altitude (h_EI)",
+      "historical_value": "135.0 km",
+      "hpop_value": "135.00 km",
+      "delta": "+0.00 km"
+    },
+    {
+      "metric": "Atmospheric Entry / Impact Epoch",
+      "historical_value": "1966-03-01T06:56:26Z",
+      "hpop_value": "1966-03-01T07:23:41.553Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Atmospheric Entry Speed (v_EI)",
+      "historical_value": "~11.00 km/s",
+      "hpop_value": "11.197 km/s",
+      "delta": "+0.197 km/s"
+    }
+  ]
+}

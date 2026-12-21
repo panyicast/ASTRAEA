@@ -1,0 +1,64 @@
+{
+  "mission_id": "ZOND_1",
+  "name_cn": "探测器 1 号 (Zond 1 · 3MV-1 金星飞越)",
+  "name_en": "Zond 1 (3MV-1 No. 4 Venus Flyby)",
+  "cospar_id": "1964-016D",
+  "bus_series": "3MV-1 No. 4",
+  "agency": "USSR / OKB-1",
+  "launch_utc": "1964-04-02T02:42:40.000Z",
+  "end_utc": "1964-11-17T15:36:58.774Z",
+  "c3_km2_s2": 12.443,
+  "total_tof_days": 229.538,
+  "initial_mass_kg": 948.0,
+  "dry_mass_kg": 893.0,
+  "final_mass_kg": 931.779,
+  "propellant_margin_kg": 38.779,
+  "total_dv_ms": 46.04,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1964-07-19T12:11:30.176Z",
+      "r_min_km": 101762.64,
+      "alt_km": 95710.84,
+      "alt_min_km": 95710.84,
+      "r_min_radii": 16.82,
+      "v_rel_kms": 6.536,
+      "v_ca_kms": 6.536,
+      "target_r_min_km": 100000.0,
+      "historical_note": "1964-07-19, ~100,000–110,000 km silent flyby"
+    }
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.674,
+    "aphelion_au": 1.013,
+    "eccentricity": 0.2009,
+    "period_days": 283.0
+  },
+  "maneuvers": [
+    {
+      "name": "MCC (KDU-414 Midcourse Correction)",
+      "jd_tdb": 2438530.000685014,
+      "epoch_utc": "1964-05-14T12:00:00.000Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KDU-414 (1,960 N)",
+      "thrust_n": 1960.0,
+      "isp_s": 272.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1964-05-14T12:00:00.000Z",
+      "cutoff_utc": "1964-05-14T12:00:22.075Z",
+      "burn_duration_s": 22.08,
+      "dv_mag_ms": 46.036,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 948.0,
+      "mass_after_kg": 931.779,
+      "propellant_used_kg": 16.2209
+    }
+  ],
+  "mission_history_note": "Launched 1964-04-02T02:42:40Z aboard Molniya 8K78M from Baikonur Site 1. After an orbital compartment pressure leak, Zond 1 operated via its 290 kg descent capsule radio and executed two midcourse corrections (1964-04-03 and 1964-05-14, the latter falling ~20 m/s short of 50 m/s). Contact ceased in late May 1964; it flew silently past Venus on 1964-07-19 at ~100,000–110,000 km into heliocentric orbit with the lander still attached.",
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris exists. Validated against Space-40 (1964-016D), Siddiqi (2018), and Drew Ex Machina (2020).",
+  "references": [
+    "Space-40 Database (Czech Academy of Sciences): 1964-016D Zond 1",
+    "Siddiqi, A. A. (2018), Beyond Earth, NASA SP-2018-4041",
+    "LePage, A. (2020), Zond 1: The First Lander Sent to Venus, Drew Ex Machina"
+  ]
+}

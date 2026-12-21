@@ -1,0 +1,45 @@
+{
+  "mission_id": "VENERA_2",
+  "name_cn": "金星 2 号 (Venera 2 · 3MV-4 近距昼面飞越)",
+  "name_en": "Venera 2 (3MV-4 No. 4 Sunlit Venus Flyby)",
+  "cospar_id": "1965-091A",
+  "bus_series": "3MV-4 No. 4",
+  "agency": "USSR / OKB-1",
+  "launch_utc": "1965-11-12T05:02:00.000Z",
+  "end_utc": "1966-06-28T12:47:26.717Z",
+  "c3_km2_s2": 13.276,
+  "total_tof_days": 228.323,
+  "initial_mass_kg": 963.0,
+  "dry_mass_kg": 962.9,
+  "final_mass_kg": 963.0,
+  "propellant_margin_kg": 0.1,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1966-02-27T03:17:51.982Z",
+      "r_min_km": 22432.68,
+      "alt_km": 16380.88,
+      "alt_min_km": 16380.88,
+      "r_min_radii": 3.71,
+      "v_rel_kms": 7.222,
+      "v_ca_kms": 7.222,
+      "target_r_min_km": 23950.0,
+      "historical_note": "1966-02-27T02:52Z, 23,810–24,000 km silent flyby"
+    }
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.708,
+    "aphelion_au": 0.862,
+    "eccentricity": 0.0978,
+    "period_days": 254.0
+  },
+  "maneuvers": [],
+  "mission_history_note": "Launched 1965-11-12T05:02:00Z aboard Molniya-M (8K78M + Blok L) from Baikonur Site 31/6. Initial injection was accurate enough that the planned midcourse correction was canceled. Overheating began on 1966-02-10; Venera 2 silently passed 23,810–24,000 km from Venus's sunlit hemisphere on 1966-02-27T02:52Z and entered derelict heliocentric orbit (0.716 × 1.197 AU).",
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris exists. Validated against Space-40 (1965-091A), McDowell (2025) RNAAS 9(3):55, and Drew Ex Machina (2016).",
+  "references": [
+    "Space-40 Database (Czech Academy of Sciences): 1965-091A Venera 2",
+    "LePage, A. (2016), Venera 2 & 3: Touching the Face of Venus, Drew Ex Machina",
+    "McDowell, J. (2025), 2005 VL1 is not Venera-2, RNAAS 9(3):55"
+  ]
+}

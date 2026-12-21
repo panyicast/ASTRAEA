@@ -3087,6 +3087,18 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   if (id === "IKAROS") {
     return buildIkarosModel();
   }
+  if (id === "VENERA_1") {
+    return buildEarlyVeneraModel({ busColor: 0x8e99a4, capsuleColor: 0x9aa4b0, capsuleScale: 0.72, is3V: false });
+  }
+  if (id === "ZOND_1") {
+    return buildEarlyVeneraModel({ busColor: 0x7b8878, capsuleColor: 0xb09872, capsuleScale: 0.80, is3V: false });
+  }
+  if (id === "VENERA_2") {
+    return buildEarlyVeneraModel({ busColor: 0x7f8e88, capsuleColor: 0x8f9aa4, capsuleScale: 0.74, is3V: false });
+  }
+  if (id === "VENERA_3") {
+    return buildEarlyVeneraModel({ busColor: 0x6f7f70, capsuleColor: 0xc8a468, capsuleScale: 0.86, is3V: false });
+  }
   if (id === "VENERA_4") {
     return buildEarlyVeneraModel({ busColor: 0x7a8068, capsuleColor: 0xc29c5a, capsuleScale: 0.86, is3V: false });
   }

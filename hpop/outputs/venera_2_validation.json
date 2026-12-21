@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_2",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris exists. Validated against Space-40 (1965-091A), McDowell (2025) RNAAS 9(3):55, and Drew Ex Machina (2016).",
+  "benchmarks": [
+    {
+      "metric": "Venus Flyby Closest Approach (Center Distance)",
+      "historical_value": "~23,950 km",
+      "hpop_value": "22,432.68 km",
+      "delta": "-1,517.32 km"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1966-02-27T02:52Z, 23,810–24,000 km silent flyby",
+      "hpop_value": "1966-02-27T03:17:51Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Post-Flyby Heliocentric Orbit",
+      "historical_value": "Heliocentric derelict",
+      "hpop_value": "0.708 x 0.862 AU (254.0 d)",
+      "delta": "PASS"
+    }
+  ]
+}

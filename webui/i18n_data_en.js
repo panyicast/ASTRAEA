@@ -330,6 +330,14 @@ export const MISSION_DESC_EN = {
     "First of the reinforced Soviet 2V Venus atmospheric probe pair (No. 330, COSPAR 1969-001A). Launched 5 January 1969 aboard Molniya-M/Blok L, it performed a single KDU-414 midcourse burn in mid-March and released its hardened 405 kg descent capsule 37,000 km from Venus on 16 May 1969. Entering at 11.19 km/s on the nightside (3°S, 18°E) with a smaller 2.8 m main parachute, it transmitted for 53 minutes down to ~18 km altitude (320–327 °C, 26.1–27 bar).",
   "VENERA_6":
     "Twin to Venera 5 in the reinforced Soviet 2V Venus atmospheric probe pair (No. 331, COSPAR 1969-002A). Launched 10 January 1969 aboard Molniya-M/Blok L, it executed a 37.4 m/s KDU-414 midcourse correction on 16 March and separated its 405 kg capsule 25,000 km from Venus on 17 May 1969. Entering the nightside atmosphere ~300 km southeast of Venera 5 (5°S, 23°E) at 11.18 km/s, it transmitted for ~51 minutes down to ~27 bar and 320 °C.",
+  "VENERA_1":
+    "Humanity's first spacecraft sent to another planet (USSR / OKB-1, 1VA No. 2, COSPAR 1961-003A). Launched 12 February 1961 aboard Molniya 8K78, Venera 1 lost contact on 19 February at 1.9M km from Earth before any midcourse correction (KDU-414 unfired). It silently flew past Venus on 19 May 1961 at ~100,000 km and entered a heliocentric orbit.",
+  "ZOND_1":
+    "Early Soviet 3MV-1 Venus flyby and lander probe (USSR / OKB-1, 3MV-1 No. 4, COSPAR 1964-016D). Launched 2 April 1964 with a 290 kg descent capsule, it performed midcourse burns on 3 April and 14 May before losing contact in late May, silently flying past Venus on 19 July 1964 at ~100,000–110,000 km.",
+  "VENERA_2":
+    "Soviet 3MV-4 Venus flyby probe (USSR / OKB-1, 3MV-4 No. 4, COSPAR 1965-091A). Launched 12 November 1965 aboard Molniya-M 8K78M, its planned midcourse burn was canceled because initial injection already targeted within 40,000 km. After overheating cut contact on 27 February 1966, it silently flew past Venus at 23,810–24,000 km (22,433 km HPOP).",
+  "VENERA_3":
+    "Humanity's first spacecraft to impact another planet (USSR / OKB-1, 3MV-3 No. 1, COSPAR 1965-092A). Launched 16 November 1965 aboard Molniya-M 8K78M, it executed a 19.68 m/s KDU-414 midcourse correction on 26 December. After losing contact in mid-February 1966, it entered and impacted Venus's nightside near the terminator on 1 March 1966 at 11.2 km/s.",
   "VENERA_8":
     "Humanity's first successful soft landing on the sunlit hemisphere of Venus and first surface photometry mission (USSR / NPO Lavochkin, 3V No. 670, COSPAR 1972-021A). Launched 27 March 1972 aboard Molniya-M/Blok L, it performed a midcourse burn on 6 April and entered Venus's morning terminator corridor at 11.6 km/s on 22 July 1972. Its pre-chilled (-15 °C) 495 kg titanium lander touched down in Vasilisa Regio (10.70°S, 335.25°E) and operated for 50 min 11 s (470 ± 8 °C, 93 ± 1.5 bar).",
   "VENERA_7":

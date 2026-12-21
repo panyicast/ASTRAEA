@@ -1,0 +1,58 @@
+{
+  "mission_id": "VENERA_3",
+  "name_cn": "金星 3 号 (Venera 3 · 人类首个撞击他星航天器)",
+  "name_en": "Venera 3 (First Spacecraft to Impact Another Planet)",
+  "cospar_id": "1965-092A",
+  "bus_series": "3MV-3 No. 1",
+  "agency": "USSR / NPO Lavochkin",
+  "launch_utc": "1965-11-16T04:18:59.999Z",
+  "end_utc": "1966-03-01T07:23:41.553Z",
+  "c3_km2_s2": 13.484,
+  "total_tof_days": 105.128,
+  "initial_mass_kg": 960.0,
+  "dry_mass_kg": 905.0,
+  "lander_mass_kg": 383.0,
+  "final_mass_kg": 939.751,
+  "propellant_margin_kg": 34.751,
+  "total_dv_ms": 56.86,
+  "converged": true,
+  "entry_interface": {
+    "entry_utc": "1966-03-01T07:23:41.553Z",
+    "entry_alt_km": 135.0,
+    "entry_velocity_kms": 11.197,
+    "entry_fpa_deg": -54.55,
+    "historical_entry_utc": "1966-03-01T06:56:26Z",
+    "historical_entry_velocity_kms": 11.0,
+    "historical_entry_fpa_deg": null,
+    "historical_tcm_dv_ms": 19.68,
+    "coordinates": "20 deg S - 20 deg N, 60 deg E - 80 deg E (nightside near terminator)",
+    "los_utc": "1966-02-16T00:00:00Z"
+  },
+  "maneuvers": [
+    {
+      "name": "TCM-1 (KDU-414 Midcourse Correction)",
+      "jd_tdb": 2439121.128462775,
+      "epoch_utc": "1965-12-26T15:03:59.999Z",
+      "frame": "SUN_ICRF",
+      "engine_name": "KDU-414 (1,960 N)",
+      "thrust_n": 1960.0,
+      "isp_s": 272.0,
+      "attitude_law": "INERTIAL_VEC",
+      "ignition_utc": "1965-12-26T15:03:59.999Z",
+      "cutoff_utc": "1965-12-26T15:04:27.557Z",
+      "burn_duration_s": 27.56,
+      "dv_mag_ms": 56.864,
+      "gravity_loss_ms": 0.0,
+      "mass_before_kg": 960.0,
+      "mass_after_kg": 939.751,
+      "propellant_used_kg": 20.2489
+    }
+  ],
+  "mission_history_note": "Launched 1965-11-16T04:19:00Z aboard Molniya-M (8K78M + Blok L) from Baikonur Site 31/6. Executed a KDU-414 midcourse correction on 1965-12-26 (19.68 m/s, 12.9M km from Earth). After radio contact was lost on 1966-02-15/16 (likely thermal failure), Venera 3 impacted Venus's atmosphere on 1966-03-01T06:56:26Z — becoming humanity's first spacecraft to reach the surface of another planet.",
+  "ephemeris_search_note": "Checked JPL Horizons API, NASA NAIF/PDS SPICE archive, and PDS context archive: no public trajectory ephemeris or SPK kernel exists. Validated against Space-40 (1965-092A), Siddiqi (2018), and Drew Ex Machina (2016).",
+  "references": [
+    "Space-40 Database (Czech Academy of Sciences): 1965-092A Venera 3",
+    "Siddiqi, A. A. (2018), Beyond Earth, NASA SP-2018-4041",
+    "LePage, A. (2016), Venera 2 & 3: Touching the Face of Venus, Drew Ex Machina"
+  ]
+}

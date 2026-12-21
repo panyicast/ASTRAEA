@@ -1,0 +1,45 @@
+{
+  "mission_id": "VENERA_1",
+  "name_cn": "金星 1 号 (Venera 1 · 人类首个行星际飞越探测器)",
+  "name_en": "Venera 1 (First Planetary Flyby Spacecraft)",
+  "cospar_id": "1961-003A",
+  "bus_series": "1VA No. 2",
+  "agency": "USSR / OKB-1",
+  "launch_utc": "1961-02-12T00:34:36.000Z",
+  "end_utc": "1961-09-17T22:37:07.853Z",
+  "c3_km2_s2": 15.204,
+  "total_tof_days": 217.918,
+  "initial_mass_kg": 643.5,
+  "dry_mass_kg": 643.4,
+  "final_mass_kg": 643.5,
+  "propellant_margin_kg": 0.1,
+  "total_dv_ms": 0,
+  "converged": true,
+  "flybys": {
+    "venus_flyby": {
+      "ca_utc": "1961-05-19T12:31:26.176Z",
+      "r_min_km": 100870.47,
+      "alt_km": 94818.67,
+      "alt_min_km": 94818.67,
+      "r_min_radii": 16.67,
+      "v_rel_kms": 5.414,
+      "v_ca_kms": 5.414,
+      "target_r_min_km": 100000.0,
+      "historical_note": "1961-05-19, ~100,000 km silent flyby"
+    }
+  },
+  "heliocentric_orbit": {
+    "perihelion_au": 0.705,
+    "aphelion_au": 1.04,
+    "eccentricity": 0.1919,
+    "period_days": 297.9
+  },
+  "maneuvers": [],
+  "mission_history_note": "Launched 1961-02-12T00:34:36Z aboard Molniya 8K78 from Baikonur Site 1/5 — humanity's first spacecraft sent to another planet. Last contact occurred on 1961-02-19 at 1.9M km from Earth before any midcourse correction. Venera 1 silently flew past Venus on 1961-05-19 at ~100,000 km and entered a heliocentric orbit (0.718 × 1.019 AU, i=0.58°, P=311 d).",
+  "ephemeris_search_note": "Checked JPL Horizons API (MB & small-body), NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris or SPK kernel exists. Validated against Space-40 (1961-003A), Siddiqi (2018) NASA SP-2018-4041, and Drew Ex Machina (~100,000 km flyby on 1961-05-19).",
+  "references": [
+    "Space-40 Database (Czech Academy of Sciences): 1961-003A Venera 1",
+    "Siddiqi, A. A. (2018), Beyond Earth, NASA SP-2018-4041",
+    "LePage, A. (2016), Venera 1: The First Venus Mission Attempt, Drew Ex Machina"
+  ]
+}

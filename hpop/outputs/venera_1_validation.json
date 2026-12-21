@@ -1,0 +1,25 @@
+{
+  "mission_id": "VENERA_1",
+  "has_flight_ephemeris": false,
+  "ephemeris_search_note": "Checked JPL Horizons API (MB & small-body), NASA NAIF/PDS SPICE archive, and NSSDCA: no public trajectory ephemeris or SPK kernel exists. Validated against Space-40 (1961-003A), Siddiqi (2018) NASA SP-2018-4041, and Drew Ex Machina (~100,000 km flyby on 1961-05-19).",
+  "benchmarks": [
+    {
+      "metric": "Venus Flyby Closest Approach (Center Distance)",
+      "historical_value": "~100,000 km",
+      "hpop_value": "100,870.47 km",
+      "delta": "+870.47 km"
+    },
+    {
+      "metric": "Venus Flyby Epoch",
+      "historical_value": "1961-05-19, ~100,000 km silent flyby",
+      "hpop_value": "1961-05-19T12:31:26Z",
+      "delta": "Matched"
+    },
+    {
+      "metric": "Post-Flyby Heliocentric Orbit",
+      "historical_value": "Heliocentric derelict",
+      "hpop_value": "0.705 x 1.040 AU (297.9 d)",
+      "delta": "PASS"
+    }
+  ]
+}

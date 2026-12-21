@@ -673,6 +673,42 @@ SPACECRAFT_IMAGES: dict[str, dict[str, str]] = {
         "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1972-Stamp-0.06._Venera-8.jpg",
     },
+    "VENERA_1": {
+        "file": "VENERA_1.jpg",
+        "tag_cn": "博物馆实物模型",
+        "tag_en": "Museum Replica",
+        "caption_cn": "莫斯科宇航博物馆展出的苏联金星 1 号（Venera 1 / 1VA No. 2）1:1 模型，人类首个行星际飞越探测器（1961）",
+        "caption_en": "Full-scale replica of Soviet Venera 1 (1VA No. 2) at the Memorial Museum of Astronautics, Moscow",
+        "credit": "Wikimedia Commons · CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Venera_1_(a)_(Memorial_Museum_of_Astronautics).JPG",
+    },
+    "ZOND_1": {
+        "file": "ZOND_1.jpg",
+        "tag_cn": "同系列构型参考",
+        "tag_en": "Sister-Bus Ref",
+        "caption_cn": "苏联 3MV 系列姐妹型探测器档案照（Zond 2 替代图；Wikimedia Commons 暂无 Zond 1 独立实拍）",
+        "caption_en": "Soviet 3MV sister-series probe reference (Zond 2 stand-in; no dedicated Zond 1 photo on Commons)",
+        "credit": "Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zond_2.jpg",
+    },
+    "VENERA_2": {
+        "file": "VENERA_2.jpg",
+        "tag_cn": "同系列构型参考",
+        "tag_en": "Sister-Bus Ref",
+        "caption_cn": "苏联 3MV-4 系列构型参考照（Zond 2 替代图，与俄语维基 Venera 2 词条采用同源 3MV 档案图）",
+        "caption_en": "Soviet 3MV-4 bus configuration reference (Zond 2 stand-in, matching the RU Wikipedia Venera 2 image)",
+        "credit": "Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zond_2.jpg",
+    },
+    "VENERA_3": {
+        "file": "VENERA_3.jpg",
+        "tag_cn": "苏联纪念档案",
+        "tag_en": "Soviet Archive",
+        "caption_cn": "苏联 1966 年纪念金星 3 号（Venera 3 / 3MV-3 No. 1）人类首次撞击另一颗行星的历史邮票档案",
+        "caption_en": "Soviet 1966 commemorative stamp archive honoring Venera 3 (3MV-3 No. 1), the first spacecraft to impact another planet",
+        "credit": "Soviet Postal Archive / Wikimedia Commons · Public Domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:1966_CPA_3379.jpg",
+    },
 }
 
 # Reliable public NASA / Three.js planetary texture mirrors
@@ -782,6 +818,7 @@ PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [
     ("venus_capture_orbit", "环金星初始捕获轨", "Venus Initial Capture Orbit", "#fbbf24"),
     ("heliocentric_cruise_1", "日心巡航段 1 (TCM-1 前)", "Heliocentric Cruise 1 (Pre-TCM-1)", "#38bdf8"),
     ("heliocentric_cruise_2", "日心巡航段 2 (金星进近)", "Heliocentric Cruise 2 (Venus Transfer)", "#60a5fa"),
+    ("heliocentric_cruise_post", "飞越后日心巡航段", "Post-Flyby Heliocentric Cruise", "#94a3b8"),
     ("venus_entry_approach", "金星大气直接再入进近段 (135 km 界面)", "Venus Direct Atmospheric Entry Approach", "#ef4444"),
     ("probe_release_sequence", "多路大气探头依次释放段 (1 大 3 小)", "Multiprobe Release Sequence (1 Large + 3 Small)", "#fb923c"),
     ("ballistic_venus_transfer", "无动力纯弹道赴金星日心转移", "Unpowered Ballistic Venus Transfer", "#38bdf8"),
@@ -5685,6 +5722,134 @@ INNER_PLANET_MISSION_META: dict[str, dict[str, Any]] = {
             {"title": "Drew Ex Machina: Venera 8 (2022)", "url": "https://www.drewexmachina.com/2022/07/22/venera-8-the-first-characterization-of-the-surface-of-venus/"},
         ],
     },
+    "VENERA_1": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 1 号 (Venera 1)",
+        "name_en": "Venera 1",
+        "country": "苏联",
+        "agency": "USSR / OKB-1",
+        "agency_full": "苏联第一设计局 (OKB-1)",
+        "cospar_id": "1961-003A",
+        "year": 1961,
+        "launch_vehicle": "闪电号 (Molniya 8K78)",
+        "launch_site": "拜科努尔发射场 Site 1/5",
+        "primary_cn": "金星 1 号 1VA 无动力飞越探测器",
+        "primary_en": "Venera 1 (1VA No. 2 Passive Flyby Probe)",
+        "orbit_type_cn": "无中途修正日心弹道转移 → ~100,000 km 静默金星飞越 → 日心轨道",
+        "orbit_type_en": "Unpowered Heliocentric Transfer → ~100,000 km Silent Venus Flyby → Heliocentric",
+        "tour_label": "1961-05-19 人类首个行星际飞越探测器（~100,000 km 静默飞越）",
+        "description_cn": (
+            "人类发射的首个飞往另一颗行星的探测器（1VA No. 2 / COSPAR 1961-003A）。1961 年 2 月 12 日发射，"
+            "2 月 19 日在距地 190 万公里处最后一次通信后失联（KDU-414 发动机未点火）。"
+            "5 月 19 日以约 100,000 km 距离静默飞越金星并进入 0.718 × 1.019 AU 日心轨道。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 643.5, "dry_mass_kg": 643.4, "area_m2": 4.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (unfired, passive flyby)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1961-003A Venera 1", "url": "https://www.lib.cas.cz/space.40/1961/003A.HTM"},
+            {"title": "Drew Ex Machina: Venera 1 (2016)", "url": "https://www.drewexmachina.com/2016/02/12/venera-1-the-first-venus-mission-attempt/"},
+        ],
+    },
+    "ZOND_1": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "探测器 1 号 (Zond 1)",
+        "name_en": "Zond 1",
+        "country": "苏联",
+        "agency": "USSR / OKB-1",
+        "agency_full": "苏联第一设计局 (OKB-1)",
+        "cospar_id": "1964-016D",
+        "year": 1964,
+        "launch_vehicle": "闪电号 (Molniya 8K78M)",
+        "launch_site": "拜科努尔发射场 Site 1",
+        "primary_cn": "Zond 1 (3MV-1 No. 4) 金星飞越/着陆母船",
+        "primary_en": "Zond 1 (3MV-1 No. 4 Venus Probe)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → ~100,000 km 静默金星飞越 → 日心轨道",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 MCC → ~100,000 km Silent Venus Flyby → Heliocentric",
+        "tour_label": "1964-07-19 携带 290 kg 降落舱静默飞越金星（~101,763 km）",
+        "description_cn": (
+            "苏联早期 3MV-1 平台金星探测器（COSPAR 1964-016D），携 290 kg 球形降落舱于 1964 年 4 月 2 日发射。"
+            "途中实施 4 月 3 日及 5 月 14 日两次修正（后者欠量约 20 m/s），5 月下旬失联；"
+            "7 月 19 日携未分离降落舱在距金星约 100,000–110,000 km 处静默飞越。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 948.0, "dry_mass_kg": 893.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1964-016D Zond 1", "url": "https://www.lib.cas.cz/space.40/1964/016D.HTM"},
+            {"title": "Drew Ex Machina: Zond 1 (2020)", "url": "https://www.drewexmachina.com/2020/04/02/zond-1-the-first-lander-sent-to-venus/"},
+        ],
+    },
+    "VENERA_2": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 2 号 (Venera 2)",
+        "name_en": "Venera 2",
+        "country": "苏联",
+        "agency": "USSR / OKB-1",
+        "agency_full": "苏联第一设计局 (OKB-1)",
+        "cospar_id": "1965-091A",
+        "year": 1965,
+        "launch_vehicle": "闪电-M (Molniya-M 8K78M)",
+        "launch_site": "拜科努尔发射场 Site 31/6",
+        "primary_cn": "金星 2 号 3MV-4 无动力昼面飞越探测器",
+        "primary_en": "Venera 2 (3MV-4 No. 4 Flyby Probe)",
+        "orbit_type_cn": "无中途修正日心转移 → ~23,950 km 金星昼面静默飞越 → 日心轨道",
+        "orbit_type_en": "Unpowered Transfer (MCC Canceled) → ~23,950 km Venus Flyby → Heliocentric",
+        "tour_label": "1966-02-27 免修正精准直瞄飞越金星（22,433 km HPOP / ~24,000 km 实测）",
+        "description_cn": (
+            "苏联 3MV-4 平台金星飞越探测器（COSPAR 1965-091A）。1965 年 11 月 12 日发射，"
+            "因初始入轨精度已足以在 40,000 km 内飞越金星而取消中途修正。"
+            "因过热故障于 1966 年 2 月 27 日近心点前失联，以 23,810–24,000 km 距离静默飞越金星。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 963.0, "dry_mass_kg": 962.9, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (unfired, MCC canceled)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1965-091A Venera 2", "url": "https://www.lib.cas.cz/space.40/1965/091A.HTM"},
+            {"title": "Drew Ex Machina: Venera 2 & 3 (2016)", "url": "https://www.drewexmachina.com/2016/03/01/venera-2-3-touching-the-face-of-venus/"},
+        ],
+    },
+    "VENERA_3": {
+        "category": "venus",
+        "category_cn": "金星探测",
+        "target_body": "venus",
+        "name_cn": "金星 3 号 (Venera 3)",
+        "name_en": "Venera 3",
+        "country": "苏联",
+        "agency": "USSR / OKB-1",
+        "agency_full": "苏联第一设计局 (OKB-1)",
+        "cospar_id": "1965-092A",
+        "year": 1965,
+        "launch_vehicle": "闪电-M (Molniya-M 8K78M)",
+        "launch_site": "拜科努尔发射场 Site 31/6",
+        "primary_cn": "金星 3 号 3MV-3 撞击/着陆探测器",
+        "primary_en": "Venera 3 (3MV-3 No. 1 First Planetary Impactor)",
+        "orbit_type_cn": "日心转移 + KDU-414 中途修正 → 金星大气直接再入撞击（11.2 km/s）",
+        "orbit_type_en": "Heliocentric Transfer + KDU-414 MCC → Direct Venus Atmospheric Impact (11.2 km/s)",
+        "tour_label": "1966-03-01 人类首个撞击另一颗行星的航天器",
+        "description_cn": (
+            "人类首个撞击另一颗行星表面的航天器（3MV-3 No. 1 / COSPAR 1965-092A）。1965 年 11 月 16 日发射，"
+            "12 月 26 日完成 19.68 m/s 中途修正。1966 年 2 月中旬通信中断，"
+            "3 月 1 日 06:56:26 UTC 携 383 kg 球形降落舱再入并撞击金星夜面晨昏线附近（20°S–20°N, 60°E–80°E）。"
+        ),
+        "spacecraft": {
+            "initial_mass_kg": 960.0, "dry_mass_kg": 905.0, "area_m2": 6.0, "cr": 1.30, "cd": 2.2,
+            "engine_name": "KDU-414 (1,960 N, Isp 272 s)", "main_thrust_n": 1960.0, "isp_s": 272.0,
+        },
+        "references": [
+            {"title": "Space-40 Database: 1965-092A Venera 3", "url": "https://www.lib.cas.cz/space.40/1965/092A.HTM"},
+            {"title": "Drew Ex Machina: Venera 2 & 3 (2016)", "url": "https://www.drewexmachina.com/2016/03/01/venera-2-3-touching-the-face-of-venus/"},
+        ],
+    },
 }
 
 
@@ -5693,11 +5858,12 @@ def build_inner_planet_packages(
     traj_dir: pathlib.Path,
     only_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Build Mercury & Venus Wave 1+2+3+4+5+6 mission packages (domain='inner')."""
+    """Build Mercury & Venus Wave 1–7 mission packages (domain='inner', 28/28 Venus + 3/3 Mercury)."""
     out_catalog: list[dict[str, Any]] = []
     inner_ids = (
         "MARINER_10", "MESSENGER", "BEPICOLOMBO",
-        "MARINER_2", "MARINER_5", "VENERA_4", "VENERA_5", "VENERA_6", "VENERA_7", "VENERA_8",
+        "VENERA_1", "MARINER_2", "ZOND_1", "VENERA_2", "VENERA_3",
+        "MARINER_5", "VENERA_4", "VENERA_5", "VENERA_6", "VENERA_7", "VENERA_8",
         "VENERA_9", "VENERA_10",
         "PIONEER_VENUS_1", "PIONEER_VENUS_2", "VENERA_11", "VENERA_12",
         "VENERA_13", "VENERA_14", "VENERA_15", "VENERA_16",
