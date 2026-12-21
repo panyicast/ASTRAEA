@@ -20,8 +20,18 @@ import glob
 import json
 import math
 import os
+import pathlib
 import sys
 from datetime import datetime, timedelta, timezone
+
+_HPOP_SRC = pathlib.Path(__file__).resolve().parents[1] / "hpop" / "src"
+if _HPOP_SRC.exists() and str(_HPOP_SRC) not in sys.path:
+    sys.path.insert(0, str(_HPOP_SRC))
+
+try:
+    from lunar_hpop.time_frames import jd_tdb_to_utc_iso as _jd_tdb_to_utc_iso
+except Exception:
+    _jd_tdb_to_utc_iso = None
 
 MU_EARTH = 398600.4418
 MU_MOON = 4902.800066
@@ -157,9 +167,11 @@ def to_synodic(r_e, rm, vm):
     yh = v_cross(zh, xh)
     return (v_dot(r_e, xh), v_dot(r_e, yh), v_dot(r_e, zh))
 
-def jd_to_utc(jd):
-    # JD 2440587.5 = 1970-01-01T00:00:00Z
-    sec = (jd - 2440587.5) * 86400.0
+def jd_to_utc(jd_tdb):
+    if _jd_tdb_to_utc_iso is not None:
+        return _jd_tdb_to_utc_iso(float(jd_tdb))
+    # Fallback: approximate TDB -> UTC offset (32.184 s TT-TAI + 37 s leap seconds)
+    sec = (jd_tdb - 2440587.5) * 86400.0 - 69.184
     dt = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=sec)
     return dt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{dt.microsecond // 1000:03d}Z"
 
@@ -412,15 +424,25 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
 
     return out, added
 
-def process_file(path):
+_LUNAR_CATEGORIES = {"china_lunar", "apollo_lunar", "us_lunar", "intl_lunar", "lunar"}
+_REQUIRED_TRAJ_KEYS = ("jd", "utc", "phase_idx", "mass_kg", "r_eme2000", "v_eme2000", "r_lci", "v_lci", "r_moon_eme2000")
+
+def process_file(path, force=False):
     with open(path, "r", encoding="utf-8") as f:
         d = json.load(f)
-    old_n = len(d["trajectory"]["jd"])
-    d["trajectory"], add_main = smooth_trajectory(d["trajectory"], d.get("phases"))
+    if not isinstance(d, dict) or not isinstance(d.get("trajectory"), dict):
+        return os.path.basename(path), 0, 0, 0, 0
+    if not force and d.get("category") not in _LUNAR_CATEGORIES:
+        return os.path.basename(path), len(d["trajectory"].get("jd", [])), len(d["trajectory"].get("jd", [])), 0, 0
+    traj = d["trajectory"]
+    if not all(k in traj for k in _REQUIRED_TRAJ_KEYS):
+        return os.path.basename(path), len(traj.get("jd", [])), len(traj.get("jd", [])), 0, 0
+    old_n = len(traj["jd"])
+    d["trajectory"], add_main = smooth_trajectory(traj, d.get("phases"))
     add_br = 0
     for b in d.get("branches", []):
         bt = b.get("trajectory")
-        if bt and bt.get("jd"):
+        if bt and bt.get("jd") and all(k in bt for k in _REQUIRED_TRAJ_KEYS):
             b["trajectory"], ab = smooth_trajectory(bt, b.get("phases"))
             add_br += ab
     if add_main > 0 or add_br > 0:
@@ -430,11 +452,13 @@ def process_file(path):
 
 def main():
     targets = sys.argv[1:]
+    explicit = bool(targets)
     if not targets:
         targets = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "data", "missions", "*.json")))
     for p in targets:
-        name, old_n, new_n, am, ab = process_file(p)
-        print(f"{name:16s} | {old_n:5d} -> {new_n:5d} (+{am:5d} main, +{ab:4d} branch)")
+        name, old_n, new_n, am, ab = process_file(p, force=explicit)
+        if explicit or am > 0 or ab > 0:
+            print(f"{name:16s} | {old_n:5d} -> {new_n:5d} (+{am:5d} main, +{ab:4d} branch)")
 
 if __name__ == "__main__":
     main()

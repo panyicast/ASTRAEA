@@ -214,15 +214,17 @@ def solve_heliocentric_dsm_to_mars(
     b_aim = math.cos(inc_rad) * b_pro + math.sin(inc_rad) * b_pol
     b_aim = b_aim / max(1e-9, float(np.linalg.norm(b_aim)))
 
-    def _mars_guard_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < tof_nom - 5.0 * SECONDS_PER_DAY:
-            return 1e5
-        jd_c = jd_dsm + t_s / SECONDS_PER_DAY
-        rm, _ = ephem.mars_heliocentric_state(jd_c)
-        return float(np.linalg.norm(y[:3] - rm) - 2000.0)
+    def _make_mars_guard(jd_origin: float):
+        def _mars_guard_ev(t_s: float, y: np.ndarray) -> float:
+            jd_c = jd_origin + t_s / SECONDS_PER_DAY
+            rm, _ = ephem.mars_heliocentric_state(jd_c)
+            return float(np.linalg.norm(y[:3] - rm) - 2000.0)
 
-    _mars_guard_ev.terminal = True
-    _mars_guard_ev.direction = -1.0
+        _mars_guard_ev.terminal = True
+        _mars_guard_ev.direction = -1.0
+        return _mars_guard_ev
+
+    _mars_guard_ev = _make_mars_guard(jd_dsm)
 
     # Stage 2: 3D Mars B-plane offset hit on the correct prograde/polar/retrograde side
     r_offset_km = 8000.0 * b_aim
@@ -244,23 +246,46 @@ def solve_heliocentric_dsm_to_mars(
 
     # Stage 3: Exact Mars periareion targeting (hp, inc, arrival epoch)
     def eval_mars_arrival(dv: np.ndarray, rtol: float = 1e-8, method: str = "RK45") -> tuple[float, float, float, float]:
-        def periareion_ev(t_s: float, y: np.ndarray) -> float:
-            if t_s < tof_nom - 3.0 * SECONDS_PER_DAY:
-                return -1.0
-            jd_c = jd_dsm + t_s / SECONDS_PER_DAY
-            rm, vm = ephem.mars_heliocentric_state(jd_c)
-            dr = y[:3] - rm
-            dv_rel = y[3:6] - vm
-            return float(np.dot(dr, dv_rel))
+        t_wait_s = max(0.0, tof_nom - 3.0 * SECONDS_PER_DAY)
+        if t_wait_s > 0.0:
+            seg1 = prop_sun.propagate(
+                jd_dsm, r_dsm_h, v_dsm_h_before + dv, t_wait_s,
+                mass_kg=mass_kg, phase="shoot_arr_wait", rtol=rtol, atol=rtol,
+                events=[_mars_guard_ev], method=method, save_dense=False,
+            )
+            if seg1.t_events and len(seg1.t_events[0]) > 0:
+                seg = seg1
+            else:
+                jd_start2 = seg1.final_jd
+                dt_rem_s = max(1.0, (tof_nom + 2.0 * SECONDS_PER_DAY) - (jd_start2 - jd_dsm) * SECONDS_PER_DAY)
 
-        periareion_ev.terminal = True
-        periareion_ev.direction = 1.0
+                def periareion_ev(t_s: float, y: np.ndarray) -> float:
+                    jd_c = jd_start2 + t_s / SECONDS_PER_DAY
+                    rm, vm = ephem.mars_heliocentric_state(jd_c)
+                    return float(np.dot(y[:3] - rm, y[3:6] - vm))
 
-        seg = prop_sun.propagate(
-            jd_dsm, r_dsm_h, v_dsm_h_before + dv, tof_nom + 2.0 * SECONDS_PER_DAY,
-            mass_kg=mass_kg, phase="shoot_arr", rtol=rtol, atol=rtol,
-            events=[periareion_ev, _mars_guard_ev], method=method, save_dense=False,
-        )
+                periareion_ev.terminal = True
+                periareion_ev.direction = 1.0
+
+                seg = prop_sun.propagate(
+                    jd_start2, seg1.final_r, seg1.final_v, dt_rem_s,
+                    mass_kg=mass_kg, phase="shoot_arr", rtol=rtol, atol=rtol,
+                    events=[periareion_ev, _make_mars_guard(jd_start2)], method=method, save_dense=False,
+                )
+        else:
+            def periareion_ev(t_s: float, y: np.ndarray) -> float:
+                jd_c = jd_dsm + t_s / SECONDS_PER_DAY
+                rm, vm = ephem.mars_heliocentric_state(jd_c)
+                return float(np.dot(y[:3] - rm, y[3:6] - vm))
+
+            periareion_ev.terminal = True
+            periareion_ev.direction = 1.0
+
+            seg = prop_sun.propagate(
+                jd_dsm, r_dsm_h, v_dsm_h_before + dv, tof_nom + 2.0 * SECONDS_PER_DAY,
+                mass_kg=mass_kg, phase="shoot_arr", rtol=rtol, atol=rtol,
+                events=[periareion_ev, _mars_guard_ev], method=method, save_dense=False,
+            )
         jd_p = seg.final_jd
         rm, vm = ephem.mars_heliocentric_state(jd_p)
         r_mci = seg.final_r - rm

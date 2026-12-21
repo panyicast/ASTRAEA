@@ -158,10 +158,16 @@ def trim_segment_before_epoch(
         v_new = np.vstack((seg.v_kms[mask], v_end.reshape(1, 3)))
         m_new = np.append(seg.mass_kg[mask], mass_end)
     else:
-        jd_new = np.array([float(seg.jd_tdb[0]), jd_cutoff], dtype=float)
-        r_new = np.vstack((seg.r_km[0], r_end))
-        v_new = np.vstack((seg.v_kms[0], v_end))
-        m_new = np.array([float(seg.mass_kg[0]), mass_end], dtype=float)
+        if jd_cutoff <= float(seg.jd_tdb[0]) + 1e-12:
+            jd_new = np.array([jd_cutoff], dtype=float)
+            r_new = r_end.reshape(1, 3).copy()
+            v_new = v_end.reshape(1, 3).copy()
+            m_new = np.array([mass_end], dtype=float)
+        else:
+            jd_new = np.array([float(seg.jd_tdb[0]), jd_cutoff], dtype=float)
+            r_new = np.vstack((seg.r_km[0], r_end))
+            v_new = np.vstack((seg.v_kms[0], v_end))
+            m_new = np.array([float(seg.mass_kg[0]), mass_end], dtype=float)
     return PropagationSegment(phase=seg.phase, jd_tdb=jd_new, r_km=r_new, v_kms=v_new, mass_kg=m_new)
 
 

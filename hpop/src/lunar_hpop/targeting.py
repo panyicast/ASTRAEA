@@ -121,30 +121,74 @@ def propagate_to_perilune(
                 best_i = int(idx)
         return seg, float(seg.jd_tdb[best_i]), seg.r_km[best_i].copy(), seg.v_kms[best_i].copy()
 
+    t_min_s = max(0.0, min_days * SECONDS_PER_DAY)
+    t_max_s = max_days * SECONDS_PER_DAY
+    if t_min_s > 0.0 and t_min_s < t_max_s:
+        seg1 = prop.propagate(
+            jd_tli,
+            r0,
+            v0,
+            t_min_s,
+            mass_kg=mass0,
+            phase="translunar_transfer",
+            rtol=rtol,
+            atol=atol,
+            dense_step_s=dense_step_s,
+            events=impact_evs,
+            method=method,
+            save_dense=save_dense,
+        )
+        # If an impact guard terminated early during the wait arc, return directly
+        if seg1.t_events and any(len(te) > 0 for te in seg1.t_events):
+            return seg1, seg1.final_jd, seg1.final_r, seg1.final_v
+        jd_start2 = seg1.final_jd
+        r_start2 = seg1.final_r
+        v_start2 = seg1.final_v
+        m_start2 = seg1.final_mass
+        dt_rem_s = max(1.0, t_max_s - (jd_start2 - jd_tli) * SECONDS_PER_DAY)
+    else:
+        seg1 = None
+        jd_start2 = jd_tli
+        r_start2 = r0
+        v_start2 = v0
+        m_start2 = mass0
+        dt_rem_s = t_max_s
+
     def perilune_event(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_days * SECONDS_PER_DAY:
-            return -1e5
-        rm, vm = prop.fm.ephem.moon_geocentric_state(jd_tli + t_s / SECONDS_PER_DAY)
+        rm, vm = prop.fm.ephem.moon_geocentric_state(jd_start2 + t_s / SECONDS_PER_DAY)
         return float(np.dot(y[:3] - rm, y[3:6] - vm))
 
     perilune_event.terminal = True
     perilune_event.direction = 1.0
 
-    seg = prop.propagate(
-        jd_tli,
-        r0,
-        v0,
-        max_days * SECONDS_PER_DAY,
-        mass_kg=mass0,
+    impact_evs2 = make_impact_events(prop.fm.ephem, jd_start2)
+    seg2 = prop.propagate(
+        jd_start2,
+        r_start2,
+        v_start2,
+        dt_rem_s,
+        mass_kg=m_start2,
         phase="translunar_transfer",
         rtol=rtol,
         atol=atol,
         dense_step_s=dense_step_s,
-        events=[perilune_event, *impact_evs],
+        events=[perilune_event, *impact_evs2],
         method=method,
         save_dense=save_dense,
     )
-    if seg.t_events and len(seg.t_events[0]) > 0:
+    if seg1 is not None:
+        seg = PropagationSegment(
+            phase=seg2.phase,
+            jd_tdb=np.concatenate((seg1.jd_tdb[:-1], seg2.jd_tdb)),
+            r_km=np.vstack((seg1.r_km[:-1], seg2.r_km)),
+            v_kms=np.vstack((seg1.v_kms[:-1], seg2.v_kms)),
+            mass_kg=np.concatenate((seg1.mass_kg[:-1], seg2.mass_kg)),
+            t_events=seg2.t_events,
+            y_events=seg2.y_events,
+        )
+    else:
+        seg = seg2
+    if seg2.t_events and len(seg2.t_events[0]) > 0:
         return seg, seg.final_jd, seg.final_r, seg.final_v
 
     t_rel_d = seg.jd_tdb - jd_tli
@@ -343,11 +387,9 @@ def shoot_free_return(
         r0, v0 = coe_to_rv(a_v, e_v, inc_val, raan_d % 360.0, argp_d % 360.0, 0.0, GM_EARTH)
 
         def return_perigee_ev(t_s: float, y: np.ndarray) -> float:
-            if t_s < 5.5 * SECONDS_PER_DAY or (y[0] * y[0] + y[1] * y[1] + y[2] * y[2]) > 6.4e9:
-                return -1e5
             return float(np.dot(y[:3], y[3:6]))
 
-        return_perigee_ev.terminal = True
+        return_perigee_ev.terminal = False
         return_perigee_ev.direction = 1.0
 
         seg = p_obj.propagate(
@@ -605,22 +647,30 @@ def solve_l2_halo_orbit(
     z_syn_fixed = z_sign * az_km
 
     def make_res(p_obj: HPOPPropagator, rtol: float, method: str):
-        def xz_crossing(t_s: float, y: np.ndarray) -> float:
-            if t_s < 4.5 * SECONDS_PER_DAY:
-                return 1.0
-            jd_c = jd_hoi + t_s / SECONDS_PER_DAY
-            rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd_c)
-            rs = eme2000_to_synodic(y[:3], rm_c, vm_c, center="earth")
-            return float(rs[1])
-
-        xz_crossing.terminal = True
-        xz_crossing.direction = -1.0
+        t_wait_s = 4.5 * SECONDS_PER_DAY
+        t_rem_s = 6.0 * SECONDS_PER_DAY
 
         def half_period_residual(x_vars: np.ndarray) -> np.ndarray:
             rx_syn, vy_syn = x_vars
             r0, v0 = syn_to_iner(np.array([rx_syn, 0.0, z_syn_fixed]), vy_syn)
+            seg1 = p_obj.propagate(
+                jd_hoi, r0, v0, t_wait_s,
+                mass_kg=mass_kg, phase="halo_wait", rtol=rtol, atol=rtol,
+                dense_step_s=3600.0, events=None, method=method, save_dense=False,
+            )
+            jd_start2 = seg1.final_jd
+
+            def xz_crossing(t_s: float, y: np.ndarray) -> float:
+                jd_c = jd_start2 + t_s / SECONDS_PER_DAY
+                rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd_c)
+                rs = eme2000_to_synodic(y[:3], rm_c, vm_c, center="earth")
+                return float(rs[1])
+
+            xz_crossing.terminal = True
+            xz_crossing.direction = -1.0
+
             seg = p_obj.propagate(
-                jd_hoi, r0, v0, 10.5 * SECONDS_PER_DAY,
+                jd_start2, seg1.final_r, seg1.final_v, t_rem_s,
                 mass_kg=mass_kg, phase="halo_half", rtol=rtol, atol=rtol,
                 dense_step_s=3600.0, events=[xz_crossing], method=method, save_dense=False,
             )

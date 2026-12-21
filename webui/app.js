@@ -407,6 +407,7 @@ texLoader.load(
     marsMat.map = t;
     marsMat.bumpMap = t;
     marsMat.needsUpdate = true;
+    marsFallbackTex.dispose();
   },
   undefined,
   () => {}
@@ -505,6 +506,7 @@ texLoader.load(
     mercuryMat.map = t;
     mercuryMat.bumpMap = t;
     mercuryMat.needsUpdate = true;
+    mercuryTex.dispose();
   },
   undefined,
   () => {}
@@ -597,6 +599,7 @@ texLoader.load(
     t.colorSpace = THREE.SRGBColorSpace;
     venusMat.map = t;
     venusMat.needsUpdate = true;
+    venusTex.dispose();
   },
   undefined,
   () => {}
@@ -1946,7 +1949,7 @@ function applyCraftKinematics(craftState, mission, branchId, traj, phases, i0, i
   return { worldPos, pIdx, ph, ve, vl, vh, vm };
 }
 
-function updateAtProgress() {
+function updateAtProgress(skipViewScales = false) {
   const m = state.missionData;
   if (!m) return;
   const activeBranch = getActiveBranchData();
@@ -2098,7 +2101,9 @@ function updateAtProgress() {
     scTrailGeom.setDrawRange(0, 0);
   }
 
-  updateViewDependentScales();
+  if (!skipViewScales) {
+    updateViewDependentScales();
+  }
 
   if (state.trackSpacecraft) {
     if (hasLastTrackedPos) {
@@ -3960,6 +3965,7 @@ function switchView(view) {
   document.getElementById("view-dossier").classList.toggle("active", view === "dossier");
   syncUrlParams();
   if (view === "dossier") {
+    stopRenderLoop();
     if (state.missionData && state.missionData.mission_id === state.activeMissionId) {
       renderDossier();
     } else if (state.activeMissionId) {
@@ -3972,6 +3978,7 @@ function switchView(view) {
       state.dirty3D = false;
       sync3DSceneFromMissionData();
     }
+    startRenderLoop();
   }
 }
 
@@ -4148,8 +4155,27 @@ function onResize() {
 window.addEventListener("resize", onResize);
 
 let lastTime = performance.now();
+let animFrameId = null;
+
+function startRenderLoop() {
+  if (animFrameId !== null || state.activeView !== "3d") return;
+  lastTime = performance.now();
+  animFrameId = requestAnimationFrame(animate);
+}
+
+function stopRenderLoop() {
+  if (animFrameId !== null) {
+    cancelAnimationFrame(animFrameId);
+    animFrameId = null;
+  }
+}
+
 function animate(now) {
-  requestAnimationFrame(animate);
+  if (state.activeView !== "3d") {
+    animFrameId = null;
+    return;
+  }
+  animFrameId = requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
@@ -4178,7 +4204,7 @@ function animate(now) {
     }
   }
 
-  if (state.playing && state.missionData && state.activeView === "3d") {
+  if (state.playing && state.missionData) {
     const activeBranch = getActiveBranchData();
     const traj = activeBranch && activeBranch.trajectory;
     if (traj && traj.jd && traj.jd.length >= 2) {
@@ -4186,21 +4212,19 @@ function animate(now) {
       // 1x = 1 day of physical mission time per wall-clock second
       state.progress += (dt * state.speed) / totalDays;
       if (state.progress >= 1.0) state.progress %= 1.0;
-      updateAtProgress();
+      updateAtProgress(true);
     }
   }
 
   controls.update();
   skyGroup.position.copy(camera.position);
-  if (state.activeView === "3d") {
-    const tSec = now * 0.001;
-    sunCoreMat.uniforms.uTime.value = tSec;
-    burnHaloMat.opacity = 0.78 + 0.16 * Math.sin(tSec * 3.2);
-    updateStarfield(tSec, Math.min(window.devicePixelRatio || 1, 2));
-    updateBodyScales();
-    updateViewDependentScales();
-    renderer.render(scene, camera);
-  }
+  const tSec = now * 0.001;
+  sunCoreMat.uniforms.uTime.value = tSec;
+  burnHaloMat.opacity = 0.78 + 0.16 * Math.sin(tSec * 3.2);
+  updateStarfield(tSec, Math.min(window.devicePixelRatio || 1, 2));
+  updateBodyScales();
+  updateViewDependentScales();
+  renderer.render(scene, camera);
 }
 
 function updateMissionHeaderUI(data) {
@@ -4283,7 +4307,9 @@ async function init() {
       state.catalog[0];
     await selectMission(preferred.mission_id, { preferredFrame: qFrame || null });
   }
-  animate(performance.now());
+  if (state.activeView === "3d") {
+    startRenderLoop();
+  }
 }
 
 init().catch((err) => {
