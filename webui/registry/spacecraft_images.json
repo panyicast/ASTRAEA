@@ -1249,5 +1249,189 @@
     "caption_en": "Soviet Luna 24 (Ye-8-5M) flight-spare spacecraft on display at Cosmo Isle Hakui, Japan",
     "credit": "Wikimedia Commons · Public Domain / Archive",
     "source_url": "https://commons.wikimedia.org/wiki/File:Luna_24_space_craft%2C_Cosmo_Isle_Hakui.jpg"
+  },
+  "PIONEER_4": {
+    "caption_cn": "先驱者 4 号与喷气推进实验室任务控制中心历史档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "PIONEER_4.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Pioneer 4 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APioneer_4_von_Braun_at_control_center.jpg"
+  },
+  "RANGER_3": {
+    "caption_cn": "徘徊者 3 号（Block II）探测器档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "RANGER_3.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 3 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARanger_3-4-5_Probe.jpg"
+  },
+  "RANGER_4": {
+    "caption_cn": "徘徊者 4 号（Block II 同型平台）探测器档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "RANGER_4.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 4 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARanger_3-4-5_Probe.jpg"
+  },
+  "RANGER_5": {
+    "caption_cn": "徘徊者 5 号（Block II 同型平台）探测器档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "RANGER_5.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 5 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARanger_3-4-5_Probe.jpg"
+  },
+  "RANGER_6": {
+    "caption_cn": "徘徊者 6 号宇宙神-阿金纳 B 发射升空档案照",
+    "credit": "NASA / KSC (Public Domain)",
+    "file": "RANGER_6.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 6 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARanger_6_lift_off_KSC-64PC-0002.jpg"
+  },
+  "RANGER_7": {
+    "caption_cn": "徘徊者 7 号（Block III）6 相机成像探测器档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "RANGER_7.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 7 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Ranger_Spacecraft_GPN-2000-001979.jpg"
+  },
+  "RANGER_8": {
+    "caption_cn": "徘徊者 8 号（Block III 同型）静海侦察探测器档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "RANGER_8.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 8 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AThe_Ranger_Spacecraft_GPN-2000-001979.jpg"
+  },
+  "RANGER_9": {
+    "caption_cn": "徘徊者 9 号发射升空档案照",
+    "credit": "NASA / KSC (Public Domain)",
+    "file": "RANGER_9.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Ranger 9 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARanger_9_launch.jpg"
+  },
+  "SURVEYOR_1": {
+    "caption_cn": "勘测者 1 号风暴洋软着陆器档案图 (NASA SP-184)",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "SURVEYOR_1.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 1 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_1_Fig_3-36a.jpg"
+  },
+  "SURVEYOR_2": {
+    "caption_cn": "勘测者 2 号宇宙神-半人马座发射档案照",
+    "credit": "NASA / KSC (Public Domain)",
+    "file": "SURVEYOR_2.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 2 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_2_launch.jpg"
+  },
+  "SURVEYOR_3": {
+    "caption_cn": "勘测者 3 号与阿波罗 12 号着陆区 LRO 实拍档案图",
+    "credit": "NASA / GSFC / ASU (Public Domain)",
+    "file": "SURVEYOR_3.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 3 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AApollo_12_landing_site_imaged_by_LRO%2C_2011.jpg"
+  },
+  "SURVEYOR_4": {
+    "caption_cn": "勘测者 4 号宇宙神-半人马座发射档案照",
+    "credit": "NASA / KSC (Public Domain)",
+    "file": "SURVEYOR_4.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 4 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_4_launch.jpg"
+  },
+  "SURVEYOR_5": {
+    "caption_cn": "勘测者 5 号总装测试档案照",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "SURVEYOR_5.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 5 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_5_-_lab.jpg"
+  },
+  "SURVEYOR_6": {
+    "caption_cn": "勘测者 6 号中央湾着陆点 LRO 实拍档案图",
+    "credit": "NASA / GSFC / ASU (Public Domain)",
+    "file": "SURVEYOR_6.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 6 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_6_on_the_plains_of_Sinus_Medii_%28LROC7%29.jpg"
+  },
+  "SURVEYOR_7": {
+    "caption_cn": "勘测者 7 号第谷环形山北缘高地着陆档案图 (NASA SP-184)",
+    "credit": "NASA / JPL (Public Domain)",
+    "file": "SURVEYOR_7.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Surveyor 7 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASurveyor_7_Fig_3-43.jpg"
+  },
+  "LUNAR_ORBITER_1": {
+    "caption_cn": "月球轨道器 1 号探测器测试档案照",
+    "credit": "NASA / Langley (Public Domain)",
+    "file": "LUNAR_ORBITER_1.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Lunar Orbiter 1 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALunar_orbiter_1_%28large%29.jpg"
+  },
+  "LUNAR_ORBITER_2": {
+    "caption_cn": "月球轨道器 2 号（波音同型平台）探测器档案照",
+    "credit": "NASA / Langley (Public Domain)",
+    "file": "LUNAR_ORBITER_2.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Lunar Orbiter 2 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALunar_Orbiter.jpg"
+  },
+  "LUNAR_ORBITER_3": {
+    "caption_cn": "月球轨道器 3 号（波音同型平台）探测器档案照",
+    "credit": "NASA / Langley (Public Domain)",
+    "file": "LUNAR_ORBITER_3.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Lunar Orbiter 3 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALunar_Orbiter.jpg"
+  },
+  "LUNAR_ORBITER_4": {
+    "caption_cn": "月球轨道器 4 号（近极轨全月测绘同型平台）档案照",
+    "credit": "NASA / Langley (Public Domain)",
+    "file": "LUNAR_ORBITER_4.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Lunar Orbiter 4 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALunar_orbiter_1_%28large%29.jpg"
+  },
+  "LUNAR_ORBITER_5": {
+    "caption_cn": "月球轨道器 5 号（波音同型平台）探测器档案照",
+    "credit": "NASA / Langley (Public Domain)",
+    "file": "LUNAR_ORBITER_5.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Lunar Orbiter 5 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ALunar_Orbiter.jpg"
+  },
+  "EXPLORER_33": {
+    "caption_cn": "探险者 33 号 (IMP-D / AIMP-1) 卫星档案照",
+    "credit": "NASA / GSFC (Public Domain)",
+    "file": "EXPLORER_33.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Explorer 33 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AExplorer_33.jpg"
+  },
+  "EXPLORER_35": {
+    "caption_cn": "探险者 35 号 (IMP-E / AIMP-2) 环月磁层卫星档案照",
+    "credit": "NASA / GSFC (Public Domain)",
+    "file": "EXPLORER_35.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Explorer 35 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AExplorer_35_IMP-E.jpg"
+  },
+  "EXPLORER_49": {
+    "caption_cn": "探险者 49 号 (RAE-B) 环月射电天文卫星档案照",
+    "credit": "NASA / GSFC (Public Domain)",
+    "file": "EXPLORER_49.jpg",
+    "tag_cn": "历史档案照",
+    "caption_en": "Explorer 49 archival spacecraft photograph",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARAE_B.jpg"
   }
 }

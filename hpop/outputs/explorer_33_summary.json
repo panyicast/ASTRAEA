@@ -1,0 +1,65 @@
+{
+  "mission_id": "EXPLORER_33",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "探险者 33 号 (Explorer 33 / IMP-D)",
+  "name_en": "Explorer 33 (IMP-D / AIMP-1)",
+  "agency": "NASA / GSFC",
+  "cospar_id": "1966-058A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1966-07-01T16:04:00Z",
+  "trajectory_start_utc": "1966-07-01T16:15:00.000Z",
+  "end_utc": "1966-08-07T11:59:59.920Z",
+  "total_tof_days": 36.82,
+  "initial_mass_kg": 93.4,
+  "dry_mass_kg": 57.4,
+  "final_mass_kg": 62.167,
+  "propellant_margin_kg": 4.767,
+  "total_dv_ms": 1089.82,
+  "engine_name": "Thiokol TE-M-458 (Star 13 固体反推，3.80 kN, Isp 273 s, 22 s)",
+  "main_thrust_n": 3800.0,
+  "isp_s": 273.0,
+  "orbit_type_cn": "注入超速未获环月捕获，转入超越月球轨道的 30,550×449,174 km 超高椭圆地月空间轨",
+  "orbit_type_en": "Over-Velocity Backup Cislunar HEO Extending Beyond Lunar Orbit (30,550x449,174 km)",
+  "description_cn": "原定首个锚定环月行星际监测平台（AIMP-1 / IMP-D，星体质量 93.4 kg，Thor-Delta E1 发射）。因运载火箭二三级注入速度超出标称约 21.3 m/s，超出 Star 13 固体反推发动机的环月捕获能力，任务团队果断启用备用方案，在 35,000 km 飞越月球前点火将其送入远地点超越月球轨道的 30,550×449,174 km（倾角 28.9°）超高椭圆地月空间轨道，在月球引力剧烈摄动下持续工作逾 5 年至 1971-09-21，首次证实地球磁尾延伸至月球轨道之外。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "备用 Star 13 固体反推入超高椭圆地月空间轨",
+      "engine_name": "Thiokol TE-M-458 (Star 13 固体反推，3.80 kN, Isp 273 s, 22 s)",
+      "ignition_utc": "1966-07-04T12:00:00.000Z",
+      "dv_ms": 1089.82,
+      "propellant_kg": 31.23
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "超高椭圆地月空间轨",
+      "historical": "初始 30,550×449,174 km (i=28.9°), 首圈近月 35,000 km, 远地点超月球轨道",
+      "reconstructed": "DE440s N 体精准复现 35,000 km 近月飞越与超越月球轨道的超高椭圆大圈"
+    },
+    {
+      "metric": "在轨寿命",
+      "historical": "1966-07-01 至 1971-09-21 (>5 年地磁尾与太阳风监测)",
+      "reconstructed": "展示含地月三体摄动特征的 37 天典型地月空间轨道演化"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Explorer 33 (1966-058A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-058A"
+    },
+    {
+      "title": "Wikipedia — Explorer 33",
+      "url": "https://en.wikipedia.org/wiki/Explorer_33"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

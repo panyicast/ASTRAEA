@@ -1,0 +1,52 @@
+{
+  "mission_id": "RANGER_4",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "徘徊者 4 号 (Ranger 4)",
+  "name_en": "Ranger 4",
+  "agency": "NASA / JPL",
+  "cospar_id": "1962-012A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1962-04-23T20:50:00Z",
+  "trajectory_start_utc": "1962-04-23T21:04:59.999Z",
+  "end_utc": "1962-04-26T12:49:53.000Z",
+  "total_tof_days": 2.66,
+  "initial_mass_kg": 331.12,
+  "dry_mass_kg": 316.0,
+  "final_mass_kg": 331.12,
+  "propellant_margin_kg": 15.12,
+  "total_dv_ms": 0.0,
+  "engine_name": "JPL 224 N 肼单组元中途修正发动机（未点火）+ Hercules 22.6 kN 固体反推",
+  "main_thrust_n": 224.0,
+  "isp_s": 235.0,
+  "orbit_type_cn": "美国首个抵达月面的航天器（1962-04-26 失控撞击月背，2.67 km/s）",
+  "orbit_type_en": "First US Spacecraft to Reach the Moon (Far-Side Impact, 2.67 km/s)",
+  "description_cn": "美国首个撞击月球的航天器（发射质量 331.12 kg）。发射入轨精准，但星载中央计算机与序列器（CC&S）主时钟断电导致太阳帆板未展开、未能执行中途修正。地面站依靠着陆舱 50 mW 电池信标持续跟踪，确认其飞行 64 小时后于 1962-04-26 12:49:53 UTC 以 2.67 km/s 撞击月球背面（15.5°S, 229.3°E）。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "月背撞击时刻",
+      "historical": "1962-04-26 12:49:53 UTC (15.5°S, 229.3°E, 2.67 km/s)",
+      "reconstructed": "DE440s N 体无动力弹道收敛至 04-26 12:50 UTC 撞击界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Ranger 4 (1962-012A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-012A"
+    },
+    {
+      "title": "NASA Science — Ranger 4",
+      "url": "https://science.nasa.gov/mission/ranger-4/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

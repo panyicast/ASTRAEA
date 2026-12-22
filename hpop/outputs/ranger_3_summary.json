@@ -1,0 +1,57 @@
+{
+  "mission_id": "RANGER_3",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "徘徊者 3 号 (Ranger 3)",
+  "name_en": "Ranger 3",
+  "agency": "NASA / JPL",
+  "cospar_id": "1962-001A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1962-01-26T20:30:00Z",
+  "trajectory_start_utc": "1962-01-26T20:49:59.999Z",
+  "end_utc": "1962-02-09T23:24:59.983Z",
+  "total_tof_days": 14.11,
+  "initial_mass_kg": 330.0,
+  "dry_mass_kg": 315.0,
+  "final_mass_kg": 330.0,
+  "propellant_margin_kg": 15.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "JPL 224 N 肼单组元中途修正发动机 (Isp ~235 s) + Hercules 22.6 kN 固体反推",
+  "main_thrust_n": 224.0,
+  "isp_s": 235.0,
+  "orbit_type_cn": "制导偏高导致提前 14 h 抵月，36,793 km 飞越月球进入日心轨道",
+  "orbit_type_en": "Atlas Guidance Over-Velocity Overshoot (36,793 km Lunar Flyby -> Heliocentric)",
+  "description_cn": "美国徘徊者 Block II 首颗月球硬着陆舱任务（发射质量 330 kg，Atlas-Agena B 发射）。因宇宙神火箭制导故障导致注入速度偏高，且中途修正指令符号反转使高增益天线偏离地球，探测器比原计划提前 14 小时于 1962-01-28 23:25 UTC 在 36,793 km 处飞越月球，进入 0.984×1.163 AU 日心轨道。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近月飞越距离",
+      "historical": "1962-01-28 23:25 UTC, 错失月球 36,793 km",
+      "reconstructed": "DE440s N 体打靶精准复现 36,793 km 飞越"
+    },
+    {
+      "metric": "日心逃逸轨",
+      "historical": "0.9839 × 1.163 AU, e=0.083, i=0.398°",
+      "reconstructed": "飞越后持续外推 12 天日心逃逸段"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Ranger 3 (1962-001A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-001A"
+    },
+    {
+      "title": "NASA Science — Ranger 3",
+      "url": "https://science.nasa.gov/mission/ranger-3/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "mission_id": "EXPLORER_35",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "探险者 35 号 (Explorer 35 / IMP-E)",
+  "name_en": "Explorer 35 (IMP-E / AIMP-2)",
+  "agency": "NASA / GSFC",
+  "cospar_id": "1967-070A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1967-07-19T14:19:02Z",
+  "trajectory_start_utc": "1967-07-19T14:29:59.999Z",
+  "end_utc": "1967-08-03T08:59:59.973Z",
+  "total_tof_days": 14.77,
+  "initial_mass_kg": 104.3,
+  "dry_mass_kg": 68.3,
+  "final_mass_kg": 71.383,
+  "propellant_margin_kg": 3.083,
+  "total_dv_ms": 1015.24,
+  "engine_name": "Thiokol TE-M-458 (Star 13 固体反推，3.80 kN, Isp 273 s, 23 s)",
+  "main_thrust_n": 3800.0,
+  "isp_s": 273.0,
+  "orbit_type_cn": "锚定环月磁层卫星（800×7,692 km, i=147°, 周期 11.5 h，运行 6 年证实月球无内禀磁场）",
+  "orbit_type_en": "Anchored Lunar Magnetospheric Orbiter (800x7,692 km, i=147°, 6-Year Ops)",
+  "description_cn": "美国首颗成功锚定环月轨道的磁层与太阳风监测卫星（AIMP-2 / IMP-E，发射质量 104.3 kg，Thor-Delta E1 发射）。1967-07-22 经 Star 13 固体反推发动机 23 s 点火进入 800×7,692 km（倾角 147°、周期约 11.5 h）环月椭圆轨，2 小时后抛弃反推壳体。在轨稳定工作整整 6 年至 1973-06-24，证实月球无显著全球内禀磁场与弓激波，并系统刻画了太阳风月球尾流空腔。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI Star 13 固体反推捕获 (800×7,692 km)",
+      "engine_name": "Thiokol TE-M-458 (Star 13 固体反推，3.80 kN, Isp 273 s, 23 s)",
+      "ignition_utc": "1967-07-22T09:00:00.000Z",
+      "dv_ms": 1015.24,
+      "propellant_kg": 32.92
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "环月椭圆工作轨",
+      "historical": "1967-07-22, 800×7,692 km (i=147°, T≈11.5 h), 运行 6 年至 1973-06-24",
+      "reconstructed": "DE440s N 体 Star 13 制动入 800×7,692 km 环月工作轨"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Explorer 35 (1967-070A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-070A"
+    },
+    {
+      "title": "Wikipedia — Explorer 35",
+      "url": "https://en.wikipedia.org/wiki/Explorer_35"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

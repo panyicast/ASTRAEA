@@ -1,0 +1,60 @@
+{
+  "mission_id": "SURVEYOR_4",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "勘测者 4 号 (Surveyor 4)",
+  "name_en": "Surveyor 4",
+  "agency": "NASA / JPL / Hughes",
+  "cospar_id": "1967-068A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1967-07-14T11:53:29Z",
+  "trajectory_start_utc": "1967-07-14T12:04:59.999Z",
+  "end_utc": "1967-07-17T02:05:11.000Z",
+  "total_tof_days": 2.58,
+  "initial_mass_kg": 1037.0,
+  "dry_mass_kg": 283.0,
+  "final_mass_kg": 1033.274,
+  "propellant_margin_kg": 750.274,
+  "total_dv_ms": 10.13,
+  "engine_name": "Thiokol TE-364-1 固体主反推（燃尽前 2.5 s 失联）+ 3× TD-339 游动引擎",
+  "main_thrust_n": 44500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "中央湾直接下降主反推末段失联撞月（1967-07-17 02:05 UTC）",
+  "orbit_type_en": "Sinus Medii Direct Descent -> Loss of Signal During Retro Burn",
+  "description_cn": "赴中央湾的直接下降着陆器（发射质量约 1,037 kg，工程基线估值）。1967-07-16 02:30 UTC 完成 10.13 m/s 中途修正，但在 1967-07-17 02:03 UTC 主固体反推发动机燃尽前约 2.5 秒（高度约 14.9 km、速度 326 m/s）信号戛然而止，推测反推发动机发生爆炸并坠毁于中央湾（0.43°N, 1.62°W）。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "中途轨道修正 (MCC)",
+      "engine_name": "Thiokol TE-364-1 固体主反推（燃尽前 2.5 s 失联）+ 3× TD-339 游动引擎",
+      "ignition_utc": "1967-07-16T02:30:02Z",
+      "dv_ms": 10.13,
+      "propellant_kg": 3.73
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "中央湾反推失联",
+      "historical": "1967-07-17 02:05:11 UTC 标称着陆 (0.43°N, 1.62°W), 高度 14.9 km 失联",
+      "reconstructed": "DE440s N 体直接下降打靶收敛至 07-17 02:05 UTC 末端界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "Drew Ex Machina — Surveyor 4",
+      "url": "https://www.drewexmachina.com/2017/07/14/surveyor-4-the-impact-of-a-low-probability-event/"
+    },
+    {
+      "title": "NASA SP-2018-4041 — Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

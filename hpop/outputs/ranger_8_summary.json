@@ -1,0 +1,60 @@
+{
+  "mission_id": "RANGER_8",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "徘徊者 8 号 (Ranger 8)",
+  "name_en": "Ranger 8",
+  "agency": "NASA / JPL",
+  "cospar_id": "1965-010A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1965-02-17T17:05:00Z",
+  "trajectory_start_utc": "1965-02-17T17:29:59.999Z",
+  "end_utc": "1965-02-20T09:57:36.999Z",
+  "total_tof_days": 2.69,
+  "initial_mass_kg": 366.87,
+  "dry_mass_kg": 351.0,
+  "final_mass_kg": 361.184,
+  "propellant_margin_kg": 10.184,
+  "total_dv_ms": 36.0,
+  "engine_name": "JPL 224 N 肼单组元中途修正发动机 (Isp ~235 s)",
+  "main_thrust_n": 224.0,
+  "isp_s": 235.0,
+  "orbit_type_cn": "静海阿波罗候选着陆区撞月成像（回传 7,137 张照片，分辨率 1.5 m）",
+  "orbit_type_en": "Mare Tranquillitatis Apollo Reconnaissance Impact (7,137 Images)",
+  "description_cn": "面向阿波罗登月选址的静海侦察撞击任务（发射质量 366.87 kg）。1965-02-18 在距地 160,000 km 处完成 59 s 中途修正，于 1965-02-20 09:34:32 UTC（2,510 km 高度）启动成像，在 23 分钟内回传 7,137 张照片，于 09:57:37 UTC 以 ~2.68 km/s 撞击静海（LRO 精测 2.6376°N, 24.7881°E，距后来阿波罗 11 号着陆点仅约 70 km）。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "中途轨道修正 (MCC)",
+      "engine_name": "JPL 224 N 肼单组元中途修正发动机 (Isp ~235 s)",
+      "ignition_utc": "1965-02-18T10:00:00Z",
+      "dv_ms": 36.0,
+      "propellant_kg": 5.69
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "静海精准撞击",
+      "historical": "1965-02-20 09:57:36.8Z (2.638°N, 24.788°E), 7,137 帧",
+      "reconstructed": "DE440s N 体打靶收敛至 02-20 09:58 UTC 撞击界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Ranger 8 (1965-010A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-010A"
+    },
+    {
+      "title": "NASA Science — Ranger 8",
+      "url": "https://science.nasa.gov/mission/ranger-8/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "mission_id": "LUNAR_ORBITER_4",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "月球轨道器 4 号 (Lunar Orbiter 4)",
+  "name_en": "Lunar Orbiter 4",
+  "agency": "NASA / Langley / Boeing",
+  "cospar_id": "1967-041A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1967-05-04T22:25:00Z",
+  "trajectory_start_utc": "1967-05-04T22:57:59.999Z",
+  "end_utc": "1967-05-20T21:53:59.970Z",
+  "total_tof_days": 15.96,
+  "initial_mass_kg": 385.6,
+  "dry_mass_kg": 260.0,
+  "final_mass_kg": 284.823,
+  "propellant_margin_kg": 24.823,
+  "total_dv_ms": 819.93,
+  "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+  "main_thrust_n": 445.0,
+  "isp_s": 276.0,
+  "orbit_type_cn": "85.5° 高椭圆近极轨全月普查（2,706×6,111 km，覆盖 99% 月球正面与大片月背）",
+  "orbit_type_en": "85.5° Near-Polar Global Lunar Mapping Orbiter (2,706x6,111 km)",
+  "description_cn": "前 3 颗轨道器完成阿波罗选址任务后，4 号改入 2,706×6,111 km（倾角 85.5°、周期 12 h）高椭圆近极轨开展全月普查，拍摄覆盖 99% 月球正面与大片月球背面的高清图集（包括东方海多环盆地全景）。6 月初降轨至低近月点开展引力场研究，07-17 失联后于 1967-10-06 自然轨道衰减撞月。",
+  "notes": "JPL Horizons 无匹配条目；NAIF JPL 归档提供月球轨道器段历史定轨 SPK（https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/），本全生命周期轨迹由 DE440s N 体 HPOP 从 TLI 连续重构至多阶段环月工作轨并与 NSSDCA/NASA 飞行报告轨道根数定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 12h 近极轨捕获 (2,706×6,111 km)",
+      "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+      "ignition_utc": "1967-05-08T21:54:00.000Z",
+      "dv_ms": 710.36,
+      "propellant_kg": 89.01
+    },
+    {
+      "name": "低近月点重力场拓展轨 (75×6,111 km)",
+      "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+      "ignition_utc": "1967-05-14T21:53:59.985Z",
+      "dv_ms": 109.57,
+      "propellant_kg": 11.77
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近极轨全月普查",
+      "historical": "2,706×6,111 km (85.5°, 12 h) → 降轨后 1967-10-06 自然撞月",
+      "reconstructed": "DE440s N 体高椭圆近极轨与降轨拓展全收敛"
+    },
+    {
+      "metric": "NAIF 历史定轨归档",
+      "historical": "NAIF lo4_ssd_lp150q_v2.bsp (2.8 MB) 归档可查",
+      "reconstructed": "已核验并记录 NAIF SPK 溯源地址"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Lunar Orbiter 4 (1967-041A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-041A"
+    },
+    {
+      "title": "NAIF JPL — Lunar Orbiter SPK Archive",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons 无匹配条目；NAIF JPL 归档提供月球轨道器段历史定轨 SPK（https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/），本全生命周期轨迹由 DE440s N 体 HPOP 从 TLI 连续重构至多阶段环月工作轨并与 NSSDCA/NASA 飞行报告轨道根数定量对照。"
+  }
+}

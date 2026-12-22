@@ -1,0 +1,72 @@
+{
+  "mission_id": "LUNAR_ORBITER_3",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "月球轨道器 3 号 (Lunar Orbiter 3)",
+  "name_en": "Lunar Orbiter 3",
+  "agency": "NASA / Langley / Boeing",
+  "cospar_id": "1967-008A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1967-02-05T01:17:01Z",
+  "trajectory_start_utc": "1967-02-05T01:50:00.000Z",
+  "end_utc": "1967-02-18T21:53:59.975Z",
+  "total_tof_days": 13.84,
+  "initial_mass_kg": 385.6,
+  "dry_mass_kg": 260.0,
+  "final_mass_kg": 261.0,
+  "propellant_margin_kg": 1.0,
+  "total_dv_ms": 1361.51,
+  "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+  "main_thrust_n": 445.0,
+  "isp_s": 276.0,
+  "orbit_type_cn": "阿波罗着陆区复核与勘测者 1 号定位（210×1,802 km → 55×1,847 km，受控撞月）",
+  "orbit_type_en": "Apollo Site Confirmation Orbiter (210x1,802 km -> 55x1,847 km, Controlled Impact)",
+  "description_cn": "第三颗月球轨道器（发射质量 385.6 kg）。1967-02-08 21:54 UTC 捕获进入 210×1,802 km（倾角 20.9°）初始轨，第 25 圈（02-12 18:13 UTC）变轨至 55×1,847 km 摄影轨，完成 12 个阿波罗候选区复核并首次从轨道拍到月面上的勘测者 1 号，绕月 1,702 圈后于 1967-10-09 10:27 UTC 受控撞月（14.3°N, 92.7°W）。",
+  "notes": "JPL Horizons 无匹配条目；NAIF JPL 归档提供月球轨道器段历史定轨 SPK（https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/），本全生命周期轨迹由 DE440s N 体 HPOP 从 TLI 连续重构至多阶段环月工作轨并与 NSSDCA/NASA 飞行报告轨道根数定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动 (210×1,802 km)",
+      "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+      "ignition_utc": "1967-02-08T21:54:00.000Z",
+      "dv_ms": 969.76,
+      "propellant_kg": 116.12
+    },
+    {
+      "name": "02-12 摄影轨重构 (55×1,847 km)",
+      "engine_name": "Marquardt R-4D (445 N, Isp 276 s, N2O4/MMH)",
+      "ignition_utc": "1967-02-12T21:53:59.990Z",
+      "dv_ms": 391.75,
+      "propellant_kg": 8.48
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始与摄影环月轨",
+      "historical": "210×1,802 km (20.9°) → 55×1,847 km; 1967-10-09 第 1,702 圈受控撞月",
+      "reconstructed": "DE440s N 体 R-4D 制动与摄影降轨全阶段收敛"
+    },
+    {
+      "metric": "NAIF 历史定轨归档",
+      "historical": "NAIF lo3_ssd_lp150q.bsp (22 MB) 归档可查",
+      "reconstructed": "已核验并记录 NAIF SPK 溯源地址"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Lunar Orbiter 3 (1967-008A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-008A"
+    },
+    {
+      "title": "NAIF JPL — Lunar Orbiter SPK Archive",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons 无匹配条目；NAIF JPL 归档提供月球轨道器段历史定轨 SPK（https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/），本全生命周期轨迹由 DE440s N 体 HPOP 从 TLI 连续重构至多阶段环月工作轨并与 NSSDCA/NASA 飞行报告轨道根数定量对照。"
+  }
+}

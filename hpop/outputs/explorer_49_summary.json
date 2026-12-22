@@ -1,0 +1,60 @@
+{
+  "mission_id": "EXPLORER_49",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "探险者 49 号 (Explorer 49 / RAE-B)",
+  "name_en": "Explorer 49 (RAE-B)",
+  "agency": "NASA / GSFC",
+  "cospar_id": "1973-039A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1973-06-10T14:13:00Z",
+  "trajectory_start_utc": "1973-06-10T14:39:59.999Z",
+  "end_utc": "1973-06-27T07:21:00.000Z",
+  "total_tof_days": 16.7,
+  "initial_mass_kg": 328.0,
+  "dry_mass_kg": 200.0,
+  "final_mass_kg": 240.632,
+  "propellant_margin_kg": 40.632,
+  "total_dv_ms": 868.74,
+  "engine_name": "Thiokol Star 17 (TE-M-479 固体反推，11.3 kN, Isp 286 s, 20 s)",
+  "main_thrust_n": 11300.0,
+  "isp_s": 286.0,
+  "orbit_type_cn": "月球背面无线电静默区射电天文卫星（1,053×1,064 km 圆轨，展开 229 m 超长 V 型天线）",
+  "orbit_type_en": "Lunar Radio Astronomy Explorer (1,053x1,064 km Circular, 229 m V-Antennas)",
+  "description_cn": "美国阿波罗时代之后 21 年间最后一次探月任务（RAE-B，发射质量 328 kg，入轨干重 200 kg，Delta 1913 发射）。1973-06-15 经 Star 17 固体反推 20 s 捕获并圆化至 1,053×1,064 km（倾角 55.7°、周期 221.2 min）环月圆轨，展开上下各长达 229 m 的超长重力梯度 V 型射电天线与 192 m 阻尼杆，利用月球本体屏蔽地球电离层射电干扰，在 25 kHz–13.1 MHz 频段持续观测银河系、太阳与木星射电辐射直至 1977 年 8 月失联。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI Star 17 捕获与圆化 (1,053×1,064 km)",
+      "engine_name": "Thiokol Star 17 (TE-M-479 固体反推，11.3 kN, Isp 286 s, 20 s)",
+      "ignition_utc": "1973-06-15T07:20:59.999Z",
+      "dv_ms": 868.74,
+      "propellant_kg": 87.37
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "环月圆轨射电天文",
+      "historical": "1973-06-15, 1,053×1,064 km (i=55.7°, T=221.2 min), 229 m V 天线",
+      "reconstructed": "DE440s N 体 Star 17 捕获入 1,053×1,064 km 环月圆轨"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Explorer 49 (1973-039A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-039A"
+    },
+    {
+      "title": "Wikipedia — Explorer 49",
+      "url": "https://en.wikipedia.org/wiki/Explorer_49"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

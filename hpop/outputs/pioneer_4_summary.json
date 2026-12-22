@@ -1,0 +1,57 @@
+{
+  "mission_id": "PIONEER_4",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "先驱者 4 号 (Pioneer 4)",
+  "name_en": "Pioneer 4",
+  "agency": "NASA / JPL / ABMA",
+  "cospar_id": "1959-013A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1959-03-03T05:10:56Z",
+  "trajectory_start_utc": "1959-03-03T05:19:59.999Z",
+  "end_utc": "1959-03-18T22:23:59.980Z",
+  "total_tof_days": 15.71,
+  "initial_mass_kg": 6.08,
+  "dry_mass_kg": 6.08,
+  "final_mass_kg": 6.08,
+  "propellant_margin_kg": 0.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "无轨控推进（纯弹道自旋稳定，Juno II 末级注入）",
+  "main_thrust_n": 0.0,
+  "isp_s": 0.0,
+  "orbit_type_cn": "美国首次月球飞越（~60,000 km）并进入 0.98×1.13 AU 日心轨道",
+  "orbit_type_en": "First US Lunar Flyby (~60,000 km) into 0.98x1.13 AU Heliocentric Orbit",
+  "description_cn": "美国首个脱离地球引力进入日心轨道的深空探测器（质量仅 6.08 kg，锥形玻璃钢自旋体），由 Juno II 火箭发射。因第二级固体火箭燃烧略超预期，探测器于 1959-03-04 22:24 UTC 在距月约 60,000 km 处飞越月球（原定 32,000 km），持续回传范艾伦辐射带与地月空间辐射数据至发射后 82 小时（655,000 km），随后进入周期约 398 天的 0.98×1.13 AU 日心轨道。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近月飞越",
+      "historical": "1959-03-04 22:24 UTC (T+41h), 距月约 60,000 km",
+      "reconstructed": "DE440s N 体弹道打靶复现 ~60,000 km 飞越"
+    },
+    {
+      "metric": "日心逃逸轨",
+      "historical": "0.98 × 1.13 AU, e=0.071, i=1.5°, 周期 ~398 d",
+      "reconstructed": "飞越后无缝外推 14 天双曲线逃逸进入日心轨"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA Science — Pioneer 4",
+      "url": "https://science.nasa.gov/mission/pioneer-4/"
+    },
+    {
+      "title": "Wikipedia — Pioneer 4",
+      "url": "https://en.wikipedia.org/wiki/Pioneer_4"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

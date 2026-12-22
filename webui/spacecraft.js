@@ -3195,6 +3195,116 @@ function buildSovietYe8Model(variant = "sample_return") {
   return { model: root, plume, parts: {} };
 }
 
+function buildEarlyUSLunarModel(family = "ranger") {
+  const root = new THREE.Group();
+  const plume = createEnginePlume(0.055, 0.28, 0xffaa44);
+  plume.position.y = -0.26;
+  root.add(plume);
+
+  if (family === "pioneer4") {
+    // Pioneer 4: gold-striped fiberglass cone + top whip probe
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.34, 16), MAT.goldFoil);
+    cone.position.y = 0.04;
+    root.add(cone);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.135, 0.06, 16), MAT.whitePaint);
+    band.position.y = -0.08;
+    root.add(band);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.24, 8), MAT.silverTile);
+    tip.position.y = 0.30;
+    root.add(tip);
+  } else if (family === "ranger") {
+    // Ranger Block II/III: hexagonal bus + upper TV tower + twin solar wings + bottom HGA dish
+    const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 6), MAT.goldFoil);
+    root.add(bus);
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.14, 0.28, 8), MAT.silverTile);
+    tower.position.y = 0.20;
+    root.add(tower);
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.014, 0.16), MAT.solarBlue);
+      wing.position.set(side * 0.38, -0.02, 0);
+      root.add(wing);
+    }
+    const dish = createParabolicDish(0.14, 0.045, MAT.whitePaint);
+    dish.position.set(0, -0.14, 0.12);
+    dish.rotation.x = Math.PI * 0.72;
+    root.add(dish);
+  } else if (family === "surveyor") {
+    // Surveyor tripod lander: triangular frame + 3 splayed legs + retro housing + top solar/HGA mast
+    const frame = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.14, 3), MAT.silverTile);
+    frame.position.y = 0.02;
+    root.add(frame);
+    const retro = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), MAT.darkMetal);
+    retro.position.y = -0.08;
+    root.add(retro);
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.30, 8), MAT.silverTile);
+      leg.position.set(Math.cos(a) * 0.22, -0.12, Math.sin(a) * 0.22);
+      leg.rotation.z = -Math.cos(a) * 0.55;
+      leg.rotation.x = Math.sin(a) * 0.55;
+      root.add(leg);
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.02, 10), MAT.goldFoil);
+      pad.position.set(Math.cos(a) * 0.31, -0.23, Math.sin(a) * 0.31);
+      root.add(pad);
+    }
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.30, 8), MAT.silverTile);
+    mast.position.y = 0.22;
+    root.add(mast);
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.014, 0.16), MAT.solarBlue);
+    panel.position.set(0, 0.36, 0);
+    panel.rotation.x = 0.3;
+    root.add(panel);
+    const hga = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.018), MAT.whitePaint);
+    hga.position.set(0.12, 0.26, 0.08);
+    hga.rotation.y = -0.4;
+    root.add(hga);
+  } else if (family === "lunar_orbiter") {
+    // Lunar Orbiter 1-5: gold foil camera drum + 4 cruciform solar paddles + side HGA dish
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.24, 12), MAT.goldFoil);
+    root.add(drum);
+    const deck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 12), MAT.silverTile);
+    deck.position.y = 0.16;
+    root.add(deck);
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const paddle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.14), MAT.solarBlue);
+      paddle.position.set(Math.cos(a) * 0.30, -0.08, Math.sin(a) * 0.30);
+      paddle.rotation.y = -a;
+      root.add(paddle);
+    }
+    const dish = createParabolicDish(0.13, 0.04, MAT.whitePaint);
+    dish.position.set(0.24, 0.04, 0);
+    dish.rotation.z = -Math.PI / 2;
+    root.add(dish);
+  } else if (family === "explorer_rae") {
+    // Explorer 49 (RAE-B): spin drum + iconic long crossed V-antennas
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 12), MAT.goldFoil);
+    root.add(drum);
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.72, 6), MAT.silverTile);
+      ant.position.set(sx * 0.26, sy * 0.24, 0);
+      ant.rotation.z = -sx * sy * 0.82;
+      root.add(ant);
+    }
+  } else {
+    // Explorer 33 / 35 (AIMP-1/2): octagonal spin drum + 4 angled solar paddles + magnetometer boom
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 8), MAT.silverTile);
+    root.add(drum);
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2 + Math.PI / 4;
+      const paddle = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.10), MAT.solarBlue);
+      paddle.position.set(Math.cos(a) * 0.28, 0.0, Math.sin(a) * 0.28);
+      paddle.rotation.y = -a;
+      paddle.rotation.x = 0.35;
+      root.add(paddle);
+    }
+    const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.36, 6), MAT.goldFoil);
+    boom.position.y = 0.24;
+    root.add(boom);
+  }
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -3250,6 +3360,24 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
   if (id === "LUNA_19" || id === "LUNA_22") {
     return buildSovietYe8Model("orbiter");
+  }
+  if (id === "PIONEER_4") {
+    return buildEarlyUSLunarModel("pioneer4");
+  }
+  if (id.startsWith("RANGER_")) {
+    return buildEarlyUSLunarModel("ranger");
+  }
+  if (id.startsWith("SURVEYOR_")) {
+    return buildEarlyUSLunarModel("surveyor");
+  }
+  if (id.startsWith("LUNAR_ORBITER_")) {
+    return buildEarlyUSLunarModel("lunar_orbiter");
+  }
+  if (id === "EXPLORER_49") {
+    return buildEarlyUSLunarModel("explorer_rae");
+  }
+  if (id === "EXPLORER_33" || id === "EXPLORER_35") {
+    return buildEarlyUSLunarModel("explorer_imp");
   }
   if (id === "MARINER_10") {
     return buildMariner10Model();

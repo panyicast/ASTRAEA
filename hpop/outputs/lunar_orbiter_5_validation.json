@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+  "note": "JPL Horizons 无匹配条目；NAIF JPL 归档提供月球轨道器段历史定轨 SPK（https://naif.jpl.nasa.gov/pub/naif/LUNARORBITER/kernels/spk/），本全生命周期轨迹由 DE440s N 体 HPOP 从 TLI 连续重构至多阶段环月工作轨并与 NSSDCA/NASA 飞行报告轨道根数定量对照。"
+}

@@ -3598,5 +3598,11 @@
     "月面直接起飞与月地返回段",
     "Direct Lunar Ascent & Earth Return",
     "#34d399"
+  ],
+  [
+    "cislunar_heo_science",
+    "超高椭圆地月空间科学轨道",
+    "Cislunar High-Eccentricity Science Orbit",
+    "#38bdf8"
   ]
 ]

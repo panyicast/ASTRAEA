@@ -1,0 +1,57 @@
+{
+  "mission_id": "RANGER_5",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "徘徊者 5 号 (Ranger 5)",
+  "name_en": "Ranger 5",
+  "agency": "NASA / JPL",
+  "cospar_id": "1962-055A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1962-10-18T16:59:00Z",
+  "trajectory_start_utc": "1962-10-18T17:37:00.000Z",
+  "end_utc": "1962-11-02T15:52:59.984Z",
+  "total_tof_days": 14.93,
+  "initial_mass_kg": 342.46,
+  "dry_mass_kg": 327.0,
+  "final_mass_kg": 342.46,
+  "propellant_margin_kg": 15.46,
+  "total_dv_ms": 0.0,
+  "engine_name": "JPL 224 N 肼单组元中途修正发动机（未点火）+ Hercules 22.6 kN 固体反推",
+  "main_thrust_n": 224.0,
+  "isp_s": 235.0,
+  "orbit_type_cn": "供电故障失联后 725 km 近距飞越月球进入日心轨道",
+  "orbit_type_en": "Power Failure -> 725 km Close Lunar Flyby into Heliocentric Orbit",
+  "description_cn": "徘徊者 Block II 末次任务（发射质量 342.46 kg）。入轨约 15 分钟后星载电源由太阳帆板异常切换至蓄电池，电池于 8 小时 44 分钟后耗尽（10-19 01:43 UTC 失联），未能执行中途修正，于 1962-10-21 15:53 UTC 在距月约 725 km 处近距飞越并进入日心轨道。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近月飞越距离",
+      "historical": "1962-10-21 15:53 UTC, 距月 724–725 km",
+      "reconstructed": "DE440s N 体弹道打靶复现 725 km 近距飞越"
+    },
+    {
+      "metric": "日心逃逸轨",
+      "historical": "0.9839 × 1.163 AU, e=0.056, i=0.44°",
+      "reconstructed": "飞越后持续外推 12 天日心逃逸段"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Ranger 5 (1962-055A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-055A"
+    },
+    {
+      "title": "NASA Science — Ranger 5",
+      "url": "https://science.nasa.gov/mission/ranger-5/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

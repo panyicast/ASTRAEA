@@ -1,0 +1,60 @@
+{
+  "mission_id": "SURVEYOR_7",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "勘测者 7 号 (Surveyor 7)",
+  "name_en": "Surveyor 7",
+  "agency": "NASA / JPL / Hughes",
+  "cospar_id": "1968-001A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1968-01-07T06:30:00Z",
+  "trajectory_start_utc": "1968-01-07T07:03:00.000Z",
+  "end_utc": "1968-01-10T01:05:36.000Z",
+  "total_tof_days": 2.75,
+  "initial_mass_kg": 1039.0,
+  "dry_mass_kg": 305.7,
+  "final_mass_kg": 305.7,
+  "propellant_margin_kg": 0.0,
+  "total_dv_ms": 2650.0,
+  "engine_name": "Thiokol TE-364-1 固体主反推 + 3× TD-339 变推力游动引擎 (Isp 287 s)",
+  "main_thrust_n": 44500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "唯一高地着陆勘测者（第谷环形山北缘 40.86°S，探测到地球激光束）",
+  "orbit_type_en": "Only Highland Surveyor (Tycho North Rim 40.86°S, Earth Laser Detection)",
+  "description_cn": "勘测者收官科学任务（发射质量 1,039 kg，着陆重 305.7 kg），唯一挑战崎岖月球高地的探测器。1968-01-10 01:05:36 UTC 精准软着陆于第谷环形山北缘溅射毯（40.86°S, 11.47°W），同时搭载电视相机、机械臂与 α 散射仪，工作至 02-21 并成功在月面拍摄到来自地球天文台的激光束。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "直接下降固体主反推与游动软着陆 (TE-364-1 + 3×TD-339)",
+      "engine_name": "Thiokol TE-364-1 固体主反推 + 3× TD-339 变推力游动引擎 (Isp 287 s)",
+      "ignition_utc": "1968-01-10T01:05:36.000Z",
+      "dv_ms": 2650.0,
+      "propellant_kg": 733.3
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "第谷北缘高地软着陆",
+      "historical": "1968-01-10 01:05:36 UTC (40.86°S, 11.47°W), 着陆重 305.7 kg",
+      "reconstructed": "DE440s N 体直接下降打靶收敛至 01-10 01:06 UTC 制动界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Surveyor 7 (1968-001A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-001A"
+    },
+    {
+      "title": "NASA SP-2018-4041 — Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}

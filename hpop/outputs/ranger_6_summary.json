@@ -1,0 +1,60 @@
+{
+  "mission_id": "RANGER_6",
+  "batch": "lunar_wave4",
+  "category": "us_lunar",
+  "category_cn": "美国无人探月 / Artemis / CLPS",
+  "name_cn": "徘徊者 6 号 (Ranger 6)",
+  "name_en": "Ranger 6",
+  "agency": "NASA / JPL",
+  "cospar_id": "1964-007A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1964-01-30T15:49:09Z",
+  "trajectory_start_utc": "1964-01-30T16:18:59.999Z",
+  "end_utc": "1964-02-02T09:24:31.999Z",
+  "total_tof_days": 2.71,
+  "initial_mass_kg": 364.69,
+  "dry_mass_kg": 349.0,
+  "final_mass_kg": 358.228,
+  "propellant_margin_kg": 9.228,
+  "total_dv_ms": 41.2,
+  "engine_name": "JPL 224 N 肼单组元中途修正发动机 (Isp ~235 s)",
+  "main_thrust_n": 224.0,
+  "isp_s": 235.0,
+  "orbit_type_cn": "Block III 精准撞击静海（MCC 41.2 m/s，电视相机高压拉弧故障）",
+  "orbit_type_en": "Block III Precision Impact in Mare Tranquillitatis (MCC 41.2 m/s)",
+  "description_cn": "徘徊者 Block III 首颗 6 相机高分辨率撞月成像器（发射质量 364.69 kg）。入轨与中途修正（01-31 08:30 UTC，67 s 点火，Δv = 41.2 m/s）极其精准，飞行 65.5 小时后于 1964-02-02 09:24:32 UTC 精准撞击静海东部（9.3864°N, 21.4806°E），但因发射段 T+2 min 电视电源误通电拉弧烧毁，未能回传图像。",
+  "notes": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "中途轨道修正 (MCC)",
+      "engine_name": "JPL 224 N 肼单组元中途修正发动机 (Isp ~235 s)",
+      "ignition_utc": "1964-01-31T08:30:00Z",
+      "dv_ms": 41.2,
+      "propellant_kg": 6.46
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "中途修正与撞击",
+      "historical": "MCC 41.2 m/s → 1964-02-02 09:24:32 UTC 静海 (9.39°N, 21.48°E)",
+      "reconstructed": "DE440s N 体打靶收敛至 02-02 09:24 UTC 撞击界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA NSSDCA — Ranger 6 (1964-007A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-007A"
+    },
+    {
+      "title": "Drew Ex Machina — Ranger Program",
+      "url": "https://www.drewexmachina.com/2021/10/17/ranger-nasas-first-successful-moon-program-eventually/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+    "note": "JPL Horizons / NAIF PDS 排查结论：无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4041 (Beyond Earth)、NSSDCA 及官方任务报告轨道基准定量对照。"
+  }
+}
