@@ -11,7 +11,9 @@ __pycache__/
 .coverage
 
 # Ephemeris & gravity model data (rebuilt via hpop/scripts/setup_data.py)
-hpop/data/
+# Keep compact spherical-harmonics JSON tables (~12 KB total) tracked for offline CI
+hpop/data/*
+!hpop/data/gravity/
 *.bsp
 
 # Copyrighted / downloaded academic papers (only Markdown indices & scripts are tracked)
