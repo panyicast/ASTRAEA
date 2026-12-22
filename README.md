@@ -25,20 +25,20 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 ---
 
-## 任务覆盖进度（164 / 234）
+## 任务覆盖进度（252 / 252 · 100% 全图谱满编）
 
-> 完整任务清单与待重构路线图见 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
+> 完整任务清单与历史目录见 [`MISSIONS_TODO.md`](MISSIONS_TODO.md)。
 
 | 领域 | 覆盖国家 / 机构 | 已完成 | 代表任务 |
 | --- | --- | :---: | --- |
-| **一、月球探测** | 中 / 美 / 日 / 欧 / 印 / 韩 | **40** | 嫦娥一号–六号、鹊桥一/二号、DRO-A/B、Apollo 8–17、LRO/LCROSS、GRAIL、LADEE、CAPSTONE、Artemis I/II、Hiten、SMART-1、Kaguya、Chandrayaan-1/3、Danuri、SLIM 等 |
-| **二、火星探测** | 中 / 美 / 阿联酋 / 欧 / 印 / 日 | **26** | 天问一号 & 祝融号、MAVEN、希望号、火星快车、MOM、MRO、2001 火星奥德赛、ExoMars TGO、毅力号、好奇号、洞察号、Viking 1/2、MGS、ESCAPADE、希望号 (Nozomi)、MMX 等 |
+| **一、月球探测（全覆盖）** | 中 / 美 / 俄(苏) / 日 / 欧 / 印 / 以 / 韩 / 阿联酋 | **110** | 嫦娥一号–六号、鹊桥一/二号、DRO-A/B、Apollo 8–17、LRO/LCROSS、GRAIL、LADEE、CAPSTONE、Artemis I/II、Luna 1–25、Zond 3–8、Hiten、SMART-1、Kaguya、Chandrayaan-1/2/3、Danuri、SLIM、Ranger/Surveyor/Lunar Orbiter/Pioneer 等 |
+| **二、火星探测（全覆盖）** | 中 / 美 / 俄(苏) / 欧 / 日 / 印 / 阿联酋 | **44** | 天问一号 & 祝融号、MAVEN、希望号、火星快车、MOM、MRO、2001 火星奥德赛、ExoMars TGO、毅力号、好奇号、洞察号、Viking 1/2、MGS、ESCAPADE、Nozomi、MMX、火星 1–7 号、水手 4/6/7/9 号等 |
 | **三、金星探测（全覆盖）** | 俄(苏) / 美 / 欧 / 日 | **28** | 麦哲伦号、金星快车、破晓号、水手 2/5 号、先驱者金星 1/2 号、IKAROS、苏联金星 1–16 号 & 维加 1/2 号 |
 | **四、水星探测（全覆盖）** | 美 / 欧日 | **3** | 水手 10 号、信使号 (MESSENGER)、贝皮科伦坡号 (BepiColombo) |
 | **五、外行星与星际（全覆盖）** | 美 / 欧 | **10** | 先驱者 10/11 号、旅行者 1/2 号、伽利略号、卡西尼号、朱诺号、新视野号、JUICE、欧罗巴快帆 |
 | **六、小天体探测（全覆盖）** | 中 / 美 / 欧 / 日 | **22** | 天问二号、罗塞塔号、黎明号、隼鸟 1/2 号、OSIRIS-REx、DART、露西号、灵神星号、赫拉号、星尘号、深度撞击号等（含 7 项 7D SEP 电推） |
 | **七、太阳与深空天文台（全覆盖）** | 美 / 欧 / 俄德 / 印 | **35** | JWST、Euclid、Gaia、罗曼望远镜、帕克太阳探测器、太阳轨道器、SOHO、STEREO-A/B、Kepler、Spitzer、TESS、Aditya-L1、IMAP 等 |
-| **合计** | — | **164** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
+| **合计** | — | **252** | 全部已接入 3D WebUI 目录（`webui/data/missions/`） |
 
 <p align="center">
   <img src="hpop/outputs/figures/00_all_10_missions_overview.png" alt="中国探月 10 次任务轨道重构总览" width="49%" />
@@ -51,11 +51,11 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 | 模块 | 实现方案 |
 | --- | --- |
-| **内部单位与基准** | `km` / `s` / `kg`；动力学积分在 EME2000/ICRF（行星际支持日心与目标天体中心 ICRF），时间基准 `JD TDB`，导出与事件日志采用 UTC ISO-8601 |
-| **精密星历** | JPL `DE440s`（`jplephem` + $C^2$ 三次样条滑窗缓存），覆盖地球、月球、太阳及主要行星 |
-| **非球形引力场** | Pines 无极点奇异归一化笛卡尔球谐模型：地球 EGM96 $8\times 8$、月球 LP165P/GRAIL $8\times 8$（可扩展目标行星重力场） |
-| **摄动模型** | 多体三体引力 + 双锥形本影/半影太阳光压（SRP）+ 平滑 $C^1$ US76/Vallado 高层大气阻力 + 地球 1PN 广义相对论修正 |
-| **数值积分与打靶** | SciPy `DOP853`（`rtol = 1e-10 ~ 1e-11`）、7D 变质量有限推力引擎、微分修正打靶器（直飞、自由返回、L2 Halo、DRO、WSB/BLT、行星际转移） |
+| **内部单位与基准** | `km` / `s` / `kg`；EME2000/ICRF（行星际支持日心与目标天体中心 ICRF）；时间基准 `JD TDB`，内置 IERS 1972–2026+ 历史闰秒表与 USNO 1957–1972 $\Delta T$ 节点（`time_frames.py` 与前端 `webui/astro.js` 同源同步） |
+| **精密星历** | JPL `DE440s`（`jplephem` + 线程安全原子快照 $C^2$ 三次样条滑窗缓存，SPK 边界钳制），覆盖地球、月球、太阳及主要行星 |
+| **非球形引力场** | Pines 无极点奇异归一化笛卡尔球谐模型（`threading.local()` 线程安全工作区与 $C^1$ Hermite 平滑淡出）：地球 EGM96 $8\times 8$、月球 LP165P/GRAIL $8\times 8$、火星 GMM-3 $8\times 8$、金星 MGNP180U $6\times 6$、水星 HgM008 $6\times 6$ |
+| **摄动模型** | 多体三体引力 + 双锥形本影/半影太阳光压（SRP）+ WGS-84/IAU 2015 扁球面平滑 $C^1$ 高层大气阻力 + 1PN 广义相对论修正 |
+| **数值积分与导出** | SciPy `DOP853`（`rtol = 1e-10 ~ 1e-11`）、平滑连续事件回调、7D 变质量有限推力引擎（含干重耗尽保护）、微分修正打靶器与多块 `CCSDS OEM v2.0` 导出 |
 
 ---
 
@@ -65,7 +65,7 @@ ASTRAEA（星轨志）是一套面向人类已发射地外航天任务（月球�
 
 - **在线访问（GitHub Pages）**：直接打开 [https://panyicast.github.io/ASTRAEA/](https://panyicast.github.io/ASTRAEA/)
 
-仓库已包含全部 164 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
+仓库已包含全部 252 项任务的轻量化前端数据包（`webui/data/missions/`），也可直接启动本地服务浏览：
 
 - **Windows**：双击根目录 [`start_webui.bat`](start_webui.bat)
 - **命令行**（Python 3.12+）：
@@ -91,6 +91,13 @@ uv run python scripts/setup_data.py
 
 # 3. 运行物理与数值精度校验套件（Pines 引力梯度、二体守恒与星历校验）
 uv run python scripts/verify_hpop.py
+
+# 4. 运行离线核心校验与回归单元测试
+uv run python scripts/verify_core_offline.py
+uv run python -m unittest discover -s tests -v
+
+# 5. 校验 WebUI 数据包、注册表与 MISSIONS_TODO.md 一致性
+uv run python ../webui/check_consistency.py
 ```
 
 ### 3. 运行任务重构与轨迹质检
@@ -131,9 +138,10 @@ uv run --directory hpop python webui/build_data.py
 ├── hpop/                             # Python 高精度轨道动力学重构与校验核心包 (lunar-hpop)
 │   ├── src/lunar_hpop/               # 力学模型、积分器、打靶器与各任务重构模块
 │   ├── scripts/                      # 数据初始化、物理校验、批量重构与实测对账脚本
+│   ├── tests/                        # 回归单元测试套件（unittest）
 │   ├── data/                         # 星历、重力场与实测参考轨道缓存（大文件不入 Git）
 │   └── outputs/                      # 轨迹 CSV、CCSDS OEM v2.0、验证图件与对比报告
-├── webui/                            # Three.js 3D 轨道可视化、数据打包脚本与本地静态服务
+├── webui/                            # Three.js 3D 轨道可视化、一致性校验（check_consistency.py）与安全本地服务
 ├── papers/                           # 权威文献与工程参数索引（仅保留索引，不含版权 PDF）
 └── .agents/skills/                   # 航天器轨道重构工作流 Skill、避坑手册与轨迹质检脚本
 ```
