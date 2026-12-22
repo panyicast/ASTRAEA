@@ -52,7 +52,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          for item in index.html styles.css favicon.svg app.js astro.js spacecraft.js starfield.js i18n.js i18n_data_en.js assets data; do
+          for item in index.html styles.css favicon.svg app.js astro.js spacecraft.js starfield.js i18n.js i18n_data_en.js assets data vendor; do
             cp -r "webui/${item}" _site/
           done
           touch _site/.nojekyll

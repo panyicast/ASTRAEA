@@ -112,8 +112,8 @@
       "year": 2020,
       "launch_utc": "2020-11-23T20:30:00Z",
       "orbit_type_cn": "全周期采样返回 + 日地 L1 周期轨 + 月球飞越 + 地月 DRO 拓展",
-      "tof_days": 442.147,
-      "total_dv_ms": 11712.6,
+      "tof_days": 417.735,
+      "total_dv_ms": 6372.3,
       "phase_count": 39,
       "converged": true
     },

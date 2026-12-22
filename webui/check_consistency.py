@@ -259,11 +259,41 @@ def check_missions_todo(catalog_ids: set[str]) -> list[str]:
     return errors
 
 
+def check_webui_offline_vendor() -> list[str]:
+    errors: list[str] = []
+    required_vendor = [
+        WEBUI / "vendor" / "three" / "three.module.js",
+        WEBUI / "vendor" / "three" / "addons" / "controls" / "OrbitControls.js",
+    ]
+    missing_vendor = [str(p.relative_to(ROOT)) for p in required_vendor if not p.is_file()]
+    if missing_vendor:
+        errors.append(f"Missing local Three.js vendor files: {missing_vendor}")
+
+    cdn_markers = ("cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "fonts.googleapis.com")
+    for html_name in ("index.html", "promo_ce5.html"):
+        hp = WEBUI / html_name
+        if hp.is_file():
+            text = hp.read_text(encoding="utf-8")
+            hits = [m for m in cdn_markers if m in text]
+            if hits:
+                errors.append(f"External CDN reference(s) found in webui/{html_name}: {hits}")
+
+    deploy_yml = ROOT / ".github" / "workflows" / "deploy-pages.yml"
+    if deploy_yml.is_file():
+        deploy_text = deploy_yml.read_text(encoding="utf-8")
+        if "vendor" not in deploy_text:
+            errors.append(".github/workflows/deploy-pages.yml whitelist missing 'vendor' directory")
+
+    print(f"[CHECK] WebUI offline vendor={len(required_vendor) - len(missing_vendor)}/{len(required_vendor)} files, errors={len(errors)}")
+    return errors
+
+
 def main() -> int:
     reg_errors = check_registry()
+    vendor_errors = check_webui_offline_vendor()
     webui_errors, catalog_ids = check_webui_catalog_and_missions()
     todo_errors = check_missions_todo(catalog_ids)
-    errors = reg_errors + webui_errors + todo_errors
+    errors = reg_errors + vendor_errors + webui_errors + todo_errors
     if errors:
         for err in errors:
             print(f"[FAIL] {err}", file=sys.stderr)
