@@ -143,8 +143,6 @@ def _propagate_lunar_revs_to_perilune(
     ephem = prop.fm.ephem
 
     def perilune_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 0.5 * est_period_s:
-            return -1e4
         rm, vm = ephem.moon_geocentric_state(jd0 + t_s / SECONDS_PER_DAY)
         return float(np.dot(y[:3] - rm, y[3:6] - vm))
 
@@ -155,11 +153,15 @@ def _propagate_lunar_revs_to_perilune(
         jd0, r0, v0, (n_revs + 0.35) * est_period_s, mass_kg=mass0,
         phase=phase, rtol=1e-9, atol=1e-9, dense_step_s=dense_step_s, events=[perilune_ev],
     )
-    if raw.t_events and len(raw.t_events[0]) >= n_revs:
-        idx = n_revs - 1
-        t_p = float(raw.t_events[0][idx])
-        y_p = np.asarray(raw.y_events[0][idx], dtype=float)
-        return trim_segment_before_epoch(raw, jd0 + t_p / SECONDS_PER_DAY, y_p[:3], y_p[3:6], mass0)
+    if raw.t_events and len(raw.t_events[0]) > 0:
+        valid = [
+            (float(t_ev), np.asarray(y_ev, dtype=float))
+            for t_ev, y_ev in zip(raw.t_events[0], raw.y_events[0])
+            if t_ev >= 0.5 * est_period_s
+        ]
+        if len(valid) >= n_revs:
+            t_p, y_p = valid[n_revs - 1]
+            return trim_segment_before_epoch(raw, jd0 + t_p / SECONDS_PER_DAY, y_p[:3], y_p[3:6], mass0)
     return raw
 
 
@@ -247,18 +249,26 @@ def run_ce5_full_mission(
     print(f"    [TEI-1] dV={rec_t1.dv_mag_ms:.1f} m/s, dur={rec_t1.burn_duration_s:.1f} s", flush=True)
 
     def _tei2_perilune_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 8.5 * 3600.0:
-            return -1e4
         rm_c, vm_c = ephem.moon_geocentric_state(seg_b_t1.final_jd + t_s / SECONDS_PER_DAY)
         return float(np.dot(y[:3] - rm_c, y[3:6] - vm_c))
 
-    _tei2_perilune_ev.terminal = True
+    _tei2_perilune_ev.terminal = False
     _tei2_perilune_ev.direction = 1.0
-    seg_ph = prop.propagate(
+    seg_ph_raw = prop.propagate(
         seg_b_t1.final_jd, seg_b_t1.final_r, seg_b_t1.final_v, 18.0 * 3600.0,
         mass_kg=seg_b_t1.final_mass, phase="tei1_phasing_orbit",
         rtol=1e-9, atol=1e-9, dense_step_s=600.0, events=[_tei2_perilune_ev],
     )
+    seg_ph = seg_ph_raw
+    if seg_ph_raw.t_events and len(seg_ph_raw.t_events[0]) > 0:
+        for t_ev, y_ev in zip(seg_ph_raw.t_events[0], seg_ph_raw.y_events[0]):
+            if t_ev >= 8.5 * 3600.0:
+                y_arr = np.asarray(y_ev, dtype=float)
+                seg_ph = trim_segment_before_epoch(
+                    seg_ph_raw, seg_b_t1.final_jd + float(t_ev) / SECONDS_PER_DAY,
+                    y_arr[:3], y_arr[3:6], seg_b_t1.final_mass,
+                )
+                break
     segments.append(seg_ph)
 
     # Centered PROGRADE_LCI TEI-2 finite burn (~460 m/s, ~23 min) tracks lunar velocity vector

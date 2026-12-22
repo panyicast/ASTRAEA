@@ -197,11 +197,9 @@ def run_capstone_mission(
     r_nrho_p = rm_0 + r_rel_p
     v_nrho_p = vm_0 + rot_0 @ np.array([0.0, 1.68015, 0.0]) + np.cross(om_0 * z_0, r_rel_p)
     def _apo1_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 2.0 * SECONDS_PER_DAY:
-            return 1e4
         rm_c, vm_c = ephem.moon_geocentric_state(jd_nim + t_s / SECONDS_PER_DAY)
         return float(np.dot(y[:3] - rm_c, y[3:6] - vm_c))
-    _apo1_ev.terminal = True
+    _apo1_ev.terminal = False
     _apo1_ev.direction = -1.0
     seg_apo_p = prop.propagate(
         jd_nim, r_nrho_p, v_nrho_p, 4.8 * SECONDS_PER_DAY,
@@ -210,6 +208,12 @@ def run_capstone_mission(
     )
     jd_apo_nrho_p = seg_apo_p.final_jd
     r_apo_nrho_p = seg_apo_p.final_r.copy()
+    if seg_apo_p.t_events and len(seg_apo_p.t_events[0]) > 0:
+        for t_ev, y_ev in zip(seg_apo_p.t_events[0], seg_apo_p.y_events[0]):
+            if t_ev >= 2.0 * SECONDS_PER_DAY:
+                jd_apo_nrho_p = jd_nim + float(t_ev) / SECONDS_PER_DAY
+                r_apo_nrho_p = np.asarray(y_ev[:3], dtype=float).copy()
+                break
 
     # 2. Tune & propagate 4-body Sun-Earth-Moon BLT backward manifold in FULL HPOP
     #    Solve 3-DOF dv_nim_best so the backward manifold hits Earth perigee (hp=200 km, r·v=0, inc~39.3 deg)

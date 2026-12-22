@@ -83,11 +83,11 @@ EI_ALT_KM = 121.92              # 400,000 ft standard NASA Earth Entry Interface
 # ---------------------------------------------------------------------------
 
 def _make_ei_event(ei_alt_km: float = EI_ALT_KM, min_t_s: float = 60.0):
+    del min_t_s  # kept for signature compatibility; smooth callback avoids step jumps
     r_ei = R_EARTH + ei_alt_km
 
     def ei_event(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_t_s:
-            return 1e5
+        del t_s
         return float(np.linalg.norm(y[:3]) - r_ei)
 
     ei_event.terminal = True
@@ -96,12 +96,13 @@ def _make_ei_event(ei_alt_km: float = EI_ALT_KM, min_t_s: float = 60.0):
 
 
 def _make_earth_perigee_event(min_t_s: float = 1.0 * SECONDS_PER_DAY):
+    del min_t_s  # filter returned events after propagation so root finder stays smooth
+
     def ret_peri(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_t_s or (y[0] * y[0] + y[1] * y[1] + y[2] * y[2]) > 6.25e10:
-            return -1e5
+        del t_s
         return float(np.dot(y[:3], y[3:6]))
 
-    ret_peri.terminal = True
+    ret_peri.terminal = False
     ret_peri.direction = 1.0
     return ret_peri
 
@@ -446,6 +447,10 @@ def _shoot_return_to_ei(
             rtol=rtol, atol=rtol, dense_step_s=1800.0,
             events=[ev_peri], method=method, save_dense=False,
         )
+        if seg_c.t_events and len(seg_c.t_events[0]) > 0:
+            for t_ev, y_ev in zip(seg_c.t_events[0], seg_c.y_events[0]):
+                if t_ev >= 2.0 * SECONDS_PER_DAY and float(np.linalg.norm(y_ev[:3])) <= 250000.0:
+                    return float(np.linalg.norm(y_ev[:3])) - R_EARTH, seg_b.final_jd + float(t_ev) / SECONDS_PER_DAY
         return float(np.linalg.norm(seg_c.final_r)) - R_EARTH, seg_c.final_jd
 
     # Smooth vacuum-perigee targeting: hp_e = 47.0 km yields FPA = -6.10 deg at 121.92 km EI
@@ -929,11 +934,20 @@ def run_artemis2_mission(
             mass_kg=sburn.final_mass, rtol=rtol, atol=rtol, dense_step_s=1800.0,
             events=[ev_p], method=method, save_dense=False,
         )
+        hp_e = float(np.linalg.norm(sc_seg.final_r)) - R_EARTH
+        jd_e = sc_seg.final_jd
+        if sc_seg.t_events and len(sc_seg.t_events[0]) > 0:
+            for t_ev, y_ev in zip(sc_seg.t_events[0], sc_seg.y_events[0]):
+                if t_ev >= 5.5 * SECONDS_PER_DAY and float(np.linalg.norm(y_ev[:3])) <= 250000.0:
+                    hp_e = float(np.linalg.norm(y_ev[:3])) - R_EARTH
+                    jd_e = sburn.final_jd + float(t_ev) / SECONDS_PER_DAY
+                    break
         md = np.array([
             float(np.linalg.norm(sc_seg.r_km[i] - ephem.moon_geocentric_pos(float(sc_seg.jd_tdb[i]))))
             for i in range(len(sc_seg.jd_tdb))
+            if float(sc_seg.jd_tdb[i]) <= jd_e
         ])
-        return float(np.min(md)) - R_MOON, float(np.linalg.norm(sc_seg.final_r)) - R_EARTH, sc_seg.final_jd
+        return float(np.min(md)) - R_MOON, hp_e, jd_e
 
     def make_a2_res(p_obj: HPOPPropagator, rtol: float, method: str):
         def res(x: np.ndarray) -> np.ndarray:

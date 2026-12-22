@@ -1039,7 +1039,10 @@ def run_horizons_mission(
         "arc_vel_rmse_ms": round(float(np.sqrt(np.mean(vel_arr ** 2))), 3),
         "arc_vel_max_ms": round(float(np.max(vel_arr)), 3),
     }
-    return _save_mission_outputs(spec, segments, fm_sun, mass, total_dv_ms, [], val_payload, converged=True)
+    return _save_mission_outputs(
+        spec, segments, fm_sun, mass, total_dv_ms, [], val_payload,
+        converged=bool(len(segments) > 0 and n_pts > 0 and np.isfinite(val_payload["arc_pos_rmse_km"])),
+    )
 
 
 def _shoot_earth_to_moon(

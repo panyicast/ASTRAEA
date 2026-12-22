@@ -48,12 +48,6 @@ class SphericalHarmonicsGravity:
                 self._beta[n, m] = math.sqrt(
                     ((2 * n + 1) * (n - m - 1) * (n + m - 1)) / ((2 * n - 3) * denom)
                 )
-        # Preallocate workspace buffers
-        self._R = np.zeros(nmax + 1, dtype=float)
-        self._I = np.zeros(nmax + 1, dtype=float)
-        self._A = np.zeros((nmax + 1, nmax + 1), dtype=float)
-        self._dA = np.zeros((nmax + 1, nmax + 1), dtype=float)
-
         # Native Python float lists for fast scalar indexing in CPython hot loops
         self._C_l = self.C.tolist()
         self._S_l = self.S.tolist()

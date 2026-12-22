@@ -20,10 +20,7 @@ from typing import Any
 
 import numpy as np
 
-AU_KM = 149597870.7
-R_MERCURY = 2439.7
-R_VENUS = 6051.8
-R_EARTH = 6378.1363
+from lunar_hpop.constants import AU_KM, R_EARTH, R_MERCURY, R_VENUS
 
 HPOP_DIR = Path(__file__).resolve().parents[1]
 EPHEM_DIR = HPOP_DIR / "data" / "flight_ephem" / "bepicolombo"

@@ -668,7 +668,7 @@ def run_helio_derelict(
         benchmarks=spec["benchmarks"],
         maneuvers=[],
         references=spec["references"],
-        converged=True,
+        converged=bool(len(seg.jd_tdb) > 1 and np.all(np.isfinite(seg.r_km[-1]))),
         total_dv_ms=0.0,
     )
 

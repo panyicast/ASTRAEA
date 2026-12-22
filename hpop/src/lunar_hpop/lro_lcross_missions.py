@@ -608,9 +608,9 @@ def run_lro_mission(
 # ---------------------------------------------------------------------------
 
 def _make_lunar_impact_event(ephem: DE440Ephemeris, jd0: float, min_t_s: float = 3600.0):
+    del min_t_s  # kept for signature compatibility; smooth callback avoids step jumps
+
     def moon_imp(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_t_s:
-            return 1e5
         jd = jd0 + t_s / SECONDS_PER_DAY
         rm = ephem.moon_geocentric_pos(jd)
         return float(np.linalg.norm(y[:3] - rm) - R_MOON)

@@ -641,11 +641,10 @@ def _propagate_to_return_perigee(
 ) -> tuple[float, float, float]:
     """Smoothly propagate transearth leg to Earth return perigee (for shooting without EI discontinuity)."""
     def perigee_event(t_s: float, y: np.ndarray) -> float:
-        if t_s < 1.2 * SECONDS_PER_DAY or float(np.linalg.norm(y[:3])) > 80000.0:
-            return -1e4
+        del t_s
         return float(np.dot(y[:3], y[3:6]))
 
-    perigee_event.terminal = True
+    perigee_event.terminal = False
     perigee_event.direction = 1.0
 
     seg = prop.propagate(
@@ -654,6 +653,10 @@ def _propagate_to_return_perigee(
         dense_step_s=7200.0, events=[perigee_event],
         method="RK45" if rtol >= 1e-8 else "DOP853", save_dense=False,
     )
+    if seg.t_events and len(seg.t_events[0]) > 0:
+        for t_ev, y_ev in zip(seg.t_events[0], seg.y_events[0]):
+            if t_ev >= 1.2 * SECONDS_PER_DAY and float(np.linalg.norm(y_ev[:3])) <= 80000.0:
+                return float(np.linalg.norm(y_ev[:3])) - R_EARTH, float(np.linalg.norm(y_ev[3:6])), jd0 + float(t_ev) / SECONDS_PER_DAY
     hp_km = float(np.linalg.norm(seg.final_r)) - R_EARTH
     vp_kms = float(np.linalg.norm(seg.final_v))
     return hp_km, vp_kms, float(seg.final_jd)
@@ -675,19 +678,17 @@ def _propagate_to_earth_ei(
     r_ei_target = R_EARTH + EI_ALT_KM
 
     def ei_event(t_s: float, y: np.ndarray) -> float:
-        if t_s < 1.2 * SECONDS_PER_DAY:
-            return 1e4
+        del t_s
         return float(np.linalg.norm(y[:3])) - r_ei_target
 
     ei_event.terminal = True
     ei_event.direction = -1.0
 
     def perigee_event(t_s: float, y: np.ndarray) -> float:
-        if t_s < 1.2 * SECONDS_PER_DAY or float(np.linalg.norm(y[:3])) > 80000.0:
-            return -1e4
+        del t_s
         return float(np.dot(y[:3], y[3:6]))
 
-    perigee_event.terminal = True
+    perigee_event.terminal = False
     perigee_event.direction = 1.0
 
     seg = prop.propagate(
@@ -696,6 +697,12 @@ def _propagate_to_earth_ei(
         dense_step_s=dense_step_s, events=[ei_event, perigee_event],
         method="RK45" if rtol >= 1e-8 else "DOP853", save_dense=save_dense,
     )
+    if (not seg.t_events or len(seg.t_events[0]) == 0) and seg.t_events and len(seg.t_events[1]) > 0:
+        for t_ev, y_ev in zip(seg.t_events[1], seg.y_events[1]):
+            if t_ev >= 1.2 * SECONDS_PER_DAY and float(np.linalg.norm(y_ev[:3])) <= 80000.0:
+                y_arr = np.asarray(y_ev, dtype=float)
+                seg = trim_segment_before_epoch(seg, jd0 + float(t_ev) / SECONDS_PER_DAY, y_arr[:3], y_arr[3:6], mass0)
+                break
     rf, vf = seg.final_r, seg.final_v
     rmag = float(np.linalg.norm(rf))
     vmag = float(np.linalg.norm(vf))

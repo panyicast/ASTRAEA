@@ -1559,11 +1559,9 @@ def run_ce5t1(ephem, eg, mg) -> MissionResult:
     sol = shoot_free_return(prop, jd_tli, hp_earth_km=209.0, inc_earth_deg=28.5, target_hp_moon_km=12000.0, target_hp_return_km=80.0, mass_kg=sc.mass_kg)
 
     def return_perigee_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 5.5 * SECONDS_PER_DAY or (y[0] * y[0] + y[1] * y[1] + y[2] * y[2]) > 6.4e9:
-            return -1e5
         return float(np.dot(y[:3], y[3:6]))
 
-    return_perigee_ev.terminal = True
+    return_perigee_ev.terminal = False
     return_perigee_ev.direction = 1.0
 
     seg_full = prop.propagate(

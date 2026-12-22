@@ -299,6 +299,7 @@ class HPOPForceModel:
         acc = -GM_EARTH * inv_r3 * r_km
 
         # 2. Earth nonspherical harmonics
+        r_mat_e: np.ndarray | None = None
         if self.cfg.use_earth_harmonics and self.cfg.earth_degree >= 2 and (
             (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_EARTH)
         ):
@@ -375,7 +376,9 @@ class HPOPForceModel:
 
         # 6. Earth atmospheric drag (below 1000 km oblate-ellipsoid altitude)
         if self.cfg.use_drag and m_kg > 0.0 and r_mag < R_EARTH + 1050.0:
-            r_bf_e = earth_rotation_matrix(jd_tdb) @ r_km
+            if r_mat_e is None:
+                r_mat_e = earth_rotation_matrix(jd_tdb)
+            r_bf_e = r_mat_e @ r_km
             sin2_lat = (float(r_bf_e[2]) / r_mag) ** 2
             one_minus_f = 1.0 - F_EARTH
             r_surf_e = (R_EARTH * one_minus_f) / math.sqrt(

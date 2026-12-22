@@ -440,6 +440,7 @@ class HPOPPropagator:
                 jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
                 attitude_law=law, phase=phase, rtol=rtol, atol=rtol,
                 dense_step_s=max(15.0, t_b / 30.0), method=method,
+                dry_mass_kg=self.fm.sc.dry_mass_kg,
             )
             rm_e, vm_e = self.fm.ephem.moon_geocentric_state(seg_burn.final_jd)
             re_l = seg_burn.final_r - rm_e
@@ -528,6 +529,7 @@ class HPOPPropagator:
                 jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
                 attitude_law="PROGRADE_VNB", phase=phase, rtol=rtol, atol=rtol,
                 dense_step_s=max(15.0, t_b / 30.0), method=method,
+                dry_mass_kg=self.fm.sc.dry_mass_kg,
             )
             rf, vf = seg_burn.final_r, seg_burn.final_v
             inv_a_post = 2.0 / float(np.linalg.norm(rf)) - float(np.dot(vf, vf)) / GM_EARTH

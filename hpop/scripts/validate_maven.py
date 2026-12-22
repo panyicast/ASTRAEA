@@ -19,10 +19,7 @@ from typing import Any
 
 import numpy as np
 
-MU_EARTH = 398600.4418
-MU_MARS = 42828.375214
-R_MARS = 3396.19
-AU_KM = 149597870.7
+from lunar_hpop.constants import AU_KM, GM_EARTH as MU_EARTH, GM_MARS as MU_MARS, R_MARS
 
 HPOP_DIR = Path(__file__).resolve().parents[1]
 REF_DIR = HPOP_DIR / "data" / "flight_ephem" / "maven"

@@ -316,8 +316,6 @@ def _solve_heliocentric_dsm_to_venus(
     b_aim = b_aim / max(1e-9, float(np.linalg.norm(b_aim)))
 
     def _venus_guard_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < tof_s - 6.0 * SECONDS_PER_DAY:
-            return 1e5
         jd_c = jd_burn + t_s / SECONDS_PER_DAY
         rv, _ = ephem.venus_heliocentric_state(jd_c)
         return float(np.linalg.norm(y[:3] - rv) - 4500.0)
@@ -349,13 +347,11 @@ def _solve_heliocentric_dsm_to_venus(
     # Stage 2: Exact Venus periapsis targeting (hp, inc, arrival epoch)
     def eval_venus_arrival(dv: np.ndarray, rtol: float = 1e-8, method: str = "RK45") -> tuple[float, float, float, float]:
         def peri_ev(t_s: float, y: np.ndarray) -> float:
-            if t_s < tof_s - 4.0 * SECONDS_PER_DAY:
-                return -1.0
             jd_c = jd_burn + t_s / SECONDS_PER_DAY
             rv, vv = ephem.venus_heliocentric_state(jd_c)
             return float(np.dot(y[:3] - rv, y[3:6] - vv))
 
-        peri_ev.terminal = True
+        peri_ev.terminal = False
         peri_ev.direction = 1.0
 
         seg = prop_s.propagate(
@@ -364,9 +360,17 @@ def _solve_heliocentric_dsm_to_venus(
             events=[peri_ev, _venus_guard_ev], method=method, save_dense=False,
         )
         jd_p = seg.final_jd
+        r_p, v_p = seg.final_r, seg.final_v
+        if seg.t_events and len(seg.t_events[0]) > 0:
+            for t_ev, y_ev in zip(seg.t_events[0], seg.y_events[0]):
+                if t_ev >= tof_s - 4.0 * SECONDS_PER_DAY:
+                    jd_p = jd_burn + float(t_ev) / SECONDS_PER_DAY
+                    r_p = np.asarray(y_ev[:3], dtype=float)
+                    v_p = np.asarray(y_ev[3:6], dtype=float)
+                    break
         rv, vv = ephem.venus_heliocentric_state(jd_p)
-        r_vci = seg.final_r - rv
-        v_vci = seg.final_v - vv
+        r_vci = r_p - rv
+        v_vci = v_p - vv
         hp_km = float(np.linalg.norm(r_vci)) - R_VENUS
         coe = rv_to_coe(r_vci, v_vci, GM_VENUS)
         dt_hr = (jd_p - jd_arr_nom) * 24.0

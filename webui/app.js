@@ -4377,6 +4377,9 @@ async function init() {
   if (scaleBtn) scaleBtn.textContent = state.visualScale ? t("scale_visual") : t("scale_true");
   onResize();
   const resp = await fetch("./data/catalog.json");
+  if (!resp.ok) {
+    throw new Error(`HTTP ${resp.status} loading catalog.json`);
+  }
   const payload = await resp.json();
   state.catalog = payload.missions || [];
   renderMissionList();
