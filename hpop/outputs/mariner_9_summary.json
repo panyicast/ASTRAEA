@@ -1,0 +1,73 @@
+{
+  "mission_id": "MARINER_9",
+  "batch": "mars_wave2",
+  "name_cn": "水手 9 号",
+  "name_en": "Mariner 9",
+  "agency": "NASA/JPL",
+  "cospar_id": "1971-051A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1971-05-30T22:23:04.000Z",
+  "end_utc": "1971-11-29T00:41:59.955Z",
+  "total_tof_days": 182.1,
+  "initial_mass_kg": 997.9,
+  "dry_mass_kg": 558.8,
+  "final_mass_kg": 583.8,
+  "propellant_margin_kg": 25.0,
+  "engine_name": "Rocketdyne RS-2101A (N2O4/MMH)",
+  "main_thrust_n": 1340.0,
+  "isp_s": 286.0,
+  "total_dv_ms": 2160.24,
+  "orbit_type_cn": "人类首颗环绕另一行星的人造卫星（1,398×17,916 km → 1,650×16,860 km）",
+  "orbit_type_en": "First Spacecraft to Orbit Another Planet (1,398×17,916 km, i=64.3°)",
+  "description_cn": "人类历史上首颗成功进入另一颗行星环绕轨道的探测器。1971-11-14T00:42Z 由 RS-2101A 发动机实施近火制动进入 1,398×17,916 km、64.3° 倾角捕获轨，随后调整至 1,650×16,860 km（11.9 h）全球测绘轨，传回 7,329 幅图像。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 NSSDCA / Beyond Earth 基准"
+    },
+    {
+      "metric": "初始捕获轨道",
+      "historical": "1,398 × 17,916 km, i=64.3°, P=12.57 h",
+      "reconstructed": "火心 GMM-3 8×8 高精度积分 15 天"
+    },
+    {
+      "metric": "MOI 打靶残差与捕获 Δv",
+      "historical": "1,398 × 17,916 km, i=64.3°",
+      "reconstructed": "Δv = 2,160.2 m/s (近火打靶残差 0.00 km, GMM-3 8×8)"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "MOI (近火捕获制动)",
+      "utc": "1971-11-14T00:42:00Z",
+      "engine": "Rocketdyne RS-2101A (N2O4/MMH)",
+      "dv_ms": 2160.2,
+      "propellant_kg": 414.1,
+      "frame": "MCI"
+    }
+  ],
+  "references": [
+    {
+      "title": "NSSDCA Mariner 9 (1971-051A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-051A"
+    },
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1971-051A) 与 NASA SP-2018-4413 捕获轨道 (1,398×17,916 km, i=64.3°) 执行 DE440s + GMM-3 8×8 全链路重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1971-051A) 与 NASA SP-2018-4413 捕获轨道 (1,398×17,916 km, i=64.3°) 执行 DE440s + GMM-3 8×8 全链路重构。"
+  }
+}

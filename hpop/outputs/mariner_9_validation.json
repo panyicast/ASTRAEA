@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1971-051A) 与 NASA SP-2018-4413 捕获轨道 (1,398×17,916 km, i=64.3°) 执行 DE440s + GMM-3 8×8 全链路重构。"
+}

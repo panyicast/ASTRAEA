@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 1974-03-09 飞越与 1,300 km 偏差重构。"
+}

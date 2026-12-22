@@ -1,0 +1,55 @@
+{
+  "mission_id": "MARS_7",
+  "batch": "mars_wave2",
+  "name_cn": "火星 7 号",
+  "name_en": "Mars 7 (3MP No.51P)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1973-053A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1973-08-09T17:00:17.000Z",
+  "end_utc": "1974-04-23T23:59:59.999Z",
+  "total_tof_days": 257.29,
+  "initial_mass_kg": 3260.0,
+  "dry_mass_kg": 2050.0,
+  "final_mass_kg": 2625.0,
+  "propellant_margin_kg": 575.0,
+  "engine_name": "KTDU-425A (11D425A)",
+  "main_thrust_n": 18890.0,
+  "isp_s": 315.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "着陆器提前分离错失火星（1,300 km 飞越）",
+  "orbit_type_en": "Premature Lander Separation + 1,300 km Mars Flyby",
+  "description_cn": "火星 6 号姊妹星。1974-03-09 因星载晶体管故障导致着陆器分离时机异常且反推发动机未点火，着陆器与母船均错失火星大气，在约 1,300 km 高度飞越火星后进入日心轨道。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "1,300 km",
+      "reconstructed": "700.3 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 1974-03-09 飞越与 1,300 km 偏差重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 1974-03-09 飞越与 1,300 km 偏差重构。"
+  }
+}

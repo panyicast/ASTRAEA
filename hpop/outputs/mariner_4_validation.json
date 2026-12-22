@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1964-077A) 与 AIAA 10.2514/3.29055 历史历元与 9,846 km 飞越高度进行 DE440s N 体打靶重构。"
+}

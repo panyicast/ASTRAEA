@@ -5561,6 +5561,7 @@ def build_wave_packages(
     out_catalog: list[dict[str, Any]] = []
     batch_map = {
         "mars_wave1": ("mars", "mars", "火星探测", "火星转移/飞掠重构轨", "Mars Transfer / Flyby", "#ef4444"),
+        "mars_wave2": ("mars", "mars", "火星探测", "早期经典/苏联火星重构轨", "Classic US & Soviet Mars Reconstruction", "#ef4444"),
         "solar_l1_l2_wave1": ("solar_helio", "solar_helio", "太阳 / 深空天文台", "日地 L1/L2 或日心科学轨", "Sun-Earth L1/L2 / Helio Science", "#f59e0b"),
         "solar_helio_wave2": ("solar_helio", "solar_helio", "太阳 / 深空天文台", "经典日心 / L1-L2 巡航轨", "Classic Helio / L1-L2 Cruise", "#10b981"),
         "lunar_modern_wave1": (None, "intl_lunar", "国际探月", "现代商业/立方星探月轨", "Modern Commercial / CubeSat Lunar", "#38bdf8"),
@@ -5589,7 +5590,7 @@ def build_wave_packages(
             ephem=ephem,
             include_lunar_frames=(batch == "lunar_modern_wave1"),
             include_se_synodic=(batch in ("solar_l1_l2_wave1", "solar_helio_wave2")),
-            include_mars_frames=(batch == "mars_wave1"),
+            include_mars_frames=(batch in ("mars_wave1", "mars_wave2")),
         )
         min_jd, max_jd = tr["start_jd"], tr["end_jd"]
         e_jds = np.linspace(min_jd, min_jd + 365.25, 96)
@@ -5602,7 +5603,9 @@ def build_wave_packages(
         }
         hz_val = item.get("horizons_validation") or val
         benchmarks: list[dict[str, str]] = []
-        if hz_val.get("compared"):
+        if item.get("benchmarks"):
+            benchmarks = list(item["benchmarks"])
+        elif hz_val.get("compared"):
             benchmarks.append({
                 "metric": f"JPL Horizons 分段定轨残差 ({hz_val.get('n_arcs', '?')} 弧段)",
                 "historical": str(hz_val.get("source", "JPL Horizons")),
@@ -5623,6 +5626,13 @@ def build_wave_packages(
         dry_kg = float(item.get("dry_mass_kg", 0.0))
         fin_kg = float(item.get("final_mass_kg", tr.get("mass_final_kg", wet_kg)))
         year = int(str(item.get("launch_utc", "2000"))[:4])
+        orbit_cn = str(item.get("orbit_type_cn") or orbit_cn)
+        orbit_en = str(item.get("orbit_type_en") or orbit_en)
+        desc_cn = str(item.get("description_cn") or (
+            f"{item.get('name_cn', mid)}（{item.get('agency', '')}，{year}）："
+            f"基于 DE440s / DOP853 统一高精度力学模型重构的轨迹数据。"
+            + (f" 对齐 {hz_val.get('source')}，位置 RMSE {hz_val.get('arc_pos_rmse_km', 0):,.2f} km。" if hz_val.get("compared") else " 当前为弹道重构版本，待后续接入更多 NAIF/PDS SPK 对比。")
+        ))
         pkg: dict[str, Any] = {
             "mission_id": mid,
             "category": cat,
@@ -5635,11 +5645,7 @@ def build_wave_packages(
             "launch_utc": item.get("launch_utc", ""),
             "orbit_type_cn": orbit_cn,
             "orbit_type_en": orbit_en,
-            "description_cn": (
-                f"{item.get('name_cn', mid)}（{item.get('agency', '')}，{year}）："
-                f"基于 DE440s / DOP853 统一高精度力学模型重构的轨迹数据。"
-                + (f" 对齐 {hz_val.get('source')}，位置 RMSE {hz_val.get('arc_pos_rmse_km', 0):,.2f} km。" if hz_val.get("compared") else " 当前为弹道重构版本，待后续接入更多 NAIF/PDS SPK 对比。")
-            ),
+            "description_cn": desc_cn,
             "converged": bool(item.get("converged", True)),
             "sun_dir_eme2000": sun_unit_vec(ephem, 0.5 * (min_jd + max_jd)),
             "solar_ephem": build_solar_ephem(ephem, min_jd, max_jd),
@@ -5649,6 +5655,9 @@ def build_wave_packages(
                 "wet_mass_kg": wet_kg,
                 "dry_mass_kg": dry_kg,
                 "final_mass_kg": fin_kg,
+                **({"engine_name": item["engine_name"]} if item.get("engine_name") else {}),
+                **({"main_thrust_n": float(item["main_thrust_n"])} if item.get("main_thrust_n") else {}),
+                **({"isp_s": float(item["isp_s"])} if item.get("isp_s") else {}),
                 "source": str(hz_val.get("source", "Mission Dossier / DE440s")),
             },
             "spacecraft_image": get_spacecraft_image_meta(mid),
@@ -5667,9 +5676,9 @@ def build_wave_packages(
                 "mass_final_kg": fin_kg,
             },
             "benchmarks": benchmarks,
-            "maneuvers": [],
+            "maneuvers": list(item.get("maneuvers", [])),
             "phases": tr["phases"],
-            "references": [],
+            "references": list(item.get("references", [])),
             "hpop_model": {
                 "ephemeris": "JPL DE440s (ICRF)",
                 "earth_gravity": "EGM96 8×8 (Pines, Earth-centered arcs)",

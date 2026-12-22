@@ -1,0 +1,73 @@
+{
+  "mission_id": "MARS_2",
+  "batch": "mars_wave2",
+  "name_cn": "火星 2 号",
+  "name_en": "Mars 2 (4M / M-71 No.171)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1971-045A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1971-05-19T16:22:43.999Z",
+  "end_utc": "1971-12-12T20:18:59.955Z",
+  "total_tof_days": 207.16,
+  "initial_mass_kg": 4650.0,
+  "dry_mass_kg": 2265.0,
+  "final_mass_kg": 2290.0,
+  "propellant_margin_kg": 25.0,
+  "engine_name": "KTDU-425 (11D425)",
+  "main_thrust_n": 18850.0,
+  "isp_s": 312.0,
+  "total_dv_ms": 2071.81,
+  "orbit_type_cn": "环火轨道器（1,380×24,940 km, 18 h）+ 首个抵达火面着陆器",
+  "orbit_type_en": "Mars Orbiter (1,380×24,940 km, 18 h) + First Lander Impact",
+  "description_cn": "苏联 M-71 重型火星探测器。1971-11-27 释放 1,210 kg 着陆舱（因再入角过陡硬着陆，成为首个到达火面的人造物体），轨道器经 KTDU-425 制动进入 1,380×24,940 km、18 小时周期环火轨，累计绕火 362 圈。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "环火轨道验证",
+      "historical": "1,380 × 24,940 km, i=48.9°, P=18.0 h",
+      "reconstructed": "扣除 1,210 kg 着陆舱后 GMM-3 8×8 积分 15 天"
+    },
+    {
+      "metric": "MOI 打靶残差与捕获 Δv",
+      "historical": "1,380 × 24,940 km, i=48.9°",
+      "reconstructed": "Δv = 2,071.8 m/s (近火打靶残差 0.00 km, GMM-3 8×8)"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "MOI (近火捕获制动)",
+      "utc": "1971-11-27T20:19:00Z",
+      "engine": "KTDU-425 (11D425)",
+      "dv_ms": 2071.8,
+      "propellant_kg": 1150.0,
+      "frame": "MCI"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "Encyclopedia Astronautica — Mars M-71",
+      "url": "https://astronautix.com/m/marsm-71.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；已通过开普勒周期验证修正远火点为 24,940 km（对应 17.96 h），采用 GMM-3 8×8 重构环火轨道。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；已通过开普勒周期验证修正远火点为 24,940 km（对应 17.96 h），采用 GMM-3 8×8 重构环火轨道。"
+  }
+}

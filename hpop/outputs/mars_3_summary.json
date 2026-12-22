@@ -1,0 +1,73 @@
+{
+  "mission_id": "MARS_3",
+  "batch": "mars_wave2",
+  "name_cn": "火星 3 号",
+  "name_en": "Mars 3 (4M / M-71 No.172)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1971-049A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1971-05-28T15:26:29.999Z",
+  "end_utc": "1972-01-09T13:51:59.954Z",
+  "total_tof_days": 225.93,
+  "initial_mass_kg": 4650.0,
+  "dry_mass_kg": 2265.0,
+  "final_mass_kg": 2290.0,
+  "propellant_margin_kg": 25.0,
+  "engine_name": "KTDU-425 (11D425)",
+  "main_thrust_n": 18850.0,
+  "isp_s": 312.0,
+  "total_dv_ms": 1971.45,
+  "orbit_type_cn": "12.67 天超高椭圆环火轨 + 人类首次火星软着陆",
+  "orbit_type_en": "12.67-Day High-Elliptic Mars Orbit + First Mars Soft Landing",
+  "description_cn": "1971-12-02 释放 1,210 kg 着陆舱实现人类历史上首次火星软着陆（着陆后回传信号 110 秒）；轨道器因推进剂部分泄漏仅能进入 1,528×211,000 km、约 12.67 天周期的超高椭圆环火轨道并运行 20 圈。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "异常捕获轨道",
+      "historical": "1,528 × ~211,000 km, i=60°, P=12.67 d",
+      "reconstructed": "GMM-3 8×8 高精度积分 3 圈 (38 天)"
+    },
+    {
+      "metric": "MOI 打靶残差与捕获 Δv",
+      "historical": "1,528 × 211,000 km, i=60.0°",
+      "reconstructed": "Δv = 1,971.5 m/s (近火打靶残差 0.00 km, GMM-3 8×8)"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "MOI (近火捕获制动)",
+      "utc": "1971-12-02T13:52:00Z",
+      "engine": "KTDU-425 (11D425)",
+      "dv_ms": 1971.5,
+      "propellant_kg": 1150.0,
+      "frame": "MCI"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "Encyclopedia Astronautica — Mars M-71",
+      "url": "https://astronautix.com/m/marsm-71.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；按 12.67 天周期匹配 1,528×211,000 km（i=60°）以 GMM-3 8×8 积分 3 完整圈（38 天）。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；按 12.67 天周期匹配 1,528×211,000 km（i=60°）以 GMM-3 8×8 积分 3 完整圈（38 天）。"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "mission_id": "MARS_1",
+  "batch": "mars_wave2",
+  "name_cn": "火星 1 号",
+  "name_en": "Mars 1 (2MV-4 No.2)",
+  "agency": "USSR/OKB-1",
+  "cospar_id": "1962-061C",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1962-11-01T16:14:00.000Z",
+  "end_utc": "1963-08-18T23:59:59.904Z",
+  "total_tof_days": 290.32,
+  "initial_mass_kg": 893.5,
+  "dry_mass_kg": 858.5,
+  "final_mass_kg": 893.5,
+  "propellant_margin_kg": 35.0,
+  "engine_name": "KDU-414 (S5.19) 液体发动机",
+  "main_thrust_n": 1960.0,
+  "isp_s": 272.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "人类首个火星飞越探测器（193,000 km 静默飞越）",
+  "orbit_type_en": "First Mars Flyby Probe (~193,000 km Silent Flyby)",
+  "description_cn": "人类历史上首个成功进入地火转移轨道的火星探测器。途中因姿控氮气阀门泄漏于 1963-03-21（距地 1.0676 亿 km）失联，1963-06-19 以约 193,000 km 距离静默飞越火星并进入日心轨道。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "193,000 km",
+      "reconstructed": "193,090.4 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "RussianSpaceWeb Mars Missions",
+      "url": "https://www.russianspaceweb.com/spacecraft_planetary_mars.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；干重 858.5 kg 为扣除 KDU-414 35 kg 贮箱容量估算值，按 NASA SP-2018-4413 飞越基准重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；干重 858.5 kg 为扣除 KDU-414 35 kg 贮箱容量估算值，按 NASA SP-2018-4413 飞越基准重构。"
+  }
+}

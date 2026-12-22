@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF / IKI 无公开星历；已核实 MOI 为 1989-01-29T12:55Z（排除 1 月 21 日笔误）及 S5.92 发动机，完整重构捕获轨与火卫一观测轨至 1989-03-27。"
+}

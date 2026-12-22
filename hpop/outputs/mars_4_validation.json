@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 历史飞越时刻 1974-02-10T15:34Z 与 1,844 km 高度打靶重构。"
+}

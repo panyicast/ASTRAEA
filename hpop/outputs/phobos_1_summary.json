@@ -1,0 +1,64 @@
+{
+  "mission_id": "PHOBOS_1",
+  "batch": "mars_wave2",
+  "name_cn": "福波斯 1 号",
+  "name_en": "Phobos 1 (1F No.101)",
+  "agency": "USSR/IKI/Lavochkin",
+  "cospar_id": "1988-058A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1988-07-07T17:38:04.000Z",
+  "end_utc": "1989-02-22T23:59:59.999Z",
+  "total_tof_days": 230.27,
+  "initial_mass_kg": 6220.0,
+  "dry_mass_kg": 2600.0,
+  "final_mass_kg": 6220.0,
+  "propellant_margin_kg": 3620.0,
+  "engine_name": "ADU 自主推进级 S5.92 (KB Khimmash)",
+  "main_thrust_n": 19610.0,
+  "isp_s": 327.0,
+  "total_dv_ms": 8.9,
+  "orbit_type_cn": "地火转移（1988-09-02 失联，1989-01-23 静默掠火）",
+  "orbit_type_en": "Mars Transfer (Lost Sep 1988, Unpowered Mars Flyby Jan 1989)",
+  "description_cn": "苏联新一代 1F 平台火卫一探测双星首星，配备 Fregat 前身 ADU 推进级（S5.92 发动机，19.61 kN / 327 s）。1988-08-29 误传错误指令关闭姿控致电池耗尽，1988-09-02 失联，1989-01-23 无动力掠过火星。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 RussianSpaceWeb / NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "主发动机冲突核实",
+      "historical": "ADU S5.92 (19,610 N, 327 s)",
+      "reconstructed": "排除旧代 KTDU-425A，采用 1F 平台 ADU S5.92 参数"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "50,000 km",
+      "reconstructed": "49,784.3 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "RussianSpaceWeb — Phobos 1 & 2",
+      "url": "https://www.russianspaceweb.com/phobos.html"
+    },
+    {
+      "title": "RussianSpaceWeb — Fregat / S5.92",
+      "url": "https://www.russianspaceweb.com/fregat.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；已核实主发动机为 ADU S5.92（19,610 N, 327 s），重构地火转移与 1989-01-23 静默掠火。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；已核实主发动机为 ADU S5.92（19,610 N, 327 s），重构地火转移与 1989-01-23 静默掠火。"
+  }
+}

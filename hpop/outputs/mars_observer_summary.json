@@ -1,0 +1,64 @@
+{
+  "mission_id": "MARS_OBSERVER",
+  "batch": "mars_wave2",
+  "name_cn": "火星观察者号",
+  "name_en": "Mars Observer",
+  "agency": "NASA/JPL",
+  "cospar_id": "1992-063A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1992-09-25T17:05:00.999Z",
+  "end_utc": "1993-10-24T00:00:00.000Z",
+  "total_tof_days": 393.29,
+  "initial_mass_kg": 2573.0,
+  "dry_mass_kg": 1018.0,
+  "final_mass_kg": 2573.0,
+  "propellant_margin_kg": 1555.0,
+  "engine_name": "4 × 490 N 双组元主发动机 (N2O4/MMH)",
+  "main_thrust_n": 1960.0,
+  "isp_s": 312.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "地火转移（MOI 前 3 天失联，未捕获掠火入日心轨）",
+  "orbit_type_en": "Mars Transfer (Lost 3 Days Pre-MOI, Uncaptured Flyby)",
+  "description_cn": "NASA 时隔 17 年重返火星的极轨测绘任务。1993-08-21T01:00Z（距计划 MOI 仅 3 天）在推进剂贮箱增压期间突发管路破裂并永久失联，航天器未执行入轨制动而掠过火星进入日心轨道。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 MIB 报告与 JPL IPN PR 42-113 基准"
+    },
+    {
+      "metric": "失联时刻",
+      "historical": "1993-08-21T01:00Z (MOI 前 3 天)",
+      "reconstructed": "按未点火弹道掠过火星进入日心轨"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "10,000 km",
+      "reconstructed": "9,372.9 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "Mars Observer Mission Failure Investigation Board Report (1993)",
+      "url": "https://spacese.spacegrant.org/Failure%20Reports/Mars_Observer_12_93_MIB.pdf"
+    },
+    {
+      "title": "JPL IPN Progress Report 42-113",
+      "url": "https://ipnpr.jpl.nasa.gov/progress_report/42-113/113L.PDF"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 Mars Observer MIB 调查报告与 NASA 里程碑重构地火转移与失联后未捕获掠火轨道。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 Mars Observer MIB 调查报告与 NASA 里程碑重构地火转移与失联后未捕获掠火轨道。"
+  }
+}

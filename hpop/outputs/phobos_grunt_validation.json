@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF 无公开星历；按 Space 40 (2011-065A) 初始轨道 207×342 km (51.43°) 采用 EGM96 8×8 + 大气阻力重构 7 天典型衰减弧段。"
+}

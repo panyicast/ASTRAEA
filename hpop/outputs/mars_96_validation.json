@@ -1,0 +1,10 @@
+{
+  "compared": false,
+  "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+  "searched_sources": [
+    "JPL Horizons API (NONE)",
+    "NAIF / NASA PDS SPICE Archive (NONE)",
+    "IKI / Lavochkin / NSSDCA Mission Archive"
+  ],
+  "note": "JPL Horizons / NAIF 无公开星历；按 RussianSpaceWeb 与 NSSDCA SPX518 停泊轨 145.7×171.1 km 采用 EGM96 8×8 + 大气阻力重构 4.72 小时全寿命。"
+}

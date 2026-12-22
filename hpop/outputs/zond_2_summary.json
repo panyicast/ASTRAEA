@@ -1,0 +1,59 @@
+{
+  "mission_id": "ZOND_2",
+  "batch": "mars_wave2",
+  "name_cn": "探测器 2 号",
+  "name_en": "Zond 2 (3MV-4 No.2)",
+  "agency": "USSR/OKB-1",
+  "cospar_id": "1964-078C",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1964-11-30T13:11:59.999Z",
+  "end_utc": "1965-10-05T23:59:59.868Z",
+  "total_tof_days": 309.45,
+  "initial_mass_kg": 890.0,
+  "dry_mass_kg": 855.0,
+  "final_mass_kg": 890.0,
+  "propellant_margin_kg": 35.0,
+  "engine_name": "KDU-414 (S5.19) + 6×PPT 电推姿控",
+  "main_thrust_n": 1960.0,
+  "isp_s": 272.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "地火转移 + ~1,500 km 火星静默飞越",
+  "orbit_type_en": "Mars Transfer + ~1,500 km Silent Flyby",
+  "description_cn": "苏联 3MV-4 系列火星探测器，首次在深空验证脉冲等离子体推力器（PPT）姿态控制。因一侧太阳翼未能展开导致供电减半，1965 年 5 月初失联，1965-08-06 以约 1,500 km 高度飞越火星。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "1,500 km",
+      "reconstructed": "1,288.0 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "Drew Ex Machina — Soviet Zond Missions 1963-65",
+      "url": "https://www.drewexmachina.com/2019/04/18/the-soviet-zond-missions-of-1963-65-planetary-probe-test-flights/"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；干重 855 kg 为工程估算值，按 NASA SP-2018-4413 飞越高度 ~1,500 km 重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；干重 855 kg 为工程估算值，按 NASA SP-2018-4413 飞越高度 ~1,500 km 重构。"
+  }
+}

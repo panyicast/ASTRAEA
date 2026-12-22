@@ -1,0 +1,59 @@
+{
+  "mission_id": "PHOBOS_GRUNT",
+  "batch": "mars_wave2",
+  "name_cn": "福布斯-土壤号（含萤火一号）",
+  "name_en": "Phobos-Grunt (w/ Yinghuo-1)",
+  "agency": "Roscosmos/IKI/CNSA",
+  "cospar_id": "2011-065A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2011-11-08T20:16:01.999Z",
+  "end_utc": "2011-11-15T20:16:01.999Z",
+  "total_tof_days": 7.0,
+  "initial_mass_kg": 13505.0,
+  "dry_mass_kg": 2300.0,
+  "final_mass_kg": 13505.0,
+  "propellant_margin_kg": 11205.0,
+  "engine_name": "Fregat 衍生 MDU S5.92 (19,610 N, 327 s)",
+  "main_thrust_n": 19610.0,
+  "isp_s": 327.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "地球停泊轨滞留（207×342 km, i=51.43°）+ 大气衰减",
+  "orbit_type_en": "Stranded LEO Parking Orbit (207×342 km, i=51.43°) + Drag Decay",
+  "description_cn": "俄罗斯火卫一采样返回任务，搭载中国首颗火星探测器“萤火一号”（115 kg）。2011-11-08 入轨 207×342 km（51.43°）后主推进级 MDU 未能点火逃逸地球，受高层大气阻力持续衰减并于 2012-01-15T17:46Z 在太平洋坠毁。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 Space 40 (2011-065A) / Roscosmos 基准"
+    },
+    {
+      "metric": "滞留近地停泊轨",
+      "historical": "207 × 342 km, i=51.43°, P=90.0 min",
+      "reconstructed": "地心 EGM96 8×8 + 大气阻力高精度衰减积分"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "Space 40 — 2011-065A Fobos-Grunt",
+      "url": "https://www.lib.cas.cz/space.40/2011/065A.HTM"
+    },
+    {
+      "title": "RussianSpaceWeb — Fregat / MDU",
+      "url": "https://www.russianspaceweb.com/fregat.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开星历；按 Space 40 (2011-065A) 初始轨道 207×342 km (51.43°) 采用 EGM96 8×8 + 大气阻力重构 7 天典型衰减弧段。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开星历；按 Space 40 (2011-065A) 初始轨道 207×342 km (51.43°) 采用 EGM96 8×8 + 大气阻力重构 7 天典型衰减弧段。"
+  }
+}

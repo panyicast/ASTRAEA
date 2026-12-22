@@ -1,0 +1,54 @@
+{
+  "mission_id": "MARINER_3",
+  "batch": "mars_wave2",
+  "name_cn": "水手 3 号",
+  "name_en": "Mariner 3",
+  "agency": "NASA/JPL",
+  "cospar_id": "1964-073A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1964-11-05T19:22:05.000Z",
+  "end_utc": "1965-05-04T19:22:04.615Z",
+  "total_tof_days": 180.0,
+  "initial_mass_kg": 260.8,
+  "dry_mass_kg": 235.0,
+  "final_mass_kg": 260.8,
+  "propellant_margin_kg": 25.8,
+  "engine_name": "JPL 222 N 单组元肼发动机（未点火）",
+  "main_thrust_n": 222.4,
+  "isp_s": 234.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "整流罩未分离故障 + 日心滞留轨道",
+  "orbit_type_en": "Fairing Separation Failure + Derelict Heliocentric Orbit",
+  "description_cn": "水手 4 号姊妹星，1964-11-05 由宇宙神-阿金纳 D 发射。因玻璃纤维整流罩在上升段受热分层未能分离，太阳翼无法展开且附加质量导致注入速度不足，约 8 小时后电池耗尽并滞留日心轨道。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 NSSDCA / NASA NTRS 19660018456 基准"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NSSDCA Mariner 3 (1964-073A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-073A"
+    },
+    {
+      "title": "NASA NTRS 19660018456 Mariner Mars 1964",
+      "url": "https://ntrs.nasa.gov/api/citations/19660018456/downloads/19660018456.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1964-073A) 整流罩滞留能量不足剖面重构日心漂移轨道。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1964-073A) 整流罩滞留能量不足剖面重构日心漂移轨道。"
+  }
+}

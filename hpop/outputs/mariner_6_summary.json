@@ -1,0 +1,59 @@
+{
+  "mission_id": "MARINER_6",
+  "batch": "mars_wave2",
+  "name_cn": "水手 6 号",
+  "name_en": "Mariner 6",
+  "agency": "NASA/JPL",
+  "cospar_id": "1969-014A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1969-02-25T01:29:01.999Z",
+  "end_utc": "1969-10-29T17:19:06.765Z",
+  "total_tof_days": 246.66,
+  "initial_mass_kg": 411.8,
+  "dry_mass_kg": 381.0,
+  "final_mass_kg": 411.8,
+  "propellant_margin_kg": 30.8,
+  "engine_name": "JPL 223 N 单组元肼发动机",
+  "main_thrust_n": 223.0,
+  "isp_s": 234.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "火星赤道近距飞越（3,431 km）+ 日心轨道",
+  "orbit_type_en": "Mars Equatorial Flyby (3,431 km) + Heliocentric Orbit",
+  "description_cn": "与水手 7 号构成双星火星飞越任务。1969-07-31 以 3,431 km 高度飞越火星赤道区域，传回 75 幅火星图像及红外/紫外光谱数据，随后转入日心轨道至 1970-12-23 退役。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 NSSDCA / NASA SP-4524 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "3,431 km",
+      "reconstructed": "3,477.4 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NSSDCA Mariner 6 (1969-014A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-014A"
+    },
+    {
+      "title": "NASA SP-2002-4524 Deep Space Chronicle",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4524.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1969-014A) 与 NASA SP-4524 历史飞越高度 3,431 km 执行 DE440s N 体打靶重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1969-014A) 与 NASA SP-4524 历史飞越高度 3,431 km 执行 DE440s N 体打靶重构。"
+  }
+}

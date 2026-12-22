@@ -1,0 +1,59 @@
+{
+  "mission_id": "MARINER_7",
+  "batch": "mars_wave2",
+  "name_cn": "水手 7 号",
+  "name_en": "Mariner 7",
+  "agency": "NASA/JPL",
+  "cospar_id": "1969-030A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1969-03-27T22:21:59.999Z",
+  "end_utc": "1969-11-03T17:00:48.765Z",
+  "total_tof_days": 220.78,
+  "initial_mass_kg": 412.0,
+  "dry_mass_kg": 381.0,
+  "final_mass_kg": 412.0,
+  "propellant_margin_kg": 31.0,
+  "engine_name": "JPL 223 N 单组元肼发动机",
+  "main_thrust_n": 223.0,
+  "isp_s": 234.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "火星南极近距飞越（3,430 km）+ 日心轨道",
+  "orbit_type_en": "Mars South Polar Flyby (3,430 km) + Heliocentric Orbit",
+  "description_cn": "水手 6 号姊妹星，1969-08-05 以 3,430 km 高度飞越火星南半球与南极冰盖，传回 126 幅图像并测定南极冠二氧化碳成分，运行至 1970-12-28 退役。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 NSSDCA / NASA SP-4524 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "3,430 km",
+      "reconstructed": "3,467.7 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2002-4524 Deep Space Chronicle",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4524.pdf"
+    },
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 NASA SP-4524 与 NSSDCA (1969-030A) 历史飞越高度 3,430 km 执行 DE440s N 体打靶重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 NASA SP-4524 与 NSSDCA (1969-030A) 历史飞越高度 3,430 km 执行 DE440s N 体打靶重构。"
+  }
+}

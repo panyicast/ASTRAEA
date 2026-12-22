@@ -1,0 +1,59 @@
+{
+  "mission_id": "MARS_96",
+  "batch": "mars_wave2",
+  "name_cn": "火星 96 号",
+  "name_en": "Mars 96 (M1)",
+  "agency": "Russia/RKA/IKI",
+  "cospar_id": "1996-064A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1996-11-16T20:48:52.999Z",
+  "end_utc": "1996-11-17T01:32:05.000Z",
+  "total_tof_days": 0.2,
+  "initial_mass_kg": 6825.0,
+  "dry_mass_kg": 3780.0,
+  "final_mass_kg": 6825.0,
+  "propellant_margin_kg": 3045.0,
+  "engine_name": "ADU S5.92 (19,610 N, 327 s)",
+  "main_thrust_n": 19610.0,
+  "isp_s": 327.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "地球停泊轨（146×171 km）+ Blok D-2 故障再入",
+  "orbit_type_en": "LEO Parking Orbit (146×171 km) + Blok D-2 Failure Re-entry",
+  "description_cn": "俄罗斯重型火星轨道器与四着陆器/穿透器任务。1996-11-16 由质子-K 送入 ~160 km 停泊轨后，Blok D-2 上面级二次点火故障且航天器自主推进级反向点火致近地点骤降，绕地 3 圈后于 1996-11-17T01:32Z 在南太平洋再入。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 RussianSpaceWeb / NSSDCA SPX518 基准"
+    },
+    {
+      "metric": "停泊轨与再入",
+      "historical": "145.7 × 171.1 km → 1996-11-17T01:32Z 再入",
+      "reconstructed": "地心 EGM96 8×8 + 大气阻力积分 4.72 h"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "RussianSpaceWeb — Mars-96",
+      "url": "https://www.russianspaceweb.com/mars96.html"
+    },
+    {
+      "title": "NSSDCA Spacewarn Bulletin SPX518",
+      "url": "https://nssdc.gsfc.nasa.gov/spacewarn/spx518.html"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开星历；按 RussianSpaceWeb 与 NSSDCA SPX518 停泊轨 145.7×171.1 km 采用 EGM96 8×8 + 大气阻力重构 4.72 小时全寿命。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开星历；按 RussianSpaceWeb 与 NSSDCA SPX518 停泊轨 145.7×171.1 km 采用 EGM96 8×8 + 大气阻力重构 4.72 小时全寿命。"
+  }
+}

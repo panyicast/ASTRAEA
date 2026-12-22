@@ -729,5 +729,149 @@
     "caption_en": "Small deep-space rideshare spacecraft reference (CAPSTONE stand-in; no public photo of AstroForge Odin)",
     "credit": "NASA / Terran Orbital · Public Domain",
     "source_url": "https://commons.wikimedia.org/wiki/File:CAPSTONE_spacecraft.png"
+  },
+  "MARINER_3": {
+    "file": "MARINER_3.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA/JPL 水手 3/4 号探测器（Mariner 3/4）实拍档案",
+    "caption_en": "NASA/JPL Mariner 3 & 4 spacecraft archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_3_and_4.jpg"
+  },
+  "MARINER_4": {
+    "file": "MARINER_4.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA/JPL 水手 4 号探测器（人类首次成功飞越火星）",
+    "caption_en": "NASA/JPL Mariner 4 spacecraft (first successful Mars flyby)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_3_and_4.jpg"
+  },
+  "MARINER_6": {
+    "file": "MARINER_6.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA/JPL 水手 6 号探测器实拍档案（1969 年火星赤道飞越）",
+    "caption_en": "NASA/JPL Mariner 6 spacecraft archival photo (1969 Mars equatorial flyby)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner6.jpg"
+  },
+  "MARINER_7": {
+    "file": "MARINER_7.jpg",
+    "tag_cn": "官方档案图",
+    "caption_cn": "NASA/JPL 水手 6/7 号火星探测器构型档案图",
+    "caption_en": "NASA/JPL Mariner 6 & 7 spacecraft configuration archive",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner_6-7.png"
+  },
+  "MARINER_9": {
+    "file": "MARINER_9.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA/JPL 水手 9 号探测器（人类首颗环绕另一行星的人造卫星）",
+    "caption_en": "NASA/JPL Mariner 9 spacecraft (first orbiter of another planet)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mariner09.jpg"
+  },
+  "MARS_OBSERVER": {
+    "file": "MARS_OBSERVER.jpg",
+    "tag_cn": "官方渲染图",
+    "caption_cn": "NASA/JPL 火星观察者号探测器官方档案图",
+    "caption_en": "NASA/JPL Mars Observer spacecraft official rendering",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_Observer_2.jpg"
+  },
+  "MARS_1": {
+    "file": "MARS_1.jpg",
+    "tag_cn": "历史档案",
+    "caption_cn": "苏联 1964 年纪念火星 1 号（2MV-4）探测器历史邮票档案",
+    "caption_en": "Soviet 1964 commemorative stamp archive depicting Mars 1 (2MV-4)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1964_CPA_3013_stamp_%28Space_Exploration._Mars_1_spacecraft%29.jpg"
+  },
+  "ZOND_2": {
+    "file": "ZOND_2.jpg",
+    "tag_cn": "历史档案照",
+    "caption_cn": "苏联探测器 2 号（Zond 2 / 3MV-4）火星探测器档案照",
+    "caption_en": "Soviet Zond 2 (3MV-4) Mars probe archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond_2.jpg"
+  },
+  "MARS_2": {
+    "file": "MARS_2.jpg",
+    "tag_cn": "历史档案",
+    "caption_cn": "苏联 1972 年纪念火星 2 号（M-71）探测器历史邮票档案",
+    "caption_en": "Soviet 1972 commemorative stamp archive depicting Mars 2 (M-71)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Soviet_Union-1972-Stamp-0.06._Mars_2.jpg"
+  },
+  "MARS_3": {
+    "file": "MARS_3.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "苏联火星 3 号（M-71）轨道器与人类首颗火星软着陆器构型",
+    "caption_en": "Soviet Mars 3 (M-71) orbiter and first Mars soft lander",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_3.png"
+  },
+  "MARS_4": {
+    "file": "MARS_4.jpg",
+    "tag_cn": "历史档案照",
+    "caption_cn": "苏联火星 4/5 号（3MS）重型火星轨道器档案照",
+    "caption_en": "Soviet Mars 4/5 (3MS) Mars orbiter archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_4-5.jpg"
+  },
+  "MARS_5": {
+    "file": "MARS_5.jpg",
+    "tag_cn": "历史档案照",
+    "caption_cn": "苏联火星 5 号（3MS）环火轨道器档案照",
+    "caption_en": "Soviet Mars 5 (3MS) Mars orbiter archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_4-5.jpg"
+  },
+  "MARS_6": {
+    "file": "MARS_6.jpg",
+    "tag_cn": "历史档案照",
+    "caption_cn": "苏联火星 6 号（3MP）飞越母船与着陆器档案照",
+    "caption_en": "Soviet Mars 6 (3MP) bus and lander archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_6.jpg"
+  },
+  "MARS_7": {
+    "file": "MARS_7.jpg",
+    "tag_cn": "同系列参考",
+    "caption_cn": "苏联 3MP 系列火星 6/7 号同型探测器档案照",
+    "caption_en": "Soviet 3MP series Mars 6/7 sister spacecraft archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars_6.jpg"
+  },
+  "PHOBOS_1": {
+    "file": "PHOBOS_1.jpg",
+    "tag_cn": "官方渲染图",
+    "caption_cn": "苏联 1F 平台福波斯 1 号（Phobos 1）火卫一探测器档案图",
+    "caption_en": "Soviet 1F Phobos 1 spacecraft archival illustration (NASA/NSSDCA)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+  },
+  "PHOBOS_2": {
+    "file": "PHOBOS_2.jpg",
+    "tag_cn": "官方渲染图",
+    "caption_cn": "苏联 1F 平台福波斯 2 号（Phobos 2）环火与火卫一交会探测器",
+    "caption_en": "Soviet 1F Phobos 2 Mars & Phobos rendezvous spacecraft illustration",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Phobos_Marte.jpg"
+  },
+  "MARS_96": {
+    "file": "MARS_96.jpg",
+    "tag_cn": "官方档案图",
+    "caption_cn": "俄罗斯火星 96 号（Mars 96 / M1）轨道器与多着陆器构型",
+    "caption_en": "Russian Mars 96 (M1) orbiter and landers configuration",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mars-96_3s.jpg"
+  },
+  "PHOBOS_GRUNT": {
+    "file": "PHOBOS_GRUNT.jpg",
+    "tag_cn": "1:1 模型",
+    "caption_cn": "俄罗斯福布斯-土壤号（含萤火一号）探测器展示模型",
+    "caption_en": "Russian Phobos-Grunt spacecraft (with Yinghuo-1) exhibition model",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Phobos-Grunt_spacecraft_without_labels.jpg"
   }
 }

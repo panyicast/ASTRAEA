@@ -1,0 +1,69 @@
+{
+  "mission_id": "MARS_5",
+  "batch": "mars_wave2",
+  "name_cn": "火星 5 号",
+  "name_en": "Mars 5 (3MS No.53S)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1973-049A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1973-07-25T18:55:47.999Z",
+  "end_utc": "1974-02-28T15:44:59.999Z",
+  "total_tof_days": 217.87,
+  "initial_mass_kg": 3440.0,
+  "dry_mass_kg": 2265.0,
+  "final_mass_kg": 2290.0,
+  "propellant_margin_kg": 25.0,
+  "engine_name": "KTDU-425A (11D425A)",
+  "main_thrust_n": 18890.0,
+  "isp_s": 315.0,
+  "total_dv_ms": 1990.0,
+  "orbit_type_cn": "24.88 h 环火科学轨道（1,760×32,586 km, i=35.3°）",
+  "orbit_type_en": "24.88 h Mars Science Orbit (1,760×32,586 km, i=35.3°)",
+  "description_cn": "1973 年苏联四星编队中唯一成功入轨的火星轨道器。1974-02-12 成功切入 1,760×32,586 km、35.3° 倾角（周期 24.88 h）环火轨道，在仪器舱失压前连续运行 16 天至 1974-02-28，回传 180 帧图像与磁场观测数据。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "全周期环火运行",
+      "historical": "1974-02-12 → 1974-02-28 (16 d)",
+      "reconstructed": "1,760 × 32,586 km, i=35.3°, P=24.87 h"
+    },
+    {
+      "metric": "MOI 打靶残差与捕获 Δv",
+      "historical": "1,760 × 32,586 km, i=35.3°",
+      "reconstructed": "Δv = 1,990.0 m/s (近火打靶残差 0.00 km, GMM-3 8×8)"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "MOI (近火捕获制动)",
+      "utc": "1974-02-12T15:45:00Z",
+      "engine": "KTDU-425A (11D425A)",
+      "dv_ms": 1990.0,
+      "propellant_kg": 1150.0,
+      "frame": "MCI"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 历史轨道 1,760×32,586 km (24.88 h) 全周期积分至 1974-02-28。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 历史轨道 1,760×32,586 km (24.88 h) 全周期积分至 1974-02-28。"
+  }
+}

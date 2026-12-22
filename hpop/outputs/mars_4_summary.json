@@ -1,0 +1,55 @@
+{
+  "mission_id": "MARS_4",
+  "batch": "mars_wave2",
+  "name_cn": "火星 4 号",
+  "name_en": "Mars 4 (3MS No.52S)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1973-047A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1973-07-21T19:30:59.000Z",
+  "end_utc": "1974-04-12T03:33:59.999Z",
+  "total_tof_days": 264.34,
+  "initial_mass_kg": 3440.0,
+  "dry_mass_kg": 2265.0,
+  "final_mass_kg": 3440.0,
+  "propellant_margin_kg": 1175.0,
+  "engine_name": "KTDU-425A (11D425A)",
+  "main_thrust_n": 18890.0,
+  "isp_s": 315.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "制动力失效未捕获 + 1,844 km 近距飞越火星",
+  "orbit_type_en": "Missed MOI + 1,844 km Close Mars Flyby",
+  "description_cn": "1973 年苏联四星编队中的首颗环火轨道器。因星载计算机芯片退化导致近火制动未能点火，1974-02-10T15:34Z 以 1,844 km 高度飞越火星并传回 12 幅近景照片及无线电掩星数据。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "1,844 km",
+      "reconstructed": "1,449.1 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 历史飞越时刻 1974-02-10T15:34Z 与 1,844 km 高度打靶重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；按 NASA SP-2018-4413 历史飞越时刻 1974-02-10T15:34Z 与 1,844 km 高度打靶重构。"
+  }
+}

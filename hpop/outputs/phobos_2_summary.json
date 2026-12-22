@@ -1,0 +1,81 @@
+{
+  "mission_id": "PHOBOS_2",
+  "batch": "mars_wave2",
+  "name_cn": "福波斯 2 号",
+  "name_en": "Phobos 2 (1F No.102)",
+  "agency": "USSR/IKI/Lavochkin",
+  "cospar_id": "1988-059A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1988-07-12T17:01:43.000Z",
+  "end_utc": "1989-03-23T02:54:59.999Z",
+  "total_tof_days": 253.41,
+  "initial_mass_kg": 6220.0,
+  "dry_mass_kg": 2600.0,
+  "final_mass_kg": 2615.0,
+  "propellant_margin_kg": 15.0,
+  "engine_name": "ADU 自主推进级 S5.92 (KB Khimmash)",
+  "main_thrust_n": 19610.0,
+  "isp_s": 327.0,
+  "total_dv_ms": 4338.53,
+  "orbit_type_cn": "环火捕获轨（850×79,750 km）→ 火卫一近圆交会轨（~6,200 km）",
+  "orbit_type_en": "Mars Capture (850×79,750 km) → Phobos Rendezvous Circular Orbit (~6,200 km)",
+  "description_cn": "1989-01-29T12:55Z 成功由 ADU S5.92 发动机切入 850×79,750 km（76.5 h）赤道捕获轨，2 月 12 日起机动进入与火卫一同步的 ~6,145×6,280 km 近圆观测轨并完成 3 次火卫一近距飞越（最近 190 km），1989-03-27 因星载计算机故障失联。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 RussianSpaceWeb / DLR 论文基准"
+    },
+    {
+      "metric": "MOI 与火卫一观测轨",
+      "historical": "1989-01-29T12:55Z (850×79,750 km) → ~6,200 km 圆轨",
+      "reconstructed": "两阶段 GMM-3 8×8 积分至 1989-03-27 失联"
+    },
+    {
+      "metric": "MOI 打靶残差与捕获 Δv",
+      "historical": "850 × 79,750 km, i=1.0°",
+      "reconstructed": "Δv = 2,264.8 m/s (近火打靶残差 0.00 km, GMM-3 8×8)"
+    }
+  ],
+  "maneuvers": [
+    {
+      "name": "MOI (近火捕获制动)",
+      "utc": "1989-01-29T12:55:00Z",
+      "engine": "ADU 自主推进级 S5.92 (KB Khimmash)",
+      "dv_ms": 2264.8,
+      "propellant_kg": 3150.5,
+      "frame": "MCI"
+    },
+    {
+      "name": "火卫一交会圆化机动 (1989-02-12)",
+      "utc": "1989-02-08T02:54:59.999Z",
+      "engine": "ADU 自主推进级 S5.92 (KB Khimmash)",
+      "dv_ms": 2073.7,
+      "propellant_kg": 454.5,
+      "frame": "MCI"
+    }
+  ],
+  "references": [
+    {
+      "title": "RussianSpaceWeb — Phobos 1 & 2",
+      "url": "https://www.russianspaceweb.com/phobos.html"
+    },
+    {
+      "title": "Duxbury et al. (2014) — Phobos & Deimos Exploration (PSS)",
+      "url": "https://elib.dlr.de/82178/1/Duxbury_etal_2014_Phobos-Deimos-Exploration_PPS-102_1-s2.0-S0032063313003322-main.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；已核实 MOI 为 1989-01-29T12:55Z（排除 1 月 21 日笔误）及 S5.92 发动机，完整重构捕获轨与火卫一观测轨至 1989-03-27。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；已核实 MOI 为 1989-01-29T12:55Z（排除 1 月 21 日笔误）及 S5.92 发动机，完整重构捕获轨与火卫一观测轨至 1989-03-27。"
+  }
+}

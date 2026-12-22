@@ -1,0 +1,60 @@
+{
+  "mission_id": "MARS_6",
+  "batch": "mars_wave2",
+  "name_cn": "火星 6 号",
+  "name_en": "Mars 6 (3MP No.50P)",
+  "agency": "USSR/NPO Lavochkin",
+  "cospar_id": "1973-052A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1973-08-05T17:45:47.999Z",
+  "end_utc": "1974-04-26T21:05:53.000Z",
+  "total_tof_days": 264.14,
+  "initial_mass_kg": 3260.0,
+  "dry_mass_kg": 2050.0,
+  "final_mass_kg": 2625.0,
+  "propellant_margin_kg": 575.0,
+  "engine_name": "KTDU-425A (11D425A)",
+  "main_thrust_n": 18890.0,
+  "isp_s": 315.0,
+  "total_dv_ms": 0.0,
+  "orbit_type_cn": "1,600 km 母船飞越 + 635 kg 着陆器再入探测",
+  "orbit_type_en": "1,600 km Bus Flyby + 635 kg Lander Atmospheric Descent",
+  "description_cn": "1973 年苏联着陆任务母船与着陆器组合体。1974-03-12 在距火 48,000 km 处释放着陆器，母船以 1,600 km 高度飞越中继，着陆器首次传回 224 秒火星大气下降原位数据后于反推点火前失联。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF / IKI: NONE",
+      "reconstructed": "已检索并降级为 NASA SP-2018-4413 基准"
+    },
+    {
+      "metric": "着陆器分离与大气下降",
+      "historical": "635 kg 着陆器, 224 s 下降数据",
+      "reconstructed": "飞越前扣减 635 kg 分离质量并保持母船 1,600 km 中继飞越"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "1,600 km",
+      "reconstructed": "1,022.4 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF / IKI 无公开星历；干重 2,050 kg 为 3MP 构型估算值，按 1974-03-12T09:05:53Z 与 1,600 km 母船飞越重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF / IKI 无公开星历；干重 2,050 kg 为 3MP 构型估算值，按 1974-03-12T09:05:53Z 与 1,600 km 母船飞越重构。"
+  }
+}

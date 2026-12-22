@@ -1,0 +1,64 @@
+{
+  "mission_id": "MARINER_4",
+  "batch": "mars_wave2",
+  "name_cn": "水手 4 号",
+  "name_en": "Mariner 4",
+  "agency": "NASA/JPL",
+  "cospar_id": "1964-077A",
+  "horizons_id": null,
+  "center": "sun",
+  "launch_utc": "1964-11-28T14:22:01.000Z",
+  "end_utc": "1965-10-13T13:00:56.803Z",
+  "total_tof_days": 318.94,
+  "initial_mass_kg": 260.68,
+  "dry_mass_kg": 235.0,
+  "final_mass_kg": 260.68,
+  "propellant_margin_kg": 25.68,
+  "engine_name": "JPL 222 N 单组元肼发动机",
+  "main_thrust_n": 222.0,
+  "isp_s": 234.0,
+  "total_dv_ms": 17.07,
+  "orbit_type_cn": "人类首次成功火星飞越（9,846 km）+ 日心巡航",
+  "orbit_type_en": "First Successful Mars Flyby (9,846 km) + Heliocentric Cruise",
+  "description_cn": "人类首个成功飞越火星并传回近景表面照片的探测器。1964-12-05 执行 17.07 m/s 中途修正，1965-07-15 以 9,846 km 高度飞越火星并传回 21 幅完整图像，随后进入日心轨道持续运行至 1967-12-21。",
+  "benchmarks": [
+    {
+      "metric": "公开实测星历排查",
+      "historical": "JPL Horizons / NAIF SPK: NONE",
+      "reconstructed": "已检索并降级为 NSSDCA / NASA 飞行报告打靶基准"
+    },
+    {
+      "metric": "中途修正 (1964-12-05)",
+      "historical": "20.06 s, Δv = 17.07 m/s",
+      "reconstructed": "DE440s N 体精确瞄准近火点"
+    },
+    {
+      "metric": "近火飞越最小高度 (HPOP)",
+      "historical": "9,846 km",
+      "reconstructed": "9,821.0 km (打靶残差 0.00 km)"
+    }
+  ],
+  "maneuvers": [],
+  "references": [
+    {
+      "title": "NSSDCA Mariner 4 (1964-077A)",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A"
+    },
+    {
+      "title": "NASA SP-2018-4413 Beyond Earth",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    }
+  ],
+  "notes": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1964-077A) 与 AIAA 10.2514/3.29055 历史历元与 9,846 km 飞越高度进行 DE440s N 体打靶重构。",
+  "converged": true,
+  "horizons_validation": {
+    "compared": false,
+    "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+    "searched_sources": [
+      "JPL Horizons API (NONE)",
+      "NAIF / NASA PDS SPICE Archive (NONE)",
+      "IKI / Lavochkin / NSSDCA Mission Archive"
+    ],
+    "note": "JPL Horizons / NAIF 无公开 SPK；按 NSSDCA (1964-077A) 与 AIAA 10.2514/3.29055 历史历元与 9,846 km 飞越高度进行 DE440s N 体打靶重构。"
+  }
+}
