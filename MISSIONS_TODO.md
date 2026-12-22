@@ -12,14 +12,14 @@
 
 | 类别 | 任务范围 | 已完成 | 待重构 | 阶段优先级 |
 | --- | --- | :---: | :---: | :---: |
-| 一、月球探测 | 中 / 美 / 俄(苏) / 日 / 欧 / 印 / 以 / 韩 / 阿联酋 | 40 | 50 | **P0**（地月系主力） |
+| 一、月球探测 | 中 / 美 / 俄(苏) / 日 / 欧 / 印 / 以 / 韩 / 阿联酋 | 59 | 31 | **P0**（中国 12/12 与国际 12/12 已清零，余苏联/美早期经典任务） |
 | 二、火星探测 | 美 / 俄(苏) / 欧 / 日 / 印 / 中 / 阿联酋 | 44 | 0 | **P1**（已全覆盖：美/苏/俄/欧/日/印/中/阿联酋全清零！） |
 | 三、金星探测 | 俄(苏) / 美 / 欧 / 日 | 28 | 0 | **P2**（已全覆盖：美欧日 9 项 + 苏联全部 19 项） |
 | 四、水星探测 | 美 / 欧日 | 3 | 0 | **P2**（已全覆盖） |
 | 五、外行星与星际 | 木星 / 土星 / 天王星 / 海王星 / 冥王星 / 星际 | 10 | 0 | **P2**（已全覆盖） |
 | 六、小天体探测 | 小行星 / 彗星 / 矮行星 | 22 | 0 | **P2**（已全覆盖：全部 22 项完成，含 7 项 7D SEP） |
 | 七、太阳与深空天文台 | 近日探测 / 日地 L1 & L2 / 日心与地月共振轨道 | 35 | 0 | **P3**（已全覆盖：全部 35 项独立任务 ID 完成！） |
-| **合计** | **人类主要已发射地外任务** | **182** | **50** | — |
+| **合计** | **人类主要已发射地外任务** | **201** | **31** | — |
 
 ---
 
@@ -31,12 +31,12 @@
 - [x] **嫦娥三号 (Chang'e-3)** — 2013 | 直接转移 + 虹湾软着陆 (`03_CE3`)
 - [x] **嫦娥五号 T1 (Chang'e-5T1)** — 2014 | 自由返回 + 半弹道跳跃式再入 + 服务舱地月 L2 + 搭载德国 OHB 4M 商业探月载荷 (`04_CE5T1`)
 - [x] **鹊桥号 (Queqiao)** — 2018 | 月球借力转移 + 地月 L2 Halo 中继轨道 (`05_Queqiao`)
-- [ ] **龙江一号 / 二号 (Longjiang-1 / 2)** — 2018 | 鹊桥搭载微卫星，龙江二号环月大椭圆轨道与受控撞月
+- [x] **龙江一号 / 二号 (Longjiang-1 / 2)** — 2018 | 鹊桥搭载微卫星，龙江二号环月大椭圆轨道与受控撞月 (`LONGJIANG_1`, `LONGJIANG_2`)
 - [x] **嫦娥四号 (Chang'e-4)** — 2018 | 月背冯·卡门撞击坑软着陆 (`06_CE4`)
 - [x] **嫦娥五号 (Chang'e-5)** — 2020 | 月球采样返回 + 环月交会对接 + 月地返回 (`07_CE5`)
 - [x] **DRO-A / DRO-B** — 2024 | 发射异常轨道抢救 + 远距离逆行轨道 (DRO) 入轨 (`08_DRO_AB`)
 - [x] **鹊桥二号 (Queqiao-2)** — 2024 | 24 小时环月大椭圆冻结轨道 (ELFO) (`09_Queqiao2`)
-- [ ] **天都一号 / 二号 (Tiandu-1 / 2)** — 2024 | 鹊桥二号搭载通导技术试验双星环月编队
+- [x] **天都一号 / 二号 (Tiandu-1 / 2)** — 2024 | 鹊桥二号搭载通导技术试验双星环月编队 (`TIANDU_1`, `TIANDU_2`)
 - [x] **嫦娥六号 (Chang'e-6)** — 2024 | 月背逆行环月 + 采样返回 + 搭载巴基斯坦 ICUBE-Q (`10_CE6`)
 
 ### 1.2 美国阿波罗载人探月 (NASA Apollo)
@@ -66,7 +66,7 @@
 - [ ] **Luna 16 / 20 / 24** — 1970 / 1972 / 1976 | 苏联三次无人月球采样返回
 - [ ] **Luna 17 / 21** — 1970 / 1973 | 月球车 1 号 / 2 号 (Lunokhod 1/2) 软着陆
 - [ ] **Luna 19 / 22** — 1971 / 1974 | 环月重型轨道器
-- [ ] **Luna 25 (月球 25 号)** — 2023 | 俄罗斯重返月球任务（近月降轨异常撞月）
+- [x] **Luna 25 (月球 25 号)** — 2023 | 俄罗斯重返月球任务（近月降轨异常撞月） (`LUNA_25`)
 
 ### 1.4 美国无人月球任务、Artemis 与 CLPS (NASA / Commercial)
 - [ ] **Pioneer 4 (先驱者 4 号)** — 1959 | 美国首次月球飞越进入日心轨道
@@ -76,7 +76,7 @@
 - [ ] **Explorer 33 (IMP-D / AIMP-1)** — 1966 | 原定环月轨道器，注入速度偏高转入远地点超越月球轨道的超高椭圆地月空间轨道
 - [ ] **Explorer 35 (IMP-E) & Explorer 49 (RAE-B)** — 1967 / 1973 | 环月磁层与射电天文卫星
 - [x] **Clementine (克莱门汀号)** — 1994 | 多圈调相入极轨 + 环月多光谱测绘 + 离月 (`CLEMENTINE`)
-- [ ] **HGS-1 / AsiaSat 3 (PAS-22, 商业)** — 1997–1998 | 上面级故障滞留大倾角 GTO 后，借两次月球引力借力（近月 6,200 km / 34,300 km）成功抢救入 GEO，人类首个飞越月球的商业航天器
+- [x] **HGS-1 / AsiaSat 3 (PAS-22, 商业)** — 1997–1998 | 上面级故障滞留大倾角 GTO 后，借两次月球引力借力（近月 6,200 km / 34,300 km）成功抢救入 GEO，人类首个飞越月球的商业航天器 (`HGS_1`)
 - [x] **Lunar Prospector (月球勘探者)** — 1998 | 100 km / 40 km / 30 km 低极轨探测与南极撞月 (`LUNAR_PROSPECTOR`)
 - [x] **LRO & LCROSS** — 2009 | 50 km 极轨测绘 + 摆动飞越撞击南极陨石坑 (`LRO`, `LCROSS`)
 - [x] **ARTEMIS P1 / P2 (THEMIS-B/C)** — 2010–2011 | 首个进入地月 L1/L2 丽莎如轨道与环月赤道轨的复用任务 (`ARTEMIS_P1`, `ARTEMIS_P2`)
@@ -84,12 +84,12 @@
 - [x] **LADEE** — 2013 | 3.5 圈调相转移 + 近月赤道逆行超低轨 + 月背撞击 (`LADEE`)
 - [x] **CAPSTONE** — 2022 | 弹道月球转移 (BLT) + 9:2 同步近直线晕轨道 (NRHO) 探路者 (`CAPSTONE`)
 - [x] **Artemis I (Orion + 10 颗深空立方星)** — 2022 | 猎户座无人远距离逆行轨道 (DRO) 往返飞行 (`ARTEMIS_1`)
-- [ ] **Lunar IceCube / LunaH-Map / LunIR / ArgoMoon / Team Miles (美国 / 意大利)** — 2022 | Artemis I 搭载的其余 5 颗地月空间 6U 立方星（含意大利 ASI ArgoMoon 成像与月球飞越探测）
+- [x] **Lunar IceCube / LunaH-Map / LunIR / ArgoMoon / Team Miles (美国 / 意大利)** — 2022 | Artemis I 搭载的其余 5 颗地月空间 6U 立方星（含意大利 ASI ArgoMoon 成像与月球飞越探测） (`LUNAR_ICECUBE`, `LUNAH_MAP`, `LUNIR`, `ARGOMOON`, `TEAM_MILES`)
 - [x] **Lunar Flashlight (月球手电筒, NASA / JPL)** — 2022 | 随 Hakuto-R M1 同箭发射的 6U 探月水冰立方星（推进故障未能环月，2023-05 飞越地球进入日心轨道） (`LUNAR_FLASHLIGHT`)
 - [x] **Peregrine Mission One (Astrobotic)** — 2024 | CLPS 首飞（推进剂泄漏后受控再入地球） (`PEREGRINE_M1`)
 - [x] **IM-1 Odysseus (Intuitive Machines)** — 2024 | 首次商业月面软着陆（侧倾着陆） (`IM1_ODYSSEUS`)
-- [ ] **Blue Ghost Mission 1 (Firefly)** — 2025 | 危海完美商业月面软着陆与完整月昼运行
-- [ ] **IM-2 Athena (Intuitive Machines)** — 2025 | 月球南极 Mons Mouton 软着陆（侧倾）
+- [x] **Blue Ghost Mission 1 (Firefly)** — 2025 | 危海完美商业月面软着陆与完整月昼运行 (`BLUE_GHOST_M1`)
+- [x] **IM-2 Athena (Intuitive Machines)** — 2025 | 月球南极 Mons Mouton 软着陆（侧倾） (`IM2_ATHENA`)
 - [x] **Lunar Trailblazer (NASA)** — 2025 | IM-2 搭载低能转移水冰探测轨道器（入轨后失联） (`LUNAR_TRAILBLAZER`)
 - [x] **Artemis II (NASA, 载人)** — 2026 | 4 名宇航员猎户座载人绕月飞越并安全返回地球 (`ARTEMIS_2`)
 
@@ -98,14 +98,14 @@
 - [x] **SMART-1 (欧洲 ESA)** — 2003 | 人类首次太阳能电推 (SEP) 68 mN 霍尔推力螺旋转移 + 极轨 + 撞月 (`SMART_1`)
 - [x] **Kaguya (辉夜姬 / SELENE, 日本)** — 2007 | 2.5 圈调相转移 + 100/50 km 极轨 + Okina/Ouna 子卫星 + 撞月 (`KAGUYA`, `KAGUYA_Okina`, `KAGUYA_Ouna`)
 - [x] **Chandrayaan-1 (月船一号, 印度)** — 2008 | 多圈近地点变轨调相 + 100/200 km 极轨 + MIP 撞击器 (`CHANDRAYAAN_1`)
-- [ ] **Beresheet (创世纪号, 以色列)** — 2019 | 多圈调相转移 + 商业月面着陆尝试
-- [ ] **Chandrayaan-2 (月船二号, 印度)** — 2019 | 轨道器长期在轨 + Vikram 着陆器尝试
+- [x] **Beresheet (创世纪号, 以色列)** — 2019 | 多圈调相转移 + 商业月面着陆尝试 (`BERESHEET`)
+- [x] **Chandrayaan-2 (月船二号, 印度)** — 2019 | 轨道器长期在轨 + Vikram 着陆器尝试 (`CHANDRAYAAN_2`)
 - [x] **Danuri (KPLO 赏月号, 韩国)** — 2022 | 弱稳定边界弹道月球转移 (BLT) + 100 km 极轨 (`DANURI`)
-- [ ] **EQUULEUS & OMOTENASHI (日本)** — 2022 | Artemis I 搭载 6U 立方星（地月 L2 转移 / 半硬着陆尝试）
-- [ ] **Hakuto-R M1 & Rashid Rover (日本 ispace / 阿联酋)** — 2022 | 低能弹道转移 + 商业着陆尝试
+- [x] **EQUULEUS & OMOTENASHI (日本)** — 2022 | Artemis I 搭载 6U 立方星（地月 L2 转移 / 半硬着陆尝试） (`EQUULEUS`, `OMOTENASHI`)
+- [x] **Hakuto-R M1 & Rashid Rover (日本 ispace / 阿联酋)** — 2022 | 低能弹道转移 + 商业着陆尝试 (`HAKUTO_R_M1`)
 - [x] **Chandrayaan-3 (月船三号, 印度)** — 2023 | 月球南极高纬度软着陆 + 推进舱返回地球高轨试验 (`CHANDRAYAAN_3`, `CHANDRAYAAN_3_PM`)
 - [x] **SLIM (日本 JAXA)** — 2023 | 月球借力弱稳定边界转移 + 15×600 km 降轨 + 精准软着陆 (`SLIM`)
-- [ ] **Hakuto-R M2 Resilience (日本 ispace)** — 2025 | 低能弹道转移与冷海着陆尝试
+- [x] **Hakuto-R M2 Resilience (日本 ispace)** — 2025 | 低能弹道转移与冷海着陆尝试 (`HAKUTO_R_M2`)
 
 ---
 

@@ -1,0 +1,65 @@
+{
+  "mission_id": "BERESHEET",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "创世纪号 (Beresheet)",
+  "name_en": "Beresheet",
+  "agency": "SpaceIL / IAI",
+  "cospar_id": "2019-009B",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2019-02-22T01:45:00Z",
+  "trajectory_start_utc": "2019-03-31T08:00:00.000Z",
+  "end_utc": "2019-04-11T19:20:23.999Z",
+  "total_tof_days": 11.47,
+  "initial_mass_kg": 585.0,
+  "dry_mass_kg": 150.0,
+  "final_mass_kg": 453.043,
+  "propellant_margin_kg": 303.043,
+  "total_dv_ms": 800.93,
+  "engine_name": "Nammo Space LEROS 2b (420 N, Isp 319.5 s)",
+  "main_thrust_n": 420.0,
+  "isp_s": 319.5,
+  "orbit_type_cn": "多圈地球调相 + 500×10,000 km 环月捕获 + 澄海硬着陆",
+  "orbit_type_en": "Earth Phasing + 500x10,000 km Lunar Capture + Mare Serenitatis Impact",
+  "description_cn": "以色列 SpaceIL 与 IAI 研制的全球首个私营环月探测器（585 kg，搭载 Nammo LEROS 2b 420 N 发动机）。随猎鹰 9 号发射进入 GTO 后经 4 次近地点调相升轨，于 2019-04-04 14:18 UTC 成功捕获进入 500×10,000 km 环月椭圆轨；2019-04-11 动力下降中因 IMU2 故障重启导致主发动机熄火，于 19:23 UTC 撞击澄海（32.60°N, 19.35°E）。",
+  "notes": "JPL Horizons / NAIF PDS 无着陆器 SPK（仅有小行星 27050）；本版本重构末次地球近地点直飞地月转移至 04-04 LOI 及 7.2 天环月轨至 04-11 撞击。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "Nammo Space LEROS 2b (420 N, Isp 319.5 s)",
+      "ignition_utc": "2019-04-04T14:17:59.999Z",
+      "dv_ms": 800.93,
+      "propellant_kg": 131.96
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近月制动 (LOI)",
+      "historical": "2019-04-04 14:18 UTC → ~500×10,000 km (P≈14 h)",
+      "reconstructed": "DE440s 共面逆行 LOI + LP165P 8×8"
+    },
+    {
+      "metric": "月面撞击终结",
+      "historical": "2019-04-11 19:23 UTC (澄海 32.60°N, 19.35°E)",
+      "reconstructed": "精准覆至 2019-04-11 19:23 UTC"
+    }
+  ],
+  "references": [
+    {
+      "title": "Nammo — LEROS 2b Apogee Engine Datasheet",
+      "url": "https://www.nammo.com/products/space/space-propulsion-thrusters-and-engines/leros-2b/"
+    },
+    {
+      "title": "The Planetary Society — Beresheet Lunar Orbit Insertion",
+      "url": "https://www.planetary.org/articles/beresheet-loi"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS 无着陆器 SPK（仅有小行星 27050）；本版本重构末次地球近地点直飞地月转移至 04-04 LOI 及 7.2 天环月轨至 04-11 撞击。"
+  }
+}

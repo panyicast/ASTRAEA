@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons 仅收录上面级 (-9901492)，着陆器本体无公开 SPK；本版本基于 DE440s N 体打靶重构直接转移与 100 km 环月直至 08-19 撞月前。"
+}

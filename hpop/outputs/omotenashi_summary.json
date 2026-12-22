@@ -1,0 +1,64 @@
+{
+  "mission_id": "OMOTENASHI",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "款待号 (OMOTENASHI)",
+  "name_en": "OMOTENASHI",
+  "agency": "JAXA",
+  "cospar_id": "2022-156D",
+  "horizons_id": "-75",
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T11:58:50.817Z",
+  "end_utc": "2022-12-14T23:58:50.816Z",
+  "total_tof_days": 28.5,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 11.0,
+  "final_mass_kg": 13.998,
+  "propellant_margin_kg": 2.998,
+  "total_dv_ms": 0.36,
+  "engine_name": "超小型固体反推火箭 (500 N, Isp 270 s)",
+  "main_thrust_n": 500.0,
+  "isp_s": 270.0,
+  "orbit_type_cn": "Artemis I 搭载半硬着陆尝试 + 141 km 超低掠月入日心轨",
+  "orbit_type_en": "Artemis I Semi-Hard Lander Attempt + 141 km Lunar Flyby to Heliocentric",
+  "description_cn": "日本 JAXA 研制的全球最小月面着陆验证 6U 立方星（随 Artemis I 发射），原计划使用固体反推火箭与缓冲气囊实现月面半硬着陆。因分离后姿态翻滚与能源不足未能恢复稳定通信，2022-11-21 在距月面仅 141.3 km 高度超低掠过月球并最终逃逸进入日心轨道。",
+  "notes": "JPL Horizons 发射后弹道重构星历可用（NAIF -75），精确记录 2022-11-21 141.3 km 掠月飞越与地球逃逸。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近月掠飞高度",
+      "historical": "2022-11-21 15:40 TDB, 高度 141.3 km (Horizons -75)",
+      "reconstructed": "DE440s 分段 HPOP 对齐 -75"
+    },
+    {
+      "metric": "地球逃逸进入日心轨",
+      "historical": "2022-12-11 07:14 UTC (GCAT)",
+      "reconstructed": "持续外推至 2022-12-15"
+    }
+  ],
+  "references": [
+    {
+      "title": "eoPortal — EQUULEUS and OMOTENASHI",
+      "url": "https://www.eoportal.org/satellite-missions/equuleus"
+    },
+    {
+      "title": "USU SmallSat — OMOTENASHI Solid Rocket Motor",
+      "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=4858&context=smallsat"
+    }
+  ],
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-75)",
+    "cached_file": "data/flight_ephem/lunar_wave1/OMOTENASHI_6h.txt",
+    "center": "earth",
+    "n_horizons_pts": 115,
+    "n_arcs": 15,
+    "arc_pos_rmse_km": 2.69,
+    "arc_pos_max_km": 8.14,
+    "arc_vel_rmse_ms": 0.03,
+    "arc_vel_max_ms": 0.088
+  }
+}

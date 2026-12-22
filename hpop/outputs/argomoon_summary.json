@@ -1,0 +1,57 @@
+{
+  "mission_id": "ARGOMOON",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "阿尔戈月号 (ArgoMoon)",
+  "name_en": "ArgoMoon",
+  "agency": "ASI / Argotec",
+  "cospar_id": "2022-156G",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T10:32:59.999Z",
+  "end_utc": "2022-12-16T16:29:59.999Z",
+  "total_tof_days": 30.25,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 13.37,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 0.63,
+  "total_dv_ms": 0.0,
+  "engine_name": "VACCO Hybrid MiPS (100 mN ADN + 4×25 mN 冷气)",
+  "main_thrust_n": 0.1,
+  "isp_s": 210.0,
+  "orbit_type_cn": "Artemis I 搭载高偏心地月空间轨道与月球飞越成像",
+  "orbit_type_en": "Artemis I High-Eccentricity Cislunar Orbit & Lunar Flyby Imaging",
+  "description_cn": "意大利航天局 (ASI) 与 Argotec 研制的欧洲唯一 Artemis I 搭载 6U 立方星（14 kg，VACCO 绿色单组元/冷气混合微推）。2022-11-21 飞越月球并回传高质量地月影像，2023-03-17 完成主任务并持续通信至 2023-10-14。",
+  "notes": "JPL Horizons 实测 API 验证无公开 SPK（SATCAT 55907）；本版本基于 Artemis I ICPS 分离历元与 DE440s N 体弹道重构 11-21 月球飞越与地月空间弧。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "月球引力域飞越",
+      "historical": "2022-11-20 21:40 ~ 11-22 10:00 UTC (GCAT)",
+      "reconstructed": "DE440s N 体地月飞越重构"
+    },
+    {
+      "metric": "主任务完成与末次联系",
+      "historical": "完成 2023-03-17 / 末次联系 2023-10-14",
+      "reconstructed": "30 天代表性地月飞越弧段"
+    }
+  ],
+  "references": [
+    {
+      "title": "eoPortal — ArgoMoon",
+      "url": "https://www.eoportal.org/satellite-missions/argomoon"
+    },
+    {
+      "title": "Wikipedia — ArgoMoon",
+      "url": "https://en.wikipedia.org/wiki/ArgoMoon"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 实测 API 验证无公开 SPK（SATCAT 55907）；本版本基于 Artemis I ICPS 分离历元与 DE440s N 体弹道重构 11-21 月球飞越与地月空间弧。"
+  }
+}

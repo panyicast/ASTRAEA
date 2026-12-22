@@ -1,0 +1,52 @@
+{
+  "mission_id": "LUNAR_ICECUBE",
+  "batch": "lunar_wave1",
+  "category": "us_lunar",
+  "category_cn": "美国探月",
+  "name_cn": "月球冰块号 (Lunar IceCube)",
+  "name_en": "Lunar IceCube",
+  "agency": "Morehead State Univ. / NASA",
+  "cospar_id": "2022-156C",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T10:32:59.999Z",
+  "end_utc": "2022-12-16T16:44:59.999Z",
+  "total_tof_days": 30.26,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.5,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 1.5,
+  "total_dv_ms": 0.0,
+  "engine_name": "Busek BIT-3 固体碘射频离子推力器 (1.1 mN, Isp 2,500 s)",
+  "main_thrust_n": 0.0011,
+  "isp_s": 2500.0,
+  "orbit_type_cn": "Artemis I 搭载月球飞越（通信失联未入环月轨）",
+  "orbit_type_en": "Artemis I Cislunar Flyby (Lost Contact Before Lunar Capture)",
+  "description_cn": "莫尔黑德州立大学与 NASA 联合研制的 6U 月球水冰探测立方星（搭载 Busek BIT-3 固体碘离子推力器），随 Artemis I 发射。分离后短暂建立联系但未能恢复稳定测控，错失低能捕获机动，于 2022-11-21 飞越月球后进入地月/日心空间。",
+  "notes": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 Artemis I 分离历元与 DE440s N 体弹道重构 11-21 月球飞越逃逸弧段。",
+  "converged": false,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "Artemis I 分离与月球飞越",
+      "historical": "发射 2022-11-16 06:47:44 UTC / 月球 SOI 11-21",
+      "reconstructed": "DE440s N 体弹道飞越重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "eoPortal — Lunar IceCube",
+      "url": "https://www.eoportal.org/satellite-missions/lunar-icecube"
+    },
+    {
+      "title": "Wikipedia — Lunar IceCube",
+      "url": "https://en.wikipedia.org/wiki/Lunar_IceCube"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 Artemis I 分离历元与 DE440s N 体弹道重构 11-21 月球飞越逃逸弧段。"
+  }
+}

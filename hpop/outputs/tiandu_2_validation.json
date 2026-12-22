@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons / NAIF PDS 无官方 SPK；NORAD 59279 / Project Pluto 收录部分跟踪；本版本基于 DE440s 重构转移与分离后编队环月轨。"
+}

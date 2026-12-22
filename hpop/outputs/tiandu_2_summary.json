@@ -1,0 +1,65 @@
+{
+  "mission_id": "TIANDU_2",
+  "batch": "lunar_wave1",
+  "category": "china_lunar",
+  "category_cn": "中国探月",
+  "name_cn": "天都二号 (Tiandu-2)",
+  "name_en": "Tiandu-2",
+  "agency": "CNSA / DSEL",
+  "cospar_id": "2024-051D",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2024-03-20T00:31:28Z",
+  "trajectory_start_utc": "2024-03-20T00:59:59.999Z",
+  "end_utc": "2024-04-07T17:42:59.999Z",
+  "total_tof_days": 18.7,
+  "initial_mass_kg": 15.0,
+  "dry_mass_kg": 11.0,
+  "final_mass_kg": 11.5,
+  "propellant_margin_kg": 0.5,
+  "total_dv_ms": 1006.03,
+  "engine_name": "天都二号液氨冷气微推进系统 (组合体由天都一号制动)",
+  "main_thrust_n": 5.0,
+  "isp_s": 220.0,
+  "orbit_type_cn": "鹊桥二号搭载转移 + 2024-04-03 分离环月编队飞行",
+  "orbit_type_en": "Direct Lunar Transfer + Post-Separation Lunar Formation Orbit",
+  "description_cn": "中国深空探测实验室研制的 15 kg 通导技术试验伴星（NORAD 59279），搭载冷气微推进系统，与天都一号组合发射并于 2024-03-24 17:43 UTC 共同捕获环月。2024-04-03 与天都一号成功分离，2024-04-08 起在约 200 km 编队构型下完成星间高可靠通导链路验证。",
+  "notes": "JPL Horizons / NAIF PDS 无官方 SPK；NORAD 59279 / Project Pluto 收录部分跟踪；本版本基于 DE440s 重构转移与分离后编队环月轨。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "天都二号液氨冷气微推进系统 (组合体由天都一号制动)",
+      "ignition_utc": "2024-03-24T17:42:59.999Z",
+      "dv_ms": 1006.03,
+      "propellant_kg": 3.5
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "组合体近月制动 (LOI)",
+      "historical": "2024-03-24 17:43 UTC",
+      "reconstructed": "DE440s 共面逆行 LOI + LP165P 8×8"
+    },
+    {
+      "metric": "冷气微推编队构型",
+      "historical": "2024-04-03 分离，2024-04-08 维持 ~200 km 间距",
+      "reconstructed": "220×16,150 km 伴飞轨道重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Tiandu",
+      "url": "https://en.wikipedia.org/wiki/Tiandu"
+    },
+    {
+      "title": "Orbital Radar — Tiandu-2 (NORAD 59279)",
+      "url": "https://orbitalradar.com/satellite/59279"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS 无官方 SPK；NORAD 59279 / Project Pluto 收录部分跟踪；本版本基于 DE440s 重构转移与分离后编队环月轨。"
+  }
+}

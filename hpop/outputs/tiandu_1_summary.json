@@ -1,0 +1,65 @@
+{
+  "mission_id": "TIANDU_1",
+  "batch": "lunar_wave1",
+  "category": "china_lunar",
+  "category_cn": "中国探月",
+  "name_cn": "天都一号 (Tiandu-1)",
+  "name_en": "Tiandu-1",
+  "agency": "CNSA / DSEL",
+  "cospar_id": "2024-051C",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2024-03-20T00:31:28Z",
+  "trajectory_start_utc": "2024-03-20T00:59:59.999Z",
+  "end_utc": "2024-04-07T17:42:59.999Z",
+  "total_tof_days": 18.7,
+  "initial_mass_kg": 61.0,
+  "dry_mass_kg": 42.0,
+  "final_mass_kg": 42.5,
+  "propellant_margin_kg": 0.5,
+  "total_dv_ms": 1015.42,
+  "engine_name": "深空探测实验室微推进系统 (工程估值)",
+  "main_thrust_n": 20.0,
+  "isp_s": 230.0,
+  "orbit_type_cn": "直接地月转移 + 环月大椭圆冻结轨道 + 双星通导编队",
+  "orbit_type_en": "Direct Lunar Transfer + Lunar Frozen Elliptical Formation Orbit",
+  "description_cn": "中国深空探测实验室研制的首批月球通导技术试验星主星（61 kg，随鹊桥二号长征八号同箭发射）。2024-03-24 17:43 UTC 与天都二号组合体完成近月制动进入环月大椭圆轨道，04-03 完成双星分离，04-08 建立约 200 km 间距编队开展星间测距与激光测月试验。",
+  "notes": "JPL Horizons / NAIF PDS 无官方 SPK；业余光学观测（Project Pluto qq2c.tle）提供部分伪 MPEC；本版本基于 DE440s N 体打靶重构转移与环月大椭圆轨。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "深空探测实验室微推进系统 (工程估值)",
+      "ignition_utc": "2024-03-24T17:42:59.999Z",
+      "dv_ms": 1015.42,
+      "propellant_kg": 18.5
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "组合体近月制动 (LOI)",
+      "historical": "2024-03-24 17:43 UTC",
+      "reconstructed": "DE440s 共面逆行 LOI + LP165P 8×8"
+    },
+    {
+      "metric": "双星分离与 200 km 编队",
+      "historical": "分离 2024-04-03 / 编队 2024-04-08",
+      "reconstructed": "环月大椭圆轨道稳定运行 14 天"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Tiandu (Tiandu-1 & Tiandu-2)",
+      "url": "https://en.wikipedia.org/wiki/Tiandu"
+    },
+    {
+      "title": "Project Pluto — 2024-051C Pseudo-MPEC",
+      "url": "https://www.projectpluto.com/sat_id2.htm"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS 无官方 SPK；业余光学观测（Project Pluto qq2c.tle）提供部分伪 MPEC；本版本基于 DE440s N 体打靶重构转移与环月大椭圆轨。"
+  }
+}

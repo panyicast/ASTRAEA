@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-75)",
+  "cached_file": "data/flight_ephem/lunar_wave1/OMOTENASHI_6h.txt",
+  "center": "earth",
+  "n_horizons_pts": 115,
+  "n_arcs": 15,
+  "arc_pos_rmse_km": 2.69,
+  "arc_pos_max_km": 8.14,
+  "arc_vel_rmse_ms": 0.03,
+  "arc_vel_max_ms": 0.088
+}

@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons / NAIF PDS 无着陆器 SPK（仅有小行星 27050）；本版本重构末次地球近地点直飞地月转移至 04-04 LOI 及 7.2 天环月轨至 04-11 撞击。"
+}

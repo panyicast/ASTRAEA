@@ -1,0 +1,65 @@
+{
+  "mission_id": "BLUE_GHOST_M1",
+  "batch": "lunar_wave1",
+  "category": "us_lunar",
+  "category_cn": "美国探月",
+  "name_cn": "蓝色幽灵 1 号 (Blue Ghost M1)",
+  "name_en": "Blue Ghost Mission 1",
+  "agency": "Firefly Aerospace / NASA CLPS",
+  "cospar_id": "2025-010A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2025-01-15T06:11:39Z",
+  "trajectory_start_utc": "2025-02-08T18:00:00.000Z",
+  "end_utc": "2025-03-02T08:34:11.999Z",
+  "total_tof_days": 21.61,
+  "initial_mass_kg": 1517.0,
+  "dry_mass_kg": 469.0,
+  "final_mass_kg": 1087.618,
+  "propellant_margin_kg": 618.618,
+  "total_dv_ms": 1053.98,
+  "engine_name": "Nammo UK LEROS 4-ET (1,310 N, Isp 323 s) + 8×Spectre",
+  "main_thrust_n": 1310.0,
+  "isp_s": 323.0,
+  "orbit_type_cn": "3.5 圈地球调相 + 120 km 环月圆轨 + 危海完美直立软着陆",
+  "orbit_type_en": "3.5-Rev Earth Phasing + 120 km LLO + Mare Crisium Soft Landing",
+  "description_cn": "美国 Firefly Aerospace 承研的 NASA CLPS TO 19D 商业登月任务（1,517 kg，主发动机 Nammo LEROS 4-ET）。经 25 天 3.5 圈地球调相（含 LuGRE 月球 GNSS 接收破纪录试验）后于 2025-02-08 执行 TLI，02-14 01:51 UTC 捕获环月并降至 120 km 轨道；2025-03-02 08:34 UTC 在危海拉特雷耶山旁实现人类首次商业完美直立软着陆，圆满完成完整月昼工作至 03-16 23:25 UTC。",
+  "notes": "JPL Horizons 仅收录同箭猎鹰 9 号上面级 (-162719)，着陆器本体无公开 SPK；本版本重构 TLI (02-08) → LOI (02-14) → 120 km 环月至 03-02 软着陆。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "Nammo UK LEROS 4-ET (1,310 N, Isp 323 s) + 8×Spectre",
+      "ignition_utc": "2025-02-14T01:51:00.000Z",
+      "dv_ms": 1053.98,
+      "propellant_kg": 429.38
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "地月转移与近月制动",
+      "historical": "TLI 2025-02-08 / LOI 2025-02-14 01:51 UTC (4m15s)",
+      "reconstructed": "DE440s N 体打靶 + 共面逆行 LOI"
+    },
+    {
+      "metric": "危海完美软着陆",
+      "historical": "2025-03-02 08:34 UTC (18.56°N, 61.81°E, 14 天月昼运行)",
+      "reconstructed": "环月段覆至 2025-03-02 08:34 UTC"
+    }
+  ],
+  "references": [
+    {
+      "title": "Firefly Aerospace — Blue Ghost Mission 1",
+      "url": "https://fireflyspace.com/missions/blue-ghost-mission-1/"
+    },
+    {
+      "title": "ION NAVIGATION — First Results of LuGRE on Blue Ghost",
+      "url": "https://navi.ion.org/content/73/1/navi.756"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 仅收录同箭猎鹰 9 号上面级 (-162719)，着陆器本体无公开 SPK；本版本重构 TLI (02-08) → LOI (02-14) → 120 km 环月至 03-02 软着陆。"
+  }
+}

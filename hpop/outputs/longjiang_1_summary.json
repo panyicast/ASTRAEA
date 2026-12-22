@@ -1,0 +1,57 @@
+{
+  "mission_id": "LONGJIANG_1",
+  "batch": "lunar_wave1",
+  "category": "china_lunar",
+  "category_cn": "中国探月",
+  "name_cn": "龙江一号 (Longjiang-1 / DSLWP-A)",
+  "name_en": "Longjiang-1 (DSLWP-A)",
+  "agency": "CNSA / HIT",
+  "cospar_id": "2018-045B",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2018-05-20T21:28:00Z",
+  "trajectory_start_utc": "2018-05-20T21:59:59.999Z",
+  "end_utc": "2018-06-06T14:00:00.000Z",
+  "total_tof_days": 16.67,
+  "initial_mass_kg": 47.0,
+  "dry_mass_kg": 31.0,
+  "final_mass_kg": 47.0,
+  "propellant_margin_kg": 16.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "CAST 502所 4×5 N 单组元肼推力器 (控制逻辑故障)",
+  "main_thrust_n": 20.0,
+  "isp_s": 225.0,
+  "orbit_type_cn": "直接地月转移 + 推进控制异常未捕获掠月",
+  "orbit_type_en": "Direct Lunar Transfer + Thruster Anomaly Missed-Capture Flyby",
+  "description_cn": "与龙江二号同乘长征四号丙发射的 47 kg 姊妹超长波射电天文试验微卫星（203×388,650 km 直接地月转移轨）。因推进控制逻辑异常，于 2018-05-21/24 失联并错失近月制动，未能进入环月轨道而掠月继续沿地月空间高轨运行。",
+  "notes": "JPL Horizons / NAIF PDS 无公开 SPK，仅发射后 2018-05-20/21 有短暂业余无线电遥测；本版本基于 DE440s N 体弹道重构地月转移与未捕获掠月段。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "发射与转移入轨",
+      "historical": "2018-05-20 21:28 UTC (203×388,650 km)",
+      "reconstructed": "DE440s N 体地月转移打靶"
+    },
+    {
+      "metric": "失联与未捕获",
+      "historical": "2018-05-21~24 推进控制异常失联",
+      "reconstructed": "4,500 km 掠月弹道飞越重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Planetary Society — Imaging Earth from Lunar Orbit (DSLWP)",
+      "url": "https://www.planetary.org/articles/imaging-the-earth-from-lunar-orbit"
+    },
+    {
+      "title": "Encyclopedia Astronautica — Chang Zheng 4C",
+      "url": "https://astronautix.com/c/changzheng4c.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS 无公开 SPK，仅发射后 2018-05-20/21 有短暂业余无线电遥测；本版本基于 DE440s N 体弹道重构地月转移与未捕获掠月段。"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons / NAIF PDS 无公开 SPK，仅发射后 2018-05-20/21 有短暂业余无线电遥测；本版本基于 DE440s N 体弹道重构地月转移与未捕获掠月段。"
+}

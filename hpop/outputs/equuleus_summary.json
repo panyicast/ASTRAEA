@@ -1,0 +1,64 @@
+{
+  "mission_id": "EQUULEUS",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "小马座号 (EQUULEUS)",
+  "name_en": "EQUULEUS",
+  "agency": "JAXA / Univ. of Tokyo",
+  "cospar_id": "2022-156E",
+  "horizons_id": "-101",
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T23:58:50.817Z",
+  "end_utc": "2023-05-17T23:58:50.814Z",
+  "total_tof_days": 182.0,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.78,
+  "final_mass_kg": 12.83,
+  "propellant_margin_kg": 0.05,
+  "total_dv_ms": 219.89,
+  "engine_name": "AQUARIUS 水工质电阻加热推力器 (5.94 mN)",
+  "main_thrust_n": 0.00594,
+  "isp_s": 86.0,
+  "orbit_type_cn": "水工质微推 + 月球借力 (5,213 km) 赴地月 L2 低能转移",
+  "orbit_type_en": "Water Resistojet + Lunar Flyby (5,213 km) to Earth-Moon L2",
+  "description_cn": "日本 JAXA 与东京大学联合研制的 6U 立方星，随 Artemis I SLS 发射，搭载全球首个深空水工质推进系统 AQUARIUS（在轨实测推力 5.94 mN，比冲 86 s）。2022-11-21 在距月面 5,213 km 高度完成月球借力飞越并成功演示地月空间低能轨道控制，持续通信至 2023-05-18。",
+  "notes": "JPL Horizons 实测星历可用（NAIF -101），完整覆盖 2022-11-16 至 2023-05-18 全在轨周期。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "首次月球借力飞越",
+      "historical": "2022-11-21 17:15 TDB, 高度 5,212.7 km (Horizons -101)",
+      "reconstructed": "DE440s 分段 HPOP 与 -101 对齐"
+    },
+    {
+      "metric": "任务终结通信",
+      "historical": "2023-05-18 末次联系 (总飞行 183 天)",
+      "reconstructed": "全周期覆盖至 2023-05-18"
+    }
+  ],
+  "references": [
+    {
+      "title": "eoPortal — EQUULEUS and OMOTENASHI",
+      "url": "https://www.eoportal.org/satellite-missions/equuleus"
+    },
+    {
+      "title": "SPIE — EQUULEUS Trajectory Control",
+      "url": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13546/135460I/EQUULEUS--Artemis-1-CubeSat-to-successfully-demonstrate-trajectory-control/10.1117/12.3061014.pdf"
+    }
+  ],
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-101)",
+    "cached_file": "data/flight_ephem/lunar_wave1/EQUULEUS_12h.txt",
+    "center": "earth",
+    "n_horizons_pts": 365,
+    "n_arcs": 46,
+    "arc_pos_rmse_km": 1610.21,
+    "arc_pos_max_km": 9576.46,
+    "arc_vel_rmse_ms": 26.79,
+    "arc_vel_max_ms": 180.147
+  }
+}

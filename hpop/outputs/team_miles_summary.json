@@ -1,0 +1,52 @@
+{
+  "mission_id": "TEAM_MILES",
+  "batch": "lunar_wave1",
+  "category": "us_lunar",
+  "category_cn": "美国探月",
+  "name_cn": "Miles 团队号 (Team Miles)",
+  "name_en": "Team Miles",
+  "agency": "Fluid & Reason / NASA Cube Quest",
+  "cospar_id": "2022-156L",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T10:32:59.999Z",
+  "end_utc": "2022-12-16T17:14:59.999Z",
+  "total_tof_days": 30.28,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.5,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 1.5,
+  "total_dv_ms": 0.0,
+  "engine_name": "ConstantQ Model H 固体碘等离子体推力器 (~5 mN, Isp 760 s)",
+  "main_thrust_n": 0.005,
+  "isp_s": 760.0,
+  "orbit_type_cn": "Artemis I 搭载深空竞赛立方星月球飞越入日心轨",
+  "orbit_type_en": "Artemis I Cube Quest Lunar Flyby to Heliocentric Orbit",
+  "description_cn": "NASA Cube Quest 挑战赛冠军团队 Fluid & Reason 研制的 6U 立方星（搭载 ConstantQ 固体碘混合等离子体推力器），随 Artemis I 发射。部署后未能建立地面通信，2022-11-21 经月球引力域飞越后于 12 月逃逸进入日心轨道。",
+  "notes": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 DE440s N 体弹道重构 Artemis I 分离至 11-21 月球飞越与逃逸段。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "月球引力域飞越与日心逃逸",
+      "historical": "2022-11-21 掠月 / 2022-12 逃逸入日心轨 (GCAT)",
+      "reconstructed": "DE440s N 体弹道飞越重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Team Miles",
+      "url": "https://en.wikipedia.org/wiki/Team_Miles"
+    },
+    {
+      "title": "NASA NTRS — Cube Quest / ConstantQ",
+      "url": "https://ntrs.nasa.gov/api/citations/20170010675/downloads/20170010675.pdf"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 DE440s N 体弹道重构 Artemis I 分离至 11-21 月球飞越与逃逸段。"
+  }
+}

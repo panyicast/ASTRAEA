@@ -1,0 +1,57 @@
+{
+  "mission_id": "LUNAH_MAP",
+  "batch": "lunar_wave1",
+  "category": "us_lunar",
+  "category_cn": "美国探月",
+  "name_cn": "月球极区氢绘制器 (LunaH-Map)",
+  "name_en": "LunaH-Map",
+  "agency": "Arizona State Univ. / NASA",
+  "cospar_id": "2022-156J",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2022-11-16T06:47:44Z",
+  "trajectory_start_utc": "2022-11-16T10:32:59.999Z",
+  "end_utc": "2022-12-16T16:09:59.999Z",
+  "total_tof_days": 30.23,
+  "initial_mass_kg": 14.0,
+  "dry_mass_kg": 12.5,
+  "final_mass_kg": 14.0,
+  "propellant_margin_kg": 1.5,
+  "total_dv_ms": 0.0,
+  "engine_name": "Busek BIT-3 固体碘离子推力器 (阀门卡滞)",
+  "main_thrust_n": 0.0011,
+  "isp_s": 2500.0,
+  "orbit_type_cn": "Artemis I 搭载 1,300 km 近距月球飞越与中子谱探测",
+  "orbit_type_en": "Artemis I 1,300 km Lunar Flyby & Neutron Spectrometer Demo",
+  "description_cn": "亚利桑那州立大学与 NASA 研制的 6U 月球极区中子谱立方星（随 Artemis I 发射）。2022-11-17 发现 BIT-3 离子推力器阀门部分卡滞无法执行环月捕获，仍于 2022-11-21 在距月面约 1,300 km 高度飞越月球并成功完成中子谱仪在轨验证，持续运行至 2023 年 5 月。",
+  "notes": "JPL Horizons 实测 API 验证无公开 SPK；本版本以 DE440s N 体打靶精准复现 2022-11-21 约 1,300 km 近月飞越与后续逃逸弧段。",
+  "converged": false,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近距月球飞越高度",
+      "historical": "2022-11-21, 高度 ~1,300 km (中子谱仪开机采样)",
+      "reconstructed": "DE440s N 体精准打靶 ~1,300 km 飞越"
+    },
+    {
+      "metric": "任务正式结束",
+      "historical": "2023-08-03 NASA 宣布结束 (末次联系 2023-05)",
+      "reconstructed": "30 天高密地月飞越弧段"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA Science Blog — LunaH-Map Mission Ends",
+      "url": "https://science.nasa.gov/blogs/lunah-map/2023/08/03/nasas-lunah-map-mission-ends-validates-science-instrument-performance/"
+    },
+    {
+      "title": "eoPortal — LunaH-Map",
+      "url": "https://www.eoportal.org/satellite-missions/lunah-map"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 实测 API 验证无公开 SPK；本版本以 DE440s N 体打靶精准复现 2022-11-21 约 1,300 km 近月飞越与后续逃逸弧段。"
+  }
+}

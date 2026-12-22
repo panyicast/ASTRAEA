@@ -1,0 +1,65 @@
+{
+  "mission_id": "HAKUTO_R_M1",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "白兔-R 1 号 (Hakuto-R M1 & Rashid)",
+  "name_en": "Hakuto-R Mission 1",
+  "agency": "ispace / MBRSC",
+  "cospar_id": "2022-168A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2022-12-11T07:38:00Z",
+  "trajectory_start_utc": "2023-03-16T12:00:00.000Z",
+  "end_utc": "2023-04-25T15:48:00.000Z",
+  "total_tof_days": 40.16,
+  "initial_mass_kg": 1000.0,
+  "dry_mass_kg": 340.0,
+  "final_mass_kg": 571.573,
+  "propellant_margin_kg": 231.573,
+  "total_dv_ms": 1744.38,
+  "engine_name": "ArianeGroup ~400 N 双组元主发动机",
+  "main_thrust_n": 400.0,
+  "isp_s": 318.0,
+  "orbit_type_cn": "弱稳定边界低能转移 (BLT) + 100 km 环月圆轨 + 阿特拉斯坑着陆尝试",
+  "orbit_type_en": "WSB/BLT Low-Energy Transfer + 100 km Circular Lunar Orbit + Atlas Crater Attempt",
+  "description_cn": "日本 ispace 首飞商业月球着陆器（搭载阿联酋拉希德月球车与 JAXA SORA-Q）。采用低能弹道转移远探至距地约 140 万 km，2023-03-21 进入环月椭圆轨，04-13 降入 100 km 圆轨；04-25 16:40 UTC 在阿特拉斯撞击坑下降末段因高度计软件逻辑误判悬崖高度耗尽燃料硬着陆。",
+  "notes": "JPL Horizons / NAIF PDS 无着陆器 SPK（同箭 NASA Lunar Flashlight 为 -164）；本版本重构末段抵月捕获与 35.6 天环月运行至 2023-04-25 16:40 UTC。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "ArianeGroup ~400 N 双组元主发动机",
+      "ignition_utc": "2023-03-21T01:23:59.999Z",
+      "dv_ms": 1744.38,
+      "propellant_kg": 428.43
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近月捕获与圆轨化",
+      "historical": "LOI 2023-03-21 / 100 km 圆轨 2023-04-13 01:08 UTC",
+      "reconstructed": "DE440s 捕获轨 + LP165P 8×8"
+    },
+    {
+      "metric": "阿特拉斯坑下降终结",
+      "historical": "2023-04-25 16:40 UTC (47.581°N, 44.094°E)",
+      "reconstructed": "环月段覆盖至 2023-04-25 16:40 UTC"
+    }
+  ],
+  "references": [
+    {
+      "title": "ispace — HAKUTO-R Mission 1",
+      "url": "https://www.ispace-inc.com/mission-1/"
+    },
+    {
+      "title": "Wikipedia — Hakuto-R Mission 1",
+      "url": "https://en.wikipedia.org/wiki/Hakuto-R_Mission_1"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS 无着陆器 SPK（同箭 NASA Lunar Flashlight 为 -164）；本版本重构末段抵月捕获与 35.6 天环月运行至 2023-04-25 16:40 UTC。"
+  }
+}

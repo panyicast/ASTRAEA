@@ -1,0 +1,64 @@
+{
+  "mission_id": "HGS_1",
+  "batch": "lunar_wave1",
+  "category": "us_lunar",
+  "category_cn": "美国探月",
+  "name_cn": "亚洲 3 号 / HGS-1 (PAS-22)",
+  "name_en": "HGS-1 (AsiaSat 3 / PAS-22)",
+  "agency": "Hughes / AsiaSat",
+  "cospar_id": "1997-086A",
+  "horizons_id": "-125126",
+  "center": "earth",
+  "launch_utc": "1997-12-24T23:19:00Z",
+  "trajectory_start_utc": "1998-05-07T23:58:56.814Z",
+  "end_utc": "1998-06-09T23:58:56.815Z",
+  "total_tof_days": 33.0,
+  "initial_mass_kg": 3465.0,
+  "dry_mass_kg": 2500.0,
+  "final_mass_kg": 2500.05,
+  "propellant_margin_kg": 0.05,
+  "total_dv_ms": 3776.22,
+  "engine_name": "Marquardt R-4D (490 N LAE) + ARC 22 N RCS",
+  "main_thrust_n": 490.0,
+  "isp_s": 311.5,
+  "orbit_type_cn": "故障大倾角 GTO + 双次月球引力借力抢救入 GEO",
+  "orbit_type_en": "Stranded High-Inc GTO + Dual Lunar Gravity-Assist Rescue to GEO",
+  "description_cn": "人类首个飞越月球的商业航天器。1997 年 12 月 24 日质子号 Blok DM3 上面级故障导致其滞留 51.6° 倾角废轨；休斯公司创新性地实施人类史上首次双次月球引力借力救援（1998-05-13 近月 6,200 km / Horizons 8,220 km；1998-06-06 近月 34,300 km / Horizons 38,782 km），削减约 40° 倾角并成功挽救入地球同步轨道商业运营至 2002 年。",
+  "notes": "JPL Horizons 实测星历可用（NAIF -125126），覆盖 1998 年 5 月与 6 月两次月球引力借力抢救全段。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "首次月球借力 (LFB-1)",
+      "historical": "1998-05-13 (公报 ~6,200 km / Horizons 8,220 km)",
+      "reconstructed": "JPL Horizons -125126 实测段重构"
+    },
+    {
+      "metric": "二次月球借力 (LFB-2)",
+      "historical": "1998-06-06 (公报 ~34,300 km / Horizons 38,782 km)",
+      "reconstructed": "倾角削减 ~40° 抢救入 GEO (~8°)"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Space Review — Beyond GEO, commercially",
+      "url": "https://www.thespacereview.com/article/2295/1"
+    },
+    {
+      "title": "Wikipedia — PAS-22 (AsiaSat 3 / HGS-1)",
+      "url": "https://en.wikipedia.org/wiki/PAS-22"
+    }
+  ],
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-125126)",
+    "cached_file": "data/flight_ephem/lunar_wave1/HGS_1_3h.txt",
+    "center": "earth",
+    "n_horizons_pts": 265,
+    "n_arcs": 264,
+    "arc_pos_rmse_km": 292.42,
+    "arc_pos_max_km": 2454.46,
+    "arc_vel_rmse_ms": 45.366,
+    "arc_vel_max_ms": 497.673
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons / NAIF PDS 无官方 SPK；业余无线电（Dwingeloo / Daniel Estévez）公开 2019 年降轨跟踪根数；本版本基于 DE440s N 体打靶重构转移与 350×13,700 km 环月轨。"
+}

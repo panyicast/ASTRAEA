@@ -1,0 +1,73 @@
+{
+  "mission_id": "CHANDRAYAAN_2",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月船二号 (Chandrayaan-2)",
+  "name_en": "Chandrayaan-2",
+  "agency": "ISRO",
+  "cospar_id": "2019-042A",
+  "horizons_id": "-152",
+  "center": "earth",
+  "launch_utc": "2019-07-22T09:13:12Z",
+  "trajectory_start_utc": "2019-07-22T23:58:50.816Z",
+  "end_utc": "2019-09-09T23:58:50.817Z",
+  "total_tof_days": 49.0,
+  "initial_mass_kg": 3850.0,
+  "dry_mass_kg": 1308.0,
+  "final_mass_kg": 1308.05,
+  "propellant_margin_kg": 0.05,
+  "total_dv_ms": 3688.9,
+  "engine_name": "ISRO 440 N LAM (MON-3/MMH) + 5×800 N Vikram",
+  "main_thrust_n": 440.0,
+  "isp_s": 315.0,
+  "orbit_type_cn": "多圈地球调相 + 极轨环月 (100 km) + 维克拉姆着陆器分离",
+  "orbit_type_en": "Earth Phasing + 100 km Polar Lunar Orbit + Vikram Lander",
+  "description_cn": "印度空间研究组织 (ISRO) 第二次探月任务，由轨道器（2,379 kg）与维克拉姆着陆器/普拉吉安月球车（1,471 kg）组成。经 5 次地球近地点调相升轨后于 2019-08-13 执行 TLI，08-20 捕获入 114×18,072 km 极轨并逐级降至 ~100 km 圆轨；维克拉姆着陆器于 09-02 分离并在 09-06 动力下降至 2.1 km 高度失控坠毁，轨道器至今仍在 100 km 极轨持续科学观测。",
+  "notes": "JPL Horizons 实测星历可用（轨道器 NAIF -152；维克拉姆着陆器 -153）；ISRO PRADAN 科学归档同步可用。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "地月转移入轨 (TLI)",
+      "historical": "2019-08-13 20:51 UTC (1,203 s)",
+      "reconstructed": "JPL Horizons -152 实测段对齐"
+    },
+    {
+      "metric": "近月捕获 (LBN-1)",
+      "historical": "2019-08-20 03:32 UTC → 114×18,072 km",
+      "reconstructed": "DE440s 分段 HPOP 对齐实测星历"
+    },
+    {
+      "metric": "着陆器分离 / 失联",
+      "historical": "分离 2019-09-02 07:45 UTC / 失联 09-06 20:23 UTC",
+      "reconstructed": "轨道器持续在轨 100×100 km 极轨"
+    }
+  ],
+  "references": [
+    {
+      "title": "ISRO LPSC — Propulsion Systems (440 N LAM)",
+      "url": "https://www.lpsc.gov.in/propulsionsystems.html"
+    },
+    {
+      "title": "NASA JPL Horizons (-152 Chandrayaan-2)",
+      "url": "https://ssd.jpl.nasa.gov/horizons/news.html"
+    },
+    {
+      "title": "Wikipedia — Chandrayaan-2",
+      "url": "https://en.wikipedia.org/wiki/Chandrayaan-2"
+    }
+  ],
+  "horizons_validation": {
+    "compared": true,
+    "source": "JPL Horizons (-152)",
+    "cached_file": "data/flight_ephem/lunar_wave1/CHANDRAYAAN_2_2h.txt",
+    "center": "earth",
+    "n_horizons_pts": 589,
+    "n_arcs": 588,
+    "arc_pos_rmse_km": 104.33,
+    "arc_pos_max_km": 1971.21,
+    "arc_vel_rmse_ms": 62.281,
+    "arc_vel_max_ms": 1337.228
+  }
+}

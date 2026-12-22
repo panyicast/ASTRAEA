@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 Artemis I 分离历元与 DE440s N 体弹道重构 11-21 月球飞越逃逸弧段。"
+}

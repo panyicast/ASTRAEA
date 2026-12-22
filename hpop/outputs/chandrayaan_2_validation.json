@@ -1,0 +1,12 @@
+{
+  "compared": true,
+  "source": "JPL Horizons (-152)",
+  "cached_file": "data/flight_ephem/lunar_wave1/CHANDRAYAAN_2_2h.txt",
+  "center": "earth",
+  "n_horizons_pts": 589,
+  "n_arcs": 588,
+  "arc_pos_rmse_km": 104.33,
+  "arc_pos_max_km": 1971.21,
+  "arc_vel_rmse_ms": 62.281,
+  "arc_vel_max_ms": 1337.228
+}

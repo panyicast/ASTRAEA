@@ -1,0 +1,65 @@
+{
+  "mission_id": "LUNA_25",
+  "batch": "lunar_wave1",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 25 号 (Luna 25)",
+  "name_en": "Luna 25 (Luna-Glob Lander)",
+  "agency": "Roscosmos",
+  "cospar_id": "2023-118A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "2023-08-10T23:10:00Z",
+  "trajectory_start_utc": "2023-08-11T00:30:00.000Z",
+  "end_utc": "2023-08-19T11:52:48.000Z",
+  "total_tof_days": 8.47,
+  "initial_mass_kg": 1750.0,
+  "dry_mass_kg": 720.0,
+  "final_mass_kg": 1286.2,
+  "propellant_margin_kg": 566.2,
+  "total_dv_ms": 951.21,
+  "engine_name": "S5.154.100 变推力主发动机 (4,300 N) + 2×255U.487",
+  "main_thrust_n": 4300.0,
+  "isp_s": 315.0,
+  "orbit_type_cn": "直接地月转移 + 100 km 环月轨 + 降轨超时异常撞月",
+  "orbit_type_en": "Direct Lunar Transfer + 100 km Lunar Orbit + Deorbit Anomaly Impact",
+  "description_cn": "俄罗斯自 1976 年月球 24 号后时隔 47 年重启的月球南极软着陆任务（1,750 kg，联盟-2.1b/弗雷盖特发射）。2023-08-16 成功进入约 100 km 环月轨道；08-19 实施着陆前降轨点火时因加速度计控制异常，发动机实际工作 127 秒（原计划 84 秒），最终于 2023-08-19 11:57 UTC 撞击庞特库朗 G 撞击坑内缘。",
+  "notes": "JPL Horizons 仅收录上面级 (-9901492)，着陆器本体无公开 SPK；本版本基于 DE440s N 体打靶重构直接转移与 100 km 环月直至 08-19 撞月前。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "S5.154.100 变推力主发动机 (4,300 N) + 2×255U.487",
+      "ignition_utc": "2023-08-16T09:00:00.000Z",
+      "dv_ms": 951.21,
+      "propellant_kg": 463.8
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近月捕获 (LOI)",
+      "historical": "2023-08-16 → ~100 km 环月轨",
+      "reconstructed": "DE440s 共面逆行 LOI + LP165P 8×8"
+    },
+    {
+      "metric": "降轨异常与撞月",
+      "historical": "2023-08-19 11:57 UTC (127 s 过烧 vs 84 s 计划，57.865°S, 61.360°E)",
+      "reconstructed": "全周期覆盖至 2023-08-19 11:57 UTC"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 25",
+      "url": "https://en.wikipedia.org/wiki/Luna_25"
+    },
+    {
+      "title": "Everyday Astronaut — Luna-25 Technical Overview",
+      "url": "https://everydayastronaut.com/luna-25-soyuz-2-1b-fregat-m/"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons 仅收录上面级 (-9901492)，着陆器本体无公开 SPK；本版本基于 DE440s N 体打靶重构直接转移与 100 km 环月直至 08-19 撞月前。"
+  }
+}

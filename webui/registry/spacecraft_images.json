@@ -873,5 +873,157 @@
     "caption_en": "Russian Phobos-Grunt spacecraft (with Yinghuo-1) exhibition model",
     "credit": "Wikimedia Commons · Public Domain / Archive",
     "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Phobos-Grunt_spacecraft_without_labels.jpg"
+  },
+  "CHANDRAYAAN_2": {
+    "file": "CHANDRAYAAN_2.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "印度 ISRO 月船二号轨道器与维克拉姆着陆器组合体总装实拍",
+    "caption_en": "ISRO Chandrayaan-2 orbiter and Vikram lander integrated stack",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:GSLV_Mk_III_M1%2C_Chandrayaan-2_-_Vikram_lander_mounted_on_top_of_orbiter.jpg"
+  },
+  "EQUULEUS": {
+    "file": "EQUULEUS.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "日本 JAXA / 东京大学 EQUULEUS 6U 地月 L2 立方星",
+    "caption_en": "JAXA / University of Tokyo EQUULEUS 6U cislunar CubeSat",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:EQUULEUS_Cubesat.jpg"
+  },
+  "OMOTENASHI": {
+    "file": "OMOTENASHI.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "日本 JAXA OMOTENASHI 6U 半硬着陆验证立方星",
+    "caption_en": "JAXA OMOTENASHI 6U lunar semi-hard lander CubeSat",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Omotenashi-jaxa.jpg"
+  },
+  "LONGJIANG_1": {
+    "file": "LONGJIANG_1.jpg",
+    "tag_cn": "官方档案图",
+    "caption_cn": "哈尔滨工业大学龙江一号（DSLWP-A）超长波探月微卫星",
+    "caption_en": "HIT Longjiang-1 (DSLWP-A) lunar microsatellite",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Longjiang1.png"
+  },
+  "LONGJIANG_2": {
+    "file": "LONGJIANG_2.jpg",
+    "tag_cn": "LROC 撞击实拍",
+    "caption_cn": "NASA LROC 拍摄的龙江二号（DSLWP-B）月背受控撞击坑实拍档案",
+    "caption_en": "NASA LROC archival image of Longjiang-2 controlled lunar impact crater",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Longjiang-2_Impact_Site_Found%21_%28LROC1132_-_content_Longjiang2_Figures_after%29.png"
+  },
+  "TIANDU_1": {
+    "file": "TIANDU_1.jpg",
+    "tag_cn": "同箭搭载参考",
+    "caption_cn": "鹊桥二号中继星及天都一号/二号通导试验星同箭任务展示模型",
+    "caption_en": "Queqiao-2 host relay satellite exhibition model (co-launched with Tiandu-1/2)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Queqiao_2_relay_satellite_model.png"
+  },
+  "TIANDU_2": {
+    "file": "TIANDU_2.jpg",
+    "tag_cn": "同箭搭载参考",
+    "caption_cn": "鹊桥二号及天都二号通导技术试验伴星同箭任务展示模型",
+    "caption_en": "Queqiao-2 host relay satellite exhibition model (co-launched with Tiandu-2)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Queqiao_2_relay_satellite_model.png"
+  },
+  "LUNA_25": {
+    "file": "LUNA_25.jpg",
+    "tag_cn": "LROC 撞击实拍",
+    "caption_cn": "NASA LROC 拍摄的俄罗斯月球 25 号（Luna 25）庞特库朗 G 撞击坑实拍",
+    "caption_en": "NASA LROC archival image of Luna 25 impact crater on Pontecoulant G rim",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_25_Impact_Site.jpg"
+  },
+  "BERESHEET": {
+    "file": "BERESHEET.jpg",
+    "tag_cn": "工程模型照",
+    "caption_cn": "以色列 SpaceIL 创世纪号（Beresheet）商业月球着陆器展示模型",
+    "caption_en": "SpaceIL Beresheet commercial lunar lander model",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20151014_SPACEIL_MODEL.jpg"
+  },
+  "HAKUTO_R_M1": {
+    "file": "HAKUTO_R_M1.jpg",
+    "tag_cn": "官方模型照",
+    "caption_cn": "日本 ispace 白兔-R 1 号（Hakuto-R M1）月球着陆器 IAC 2022 展示模型",
+    "caption_en": "ispace Hakuto-R Mission 1 lunar lander model at IAC 2022",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maquette_de_Hakuto-R_IAC_2022.jpg"
+  },
+  "HAKUTO_R_M2": {
+    "file": "HAKUTO_R_M2.jpg",
+    "tag_cn": "LROC 档案照",
+    "caption_cn": "NASA LROC 拍摄的白兔-R 2 号韧性号（Resilience）冷海着陆区实拍",
+    "caption_en": "NASA LROC archival view of Hakuto-R Mission 2 Resilience Mare Frigoris site",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HAKUTO-R_Venture_Moon_Mission_2_Landing_Site_%28LROC1412%29.png"
+  },
+  "BLUE_GHOST_M1": {
+    "file": "BLUE_GHOST_M1.jpg",
+    "tag_cn": "官方发射照",
+    "caption_cn": "Firefly Aerospace 蓝色幽灵 1 号（Blue Ghost M1）猎鹰 9 号发射实拍",
+    "caption_en": "Firefly Aerospace Blue Ghost Mission 1 Falcon 9 launch photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blue_Ghost_lunar_lander_launch_%288833063%29.jpg"
+  },
+  "IM2_ATHENA": {
+    "file": "IM2_ATHENA.jpg",
+    "tag_cn": "LROC 月面实拍",
+    "caption_cn": "NASA LROC 斜视拍摄的直觉机器 2 号雅典娜（IM-2 Athena）穆顿山月面着陆点",
+    "caption_en": "NASA LROC oblique image of IM-2 Athena lander at Mons Mouton",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IM-2_Athena_Seen_Obliquely_%28LROC1408_-_content_M1495922531_LRmos_warp_str01_str02_3xdecimated_1300p%29.png"
+  },
+  "ARGOMOON": {
+    "file": "ARGOMOON.jpg",
+    "tag_cn": "NASA 总装照",
+    "caption_cn": "意大利 ASI / Argotec 阿尔戈月号（ArgoMoon）Artemis I 集成安装实拍",
+    "caption_en": "ASI / Argotec ArgoMoon CubeSat integration for Artemis I (NASA KSC)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Artemis_I_-_OSA_Secondary_Payload_ARGO%2C_BioS_%28KSC-20210714-PH-GEB02_0019%29.jpg"
+  },
+  "LUNAR_ICECUBE": {
+    "file": "LUNAR_ICECUBE.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA / 莫尔黑德州立大学月球冰块号（Lunar IceCube）6U 立方星",
+    "caption_en": "NASA / Morehead State Lunar IceCube 6U CubeSat archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lunar_IceCube_%281088920373808%29.jpg"
+  },
+  "LUNAH_MAP": {
+    "file": "LUNAH_MAP.jpg",
+    "tag_cn": "官方档案照",
+    "caption_cn": "NASA / 亚利桑那州立大学 LunaH-Map 月球极区氢绘制 6U 立方星",
+    "caption_en": "NASA / ASU LunaH-Map 6U CubeSat archival photo",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:LunaH-Map.jpg"
+  },
+  "LUNIR": {
+    "file": "LUNIR.jpg",
+    "tag_cn": "官方档案图",
+    "caption_cn": "洛克希德·马丁 / NASA LunIR（原 SkyFire）月球红外成像 6U 立方星",
+    "caption_en": "Lockheed Martin / NASA LunIR (SkyFire) 6U lunar CubeSat",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SkyFire_lunar_CubeSat.jpg"
+  },
+  "TEAM_MILES": {
+    "file": "TEAM_MILES.jpg",
+    "tag_cn": "官方档案图",
+    "caption_cn": "Fluid & Reason / NASA Cube Quest Miles 团队号（Team Miles）6U 立方星",
+    "caption_en": "Fluid & Reason Team Miles 6U deep-space CubeSat",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Team_Miles_%281069898318977%29.png"
+  },
+  "HGS_1": {
+    "file": "HGS_1.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "休斯 HS-601HP 平台亚洲 3 号 / HGS-1 (PAS-22) 通信卫星档案图",
+    "caption_en": "Hughes HS-601HP AsiaSat 3 / HGS-1 (PAS-22) archival illustration",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Asiasat-3.gif"
   }
 }
