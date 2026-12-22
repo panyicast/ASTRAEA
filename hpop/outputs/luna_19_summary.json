@@ -1,0 +1,88 @@
+{
+  "mission_id": "LUNA_19",
+  "batch": "lunar_wave3",
+  "category": "ussr_lunar",
+  "category_cn": "苏联 / 俄罗斯探月",
+  "name_cn": "月球 19 号 (Luna 19)",
+  "name_en": "Luna 19",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1971-082A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1971-09-28T10:00:22Z",
+  "trajectory_start_utc": "1971-09-28T11:10:00.000Z",
+  "end_utc": "1971-10-16T22:59:59.958Z",
+  "total_tof_days": 18.49,
+  "initial_mass_kg": 5330.0,
+  "dry_mass_kg": 3400.0,
+  "final_mass_kg": 3803.105,
+  "propellant_margin_kg": 403.105,
+  "total_dv_ms": 1039.36,
+  "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+  "main_thrust_n": 18920.0,
+  "isp_s": 314.0,
+  "orbit_type_cn": "Ye-8LS 重型环月科学轨道器（134×141 km → 77×385 km，绕月 >4,000 圈）",
+  "orbit_type_en": "Ye-8LS Heavy Lunar Orbiter (134x141 km -> 77x385 km, >4,000 Orbits)",
+  "description_cn": "苏联首颗基于 Ye-8 平台的 Ye-8LS 重型环月科学轨道器（发射质量 5,330 kg），将月球车底盘改为密封科学仪器舱。1971-10-02/03 经 KTDU-417 制动进入 133.9×141.2 km（倾角 40.5°，周期 121.5 min）初始环月轨；10-06 因陀螺平台故障仅微调至 127×135 km，11-28 调整至 77×385 km 椭圆科学轨道，在轨运行约 13 个月（绕月逾 4,000 圈，至 1972-11-01），完成了月球质量瘤引力场测绘、射电掩星与太阳风宇宙线探测。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1971-10-02T23:00:00.000Z",
+      "dv_ms": 999.57,
+      "propellant_kg": 1477.42
+    },
+    {
+      "name": "10-06 轨道微调 (127×135 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1971-10-06T10:59:59.989Z",
+      "dv_ms": 1.57,
+      "propellant_kg": 1.96
+    },
+    {
+      "name": "11-28 科学工作轨重构 (77×385 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1971-10-08T22:59:59.982Z",
+      "dv_ms": 38.23,
+      "propellant_kg": 47.51
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始环月捕获轨",
+      "historical": "1971-10-02/03, 133.9×141.2 km (i=40.5°, T=121.5 min)",
+      "reconstructed": "DE440s N 体 KTDU-417 制动入 134×141 km 环月轨"
+    },
+    {
+      "metric": "多阶段科学变轨",
+      "historical": "10-06 (127×135 km) → 11-28 (77×385 km)",
+      "reconstructed": "完整重构三级在轨机动与 14 天高密工作轨演化"
+    },
+    {
+      "metric": "在轨寿命",
+      "historical": "约 13 个月 / >4,000 圈（末次通信 1972-11-01）",
+      "reconstructed": "展示代表性多阶段科学工作轨道构型"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4417 — Beyond Earth (p. 125-126)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "Roscosmos — Luna 19 Archival Summary",
+      "url": "https://www.roscosmos.ru/32734/"
+    },
+    {
+      "title": "Wikipedia — Luna 19",
+      "url": "https://en.wikipedia.org/wiki/Luna_19"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+  }
+}

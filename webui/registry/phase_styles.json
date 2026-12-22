@@ -3580,5 +3580,23 @@
     "受控撞击月面末段",
     "Lunar Surface Impact",
     "#ef4444"
+  ],
+  [
+    "lunar_descent_phasing",
+    "近月降轨预着陆调相段",
+    "Pre-Descent Orbit Phasing",
+    "#fb923c"
+  ],
+  [
+    "lunar_surface_stay",
+    "月面软着陆与钻探采样驻留",
+    "Lunar Surface Stay & Sampling",
+    "#facc15"
+  ],
+  [
+    "earth_return",
+    "月面直接起飞与月地返回段",
+    "Direct Lunar Ascent & Earth Return",
+    "#34d399"
   ]
 ]

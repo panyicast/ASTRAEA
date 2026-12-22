@@ -1,0 +1,5 @@
+{
+  "compared": false,
+  "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+  "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+}

@@ -843,6 +843,13 @@ export const MISSION_DESC_EN = {
   "ZOND_6": "Zond 6 (USSR/TsKBEM, 1968): Soyuz 7K-L1 circumlunar mission (2,420 km flyby on 1968-11-14) demonstrating humanity's first double-dip skip reentry from lunar distance before premature chute release in Kazakhstan on 1968-11-17.",
   "ZOND_7": "Zond 7 (USSR/TsKBEM, 1969): Flawless Soyuz 7K-L1 circumlunar flight (1,985 km flyby on 1969-08-11) returning iconic color Earthrise film and executing a precision skip reentry to soft-land in Kazakhstan on 1969-08-14.",
   "ZOND_8": "Zond 8 (USSR/TsKBEM, 1970): Final Soyuz 7K-L1 flight (1,120 km lunar flyby on 1970-10-24) testing a northern-hemisphere return approach for continuous Soviet tracking before splashing down in the Indian Ocean on 1970-10-27.",
+  "LUNA_16": "Luna 16 (USSR/Lavochkin, 1970): Humanity's first robotic lunar sample return mission (Ye-8-5); soft-landed in Mare Fecunditatis (0.51 deg S, 56.36 deg E) on 1970-09-20, drilled 101 g of regolith, and launched directly back to Earth on 1970-09-21 for recovery in Kazakhstan on 1970-09-24.",
+  "LUNA_17": "Luna 17 / Lunokhod 1 (USSR/Lavochkin, 1970): First planetary rover mission (Ye-8); soft-landed in western Mare Imbrium (38.24 deg N, 35.00 deg W) on 1970-11-17 and deployed the 756 kg Lunokhod 1 rover, which operated for 322 Earth days and traversed ~10.5 km.",
+  "LUNA_19": "Luna 19 (USSR/Lavochkin, 1971): First Ye-8LS heavy lunar science orbiter; entered a 134 x 141 km (i=40.5 deg) orbit on 1971-10-02/03, later adjusted to 77 x 385 km, completing over 4,000 orbits across 13 months for gravity, radio-occultation, and solar-wind studies.",
+  "LUNA_20": "Luna 20 (USSR/Lavochkin, 1972): Second Soviet robotic lunar sample return (Ye-8-5); soft-landed in the rugged Apollonius highlands (3.79 deg N, 56.62 deg E) on 1972-02-21, returning ~55 g of ancient anorthositic highland regolith to Kazakhstan on 1972-02-25.",
+  "LUNA_21": "Luna 21 / Lunokhod 2 (USSR/Lavochkin, 1973): Second Soviet lunar rover mission (Ye-8); landed in Le Monnier crater (25.99 deg N, 30.41 deg E) on 1973-01-15 and deployed the 840 kg Lunokhod 2 rover, setting a 42.1 km extraterrestrial driving record.",
+  "LUNA_22": "Luna 22 (USSR/Lavochkin, 1974): Second Ye-8LS heavy lunar orbiter; entered a 219 x 222 km (i=19.35 deg) orbit on 1974-06-02, dipped to 25 x 244 km for high-resolution imaging, then raised to 171 x 1,437 km for gravity mapping over 18 months (~3,875 orbits).",
+  "LUNA_24": "Luna 24 (USSR/Lavochkin, 1976): Final Soviet lunar mission (Ye-8-5M); landed in Mare Crisium (12.71 deg N, 62.21 deg E) on 1976-08-18, deep-drilled 2.25 m to collect 170.1 g of layered regolith containing trace water, and returned directly to Western Siberia on 1976-08-22.",
 };
 
 export function translateDataStringToEn(raw) {

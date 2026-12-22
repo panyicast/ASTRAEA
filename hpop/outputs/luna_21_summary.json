@@ -1,0 +1,84 @@
+{
+  "mission_id": "LUNA_21",
+  "batch": "lunar_wave3",
+  "category": "ussr_lunar",
+  "category_cn": "苏联 / 俄罗斯探月",
+  "name_cn": "月球 21 号 / 月球车 2 号 (Luna 21 / Lunokhod 2)",
+  "name_en": "Luna 21 (Lunokhod 2)",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1973-001A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1973-01-08T06:55:38Z",
+  "trajectory_start_utc": "1973-01-08T08:04:59.999Z",
+  "end_utc": "1973-01-15T22:34:59.999Z",
+  "total_tof_days": 7.6,
+  "initial_mass_kg": 5700.0,
+  "dry_mass_kg": 1814.0,
+  "final_mass_kg": 1814.0,
+  "propellant_margin_kg": 0.0,
+  "total_dv_ms": 2815.95,
+  "engine_name": "KTDU-417 (18.92 kN, Isp 314 s) + KTDU-417-B 游动引擎",
+  "main_thrust_n": 18920.0,
+  "isp_s": 314.0,
+  "orbit_type_cn": "月球车 2 号 (840 kg) 勒莫尼耶坑软着陆，创地外巡视 42.1 km 纪录",
+  "orbit_type_en": "Lunokhod 2 Rover (840 kg) Soft Landing at Le Monnier Crater (42.1 km Traverse)",
+  "description_cn": "苏联第二台 Ye-8 月球车着陆任务（发射质量 5,700 kg），搭载升级型 840 kg「月球车 2 号」。1973-01-12 14:25 UTC 进入 90×110 km（倾角 60°）初始环月轨，经 1 月 13–14 日两次降轨至 16×110 km 预着陆轨，绕月 40 圈后于 1973-01-15 22:35 UTC 软着陆于澄海东缘勒莫尼耶环形山（LRO 精测 25.99°N, 30.41°E）。1973-01-16 01:14 UTC 月球车 2 号驶离着陆器，工作 4 个月昼至 1973-05-10，LRO 实测巡视里程达 42.1 km，保持地外漫游纪录长达 41 年。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1973-01-12T14:25:00.000Z",
+      "dv_ms": 1046.16,
+      "propellant_kg": 1641.86
+    },
+    {
+      "name": "降轨调相至预着陆椭圆轨 (16×110 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1973-01-14T12:00:59.999Z",
+      "dv_ms": 19.79,
+      "propellant_kg": 25.99
+    },
+    {
+      "name": "动力下降、软着陆与月球车释放 (KTDU-417)",
+      "engine_name": "KTDU-417 + KTDU-417-B 游动引擎",
+      "ignition_utc": "1973-01-15T22:34:59.999Z",
+      "dv_ms": 1750.0,
+      "propellant_kg": 2218.15
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始环月捕获轨",
+      "historical": "1973-01-12 14:25 UTC, 90×110 km (i=60°)",
+      "reconstructed": "DE440s N 体 KTDU-417 制动入 90×110 km 环月轨"
+    },
+    {
+      "metric": "勒莫尼耶坑软着陆",
+      "historical": "1973-01-15 22:35 UTC (25.99°N, 30.41°E) / 01-16 01:14 UTC 释车",
+      "reconstructed": "降轨调相收敛至 01-15 22:35 UTC 着陆界面"
+    },
+    {
+      "metric": "月面巡视里程",
+      "historical": "工作至 1973-05-10，LRO 实测行驶 42.1–42.2 km",
+      "reconstructed": "完整覆盖地月转移—环月 40 圈调相—着陆界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4417 — Beyond Earth (p. 133-134)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "Wikipedia — Luna 21",
+      "url": "https://en.wikipedia.org/wiki/Luna_21"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+  }
+}

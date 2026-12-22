@@ -3112,6 +3112,89 @@ function buildGenericPlanetaryOrbiterModel(accentHex = 0x38bdf8) {
   return { model: root, plume, parts: {} };
 }
 
+function buildSovietYe8Model(variant = "sample_return") {
+  // Soviet NPO Lavochkin Ye-8 platform (Luna 16/17/19/20/21/22/24):
+  // KT descent/propulsion stage with 4 spherical tanks + KTDU-417 engine + variant payload
+  const root = new THREE.Group();
+  const baseMat = new THREE.MeshStandardMaterial({
+    color: variant === "orbiter" ? 0x6b7c6e : 0x7d8a78,
+    metalness: 0.48,
+    roughness: 0.42,
+  });
+
+  // KT descent/propulsion stage core + 4 spherical propellant tanks
+  const ktCore = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.16, 12), baseMat);
+  ktCore.position.y = -0.06;
+  root.add(ktCore);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    const tank = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), MAT.silverMetal);
+    tank.position.set(Math.cos(a) * 0.20, -0.05, Math.sin(a) * 0.20);
+    root.add(tank);
+  }
+
+  // KTDU-417 main engine nozzle
+  const { group: eng, plume } = createEngineNozzle(0.038, 0.075, 0.13);
+  eng.position.y = -0.20;
+  root.add(eng);
+
+  if (variant !== "orbiter") {
+    // 4 landing legs with circular footpads
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 8), MAT.darkMetal);
+      strut.position.set(Math.cos(a) * 0.25, -0.18, Math.sin(a) * 0.25);
+      strut.rotation.z = -Math.cos(a) * 0.45;
+      strut.rotation.x = Math.sin(a) * 0.45;
+      root.add(strut);
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.018, 12), MAT.goldFoil);
+      pad.position.set(Math.cos(a) * 0.32, -0.29, Math.sin(a) * 0.32);
+      root.add(pad);
+    }
+  }
+
+  if (variant === "sample_return") {
+    // Ye-8-5 / Ye-8-5M ascent stage + spherical Earth-return capsule + drill boom
+    const ascCore = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.20, 12), MAT.goldFoil);
+    ascCore.position.y = 0.12;
+    root.add(ascCore);
+    const capsule = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), MAT.whitePaint);
+    capsule.position.y = 0.29;
+    root.add(capsule);
+    const drillArm = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.30, 8), MAT.silverMetal);
+    drillArm.position.set(0.24, 0.04, 0.0);
+    drillArm.rotation.z = -0.35;
+    root.add(drillArm);
+  } else if (variant === "lunokhod") {
+    // Ye-8 Lunokhod 1 / 2 pressurized bathtub rover + open solar lid + 8 wheels
+    const tub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.14, 0.14, 14), MAT.silverTile);
+    tub.position.y = 0.14;
+    root.add(tub);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.016, 14), MAT.solarBlue);
+    lid.position.set(0.0, 0.27, -0.10);
+    lid.rotation.x = -0.75;
+    root.add(lid);
+    for (const side of [-1, 1]) {
+      for (let w = 0; w < 4; w++) {
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.02, 10), MAT.darkMetal);
+        wheel.rotation.z = Math.PI / 2;
+        wheel.position.set(side * 0.18, 0.05, -0.12 + w * 0.08);
+        root.add(wheel);
+      }
+    }
+  } else {
+    // Ye-8LS heavy lunar orbiter (Luna 19 / Luna 22): wheelless Lunokhod instrument bay + dish
+    const bay = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.18, 14), MAT.silverTile);
+    bay.position.y = 0.12;
+    root.add(bay);
+    const dish = createParabolicDish(0.16, 0.05, MAT.whitePaint);
+    dish.position.set(0.0, 0.25, 0.08);
+    dish.rotation.x = Math.PI / 4;
+    root.add(dish);
+  }
+  return { model: root, plume, parts: {} };
+}
+
 // ==================== PUBLIC FACTORY ====================
 export function createSpacecraftAssembly(mission, branchId = "primary") {
   const id = mission?.mission_id || "";
@@ -3159,6 +3242,15 @@ export function createSpacecraftAssembly(mission, branchId = "primary") {
   }
 
   // --- Mission-Specific Primary Spacecraft ---
+  if (id === "LUNA_16" || id === "LUNA_20" || id === "LUNA_24") {
+    return buildSovietYe8Model("sample_return");
+  }
+  if (id === "LUNA_17" || id === "LUNA_21") {
+    return buildSovietYe8Model("lunokhod");
+  }
+  if (id === "LUNA_19" || id === "LUNA_22") {
+    return buildSovietYe8Model("orbiter");
+  }
   if (id === "MARINER_10") {
     return buildMariner10Model();
   }

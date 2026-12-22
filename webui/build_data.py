@@ -5567,6 +5567,7 @@ def build_wave_packages(
         "lunar_modern_wave1": (None, "intl_lunar", "国际探月", "现代商业/立方星探月轨", "Modern Commercial / CubeSat Lunar", "#38bdf8"),
         "lunar_wave1": (None, "intl_lunar", "国际探月", "现代与商业探月轨", "Modern & Commercial Lunar", "#38bdf8"),
         "lunar_wave2": (None, "intl_lunar", "国际探月", "苏联早期经典探月轨", "Early Soviet Classic Lunar", "#f97316"),
+        "lunar_wave3": (None, "ussr_lunar", "苏联 / 俄罗斯探月", "苏联后期采样返回/月球车/重型轨道器", "Late Soviet Sample-Return / Rover / Heavy Orbiter", "#f97316"),
     }
     print("11) Building Wave packages (Mars / Solar / Modern Lunar, 56 missions) ...")
     summaries = sorted((HPOP_ROOT / "outputs").glob("*_summary.json"))
@@ -5592,7 +5593,7 @@ def build_wave_packages(
         tr = read_voyager_csv_trajectory(
             csv_path,
             ephem=ephem,
-            include_lunar_frames=(batch in ("lunar_modern_wave1", "lunar_wave1", "lunar_wave2")),
+            include_lunar_frames=(batch in ("lunar_modern_wave1", "lunar_wave1", "lunar_wave2", "lunar_wave3")),
             include_se_synodic=(batch in ("solar_l1_l2_wave1", "solar_helio_wave2")),
             include_mars_frames=(batch in ("mars_wave1", "mars_wave2")),
         )
@@ -5675,7 +5676,7 @@ def build_wave_packages(
                 "max_sun_au": tr["max_r_sun_au"],
                 "final_dist_au": tr["final_dist_au"],
                 **({"min_mars_alt_km": round(max(0.0, tr["min_r_mars_km"] - R_MARS), 1)} if "min_r_mars_km" in tr else {}),
-                **({"min_lunar_alt_km": round(max(0.0, tr["min_r_moon_km"] - R_MOON), 1)} if batch in ("lunar_modern_wave1", "lunar_wave1", "lunar_wave2") else {}),
+                **({"min_lunar_alt_km": round(max(0.0, tr["min_r_moon_km"] - R_MOON), 1)} if batch in ("lunar_modern_wave1", "lunar_wave1", "lunar_wave2", "lunar_wave3") else {}),
                 "mass_initial_kg": wet_kg,
                 "mass_final_kg": fin_kg,
             },

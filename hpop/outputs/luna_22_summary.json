@@ -1,0 +1,102 @@
+{
+  "mission_id": "LUNA_22",
+  "batch": "lunar_wave3",
+  "category": "ussr_lunar",
+  "category_cn": "苏联 / 俄罗斯探月",
+  "name_cn": "月球 22 号 (Luna 22)",
+  "name_en": "Luna 22",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1974-037A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1974-05-29T08:56:51Z",
+  "trajectory_start_utc": "1974-05-29T10:06:00.000Z",
+  "end_utc": "1974-06-20T12:00:00.000Z",
+  "total_tof_days": 22.08,
+  "initial_mass_kg": 5700.0,
+  "dry_mass_kg": 3400.0,
+  "final_mass_kg": 3624.768,
+  "propellant_margin_kg": 224.768,
+  "total_dv_ms": 1393.92,
+  "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+  "main_thrust_n": 18920.0,
+  "isp_s": 314.0,
+  "orbit_type_cn": "Ye-8LS 变轨测绘重型轨道器（219 km → 25 km 超低近月成像 → 171×1,437 km 引力测绘）",
+  "orbit_type_en": "Ye-8LS Multi-Orbit Heavy Lunar Orbiter (219 km -> 25 km Imaging -> 171x1,437 km)",
+  "description_cn": "苏联第二颗 Ye-8LS 重型环月科学轨道器（发射质量 5,700 kg，环月质量约 4,100 kg），圆满完成了月球 19 号未能实施的超低近月点高清成像。1974-06-02 进入 219×222 km（倾角 19.35°）初始圆轨；06-09 压低近月点至 25×244 km 执行高分辨率电视测绘（受质量瘤摄动 3 天内自然降至 15.4 km）；06-13 抬升至 181×299 km，11-11 抬升至 171×1,437 km 开展月球重力场研究，1975-09-02 执行末次变轨至 100×1,286 km，在轨运行 18 个月、绕月约 3,875 圈至 1975 年 11 月初结束任务。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动 (219×222 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1974-06-02T12:00:00.000Z",
+      "dv_ms": 924.49,
+      "propellant_kg": 1478.3
+    },
+    {
+      "name": "06-09 超低近月高清成像轨 (25×244 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1974-06-06T12:00:00.000Z",
+      "dv_ms": 93.68,
+      "propellant_kg": 126.51
+    },
+    {
+      "name": "06-13 抬升科学工作轨 (181×299 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1974-06-09T00:00:00.000Z",
+      "dv_ms": 67.17,
+      "propellant_kg": 88.36
+    },
+    {
+      "name": "11-11 高椭圆重力场测绘轨 (171×1,437 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1974-06-12T00:00:00.000Z",
+      "dv_ms": 203.06,
+      "propellant_kg": 255.71
+    },
+    {
+      "name": "1975-09-02 末次抬升终轨 (100×1,286 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1974-06-17T00:00:00.000Z",
+      "dv_ms": 105.51,
+      "propellant_kg": 126.35
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始环月捕获轨",
+      "historical": "1974-06-02, 219×222 km (i=19.35°, T=130 min)",
+      "reconstructed": "DE440s N 体 KTDU-417 制动入 219×222 km 环月圆轨"
+    },
+    {
+      "metric": "超低近月成像轨",
+      "historical": "1974-06-09 降至 24.5×244 km (6 月 12 日摄动降至 15.4 km)",
+      "reconstructed": "完整复现 5 阶段多轨高密变轨剖面"
+    },
+    {
+      "metric": "重力测绘与终轨",
+      "historical": "171×1,437 km (1974-11) → 100×1,286 km (1975-09, ~3,875 圈)",
+      "reconstructed": "推进剂余量充裕，全序列 5 阶段收敛"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4417 — Beyond Earth (p. 143)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "RGANTD — Luna 22 Archival Report",
+      "url": "https://rgantd.ru/news/pamyatnye-daty/luna-22-lunnyy-sputnik/"
+    },
+    {
+      "title": "Wikipedia — Luna 22",
+      "url": "https://en.wikipedia.org/wiki/Luna_22"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+  }
+}

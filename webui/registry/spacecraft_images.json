@@ -1193,5 +1193,61 @@
     "caption_en": "Soviet Zond 8 Soyuz 7K-L1 circumlunar mission archival image",
     "credit": "Wikimedia Commons · Public Domain / Archive",
     "source_url": "https://commons.wikimedia.org/wiki/File:C_Zond08_69.jpg"
+  },
+  "LUNA_16": {
+    "file": "LUNA_16.jpg",
+    "tag_cn": "馆藏实物模型",
+    "caption_cn": "苏联月球 16 号（Luna 16 / Ye-8-5）人类首台无人采样返回器全尺寸模型（莫斯科宇航博物馆）",
+    "caption_en": "Soviet Luna 16 (Ye-8-5) first robotic lunar sample-return spacecraft mockup at Memorial Museum of Cosmonautics",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_16.jpg"
+  },
+  "LUNA_17": {
+    "file": "LUNA_17.jpg",
+    "tag_cn": "任务构型图",
+    "caption_cn": "苏联月球 17 号（Luna 17 / Ye-8）着陆平台与月球车 1 号（Lunokhod 1）构型档案",
+    "caption_en": "Soviet Luna 17 (Ye-8) lander stage carrying Lunokhod 1 lunar rover archival depiction",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_17_lander.png"
+  },
+  "LUNA_19": {
+    "file": "LUNA_19.jpg",
+    "tag_cn": "同型平台图",
+    "caption_cn": "苏联 Ye-8 系列重型平台架构（月球 19 号为基于该平台改装的 Ye-8LS 环月科学轨道器）",
+    "caption_en": "Soviet Ye-8 heavy lunar platform reference (Luna 19 flew as the Ye-8LS orbital variant)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_17_lander.png"
+  },
+  "LUNA_20": {
+    "file": "LUNA_20.jpg",
+    "tag_cn": "馆藏实物模型",
+    "caption_cn": "苏联 Ye-8-5 无人采样返回器与月球车展品（月球 20 号同型阿波罗尼奥斯高地采样返回构型）",
+    "caption_en": "Soviet Ye-8-5 lunar sample-return lander and Lunokhod models (Luna 20 highlands sample-return class)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_sample_return_and_Lunokhod_lunar_rover_models.jpg"
+  },
+  "LUNA_21": {
+    "file": "LUNA_21.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 21 号（Luna 21）与月球车 2 号（Lunokhod 2）馆藏展品实拍",
+    "caption_en": "Soviet Luna 21 / Lunokhod 2 lunar rover exhibition spacecraft",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_21.jpg"
+  },
+  "LUNA_22": {
+    "file": "LUNA_22.jpg",
+    "tag_cn": "同型平台图",
+    "caption_cn": "苏联 Ye-8 系列重型着陆/轨道通用平台备份实物（月球 22 号为 Ye-8LS 环月测绘改型）",
+    "caption_en": "Soviet Ye-8 series heavy lunar bus flight-spare hardware (Luna 22 flew as the Ye-8LS mapping orbiter)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_24_space_craft%2C_Cosmo_Isle_Hakui.jpg"
+  },
+  "LUNA_24": {
+    "file": "LUNA_24.jpg",
+    "tag_cn": "备份实物照",
+    "caption_cn": "苏联月球 24 号（Luna 24 / Ye-8-5M）深钻采样返回器实物备份（日本羽咋宇宙科学博物馆）",
+    "caption_en": "Soviet Luna 24 (Ye-8-5M) flight-spare spacecraft on display at Cosmo Isle Hakui, Japan",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_24_space_craft%2C_Cosmo_Isle_Hakui.jpg"
   }
 }

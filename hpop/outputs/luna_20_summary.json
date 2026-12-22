@@ -1,0 +1,95 @@
+{
+  "mission_id": "LUNA_20",
+  "batch": "lunar_wave3",
+  "category": "ussr_lunar",
+  "category_cn": "苏联 / 俄罗斯探月",
+  "name_cn": "月球 20 号 (Luna 20)",
+  "name_en": "Luna 20",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1972-007A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1972-02-14T03:27:58Z",
+  "trajectory_start_utc": "1972-02-14T04:37:00.000Z",
+  "end_utc": "1972-02-25T19:05:00.000Z",
+  "total_tof_days": 11.6,
+  "initial_mass_kg": 5725.0,
+  "dry_mass_kg": 275.0,
+  "final_mass_kg": 276.0,
+  "propellant_margin_kg": 1.0,
+  "total_dv_ms": 5482.89,
+  "engine_name": "KTDU-417 (18.92 kN, Isp 314 s) + KRD-61 (18.83 kN, Isp 313 s)",
+  "main_thrust_n": 18920.0,
+  "isp_s": 314.0,
+  "orbit_type_cn": "月球高地无人采样返回（阿波罗尼奥斯高地 55 g，直接起飞返回）",
+  "orbit_type_en": "Lunar Highlands Robotic Sample Return (Apollonius Highlands, 55 g)",
+  "description_cn": "苏联第二次成功的 Ye-8-5 无人月球采样返回任务（发射质量 5,725 kg），首次挑战地形崎岖的月球古老高地。1972-02-18 12:15 UTC 进入 100×100 km（倾角 65°）环月圆轨，次日降轨至 21×100 km 预着陆轨，于 1972-02-21 19:19 UTC 在阿波罗尼奥斯高地（LRO 精测 3.7863°N, 56.6242°E）软着陆。钻取富含斜长岩的高地月壤约 55 g 后，上升级于 1972-02-22 22:58 UTC 点火直接飞返地球，1972-02-25 19:19 UTC 着陆于哈萨克斯坦杰兹卡兹甘以北 40 km 的卡尔金吉尔河心岛。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1972-02-18T12:14:59.999Z",
+      "dv_ms": 1013.39,
+      "propellant_kg": 1605.45
+    },
+    {
+      "name": "降轨调相至预着陆椭圆轨 (21×100 km)",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1972-02-19T18:14:59.999Z",
+      "dv_ms": 18.11,
+      "propellant_kg": 24.15
+    },
+    {
+      "name": "动力下降与月面软着陆 (KTDU-417)",
+      "engine_name": "KTDU-417 + KTDU-417-B 游动引擎",
+      "ignition_utc": "1972-02-21T19:18:59.999Z",
+      "dv_ms": 1750.0,
+      "propellant_kg": 2215.4
+    },
+    {
+      "name": "月面直接起飞与月地返回注入 (KRD-61)",
+      "engine_name": "KRD-61 (18.83 kN, Isp 313 s)",
+      "ignition_utc": "1972-02-22T22:57:59.999Z",
+      "dv_ms": 2701.4,
+      "propellant_kg": 244.0
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始环月捕获轨",
+      "historical": "1972-02-18 12:15 UTC, 100×100 km (i=65°, T=119 min)",
+      "reconstructed": "DE440s N 体 KTDU-417 制动入 100×100 km 环月圆轨"
+    },
+    {
+      "metric": "阿波罗尼奥斯高地着陆",
+      "historical": "1972-02-21 19:19 UTC (3.7863°N, 56.6242°E)",
+      "reconstructed": "21×100 km 降轨调相衔接 27.65 h 月面驻留段"
+    },
+    {
+      "metric": "月面起飞与地球回收",
+      "historical": "02-22 22:58 UTC 起飞 → 02-25 19:19 UTC 回收 (~55 g)",
+      "reconstructed": "KRD-61 直接返回打靶收敛至 02-25 19:05 UTC 地球再入界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4417 — Beyond Earth (Siddiqi)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "NASA NSSDCA — Soviet Lunar Missions",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+    },
+    {
+      "title": "Wikipedia — Luna 20",
+      "url": "https://en.wikipedia.org/wiki/Luna_20"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+  }
+}

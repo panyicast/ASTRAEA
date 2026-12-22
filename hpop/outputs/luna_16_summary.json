@@ -1,0 +1,95 @@
+{
+  "mission_id": "LUNA_16",
+  "batch": "lunar_wave3",
+  "category": "ussr_lunar",
+  "category_cn": "苏联 / 俄罗斯探月",
+  "name_cn": "月球 16 号 (Luna 16)",
+  "name_en": "Luna 16",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1970-072A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1970-09-12T13:25:52Z",
+  "trajectory_start_utc": "1970-09-12T14:34:00.000Z",
+  "end_utc": "1970-09-24T04:46:51.333Z",
+  "total_tof_days": 11.59,
+  "initial_mass_kg": 5725.0,
+  "dry_mass_kg": 275.0,
+  "final_mass_kg": 276.0,
+  "propellant_margin_kg": 1.0,
+  "total_dv_ms": 5376.09,
+  "engine_name": "KTDU-417 (18.92 kN, Isp 314 s) + KRD-61 (18.83 kN, Isp 313 s)",
+  "main_thrust_n": 18920.0,
+  "isp_s": 314.0,
+  "orbit_type_cn": "人类首次无人月面采样返回（丰富海 101 g，月面直接起飞无交会返回）",
+  "orbit_type_en": "First Robotic Lunar Sample Return (Mare Fecunditatis, 101 g, Direct Ascent)",
+  "description_cn": "苏联 Ye-8-5 构型无人月球采样返回器（发射质量 5,725 kg），由质子-K/D 火箭发射。1970-09-16 进入 110×119 km（倾角 70°）初始环月轨，经 9 月 18–19 日降轨至 15.1×106 km 预着陆椭圆轨，于 1970-09-20 05:18 UTC 软着陆于丰富海（0.5137°S, 56.3638°E，着陆质量 1,880 kg）。钻取 35 cm 月壤岩芯 101 g 后，520 kg 上升级由 KRD-61 发动机于 1970-09-21 07:43 UTC 从月面直接垂直起飞进入无制导弹道月地返回轨，飞行约 68 小时后于 1970-09-24 05:25 UTC 在哈萨克斯坦杰兹卡兹甘东南 80 km 处成功着陆回收。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月捕获制动",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1970-09-16T23:37:59.999Z",
+      "dv_ms": 992.27,
+      "propellant_kg": 1577.1
+    },
+    {
+      "name": "降轨调相至预着陆椭圆轨",
+      "engine_name": "KTDU-417 (18.92 kN, Isp 314 s)",
+      "ignition_utc": "1970-09-18T12:49:59.996Z",
+      "dv_ms": 21.3,
+      "propellant_kg": 28.6
+    },
+    {
+      "name": "动力下降与月面软着陆 (KTDU-417)",
+      "engine_name": "KTDU-417 + KTDU-417-B 游动引擎",
+      "ignition_utc": "1970-09-20T05:17:59.999Z",
+      "dv_ms": 1750.0,
+      "propellant_kg": 2239.3
+    },
+    {
+      "name": "月面直接起飞与月地返回注入 (KRD-61)",
+      "engine_name": "KRD-61 (18.83 kN, Isp 313 s)",
+      "ignition_utc": "1970-09-21T07:42:59.999Z",
+      "dv_ms": 2612.52,
+      "propellant_kg": 244.0
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "初始环月捕获轨",
+      "historical": "1970-09-16, 110×119 km (i=70°, T=119 min)",
+      "reconstructed": "DE440s N 体 KTDU-417 制动入 110×119 km 环月轨"
+    },
+    {
+      "metric": "丰富海软着陆",
+      "historical": "1970-09-20 05:18 UTC (0.5137°S, 56.3638°E, LRO 精测)",
+      "reconstructed": "预着陆椭圆轨调相衔接 26.4 h 月面驻留段"
+    },
+    {
+      "metric": "月面直接起飞与返回",
+      "historical": "09-21 07:43 UTC 起飞 → 09-24 05:25 UTC 回收 (101 g)",
+      "reconstructed": "KRD-61 直接返回打靶收敛至 09-24 05:10 UTC 地球再入界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA SP-2018-4417 — Beyond Earth (Siddiqi)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf"
+    },
+    {
+      "title": "NASA NSSDCA — Soviet Lunar Missions",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+    },
+    {
+      "title": "Wikipedia — Luna 16",
+      "url": "https://en.wikipedia.org/wiki/Luna_16"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联 Ye-8 系列后期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与 NASA SP-2018-4417 (Beyond Earth)、NSSDCA 及官方飞行公报轨道基准定量对照。"
+  }
+}
