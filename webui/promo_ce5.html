@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>ASTRAEA · 嫦娥五号全周期高精度动力学重构宣传片</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #02050c;
+      color: #eef5ff;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    /* Subtle cinematic vignette */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(2,6,16,0) 56%, rgba(1,4,12,0.58) 100%);
+      z-index: 5;
+    }
+    /* Cinematic subtle letterbox bars */
+    .letterbox-top, .letterbox-bot {
+      position: absolute;
+      left: 0; right: 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(2,5,12,0.96), rgba(2,5,12,0.82));
+      z-index: 20;
+      pointer-events: none;
+    }
+    .letterbox-top { top: 0; border-bottom: 1px solid rgba(56, 189, 248, 0.14); }
+    .letterbox-bot { bottom: 0; border-top: 1px solid rgba(56, 189, 248, 0.14); background: linear-gradient(0deg, rgba(2,5,12,0.96), rgba(2,5,12,0.84)); }
+
+    /* Top bar inside letterbox */
+    .top-strip {
+      position: absolute;
+      top: 0; left: 48px; right: 48px; height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 30;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: rgba(210, 230, 255, 0.85);
+    }
+    .brand-tag {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 700; color: #e0f2fe;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+    .frame-pill {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .hpop-pill {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 12.5px;
+      color: rgba(148, 163, 184, 0.92);
+    }
+
+    /* HUD Telemetry Panel (top-left below letterbox) */
+    #hud-panel {
+      position: absolute;
+      top: 76px;
+      left: 48px;
+      width: 390px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: rgba(6, 14, 30, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      backdrop-filter: blur(12px);
+      z-index: 25;
+      opacity: 0;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    .hud-chapter {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hud-phase-cn {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+    .hud-phase-en {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+    }
+    .hud-utc {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #38bdf8;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+    .hud-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hud-k {
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 0.05em;
+    }
+    .hud-v {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-v .unit {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #94a3b8;
+      margin-left: 3px;
+    }
+
+    /* Maneuver Callout Card (top-right) */
+    #burn-card {
+      position: absolute;
+      top: 76px;
+      right: 48px;
+      width: 400px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(45, 16, 8, 0.84), rgba(14, 18, 36, 0.82));
+      border: 1px solid rgba(251, 146, 60, 0.65);
+      box-shadow: 0 0 32px rgba(249, 115, 22, 0.28);
+      z-index: 25;
+      opacity: 0;
+    }
+    .burn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fb923c;
+      margin-bottom: 6px;
+    }
+    .burn-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 10px #f97316;
+    }
+    .burn-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff7ed;
+      margin-bottom: 4px;
+    }
+    .burn-engine {
+      font-size: 13px;
+      color: #fdba74;
+      margin-bottom: 10px;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+    }
+    .burn-stats {
+      display: flex;
+      gap: 18px;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 14px;
+      color: #fed7aa;
+    }
+    .burn-stats b { color: #ffffff; font-size: 16px; }
+
+    /* Bottom Subtitle Overlay */
+    #subtitle-box {
+      position: absolute;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 1320px;
+      text-align: center;
+      z-index: 26;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sub-cn {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.08em;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.92), 0 0 30px rgba(14, 165, 233, 0.35);
+      margin-bottom: 6px;
+    }
+    .sub-en {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(186, 230, 253, 0.92);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Progress Bar in Bottom Letterbox */
+    .bot-strip {
+      position: absolute;
+      bottom: 0; left: 48px; right: 48px; height: 54px;
+      display: flex; align-items: center; gap: 20px;
+      z-index: 30;
+    }
+    .timeline-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    #timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #2dd4bf);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+    .bot-label {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 12.5px;
+      color: rgba(186, 230, 253, 0.85);
+      min-width: 145px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Opening Title Card */
+    #opening-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 28;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(2, 6, 18, 0.25), rgba(2, 5, 14, 0.62));
+      opacity: 1;
+    }
+    .open-kicker {
+      font-size: 16px;
+      letter-spacing: 0.42em;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+    }
+    .open-title {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ffffff 10%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 28px rgba(14, 165, 233, 0.35));
+      margin-bottom: 14px;
+    }
+    .open-sub {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+    .open-line {
+      width: 240px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      margin-bottom: 24px;
+    }
+    .open-specs {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+
+    /* Closing Summary Card */
+    #closing-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 29;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(3, 8, 22, 0.72), rgba(2, 5, 12, 0.92));
+      opacity: 0;
+    }
+    .close-brand {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .close-sub {
+      font-size: 16px;
+      letter-spacing: 0.26em;
+      color: #38bdf8;
+      margin-bottom: 42px;
+      text-transform: uppercase;
+    }
+    .close-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 240px);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+    .cm-box {
+      padding: 22px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-align: center;
+    }
+    .cm-num {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 32px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+    .cm-lbl {
+      font-size: 13px;
+      color: #cbd5e1;
+      letter-spacing: 0.06em;
+    }
+    .close-footer {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+    }
+
+    /* 3D Projected Marker Labels */
+    .marker-3d {
+      position: absolute;
+      transform: translate(-50%, -140%);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(4, 12, 26, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 15;
+      display: none;
+    }
+    .marker-3d.gold {
+      border-color: rgba(250, 204, 21, 0.75);
+      color: #fef08a;
+      background: rgba(28, 20, 4, 0.82);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div class="vignette"></div>
+  <div class="letterbox-top"></div>
+  <div class="letterbox-bot"></div>
+
+  <div class="top-strip">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>ASTRAEA · 星轨志</span>
+      <span style="opacity:0.45">|</span>
+      <span style="color:#94a3b8;font-weight:500;">CHANG'E-5 (2020-087A)</span>
+    </div>
+    <div id="frame-pill" class="frame-pill">FRAME: EARTH-CENTERED EME2000 / ICRF</div>
+    <div class="hpop-pill">DE440s · EGM96/LP165P 8×8 · 7D DOP853</div>
+  </div>
+
+  <div id="hud-panel">
+    <div id="hud-chapter" class="hud-chapter">ACT I · TRANSLUNAR INJECTION</div>
+    <div id="hud-phase-cn" class="hud-phase-cn">地月转移滑行段</div>
+    <div id="hud-phase-en" class="hud-phase-en">Translunar Transfer Coast</div>
+    <div id="hud-utc" class="hud-utc">2020-11-23 20:30:00 UTC</div>
+    <div class="hud-grid">
+      <div class="hud-kv">
+        <span class="hud-k">距地心距离 EARTH DIST</span>
+        <span id="val-rearth" class="hud-v">6,578<span class="unit">km</span></span>
+      </div>
+      <div class="hud-kv">
+        <span class="hud-k">距月心距离 MOON DIST</span>
+        <span id="val-rmoon" class="hud-v">404,279<span class="unit">km</span></span>
+      </div>
+      <div class="hud-kv">
+        <span class="hud-k">相对速度 VELOCITY</span>
+        <span id="val-vel" class="hud-v">10.89<span class="unit">km/s</span></span>
+      </div>
+      <div class="hud-kv">
+        <span class="hud-k">实时质量 MASS (7D)</span>
+        <span id="val-mass" class="hud-v">8,200.0<span class="unit">kg</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="burn-card">
+    <div class="burn-badge"><span class="burn-dot"></span>FINITE-THRUST BURN ACTIVE · 7D 有限推力点火</div>
+    <div id="burn-title" class="burn-title">LOI-1 近月制动捕获</div>
+    <div id="burn-engine" class="burn-engine">3000 N Orbiter Main Engine · Isp 312 s</div>
+    <div class="burn-stats">
+      <span>Δv <b id="burn-dv">404.0 m/s</b></span>
+      <span>时长 <b id="burn-dur">1034 s</b></span>
+      <span>耗油 <b id="burn-fuel">1020.4 kg</b></span>
+    </div>
+  </div>
+
+  <div id="marker-earth" class="marker-3d">EARTH 地球</div>
+  <div id="marker-moon" class="marker-3d">MOON 月球</div>
+  <div id="marker-l1" class="marker-3d gold">SUN-EARTH L1 (150万 km)</div>
+
+  <div id="subtitle-box">
+    <div id="sub-cn" class="sub-cn"></div>
+    <div id="sub-en" class="sub-en"></div>
+  </div>
+
+  <div class="bot-strip">
+    <div id="bot-met" class="bot-label">MET: T+000.0 d</div>
+    <div class="timeline-track"><div id="timeline-fill"></div></div>
+    <div id="bot-act" class="bot-label" style="text-align:right;">442.1 d FULL HPOP</div>
+  </div>
+
+  <div id="opening-card">
+    <div class="open-kicker">ASTRAEA · 星轨志 · HPOP 3D ATLAS</div>
+    <div class="open-title">嫦娥五号</div>
+    <div class="open-sub">442 天全生命周期高精度动力学轨道重构</div>
+    <div class="open-line"></div>
+    <div class="open-specs">JPL DE440s · EGM96/LP165P 8×8 · 7D VARIABLE-MASS FINITE THRUST · 19 MANEUVERS</div>
+  </div>
+
+  <div id="closing-card">
+    <div class="close-brand">ASTRAEA · 星轨志</div>
+    <div class="close-sub">Archival Spacecraft Trajectory Reconstruction &amp; Ephemeris Atlas</div>
+    <div class="close-metrics">
+      <div class="cm-box">
+        <div class="cm-num">442.1 d</div>
+        <div class="cm-lbl">全生命周期连续动力学积分</div>
+      </div>
+      <div class="cm-box">
+        <div class="cm-num">19 次</div>
+        <div class="cm-lbl">7D 变质量有限推力真实机动</div>
+      </div>
+      <div class="cm-box">
+        <div class="cm-num">11,712.6</div>
+        <div class="cm-lbl">累计机动总 Δv (m/s)</div>
+      </div>
+      <div class="cm-box">
+        <div class="cm-num">8200→121</div>
+        <div class="cm-lbl">质量全剖面演化 (kg)</div>
+      </div>
+    </div>
+    <div class="close-footer">CHANG'E-5 (2020-087A) · SAMPLE RETURN → SUN-EARTH L1 → EARTH-MOON DRO</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { createCelestialSkyDome, createSunGlowTexture } from "./starfield.js";
+    import { createSpacecraftAssembly } from "./spacecraft.js";
+
+    const W = 1920, H = 1080;
+    const SCALE_EM = 1 / 10000;   // 10,000 km = 1 Three.js unit (Earth-Moon & SE_SYN)
+    const SCALE_LCI = 1 / 1000;   // 1,000 km = 1 Three.js unit (Lunar close-up)
+
+    // Astro (x, y, z) -> Three.js (x, z, -y)
+    function toV3(arr, scale) {
+      return new THREE.Vector3(arr[0] * scale, arr[2] * scale, -arr[1] * scale);
+    }
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function smoothstep(x) { const t = clamp01(x); return t * t * (3 - 2 * t); }
+    function smootherstep(x) { const t = clamp01(x); return t * t * t * (t * (t * 6 - 15) + 10); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    document.getElementById("canvas-wrap").appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x02050c);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.01, 20000);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x2d4368, 0.55));
+    const sunLight = new THREE.DirectionalLight(0xfff7e6, 2.75);
+    sunLight.position.set(120, 40, 80);
+    scene.add(sunLight);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.42);
+    rimLight.position.set(-80, -30, -90);
+    scene.add(rimLight);
+
+    // Load textures reliably with Promise
+    const texLoader = new THREE.TextureLoader();
+    function loadTexAsync(url, isSRGB = true) {
+      return new Promise((resolve) => {
+        texLoader.load(url, (t) => {
+          if (isSRGB) t.colorSpace = THREE.SRGBColorSpace;
+          resolve(t);
+        }, undefined, () => resolve(null));
+      });
+    }
+
+    const [starTex, earthDayTex, earthSpecTex, earthCloudTex, moonTex, missionData] = await Promise.all([
+      loadTexAsync("./assets/textures/starfield_j2000.jpg", true),
+      loadTexAsync("./assets/textures/earth_day.jpg", true),
+      loadTexAsync("./assets/textures/earth_specular.jpg", false),
+      loadTexAsync("./assets/textures/earth_clouds.png", true),
+      loadTexAsync("./assets/textures/moon_color.jpg", true),
+      fetch("./data/missions/07_CE5.json").then((r) => r.json()),
+    ]);
+
+    // Sky Dome
+    const skyGroup = new THREE.Group();
+    if (starTex) {
+      starTex.wrapS = THREE.RepeatWrapping;
+      starTex.wrapT = THREE.ClampToEdgeWrapping;
+      starTex.generateMipmaps = false;
+      starTex.minFilter = THREE.LinearFilter;
+      starTex.magFilter = THREE.LinearFilter;
+    }
+    const { skyDomeGroup, update: updateStarfield } = createCelestialSkyDome(starTex);
+    skyGroup.add(skyDomeGroup);
+    const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: createSunGlowTexture(),
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+      toneMapped: false,
+    }));
+    sunSprite.scale.setScalar(260);
+    sunSprite.position.set(2200, 350, 900);
+    skyGroup.add(sunSprite);
+    scene.add(skyGroup);
+
+    // Earth Group
+    const earthGroup = new THREE.Group();
+    const earthMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 64, 48),
+      new THREE.MeshPhongMaterial({
+        map: earthDayTex,
+        specularMap: earthSpecTex,
+        specular: new THREE.Color(0x4a82b5),
+        shininess: 26,
+      })
+    );
+    earthGroup.add(earthMesh);
+
+    const cloudMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1.012, 64, 48),
+      new THREE.MeshPhongMaterial({
+        map: earthCloudTex,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+      })
+    );
+    earthGroup.add(cloudMesh);
+
+    // Fresnel Atmosphere Glow
+    const atmoMat = new THREE.ShaderMaterial({
+      uniforms: { uColor: { value: new THREE.Color(0x38bdf8) } },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 3.2);
+          gl_FragColor = vec4(uColor, rim * 0.78);
+        }
+      `,
+      blending: THREE.AdditiveBlending,
+      side: THREE.FrontSide,
+      transparent: true,
+      depthWrite: false,
+    });
+    earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 32), atmoMat));
+    scene.add(earthGroup);
+
+    // Moon Group
+    const moonGroup = new THREE.Group();
+    const moonMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 64, 48),
+      new THREE.MeshStandardMaterial({
+        map: moonTex,
+        roughness: 0.92,
+        metalness: 0.02,
+      })
+    );
+    moonGroup.add(moonMesh);
+    scene.add(moonGroup);
+
+    // Reference Grid
+    const gridHelper = new THREE.PolarGridHelper(48, 12, 6, 96, 0x1d4ed8, 0x0f1f3d);
+    gridHelper.material.transparent = true;
+    gridHelper.material.opacity = 0.24;
+    scene.add(gridHelper);
+
+    // Sun-Earth L1 Marker Beacon (shown in Act 4)
+    const l1Group = new THREE.Group();
+    const l1Ring = new THREE.Mesh(
+      new THREE.RingGeometry(1.8, 2.5, 48),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+    );
+    l1Ring.rotation.x = Math.PI / 2;
+    const l1Core = new THREE.Mesh(
+      new THREE.SphereGeometry(0.9, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+    );
+    l1Group.add(l1Ring, l1Core);
+    l1Group.visible = false;
+    scene.add(l1Group);
+
+    // Spacecraft 3D Model
+    const scWrapper = new THREE.Group();
+    const scAssembly = createSpacecraftAssembly({ mission_id: "07_CE5", name_en: "Chang'e-5" }, "primary");
+    const scModel = scAssembly?.group || scAssembly;
+    scWrapper.add(scModel);
+
+    // Burn Plume + Halo around spacecraft
+    const plumeGeom = new THREE.ConeGeometry(0.45, 2.8, 20, 1, true);
+    plumeGeom.translate(0, -1.5, 0);
+    const plumeMat = new THREE.MeshBasicMaterial({
+      color: 0xff7b29,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const plumeMesh = new THREE.Mesh(plumeGeom, plumeMat);
+    scWrapper.add(plumeMesh);
+
+    const scGlowTex = createSunGlowTexture();
+    const scHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: scGlowTex,
+      color: 0x38bdf8,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      opacity: 0.82,
+      depthWrite: false,
+    }));
+    scHalo.scale.setScalar(4.2);
+    scWrapper.add(scHalo);
+    scene.add(scWrapper);
+
+    // Trajectory Data Prep
+    const traj = missionData.trajectory;
+    const phases = missionData.phases;
+    const N = traj.jd.length;
+    const JD0 = traj.jd[0];
+
+    // Precompute phase colors
+    const phaseColorMap = phases.map((p) => {
+      const c = new THREE.Color(p.color || "#38bdf8");
+      return c;
+    });
+
+    // Helper to build a Line object for a frame & index range
+    function buildTrajectoryLine(frameKey, scale, startIdx, endIdx) {
+      const count = endIdx - startIdx + 1;
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const arr = traj[frameKey];
+      for (let i = 0; i < count; i++) {
+        const k = startIdx + i;
+        const p = arr[k];
+        positions[i * 3] = p[0] * scale;
+        positions[i * 3 + 1] = p[2] * scale;
+        positions[i * 3 + 2] = -p[1] * scale;
+        const col = phaseColorMap[traj.phase_idx[k]] || new THREE.Color(0x38bdf8);
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 });
+      const line = new THREE.Line(geom, mat);
+      line.frustumCulled = false;
+
+      // Faint preview ghost line of full arc
+      const ghostMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.16 });
+      const ghost = new THREE.Line(geom, ghostMat);
+      ghost.frustumCulled = false;
+      return { line, ghost, startIdx, endIdx, count };
+    }
+
+    // Build Moon orbit ring in EME2000 for visual context
+    const moonOrbitPts = [];
+    for (let k = 0; k <= 6186; k += 8) {
+      moonOrbitPts.push(toV3(traj.r_moon_eme2000[k], SCALE_EM));
+    }
+    const moonOrbitLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(moonOrbitPts),
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.25 })
+    );
+    scene.add(moonOrbitLine);
+
+    // Pre-build 5 act trajectory lines
+    const actLines = {
+      EME_TLI: buildTrajectoryLine("r_eme2000", SCALE_EM, 0, 50),
+      LCI_LLO: buildTrajectoryLine("r_lci", SCALE_LCI, 42, 430),
+      EME_RET: buildTrajectoryLine("r_eme2000", SCALE_EM, 6022, 6186),
+      SE_L1:   buildTrajectoryLine("r_se_synodic", SCALE_EM, 6185, 6576),
+      EM_DRO:  buildTrajectoryLine("r_synodic", SCALE_EM, 6575, N - 1),
+    };
+    Object.values(actLines).forEach(({ line, ghost }) => {
+      line.visible = false;
+      ghost.visible = false;
+      scene.add(ghost);
+      scene.add(line);
+    });
+
+    // Interpolate trajectory state at float index
+    function sampleTraj(frameKey, scale, fIdx) {
+      const i0 = Math.max(0, Math.min(N - 2, Math.floor(fIdx)));
+      const i1 = i0 + 1;
+      const u = clamp01(fIdx - i0);
+      const a = traj[frameKey][i0];
+      const b = traj[frameKey][i1];
+      const pos = new THREE.Vector3(
+        lerp(a[0], b[0], u) * scale,
+        lerp(a[2], b[2], u) * scale,
+        -lerp(a[1], b[1], u) * scale
+      );
+      const m0 = traj.r_moon_eme2000[i0], m1 = traj.r_moon_eme2000[i1];
+      const moonEme = new THREE.Vector3(
+        lerp(m0[0], m1[0], u) * scale,
+        lerp(m0[2], m1[2], u) * scale,
+        -lerp(m0[1], m1[1], u) * scale
+      );
+      const ms0 = traj.r_moon_se_synodic[i0], ms1 = traj.r_moon_se_synodic[i1];
+      const moonSe = new THREE.Vector3(
+        lerp(ms0[0], ms1[0], u) * scale,
+        lerp(ms0[2], ms1[2], u) * scale,
+        -lerp(ms0[1], ms1[1], u) * scale
+      );
+      const vArr = frameKey === "r_lci" ? traj.v_lci : traj.v_eme2000;
+      const v0 = vArr[i0], v1 = vArr[i1];
+      const vel = new THREE.Vector3(
+        lerp(v0[0], v1[0], u),
+        lerp(v0[2], v1[2], u),
+        -lerp(v0[1], v1[1], u)
+      );
+      return {
+        idx: i0,
+        pos,
+        vel,
+        speed: vel.length(),
+        moonEme,
+        moonSe,
+        jd: lerp(traj.jd[i0], traj.jd[i1], u),
+        utc: traj.utc[i0],
+        phaseIdx: traj.phase_idx[i0],
+        rEarth: lerp(traj.r_earth_km[i0], traj.r_earth_km[i1], u),
+        rMoon: lerp(traj.r_moon_km[i0], traj.r_moon_km[i1], u),
+        mass: lerp(traj.mass_kg[i0], traj.mass_kg[i1], u),
+      };
+    }
+
+    // DOM handles
+    const elOpen = document.getElementById("opening-card");
+    const elClose = document.getElementById("closing-card");
+    const elHud = document.getElementById("hud-panel");
+    const elBurn = document.getElementById("burn-card");
+    const elSub = document.getElementById("subtitle-box");
+    const elSubCn = document.getElementById("sub-cn");
+    const elSubEn = document.getElementById("sub-en");
+    const elFramePill = document.getElementById("frame-pill");
+    const elChapter = document.getElementById("hud-chapter");
+    const elPhaseCn = document.getElementById("hud-phase-cn");
+    const elPhaseEn = document.getElementById("hud-phase-en");
+    const elUtc = document.getElementById("hud-utc");
+    const elREarth = document.getElementById("val-rearth");
+    const elRMoon = document.getElementById("val-rmoon");
+    const elVel = document.getElementById("val-vel");
+    const elMass = document.getElementById("val-mass");
+    const elBurnTitle = document.getElementById("burn-title");
+    const elBurnEngine = document.getElementById("burn-engine");
+    const elBurnDv = document.getElementById("burn-dv");
+    const elBurnDur = document.getElementById("burn-dur");
+    const elBurnFuel = document.getElementById("burn-fuel");
+    const elFill = document.getElementById("timeline-fill");
+    const elMet = document.getElementById("bot-met");
+    const elBotAct = document.getElementById("bot-act");
+    const mkEarth = document.getElementById("marker-earth");
+    const mkMoon = document.getElementById("marker-moon");
+    const mkL1 = document.getElementById("marker-l1");
+
+    function projectLabel(el, worldPos, show) {
+      if (!show) { el.style.display = "none"; return; }
+      const p = worldPos.clone().project(camera);
+      if (p.z > 1 || p.z < -1) { el.style.display = "none"; return; }
+      const x = (p.x * 0.5 + 0.5) * W;
+      const y = (-p.y * 0.5 + 0.5) * H;
+      if (x < 60 || x > W - 60 || y < 80 || y > H - 90) { el.style.display = "none"; return; }
+      el.style.display = "block";
+      el.style.left = `${x.toFixed(1)}px`;
+      el.style.top = `${y.toFixed(1)}px`;
+    }
+
+    function setBurnCard(visible, title, engine, dv, dur, fuel) {
+      elBurn.style.opacity = visible ? "1" : "0";
+      if (visible) {
+        elBurnTitle.textContent = title;
+        elBurnEngine.textContent = engine;
+        elBurnDv.textContent = dv;
+        elBurnDur.textContent = dur;
+        elBurnFuel.textContent = fuel;
+      }
+    }
+
+    function setSubtitle(opacity, cn, en) {
+      elSub.style.opacity = opacity.toFixed(3);
+      if (opacity > 0.01) {
+        elSubCn.textContent = cn;
+        elSubEn.textContent = en;
+      }
+    }
+
+    function hideAllLines() {
+      Object.values(actLines).forEach(({ line, ghost }) => {
+        line.visible = false;
+        ghost.visible = false;
+      });
+    }
+
+    function showLineProgress(actObj, fIdx) {
+      actObj.line.visible = true;
+      actObj.ghost.visible = true;
+      const drawn = Math.max(2, Math.min(actObj.count, Math.floor(fIdx - actObj.startIdx) + 1));
+      actObj.line.geometry.setDrawRange(0, drawn);
+    }
+
+    // Main deterministic frame renderer (t in [0, 60] seconds)
+    window.__renderFrame = function renderFrame(frameIdx, totalFrames) {
+      const t = (frameIdx / (totalFrames - 1)) * 60.0;
+      elFill.style.width = `${(t / 60 * 100).toFixed(2)}%`;
+
+      // Animate subtle rotation
+      earthMesh.rotation.y = 0.8 + t * 0.08;
+      cloudMesh.rotation.y = 0.8 + t * 0.105;
+      moonMesh.rotation.y = 1.6 + t * 0.03;
+
+      hideAllLines();
+      l1Group.visible = false;
+      moonOrbitLine.visible = false;
+      earthGroup.visible = true;
+      moonGroup.visible = true;
+      gridHelper.visible = true;
+
+      let state = null;
+      let scScale = 0.4;
+      let isBurning = false;
+      let showEarthLbl = false, showMoonLbl = false, showL1Lbl = false;
+      let l1Pos = new THREE.Vector3(-150, 0, 0);
+
+      // Opening card fade: full 0..3.6s, fade out 3.6..5.2s
+      const openAlpha = t < 3.6 ? 1.0 : (t < 5.2 ? 1.0 - smoothstep((t - 3.6) / 1.6) : 0.0);
+      elOpen.style.opacity = openAlpha.toFixed(3);
+
+      // Closing card fade: fade in 54.5..56.5s
+      const closeAlpha = t < 54.5 ? 0.0 : smoothstep((t - 54.5) / 2.0);
+      elClose.style.opacity = closeAlpha.toFixed(3);
+
+      // HUD visibility
+      const hudAlpha = t < 4.5 ? 0.0 : (t < 5.8 ? smoothstep((t - 4.5) / 1.3) : (t > 54.0 ? 1.0 - smoothstep((t - 54.0) / 1.2) : 1.0));
+      elHud.style.opacity = hudAlpha.toFixed(3);
+
+      // ==================== ACT 0 + ACT 1: EARTH DEPARTURE & TRANSLUNAR (0.0s - 15.5s) ====================
+      if (t < 15.5) {
+        elFramePill.textContent = "FRAME: EARTH-CENTERED EME2000 / ICRF";
+        elChapter.textContent = "ACT I · TRANSLUNAR TRANSFER";
+        elBotAct.textContent = "ACT 1 / 5 · 地月转移";
+
+        const u = t < 4.2 ? 0.0 : smootherstep((t - 4.2) / (15.5 - 4.2));
+        const fIdx = lerp(0, 42.8, u);
+        state = sampleTraj("r_eme2000", SCALE_EM, fIdx);
+
+        earthGroup.position.set(0, 0, 0);
+        earthGroup.scale.setScalar(2.2);
+        moonGroup.position.copy(state.moonEme);
+        moonGroup.scale.setScalar(1.05);
+        moonOrbitLine.visible = true;
+        gridHelper.scale.setScalar(1.0);
+        gridHelper.position.set(0, 0, 0);
+
+        showLineProgress(actLines.EME_TLI, fIdx);
+        scScale = 0.55;
+
+        // Cinematic sweeping camera from near Earth -> panoramic Earth-Moon -> approaching Moon
+        if (t < 5.5) {
+          const k = smootherstep(t / 5.5);
+          camera.position.set(lerp(-7, -14, k), lerp(4.5, 16, k), lerp(9, 26, k));
+          camera.lookAt(lerp(0, 8, k), lerp(0, 1, k), lerp(0, -6, k));
+        } else {
+          const k = smootherstep((t - 5.5) / 10.0);
+          const camPos = new THREE.Vector3(
+            lerp(-14, state.moonEme.x + 14, k),
+            lerp(16, 22, k),
+            lerp(26, state.moonEme.z + 24, k)
+          );
+          const lookT = new THREE.Vector3().lerpVectors(new THREE.Vector3(8, 1, -6), state.pos, k * 0.85);
+          camera.position.copy(camPos);
+          camera.lookAt(lookT);
+        }
+
+        showEarthLbl = t > 5.0;
+        showMoonLbl = t > 6.0;
+
+        isBurning = (fIdx >= 20.5 && fIdx <= 23.0) || (t >= 4.2 && t <= 5.6);
+        if (t >= 4.4 && t < 8.8) {
+          setBurnCard(true, "长征五号遥五 · 地月转移注入 (TLI)", "LM-5 Y5 Upper Stage · Direct Injection", "3137.1 m/s", "Direct", "8200 kg");
+        } else if (fIdx >= 19.5 && fIdx <= 24.5) {
+          setBurnCard(true, "TCM-1 地月转移中途修正", "150 N Attitude/TCM Thruster", "0.12 m/s", "6.5 s", "0.34 kg");
+        } else {
+          setBurnCard(false);
+        }
+
+        if (t >= 5.5 && t < 10.5) {
+          const a = Math.min(smoothstep((t - 5.5) / 0.6), 1 - smoothstep((t - 9.8) / 0.7));
+          setSubtitle(a, "2020 年 11 月 23 日 · 8,200 kg 四器组合体精确注入地月转移轨道", "NOV 23, 2020 · 8,200 KG 4-MODULE STACK INJECTED INTO TRANSLUNAR TRAJECTORY");
+        } else if (t >= 10.7 && t < 15.2) {
+          const a = Math.min(smoothstep((t - 10.7) / 0.6), 1 - smoothstep((t - 14.5) / 0.7));
+          setSubtitle(a, "JPL DE440s 多体引力 · 8×8 球谐引力场 · 太阳光压全程高精度积分", "HIGH-PRECISION DOP853 INTEGRATION WITH DE440s & 8×8 SPHERICAL HARMONICS");
+        } else {
+          setSubtitle(0, "", "");
+        }
+      }
+
+      // ==================== ACT 2: LUNAR ORBIT INSERTION & SAMPLING (15.5s - 27.5s) ====================
+      else if (t < 27.5) {
+        elFramePill.textContent = "FRAME: MOON-CENTERED LCI (CLOSE-UP)";
+        elChapter.textContent = "ACT II · LUNAR CAPTURE & SAMPLING";
+        elBotAct.textContent = "ACT 2 / 5 · 近月制动与采样";
+
+        const lt = (t - 15.5) / 12.0; // 0..1
+        // Map lt across LOI-1 (42..50), capture orbit (51..195), LOI-2 (195..202), circular 200km LLO (202..429)
+        let fIdx;
+        if (lt < 0.25) {
+          fIdx = lerp(42, 51, lt / 0.25);
+        } else if (lt < 0.55) {
+          fIdx = lerp(51, 202, (lt - 0.25) / 0.30);
+        } else {
+          fIdx = lerp(202, 429, (lt - 0.55) / 0.45);
+        }
+        state = sampleTraj("r_lci", SCALE_LCI, fIdx);
+
+        earthGroup.visible = false;
+        moonGroup.position.set(0, 0, 0);
+        moonGroup.scale.setScalar(1.7374); // TRUE 1:1 Lunar radius (1737.4 km)!
+        gridHelper.scale.setScalar(0.18);
+        gridHelper.position.set(0, 0, 0);
+
+        showLineProgress(actLines.LCI_LLO, fIdx);
+        scScale = 0.16;
+
+        // Orbiting close-up cinematic camera around the Moon
+        const angle = -0.6 + lt * 2.15;
+        const dist = lerp(9.5, 6.2, smootherstep(lt));
+        const elev = lerp(4.8, 2.6, smootherstep(lt));
+        camera.position.set(Math.cos(angle) * dist, elev, Math.sin(angle) * dist);
+        camera.lookAt(0, 0.15, 0);
+
+        showMoonLbl = true;
+        const ph = phases[state.phaseIdx]?.phase || "";
+        isBurning = ph.startsWith("finite_burn");
+
+        if (lt < 0.28) {
+          setBurnCard(true, "LOI-1 首次近月制动捕获", "3000 N Orbiter Main Engine · 7D Variable Mass", "404.0 m/s", "1034.0 s", "1020.4 kg");
+        } else if (lt >= 0.48 && lt < 0.68) {
+          setBurnCard(true, "LOI-2 近月圆化制动", "3000 N Orbiter Main Engine · 200 km LLO", "402.9 m/s", "902.9 s", "891.0 kg");
+        } else {
+          setBurnCard(false);
+        }
+
+        if (t >= 16.0 && t < 21.5) {
+          const a = Math.min(smoothstep((t - 16.0) / 0.6), 1 - smoothstep((t - 20.8) / 0.7));
+          setSubtitle(a, "3000 N 主发动机两次 7D 变质量有限推力制动 · 精准捕获 200 km 环月圆轨", "DUAL 3000 N FINITE-THRUST LOI BURNS · CAPTURED INTO 200 KM LUNAR ORBIT");
+        } else if (t >= 21.8 && t < 27.1) {
+          const a = Math.min(smoothstep((t - 21.8) / 0.6), 1 - smoothstep((t - 26.4) / 0.7));
+          setSubtitle(a, "着陆风暴洋吕姆克山 · 钻取表取 1,731 g 月壤 · 月球轨道无人自动交会对接", "OCEANUS PROCELLARUM LANDING · 1,731 G LUNAR SAMPLES · AUTONOMOUS LUNAR RENDEZVOUS");
+        } else {
+          setSubtitle(0, "", "");
+        }
+      }
+
+      // ==================== ACT 3: TRANSEARTH RETURN & SEPARATION (27.5s - 37.0s) ====================
+      else if (t < 37.0) {
+        elFramePill.textContent = "FRAME: EARTH-CENTERED EME2000 / ICRF";
+        elChapter.textContent = "ACT III · TRANSEARTH RETURN & SEPARATION";
+        elBotAct.textContent = "ACT 3 / 5 · 月地返回与分离";
+
+        const lt = (t - 27.5) / 9.5;
+        const fIdx = lerp(6022, 6185.8, smootherstep(lt));
+        state = sampleTraj("r_eme2000", SCALE_EM, fIdx);
+
+        earthGroup.position.set(0, 0, 0);
+        earthGroup.scale.setScalar(2.3);
+        moonGroup.position.copy(state.moonEme);
+        moonGroup.scale.setScalar(1.05);
+        moonOrbitLine.visible = true;
+        gridHelper.scale.setScalar(1.0);
+        gridHelper.position.set(0, 0, 0);
+
+        showLineProgress(actLines.EME_RET, fIdx);
+        scScale = 0.55;
+
+        // Sweep from Moon departure back toward Earth perigee separation
+        const k = smootherstep(lt);
+        const startCam = new THREE.Vector3(state.moonEme.x - 16, 18, state.moonEme.z + 24);
+        const endCam = new THREE.Vector3(10, 9, 15);
+        camera.position.lerpVectors(startCam, endCam, k);
+        const lookP = new THREE.Vector3().lerpVectors(state.moonEme.clone().multiplyScalar(0.7), new THREE.Vector3(0, 0, 0), k);
+        camera.lookAt(lookP);
+
+        showEarthLbl = true;
+        showMoonLbl = lt < 0.75;
+
+        const ph = phases[state.phaseIdx]?.phase || "";
+        isBurning = ph.startsWith("finite_burn");
+
+        if (lt < 0.38) {
+          setBurnCard(true, "TEI-1 / TEI-2 月地入射加速", "4×150 N Orbiter Thrusters · 3-Burn Departure", "1667.0 m/s", "4857 s", "1007.4 kg");
+        } else if (lt >= 0.74) {
+          setBurnCard(true, "轨返分离规避点火 · 距地 5,001.9 km", "Returner Re-entry · Orbiter Avoidance Burn", "450.0 m/s", "689.4 s", "143.0 kg");
+        } else {
+          setBurnCard(false);
+        }
+
+        if (t >= 28.0 && t < 32.5) {
+          const a = Math.min(smoothstep((t - 28.0) / 0.6), 1 - smoothstep((t - 31.8) / 0.7));
+          setSubtitle(a, "4×150 N 发动机三次月地入射机动 · 携月壤踏上 38 万公里归途", "TRIPLE 4×150 N TRANSEARTH INJECTION BURNS · RETURNING LUNAR SAMPLES HOME");
+        } else if (t >= 32.8 && t < 36.7) {
+          const a = Math.min(smoothstep((t - 32.8) / 0.6), 1 - smoothstep((t - 36.0) / 0.7));
+          setSubtitle(a, "距地 5,001.9 km 轨返分离 · 返回器跳跃再入四子王旗 · 轨道器开启深空拓展", "SEPARATION AT 5,001.9 KM · SKIP RE-ENTRY TO INNER MONGOLIA · ORBITER EXTENDED MISSION");
+        } else {
+          setSubtitle(0, "", "");
+        }
+      }
+
+      // ==================== ACT 4: SUN-EARTH L1 EXTENDED MISSION (37.0s - 46.5s) ====================
+      else if (t < 46.5) {
+        elFramePill.textContent = "FRAME: SUN-EARTH SYNODIC (ROTATING)";
+        elChapter.textContent = "ACT IV · SUN-EARTH L1 EXPEDITION";
+        elBotAct.textContent = "ACT 4 / 5 · 日地 L1 远征";
+
+        const lt = (t - 37.0) / 9.5;
+        const fIdx = lerp(6186, 6575.5, smootherstep(lt));
+        state = sampleTraj("r_se_synodic", SCALE_EM, fIdx);
+
+        earthGroup.position.set(0, 0, 0);
+        earthGroup.scale.setScalar(3.6);
+        moonGroup.position.copy(state.moonSe);
+        moonGroup.scale.setScalar(1.5);
+        gridHelper.scale.setScalar(3.6);
+        gridHelper.position.set(-75, 0, 0);
+
+        l1Group.visible = true;
+        l1Pos.set(-149.6, 0, 0);
+        l1Group.position.copy(l1Pos);
+        l1Ring.rotation.z = t * 1.4;
+
+        showLineProgress(actLines.SE_L1, fIdx);
+        scScale = 1.65;
+
+        // Grand wide-angle shot of Earth -> 1.5 million km Sun-Earth L1 periodic Halo loop
+        const k = smootherstep(lt);
+        const angle = lerp(0.55, 1.15, k);
+        const rad = lerp(195, 225, k);
+        camera.position.set(-75 + Math.cos(angle) * rad * 0.65, lerp(115, 95, k), Math.sin(angle) * rad);
+        camera.lookAt(lerp(-55, -108, k), 0, 0);
+
+        showEarthLbl = true;
+        showL1Lbl = true;
+
+        const ph = phases[state.phaseIdx]?.phase || "";
+        isBurning = ph.startsWith("finite_burn");
+
+        if (lt >= 0.42 && lt < 0.72) {
+          setBurnCard(true, "HOI-L1 日地 L1 周期轨入轨", "4×150 N Orbiter Thrusters · 1.5M km from Earth", "186.9 m/s", "73.4 s", "15.2 kg");
+        } else {
+          setBurnCard(false);
+        }
+
+        if (t >= 37.5 && t < 41.8) {
+          const a = Math.min(smoothstep((t - 37.5) / 0.6), 1 - smoothstep((t - 41.1) / 0.7));
+          setSubtitle(a, "日地旋转系下的三体流形转移 · 中国首个奔赴日地 L1 点的深空探测器", "THREE-BODY MANIFOLD TRANSFER · CHINA'S FIRST SPACECRAFT AT SUN-EARTH L1");
+        } else if (t >= 42.1 && t < 46.2) {
+          const a = Math.min(smoothstep((t - 42.1) / 0.6), 1 - smoothstep((t - 45.5) / 0.7));
+          setSubtitle(a, "距地 150 万公里外稳定驻留 135 天 · 圆满完成深空测控与太阳观测拓展试验", "135 DAYS IN SUN-EARTH L1 PERIODIC ORBIT · 1.5 MILLION KM FROM EARTH");
+        } else {
+          setSubtitle(0, "", "");
+        }
+      }
+
+      // ==================== ACT 5: EARTH-MOON DRO & FINALE (46.5s - 60.0s) ====================
+      else {
+        elFramePill.textContent = "FRAME: EARTH-MOON SYNODIC (ROTATING)";
+        elChapter.textContent = "ACT V · LUNAR FLYBY & DRO FINALE";
+        elBotAct.textContent = "ACT 5 / 5 · 地月 DRO 拓展";
+
+        const lt = clamp01((t - 46.5) / 9.0);
+        const fIdx = lerp(6576, N - 1, smootherstep(lt));
+        state = sampleTraj("r_synodic", SCALE_EM, fIdx);
+
+        earthGroup.position.set(0, 0, 0);
+        earthGroup.scale.setScalar(2.6);
+        // In Earth-Moon Synodic, Moon sits along +X at ~38.44 units
+        const moonDist = state.moonEme.length();
+        moonGroup.position.set(moonDist, 0, 0);
+        moonGroup.scale.setScalar(1.35);
+        gridHelper.scale.setScalar(2.2);
+        gridHelper.position.set(20, 0, 0);
+
+        showLineProgress(actLines.EM_DRO, fIdx);
+        scScale = 0.95;
+
+        // Sweep into majestic top-angled view of Earth-Moon DRO
+        const k = smootherstep(clamp01((t - 46.5) / 13.5));
+        const angle = lerp(0.95, 1.55, k);
+        camera.position.set(
+          lerp(24, 38, k) + Math.cos(angle) * lerp(95, 68, k) * 0.45,
+          lerp(115, 78, k),
+          Math.sin(angle) * lerp(95, 68, k)
+        );
+        camera.lookAt(lerp(18, 32, k), 0, 0);
+
+        showEarthLbl = t < 54.5;
+        showMoonLbl = t < 54.5;
+
+        const ph = phases[state.phaseIdx]?.phase || "";
+        isBurning = ph.startsWith("finite_burn");
+
+        if (lt >= 0.62 && lt < 0.92 && t < 54.2) {
+          setBurnCard(true, "DROI 远距离逆行轨道注入", "4×150 N Orbiter Thrusters · 6–10万 km Lunar DRO", "949.9 m/s", "227.6 s", "47.2 kg");
+        } else {
+          setBurnCard(false);
+        }
+
+        if (t >= 47.0 && t < 51.0) {
+          const a = Math.min(smoothstep((t - 47.0) / 0.6), 1 - smoothstep((t - 50.3) / 0.7));
+          setSubtitle(a, "离轨重返地月空间 · 借力飞越月球精准切入远距离逆行轨道 (DRO)", "RETURN TO CISLUNAR SPACE · LUNAR FLYBY INTO DISTANT RETROGRADE ORBIT");
+        } else if (t >= 51.3 && t < 54.6) {
+          const a = Math.min(smoothstep((t - 51.3) / 0.6), 1 - smoothstep((t - 53.9) / 0.7));
+          setSubtitle(a, "442.1 天 · 19 次有限推力机动 · 11,712.6 m/s 总速度增量全周期闭环复现", "442.1 DAYS · 19 FINITE-THRUST MANEUVERS · 11,712.6 M/S FULL-LIFECYCLE RECONSTRUCTION");
+        } else {
+          setSubtitle(0, "", "");
+        }
+      }
+
+      // Position & orient Spacecraft
+      scWrapper.position.copy(state.pos);
+      scWrapper.scale.setScalar(scScale);
+      if (state.vel.lengthSq() > 1e-8) {
+        const dir = state.vel.clone().normalize();
+        const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        scWrapper.quaternion.copy(quat);
+      }
+
+      // Engine plume & halo feedback
+      if (isBurning) {
+        plumeMat.opacity = 0.78 + 0.18 * Math.sin(t * 28.0);
+        plumeMesh.scale.set(1.0, 0.9 + 0.25 * Math.sin(t * 35.0), 1.0);
+        scHalo.material.color.setHex(0xf97316);
+        scHalo.material.opacity = 0.95;
+        scHalo.scale.setScalar(6.2);
+      } else {
+        plumeMat.opacity = 0.0;
+        scHalo.material.color.setHex(0x38bdf8);
+        scHalo.material.opacity = 0.72;
+        scHalo.scale.setScalar(3.4);
+      }
+
+      // Update HUD Telemetry
+      const phInfo = phases[state.phaseIdx] || {};
+      const cleanCn = (phInfo.name_cn || "").includes("_") ? "环月圆化微调段" : (phInfo.name_cn || "轨道滑行");
+      const cleanEn = phInfo.name_en || phInfo.phase || "Coast";
+      elPhaseCn.textContent = cleanCn;
+      elPhaseEn.textContent = cleanEn;
+      elUtc.textContent = state.utc.replace("T", " ").replace(/\.\d+Z$/, " UTC").replace("Z", " UTC");
+      elREarth.innerHTML = `${Math.round(state.rEarth).toLocaleString("en-US")}<span class="unit">km</span>`;
+      elRMoon.innerHTML = `${Math.round(state.rMoon).toLocaleString("en-US")}<span class="unit">km</span>`;
+      elVel.innerHTML = `${state.speed.toFixed(2)}<span class="unit">km/s</span>`;
+      elMass.innerHTML = `${state.mass.toFixed(1)}<span class="unit">kg</span>`;
+      elMet.textContent = `MET: T+${(state.jd - JD0).toFixed(1).padStart(5, "0")} d`;
+
+      // Sky & Starfield follow camera
+      skyGroup.position.copy(camera.position);
+      updateStarfield(t, 1.0);
+
+      // Render WebGL
+      renderer.render(scene, camera);
+
+      // Update 2D projected labels
+      projectLabel(mkEarth, earthGroup.position, showEarthLbl && earthGroup.visible);
+      projectLabel(mkMoon, moonGroup.position, showMoonLbl && moonGroup.visible);
+      projectLabel(mkL1, l1Pos, showL1Lbl && l1Group.visible);
+    };
+
+    // Initial warm-up frame
+    window.__renderFrame(0, 1800);
+    window.__promoReady = true;
+  </script>
+</body>
+</html>
