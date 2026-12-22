@@ -77,6 +77,10 @@ class MarsMissionResult:
     branches: list[dict[str, Any]] = field(default_factory=list)
     summary: dict[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        if self.summary is not None:
+            self.summary["converged"] = bool(self.converged)
+
 
 def _find_next_mars_apsis(
     prop_m: HPOPPropagator,
@@ -94,16 +98,37 @@ def _find_next_mars_apsis(
     direction = -1.0 if apsis == "apo" else 1.0
 
     def apsis_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_wait_s:
-            return 1.0 if apsis == "apo" else -1.0
         return float(np.dot(y[:3], y[3:6]))
 
     apsis_ev.terminal = True
     apsis_ev.direction = direction
 
-    return prop_m.propagate(
-        jd0, r0, v0, max_dt_s, mass_kg=mass_kg, phase=phase,
+    wait_s = min(max(0.0, float(min_wait_s)), float(max_dt_s))
+    if wait_s <= 0.0:
+        return prop_m.propagate(
+            jd0, r0, v0, max_dt_s, mass_kg=mass_kg, phase=phase,
+            rtol=1e-11, atol=1e-11, dense_step_s=dense_step_s, events=[apsis_ev],
+        )
+    seg_wait = prop_m.propagate(
+        jd0, r0, v0, wait_s, mass_kg=mass_kg, phase=phase,
+        rtol=1e-11, atol=1e-11, dense_step_s=dense_step_s,
+    )
+    rem_s = max_dt_s - wait_s
+    if rem_s <= 0.0:
+        return seg_wait
+    seg_rest = prop_m.propagate(
+        seg_wait.final_jd, seg_wait.final_r, seg_wait.final_v, rem_s,
+        mass_kg=seg_wait.final_mass, phase=phase,
         rtol=1e-11, atol=1e-11, dense_step_s=dense_step_s, events=[apsis_ev],
+    )
+    return PropagationSegment(
+        phase=phase,
+        jd_tdb=np.concatenate([seg_wait.jd_tdb, seg_rest.jd_tdb[1:]]),
+        r_km=np.vstack([seg_wait.r_km, seg_rest.r_km[1:]]),
+        v_kms=np.vstack([seg_wait.v_kms, seg_rest.v_kms[1:]]),
+        mass_kg=np.concatenate([seg_wait.mass_kg, seg_rest.mass_kg[1:]]),
+        t_events=seg_rest.t_events,
+        y_events=seg_rest.y_events,
     )
 
 
@@ -468,15 +493,19 @@ def run_tianwen1_mission(
 
     # Coast inbound until ~3 hours before Mars entry interface (separation altitude ~18,000 km)
     def sep_alt_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 3600.0:
-            return 1.0
         return float(np.linalg.norm(y[:3]) - (R_MARS + 18000.0))
 
     sep_alt_ev.terminal = True
     sep_alt_ev.direction = -1.0
 
+    seg_to_sep_wait = prop_m.propagate(
+        jd_cur, r_mci, v_mci, 3600.0, mass_kg=m_cur,
+        phase="edl_approach_combined", rtol=1e-11, atol=1e-11, dense_step_s=600.0,
+    )
+    segments.append((seg_to_sep_wait, "mars"))
     seg_to_sep = prop_m.propagate(
-        jd_cur, r_mci, v_mci, 1.5 * SECONDS_PER_DAY, mass_kg=m_cur,
+        seg_to_sep_wait.final_jd, seg_to_sep_wait.final_r, seg_to_sep_wait.final_v,
+        1.5 * SECONDS_PER_DAY - 3600.0, mass_kg=seg_to_sep_wait.final_mass,
         phase="edl_approach_combined", rtol=1e-11, atol=1e-11, dense_step_s=600.0,
         events=[sep_alt_ev],
     )

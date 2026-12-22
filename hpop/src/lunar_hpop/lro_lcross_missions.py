@@ -863,7 +863,11 @@ def run_lcross_mission(
     centaur_imp_speed_kms = float(np.linalg.norm(v_ci_rel))
 
     # 4B. Shepherding S/C Separation + Retrograde Braking Burn (~12 m/s -> impacts ~4 min after Centaur)
-    ssc_mass_sep = max(seg_term_pre.final_mass - LCROSS_CENTAUR_SC.mass_kg, LCROSS_SSC_SC.dry_mass_kg + 10.0)
+    ssc_mass_sep = seg_term_pre.final_mass - LCROSS_CENTAUR_SC.mass_kg
+    if ssc_mass_sep <= LCROSS_SSC_SC.dry_mass_kg:
+        raise RuntimeError(
+            f"LCROSS S-S/C post-separation mass {ssc_mass_sep:.1f} kg <= dry mass {LCROSS_SSC_SC.dry_mass_kg:.1f} kg"
+        )
     sc_ssc = SpacecraftConfig(
         mass_kg=ssc_mass_sep, dry_mass_kg=LCROSS_SSC_SC.dry_mass_kg,
         area_m2=LCROSS_SSC_SC.area_m2, cr=1.3, cd=2.2,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import urllib.request
@@ -316,13 +317,20 @@ BUILTIN_MARS_GMM3_8X8: dict[str, object] = {
 
 def download_file(url: str, dest: pathlib.Path, timeout: int = 120) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = dest.with_name(f"{dest.name}.part")
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "lunar-hpop/0.1 (scientific orbit modeling)"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp, open(dest, "wb") as f:
-        while chunk := resp.read(1024 * 256):
-            f.write(chunk)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp, open(tmp_path, "wb") as f:
+            while chunk := resp.read(1024 * 256):
+                f.write(chunk)
+        os.replace(tmp_path, dest)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def parse_icgem_gfc(text: str, max_deg: int = 20, source_name: str = "ICGEM") -> dict:

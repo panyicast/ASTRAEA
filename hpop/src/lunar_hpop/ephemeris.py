@@ -54,8 +54,12 @@ class DE440Ephemeris:
         if jd_hi <= jd_lo:
             raise ValueError(f"Invalid heliocentric cache window: [{jd_lo}, {jd_hi}]")
         jd_grid = np.arange(jd_lo, jd_hi, dt, dtype=float)
-        if len(jd_grid) == 0 or jd_grid[-1] < jd_hi - 1e-12:
+        if len(jd_grid) == 0:
+            jd_grid = np.array([jd_lo, jd_hi], dtype=float)
+        elif jd_grid[-1] < jd_hi - 1e-6:
             jd_grid = np.append(jd_grid, jd_hi)
+        elif jd_grid[-1] < jd_hi:
+            jd_grid[-1] = jd_hi
         r_sun = self._s0_10.compute(jd_grid).T
         r_emb = self._s03.compute(jd_grid).T
         r_e_rel = self._s3_399.compute(jd_grid).T
@@ -122,8 +126,12 @@ class DE440Ephemeris:
         jd_lo = max(self._spk_jd_min + 1.0, jd_ref - 100.0)
         jd_hi = min(self._spk_jd_max - 1.0, jd_ref + 140.0)
         jd_grid = np.arange(jd_lo, jd_hi, dt, dtype=float)
-        if len(jd_grid) == 0 or jd_grid[-1] < jd_hi - 1e-12:
+        if len(jd_grid) == 0:
+            jd_grid = np.array([jd_lo, jd_hi], dtype=float)
+        elif jd_grid[-1] < jd_hi - 1e-6:
             jd_grid = np.append(jd_grid, jd_hi)
+        elif jd_grid[-1] < jd_hi:
+            jd_grid[-1] = jd_hi
         r_emb = self._s03.compute(jd_grid).T
         r_e_rel = self._s3_399.compute(jd_grid).T
         r_m_rel = self._s3_301.compute(jd_grid).T

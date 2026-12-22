@@ -359,15 +359,30 @@ def _find_next_venus_apsis(
     direction = -1.0 if apsis == "apo" else 1.0
 
     def ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_wait_s:
-            # Stay on the opposite side of the target crossing so the guard never triggers a fake root:
-            #   peri (direction=+1, - -> +): stay +1.0 while outgoing (r.v > 0)
-            #   apo  (direction=-1, + -> -): stay -1.0 while incoming (r.v < 0)
-            return -1.0 if apsis == "apo" else 1.0
         return float(np.dot(y[:3], y[3:6]))
 
     ev.terminal = True
     ev.direction = direction
+    wait_s = min(max(0.0, min_wait_s), max_dt_s)
+    if wait_s > 0.0 and wait_s < max_dt_s:
+        seg_w = prop_v.propagate(
+            jd0, r0, v0, wait_s, mass_kg=mass_kg, phase=phase,
+            rtol=1e-10, atol=1e-10, dense_step_s=dense_step_s,
+        )
+        seg_r = prop_v.propagate(
+            seg_w.final_jd, seg_w.final_r, seg_w.final_v, max_dt_s - wait_s,
+            mass_kg=seg_w.final_mass, phase=phase,
+            rtol=1e-10, atol=1e-10, dense_step_s=dense_step_s, events=[ev],
+        )
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=np.concatenate([seg_w.jd_tdb, seg_r.jd_tdb[1:]]),
+            r_km=np.vstack([seg_w.r_km, seg_r.r_km[1:]]),
+            v_kms=np.vstack([seg_w.v_kms, seg_r.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_w.mass_kg, seg_r.mass_kg[1:]]),
+            t_events=seg_r.t_events,
+            y_events=seg_r.y_events,
+        )
     return prop_v.propagate(
         jd0, r0, v0, max_dt_s, mass_kg=mass_kg, phase=phase,
         rtol=1e-10, atol=1e-10, dense_step_s=dense_step_s, events=[ev],

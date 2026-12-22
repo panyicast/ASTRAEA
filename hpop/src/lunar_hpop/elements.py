@@ -42,7 +42,7 @@ def rv_to_coe(r: np.ndarray, v: np.ndarray, mu: float) -> dict[str, float]:
         if e_vec[2] < 0.0:
             argp = 360.0 - argp
     elif e > 1e-10:
-        argp = math.degrees(math.atan2(e_vec[1], e_vec[0])) % 360.0
+        argp = math.degrees(math.atan2(-e_vec[1] if h[2] < 0.0 else e_vec[1], e_vec[0])) % 360.0
     else:
         argp = 0.0
 
@@ -57,7 +57,7 @@ def rv_to_coe(r: np.ndarray, v: np.ndarray, mu: float) -> dict[str, float]:
         if r[2] < 0.0:
             nu = 360.0 - nu
     else:
-        nu = math.degrees(math.atan2(r[1], r[0])) % 360.0
+        nu = math.degrees(math.atan2(-r[1] if h[2] < 0.0 else r[1], r[0])) % 360.0
 
     if e < 1.0 and a > 0:
         rp = a * (1.0 - e)
@@ -98,7 +98,11 @@ def coe_to_rv(
     argp = math.radians(argp_deg)
     nu = math.radians(nu_deg)
 
+    if abs(1.0 - e) < 1e-12 or not math.isfinite(a_km):
+        raise ValueError(f"Parabolic/degenerate orbit (e={e}, a_km={a_km}) is not supported by coe_to_rv")
     p = a_km * (1.0 - e * e)
+    if not math.isfinite(p) or p <= 0.0:
+        raise ValueError(f"Invalid semi-latus rectum p={p} for a_km={a_km}, e={e}")
     r_mag = p / (1.0 + e * math.cos(nu))
     r_pf = np.array([r_mag * math.cos(nu), r_mag * math.sin(nu), 0.0], dtype=float)
     v_pf = math.sqrt(mu / p) * np.array([-math.sin(nu), e + math.cos(nu), 0.0], dtype=float)

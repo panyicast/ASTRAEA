@@ -72,10 +72,11 @@ def solve_southern_l2_nrho(
         return r_i, v_i
 
     def make_res(p_obj: HPOPPropagator, rtol: float, method: str):
+        wait_xz_s = 2.2 * SECONDS_PER_DAY
+        jd_after_wait = jd_perilune + wait_xz_s / SECONDS_PER_DAY
+
         def xz_cross(t_s: float, y: np.ndarray) -> float:
-            if t_s < 2.2 * SECONDS_PER_DAY:
-                return 1.0
-            rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd_perilune + t_s / SECONDS_PER_DAY)
+            rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd_after_wait + t_s / SECONDS_PER_DAY)
             return float(eme2000_to_synodic(y[:3], rm_c, vm_c, center="earth")[1])
 
         xz_cross.terminal = True
@@ -84,9 +85,14 @@ def solve_southern_l2_nrho(
         def res(x: np.ndarray) -> np.ndarray:
             rx, vy = float(x[0]), float(x[1])
             r0, v0 = syn_to_iner(rx, vy)
-            seg = p_obj.propagate(
-                jd_perilune, r0, v0, 5.2 * SECONDS_PER_DAY,
+            seg_w = p_obj.propagate(
+                jd_perilune, r0, v0, wait_xz_s,
                 mass_kg=mass_kg, phase="nrho_half", rtol=rtol, atol=rtol,
+                method=method, save_dense=False,
+            )
+            seg = p_obj.propagate(
+                seg_w.final_jd, seg_w.final_r, seg_w.final_v, 5.2 * SECONDS_PER_DAY - wait_xz_s,
+                mass_kg=seg_w.final_mass, phase="nrho_half", rtol=rtol, atol=rtol,
                 events=[xz_cross], method=method, save_dense=False,
             )
             jd_f = seg.final_jd
@@ -535,19 +541,37 @@ def run_capstone_mission(
         dense_step_s: float = 3600.0,
         save_dense: bool = True,
     ) -> PropagationSegment:
+        wait_ap_s = 2.0 * SECONDS_PER_DAY
+        m_name = "RK45" if rtol >= 1e-8 else "DOP853"
+        seg_w = p_obj.propagate(
+            jd0, r0, v0, wait_ap_s,
+            mass_kg=m0, phase=phase, rtol=rtol, atol=rtol,
+            dense_step_s=dense_step_s, method=m_name, save_dense=save_dense,
+        )
+        jd_w = seg_w.final_jd
+
         def apsis_ev(t_s: float, y: np.ndarray) -> float:
-            if t_s < 2.0 * SECONDS_PER_DAY:
-                return -direction * 1e4
-            rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd0 + t_s / SECONDS_PER_DAY)
+            rm_c, vm_c = p_obj.fm.ephem.moon_geocentric_state(jd_w + t_s / SECONDS_PER_DAY)
             return float(np.dot(y[:3] - rm_c, y[3:6] - vm_c))
 
         apsis_ev.terminal = True
         apsis_ev.direction = direction
-        return p_obj.propagate(
-            jd0, r0, v0, 4.8 * SECONDS_PER_DAY,
-            mass_kg=m0, phase=phase, rtol=rtol, atol=rtol,
+        seg_r = p_obj.propagate(
+            jd_w, seg_w.final_r, seg_w.final_v, 4.8 * SECONDS_PER_DAY - wait_ap_s,
+            mass_kg=seg_w.final_mass, phase=phase, rtol=rtol, atol=rtol,
             dense_step_s=dense_step_s, events=[apsis_ev],
-            method="RK45" if rtol >= 1e-8 else "DOP853", save_dense=save_dense,
+            method=m_name, save_dense=save_dense,
+        )
+        if not save_dense:
+            return seg_r
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=np.concatenate([seg_w.jd_tdb, seg_r.jd_tdb[1:]]),
+            r_km=np.vstack([seg_w.r_km, seg_r.r_km[1:]]),
+            v_kms=np.vstack([seg_w.v_kms, seg_r.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_w.mass_kg, seg_r.mass_kg[1:]]),
+            t_events=seg_r.t_events,
+            y_events=seg_r.y_events,
         )
 
     def _fly_nrho_rev_xcontrol(rev_idx: int, seg_prev: PropagationSegment) -> PropagationSegment:

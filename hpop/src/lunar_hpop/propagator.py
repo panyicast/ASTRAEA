@@ -231,7 +231,7 @@ class HPOPPropagator:
             raise RuntimeError(f"{method} propagation failed ({phase}): {sol.message}")
 
         t_end = float(sol.t[-1])
-        if not save_dense or events is None:
+        if not save_dense or events is None or abs(t_end) <= 1e-12:
             t_out = sol.t
             y_out = sol.y.T
         else:
@@ -455,10 +455,11 @@ class HPOPPropagator:
         f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
+        max_burn_cap_s = min(5000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(5):
             if abs(f1) < 1e-8 or abs(f1 - f0) < 1e-14:
                 break
-            t_next = max(0.5, min(5000.0, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            t_next = max(0.5, min(max_burn_cap_s, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
             f_next = eval_burn(t_next, rtol=1e-7, method="RK45")[4] - target_inv_a
             t0_b, f0 = t1_b, f1
             t1_b, f1 = t_next, f_next
@@ -541,10 +542,11 @@ class HPOPPropagator:
         f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
+        max_burn_cap_s = min(6000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(5):
             if abs(f1) < 1e-9 or abs(f1 - f0) < 1e-15:
                 break
-            t_next = max(0.5, min(6000.0, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            t_next = max(0.5, min(max_burn_cap_s, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
             f_next = eval_burn(t_next, rtol=1e-7, method="RK45")[4] - target_inv_a
             t0_b, f0 = t1_b, f1
             t1_b, f1 = t_next, f_next
@@ -648,6 +650,7 @@ class HPOPPropagator:
         seg_burn = self.propagate_finite_burn(
             jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_burn,
             attitude_law="INERTIAL_VEC", dir_vec=u_iner, phase=phase,
+            dry_mass_kg=self.fm.sc.dry_mass_kg,
             rtol=1e-11, atol=1e-11, dense_step_s=max(10.0, t_burn / 40.0),
         )
         # Open-loop constant-attitude finite burn: compare achieved inertial velocity delta
@@ -721,7 +724,9 @@ class HPOPPropagator:
             jd_ign, r_ign, v_ign = seg_back.final_jd, seg_back.final_r, seg_back.final_v
             seg_burn = self.propagate_finite_burn(
                 jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_b,
-                attitude_law=law, phase=phase, rtol=rtol, atol=rtol,
+                attitude_law=law, phase=phase,
+                dry_mass_kg=self.fm.sc.dry_mass_kg,
+                rtol=rtol, atol=rtol,
                 dense_step_s=max(10.0, t_b / 40.0), method=method,
             )
             re, ve_v = seg_burn.final_r, seg_burn.final_v
@@ -734,10 +739,11 @@ class HPOPPropagator:
         f0 = eval_burn(t0_b, rtol=1e-8, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-8, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
+        max_burn_cap_s = min(max_burn_s, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(7):
             if abs(f1) < 1e-10 or abs(f1 - f0) < 1e-15:
                 break
-            t_next = max(0.5, min(max_burn_s, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
+            t_next = max(0.5, min(max_burn_cap_s, t1_b - f1 * (t1_b - t0_b) / (f1 - f0)))
             f_next = eval_burn(t_next, rtol=1e-8, method="RK45")[4] - target_inv_a
             t0_b, f0 = t1_b, f1
             t1_b, f1 = t_next, f_next
@@ -789,6 +795,7 @@ def export_trajectory_csv(
         "x_lci_km,y_lci_km,z_lci_km,vx_lci_kms,vy_lci_kms,vz_lci_kms,"
         "x_synodic_km,y_synodic_km,z_synodic_km,r_earth_km,r_moon_km\n"
     )
+    last_jd: float | None = None
     with open(path, "w", encoding="utf-8") as f:
         f.write(header)
         for seg_idx, seg in enumerate(segments):
@@ -800,6 +807,9 @@ def export_trajectory_csv(
                 idxs = range(start_i, n_pts)
             for i in idxs:
                 jd = float(seg.jd_tdb[i])
+                if last_jd is not None and jd <= last_jd + 1e-12:
+                    continue
+                last_jd = jd
                 r = seg.r_km[i]
                 v = seg.v_kms[i]
                 m = float(seg.mass_kg[i])
@@ -895,8 +905,10 @@ def export_mars_trajectory_csv(
                     r_helio, v_helio = r, v
                 elif nf == "mars":
                     r_helio, v_helio = r + rm_h, v + vm_h
-                else:  # "earth"
+                elif nf == "earth":
                     r_helio, v_helio = r + re_h, v + ve_h
+                else:
+                    raise ValueError(f"Unsupported native_frame {native_frame!r} for Mars trajectory CSV")
 
                 r_eme, v_eme = r_helio - re_h, v_helio - ve_h
                 r_mci, v_mci = r_helio - rm_h, v_helio - vm_h
@@ -959,8 +971,10 @@ def export_outer_planet_trajectory_csv(
                 re_h, ve_h = ephem.earth_heliocentric_state(jd)
                 if nf == "sun":
                     r_helio, v_helio = r, v
-                else:  # "earth"
+                elif nf == "earth":
                     r_helio, v_helio = r + re_h, v + ve_h
+                else:
+                    raise ValueError(f"Unsupported native_frame {native_frame!r} for outer-planet trajectory CSV")
 
                 r_eme, v_eme = r_helio - re_h, v_helio - ve_h
                 bodies = ephem.all_perturbing_positions_heliocentric(jd)
@@ -1161,11 +1175,13 @@ def export_ccsds_oem(
         prev = blocks[-1][-1]
         dv_jump = float(np.linalg.norm(seg.v_kms[0] - prev.v_kms[-1]))
         dr_jump = float(np.linalg.norm(seg.r_km[0] - prev.r_km[-1]))
-        dt_gap = abs(float(seg.jd_tdb[0]) - float(prev.jd_tdb[-1]))
+        dt_raw = float(seg.jd_tdb[0]) - float(prev.jd_tdb[-1])
+        dt_gap = abs(dt_raw)
         if (
             dv_jump > 1e-4
             or dr_jump > 1e-3
             or dt_gap > 1e-6
+            or dt_raw < -1e-12
             or _is_powered(seg)
             or _is_powered(prev)
         ):

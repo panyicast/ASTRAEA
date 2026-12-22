@@ -1082,8 +1082,6 @@ def _execute_lunar_powered_ascent(
         return np.concatenate((v_cur, acc + a_thr, [mdot]))
 
     def cutoff_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 60.0:
-            return -1.0
         rm, vm = prop.fm.ephem.moon_geocentric_state(jd0 + t_s / SECONDS_PER_DAY)
         r_rel = y[:3] - rm
         v_rel = y[3:6] - vm
@@ -1098,16 +1096,25 @@ def _execute_lunar_powered_ascent(
     cutoff_ev.terminal = True
     cutoff_ev.direction = 1.0
 
+    wait_asc_s = 60.0
+    sol_w = solve_ivp(
+        rhs, (0.0, wait_asc_s), y0, method="DOP853",
+        rtol=1e-10, atol=1e-10, max_step=10.0, dense_output=True,
+    )
+    if not sol_w.success:
+        raise RuntimeError(f"Powered ascent initial phase failed ({label}): {sol_w.message}")
     sol = solve_ivp(
-        rhs, (0.0, 900.0), y0, method="DOP853",
+        rhs, (wait_asc_s, 900.0), sol_w.y[:, -1], method="DOP853",
         rtol=1e-10, atol=1e-10, max_step=10.0, events=[cutoff_ev], dense_output=True,
     )
     if not sol.success:
         raise RuntimeError(f"Powered ascent failed ({label}): {sol.message}")
 
     t_end = float(sol.t[-1])
-    t_eval = np.linspace(0.0, t_end, max(35, int(math.ceil(t_end / 10.0)) + 1))
-    y_eval = sol.sol(t_eval).T
+    t_eval_w = np.linspace(0.0, wait_asc_s, max(7, int(math.ceil(wait_asc_s / 10.0)) + 1))
+    t_eval_r = np.linspace(wait_asc_s, t_end, max(30, int(math.ceil((t_end - wait_asc_s) / 10.0)) + 1))
+    t_eval = np.concatenate([t_eval_w, t_eval_r[1:]])
+    y_eval = np.vstack([sol_w.sol(t_eval_w).T, sol.sol(t_eval_r[1:]).T])
     seg_asc = PropagationSegment(
         phase="powered_ascent_orbit_insertion",
         jd_tdb=jd0 + t_eval / SECONDS_PER_DAY,
@@ -1732,18 +1739,36 @@ def run_ce5t1(ephem, eg, mg) -> MissionResult:
     # EML2 Lissajous / Halo Insertion (2014-11-27) + ~2.5 revolutions (~37 days -> 2015-01-03)
 
     def _sm_halo_half(jd_s: float, r_s: np.ndarray, v_s: np.ndarray, m_r: float, cdir: float, rtol: float = 1e-9, method: str = "DOP853", save_dense: bool = True, use_fast: bool = False) -> PropagationSegment:
+        p_use = fast_sm if use_fast else prop
+        wait_h_s = 4.5 * SECONDS_PER_DAY
+        seg_w = p_use.propagate(
+            jd_s, r_s, v_s, wait_h_s, mass_kg=m_r, phase="eml2_lissajous_orbit",
+            rtol=rtol, atol=rtol, dense_step_s=3600.0, events=make_impact_events(ephem, jd_s),
+            method=method, save_dense=save_dense,
+        )
+        jd_w = seg_w.final_jd
+
         def xz_ev(t_s: float, y: np.ndarray) -> float:
-            if t_s < 4.5 * SECONDS_PER_DAY:
-                return -cdir
-            rm_c, vm_c = ephem.moon_geocentric_state(jd_s + t_s / SECONDS_PER_DAY)
+            rm_c, vm_c = ephem.moon_geocentric_state(jd_w + t_s / SECONDS_PER_DAY)
             return float(eme2000_to_synodic(y[:3], rm_c, vm_c, center="earth")[1])
         xz_ev.terminal = True
         xz_ev.direction = cdir
-        p_use = fast_sm if use_fast else prop
-        return p_use.propagate(
-            jd_s, r_s, v_s, 10.5 * SECONDS_PER_DAY, mass_kg=m_r, phase="eml2_lissajous_orbit",
-            rtol=rtol, atol=rtol, dense_step_s=3600.0, events=[xz_ev] + make_impact_events(ephem, jd_s),
+        seg_r = p_use.propagate(
+            jd_w, seg_w.final_r, seg_w.final_v, 10.5 * SECONDS_PER_DAY - wait_h_s,
+            mass_kg=seg_w.final_mass, phase="eml2_lissajous_orbit",
+            rtol=rtol, atol=rtol, dense_step_s=3600.0, events=[xz_ev] + make_impact_events(ephem, jd_w),
             method=method, save_dense=save_dense,
+        )
+        if not save_dense:
+            return seg_r
+        return PropagationSegment(
+            phase="eml2_lissajous_orbit",
+            jd_tdb=np.concatenate([seg_w.jd_tdb, seg_r.jd_tdb[1:]]),
+            r_km=np.vstack([seg_w.r_km, seg_r.r_km[1:]]),
+            v_kms=np.vstack([seg_w.v_kms, seg_r.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_w.mass_kg, seg_r.mass_kg[1:]]),
+            t_events=seg_r.t_events,
+            y_events=seg_r.y_events,
         )
 
     # Fly 2.5 revolutions (~37 days: 2014-11-27 -> 2015-01-03) in EML2 Lissajous/Halo with 7D finite burns
@@ -2081,18 +2106,35 @@ def run_queqiao(ephem, eg, mg) -> MissionResult:
         method: str = "DOP853",
         save_dense: bool = True,
     ) -> PropagationSegment:
+        wait_h_s = 4.5 * SECONDS_PER_DAY
+        seg_w = prop.propagate(
+            jd_start, r_start, v_start, wait_h_s,
+            mass_kg=m_ref, phase="halo_ref", rtol=rtol, atol=rtol,
+            dense_step_s=1800.0, method=method, save_dense=save_dense,
+        )
+        jd_w = seg_w.final_jd
+
         def xz_half(t_s: float, y: np.ndarray) -> float:
-            if t_s < 4.5 * SECONDS_PER_DAY:
-                return -cross_dir
-            rm_c, vm_c = ephem.moon_geocentric_state(jd_start + t_s / SECONDS_PER_DAY)
+            rm_c, vm_c = ephem.moon_geocentric_state(jd_w + t_s / SECONDS_PER_DAY)
             return float(eme2000_to_synodic(y[:3], rm_c, vm_c, center="earth")[1])
 
         xz_half.terminal = True
         xz_half.direction = cross_dir
-        return prop.propagate(
-            jd_start, r_start, v_start, 10.5 * SECONDS_PER_DAY,
-            mass_kg=m_ref, phase="halo_ref", rtol=rtol, atol=rtol,
+        seg_r = prop.propagate(
+            jd_w, seg_w.final_r, seg_w.final_v, 10.5 * SECONDS_PER_DAY - wait_h_s,
+            mass_kg=seg_w.final_mass, phase="halo_ref", rtol=rtol, atol=rtol,
             dense_step_s=1800.0, events=[xz_half], method=method, save_dense=save_dense,
+        )
+        if not save_dense:
+            return seg_r
+        return PropagationSegment(
+            phase="halo_ref",
+            jd_tdb=np.concatenate([seg_w.jd_tdb, seg_r.jd_tdb[1:]]),
+            r_km=np.vstack([seg_w.r_km, seg_r.r_km[1:]]),
+            v_kms=np.vstack([seg_w.v_kms, seg_r.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_w.mass_kg, seg_r.mass_kg[1:]]),
+            t_events=seg_r.t_events,
+            y_events=seg_r.y_events,
         )
 
     halo_waypoints: list[tuple[float, np.ndarray, np.ndarray]] = []

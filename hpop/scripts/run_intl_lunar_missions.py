@@ -34,7 +34,8 @@ from lunar_hpop.intl_lunar_missions import (
     run_slim_mission,
     run_smart1_mission,
 )
-from run_us_lunar_missions import _flatten_segments, _plot_mission, _write_csv, _write_oem
+from lunar_hpop.propagator import export_ccsds_oem
+from run_us_lunar_missions import _flatten_segments, _plot_mission, _write_csv
 
 
 def main() -> None:
@@ -96,7 +97,7 @@ def main() -> None:
             if res.converged:
                 rows = _flatten_segments(res.segments, ephem)
                 _write_csv(traj_dir / f"{mid}_full.csv", rows)
-                _write_oem(traj_dir / f"{mid}_full.oem", res.name_en, res.object_id, rows)
+                export_ccsds_oem(res.segments, traj_dir / f"{mid}_full.oem", res.name_en, res.object_id)
 
                 for br in res.branches:
                     b_rows = _flatten_segments(br.segments, ephem)

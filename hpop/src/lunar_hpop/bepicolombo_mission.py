@@ -710,7 +710,9 @@ def run_bepicolombo_mission(
 
     # --- 3. MTM Separation (2026-09-03) ---
     mass_pre_mtm_sep = mass
-    mass = max(sc.dry_mass_kg + 100.0, mass - mtm_dry_jettison_kg)
+    mass = mass - mtm_dry_jettison_kg
+    if mass <= sc.dry_mass_kg:
+        raise RuntimeError(f"BEPICOLOMBO post-MTM separation mass {mass:.1f} kg <= dry mass {sc.dry_mass_kg:.1f} kg")
     xe_used_kg = sc.mass_kg - mass_pre_mtm_sep
     print(
         f"  [BEPICOLOMBO] MTM Separation (2026-09-03): pre={mass_pre_mtm_sep:.1f} kg "

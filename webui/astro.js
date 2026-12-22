@@ -147,13 +147,16 @@ export function sampleSolarEphem(missionData, jdTdb) {
       f = denom > 0 ? (jdTdb - jds[i0]) / denom : 0.0;
     }
 
-    const s0 = se.sun_dir_eme2000[i0];
-    const s1 = se.sun_dir_eme2000[i1];
-    const sunDirEme = normalize3([
-      s0[0] + (s1[0] - s0[0]) * f,
-      s0[1] + (s1[1] - s0[1]) * f,
-      s0[2] + (s1[2] - s0[2]) * f,
-    ]);
+    let sunDirEme = [1, 0, 0];
+    if (Array.isArray(se.sun_dir_eme2000) && se.sun_dir_eme2000.length === n) {
+      const s0 = se.sun_dir_eme2000[i0];
+      const s1 = se.sun_dir_eme2000[i1];
+      sunDirEme = normalize3([
+        s0[0] + (s1[0] - s0[0]) * f,
+        s0[1] + (s1[1] - s0[1]) * f,
+        s0[2] + (s1[2] - s0[2]) * f,
+      ]);
+    }
 
     let moonHEme = null;
     if (Array.isArray(se.moon_h_eme2000) && se.moon_h_eme2000.length === n) {
@@ -405,4 +408,49 @@ export function marsBodyToEmeMatrix(jdTdb) {
     mat3MulMat3(rotX(Math.PI / 2.0 - delta0), rotZ(Math.PI / 2.0 + alpha0))
   );
   return mat3Transpose(emeToMars);
+}
+
+/**
+ * IAU 2015 Venus body-fixed -> EME2000/ICRF rotation matrix (3x3).
+ * Exact transpose of venus_rotation_matrix(jd_tdb) in lunar_hpop/time_frames.py.
+ */
+export function venusBodyToEmeMatrix(jdTdb) {
+  const d = jdTdb - JD_J2000;
+  const alpha0 = 272.76 * DEG2RAD;
+  const delta0 = 67.16 * DEG2RAD;
+  const w = mod360(160.20 - 1.4813688 * d) * DEG2RAD;
+
+  const emeToVenus = mat3MulMat3(
+    rotZ(w),
+    mat3MulMat3(rotX(Math.PI / 2.0 - delta0), rotZ(Math.PI / 2.0 + alpha0))
+  );
+  return mat3Transpose(emeToVenus);
+}
+
+/**
+ * IAU 2015 Mercury body-fixed -> EME2000/ICRF rotation matrix (3x3).
+ * Exact transpose of mercury_rotation_matrix(jd_tdb) in lunar_hpop/time_frames.py.
+ */
+export function mercuryBodyToEmeMatrix(jdTdb) {
+  const d = jdTdb - JD_J2000;
+  const t = d / 36525.0;
+  const alpha0 = (281.0103 - 0.0328 * t) * DEG2RAD;
+  const delta0 = (61.4155 - 0.0049 * t) * DEG2RAD;
+  const m1 = (174.7910857 + 4.092335 * d) * DEG2RAD;
+  const wDeg = mod360(
+    329.5988
+      + 6.1385108 * d
+      + 0.01067257 * Math.sin(m1)
+      - 0.00112309 * Math.sin(2.0 * m1)
+      - 0.00011040 * Math.sin(3.0 * m1)
+      - 0.00002539 * Math.sin(4.0 * m1)
+      - 0.00000571 * Math.sin(5.0 * m1)
+  );
+  const w = wDeg * DEG2RAD;
+
+  const emeToMercury = mat3MulMat3(
+    rotZ(w),
+    mat3MulMat3(rotX(Math.PI / 2.0 - delta0), rotZ(Math.PI / 2.0 + alpha0))
+  );
+  return mat3Transpose(emeToMercury);
 }

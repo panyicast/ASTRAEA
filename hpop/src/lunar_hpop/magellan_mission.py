@@ -247,13 +247,31 @@ def _find_next_venus_apsis(
     direction = 1.0 if apsis.lower().startswith("p") else -1.0
 
     def ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < min_wait_s:
-            return -direction * 1e6
         return float(np.dot(y[:3], y[3:6]))
 
     ev.terminal = True
     ev.direction = direction
 
+    wait_s = min(max(0.0, min_wait_s), max_dt_s)
+    if wait_s > 0.0 and wait_s < max_dt_s:
+        seg_wait = prop_v.propagate(
+            jd0, r0, v0, wait_s, mass_kg=mass_kg,
+            phase=phase, rtol=rtol, atol=atol, dense_step_s=dense_step_s,
+        )
+        seg_rem = prop_v.propagate(
+            seg_wait.final_jd, seg_wait.final_r, seg_wait.final_v, max_dt_s - wait_s,
+            mass_kg=seg_wait.final_mass, phase=phase, rtol=rtol, atol=atol,
+            dense_step_s=dense_step_s, events=[ev],
+        )
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=np.concatenate([seg_wait.jd_tdb, seg_rem.jd_tdb[1:]]),
+            r_km=np.vstack([seg_wait.r_km, seg_rem.r_km[1:]]),
+            v_kms=np.vstack([seg_wait.v_kms, seg_rem.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_wait.mass_kg, seg_rem.mass_kg[1:]]),
+            t_events=seg_rem.t_events,
+            y_events=seg_rem.y_events,
+        )
     return prop_v.propagate(
         jd0, r0, v0, max_dt_s, mass_kg=mass_kg,
         phase=phase, rtol=rtol, atol=atol, dense_step_s=dense_step_s,
@@ -920,7 +938,7 @@ def run_magellan_mission(
         "launch_utc": utc_launch,
         "voi_utc": jd_tdb_to_utc_iso(jd_voi_p),
         "end_utc": jd_tdb_to_utc_iso(seg_sci.final_jd),
-        "converged": True,
+        "converged": bool(len(segments) > 0 and final_mass_kg >= dry_mass_kg - 0.5 and sci_hp > 0.0 and coe_sci["e"] < 1.0),
         "c3_km2_s2": round(c3_report, 3),
         "c3_lambert_km2_s2": round(c3_km2_s2, 3),
         "v_inf_arrival_kms": round(v_inf_arr_kms, 4),

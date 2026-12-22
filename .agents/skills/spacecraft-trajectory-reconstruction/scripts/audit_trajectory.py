@@ -24,6 +24,7 @@ import csv
 import json
 import math
 import pathlib
+import re
 import sys
 from typing import Any
 
@@ -31,27 +32,43 @@ import numpy as np
 
 GM_EARTH = 398600.4418
 GM_MOON = 4902.800066
+GM_VENUS = 324858.592
+GM_MARS = 42828.375214
+GM_MERCURY = 22032.09
+GM_JUPITER = 126686534.0
+GM_SATURN = 37931187.0
+GM_URANUS = 5793939.0
+GM_NEPTUNE = 6836529.0
+GM_SUN = 132712440041.93938
+
 R_EARTH = 6378.137
+R_EARTH_POLAR = 6356.752
 R_MOON = 1737.4
 R_VENUS = 6051.8
 R_MARS = 3396.19
+R_MARS_POLAR = 3376.2
 R_MERCURY = 2439.7
 R_JUPITER = 71492.0
+R_JUPITER_POLAR = 66854.0
 R_SATURN = 60268.0
+R_SATURN_POLAR = 54364.0
 R_URANUS = 25559.0
+R_URANUS_POLAR = 24973.0
 R_NEPTUNE = 24764.0
+R_NEPTUNE_POLAR = 24341.0
 R_SUN = 695700.0
 SECONDS_PER_DAY = 86400.0
 
-OPTIONAL_PLANET_COLS: list[tuple[str, str, float]] = [
-    ("r_venus_km", "Venus", R_VENUS),
-    ("r_mars_km", "Mars", R_MARS),
-    ("r_mercury_km", "Mercury", R_MERCURY),
-    ("r_jupiter_km", "Jupiter", R_JUPITER),
-    ("r_saturn_km", "Saturn", R_SATURN),
-    ("r_uranus_km", "Uranus", R_URANUS),
-    ("r_neptune_km", "Neptune", R_NEPTUNE),
-    ("r_sun_km", "Sun", R_SUN),
+# (col_name, body_name, polar_radius_km, gm_km3_s2, close_orbit_cutoff_km)
+OPTIONAL_PLANET_COLS: list[tuple[str, str, float, float, float]] = [
+    ("r_venus_km", "Venus", R_VENUS, GM_VENUS, 20000.0),
+    ("r_mars_km", "Mars", R_MARS_POLAR, GM_MARS, 15000.0),
+    ("r_mercury_km", "Mercury", R_MERCURY, GM_MERCURY, 12000.0),
+    ("r_jupiter_km", "Jupiter", R_JUPITER_POLAR, GM_JUPITER, 350000.0),
+    ("r_saturn_km", "Saturn", R_SATURN_POLAR, GM_SATURN, 300000.0),
+    ("r_uranus_km", "Uranus", R_URANUS_POLAR, GM_URANUS, 120000.0),
+    ("r_neptune_km", "Neptune", R_NEPTUNE_POLAR, GM_NEPTUNE, 120000.0),
+    ("r_sun_km", "Sun", R_SUN, GM_SUN, 15000000.0),
 ]
 
 REQUIRED_COLS = [
@@ -73,12 +90,18 @@ NUMERIC_COLS = [c for c in REQUIRED_COLS if c not in ("epoch_utc", "phase")]
 
 SURFACE_KEYWORDS = ("surface", "sampling", "stay", "landed", "descent", "ascent", "touchdown")
 MASS_GAIN_KEYWORDS = ("dock", "rendezvous", "rejoin", "mate", "capture_sample", "sample_transfer")
-IMPACT_KEYWORDS = ("impact", "reentry", "entry", "landing", "touchdown", "crash", "splashdown", "ei")
+IMPACT_KEYWORDS = ("impact", "reentry", "entry", "landing", "touchdown", "crash", "splashdown")
+_IMPACT_WORD_RE = re.compile(r"(?:^|_)ei(?:_|$)")
 
 
 def _has_keyword(phase: str, keywords: tuple[str, ...]) -> bool:
     p = phase.lower()
     return any(k in p for k in keywords)
+
+
+def _is_impact_phase(phase: str) -> bool:
+    p = phase.lower()
+    return _has_keyword(p, IMPACT_KEYWORDS) or bool(_IMPACT_WORD_RE.search(p))
 
 
 def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[str, Any]:
@@ -110,7 +133,7 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
         }
 
     present_planet_cols = [item for item in OPTIONAL_PLANET_COLS if item[0] in fieldnames]
-    active_numeric_cols = NUMERIC_COLS + [col for col, _, _ in present_planet_cols]
+    active_numeric_cols = NUMERIC_COLS + [col for col, _, _, _, _ in present_planet_cols]
 
     phases = [r["phase"] for r in raw_rows]
     cols: dict[str, np.ndarray] = {}
@@ -176,12 +199,12 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
             f"Unexpected mass increase at {len(unexpected_gains)} step(s): " + ", ".join(unexpected_gains[:5])
         )
 
-    # 5. Sub-surface penetration (5 km tolerance; allow terminal impact/landing sample if close)
-    earth_pen = np.where(r_earth < R_EARTH - 5.0)[0]
+    # 5. Sub-surface penetration (polar radius - 5 km tolerance; allow terminal impact/landing sample if close)
+    earth_pen = np.where(r_earth < R_EARTH_POLAR - 5.0)[0]
     if len(earth_pen) > 0:
         bad_e = [
             int(i) for i in earth_pen
-            if not (i == n - 1 and _has_keyword(phases[i], IMPACT_KEYWORDS) and r_earth[i] >= R_EARTH - 25.0)
+            if not (i == n - 1 and _is_impact_phase(phases[i]) and r_earth[i] >= R_EARTH_POLAR - 25.0)
         ]
         if bad_e:
             examples = [f"row {i} (r={r_earth[i]:.2f} km, {phases[i]})" for i in bad_e[:5]]
@@ -191,21 +214,21 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
     if len(moon_pen) > 0:
         bad_m = [
             int(i) for i in moon_pen
-            if not (i == n - 1 and _has_keyword(phases[i], IMPACT_KEYWORDS) and r_moon[i] >= R_MOON - 25.0)
+            if not (i == n - 1 and _is_impact_phase(phases[i]) and r_moon[i] >= R_MOON - 25.0)
         ]
         if bad_m:
             examples = [f"row {i} (r={r_moon[i]:.2f} km, {phases[i]})" for i in bad_m[:5]]
             errors.append(f"Moon sub-surface penetration at {len(bad_m)} row(s): " + ", ".join(examples))
 
     min_r_planets: dict[str, float] = {}
-    for col_name, body_name, r_body in present_planet_cols:
+    for col_name, body_name, r_body, _gm_body, _cutoff in present_planet_cols:
         r_body_arr = cols[col_name]
         min_r_planets[body_name.lower()] = round(float(np.min(r_body_arr)), 2)
         body_pen = np.where(r_body_arr < r_body - 5.0)[0]
         if len(body_pen) > 0:
             bad_b = [
                 int(i) for i in body_pen
-                if not (i == n - 1 and _has_keyword(phases[i], IMPACT_KEYWORDS) and r_body_arr[i] >= r_body - 25.0)
+                if not (i == n - 1 and _is_impact_phase(phases[i]) and r_body_arr[i] >= r_body - 25.0)
             ]
             if bad_b:
                 examples = [f"row {i} (r={r_body_arr[i]:.2f} km, {phases[i]})" for i in bad_b[:5]]
@@ -256,6 +279,19 @@ def audit_csv(csv_path: pathlib.Path, dry_mass_kg: float | None = None) -> dict[
                         alias_examples.append(
                             f"row {i}->{i+1} (Earth r={re_min:.0f}km, dt={step_s:.0f}s > 0.35*T={0.35*t_local:.0f}s, {p0})"
                         )
+            else:
+                for col_name, body_name, r_body, gm_body, cutoff_km in present_planet_cols:
+                    rb_arr = cols[col_name]
+                    rb_min = min(float(rb_arr[i]), float(rb_arr[i + 1]))
+                    if rb_min < cutoff_km:
+                        t_local = 2.0 * math.pi * math.sqrt((max(rb_min, r_body) ** 3) / gm_body)
+                        if step_s > 0.35 * t_local:
+                            alias_count += 1
+                            if len(alias_examples) < 5:
+                                alias_examples.append(
+                                    f"row {i}->{i+1} ({body_name} r={rb_min:.0f}km, dt={step_s:.0f}s > 0.35*T={0.35*t_local:.0f}s, {p0})"
+                                )
+                        break
 
     if alias_count > 0:
         warnings.append(

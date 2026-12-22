@@ -67,7 +67,17 @@ def check_registry() -> list[str]:
             bad_rows = [i for i, row in enumerate(phase_reg) if not (isinstance(row, list) and len(row) == 4)]
             if bad_rows:
                 errors.append(f"phase_styles.json malformed rows: {bad_rows[:10]}")
-            print(f"[CHECK] Registry phase_styles={len(phase_reg)} rules")
+            seen_keys: set[str] = set()
+            dup_keys: list[str] = []
+            for row in phase_reg:
+                if isinstance(row, list) and len(row) == 4:
+                    kl = str(row[0]).lower()
+                    if kl in seen_keys:
+                        dup_keys.append(kl)
+                    seen_keys.add(kl)
+            if dup_keys:
+                errors.append(f"phase_styles.json duplicate keys ({len(dup_keys)}): {dup_keys[:10]}")
+            print(f"[CHECK] Registry phase_styles={len(phase_reg)} rules (duplicates={len(dup_keys)})")
 
     return errors
 
@@ -116,6 +126,8 @@ def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
     raw_phase_fallbacks: list[str] = []
     missing_images: list[str] = []
     schema_missing: list[str] = []
+    missing_maneuver_jds: list[str] = []
+    traj_integrity_issues: list[str] = []
 
     for mid in catalog_ids:
         mp = MISSIONS_DIR / f"{mid}.json"
@@ -136,12 +148,27 @@ def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
                 or traj.get("points")
                 or []
             )
+            if n_pts > 0:
+                for tk, tv in traj.items():
+                    if isinstance(tv, list) and len(tv) != n_pts:
+                        traj_integrity_issues.append(f"{mid}.trajectory.{tk}(len={len(tv)}!={n_pts})")
+                jd_arr = traj.get("jd")
+                if isinstance(jd_arr, list) and len(jd_arr) > 1:
+                    for idx_j in range(len(jd_arr) - 1):
+                        if jd_arr[idx_j + 1] < jd_arr[idx_j]:
+                            traj_integrity_issues.append(f"{mid}.trajectory.jd(non-monotonic@{idx_j})")
+                            break
         elif isinstance(traj, list):
             n_pts = len(traj)
         else:
             n_pts = 0
         if n_pts == 0:
             schema_missing.append(f"{mid}.trajectory(empty)")
+
+        for b_idx, mv in enumerate(data.get("maneuvers", []) or []):
+            jd_val = mv.get("jd") if isinstance(mv, dict) else None
+            if not isinstance(jd_val, (int, float)):
+                missing_maneuver_jds.append(f"{mid}:maneuver[{b_idx}]")
 
         for ph in data.get("phases", []):
             pid = str(ph.get("phase") or ph.get("id") or "")
@@ -164,10 +191,15 @@ def check_webui_catalog_and_missions() -> tuple[list[str], set[str]]:
         errors.append(f"Raw snake_case phase fallbacks ({len(raw_phase_fallbacks)}): {raw_phase_fallbacks[:10]}")
     if missing_images:
         errors.append(f"Missing spacecraft image files ({len(missing_images)}): {missing_images[:10]}")
+    if missing_maneuver_jds:
+        errors.append(f"Maneuvers missing numeric jd ({len(missing_maneuver_jds)}): {missing_maneuver_jds[:10]}")
+    if traj_integrity_issues:
+        errors.append(f"Trajectory integrity violations ({len(traj_integrity_issues)}): {traj_integrity_issues[:10]}")
 
     print(
         f"[CHECK] WebUI catalog={len(catalog_ids)}, disk_json={len(disk_ids)}, "
-        f"raw_phase_fallbacks={len(raw_phase_fallbacks)}, missing_images={len(missing_images)}"
+        f"raw_phase_fallbacks={len(raw_phase_fallbacks)}, missing_images={len(missing_images)}, "
+        f"missing_mv_jd={len(missing_maneuver_jds)}, traj_issues={len(traj_integrity_issues)}"
     )
     return errors, catalog_set
 

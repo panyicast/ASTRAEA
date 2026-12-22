@@ -9,9 +9,6 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-venv_sp = ROOT / ".venv" / "Lib" / "site-packages"
-if venv_sp.exists():
-    sys.path.insert(1, str(venv_sp))
 
 from lunar_hpop.artemis_missions import (
     plot_artemis_mission,

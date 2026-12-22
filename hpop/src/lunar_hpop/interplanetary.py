@@ -42,6 +42,8 @@ def solve_lambert_universal(
 
     Returns (v1_kms, v2_kms) in the same inertial frame as r1, r2.
     """
+    if tof_s <= 0.0:
+        raise ValueError(f"Lambert TOF must be positive, got {tof_s}")
     r1 = np.asarray(r1, dtype=float)
     r2 = np.asarray(r2, dtype=float)
     r1_mag = float(np.linalg.norm(r1))
@@ -73,21 +75,16 @@ def solve_lambert_universal(
     # Bracket z where y(z) > 0 and tof(z) crosses tof_s
     z_low = -4.0 * math.pi * math.pi
     z_high = 4.0 * math.pi * math.pi - 1e-3
-    # Ensure y(z_low) > 0 (bounded iterations to prevent float64 stalls)
-    for _ in range(120):
-        if tof_of_z(z_low)[1] > 0.0 or (z_high - z_low) < 1e-14:
-            break
-        z_low = 0.5 * (z_low + z_high)
     # Dynamically expand z_low downward for fast hyperbolic transfers
     t_lo, y_lo, _, _ = tof_of_z(z_low)
     for _ in range(40):
         if y_lo <= 0.0 or t_lo <= tof_s or z_low < -1e6:
             break
-        z_cand = z_low * 2.0
+        z_cand = min(z_low * 2.0, -1.0)
         t_c, y_c, _, _ = tof_of_z(z_cand)
+        z_low, t_lo, y_lo = z_cand, t_c, y_c
         if y_c <= 0.0:
             break
-        z_low, t_lo, y_lo = z_cand, t_c, y_c
     # Bracket upper bound strictly (bounded iterations)
     t_hi, _, _, _ = tof_of_z(z_high)
     z_max = (2.0 * math.pi) ** 2

@@ -205,6 +205,43 @@ const MAT = {
     depthWrite: false,
     side: THREE.DoubleSide,
   }),
+  whiteCeramic: new THREE.MeshStandardMaterial({
+    color: 0xf8fafc,
+    metalness: 0.08,
+    roughness: 0.32,
+  }),
+  whitePaint: new THREE.MeshStandardMaterial({
+    color: 0xeef2f6,
+    metalness: 0.12,
+    roughness: 0.48,
+  }),
+  darkMetal: new THREE.MeshStandardMaterial({
+    color: 0x334155,
+    metalness: 0.78,
+    roughness: 0.38,
+  }),
+  solarBlue: new THREE.MeshStandardMaterial({
+    map: solarTex,
+    color: 0x3b82f6,
+    metalness: 0.38,
+    roughness: 0.24,
+    emissive: 0x1e3a8a,
+    emissiveIntensity: 0.25,
+  }),
+  amberAccent: new THREE.MeshStandardMaterial({
+    color: 0xf59e0b,
+    metalness: 0.72,
+    roughness: 0.34,
+    emissive: 0x78350f,
+    emissiveIntensity: 0.18,
+  }),
+  blueAccent: new THREE.MeshStandardMaterial({
+    color: 0x2563eb,
+    metalness: 0.42,
+    roughness: 0.36,
+    emissive: 0x1e3a8a,
+    emissiveIntensity: 0.14,
+  }),
 };
 
 for (const mat of Object.values(MAT)) {

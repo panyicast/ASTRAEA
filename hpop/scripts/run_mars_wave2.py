@@ -49,7 +49,7 @@ from lunar_hpop.propagator import (
     HPOPPropagator,
     PropagationSegment,
     export_ccsds_oem,
-    export_outer_planet_trajectory_csv,
+    export_mars_trajectory_csv,
 )
 from lunar_hpop.time_frames import jd_tdb_to_utc_iso, utc_to_jd_tdb
 
@@ -195,7 +195,7 @@ def _save_outputs(
     total_dv_ms: float = 0.0,
 ) -> dict[str, Any]:
     traj_csv = ROOT / "outputs" / "trajectories" / f"{mid}_full.csv"
-    export_outer_planet_trajectory_csv(segments, fm_sun, traj_csv, max_points_per_phase=2400)
+    export_mars_trajectory_csv(segments, fm_sun, traj_csv, max_points_per_phase=2400)
 
     only_segs = [seg for seg, _ in segments]
     oem_path = ROOT / "outputs" / "oem" / f"{mid}.oem"

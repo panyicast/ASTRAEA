@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
   <title>ASTRAEA · 嫦娥五号全周期高精度动力学重构宣传片</title>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" integrity="sha384-qOubuRxWZ0I7rXTjcuhcKNHKvPM7q0ztN8/82sJnxnyKS0OXTeB5FsIcysc2T9EY" crossorigin="anonymous" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js" integrity="sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP" crossorigin="anonymous" />
   <script type="importmap">
     {
       "imports": {
@@ -682,7 +684,7 @@
     // Spacecraft 3D Model
     const scWrapper = new THREE.Group();
     const scAssembly = createSpacecraftAssembly({ mission_id: "07_CE5", name_en: "Chang'e-5" }, "primary");
-    const scModel = scAssembly?.group || scAssembly;
+    const scModel = scAssembly?.model || scAssembly;
     scWrapper.add(scModel);
 
     // Burn Plume + Halo around spacecraft

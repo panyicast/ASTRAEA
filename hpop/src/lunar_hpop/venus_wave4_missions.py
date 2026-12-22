@@ -667,15 +667,20 @@ def reconstruct_venera_13(
     v_v0 = v_soi_in - v_vs_in
 
     def ev_vsoi_out(t: float, y: np.ndarray) -> float:
-        if t < 1800.0:
-            return -1.0
         return float(np.linalg.norm(y[:3])) - VENUS_SOI_APPROX_KM
     ev_vsoi_out.terminal = True  # type: ignore[attr-defined]
     ev_vsoi_out.direction = 1.0  # type: ignore[attr-defined]
 
-    seg_vfb = prop_v.propagate(
-        jd_soi_in, r_v0, v_v0, 6.0 * SECONDS_PER_DAY,
+    seg_vfb_wait = prop_v.propagate(
+        jd_soi_in, r_v0, v_v0, 1800.0,
         mass_kg=m_soi_in, phase="venus_flyby",
+        rtol=1e-11, atol=1e-11, dense_step_s=300.0,
+    )
+    segments.append((seg_vfb_wait, "venus"))
+    seg_vfb = prop_v.propagate(
+        seg_vfb_wait.final_jd, seg_vfb_wait.final_r, seg_vfb_wait.final_v,
+        6.0 * SECONDS_PER_DAY - 1800.0,
+        mass_kg=seg_vfb_wait.final_mass, phase="venus_flyby",
         rtol=1e-11, atol=1e-11, dense_step_s=300.0, events=[ev_vsoi_out],
     )
     segments.append((seg_vfb, "venus"))
@@ -906,15 +911,20 @@ def reconstruct_vega_2(
     v_v0 = v_soi_in - v_vs_in
 
     def ev_vsoi_out(t: float, y: np.ndarray) -> float:
-        if t < 1800.0:
-            return -1.0
         return float(np.linalg.norm(y[:3])) - VENUS_SOI_APPROX_KM
     ev_vsoi_out.terminal = True  # type: ignore[attr-defined]
     ev_vsoi_out.direction = 1.0  # type: ignore[attr-defined]
 
-    seg_vga = prop_v.propagate(
-        jd_soi_in, r_v0, v_v0, 6.0 * SECONDS_PER_DAY,
+    seg_vga_wait = prop_v.propagate(
+        jd_soi_in, r_v0, v_v0, 1800.0,
         mass_kg=m_soi_in, phase="venus_flyby",
+        rtol=1e-11, atol=1e-11, dense_step_s=300.0,
+    )
+    segments.append((seg_vga_wait, "venus"))
+    seg_vga = prop_v.propagate(
+        seg_vga_wait.final_jd, seg_vga_wait.final_r, seg_vga_wait.final_v,
+        6.0 * SECONDS_PER_DAY - 1800.0,
+        mass_kg=seg_vga_wait.final_mass, phase="venus_flyby",
         rtol=1e-11, atol=1e-11, dense_step_s=300.0, events=[ev_vsoi_out],
     )
     segments.append((seg_vga, "venus"))

@@ -33,7 +33,7 @@ from lunar_hpop.constants import R_EARTH, R_MOON
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.gravity import SphericalHarmonicsGravity
 from lunar_hpop.missions import MissionResult
-from lunar_hpop.propagator import PropagationSegment
+from lunar_hpop.propagator import PropagationSegment, export_ccsds_oem
 from lunar_hpop.time_frames import jd_tdb_to_utc_iso
 from lunar_hpop.us_lunar_missions import (
     run_clementine_mission,
@@ -112,34 +112,6 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)
-
-
-def _write_oem(path: Path, object_name: str, object_id: str, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    t_start = rows[0]["epoch_utc"].rstrip("Z")
-    t_stop = rows[-1]["epoch_utc"].rstrip("Z")
-    with path.open("w", encoding="utf-8") as f:
-        f.write("CCSDS_OEM_VERS = 2.0\n")
-        f.write(f"CREATION_DATE  = {now_iso}\n")
-        f.write("ORIGINATOR     = LUNAR_HPOP\n\n")
-        f.write("META_START\n")
-        f.write(f"OBJECT_NAME    = {object_name}\n")
-        f.write(f"OBJECT_ID      = {object_id}\n")
-        f.write("CENTER_NAME    = EARTH\n")
-        f.write("REF_FRAME      = EME2000\n")
-        f.write("TIME_SYSTEM    = UTC\n")
-        f.write(f"START_TIME     = {t_start}\n")
-        f.write(f"STOP_TIME      = {t_stop}\n")
-        f.write("INTERPOLATION  = HERMITE\n")
-        f.write("INTERPOLATION_DEGREE = 7\n")
-        f.write("META_STOP\n\n")
-        for row in rows:
-            t = row["epoch_utc"].rstrip("Z")
-            f.write(
-                f"{t} {row['x_eme2000_km']} {row['y_eme2000_km']} {row['z_eme2000_km']} "
-                f"{row['vx_eme2000_kms']} {row['vy_eme2000_kms']} {row['vz_eme2000_kms']}\n"
-            )
 
 
 def _plot_mission(res: MissionResult, ephem: DE440Ephemeris, out_png: Path) -> None:
@@ -256,7 +228,7 @@ def main() -> None:
 
         rows = _flatten_segments(res.segments, ephem)
         _write_csv(traj_dir / f"{mid}_full.csv", rows)
-        _write_oem(traj_dir / f"{mid}_full.oem", res.name_en, res.object_id, rows)
+        export_ccsds_oem(res.segments, traj_dir / f"{mid}_full.oem", res.name_en, res.object_id)
 
         for br in res.branches:
             b_rows = _flatten_segments(br.segments, ephem)

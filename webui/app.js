@@ -9,8 +9,10 @@ import {
   marsBodyToEmeMatrix,
   mat3MulMat3,
   mat3MulVec,
+  mercuryBodyToEmeMatrix,
   moonBodyToEmeMatrix,
   sampleSolarEphem,
+  venusBodyToEmeMatrix,
 } from "./astro.js?v=5";
 import {
   applyStaticI18n,
@@ -49,6 +51,13 @@ function safeHref(url) {
   const trimmed = url.trim();
   if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
   return "#";
+}
+
+function safeCssColor(color, fallback = "#38bdf8") {
+  if (typeof color !== "string") return fallback;
+  const trimmed = color.trim();
+  if (/^#[0-9a-fA-F]{3,8}$/.test(trimmed)) return trimmed;
+  return fallback;
 }
 
 function isInnerMission(m) {
@@ -1039,7 +1048,7 @@ function disposeObjectTree(root) {
   while (root.children.length > 0) {
     const child = root.children.pop();
     child.traverse((node) => {
-      if (node.geometry) node.geometry.dispose();
+      if (node.geometry && !node.isSprite && !node.geometry.userData?.shared) node.geometry.dispose();
       if (node.material) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
         mats.forEach((mat) => {
@@ -1218,7 +1227,7 @@ function clearGroup(group) {
     if (child.children && child.children.length > 0) {
       clearGroup(child);
     }
-    if (child.geometry && !child.geometry.userData?.shared && typeof child.geometry.dispose === "function") {
+    if (child.geometry && !child.isSprite && !child.geometry.userData?.shared && typeof child.geometry.dispose === "function") {
       child.geometry.dispose();
     }
     if (child.material) {
@@ -2001,10 +2010,28 @@ function updateAtProgress(skipViewScales = false) {
   sunSprite.position.copy(_sunDirThree).multiplyScalar(2500);
   atmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
   atmoRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
-  marsAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  if (state.frame === "HELIO") {
+    if (marsGroup.position.lengthSq() > 1e-6) {
+      marsAtmoMat.uniforms.uSunDir.value.copy(marsGroup.position).negate().normalize();
+    } else {
+      marsAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+    }
+    if (mercuryGroup.position.lengthSq() > 1e-6) {
+      mercuryRimMat.uniforms.uSunDir.value.copy(mercuryGroup.position).negate().normalize();
+    } else {
+      mercuryRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
+    }
+    if (venusGroup.position.lengthSq() > 1e-6) {
+      venusAtmoMat.uniforms.uSunDir.value.copy(venusGroup.position).negate().normalize();
+    } else {
+      venusAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+    }
+  } else {
+    marsAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+    mercuryRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
+    venusAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
+  }
   marsAtmoGroup.visible = state.showAtmosphere;
-  mercuryRimMat.uniforms.uSunDir.value.copy(_sunDirThree);
-  venusAtmoMat.uniforms.uSunDir.value.copy(_sunDirThree);
   venusAtmoGroup.visible = state.showAtmosphere;
 
   _rotMat4.set(...astroMat3ToThreeElements(rFrame));
@@ -2024,6 +2051,14 @@ function updateAtProgress(skipViewScales = false) {
   const rMarsToFrame = mat3MulMat3(rFrame, rMarsToEme);
   _marsMat4.set(...astroMat3ToThreeElements(rMarsToFrame));
   marsGroup.quaternion.setFromRotationMatrix(_marsMat4);
+
+  const rVenusToFrame = mat3MulMat3(rFrame, venusBodyToEmeMatrix(jd));
+  _marsMat4.set(...astroMat3ToThreeElements(rVenusToFrame));
+  venusGroup.quaternion.setFromRotationMatrix(_marsMat4);
+
+  const rMercToFrame = mat3MulMat3(rFrame, mercuryBodyToEmeMatrix(jd));
+  _marsMat4.set(...astroMat3ToThreeElements(rMercToFrame));
+  mercuryGroup.quaternion.setFromRotationMatrix(_marsMat4);
 
   const activeState = {
     group: scGroup,
@@ -2663,7 +2698,7 @@ function renderPhaseLegend() {
     .map(
       (ph, idx) => `
     <div class="phase-item" data-phase-idx="${idx}">
-      <input type="checkbox" ${state.hiddenPhases.has(idx) ? "" : "checked"} data-toggle-idx="${idx}" />
+      <input type="checkbox" aria-label="${escapeHtml(pick(ph, "name_cn", "name_en"))}" ${state.hiddenPhases.has(idx) ? "" : "checked"} data-toggle-idx="${idx}" />
       <span class="phase-swatch" style="background:${escapeHtml(ph.color)};color:${escapeHtml(ph.color)}"></span>
       <span class="phase-label" title="${escapeHtml(ph.name_cn)} (${escapeHtml(ph.name_en)})">${escapeHtml(pick(ph, "name_cn", "name_en"))}</span>
       <span class="phase-dur">${ph.duration_h >= 24 ? (ph.duration_h / 24).toFixed(1) + "d" : ph.duration_h.toFixed(1) + "h"}</span>
@@ -3176,7 +3211,7 @@ function renderDossier() {
               const pct = Math.max(1.2, ((Number(p.duration_h) || 0) / totalPhaseHours) * 100);
               const name = pick(p, "name_cn", "name_en");
               const durTxt = p.duration_h >= 24 ? `${(p.duration_h / 24).toFixed(1)} d` : `${Number(p.duration_h || 0).toFixed(1)} h`;
-              return `<div class="stacked-seg clickable" data-jump-phase="${idx}" style="width:${pct.toFixed(2)}%;background:${p.color}" title="${name} · ${durTxt}"></div>`;
+              return `<div class="stacked-seg clickable" data-jump-phase="${idx}" style="width:${pct.toFixed(2)}%;background:${safeCssColor(p.color)}" title="${escapeHtml(name)} · ${escapeHtml(durTxt)}"></div>`;
             })
             .join("")}
         </div>
@@ -3197,13 +3232,13 @@ function renderDossier() {
             return `
             <div class="branch-card">
               <div class="branch-card-left">
-                <span class="branch-dot" style="background:${b.color || "#38bdf8"}"></span>
+                <span class="branch-dot" style="background:${safeCssColor(b.color, "#38bdf8")}"></span>
                 <div style="min-width:0;">
-                  <div class="branch-name">${getBranchDisplayName(m, b)} <span class="badge ${b.is_primary ? "badge-cyan" : "badge-emerald"}" style="padding:1px 6px;font-size:10px;margin-left:4px;">${b.is_primary ? t("branch_primary_tag") : t("branch_sub_tag")}</span></div>
+                  <div class="branch-name">${escapeHtml(getBranchDisplayName(m, b))} <span class="badge ${b.is_primary ? "badge-cyan" : "badge-emerald"}" style="padding:1px 6px;font-size:10px;margin-left:4px;">${b.is_primary ? t("branch_primary_tag") : t("branch_sub_tag")}</span></div>
                   <div class="branch-meta">${typeof bTof === "number" ? bTof.toFixed(2) + " d" : "—"} · ${bPhases} ${t("unit_phases")} · ${bBurns} burns</div>
                 </div>
               </div>
-              <button type="button" class="jump-3d-btn" data-jump-branch="${b.branch_id}">${t("branch_view_3d")}</button>
+              <button type="button" class="jump-3d-btn" data-jump-branch="${escapeHtml(b.branch_id)}">${t("branch_view_3d")}</button>
             </div>`;
           })
           .join("")}
@@ -3265,10 +3300,10 @@ function renderDossier() {
       <div class="hero-body">
         <div class="hero-info">
           <div class="hero-meta-row">
-            <span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${escapeHtml(localizeDataText(m.country))} · ${escapeHtml(localizeDataText(m.agency))}</strong></span>
-            <span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${escapeHtml(m.cospar_id)}</strong></span>
-            <span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${escapeHtml(localizeDataText(m.launch_vehicle))}</strong></span>
-            <span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${escapeHtml(localizeDataText(m.launch_site))}</strong></span>
+            ${[m.country, m.agency].filter(Boolean).length ? `<span class="meta-chip">${ico("agency")}${t("meta_agency")}<strong>${escapeHtml([m.country, m.agency].filter(Boolean).map((x) => localizeDataText(x)).join(" · "))}</strong></span>` : ""}
+            ${m.cospar_id ? `<span class="meta-chip">${ico("sat")}COSPAR <strong class="mono">${escapeHtml(m.cospar_id)}</strong></span>` : ""}
+            ${m.launch_vehicle ? `<span class="meta-chip">${ico("rocket")}${t("meta_lv")}<strong>${escapeHtml(localizeDataText(m.launch_vehicle))}</strong></span>` : ""}
+            ${m.launch_site ? `<span class="meta-chip">${ico("pin")}${t("meta_site")}<strong>${escapeHtml(localizeDataText(m.launch_site))}</strong></span>` : ""}
             <span class="meta-chip">${ico("calendar")}${t("meta_launch")}<strong class="mono">${escapeHtml(m.launch_utc)}</strong></span>
             <span class="meta-chip">${ico("orbit")}${t("meta_orbit_type")}<strong>${escapeHtml(pick(m, "orbit_type_cn", "orbit_type_en"))}</strong></span>
           </div>
@@ -3322,7 +3357,7 @@ function renderDossier() {
           <span class="kpi-icon emerald">${ico("altitude")}</span>
         </div>
         <div class="kpi-val">${helioDeepMode ? `${fmtNum(finalDistAu, 2)} AU` : `${fmtNum(marsMode ? met.min_mars_alt_km : mercMode ? met.min_mercury_alt_km : venMode ? met.min_venus_alt_km : met.min_lunar_alt_km)} km`}</div>
-        <div class="kpi-sub">${helioDeepMode ? escapeHtml(met.science_orbit_label || (met.min_sun_au ? `min Sun ${fmtNum(met.min_sun_au, 3)} AU` : "")) : innerMode ? escapeHtml(met.science_orbit_label || (met.min_sun_au ? `min Sun ${fmtNum(met.min_sun_au, 3)} AU` : "")) : marsMode ? escapeHtml(marsOrbitSub) : escapeHtml(lunarCoe)}</div>
+        <div class="kpi-sub">${helioDeepMode ? escapeHtml(localizeDataText(met.science_orbit_label || (met.min_sun_au ? `min Sun ${fmtNum(met.min_sun_au, 3)} AU` : ""))) : innerMode ? escapeHtml(localizeDataText(met.science_orbit_label || (met.min_sun_au ? `min Sun ${fmtNum(met.min_sun_au, 3)} AU` : ""))) : marsMode ? escapeHtml(localizeDataText(marsOrbitSub)) : escapeHtml(lunarCoe)}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-head">
@@ -3426,14 +3461,14 @@ function renderDossier() {
                       (b, i) => `
                 <tr>
                   <td class="mono">${i + 1}</td>
-                  <td><strong>${localizeDataText(b.name)}</strong></td>
-                  <td>${localizeDataText(b.engine_name)}</td>
-                  <td class="mono">${b.ignition_utc}</td>
-                  <td class="mono">${b.burn_duration_s}</td>
-                  <td class="mono" style="color:var(--amber)">${b.dv_mag_ms}</td>
-                  <td class="mono">${b.gravity_loss_ms}</td>
-                  <td class="mono">${b.propellant_used_kg}</td>
-                  <td><button type="button" class="jump-3d-btn" data-jump-jd="${b.jd}">${t("btn_jump_3d")}</button></td>
+                  <td><strong>${escapeHtml(localizeDataText(b.name))}</strong></td>
+                  <td>${escapeHtml(localizeDataText(b.engine_name))}</td>
+                  <td class="mono">${escapeHtml(b.ignition_utc)}</td>
+                  <td class="mono">${escapeHtml(b.burn_duration_s)}</td>
+                  <td class="mono" style="color:var(--amber)">${escapeHtml(b.dv_mag_ms)}</td>
+                  <td class="mono">${escapeHtml(b.gravity_loss_ms)}</td>
+                  <td class="mono">${escapeHtml(b.propellant_used_kg)}</td>
+                  <td><button type="button" class="jump-3d-btn" data-jump-jd="${escapeHtml(b.jd)}">${t("btn_jump_3d")}</button></td>
                 </tr>`
                     )
                     .join("")
@@ -3467,7 +3502,7 @@ function renderDossier() {
                 const dur = typeof p.duration_h === "number" ? p.duration_h.toFixed(2) : "—";
                 return `
               <tr>
-                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${escapeHtml(p.color)}"></span><strong>${escapeHtml(pick(p, "name_cn", "name_en"))}</strong></td>
+                <td><span class="phase-swatch" style="display:inline-block;margin-right:6px;background:${safeCssColor(p.color)}"></span><strong>${escapeHtml(pick(p, "name_cn", "name_en"))}</strong></td>
                 <td class="mono">${escapeHtml((p.start_utc || "").slice(0, 19))}Z</td>
                 <td class="mono">${escapeHtml((p.end_utc || "").slice(0, 19))}Z</td>
                 <td class="mono">${dur}</td>
@@ -3750,6 +3785,11 @@ window.addEventListener("keydown", (e) => {
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) {
     return;
   }
+  const scModal = document.getElementById("sc-lightbox");
+  const kbModal = document.getElementById("shortcuts-modal");
+  if ((scModal && scModal.classList.contains("open")) || (kbModal && kbModal.classList.contains("open"))) {
+    return;
+  }
   const key = e.key;
   if (key === "?" || key.toLowerCase() === "h") {
     e.preventDefault();
@@ -3796,7 +3836,9 @@ window.addEventListener("keydown", (e) => {
     const solarHelioMode = isSolarHelioMission(state.missionData);
     const smallBodyMode = isSmallBodyMission(state.missionData);
     const outerMode = isOuterMission(state.missionData);
-    const target3 = outerMode ? "jupiter" : solarHelioMode ? "earth" : smallBodyMode ? "mars" : mercMode ? "mercury" : venMode ? "venus" : marsMode ? "mars" : "moon";
+    const sbHasMars = !!(state.missionData?.trajectory?.r_mars_helio);
+    const sbHasJup = !!(state.missionData?.trajectory?.r_jupiter_helio);
+    const target3 = outerMode ? "jupiter" : solarHelioMode ? "earth" : smallBodyMode ? (sbHasMars ? "mars" : sbHasJup ? "jupiter" : "earth") : mercMode ? "mercury" : venMode ? "venus" : marsMode ? "mars" : "moon";
     const target2 = state.frame === "HELIO" ? "sun" : "earth";
     const map = { "1": "overview", "2": target2, "3": target3, "4": "sc" };
     focusCamera(map[key]);
@@ -3970,7 +4012,7 @@ async function selectMission(missionId, opts = {}) {
     if (c === "sun") btn.style.display = (marsMode || outerMode || innerMode || solarHelioMode || smallBodyMode) ? "" : "none";
     if (c === "mercury") btn.style.display = innerMode ? "" : "none";
     if (c === "venus") btn.style.display = innerMode ? "" : "none";
-    if (c === "mars") btn.style.display = (marsMode || smallBodyMode) ? "" : "none";
+    if (c === "mars") btn.style.display = (marsMode || (smallBodyMode && !!state.missionData?.trajectory?.r_mars_helio)) ? "" : "none";
     if (c === "moon") btn.style.display = (marsMode || outerMode || innerMode || solarHelioMode || smallBodyMode) ? "none" : "";
     if (c === "jupiter" || c === "saturn" || c === "uranus" || c === "neptune") {
       btn.style.display = outerMode ? "" : "none";

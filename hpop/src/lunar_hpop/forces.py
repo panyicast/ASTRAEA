@@ -149,8 +149,8 @@ def _pole_unit_vector(ra_deg: float, dec_deg: float) -> np.ndarray:
     return np.array([c_dec * math.cos(ra), c_dec * math.sin(ra), math.sin(dec)], dtype=float)
 
 
-# IAU 2015 spin pole unit vectors in ICRF/EME2000
-_MERCURY_POLE_HAT = _pole_unit_vector(281.01, 61.45)
+# IAU 2015 spin pole unit vectors in ICRF/EME2000 (consistent with time_frames.py)
+_MERCURY_POLE_HAT = _pole_unit_vector(281.0103, 61.4155)
 _VENUS_POLE_HAT = _pole_unit_vector(272.76, 67.16)
 
 
@@ -172,8 +172,8 @@ def conical_shadow_factor(r_sc_rel_body: np.ndarray, r_sun_rel_body: np.ndarray,
     b_vec = -r_sc_rel_body
     s_hat = s_vec / d_sun
     proj = float(np.dot(b_vec, s_hat))
-    # If occulting body is behind the spacecraft relative to the Sun, no eclipse
-    if proj <= 0.0:
+    # If occulting body is behind the spacecraft or behind the Sun, no eclipse
+    if proj <= 0.0 or proj >= d_sun:
         return 1.0
 
     # Apparent angular radii as seen from spacecraft
@@ -484,16 +484,16 @@ class HPOPForceModel:
             nu = 1.0
             if bodies:
                 r_e = bodies["earth"]
-                if _norm3(r_km - r_e) < 50.0 * R_EARTH:
+                if _norm3(r_km - r_e) < 400.0 * R_EARTH:
                     nu = min(nu, conical_shadow_factor(r_km - r_e, -r_e, R_EARTH))
                 r_m = bodies["mars"]
-                if _norm3(r_km - r_m) < 50.0 * R_MARS:
+                if _norm3(r_km - r_m) < 450.0 * R_MARS:
                     nu = min(nu, conical_shadow_factor(r_km - r_m, -r_m, R_MARS))
                 r_me = bodies["mercury"]
-                if _norm3(r_km - r_me) < 50.0 * R_MERCURY:
+                if _norm3(r_km - r_me) < 400.0 * R_MERCURY:
                     nu = min(nu, conical_shadow_factor(r_km - r_me, -r_me, R_MERCURY))
                 r_ve = bodies["venus"]
-                if _norm3(r_km - r_ve) < 50.0 * R_VENUS:
+                if _norm3(r_km - r_ve) < 400.0 * R_VENUS:
                     nu = min(nu, conical_shadow_factor(r_km - r_ve, -r_ve, R_VENUS))
             if nu > 0.0:
                 p_mag_kms2 = (
@@ -622,10 +622,13 @@ class HPOPForceModel:
         elif self.cfg.use_mercury_j2 and (
             (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_MERCURY)
         ):
-            r_dot_p = float(np.dot(r_km, _MERCURY_POLE_HAT))
-            sin_phi = r_dot_p / r_mag
-            coef_j2 = -1.5 * J2_MERCURY * GM_MERCURY * (R_MERCURY * R_MERCURY) / (r_mag**5)
-            acc = acc + coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _MERCURY_POLE_HAT)
+            w_j2 = SphericalHarmonicsGravity._smooth_fade(r_mag / R_MERCURY, 26.0, 30.0) if self.cfg.adaptive_harmonics else 1.0
+            if w_j2 > 0.0:
+                r_dot_p = float(np.dot(r_km, _MERCURY_POLE_HAT))
+                sin_phi = r_dot_p / r_mag
+                coef_j2 = -1.5 * J2_MERCURY * GM_MERCURY * (R_MERCURY * R_MERCURY) / (r_mag**5)
+                acc_j2 = coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _MERCURY_POLE_HAT)
+                acc = acc + w_j2 * acc_j2
 
         if self.cfg.use_sun_and_planets or self.cfg.use_srp:
             bodies = self.ephem.all_perturbing_positions_mercury_centered(jd_tdb)
@@ -695,10 +698,13 @@ class HPOPForceModel:
         elif self.cfg.use_venus_j2 and (
             (not self.cfg.adaptive_harmonics) or (r_mag <= 30.0 * R_VENUS)
         ):
-            r_dot_p = float(np.dot(r_km, _VENUS_POLE_HAT))
-            sin_phi = r_dot_p / r_mag
-            coef_j2 = -1.5 * J2_VENUS * GM_VENUS * (R_VENUS * R_VENUS) / (r_mag**5)
-            acc = acc + coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _VENUS_POLE_HAT)
+            w_j2 = SphericalHarmonicsGravity._smooth_fade(r_mag / R_VENUS, 26.0, 30.0) if self.cfg.adaptive_harmonics else 1.0
+            if w_j2 > 0.0:
+                r_dot_p = float(np.dot(r_km, _VENUS_POLE_HAT))
+                sin_phi = r_dot_p / r_mag
+                coef_j2 = -1.5 * J2_VENUS * GM_VENUS * (R_VENUS * R_VENUS) / (r_mag**5)
+                acc_j2 = coef_j2 * ((1.0 - 5.0 * sin_phi * sin_phi) * r_km + 2.0 * r_dot_p * _VENUS_POLE_HAT)
+                acc = acc + w_j2 * acc_j2
 
         if self.cfg.use_sun_and_planets or self.cfg.use_srp:
             bodies = self.ephem.all_perturbing_positions_venus_centered(jd_tdb)

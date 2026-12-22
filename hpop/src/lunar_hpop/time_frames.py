@@ -174,13 +174,23 @@ def jd_tdb_to_utc_iso(jd_tdb: float) -> str:
     g = math.radians(357.53 + 35999.050 * t_cent)
     tdb_minus_tt = 0.001657 * math.sin(g) + 0.000014 * math.sin(2.0 * g)
     jd_tt = jd_tdb - tdb_minus_tt / SECONDS_PER_DAY
-    # Two-step fixed-point iteration eliminates boundary lag near historical leap seconds
-    offset_sec = _tt_minus_ut1_approx_from_jd_tt(jd_tt)
+    if jd_tt < _JD_TT_1972:
+        offset_sec = _tt_minus_ut1_approx_from_jd_tt(jd_tt)
+        return jd_to_utc_iso(jd_tt - offset_sec / SECONDS_PER_DAY)
+    # Direct monotonic lookup against _LEAP_SECOND_JD_TT avoids oscillation across leap seconds
+    offset_sec = _LEAP_SECOND_JD_TT[0][1]
+    next_bound: tuple[float, float] | None = None
+    for jd_bound, off_s in _LEAP_SECOND_JD_TT:
+        if jd_tt >= jd_bound:
+            offset_sec = off_s
+        else:
+            next_bound = (jd_bound, off_s)
+            break
     jd_utc = jd_tt - offset_sec / SECONDS_PER_DAY
-    for _ in range(2):
-        dt_approx = parse_utc(jd_to_utc_iso(jd_utc))
-        ls = tai_minus_utc(dt_approx)
-        jd_utc = jd_tt - (ls + TT_MINUS_TAI) / SECONDS_PER_DAY
+    if next_bound is not None:
+        jd_next_utc = next_bound[0] - next_bound[1] / SECONDS_PER_DAY
+        if jd_utc > jd_next_utc:
+            jd_utc = jd_next_utc
     return jd_to_utc_iso(jd_utc)
 
 

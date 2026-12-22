@@ -6,6 +6,7 @@ Usage (from hpop/ directory):
 
 from __future__ import annotations
 
+import argparse
 import csv
 from datetime import datetime, timedelta
 import json
@@ -23,16 +24,13 @@ HPOP_ROOT = ROOT / "hpop"
 HPOP_SRC = HPOP_ROOT / "src"
 if str(HPOP_SRC) not in sys.path:
     sys.path.insert(0, str(HPOP_SRC))
-_VENV_SP = HPOP_ROOT / ".venv" / "Lib" / "site-packages"
-if _VENV_SP.exists() and str(_VENV_SP) not in sys.path:
-    sys.path.insert(1, str(_VENV_SP))
 
 from lunar_hpop.constants import (
     GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, R_MERCURY, R_MOON, R_VENUS, SECONDS_PER_DAY,
 )
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
-from lunar_hpop.time_frames import eme2000_to_synodic
+from lunar_hpop.time_frames import eme2000_to_synodic, utc_to_jd_tdb
 
 WEBUI_DIR = ROOT / "webui"
 DATA_OUT = WEBUI_DIR / "data"
@@ -71,11 +69,27 @@ TEXTURE_SOURCES: dict[str, list[str]] = {
 
 # Human-readable phase labels and colors
 PHASE_STYLE_RULES: list[tuple[str, str, str, str]] = [tuple(r) for r in json.loads((REGISTRY_DIR / "phase_styles.json").read_text(encoding="utf-8"))]
+_PHASE_EXACT_MAP: dict[str, tuple[str, str, str]] = {}
+for _k, _cn, _en, _color in PHASE_STYLE_RULES:
+    _kl = _k.lower()
+    if _kl not in _PHASE_EXACT_MAP:
+        _PHASE_EXACT_MAP[_kl] = (_cn, _en, _color)
+_PHASE_SORTED_RULES: list[tuple[str, re.Pattern[str], str, str, str]] = [
+    (_k.lower(), re.compile(rf"(?:^|_){re.escape(_k.lower())}(?:_|$)"), _cn, _en, _color)
+    for _k, _cn, _en, _color in sorted(PHASE_STYLE_RULES, key=lambda r: len(r[0]), reverse=True)
+]
 
 
 def phase_meta(phase: str) -> dict[str, str]:
     p_low = phase.lower()
-    for key, cn, en, color in PHASE_STYLE_RULES:
+    exact = _PHASE_EXACT_MAP.get(p_low)
+    if exact is not None:
+        cn, en, color = exact
+        return {"id": phase, "name_cn": cn, "name_en": en, "color": color}
+    for _key, pat, cn, en, color in _PHASE_SORTED_RULES:
+        if pat.search(p_low):
+            return {"id": phase, "name_cn": cn, "name_en": en, "color": color}
+    for key, _pat, cn, en, color in _PHASE_SORTED_RULES:
         if key in p_low:
             return {"id": phase, "name_cn": cn, "name_en": en, "color": color}
     return {"id": phase, "name_cn": phase, "name_en": phase, "color": "#94a3b8"}
@@ -1498,13 +1512,21 @@ def _attach_maneuver_jds(burns: list[dict[str, Any]], tr: dict[str, Any]) -> lis
     for raw in burns:
         b = dict(raw)
         if "jd" not in b or b["jd"] is None:
-            target_utc = str(b.get("ignition_utc", ""))
-            best_i = 0
-            for idx, u in enumerate(utc_list):
-                if u >= target_utc:
-                    best_i = idx
-                    break
-            b["jd"] = jd_list[best_i]
+            target_utc = str(b.get("ignition_utc", "")).strip()
+            jd_val: float | None = None
+            if target_utc:
+                try:
+                    jd_val = round(float(utc_to_jd_tdb(target_utc)), 7)
+                except Exception:
+                    jd_val = None
+            if jd_val is None and jd_list:
+                best_i = len(jd_list) - 1
+                for idx, u in enumerate(utc_list):
+                    if u >= target_utc:
+                        best_i = idx
+                        break
+                jd_val = jd_list[best_i]
+            b["jd"] = jd_val
         out.append(b)
     return out
 
@@ -5682,7 +5704,7 @@ def build_wave_packages(
                 "mass_final_kg": fin_kg,
             },
             "benchmarks": benchmarks,
-            "maneuvers": list(item.get("maneuvers", [])),
+            "maneuvers": _attach_maneuver_jds(list(item.get("maneuvers", [])), tr),
             "phases": tr["phases"],
             "references": list(item.get("references", [])),
             "hpop_model": {
@@ -5744,10 +5766,11 @@ def build_all(only_mars: bool = False) -> None:
         traj_dir = HPOP_ROOT / "outputs" / "trajectories"
         if only_mars:
             cat_path = DATA_OUT / "catalog.json"
-            if cat_path.exists():
-                prev = json.loads(cat_path.read_text(encoding="utf-8"))
-                catalog = [m for m in prev.get("missions", []) if m.get("category") != "mars" and m.get("domain") != "mars"]
-            catalog.extend(build_mars_packages(ephem, traj_dir))
+            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+            built = build_mars_packages(ephem, traj_dir)
+            built_ids = {m["mission_id"] for m in built}
+            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in built_ids]
+            catalog.extend(built)
             catalog_payload = {
                 "generated_by": "webui/build_data.py",
                 "textures": tex_status,
@@ -6777,119 +6800,101 @@ def build_all(only_mars: bool = False) -> None:
         ephem.close()
 
 
+def _merge_incremental_catalog(built_items: list[dict[str, Any]], label: str) -> None:
+    cat_path = DATA_OUT / "catalog.json"
+    prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
+    built_ids = {m["mission_id"] for m in built_items}
+    catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in built_ids]
+    catalog.extend(built_items)
+    prev["generated_by"] = "webui/build_data.py"
+    prev["textures"] = collect_texture_status()
+    prev["mission_count"] = len(catalog)
+    prev["missions"] = catalog
+    cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nDone ({label})! Built {len(built_items)} missions; catalog now has {len(catalog)} missions -> {DATA_OUT}")
+
+
 if __name__ == "__main__":
-    if "--only-chandrayaan1" in sys.argv:
+    parser = argparse.ArgumentParser(description="Build ASTRAEA 3D WebUI mission data packages.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--only-mars", action="store_true", help="Rebuild core Mars mission packages.")
+    group.add_argument("--only-chandrayaan1", action="store_true", help="Rebuild Chandrayaan-1 package.")
+    group.add_argument("--only-danuri", action="store_true", help="Rebuild Danuri package.")
+    group.add_argument("--only-voyager", action="store_true", help="Rebuild outer planet / interstellar packages.")
+    group.add_argument("--only-small-bodies", "--only-small-body", dest="only_small_bodies", action="store_true", help="Rebuild small-body mission packages.")
+    group.add_argument("--only-inner", action="store_true", help="Rebuild inner planet (Mercury/Venus) packages.")
+    group.add_argument("--only-waves", action="store_true", help="Rebuild wave batch mission packages.")
+    parser.add_argument("mission_ids", nargs="*", help="Optional subset of mission IDs for incremental builds.")
+    args = parser.parse_args()
+    only_ids = set(args.mission_ids) or None
+
+    if args.only_chandrayaan1:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "CHANDRAYAAN_1"]
-            catalog.extend(build_chandrayaan1_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-chandrayaan1)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_chandrayaan1_package(ephem, HPOP_ROOT / "outputs" / "trajectories"),
+                "--only-chandrayaan1",
+            )
         finally:
             ephem.close()
-    elif "--only-danuri" in sys.argv:
+    elif args.only_danuri:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") != "DANURI"]
-            catalog.extend(build_danuri_package(ephem, HPOP_ROOT / "outputs" / "trajectories"))
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-danuri)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_danuri_package(ephem, HPOP_ROOT / "outputs" / "trajectories"),
+                "--only-danuri",
+            )
         finally:
             ephem.close()
-    elif "--only-voyager" in sys.argv:
+    elif args.only_voyager:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
-        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            if only_ids:
-                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
-            else:
-                catalog = [m for m in prev.get("missions", []) if m.get("category") != "outer"]
-            catalog.extend(build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-voyager)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_voyager_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids),
+                "--only-voyager",
+            )
         finally:
             ephem.close()
-    elif "--only-small-bodies" in sys.argv:
+    elif args.only_small_bodies:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
-        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            if only_ids:
-                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
-            else:
-                catalog = [m for m in prev.get("missions", []) if m.get("category") != "small_body"]
-            catalog.extend(build_small_body_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-small-bodies)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_small_body_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids),
+                "--only-small-bodies",
+            )
         finally:
             ephem.close()
-    elif "--only-inner" in sys.argv:
+    elif args.only_inner:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ensure_mercury_texture()
         ensure_venus_texture()
-        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            if only_ids:
-                catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in only_ids]
-            else:
-                catalog = [m for m in prev.get("missions", []) if m.get("domain") != "inner" and m.get("category") not in ("mercury", "venus")]
-            catalog.extend(build_inner_planet_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids))
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-inner)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_inner_planet_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids),
+                "--only-inner",
+            )
         finally:
             ephem.close()
-    elif "--only-waves" in sys.argv:
+    elif args.only_waves:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
-        only_ids = {a for a in sys.argv[1:] if not a.startswith("-")} or None
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")
         try:
-            cat_path = DATA_OUT / "catalog.json"
-            prev = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else {}
-            wave_items = build_wave_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids)
-            wave_ids = {m["mission_id"] for m in wave_items}
-            catalog = [m for m in prev.get("missions", []) if m.get("mission_id") not in wave_ids]
-            catalog.extend(wave_items)
-            prev["textures"] = collect_texture_status()
-            prev["mission_count"] = len(catalog)
-            prev["missions"] = catalog
-            cat_path.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"\nDone (--only-waves)! Catalog now has {len(catalog)} missions -> {DATA_OUT}")
+            _merge_incremental_catalog(
+                build_wave_packages(ephem, HPOP_ROOT / "outputs" / "trajectories", only_ids=only_ids),
+                "--only-waves",
+            )
         finally:
             ephem.close()
     else:
-        build_all(only_mars="--only-mars" in sys.argv)
+        build_all(only_mars=args.only_mars)

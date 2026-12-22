@@ -81,6 +81,17 @@ class SphericalHarmonicsGravity:
         x = (ratio - r_start) / (r_end - r_start)
         return 1.0 - x * x * (3.0 - 2.0 * x)
 
+    @staticmethod
+    def _smooth_fade_and_deriv(ratio: float, r_start: float, r_end: float) -> tuple[float, float]:
+        """Return (w, dw/d(ratio)) for the C1-smooth Hermite fade."""
+        if ratio <= r_start:
+            return 1.0, 0.0
+        if ratio >= r_end:
+            return 0.0, 0.0
+        span = r_end - r_start
+        x = (ratio - r_start) / span
+        return 1.0 - x * x * (3.0 - 2.0 * x), (-6.0 * x * (1.0 - x)) / span
+
     @classmethod
     def from_json(cls, path: str | pathlib.Path, max_degree: int | None = None) -> "SphericalHarmonicsGravity":
         data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -181,16 +192,26 @@ class SphericalHarmonicsGravity:
         S = self._S_l
         if adaptive:
             ratio = r / self.r_ref
-            w_j2 = self._smooth_fade(ratio, 26.0, 30.0)
-            w_hi = self._smooth_fade(ratio, 10.0, 12.0)
+            w_j2, dw_j2_dratio = self._smooth_fade_and_deriv(ratio, 26.0, 30.0)
+            w_hi, dw_hi_dratio = self._smooth_fade_and_deriv(ratio, 10.0, 12.0)
+            dw_j2_dr = dw_j2_dratio / self.r_ref
+            dw_hi_dr = dw_hi_dratio / self.r_ref
         else:
             w_j2 = 1.0
             w_hi = 1.0
+            dw_j2_dr = 0.0
+            dw_hi_dr = 0.0
 
+        fade_rad_sum = 0.0
         for n in range(2, nmax + 1):
             rho_n *= rho  # rho^n
-            w_n = w_j2 if n == 2 else w_hi
-            if w_n <= 0.0:
+            if n == 2:
+                w_n = w_j2
+                dw_n_dr = dw_j2_dr
+            else:
+                w_n = w_hi
+                dw_n_dr = dw_hi_dr
+            if w_n <= 0.0 and dw_n_dr == 0.0:
                 continue
             rho_eff = rho_n * w_n
             Cn = C[n]
@@ -222,6 +243,8 @@ class SphericalHarmonicsGravity:
                 sum_f += m_anm * f_nm
 
             u_sum += rho_eff * sum_d
+            if dw_n_dr != 0.0:
+                fade_rad_sum += dw_n_dr * rho_n * sum_d
             a1 += rho_eff * sum_e
             a2 += rho_eff * sum_f
             a3 += rho_eff * sum_du
@@ -234,9 +257,10 @@ class SphericalHarmonicsGravity:
         a4 *= mu_over_r
 
         dot = s * a1 + t * a2 + u * a3 + a4
-        ax = (a1 - s * dot) * inv_r
-        ay = (a2 - t * dot) * inv_r
-        az = (a3 - u * dot) * inv_r
+        fade_rad = mu_over_r * fade_rad_sum
+        ax = (a1 - s * dot) * inv_r + s * fade_rad
+        ay = (a2 - t * dot) * inv_r + t * fade_rad
+        az = (a3 - u * dot) * inv_r + u * fade_rad
         return u_pert, np.array([ax, ay, az], dtype=float)
 
     def accel_perturbation(

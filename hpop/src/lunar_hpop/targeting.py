@@ -378,7 +378,7 @@ def shoot_direct_lunar_arrival(
 
         sol_tcm = least_squares(tcm_res, np.zeros(3), bounds=(-0.25, 0.25), x_scale=0.01, diff_step=1e-5, ftol=1e-6, xtol=1e-6, max_nfev=20)
         tcm_dv_vnb = sol_tcm.x
-        tcm_ok = bool(sol_tcm.success or float(np.linalg.norm(sol_tcm.fun)) < 1.0)
+        tcm_ok = bool(float(np.linalg.norm(sol_tcm.fun)) < 1.0)
     else:
         tcm_ok = True
 
@@ -393,7 +393,7 @@ def shoot_direct_lunar_arrival(
         "v0_kms": v0_f,
         "tcm_dt_s": float(tcm_dt_s),
         "tcm_dv_vnb_kms": tcm_dv_vnb,
-        "converged": bool((sol.success or float(np.linalg.norm(sol.fun)) < 1.0) and tcm_ok),
+        "converged": bool((float(np.linalg.norm(sol.fun)) < 1.0) and tcm_ok),
     }
 
 
@@ -516,7 +516,7 @@ def shoot_free_return(
         "e_e": float(e_f),
         "r0_km": r0_f,
         "v0_kms": v0_f,
-        "converged": bool(sol.success or float(np.linalg.norm(sol.fun)) < 1.0),
+        "converged": bool(float(np.linalg.norm(sol.fun)) < 1.0),
     }
 
 
@@ -578,6 +578,8 @@ def shoot_targeted_finite_burn_transfer(
 
     ve = isp_s * G0_KM_S2
     mdot = thrust_n / (isp_s * 9.80665)
+    dry_m = prop.fm.sc.dry_mass_kg
+    max_prop_s = max(0.5, (mass_kg - dry_m) / mdot) if mass_kg > dry_m else 0.5
 
     def eval_fb(
         dv_vec: np.ndarray,
@@ -588,7 +590,7 @@ def shoot_targeted_finite_burn_transfer(
         dv_mag = float(np.linalg.norm(dv_vec))
         u_hat = dv_vec / dv_mag if dv_mag > 1e-12 else np.array([1.0, 0.0, 0.0])
         m_prop = mass_kg * (1.0 - math.exp(-dv_mag / ve))
-        t_burn = min(max(0.5, m_prop / mdot), 0.65 * mass_kg / mdot)
+        t_burn = min(max(0.5, m_prop / mdot), max_prop_s)
         seg_back = prop.propagate(
             jd_center, r_center, v_center, -0.5 * t_burn, mass_kg=mass_kg, phase="back_fb",
             rtol=rtol, atol=rtol, dense_step_s=max(30.0, t_burn / 4.0), method=method, save_dense=save_dense,
@@ -597,6 +599,7 @@ def shoot_targeted_finite_burn_transfer(
         seg_burn = prop.propagate_finite_burn(
             jd_ign, r_ign, v_ign, mass_kg, thrust_n, isp_s, t_burn,
             attitude_law="INERTIAL_VEC", dir_vec=u_hat, phase=phase,
+            dry_mass_kg=dry_m,
             rtol=rtol, atol=rtol, dense_step_s=max(15.0, t_burn / 30.0), method=method,
         )
         dt_rem = (jd_target - seg_burn.final_jd) * SECONDS_PER_DAY

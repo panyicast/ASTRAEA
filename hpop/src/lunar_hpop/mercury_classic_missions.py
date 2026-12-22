@@ -1782,17 +1782,31 @@ def reconstruct_messenger(
     v_meci0 = seg_app_s.final_v - vm_sw
 
     def merc_peri_ev(t_s: float, y: np.ndarray) -> float:
-        if t_s < 0.5 * SECONDS_PER_DAY:
-            return -1.0
         return float(np.dot(y[:3], y[3:6]))
 
     merc_peri_ev.terminal = True
     merc_peri_ev.direction = 1.0
 
-    seg_meci_app = prop_m.propagate(
-        seg_app_s.final_jd, r_meci0, v_meci0, 3.0 * SECONDS_PER_DAY,
+    wait_m_s = 0.5 * SECONDS_PER_DAY
+    seg_meci_w = prop_m.propagate(
+        seg_app_s.final_jd, r_meci0, v_meci0, wait_m_s,
         mass_kg=mass_kg, phase="mercury_approach",
+        rtol=1e-11, atol=1e-11, dense_step_s=300.0, events=[imp_ev],
+    )
+    seg_meci_r = prop_m.propagate(
+        seg_meci_w.final_jd, seg_meci_w.final_r, seg_meci_w.final_v,
+        3.0 * SECONDS_PER_DAY - wait_m_s,
+        mass_kg=seg_meci_w.final_mass, phase="mercury_approach",
         rtol=1e-11, atol=1e-11, dense_step_s=300.0, events=[merc_peri_ev, imp_ev],
+    )
+    seg_meci_app = PropagationSegment(
+        phase="mercury_approach",
+        jd_tdb=np.concatenate([seg_meci_w.jd_tdb, seg_meci_r.jd_tdb[1:]]),
+        r_km=np.vstack([seg_meci_w.r_km, seg_meci_r.r_km[1:]]),
+        v_kms=np.vstack([seg_meci_w.v_kms, seg_meci_r.v_kms[1:]]),
+        mass_kg=np.concatenate([seg_meci_w.mass_kg, seg_meci_r.mass_kg[1:]]),
+        t_events=seg_meci_r.t_events,
+        y_events=seg_meci_r.y_events,
     )
     jd_p_moi = seg_meci_app.final_jd
     r_p_moi = seg_meci_app.final_r

@@ -155,10 +155,91 @@ class TestReviewRegressions(unittest.TestCase):
             inst.path = path
             return inst._is_forbidden_path()
 
-        for bad in ("/.git/config", "/.env", "/serve.py", "/foo.pyc", "/foo/../.hidden", "/a%5c.env"):
+        for bad in (
+            "/.git/config",
+            "/.env",
+            "/serve.py",
+            "/serve.py#x",
+            "/serve.py.",
+            "/serve.py::$DATA",
+            "/build_data.py?foo=1",
+            "/foo.pyc",
+            "/foo/../.hidden",
+            "/a%5c.env",
+        ):
             self.assertTrue(is_blocked(bad), f"Expected blocked: {bad}")
         for good in ("/", "/index.html", "/catalog.json?v=1", "/assets/earth.jpg"):
             self.assertFalse(is_blocked(good), f"Expected allowed: {good}")
+
+    def test_lambert_short_arc_and_hyperbolic(self) -> None:
+        import math
+        from lunar_hpop.constants import GM_SUN
+        from lunar_hpop.interplanetary import solve_lambert_universal
+
+        r1 = np.array([1.496e8, 0.0, 0.0])
+        ang = math.radians(1.0)
+        r2 = np.array([1.496e8 * math.cos(ang), 1.496e8 * math.sin(ang), 0.0])
+        v1, v2 = solve_lambert_universal(r1, r2, 86400.0, GM_SUN)
+        self.assertTrue(np.all(np.isfinite(v1)) and np.all(np.isfinite(v2)))
+
+        v1h, v2h = solve_lambert_universal(r1, np.array([0.0, 2.279e8, 0.0]), 15.0 * 86400.0, GM_SUN)
+        self.assertTrue(np.all(np.isfinite(v1h)) and np.all(np.isfinite(v2h)))
+        self.assertGreater(float(np.linalg.norm(v1h)), 40.0)
+
+        with self.assertRaises(ValueError):
+            solve_lambert_universal(r1, r2, 0.0, GM_SUN)
+
+    def test_retrograde_equatorial_and_parabolic_elements(self) -> None:
+        from lunar_hpop.constants import GM_EARTH
+        from lunar_hpop.elements import coe_to_rv, rv_to_coe
+
+        r_eq = np.array([7000.0, 0.0, 0.0])
+        v_eq = np.array([0.0, -7.8, 0.0])
+        coe = rv_to_coe(r_eq, v_eq, GM_EARTH)
+        r_rt, v_rt = coe_to_rv(coe["a_km"], coe["e"], coe["inc_deg"], coe["raan_deg"], coe["argp_deg"], coe["nu_deg"], GM_EARTH)
+        self.assertLess(float(np.linalg.norm(r_rt - r_eq)), 1e-6)
+        self.assertLess(float(np.linalg.norm(v_rt - v_eq)), 1e-9)
+
+        with self.assertRaises(ValueError):
+            coe_to_rv(10000.0, 1.0, 0.0, 0.0, 0.0, 0.0, GM_EARTH)
+
+    def test_leap_second_utc_monotonicity(self) -> None:
+        from lunar_hpop.time_frames import jd_tdb_to_utc_iso, utc_to_jd_tdb
+
+        jd0 = utc_to_jd_tdb("2016-12-31T23:59:59Z")
+        jds = [jd0 + k / 86400.0 for k in np.linspace(0.0, 2.5, 26)]
+        utcs = [jd_tdb_to_utc_iso(j) for j in jds]
+        self.assertEqual(utcs, sorted(utcs))
+
+    def test_conical_shadow_behind_sun_returns_lit(self) -> None:
+        from lunar_hpop.constants import R_EARTH
+        from lunar_hpop.forces import conical_shadow_factor
+
+        # Body at origin, Sun at (1e8, 0, 0), spacecraft at (2e8, 0, 0): body is behind Sun relative to SC
+        nu = conical_shadow_factor(np.array([2.0e8, 0.0, 0.0]), np.array([1.0e8, 0.0, 0.0]), R_EARTH)
+        self.assertEqual(nu, 1.0)
+
+    def test_pines_adaptive_fade_gradient_consistency(self) -> None:
+        from lunar_hpop.gravity import SphericalHarmonicsGravity
+
+        grav_path = pathlib.Path(__file__).resolve().parents[1] / "data" / "gravity" / "earth_gravity.json"
+        if not grav_path.exists():
+            self.skipTest("earth_gravity.json not available")
+        grav = SphericalHarmonicsGravity.from_json(grav_path, max_degree=8)
+        for mult in (11.0, 28.0):
+            r0 = np.array([0.7, 0.4, 0.58])
+            r0 = r0 / np.linalg.norm(r0) * (mult * grav.r_ref)
+            _, acc = grav.potential_and_accel_perturbation(r0, degree_limit=8, adaptive=True)
+            eps = 1e-2
+            grad = np.zeros(3, dtype=float)
+            for k in range(3):
+                dr = np.zeros(3, dtype=float)
+                dr[k] = eps
+                up, _ = grav.potential_and_accel_perturbation(r0 + dr, degree_limit=8, adaptive=True)
+                um, _ = grav.potential_and_accel_perturbation(r0 - dr, degree_limit=8, adaptive=True)
+                grad[k] = (up - um) / (2.0 * eps)
+            rel_err = float(np.linalg.norm(acc - grad) / max(np.linalg.norm(grad), 1e-18))
+            self.assertLess(rel_err, 1e-7, f"Fade-zone grad mismatch at {mult} R_ref: {rel_err}")
 
 
 if __name__ == "__main__":

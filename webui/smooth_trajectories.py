@@ -28,10 +28,7 @@ _HPOP_SRC = pathlib.Path(__file__).resolve().parents[1] / "hpop" / "src"
 if _HPOP_SRC.exists() and str(_HPOP_SRC) not in sys.path:
     sys.path.insert(0, str(_HPOP_SRC))
 
-try:
-    from lunar_hpop.time_frames import jd_tdb_to_utc_iso as _jd_tdb_to_utc_iso
-except Exception:
-    _jd_tdb_to_utc_iso = None
+from lunar_hpop.time_frames import jd_tdb_to_utc_iso as _jd_tdb_to_utc_iso
 
 MU_EARTH = 398600.4418
 MU_MOON = 4902.800066
@@ -168,12 +165,7 @@ def to_synodic(r_e, rm, vm):
     return (v_dot(r_e, xh), v_dot(r_e, yh), v_dot(r_e, zh))
 
 def jd_to_utc(jd_tdb):
-    if _jd_tdb_to_utc_iso is not None:
-        return _jd_tdb_to_utc_iso(float(jd_tdb))
-    # Fallback: approximate TDB -> UTC offset (32.184 s TT-TAI + 37 s leap seconds)
-    sec = (jd_tdb - 2440587.5) * 86400.0 - 69.184
-    dt = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=sec)
-    return dt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{dt.microsecond // 1000:03d}Z"
+    return _jd_tdb_to_utc_iso(float(jd_tdb))
 
 def fit_rotation_se(r_e0, rm_e0, r_se0, rm_se0):
     """Build 3x3 orthogonal matrix mapping EME2000 -> SE_SYNODIC from two non-collinear vectors."""
@@ -246,13 +238,16 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
 
     # Exclude lunar-surface, sampling, powered descent/ascent, burn, and impact phases from free-fall RK4
     skip_phase_indices = set()
+    burn_phase_indices = set()
     if phases:
         _SKIP_KW = ("surface", "sampling", "stay", "landed", "descent", "ascent", "impact", "burn")
         for idx_p, p_info in enumerate(phases):
-            p_name = str(p_info.get("phase", "") if isinstance(p_info, dict) else p_info).lower()
+            p_name = str(p_info.get("phase", p_info.get("id", "")) if isinstance(p_info, dict) else p_info).lower()
             p_idx_val = p_info.get("index", idx_p) if isinstance(p_info, dict) else idx_p
             if any(kw in p_name for kw in _SKIP_KW):
                 skip_phase_indices.add(p_idx_val)
+            if "burn" in p_name:
+                burn_phase_indices.add(p_idx_val)
 
     for i in range(n - 1):
         is_boundary = (phase_idx[i] != phase_idx[i+1])
@@ -319,6 +314,19 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
 
     # Build output arrays
     out = {k: [] for k in traj.keys()}
+    _HANDLED_KEYS = {
+        "jd", "utc", "phase_idx", "mass_kg",
+        "r_eme2000", "v_eme2000", "r_lci", "v_lci",
+        "r_synodic", "r_moon_eme2000", "r_earth_km", "r_moon_km",
+    }
+    if has_se:
+        _HANDLED_KEYS.add("r_se_synodic")
+    if has_rmse:
+        _HANDLED_KEYS.add("r_moon_se_synodic")
+    extra_parallel_keys = [
+        k for k, v in traj.items()
+        if k not in _HANDLED_KEYS and isinstance(v, list) and len(v) == n
+    ]
     added = 0
 
     def append_raw(idx):
@@ -351,8 +359,11 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
         R_se0 = fit_rotation_se(p0, rm0, tuple(r_se[i]), tuple(rm_se[i])) if (has_se and has_rmse) else None
         R_se1 = fit_rotation_se(p1, rm1, tuple(r_se[i+1]), tuple(rm_se[i+1])) if (has_se and has_rmse) else None
 
-        # Assign inserted points to next phase on burn->coast transitions
-        ins_phase = phase_idx[i+1] if (phase_idx[i] != phase_idx[i+1]) else phase_idx[i]
+        # Assign inserted points to next phase only on burn->coast transitions
+        if phase_idx[i] != phase_idx[i+1] and phase_idx[i] in burn_phase_indices and phase_idx[i+1] not in burn_phase_indices:
+            ins_phase = phase_idx[i+1]
+        else:
+            ins_phase = phase_idx[i]
 
         for s in range(1, K):
             u = s / float(K)
@@ -409,6 +420,21 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
                 out["r_moon_se_synodic"].append([round(rmse_u[0], 2), round(rmse_u[1], 2), round(rmse_u[2], 2)])
             out["r_earth_km"].append(round(v_norm(re_u), 2))
             out["r_moon_km"].append(round(v_norm(rl_u), 2))
+            for ek in extra_parallel_keys:
+                a_val = traj[ek][i]
+                b_val = traj[ek][i + 1]
+                if isinstance(a_val, (int, float)) and isinstance(b_val, (int, float)):
+                    out[ek].append(round(a_val * (1.0 - u) + b_val * u, 4))
+                elif (
+                    isinstance(a_val, list)
+                    and isinstance(b_val, list)
+                    and len(a_val) == len(b_val)
+                    and all(isinstance(x, (int, float)) for x in a_val)
+                    and all(isinstance(x, (int, float)) for x in b_val)
+                ):
+                    out[ek].append([round(a_val[c] * (1.0 - u) + b_val[c] * u, 4) for c in range(len(a_val))])
+                else:
+                    out[ek].append(a_val)
             added += 1
 
     append_raw(n - 1)
@@ -424,8 +450,8 @@ def smooth_trajectory(traj, phases=None, max_added_points=18000, target_deg=2.5,
 
     return out, added
 
-_LUNAR_CATEGORIES = {"china_lunar", "apollo_lunar", "us_lunar", "intl_lunar", "lunar"}
-_REQUIRED_TRAJ_KEYS = ("jd", "utc", "phase_idx", "mass_kg", "r_eme2000", "v_eme2000", "r_lci", "v_lci", "r_moon_eme2000")
+_LUNAR_CATEGORIES = {"china_lunar", "apollo_lunar", "us_lunar", "intl_lunar", "lunar", "artemis_cislunar", "ussr_lunar"}
+_REQUIRED_TRAJ_KEYS = ("jd", "utc", "phase_idx", "mass_kg", "r_eme2000", "v_eme2000", "r_lci", "v_lci", "r_synodic", "r_moon_eme2000", "r_earth_km", "r_moon_km")
 
 def process_file(path, force=False):
     with open(path, "r", encoding="utf-8") as f:

@@ -67,25 +67,32 @@ def main() -> None:
     reg = json.loads(REG_PATH.read_text(encoding="utf-8"))
     url_cache: dict[str, bytes] = {}
     ok = 0
+    failed: list[str] = []
     for mid, title, caption, credit in TARGETS:
         out_path = IMG_DIR / f"{mid}.jpg"
-        if title not in url_cache:
-            img_url = fetch_commons_url(title)
-            req = urllib.request.Request(img_url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                url_cache[title] = resp.read()
-            time.sleep(0.5)
-        out_path.write_bytes(url_cache[title])
-        reg[mid] = {
-            "url": f"assets/spacecraft/{mid}.jpg",
-            "caption_cn": caption,
-            "credit": credit,
-            "source": f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}",
-        }
-        print(f"[OK] {mid} <- {title} ({len(url_cache[title]) // 1024} KiB)", flush=True)
-        ok += 1
+        try:
+            if title not in url_cache:
+                img_url = fetch_commons_url(title)
+                req = urllib.request.Request(img_url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    url_cache[title] = resp.read()
+                time.sleep(0.5)
+            out_path.write_bytes(url_cache[title])
+            reg[mid] = {
+                "file": f"{mid}.jpg",
+                "tag_cn": "历史档案",
+                "caption_cn": caption,
+                "caption_en": title.removeprefix("File:").rsplit(".", 1)[0],
+                "credit": credit,
+                "source_url": f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'), safe=':/')}",
+            }
+            print(f"[OK] {mid} <- {title} ({len(url_cache[title]) // 1024} KiB)", flush=True)
+            ok += 1
+        except Exception as exc:
+            print(f"[FAIL] {mid} <- {title}: {exc}", flush=True)
+            failed.append(mid)
     REG_PATH.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\nDownloaded & registered {ok}/{len(TARGETS)} Wave 4 archival images.", flush=True)
+    print(f"\nDownloaded & registered {ok}/{len(TARGETS)} Wave 4 archival images (failed={len(failed)}).", flush=True)
 
 
 if __name__ == "__main__":

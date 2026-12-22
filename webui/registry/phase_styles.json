@@ -312,12 +312,6 @@
     "#f59e0b"
   ],
   [
-    "jupiter_flyby",
-    "木星引力借力飞越 (137 R_J)",
-    "Jupiter Gravity Assist (137 R_J)",
-    "#f97316"
-  ],
-  [
     "jupiter_to_saturn",
     "木星→土星深空巡航",
     "Jupiter to Saturn Cruise",
@@ -1344,12 +1338,6 @@
     "#38bdf8"
   ],
   [
-    "venus_capture_orbit",
-    "环金星大椭圆捕获轨",
-    "Venus Capture Orbit",
-    "#a78bfa"
-  ],
-  [
     "venus_lowering_orbit",
     "环金星降轨过渡圈",
     "Venus Lowering Orbit",
@@ -1416,12 +1404,6 @@
     "#38bdf8"
   ],
   [
-    "earth_departure",
-    "地球逃逸离地段",
-    "Earth Hyperbolic Departure",
-    "#38bdf8"
-  ],
-  [
     "interplanetary_cruise_pre_dsm",
     "地火巡航段 (DSM 前)",
     "Interplanetary Cruise (Pre-DSM)",
@@ -1452,22 +1434,10 @@
     "#818cf8"
   ],
   [
-    "interplanetary_cruise",
-    "地火日心巡航段",
-    "Heliocentric Mars Cruise",
-    "#60a5fa"
-  ],
-  [
     "finite_burn_tcm4",
     "火星进近瞄准修正 (TCM-4)",
     "TCM-4 Approach Targeting",
     "#f59e0b"
-  ],
-  [
-    "finite_burn_deflection",
-    "分离后轨道偏置机动",
-    "Post-Sep Orbiter Deflection",
-    "#fb923c"
   ],
   [
     "finite_burn_orm",

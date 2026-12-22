@@ -204,13 +204,31 @@ def _find_venus_apsis(
     sign_dir = 1.0 if apsis == "peri" else -1.0
 
     def ev_apsis(t: float, y: np.ndarray) -> float:
-        if t < min_wait_s:
-            return -sign_dir
         return float(np.dot(y[:3], y[3:6]))
 
     ev_apsis.terminal = True  # type: ignore[attr-defined]
     ev_apsis.direction = sign_dir  # type: ignore[attr-defined]
 
+    wait_s = min(max(0.0, min_wait_s), max_dt_s)
+    if wait_s > 0.0 and wait_s < max_dt_s:
+        seg_w = prop_v.propagate(
+            jd0, r0, v0, wait_s, mass_kg=mass_kg,
+            phase=phase, rtol=1e-11, atol=1e-11, dense_step_s=dense_step_s,
+        )
+        seg_r = prop_v.propagate(
+            seg_w.final_jd, seg_w.final_r, seg_w.final_v, max_dt_s - wait_s,
+            mass_kg=seg_w.final_mass, phase=phase, rtol=1e-11, atol=1e-11,
+            dense_step_s=dense_step_s, events=[ev_apsis],
+        )
+        return PropagationSegment(
+            phase=phase,
+            jd_tdb=np.concatenate([seg_w.jd_tdb, seg_r.jd_tdb[1:]]),
+            r_km=np.vstack([seg_w.r_km, seg_r.r_km[1:]]),
+            v_kms=np.vstack([seg_w.v_kms, seg_r.v_kms[1:]]),
+            mass_kg=np.concatenate([seg_w.mass_kg, seg_r.mass_kg[1:]]),
+            t_events=seg_r.t_events,
+            y_events=seg_r.y_events,
+        )
     return prop_v.propagate(
         jd0, r0, v0, max_dt_s, mass_kg=mass_kg,
         phase=phase, rtol=1e-11, atol=1e-11,
@@ -313,19 +331,32 @@ def _propagate_venus_flyby_and_exit(
     r_v0 = r_s_in - r_vs_in
     v_v0 = v_s_in - v_vs_in
 
-    # Propagate through Venus SOI until exiting Venus SOI
+    # Propagate through Venus SOI until exiting Venus SOI (two-stage wait avoids step discontinuity)
     def ev_exit(t: float, y: np.ndarray) -> float:
-        if t < 6.0 * 3600.0:
-            return -1.0
         return float(np.linalg.norm(y[:3])) - VENUS_SOI_APPROX_KM
 
     ev_exit.terminal = True  # type: ignore[attr-defined]
     ev_exit.direction = 1.0  # type: ignore[attr-defined]
 
-    seg_v = prop_v.propagate(
-        jd_soi_in, r_v0, v_v0, 12.0 * SECONDS_PER_DAY, mass_kg=mass_kg,
+    wait_exit_s = 6.0 * 3600.0
+    seg_v_w = prop_v.propagate(
+        jd_soi_in, r_v0, v_v0, wait_exit_s, mass_kg=mass_kg,
+        phase="venus_flyby", rtol=1e-11, atol=1e-11, dense_step_s=300.0,
+    )
+    seg_v_r = prop_v.propagate(
+        seg_v_w.final_jd, seg_v_w.final_r, seg_v_w.final_v,
+        12.0 * SECONDS_PER_DAY - wait_exit_s, mass_kg=seg_v_w.final_mass,
         phase="venus_flyby", rtol=1e-11, atol=1e-11,
         dense_step_s=300.0, events=[ev_exit],
+    )
+    seg_v = PropagationSegment(
+        phase="venus_flyby",
+        jd_tdb=np.concatenate([seg_v_w.jd_tdb, seg_v_r.jd_tdb[1:]]),
+        r_km=np.vstack([seg_v_w.r_km, seg_v_r.r_km[1:]]),
+        v_kms=np.vstack([seg_v_w.v_kms, seg_v_r.v_kms[1:]]),
+        mass_kg=np.concatenate([seg_v_w.mass_kg, seg_v_r.mass_kg[1:]]),
+        t_events=seg_v_r.t_events,
+        y_events=seg_v_r.y_events,
     )
     dists_v = np.linalg.norm(seg_v.r_km, axis=1)
     k_ca = int(np.argmin(dists_v))

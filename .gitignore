@@ -18,6 +18,10 @@ hpop/data/*
 
 # Copyrighted / downloaded academic papers (only Markdown indices & scripts are tracked)
 papers/**/*.pdf
+papers/**/*.PDF
+
+# Static build output
+_site/
 
 # Logs & generated media
 *.log
