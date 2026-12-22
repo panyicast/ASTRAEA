@@ -1,0 +1,57 @@
+{
+  "mission_id": "ZOND_7",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "探测器 7 号 (Zond 7)",
+  "name_en": "Zond 7",
+  "agency": "USSR / TsKBEM",
+  "cospar_id": "1969-067A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1969-08-07T23:48:06Z",
+  "trajectory_start_utc": "1969-08-08T00:55:00.000Z",
+  "end_utc": "1969-08-14T18:08:00.000Z",
+  "total_tof_days": 6.72,
+  "initial_mass_kg": 5375.0,
+  "dry_mass_kg": 4641.0,
+  "final_mass_kg": 5375.0,
+  "propellant_margin_kg": 734.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "KTDU-53 (S5.53, 4,090 N, Isp 280 s)",
+  "main_thrust_n": 4090.0,
+  "isp_s": 280.0,
+  "orbit_type_cn": "绕月飞越 (1,985 km) + 完美跳跃式再入与哈萨克斯坦软着陆回收",
+  "orbit_type_en": "Flawless Circumlunar Flyby (1,985 km), Skip Reentry & Soft Landing",
+  "description_cn": "苏联联盟 7K-L1 系列唯一全程无故障的完美绕月返回任务（编号 11L，5,375 kg，搭载 4 只乌龟与人体辐射模型）。1969-08-11 在 1,984.6 km 高度绕过月球并拍下极具艺术价值的彩色地出胶片；1969-08-14 执行高精度跳跃式再入，于 18:08 UTC 精准软着陆于哈萨克斯坦库斯塔奈以南 50 km 处。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "绕月近月点",
+      "historical": "1969-08-11, 高度 1,984.6 km (彩色地出照)",
+      "reconstructed": "DE440s N 体绕月 1,985 km + 返回段重构"
+    },
+    {
+      "metric": "跳跃再入软着陆",
+      "historical": "1969-08-14 18:08 UTC (哈萨克斯坦库斯塔奈)",
+      "reconstructed": "收敛至 08-14 地球再入界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "RussianSpaceWeb — Zond 7",
+      "url": "https://www.russianspaceweb.com/zond7.html"
+    },
+    {
+      "title": "Wikipedia — Zond 7",
+      "url": "https://en.wikipedia.org/wiki/Zond_7"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

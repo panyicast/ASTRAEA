@@ -1,0 +1,52 @@
+{
+  "mission_id": "LUNA_6",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 6 号 (Luna 6)",
+  "name_en": "Luna 6",
+  "agency": "USSR / OKB-1",
+  "cospar_id": "1965-044A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1965-06-08T07:41:00Z",
+  "trajectory_start_utc": "1965-06-08T08:45:00.000Z",
+  "end_utc": "1965-06-19T16:59:59.982Z",
+  "total_tof_days": 11.34,
+  "initial_mass_kg": 1442.0,
+  "dry_mass_kg": 630.0,
+  "final_mass_kg": 1442.0,
+  "propellant_margin_kg": 812.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "中途修正关机定时器失效 → 159,613 km 远距离掠月入日心轨",
+  "orbit_type_en": "MCC Timer Malfunction → 159,613 km Distant Lunar Flyby to Heliocentric",
+  "description_cn": "苏联 Ye-6 No.7 月面软着陆探测器（1,442 kg）。1965-06-09 执行中途轨道修正时，KTDU-5A 发动机因定时器指令故障未能关机直至推进剂耗尽，轨道大幅偏离，于 1965-06-11 在 159,612.8 km 远距离掠过月球并进入日心轨道。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "远距掠月距离",
+      "historical": "1965-06-11, 159,612.8 km (MCC 耗尽)",
+      "reconstructed": "DE440s N 体弹道复现 159,613 km 掠月"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 6",
+      "url": "https://en.wikipedia.org/wiki/Luna_6"
+    },
+    {
+      "title": "RussianSpaceWeb — Soviet Lunar Probes",
+      "url": "https://www.russianspaceweb.com/spacecraft_planetary_lunar.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

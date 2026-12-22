@@ -1,0 +1,65 @@
+{
+  "mission_id": "LUNA_10",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 10 号 (Luna 10)",
+  "name_en": "Luna 10",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1966-027A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1966-03-31T10:46:59Z",
+  "trajectory_start_utc": "1966-03-31T11:52:59.999Z",
+  "end_utc": "1966-04-17T18:43:59.965Z",
+  "total_tof_days": 17.29,
+  "initial_mass_kg": 1583.7,
+  "dry_mass_kg": 540.0,
+  "final_mass_kg": 1171.657,
+  "propellant_margin_kg": 631.657,
+  "total_dv_ms": 848.14,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "人类首颗月球人造卫星（349×1,015 km, i=71.9°）",
+  "orbit_type_en": "First Artificial Satellite of the Moon (349×1,015 km, i=71.9°)",
+  "description_cn": "苏联 Ye-6S No.206 月球轨道器（发射质量 1,583.7 kg，分离后卫星本体 245 kg）。1966-04-03 18:44 UTC 启动 KTDU-5A 成功近月制动，进入 349×1,015 km、倾角 71.9°、周期 178.05 分钟的环月轨道，成为人类史上首颗绕地外天体运行的人造卫星，在轨工作 60 天、绕月 460 圈至 1966-05-30，首次发现月球重力场异常（质量瘤）。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": false,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+      "ignition_utc": "1966-04-03T18:44:00.000Z",
+      "dv_ms": 848.14,
+      "propellant_kg": 412.04
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "首次近月捕获 (LOI)",
+      "historical": "1966-04-03 18:44 UTC → 349×1,015 km (i=71.9°, P=178 min)",
+      "reconstructed": "DE440s 射击 + 共面 LOI + LP165P 8×8 环月 14 天"
+    },
+    {
+      "metric": "历史在轨寿命",
+      "historical": "60 天 / 460 圈至 1966-05-30",
+      "reconstructed": "高精度 8×8 球谐环月驻留重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 10",
+      "url": "https://en.wikipedia.org/wiki/Luna_10"
+    },
+    {
+      "title": "Orbital Focus — Luna Program Diary",
+      "url": "https://www.orbitalfocus.uk/Diaries/Luna/Luna.php"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mission_id": "LUNA_5",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 5 号 (Luna 5)",
+  "name_en": "Luna 5",
+  "agency": "USSR / OKB-1",
+  "cospar_id": "1965-036A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1965-05-09T07:49:37Z",
+  "trajectory_start_utc": "1965-05-09T08:55:00.000Z",
+  "end_utc": "1965-05-12T19:09:59.999Z",
+  "total_tof_days": 3.43,
+  "initial_mass_kg": 1476.0,
+  "dry_mass_kg": 640.0,
+  "final_mass_kg": 1476.0,
+  "propellant_margin_kg": 836.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "Ye-6 直接软着陆尝试 + 陀螺仪失效硬撞月（8°N, 23°W）",
+  "orbit_type_en": "Ye-6 Soft-Landing Attempt + Hard Impact Near Copernicus",
+  "description_cn": "苏联 Ye-6 No.10 月面软着陆探测器（1,476 kg），1965-05-09 发射并完成中途修正。临近月球时因陀螺仪漂移导致探测器失控旋转，主制动发动机 KTDU-5A 未能正常点火，于 1965-05-12 19:10 UTC 硬撞击月球哥白尼环形山附近（约 8°N, 23°W）。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": false,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "硬撞月历元与位置",
+      "historical": "1965-05-12 19:10 UTC (8°N, 23°W)",
+      "reconstructed": "DE440s N 体弹道抵达终端撞击界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 5",
+      "url": "https://en.wikipedia.org/wiki/Luna_5"
+    },
+    {
+      "title": "Space 40 — 1965-036A Luna 5",
+      "url": "https://www.lib.cas.cz/space.40/1965/036A.HTM"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

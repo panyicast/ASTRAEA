@@ -1,0 +1,57 @@
+{
+  "mission_id": "LUNA_3",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 3 号 (Luna 3)",
+  "name_en": "Luna 3",
+  "agency": "USSR / OKB-1",
+  "cospar_id": "1959-008A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1959-10-04T00:43:40Z",
+  "trajectory_start_utc": "1959-10-04T00:55:00.000Z",
+  "end_utc": "1959-10-21T14:15:59.980Z",
+  "total_tof_days": 17.56,
+  "initial_mass_kg": 278.5,
+  "dry_mass_kg": 278.5,
+  "final_mass_kg": 278.5,
+  "propellant_margin_kg": 0.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "无主推进（冷气姿态控制，月球引力借力返回）",
+  "main_thrust_n": 0.0,
+  "isp_s": 0.0,
+  "orbit_type_cn": "月球南极飞越 (6,200 km) + 首次拍摄月球背面 + 借力大椭圆返回",
+  "orbit_type_en": "Lunar Flyby (6,200 km), First Far-Side Photos & Gravity-Assist Return",
+  "description_cn": "苏联 Ye-2A 构型探测器，1959-10-06 14:16 UTC 在月球以南约 6,200 km 高度飞越，首次借助月球引力改变轨道倾角返回地球方向。1959-10-07 拍摄人类首批月球背面影像并在近地点回传，进入约 500×499,999 km、倾角 55° 的大椭圆地心轨道，末次通信至 1959-10-22。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "近月飞越与首拍月背",
+      "historical": "1959-10-06 14:16 UTC (6,200 km) / 10-07 首拍月背",
+      "reconstructed": "DE440s N 体引力借力飞越重构"
+    },
+    {
+      "metric": "末次通信历元",
+      "historical": "1959-10-22 (大椭圆地心轨)",
+      "reconstructed": "飞越后持续外推 15 天至 10-21"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 3",
+      "url": "https://en.wikipedia.org/wiki/Luna_3"
+    },
+    {
+      "title": "NASA NSSDCA — Luna 3",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mission_id": "LUNA_4",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 4 号 (Luna 4)",
+  "name_en": "Luna 4",
+  "agency": "USSR / OKB-1",
+  "cospar_id": "1963-008B",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1963-04-02T08:16:37Z",
+  "trajectory_start_utc": "1963-04-02T09:20:00.000Z",
+  "end_utc": "1963-04-15T13:24:59.985Z",
+  "total_tof_days": 13.17,
+  "initial_mass_kg": 1422.0,
+  "dry_mass_kg": 620.0,
+  "final_mass_kg": 1422.0,
+  "propellant_margin_kg": 802.0,
+  "total_dv_ms": 0.0,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "Ye-6 软着陆首飞失误 + 8,400 km 月球飞越入高椭圆轨",
+  "orbit_type_en": "Ye-6 Soft-Lander Test + 8,400 km Lunar Flyby (Astronavigation Failure)",
+  "description_cn": "苏联第二代 Ye-6 月面软着陆系列首个成功进入地月转移轨道的探测器（发射质量 1,422 kg）。因 Yupiter 天文导航系统故障未能执行中途修正，于 1963-04-05 13:25 UTC 在 8,400 km 高度错失月球飞越，转入大椭圆地球轨道并持续通信至 1963-04-15。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [],
+  "benchmarks": [
+    {
+      "metric": "月球飞越高度",
+      "historical": "1963-04-05 13:25 UTC, 8,400 km",
+      "reconstructed": "DE440s N 体弹道飞越 8,400 km"
+    },
+    {
+      "metric": "末次通信",
+      "historical": "1963-04-15",
+      "reconstructed": "飞越后外推 10 天至 1963-04-15"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 4",
+      "url": "https://en.wikipedia.org/wiki/Luna_4"
+    },
+    {
+      "title": "Astronautix — Luna Ye-6 & KTDU-5A",
+      "url": "https://astronautix.com/k/ktdu-5a.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

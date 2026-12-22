@@ -1,0 +1,69 @@
+{
+  "mission_id": "ZOND_4",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "探测器 4 号 (Zond 4)",
+  "name_en": "Zond 4",
+  "agency": "USSR / TsKBEM",
+  "cospar_id": "1968-013A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1968-03-02T18:29:23Z",
+  "trajectory_start_utc": "1968-03-02T19:41:19.000Z",
+  "end_utc": "1968-03-09T18:21:00.000Z",
+  "total_tof_days": 6.94,
+  "initial_mass_kg": 5390.0,
+  "dry_mass_kg": 4400.0,
+  "final_mass_kg": 4484.053,
+  "propellant_margin_kg": 84.053,
+  "total_dv_ms": 505.29,
+  "engine_name": "KTDU-53 (S5.53, 4,090 N, Isp 280 s)",
+  "main_thrust_n": 4090.0,
+  "isp_s": 280.0,
+  "orbit_type_cn": "联盟 7K-L1 载人绕月先导测试（背月 330,000 km 远地点往返）",
+  "orbit_type_en": "Soyuz 7K-L1 Anti-Lunar Deep-Apogee Return Test (~330,000 km)",
+  "description_cn": "苏联联盟 7K-L1（编号 6L）无人绕月飞船首次深空全剖面试验（发射质量 5,390 kg）。为避开月球引力干扰以专注测试深空导航与高速再入，故意朝月球反方向发射至约 330,000–354,000 km 远地点；1968-03-09 返回地球时因星敏感器故障被迫转入高过载弹道再入，在几内亚湾上空触发自毁。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "远地点返回修正 (MCC)",
+      "engine_name": "KTDU-53 (S5.53, 4,090 N, Isp 280 s)",
+      "ignition_utc": "1968-03-06T06:59:59.999Z",
+      "dv_ms": 505.29,
+      "propellant_kg": 905.95
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "背月远地点高度",
+      "historical": "1968-03-06 (~330,000–354,000 km, 背向月球 180°)",
+      "reconstructed": "DE440s N 体背月大椭圆 330,000 km 往返重构"
+    },
+    {
+      "metric": "返回再入历元",
+      "historical": "1968-03-09 18:21 UTC (几内亚湾上空自毁)",
+      "reconstructed": "完整覆盖至 03-09 再入界面"
+    }
+  ],
+  "references": [
+    {
+      "title": "RussianSpaceWeb — Zond 4",
+      "url": "https://www.russianspaceweb.com/zond4.html"
+    },
+    {
+      "title": "Wikipedia — Zond 4",
+      "url": "https://en.wikipedia.org/wiki/Zond_4"
+    },
+    {
+      "title": "Astronautix — KTDU-53",
+      "url": "https://astronautix.com/k/ktdu-53.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

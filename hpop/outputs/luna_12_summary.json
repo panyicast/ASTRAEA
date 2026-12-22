@@ -1,0 +1,65 @@
+{
+  "mission_id": "LUNA_12",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 12 号 (Luna 12)",
+  "name_en": "Luna 12",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1966-094A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1966-10-22T08:42:26Z",
+  "trajectory_start_utc": "1966-10-22T09:45:00.000Z",
+  "end_utc": "1966-11-06T20:44:59.971Z",
+  "total_tof_days": 15.46,
+  "initial_mass_kg": 1640.0,
+  "dry_mass_kg": 1136.0,
+  "final_mass_kg": 1136.5,
+  "propellant_margin_kg": 0.5,
+  "total_dv_ms": 1087.58,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "近赤道环月高分成像轨（133×1,200 km, i=10°）",
+  "orbit_type_en": "Equatorial High-Res Lunar Imaging Orbiter (133×1,200 km, i=10°)",
+  "description_cn": "苏联 Ye-6LF No.102 月球摄影轨道器（1,640 kg），1966-10-25 20:45 UTC 成功捕获入 133×1,200 km、倾角 10°、周期 205 分钟的近赤道环月轨道，成功传回雨海与阿里斯塔克斯环形山高达 15–20 m 分辨率的月面影像，并持续开展辐射与微流星监测 89 天、绕月 602 圈至 1967-01-19。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+      "ignition_utc": "1966-10-25T20:45:00.000Z",
+      "dv_ms": 1087.58,
+      "propellant_kg": 503.5
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近月捕获轨道 (LOI)",
+      "historical": "1966-10-25 20:45 UTC → 133×1,200 km (i=10°, P=205 min)",
+      "reconstructed": "DE440s 射击 + LOI + LP165P 8×8 环月 12 天"
+    },
+    {
+      "metric": "在轨寿命",
+      "historical": "89 天 / 602 圈至 1967-01-19",
+      "reconstructed": "高精度环月摄动驻留重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 12",
+      "url": "https://en.wikipedia.org/wiki/Luna_12"
+    },
+    {
+      "title": "NASA NSSDCA — Soviet Lunar Missions",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}

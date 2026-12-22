@@ -1025,5 +1025,173 @@
     "caption_en": "Hughes HS-601HP AsiaSat 3 / HGS-1 (PAS-22) archival illustration",
     "credit": "Wikimedia Commons · Public Domain / Archive",
     "source_url": "https://commons.wikimedia.org/wiki/File:Asiasat-3.gif"
+  },
+  "LUNA_1": {
+    "file": "LUNA_1.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "苏联月球 1 号（Luna 1 / Mechta）Ye-1 球形深空探测器档案",
+    "caption_en": "Soviet Luna 1 (Mechta) Ye-1 spherical lunar probe archival image",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_1_-_2_Spacecraft.png"
+  },
+  "LUNA_2": {
+    "file": "LUNA_2.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 2 号（Luna 2）月面撞击器纪念徽章球体展品",
+    "caption_en": "Soviet Luna 2 pennant sphere replica at Kansas Cosmosphere",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kansas_Cosmosphere_Luna_2_Pennant_2013.JPG"
+  },
+  "LUNA_3": {
+    "file": "LUNA_3.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 3 号（Luna 3）月背摄影与传真成像系统展品",
+    "caption_en": "Soviet Luna 3 far-side phototelegraph imaging system at Tsiolkovsky Museum",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna-3_phototelegraph_system_at_Tsiolkovsky_State_Museum_of_the_History_of_Cosmonautics.jpg"
+  },
+  "LUNA_4": {
+    "file": "LUNA_4.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "1963 年苏联月球 4 号（Luna 4）飞越月球纪念邮票档案",
+    "caption_en": "1963 Soviet commemorative stamp depicting Luna 4 approaching the Moon",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1963_CPA_2850_stamp_%28Soviet_Rocket_to_the_Moon_._%27Luna_4%27_approaching_moon%29.jpg"
+  },
+  "LUNA_5": {
+    "file": "LUNA_5.jpg",
+    "tag_cn": "落点档案图",
+    "caption_cn": "月球 5 号（Luna 5）哥白尼环形山附近撞击位置月面标绘图",
+    "caption_en": "Lunar map showing Luna 5 impact site near Copernicus crater",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moon_map_Smart_1_Ranger_9_Luna_5_Surveyor_7_Apollo_14.png"
+  },
+  "LUNA_6": {
+    "file": "LUNA_6.jpg",
+    "tag_cn": "同型展品照",
+    "caption_cn": "苏联 Ye-6 平台同型探测器（月球 6 号与月球 9 号同属 Ye-6 构型）展品",
+    "caption_en": "Soviet Ye-6 lunar lander bus exhibition model (same platform as Luna 6)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_9_Musee_du_Bourget_P1010505.JPG"
+  },
+  "LUNA_7": {
+    "file": "LUNA_7.jpg",
+    "tag_cn": "落点档案图",
+    "caption_cn": "月球 7 号（Luna 7）风暴洋撞击区月面标绘档案图",
+    "caption_en": "Lunar map showing Luna 7 impact site in Oceanus Procellarum",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moon_map_Luna_17_Luna_2_Apollo_15_Surveyor_6_Surveyor_4_Luna_7_Luna_8_Luna_11.png"
+  },
+  "LUNA_8": {
+    "file": "LUNA_8.jpg",
+    "tag_cn": "落点实拍图",
+    "caption_cn": "月球 8 号与月球 9 号在风暴洋降落平原的撞击/着陆位置轨道影像",
+    "caption_en": "Orbital image of Luna 8 and Luna 9 sites in Planitia Descensus",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_8_and_9_locations_Planitia_Descensus_3214_med.jpg"
+  },
+  "LUNA_9": {
+    "file": "LUNA_9.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 9 号（Luna 9）人类首台月面软着陆舱展品实拍",
+    "caption_en": "Soviet Luna 9 first lunar soft-landing capsule exhibition model",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_9_Space_Probe.jpg"
+  },
+  "LUNA_10": {
+    "file": "LUNA_10.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 10 号（Luna 10）人类首颗月球人造卫星展品",
+    "caption_en": "Soviet Luna 10 first artificial lunar satellite exhibition model",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_10_Space_Probe.jpg"
+  },
+  "LUNA_11": {
+    "file": "LUNA_11.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "1966 年苏联月球 11 号（Luna 11）环月探测器纪念档案",
+    "caption_en": "1966 Soviet commemorative archive depicting Luna 11 lunar orbiter",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1966_CPA_3381.jpg"
+  },
+  "LUNA_12": {
+    "file": "LUNA_12.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "苏联月球 11/12/13 号（Ye-6LF/Ye-6M）探测系列历史档案",
+    "caption_en": "Soviet Luna 11, 12, and 13 lunar exploration archival composite",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:LUNA_11_12_13.jpg"
+  },
+  "LUNA_13": {
+    "file": "LUNA_13.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联月球 13 号（Luna 13）展开月壤力学机械臂的着陆舱展品",
+    "caption_en": "Soviet Luna 13 lander model with deployed soil-mechanics booms",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna13_lander_vsm.jpg"
+  },
+  "LUNA_14": {
+    "file": "LUNA_14.jpg",
+    "tag_cn": "同型展品照",
+    "caption_cn": "苏联 Ye-6 环月轨道器系列同型展品（月球 14 号为 Ye-6LS 通信测绘改型）",
+    "caption_en": "Soviet Ye-6 lunar orbiter platform model (Luna 14 Ye-6LS series)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Luna_10_Space_Probe.jpg"
+  },
+  "LUNA_15": {
+    "file": "LUNA_15.jpg",
+    "tag_cn": "同型档案图",
+    "caption_cn": "苏联 Ye-8-5 无人采样返回构型档案（月球 15 号与月球 16 号同型）",
+    "caption_en": "Soviet Ye-8-5 sample-return architecture (same bus as Luna 15)",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1970_CPA_3951_stamp_%28Luna_16_in_Flight_%281970.09.12%29%29.jpg"
+  },
+  "ZOND_3": {
+    "file": "ZOND_3.jpg",
+    "tag_cn": "馆藏实物照",
+    "caption_cn": "苏联探测器 3 号（Zond 3 / 3MV-4A）月背飞越深空探测器展品",
+    "caption_en": "Soviet Zond 3 (3MV-4A) lunar far-side flyby probe model",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond_3_Space_Probe_01.jpg"
+  },
+  "ZOND_4": {
+    "file": "ZOND_4.jpg",
+    "tag_cn": "工程构型图",
+    "caption_cn": "苏联联盟 7K-L1（探测器 4~8 号）绕月飞船总体构型工程图",
+    "caption_en": "Soviet Soyuz 7K-L1 (Zond 4-8) circumlunar spacecraft engineering drawing",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond_L1_drawing.svg"
+  },
+  "ZOND_5": {
+    "file": "ZOND_5.jpg",
+    "tag_cn": "实物回收舱",
+    "caption_cn": "苏联探测器 5 号（Zond 5）人类首个绕月返回实物下降舱",
+    "caption_en": "Soviet Zond 5 recovered circumlunar descent module on display",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zond-5_descent_module.jpg"
+  },
+  "ZOND_6": {
+    "file": "ZOND_6.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "苏联探测器 6 号与 7 号（Zond 6 / 7）绕月飞越与跳跃再入纪念档案",
+    "caption_en": "Soviet commemorative sheet depicting Zond 6 and Zond 7 circumlunar missions",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Miniature_sheet_of_the_USSR_-_Zond-6_and_Zond-7.jpg"
+  },
+  "ZOND_7": {
+    "file": "ZOND_7.jpg",
+    "tag_cn": "历史档案图",
+    "caption_cn": "苏联探测器 7 号（Zond 7）绕月拍摄的彩色地球影像纪念档案",
+    "caption_en": "Soviet archival stamp featuring Earth photographed by Zond 7",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Postage_stamp_of_the_USSR_-_a_picture_of_the_Earth_from_Zond-7.jpg"
+  },
+  "ZOND_8": {
+    "file": "ZOND_8.jpg",
+    "tag_cn": "馆藏档案图",
+    "caption_cn": "苏联探测器 8 号（Zond 8）联盟 7K-L1 收官绕月任务档案",
+    "caption_en": "Soviet Zond 8 Soyuz 7K-L1 circumlunar mission archival image",
+    "credit": "Wikimedia Commons · Public Domain / Archive",
+    "source_url": "https://commons.wikimedia.org/wiki/File:C_Zond08_69.jpg"
   }
 }

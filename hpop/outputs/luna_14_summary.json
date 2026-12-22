@@ -1,0 +1,65 @@
+{
+  "mission_id": "LUNA_14",
+  "batch": "lunar_wave2",
+  "category": "intl_lunar",
+  "category_cn": "国际探月",
+  "name_cn": "月球 14 号 (Luna 14)",
+  "name_en": "Luna 14",
+  "agency": "USSR / NPO Lavochkin",
+  "cospar_id": "1968-027A",
+  "horizons_id": null,
+  "center": "earth",
+  "launch_utc": "1968-04-07T10:09:32Z",
+  "trajectory_start_utc": "1968-04-07T11:15:59.999Z",
+  "end_utc": "1968-04-24T19:24:59.964Z",
+  "total_tof_days": 17.34,
+  "initial_mass_kg": 1640.0,
+  "dry_mass_kg": 1136.0,
+  "final_mass_kg": 1207.747,
+  "propellant_margin_kg": 71.747,
+  "total_dv_ms": 861.07,
+  "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+  "main_thrust_n": 45500.0,
+  "isp_s": 287.0,
+  "orbit_type_cn": "N1-L3 载人通信验证与月心重力场测绘轨（160×870 km, i=42°）",
+  "orbit_type_en": "N1-L3 Comms Test & Lunar Gravity Mapping Orbiter (160×870 km)",
+  "description_cn": "苏联 Ye-6LS No.113 通信与重力测绘轨道器（1,640 kg），1968-04-10 19:25 UTC 进入 160×870 km、倾角 42°、周期 160 分钟环月轨道。主要用于测试苏联 N1-L3 载人登月通信系统并精密测绘月球重力场及地月质量比，工作 75 天至 1968-06-24。",
+  "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
+  "converged": true,
+  "maneuvers": [
+    {
+      "name": "LOI-1 近月制动",
+      "engine_name": "KTDU-5A (S5.5A, 45.5 kN, Isp 287 s)",
+      "ignition_utc": "1968-04-10T19:25:00.000Z",
+      "dv_ms": 861.07,
+      "propellant_kg": 432.25
+    }
+  ],
+  "benchmarks": [
+    {
+      "metric": "近月捕获轨道 (LOI)",
+      "historical": "1968-04-10 19:25 UTC → 160×870 km (i=42°, P=160 min)",
+      "reconstructed": "DE440s 射击 + LOI + LP165P 8×8 环月 14 天"
+    },
+    {
+      "metric": "在轨寿命",
+      "historical": "75 天至 1968-06-24",
+      "reconstructed": "高精度环月重力摄动重构"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia — Luna 14",
+      "url": "https://en.wikipedia.org/wiki/Luna_14"
+    },
+    {
+      "title": "NASA NSSDCA — Soviet Lunar Missions",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
+    }
+  ],
+  "horizons_validation": {
+    "compared": false,
+    "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+    "note": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。"
+  }
+}
