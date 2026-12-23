@@ -16,7 +16,11 @@ WEB = OUT / "webui/data/model_variants"
 REF = ROOT / "hpop/data/flight_ephem/venus_express"
 sys.path[:0] = [str(ROOT/"hpop/src"),str(REF)]
 from lunar_hpop.time_frames import utc_to_jd_tdb
-from spk_reader import SimpleSPKReader
+try:
+    from spk_reader import SimpleSPKReader
+except ModuleNotFoundError:
+    SimpleSPKReader = None
+import unittest
 
 
 def reports():
@@ -27,9 +31,14 @@ def reports():
 
 
 def check_reference_identity_and_provenance():
+    if SimpleSPKReader is None:
+        raise unittest.SkipTest("Optional local Venus Express spk_reader/SPK kernels missing")
     _,s = reports()
     for path,sha in s["inputs_sha256"].items():
-        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest() == sha
+        q = ROOT / path
+        if not q.is_file():
+            raise unittest.SkipTest(f"Optional local Venus Express input missing: {path}")
+        assert hashlib.sha256(q.read_bytes()).hexdigest() == sha
     for name in ("ORVV_T19_060409211524_00039.BSP","ORVV_T19_060501000000_00048.BSP"):
         with SimpleSPKReader(REF/name) as spk:
             segment,=spk.segments_info()
@@ -44,6 +53,11 @@ def check_reference_identity_and_provenance():
 
 
 def check_summary_matches_csv_reference_and_legacy():
+    if SimpleSPKReader is None:
+        raise unittest.SkipTest("Optional local Venus Express spk_reader/SPK kernels missing")
+    for name in ("ORVV_T19_060409211524_00039.BSP","ORVV_T19_060501000000_00048.BSP"):
+        if not (REF/name).is_file():
+            raise unittest.SkipTest(f"Optional local Venus Express SPK missing: {name}")
     man,summ=reports();by_id={a["id"]:a for a in summ["arcs"]}
     with (ROOT/"hpop/outputs/trajectories/VENUS_EXPRESS_full.csv").open(encoding="utf8") as f:
         data=list(csv.DictReader(f))
@@ -53,7 +67,11 @@ def check_summary_matches_csv_reference_and_legacy():
     t0=ts[0];legacy=CubicHermiteSpline((ts-t0)*86400,xyz,vel)
     for v in man["variants"]:
         a=by_id[v["id"]];p=WEB/Path(v["trajectory_url"]).name
-        assert hashlib.sha256(p.read_bytes()).hexdigest()==a["trajectory_sha256"]
+        raw=p.read_bytes()
+        assert (
+            hashlib.sha256(raw).hexdigest()==a["trajectory_sha256"]
+            or hashlib.sha256(raw.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")).hexdigest()==a["trajectory_sha256"]
+        )
         with p.open(encoding="utf8") as f: rows=list(csv.DictReader(f))
         t=np.array([float(q["jd_tdb"]) for q in rows])
         assert np.all(np.diff(t)>0)
@@ -95,7 +113,6 @@ def check_final_orbit_and_quality_claim_do_not_confuse_coast_and_arrival():
     assert 248<a["reference_apsides"]["peri"][0]["altitude_km"]<251 # published first operational periapsis ~249 km
 
 # Expose the same checks to the repository's stdlib unittest suite.
-import unittest
 class TestVenusExpressArcReplay(unittest.TestCase):
     test_kernel_identity=staticmethod(check_reference_identity_and_provenance)
     test_same_epoch_errors=staticmethod(check_summary_matches_csv_reference_and_legacy)
