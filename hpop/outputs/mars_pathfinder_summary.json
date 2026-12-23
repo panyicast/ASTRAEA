@@ -7,7 +7,7 @@
   "cospar_id": "1996-068A",
   "horizons_id": "-530",
   "center": "sun",
-  "launch_utc": "1997-02-04T23:58:57.815Z",
+  "launch_utc": "1996-12-04T06:58:07Z",
   "end_utc": "1997-07-02T23:58:56.815Z",
   "total_tof_days": 148.0,
   "initial_mass_kg": 890.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 81.55,
     "arc_vel_rmse_ms": 0.04,
     "arc_vel_max_ms": 0.111
-  }
+  },
+  "launch_source": "papers/research/mars_us_early_classic.md",
+  "trajectory_start_utc": "1997-02-04T23:58:57.815Z",
+  "trajectory_end_utc": "1997-07-02T23:58:56.815Z"
 }

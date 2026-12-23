@@ -1,0 +1,124 @@
+{
+  "mode": "MAVEN-specific final constrained multi-epoch position+velocity fit; not primary",
+  "calibration_epochs_utc": [
+    "2013-12-10T12:15:00Z",
+    "2014-05-12T12:15:00Z",
+    "2014-09-17T12:15:00Z"
+  ],
+  "velocity_weight_s": 43200,
+  "direction_box_deg_from_rounded_archive_windows": [
+    [
+      -0.010814924287717268,
+      1.2558257315359006e-07
+    ],
+    [
+      -0.006826639267107505,
+      1.93369385218607e-07
+    ],
+    [
+      -6.611315044025677e-07,
+      6.611775985912887e-07
+    ],
+    [
+      -6.771010344720945e-08,
+      6.782231659692617e-08
+    ]
+  ],
+  "post_MOI_checks": {
+    "state_after_MOI_bound": false
+  },
+  "continuity": "one forward 7D state. Algebraic Sun -> Mars inertial translation at Sep 18. No state replacement.",
+  "training": [
+    "PDS reconstructed six-component separation state (epoch of first legacy CSV sample) fixed",
+    "Three documented PDS off-grid position+velocity states before Sep 18; no Sep 18\u2013Oct 4 scoring states. Velocity converted using a fixed 12 h scale for the objective, not a measurement tolerance.",
+    "Real TCM start/duration, flight-reconstructed magnitudes fixed at 4.842 and 0.671 m/s; only two orientation components per TCM varied within the envelope independently inferred from \u00b10.5s rounding of archive burn boundaries. No claimed historical pointing sigma.",
+    "Four post-arrival PDS reconstructed finite-burn windows, including PRM1/2; exclude burn windows from residual counts."
+  ],
+  "source_for_tcm_magnitudes": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf",
+  "separation_utc": "2013-11-18T19:20:59.999Z",
+  "separation_state_sun_icrf_km_kms": [
+    81763209.1043161,
+    113031026.41334695,
+    48994495.04254069,
+    -35.619038119201996,
+    17.513946133292624,
+    5.89266644439943
+  ],
+  "fit_trace": [
+    {
+      "iteration": 0,
+      "pre_weighted_pv_norm_km": 18140.856096699306,
+      "post_weighted_pv_norm_km": 18051.701177640985,
+      "singular_values_km_per_rad": [
+        473913.67824698705,
+        61318.66947093041,
+        5683.985151704326,
+        2557.2836796368465
+      ],
+      "angular_parameters_deg": [
+        -0.010814924287717268,
+        1.93369385218607e-07,
+        -6.611315044025677e-07,
+        6.782231659692617e-08
+      ]
+    },
+    {
+      "iteration": 1,
+      "pre_weighted_pv_norm_km": 18051.701177640985,
+      "post_weighted_pv_norm_km": 18051.701177640985,
+      "singular_values_km_per_rad": [
+        473939.85362199205,
+        61319.52615785462,
+        5683.8658396010205,
+        2557.2924454460785
+      ],
+      "angular_parameters_deg": [
+        -0.010814924287717268,
+        1.93369385218607e-07,
+        -6.611315044025677e-07,
+        6.782231659692617e-08
+      ]
+    }
+  ],
+  "status": "completed",
+  "metrics": {
+    "earth": {
+      "n": 77,
+      "position_rmse_km": 31.34368509099236,
+      "position_median_km": 26.772392032991608,
+      "position_max_km": 54.49280575163753,
+      "velocity_rmse_ms": 0.19963001578603007,
+      "velocity_median_ms": 0.20303571845463375,
+      "velocity_max_ms": 0.20549155096988111
+    },
+    "sun": {
+      "n": 607,
+      "position_rmse_km": 8007.647424843197,
+      "position_median_km": 4710.499540631707,
+      "position_max_km": 16953.081012332284,
+      "velocity_rmse_ms": 1.01002435768331,
+      "velocity_median_ms": 0.8266120361097568,
+      "velocity_max_ms": 1.9327138198872795
+    },
+    "arrival_18_to_25_sep": {
+      "n": 168,
+      "position_rmse_km": 207272.48703783727,
+      "position_median_km": 17537.263834582158,
+      "position_max_km": 531007.4364874276,
+      "velocity_rmse_ms": 1577.755067113515,
+      "velocity_median_ms": 7.573952204501143,
+      "velocity_max_ms": 3706.1536664376963
+    },
+    "heldout_25sep_to_4oct": {
+      "n": 234,
+      "position_rmse_km": 1357523.8705880882,
+      "position_median_km": 1306508.7726039337,
+      "position_max_km": 1992613.8608394708,
+      "velocity_rmse_ms": 2777.263648707177,
+      "velocity_median_ms": 2690.157320380527,
+      "velocity_max_ms": 3732.8302985602095
+    }
+  },
+  "whole_flight_accepted": false,
+  "limitations": "Do not promote without matching arrival geometry, orbit counts, later held-out phases and flight-constrained slew. Diagnostics use related archival OD references, not raw DSN tracking."
+}

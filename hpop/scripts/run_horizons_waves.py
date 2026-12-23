@@ -25,6 +25,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from lunar_hpop.atlas_metadata import horizons_report, wave_dates
 from lunar_hpop.constants import G0_KM_S2, SECONDS_PER_DAY
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel, SpacecraftConfig
@@ -227,7 +228,7 @@ def run_one(
     pos_arr = np.asarray(pos_errs) if pos_errs else np.zeros(1)
     vel_arr = np.asarray(vel_errs) if vel_errs else np.zeros(1)
     total_tof_d = float(jds_h[-1] - jds_h[0])
-    launch_utc = jd_tdb_to_utc_iso(float(jds_h[0]))
+    start_utc = jd_tdb_to_utc_iso(float(jds_h[0]))
     end_utc = jd_tdb_to_utc_iso(float(jds_h[-1]))
 
     val_payload = {
@@ -252,7 +253,7 @@ def run_one(
         "cospar_id": spec.cospar_id,
         "horizons_id": spec.horizons_id,
         "center": spec.center,
-        "launch_utc": launch_utc,
+        **wave_dates(spec.mission_id, start_utc, end_utc),
         "end_utc": end_utc,
         "total_tof_days": round(total_tof_d, 2),
         "initial_mass_kg": spec.wet_mass_kg,
@@ -273,17 +274,8 @@ def run_one(
     )
     rep_md = ROOT / "outputs" / "reports" / f"{slug}_summary.md"
     rep_md.parent.mkdir(parents=True, exist_ok=True)
-    rep_md.write_text(
-        "\n".join([
-            f"# {spec.name_cn} ({spec.name_en}) HPOP 轨道重构与 Horizons 实测对比",
-            "",
-            f"- **批次**: `{spec.batch}` | **COSPAR ID**: `{spec.cospar_id}` | **Horizons ID**: `{spec.horizons_id}`",
-            f"- **覆盖时间窗**: `{launch_utc}` → `{end_utc}` (`{total_tof_d:.2f}` 天)",
-            f"- **中心体**: `{spec.center}` | **分段弧数**: `{n_arcs}` | **质量**: `{spec.wet_mass_kg} kg` → `{mass:.2f} kg` (干重 `{spec.dry_mass_kg} kg`)",
-            f"- **弧段终端误差 vs JPL Horizons**: POS RMSE `{val_payload['arc_pos_rmse_km']} km` (max `{val_payload['arc_pos_max_km']} km`), VEL RMSE `{val_payload['arc_vel_rmse_ms']} m/s` (max `{val_payload['arc_vel_max_ms']} m/s`)",
-        ]) + "\n",
-        encoding="utf-8",
-    )
+    previous = rep_md.read_text("utf-8") if rep_md.exists() else ""
+    rep_md.write_text(horizons_report(summary, previous), encoding="utf-8")
     return summary
 
 

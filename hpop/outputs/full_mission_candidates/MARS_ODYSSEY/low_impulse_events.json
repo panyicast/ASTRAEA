@@ -1,0 +1,494 @@
+{
+  "positive_count": 24,
+  "off_apo_control_occurrences": [],
+  "controls_tested": 638,
+  "off_apo_all_bin_quantiles_ms": [
+    7.757763440225484e-06,
+    9.060965436719831e-05,
+    0.000335931090497417,
+    0.31284719043234444
+  ],
+  "positive": [
+    {
+      "orbit": 26,
+      "center_utc": "2001-11-11T20:48:45.999Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.14916589659851917,
+      "inertial_dv_ms": [
+        0.06814726570842244,
+        0.10798618449722351,
+        0.07710641245861063
+      ],
+      "tangential_fraction": 0.9999954951935095,
+      "peak_bin_ms": 0.14916589659851917,
+      "background_median_ms": 5.532338015682453e-07,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452225.367594707,
+        2452225.368289151
+      ]
+    },
+    {
+      "orbit": 33,
+      "center_utc": "2001-11-16T02:18:12.999Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.15163395414561914,
+      "inertial_dv_ms": [
+        -0.07403887023134381,
+        -0.10645070923991301,
+        -0.07860883059187086
+      ],
+      "tangential_fraction": 0.9983417866057587,
+      "peak_bin_ms": 0.15163395414561914,
+      "background_median_ms": 1.099632741812326e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452229.59637943,
+        2452229.5970738744
+      ]
+    },
+    {
+      "orbit": 45,
+      "center_utc": "2001-11-22T11:23:58.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.09752701874558466,
+      "inertial_dv_ms": [
+        -0.03913960393589575,
+        -0.07981718616496392,
+        -0.04011019299193569
+      ],
+      "tangential_fraction": 0.9955227953033532,
+      "peak_bin_ms": 0.09752701874558466,
+      "background_median_ms": 1.2185853759034081e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452235.975372487,
+        2452235.9760669316
+      ]
+    },
+    {
+      "orbit": 49,
+      "center_utc": "2001-11-24T09:41:48.999Z",
+      "relative_center_s": -60.0,
+      "dv_ms": 0.10181267466623682,
+      "inertial_dv_ms": [
+        -0.04193258762295697,
+        -0.08444449183531241,
+        -0.038426639413457336
+      ],
+      "tangential_fraction": 0.9943279969695722,
+      "peak_bin_ms": 0.10181267466623682,
+      "background_median_ms": 1.8078834194927574e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452237.9044349873,
+        2452237.9051294317
+      ]
+    },
+    {
+      "orbit": 54,
+      "center_utc": "2001-11-26T16:52:56.000Z",
+      "relative_center_s": -180.0,
+      "dv_ms": 0.2027821224141285,
+      "inertial_dv_ms": [
+        -0.08192693736079094,
+        -0.16465788502804424,
+        -0.08541865723336439
+      ],
+      "tangential_fraction": 0.9994581392345337,
+      "peak_bin_ms": 0.2027821224141285,
+      "background_median_ms": 1.4348380571804325e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452240.2038215627,
+        2452240.204516007
+      ]
+    },
+    {
+      "orbit": 66,
+      "center_utc": "2001-12-01T17:04:39.999Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.20347516727485032,
+      "inertial_dv_ms": [
+        -0.07791093320676885,
+        -0.16685411851190096,
+        -0.08655479952027634
+      ],
+      "tangential_fraction": 0.9995978740931695,
+      "peak_bin_ms": 0.20347516727485032,
+      "background_median_ms": 1.499370296123125e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452245.211969712,
+        2452245.212664156
+      ]
+    },
+    {
+      "orbit": 74,
+      "center_utc": "2001-12-04T16:12:19.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.30000039602392004,
+      "inertial_dv_ms": [
+        0.11377928259707296,
+        0.24663876447211797,
+        0.12737280842421358
+      ],
+      "tangential_fraction": 0.9999831565818112,
+      "peak_bin_ms": 0.30000039602392004,
+      "background_median_ms": 1.8629437404268936e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452248.175615546,
+        2452248.17630999
+      ]
+    },
+    {
+      "orbit": 88,
+      "center_utc": "2001-12-09T08:07:26.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.15354757339390165,
+      "inertial_dv_ms": [
+        -0.059129445178437295,
+        -0.12618487410000906,
+        -0.06448211811355652
+      ],
+      "tangential_fraction": 0.9991160192106928,
+      "peak_bin_ms": 0.15354757339390165,
+      "background_median_ms": 2.0000432748400267e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452252.8388910103,
+        2452252.8395854547
+      ]
+    },
+    {
+      "orbit": 91,
+      "center_utc": "2001-12-10T05:50:04.595Z",
+      "relative_center_s": -58.404973682900824,
+      "dv_ms": 0.15227218188454372,
+      "inertial_dv_ms": [
+        -0.06163908675324223,
+        -0.12383438574064318,
+        -0.06365913342438329
+      ],
+      "tangential_fraction": 0.9967353109434528,
+      "peak_bin_ms": 0.1539579526388011,
+      "background_median_ms": 2.085979420812748e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452253.7434859183,
+        2452253.744874807
+      ]
+    },
+    {
+      "orbit": 99,
+      "center_utc": "2001-12-12T12:05:04.000Z",
+      "relative_center_s": -59.99999999999999,
+      "dv_ms": 0.15301263781789692,
+      "inertial_dv_ms": [
+        -0.06046868641868767,
+        -0.12541018278930047,
+        -0.06347197292934544
+      ],
+      "tangential_fraction": 0.99535907746136,
+      "peak_bin_ms": 0.15301263781789692,
+      "background_median_ms": 2.4751965370215935e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452256.0039141597,
+        2452256.004608604
+      ]
+    },
+    {
+      "orbit": 129,
+      "center_utc": "2001-12-19T06:08:21.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.14807239121925983,
+      "inertial_dv_ms": [
+        0.04135390103187503,
+        0.1365209179134252,
+        0.03971557481531954
+      ],
+      "tangential_fraction": 0.9993917055663362,
+      "peak_bin_ms": 0.14807239121925983,
+      "background_median_ms": 4.575559045022338e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452262.7561942544,
+        2452262.756888699
+      ]
+    },
+    {
+      "orbit": 146,
+      "center_utc": "2001-12-22T05:56:15.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 1.0071501716373223,
+      "inertial_dv_ms": [
+        0.2649638689556123,
+        0.937117382477308,
+        0.2568202247410431
+      ],
+      "tangential_fraction": 0.9992894686174415,
+      "peak_bin_ms": 1.0071501716373223,
+      "background_median_ms": 5.963289767396488e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452265.7477914775,
+        2452265.748485922
+      ]
+    },
+    {
+      "orbit": 179,
+      "center_utc": "2001-12-27T03:07:13.000Z",
+      "relative_center_s": -180.0,
+      "dv_ms": 0.8530402398589265,
+      "inertial_dv_ms": [
+        0.1407581448267907,
+        0.8136601457156538,
+        0.21406065205328145
+      ],
+      "tangential_fraction": 0.9822648459923383,
+      "peak_bin_ms": 0.8530402398589265,
+      "background_median_ms": 8.331097340305118e-06,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452270.63040722,
+        2452270.6311016646
+      ]
+    },
+    {
+      "orbit": 197,
+      "center_utc": "2001-12-29T09:58:06.999Z",
+      "relative_center_s": -59.99999999999999,
+      "dv_ms": 0.6079857462873788,
+      "inertial_dv_ms": [
+        0.033552730315911106,
+        0.6067661299422522,
+        0.018861217666699126
+      ],
+      "tangential_fraction": 0.9996493518556178,
+      "peak_bin_ms": 0.6079857462873788,
+      "background_median_ms": 1.0025453445561216e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452272.9157544426,
+        2452272.916448887
+      ]
+    },
+    {
+      "orbit": 213,
+      "center_utc": "2001-12-31T06:23:28.923Z",
+      "relative_center_s": 79.923689395174,
+      "dv_ms": 0.8528851635495195,
+      "inertial_dv_ms": [
+        0.05151668466329279,
+        0.8508967843083365,
+        0.02708866659556497
+      ],
+      "tangential_fraction": 0.9997658659936097,
+      "peak_bin_ms": 0.569688955837105,
+      "background_median_ms": 1.1983383259003191e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452274.766472036,
+        2452274.767860925
+      ]
+    },
+    {
+      "orbit": 229,
+      "center_utc": "2002-01-01T23:33:37.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.6033510677126759,
+      "inertial_dv_ms": [
+        -0.030154666728503254,
+        0.5993617273322704,
+        -0.06235965678061395
+      ],
+      "tangential_fraction": 0.9983574321009377,
+      "peak_bin_ms": 0.6033510677126759,
+      "background_median_ms": 1.457788830677384e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452276.4820738886,
+        2452276.482768333
+      ]
+    },
+    {
+      "orbit": 241,
+      "center_utc": "2002-01-03T04:32:04.000Z",
+      "relative_center_s": -60.0,
+      "dv_ms": 0.610488476579148,
+      "inertial_dv_ms": [
+        -0.027598464515145305,
+        0.6029355200941854,
+        -0.09166931548282298
+      ],
+      "tangential_fraction": 0.9986692596796426,
+      "peak_bin_ms": 0.610488476579148,
+      "background_median_ms": 1.7704082797088405e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452277.6893308335,
+        2452277.690025278
+      ]
+    },
+    {
+      "orbit": 257,
+      "center_utc": "2002-01-04T16:57:49.047Z",
+      "relative_center_s": -75.95219206330832,
+      "dv_ms": 1.0943748094132337,
+      "inertial_dv_ms": [
+        -0.2150057174802808,
+        1.0280790641507207,
+        -0.3073795744417962
+      ],
+      "tangential_fraction": 0.9967635842503927,
+      "peak_bin_ms": 0.8034135237067014,
+      "background_median_ms": 2.23885894022112e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452279.206703519,
+        2452279.208092408
+      ]
+    },
+    {
+      "orbit": 270,
+      "center_utc": "2002-01-05T21:02:10.000Z",
+      "relative_center_s": 0.0,
+      "dv_ms": 0.8944407184468942,
+      "inertial_dv_ms": [
+        -0.1985192377001732,
+        0.8398740721492979,
+        -0.2350018170357293
+      ],
+      "tangential_fraction": 0.9991320990165966,
+      "peak_bin_ms": 0.8944407184468942,
+      "background_median_ms": 2.5910202780467684e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452280.376900279,
+        2452280.3775947234
+      ]
+    },
+    {
+      "orbit": 282,
+      "center_utc": "2002-01-06T22:00:27.798Z",
+      "relative_center_s": -1.2012591116708329,
+      "dv_ms": 1.1887339343346488,
+      "inertial_dv_ms": [
+        -0.3184371125701524,
+        1.025161641979286,
+        -0.5106170578731695
+      ],
+      "tangential_fraction": 0.9900569069472004,
+      "peak_bin_ms": 1.1653451107027555,
+      "background_median_ms": 2.8998135219362565e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452281.4167035194,
+        2452281.418092408
+      ]
+    },
+    {
+      "orbit": 294,
+      "center_utc": "2002-01-07T22:16:11.720Z",
+      "relative_center_s": -34.27917877813422,
+      "dv_ms": 1.1830701764635543,
+      "inertial_dv_ms": [
+        -0.3032105022508641,
+        1.015617765638202,
+        -0.5255844250758868
+      ],
+      "tangential_fraction": 0.9984718330658511,
+      "peak_bin_ms": 0.6759112347699571,
+      "background_median_ms": 3.614927741332352e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452282.4280113904,
+        2452282.429400279
+      ]
+    },
+    {
+      "orbit": 306,
+      "center_utc": "2002-01-08T22:04:24.000Z",
+      "relative_center_s": -120.0,
+      "dv_ms": 1.0014326110830334,
+      "inertial_dv_ms": [
+        -0.321336337799627,
+        0.8122400782420436,
+        -0.4897716690943493
+      ],
+      "tangential_fraction": 0.9991351972641428,
+      "peak_bin_ms": 1.0014326110830334,
+      "background_median_ms": 4.4935221659322844e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452283.4201178723,
+        2452283.4208123167
+      ]
+    },
+    {
+      "orbit": 318,
+      "center_utc": "2002-01-09T21:36:06.999Z",
+      "relative_center_s": 120.0,
+      "dv_ms": 0.9569122194063795,
+      "inertial_dv_ms": [
+        -0.3108832863225053,
+        0.772530925192555,
+        -0.4714112297725809
+      ],
+      "tangential_fraction": 0.9957073007992587,
+      "peak_bin_ms": 0.9569122194063795,
+      "background_median_ms": 5.957089142890437e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452284.400476669,
+        2452284.4011711134
+      ]
+    },
+    {
+      "orbit": 330,
+      "center_utc": "2002-01-10T20:38:18.263Z",
+      "relative_center_s": -115.73666461339388,
+      "dv_ms": 1.2191644820501912,
+      "inertial_dv_ms": [
+        -0.4512068083427287,
+        0.8604150824457063,
+        -0.7365190671651534
+      ],
+      "tangential_fraction": 0.9980531872642454,
+      "peak_bin_ms": 1.1325360432817042,
+      "background_median_ms": 9.10862384728728e-05,
+      "same_source_segment": true,
+      "known_strong_screen": true,
+      "calibration_jd_interval": [
+        2452285.36027991,
+        2452285.3616687986
+      ]
+    }
+  ],
+  "delta_v_total_ms": 13.886331831007366
+}

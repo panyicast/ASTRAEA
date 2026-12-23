@@ -30,34 +30,63 @@ from typing import Any
 
 import numpy as np
 
-GM_EARTH = 398600.4418
-GM_MOON = 4902.800066
-GM_VENUS = 324858.592
-GM_MARS = 42828.375214
-GM_MERCURY = 22032.09
-GM_JUPITER = 126686534.0
-GM_SATURN = 37931187.0
-GM_URANUS = 5793939.0
-GM_NEPTUNE = 6836529.0
-GM_SUN = 132712440041.93938
+_HPOP_SRC = pathlib.Path(__file__).resolve().parents[4] / "hpop" / "src"
+if _HPOP_SRC.is_dir() and str(_HPOP_SRC) not in sys.path:
+    sys.path.insert(0, str(_HPOP_SRC))
 
-R_EARTH = 6378.137
+try:
+    from lunar_hpop.constants import (
+        GM_EARTH,
+        GM_JUPITER,
+        GM_MARS,
+        GM_MERCURY,
+        GM_MOON,
+        GM_NEPTUNE,
+        GM_SATURN,
+        GM_SUN,
+        GM_URANUS,
+        GM_VENUS,
+        R_EARTH,
+        R_JUPITER,
+        R_MARS,
+        R_MERCURY,
+        R_MOON,
+        R_NEPTUNE,
+        R_SATURN,
+        R_SUN,
+        R_URANUS,
+        R_VENUS,
+        SECONDS_PER_DAY,
+    )
+except ImportError:  # Standalone fallback outside repository checkout
+    GM_EARTH = 398600.435507
+    GM_MOON = 4902.800118
+    GM_VENUS = 324858.592000
+    GM_MARS = 42828.375816
+    GM_MERCURY = 22031.868551
+    GM_JUPITER = 126712764.100000
+    GM_SATURN = 37940584.841800
+    GM_URANUS = 5794556.400000
+    GM_NEPTUNE = 6836527.100580
+    GM_SUN = 132712440041.27942
+    R_EARTH = 6378.1363
+    R_MOON = 1737.4
+    R_VENUS = 6051.8
+    R_MARS = 3396.19
+    R_MERCURY = 2439.7
+    R_JUPITER = 71492.0
+    R_SATURN = 60268.0
+    R_URANUS = 25559.0
+    R_NEPTUNE = 24764.0
+    R_SUN = 695700.0
+    SECONDS_PER_DAY = 86400.0
+
 R_EARTH_POLAR = 6356.752
-R_MOON = 1737.4
-R_VENUS = 6051.8
-R_MARS = 3396.19
 R_MARS_POLAR = 3376.2
-R_MERCURY = 2439.7
-R_JUPITER = 71492.0
 R_JUPITER_POLAR = 66854.0
-R_SATURN = 60268.0
 R_SATURN_POLAR = 54364.0
-R_URANUS = 25559.0
 R_URANUS_POLAR = 24973.0
-R_NEPTUNE = 24764.0
 R_NEPTUNE_POLAR = 24341.0
-R_SUN = 695700.0
-SECONDS_PER_DAY = 86400.0
 
 # (col_name, body_name, polar_radius_km, gm_km3_s2, close_orbit_cutoff_km)
 OPTIONAL_PLANET_COLS: list[tuple[str, str, float, float, float]] = [

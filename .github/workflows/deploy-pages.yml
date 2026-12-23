@@ -41,6 +41,7 @@ jobs:
       - name: Gate deployment on WebUI syntax & consistency checks
         run: |
           node --check webui/app.js
+          node --check webui/exhibition.js
           node --check webui/astro.js
           node --check webui/spacecraft.js
           node --check webui/starfield.js
@@ -52,8 +53,17 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          for item in index.html styles.css favicon.svg app.js astro.js spacecraft.js starfield.js i18n.js i18n_data_en.js assets data vendor; do
-            cp -r "webui/${item}" _site/
+          for item in index.html styles.css exhibition.css favicon.svg app.js exhibition.js registry astro.js spacecraft.js starfield.js i18n.js i18n_data_en.js assets data vendor; do
+            if [ "$item" = data ]; then
+              mkdir -p _site/data
+              # Engineering-only variant datasets must not be published as primary trajectories.
+              for entry in webui/data/*; do
+                [ "$(basename "$entry")" = model_variants ] && continue
+                cp -r "$entry" _site/data/
+              done
+            else
+              cp -r "webui/${item}" _site/
+            fi
           done
           touch _site/.nojekyll
 

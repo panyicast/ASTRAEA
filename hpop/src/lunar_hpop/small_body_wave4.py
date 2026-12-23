@@ -413,11 +413,13 @@ def _run_multi_arc_sep_bvp(
                     phase=phase, rtol=rtol, atol=atol,
                     dense_step_s=dense_days * SECONDS_PER_DAY if dense else max(dt_arc / 2.0, 60.0),
                     method=method,
+                    dry_mass_kg=sc.dry_mass_kg if dense else 0.0,
                 )
                 meta.append((f_eff, u_dir, m_c))
             segs.append(seg)
             jd_c, r_c, v_c, m_c = seg.final_jd, seg.final_r, seg.final_v, seg.final_mass
-            if m_c <= max(sc.dry_mass_kg * 0.5, 10.0):
+            min_mass_floor = sc.dry_mass_kg if dense else max(sc.dry_mass_kg * 0.5, 10.0)
+            if m_c <= min_mass_floor:
                 raise RuntimeError("Mass depleted during SEP BVP")
         return segs, meta
 
@@ -1399,7 +1401,9 @@ def run_hayabusa_mission(
             maneuvers.append(rec_s)
 
     # 8. Pure Ballistic Geocentric 8x8 Earth Return & 16.3 kg SRC Release (2010-06-12 -> Atmospheric Entry Interface ~120 km)
-    mass = max(mass - 16.3, sc.dry_mass_kg + 0.5)
+    mass = mass - 16.3
+    if mass <= sc.dry_mass_kg:
+        raise RuntimeError(f"Hayabusa post-SRC mass {mass:.2f} kg <= dry_mass_kg {sc.dry_mass_kg:.2f} kg")
     re_ret_now, ve_ret_now = ephem.earth_heliocentric_state(jd_h)
     seg_ret_probe = prop_e.propagate(
         jd_h, r_h - re_ret_now, v_h - ve_ret_now, (jd_end - jd_h) * SECONDS_PER_DAY,
@@ -1597,7 +1601,9 @@ def run_tianwen2_mission(
     maneuvers.extend(recs_ret)
 
     # Pure ballistic geocentric 8x8 Earth GA + 80 kg SRC Release (est., zero chemical burn!)
-    mass = max(mass - 80.0, sc.dry_mass_kg + 1.0)
+    mass = mass - 80.0
+    if mass <= sc.dry_mass_kg:
+        raise RuntimeError(f"Tianwen-2 post-SRC mass {mass:.2f} kg <= dry_mass_kg {sc.dry_mass_kg:.2f} kg")
     re_now, ve_now = ephem.earth_heliocentric_state(jd_h)
     seg_ega = prop_e.propagate(
         jd_h, r_h - re_now, v_h - ve_now, (jd_ega_out - jd_h) * SECONDS_PER_DAY,

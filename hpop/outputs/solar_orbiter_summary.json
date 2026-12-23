@@ -7,7 +7,7 @@
   "cospar_id": "2020-010A",
   "horizons_id": "-144",
   "center": "sun",
-  "launch_utc": "2020-02-10T23:58:50.814Z",
+  "launch_utc": "2020-02-10T04:03:00Z",
   "end_utc": "2026-12-15T23:58:50.816Z",
   "total_tof_days": 2500.0,
   "initial_mass_kg": 1800.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 56263.57,
     "arc_vel_rmse_ms": 4.301,
     "arc_vel_max_ms": 38.586
-  }
+  },
+  "launch_source": "papers/research/solar_l1_l2_modern.md",
+  "trajectory_start_utc": "2020-02-10T23:58:50.814Z",
+  "trajectory_end_utc": "2026-12-15T23:58:50.816Z"
 }

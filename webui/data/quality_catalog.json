@@ -1,0 +1,6120 @@
+{
+  "schema_version": 1,
+  "grade_counts": {
+    "A": 10,
+    "B": 76,
+    "C": 131,
+    "D": 35
+  },
+  "states": {
+    "explicit_no_comparison": 130,
+    "legacy_rmse": 76,
+    "recomputed_partial": 10,
+    "target_only": 1,
+    "unmapped": 35
+  },
+  "missions": {
+    "01_CE1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2007-10-24T10:04:00.000Z",
+        "end_utc": "2009-03-01T10:12:01.722Z",
+        "start_jd": 2454397.9201989,
+        "end_jd": 2454891.925786,
+        "n_samples": 14510
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "02_CE2": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2010-10-01T10:59:56.999Z",
+        "end_utc": "2013-02-01T00:00:00.000Z",
+        "start_jd": 2455470.9590646,
+        "end_jd": 2456324.5007776,
+        "n_samples": 4474
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "03_CE3": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2013-12-01T17:29:59.999Z",
+        "end_utc": "2013-12-14T13:48:55.690Z",
+        "start_jd": 2456628.2299442,
+        "end_jd": 2456641.0764222,
+        "n_samples": 3589
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "04_CE5T1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2014-10-23T18:00:04.000Z",
+        "end_utc": "2014-10-31T23:41:41.269Z",
+        "start_jd": 2456954.2508239,
+        "end_jd": 2456962.4880608,
+        "n_samples": 864
+      },
+      "branches": {
+        "service_module_ext": {
+          "start_utc": "2014-10-31T22:18:01.261Z",
+          "end_utc": "2015-01-25T00:09:13.933Z",
+          "start_jd": 2456962.4299588,
+          "end_jd": 2457047.5071889,
+          "n_samples": 6337
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "05_Queqiao": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2018-05-20T21:27:59.999Z",
+        "end_utc": "2019-01-07T00:48:48.200Z",
+        "start_jd": 2458259.3952452,
+        "end_jd": 2458490.534692,
+        "n_samples": 1655
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "06_CE4": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2018-12-07T18:23:34.000Z",
+        "end_utc": "2019-01-03T03:48:12.625Z",
+        "start_jd": 2458460.2671665,
+        "end_jd": 2458486.6592802,
+        "n_samples": 9878
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "07_CE5": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2020-11-23T20:29:59.999Z",
+        "end_utc": "2022-01-15T14:08:23.390Z",
+        "start_jd": 2459177.3549674,
+        "end_jd": 2459595.0899604,
+        "n_samples": 6879
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 4
+    },
+    "08_DRO_AB": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2024-03-13T12:51:00.000Z",
+        "end_utc": "2025-05-01T00:00:00.000Z",
+        "start_jd": 2460383.0362174,
+        "end_jd": 2460796.5008008,
+        "n_samples": 4008
+      },
+      "branches": {
+        "dro_b_resonant": {
+          "start_utc": "2024-08-28T00:00:00.000Z",
+          "end_utc": "2025-05-01T00:00:00.000Z",
+          "start_jd": 2460550.5008007,
+          "end_jd": 2460796.5008008,
+          "n_samples": 2089
+        }
+      },
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "09_Queqiao2": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2024-03-20T00:31:28.000Z",
+        "end_utc": "2024-06-25T13:37:05.238Z",
+        "start_jd": 2460389.5226526,
+        "end_jd": 2460487.0682225,
+        "n_samples": 4167
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "10_CE6": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2024-05-03T09:26:59.999Z",
+        "end_utc": "2024-11-30T00:00:00.000Z",
+        "start_jd": 2460433.8945508,
+        "end_jd": 2460644.5008007,
+        "n_samples": 3613
+      },
+      "branches": {
+        "icube_q": {
+          "start_utc": "2024-05-09T02:07:04.356Z",
+          "end_utc": "2024-05-23T02:07:04.357Z",
+          "start_jd": 2460439.5890456,
+          "end_jd": 2460453.5890456,
+          "n_samples": 2461
+        },
+        "lander_ascender": {
+          "start_utc": "2024-05-29T23:59:50.300Z",
+          "end_utc": "2024-06-09T00:43:55.391Z",
+          "start_jd": 2460460.5006885,
+          "end_jd": 2460470.531303,
+          "n_samples": 3062
+        }
+      },
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "ACE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/ace_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 7369.1,
+          "vel_rmse_ms": 3.986,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-92)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2006-07-02T23:58:54.815Z",
+        "end_utc": "2026-12-14T23:58:50.816Z",
+        "start_jd": 2453919.5,
+        "end_jd": 2461389.5,
+        "n_samples": 1247
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "ADITYA_L1": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/aditya_l1_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 367.6,
+          "vel_rmse_ms": 0.453,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-156)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2024-01-06T23:58:50.815Z",
+        "end_utc": "2026-12-19T23:58:50.816Z",
+        "start_jd": 2460316.5,
+        "end_jd": 2461394.5,
+        "n_samples": 1892
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "AKATSUKI": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/akatsuki_validation.json",
+      "arcs": [
+        {
+          "arc": "Earth Departure (1h)",
+          "status": "reported",
+          "pos_rmse_km": 12.767,
+          "vel_rmse_ms": 0.077,
+          "n_samples": 96,
+          "frame": "EME2000/ICRF",
+          "sample_start_utc": "2010-05-21T00:50:59.999Z",
+          "sample_end_utc": "2010-05-24T23:50:59.998Z"
+        },
+        {
+          "arc": "2010 Heliocentric Cruise (1d)",
+          "status": "reported",
+          "pos_rmse_km": 4586.718,
+          "vel_rmse_ms": 4.207,
+          "n_samples": 225,
+          "frame": "SUN_ICRF",
+          "sample_start_utc": "2010-05-21T00:50:59.999Z",
+          "sample_end_utc": "2010-12-31T00:51:00.001Z"
+        },
+        {
+          "arc": "2010-12-06/07 VOI-1 Anomaly Flyby (10m)",
+          "status": "reported",
+          "pos_rmse_km": 136.433,
+          "vel_rmse_ms": 11.987,
+          "n_samples": 145,
+          "frame": "VCI_ICRF",
+          "sample_start_utc": "2010-12-06T12:00:00.000Z",
+          "sample_end_utc": "2010-12-07T12:00:00.000Z"
+        },
+        {
+          "arc": "2010-2015 Heliocentric Rescue Orbit (Horizons -5, 5d)",
+          "status": "reported",
+          "pos_rmse_km": 494806.802,
+          "vel_rmse_ms": 178.703,
+          "n_samples": 366,
+          "frame": "SUN_ICRF",
+          "sample_start_utc": "A.D. 2010-Dec-07 00:00:00.0000",
+          "sample_end_utc": "A.D. 2015-Dec-06 00:00:00.0000"
+        },
+        {
+          "arc": "2015-12 VOI-R1 Capture (Horizons -5, 30m)",
+          "status": "reported",
+          "pos_rmse_km": 89006.59,
+          "vel_rmse_ms": 2637.985,
+          "n_samples": 193,
+          "frame": "VCI_ICRF",
+          "sample_start_utc": "A.D. 2015-Dec-06 00:00:00.0000",
+          "sample_end_utc": "A.D. 2015-Dec-10 00:00:00.0000"
+        },
+        {
+          "arc": "2015-2016 Venus Science Orbit (Horizons -5, 5d)",
+          "status": "reported",
+          "pos_rmse_km": 76635.057,
+          "vel_rmse_ms": 3326.069,
+          "n_samples": 12,
+          "frame": "VCI_ICRF",
+          "sample_start_utc": "A.D. 2015-Dec-07 00:00:00.0000",
+          "sample_end_utc": "A.D. 2016-Jan-31 00:00:00.0000"
+        }
+      ],
+      "source": "JAXA DARTS PDS3 (vco_2010_v01.bsp) + JPL Horizons (-5, vco_2010..vc_2024)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2010-05-21T00:50:59.999Z",
+        "end_utc": "2016-01-31T10:41:14.706Z",
+        "start_jd": 2455337.5361827,
+        "end_jd": 2457418.9460983,
+        "n_samples": 7430
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 7
+    },
+    "APOLLO_08": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1968-12-21T13:34:48.138Z",
+        "end_utc": "1968-12-27T19:03:14.735Z",
+        "start_jd": 2440212.0665778,
+        "end_jd": 2440218.2946634,
+        "n_samples": 1800
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_10": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1969-05-18T17:16:02.349Z",
+        "end_utc": "1969-05-26T21:29:35.226Z",
+        "start_jd": 2440360.2202145,
+        "end_jd": 2440368.3962895,
+        "n_samples": 2008
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1969-05-22T08:24:02.696Z",
+          "end_utc": "1969-05-22T16:11:08.678Z",
+          "start_jd": 2440363.8507741,
+          "end_jd": 2440364.1751489,
+          "n_samples": 370
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_11": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1969-07-16T14:09:56.575Z",
+        "end_utc": "1969-07-24T18:40:26.908Z",
+        "start_jd": 2440419.090981,
+        "end_jd": 2440427.2788321,
+        "n_samples": 2042
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1969-07-20T04:13:40.613Z",
+          "end_utc": "1969-07-21T07:24:22.184Z",
+          "start_jd": 2440422.6769074,
+          "end_jd": 2440423.809333,
+          "n_samples": 348
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_12": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1969-11-14T17:02:58.927Z",
+        "end_utc": "1969-11-24T20:20:27.778Z",
+        "start_jd": 2440540.2111471,
+        "end_jd": 2440550.3482866,
+        "n_samples": 3011
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1969-11-18T14:52:02.729Z",
+          "end_utc": "1969-11-20T04:36:50.377Z",
+          "start_jd": 2440544.1202189,
+          "end_jd": 2440545.6929926,
+          "n_samples": 439
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_13": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1970-04-11T19:42:30.071Z",
+        "end_utc": "1970-04-17T17:50:46.459Z",
+        "start_jd": 2440688.3219243,
+        "end_jd": 2440694.2443362,
+        "n_samples": 634
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_14": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1971-01-31T21:25:19.079Z",
+        "end_utc": "1971-02-10T00:11:45.462Z",
+        "start_jd": 2440983.3933248,
+        "end_jd": 2440992.508908,
+        "n_samples": 2228
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1971-02-04T18:01:58.132Z",
+          "end_utc": "1971-02-06T09:46:56.743Z",
+          "start_jd": 2440987.2521102,
+          "end_jd": 2440988.9083441,
+          "n_samples": 441
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_15": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1971-07-26T14:18:17.127Z",
+        "end_utc": "1971-08-07T12:05:06.811Z",
+        "start_jd": 2441159.0967744,
+        "end_jd": 2441171.0042939,
+        "n_samples": 3032
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1971-07-30T06:50:15.127Z",
+          "end_utc": "1971-08-02T08:01:12.791Z",
+          "start_jd": 2441162.7856402,
+          "end_jd": 2441165.8349187,
+          "n_samples": 477
+        },
+        "pfs1": {
+          "start_utc": "1971-08-04T16:44:39.719Z",
+          "end_utc": "1971-08-18T16:44:39.719Z",
+          "start_jd": 2441168.1984248,
+          "end_jd": 2441182.1984248,
+          "n_samples": 5377
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_16": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1972-04-16T18:21:41.791Z",
+        "end_utc": "1972-04-27T19:31:12.409Z",
+        "start_jd": 2441424.2658099,
+        "end_jd": 2441435.314081,
+        "n_samples": 2764
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1972-04-20T07:39:06.531Z",
+          "end_utc": "1972-04-23T12:55:11.671Z",
+          "start_jd": 2441427.8195685,
+          "end_jd": 2441431.0390724,
+          "n_samples": 479
+        },
+        "pfs2": {
+          "start_utc": "1972-04-24T21:37:28.600Z",
+          "end_utc": "1972-05-08T21:37:28.600Z",
+          "start_jd": 2441432.4017684,
+          "end_jd": 2441446.4017684,
+          "n_samples": 5377
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "APOLLO_17": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1972-12-07T05:55:57.625Z",
+        "end_utc": "1972-12-19T14:35:44.946Z",
+        "start_jd": 2441658.7479376,
+        "end_jd": 2441671.108902,
+        "n_samples": 3248
+      },
+      "branches": {
+        "lm_ops": {
+          "start_utc": "1972-12-11T07:02:24.966Z",
+          "end_utc": "1972-12-14T16:17:40.906Z",
+          "start_jd": 2441662.7940874,
+          "end_jd": 2441666.1796885,
+          "n_samples": 487
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "ARGOMOON": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/argomoon_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T10:32:59.999Z",
+        "end_utc": "2022-12-16T16:29:59.999Z",
+        "start_jd": 2459899.9403841,
+        "end_jd": 2459930.1883007,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ARTEMIS_1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2022-11-16T07:41:10.999Z",
+        "end_utc": "2022-12-11T17:17:52.174Z",
+        "start_jd": 2459899.8210669,
+        "end_jd": 2459925.2215435,
+        "n_samples": 1616
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "ARTEMIS_2": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2026-04-02T01:19:50.655Z",
+        "end_utc": "2026-04-11T01:30:28.547Z",
+        "start_jd": 2461132.5562482,
+        "end_jd": 2461141.5636312,
+        "n_samples": 734
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "ARTEMIS_P1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2010-08-25T00:00:00.000Z",
+        "end_utc": "2010-09-28T00:41:45.065Z",
+        "start_jd": 2455433.500766,
+        "end_jd": 2455467.5297598,
+        "n_samples": 2733
+      },
+      "branches": {
+        "ARTEMIS_P2": {
+          "start_utc": "2010-10-22T00:00:00.000Z",
+          "end_utc": "2010-11-29T12:28:37.098Z",
+          "start_jd": 2455491.500766,
+          "end_jd": 2455530.0206398,
+          "n_samples": 1122
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "BEPICOLOMBO": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/bepicolombo_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 166394.19,
+          "vel_rmse_ms": 182.36,
+          "n_samples": 995
+        },
+        {
+          "arc": "mercury_arrival_comparison",
+          "status": "reported",
+          "pos_rmse_km": 8077.19,
+          "vel_rmse_ms": 1225.2,
+          "n_samples": 1345
+        }
+      ],
+      "source": "ESA SPICE Service Operational SPK (bc_mpo_fcp_00257_20181020_20270411_v01.bsp, SKD v434_20261219_003; JPL Horizons -121 unreachable/502 during fetch)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-10-20T02:59:59.999Z",
+        "end_utc": "2026-12-20T00:00:00.000Z",
+        "start_jd": 2458411.6258007,
+        "end_jd": 2461394.5008007,
+        "n_samples": 13310
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 10
+    },
+    "BERESHEET": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/beresheet_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2019-03-31T08:00:00.000Z",
+        "end_utc": "2019-04-11T19:20:23.999Z",
+        "start_jd": 2458573.8341341,
+        "end_jd": 2458585.3066341,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "BIOSENTINEL": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/biosentinel_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 4702.61,
+          "vel_rmse_ms": 0.863,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-70007)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-11-16T23:58:50.817Z",
+        "end_utc": "2026-12-15T23:58:50.816Z",
+        "start_jd": 2459900.5,
+        "end_jd": 2461390.5,
+        "n_samples": 452
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "BLUE_GHOST_M1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/blue_ghost_m1_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2025-02-08T18:00:00.000Z",
+        "end_utc": "2025-03-02T08:34:11.999Z",
+        "start_jd": 2460715.2508008,
+        "end_jd": 2460736.8578841,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "CAPSTONE": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2022-06-29T07:23:40.485Z",
+        "end_utc": "2023-05-16T00:43:23.216Z",
+        "start_jd": 2459759.8089082,
+        "end_jd": 2460080.5309306,
+        "n_samples": 3893
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "CARRUTHERS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/carruthers_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 1339.54,
+          "vel_rmse_ms": 6.09,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-171)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-09-24T23:58:50.817Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2460943.5,
+        "end_jd": 2461393.5,
+        "n_samples": 572
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "CASSINI": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/cassini_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 44392.16,
+          "vel_rmse_ms": 89.08,
+          "n_samples": 491
+        }
+      ],
+      "source": "NASA/JPL Horizons (-82, Cassini-Huygens Reconstructed Flight Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1997-10-15T09:58:56.817Z",
+        "end_utc": "2005-02-20T04:41:08.916Z",
+        "start_jd": 2450736.9166667,
+        "end_jd": 2453421.695985,
+        "n_samples": 3729
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 9
+    },
+    "CHANDRAYAAN_1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2008-10-22T01:10:19.080Z",
+        "end_utc": "2008-11-10T13:38:04.255Z",
+        "start_jd": 2454761.5495864,
+        "end_jd": 2454781.0688592,
+        "n_samples": 3094
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 5
+    },
+    "CHANDRAYAAN_2": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/chandrayaan_2_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 104.33,
+          "vel_rmse_ms": 62.281,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-152)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2019-07-22T23:58:50.816Z",
+        "end_utc": "2019-09-09T23:58:50.817Z",
+        "start_jd": 2458687.5,
+        "end_jd": 2458736.5,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "CHANDRAYAAN_3": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2023-07-27T18:26:30.210Z",
+        "end_utc": "2023-08-07T13:32:09.217Z",
+        "start_jd": 2460153.269206,
+        "end_jd": 2460164.0647963,
+        "n_samples": 2323
+      },
+      "branches": {
+        "CHANDRAYAAN_3_PM": {
+          "start_utc": "2023-08-07T03:39:55.559Z",
+          "end_utc": "2023-08-29T19:08:36.292Z",
+          "start_jd": 2460163.6535271,
+          "end_jd": 2460186.298443,
+          "n_samples": 2506
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "CLEMENTINE": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1994-02-04T16:43:40.665Z",
+        "end_utc": "1994-03-15T23:36:46.722Z",
+        "start_jd": 2449388.197695,
+        "end_jd": 2449427.4845707,
+        "n_samples": 3052
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "CONTOUR": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/contour_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 25018.31,
+          "vel_rmse_ms": 5.161,
+          "n_samples": 127
+        }
+      ],
+      "source": "horizons_contour_a.txt",
+      "reference_relation": "not_established",
+      "reference_role": "spacecraft_fragment",
+      "primary": {
+        "start_utc": "2002-08-15T23:58:55.817Z",
+        "end_utc": "2003-08-28T23:58:55.817Z",
+        "start_jd": 2452502.5,
+        "end_jd": 2452880.5,
+        "n_samples": 127
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "CUSP": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/cusp_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T06:47:43.999Z",
+        "end_utc": "2023-03-16T06:47:43.997Z",
+        "start_jd": 2459899.7839489,
+        "end_jd": 2460019.7839489,
+        "n_samples": 351
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "DANURI": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/danuri_validation.json",
+      "arcs": [
+        {
+          "arc": "blt_transfer_comparison",
+          "status": "reported",
+          "pos_rmse_km": 7529.82,
+          "vel_rmse_ms": 8.21,
+          "n_samples": 535
+        },
+        {
+          "arc": "lunar_orbit_comparison",
+          "status": "reported",
+          "pos_rmse_km": 2447.16,
+          "vel_rmse_ms": 1351.86,
+          "n_samples": 123
+        }
+      ],
+      "source": "NASA/JPL Horizons (-155, KPLO / Danuri Reconstructed Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-08-04T23:58:50.816Z",
+        "end_utc": "2022-12-26T05:01:27.776Z",
+        "start_jd": 2459796.5,
+        "end_jd": 2459939.71015,
+        "n_samples": 3625
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 4
+    },
+    "DART": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/dart_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 25868.66,
+          "vel_rmse_ms": 6.4,
+          "n_samples": 306
+        }
+      ],
+      "source": "NASA/JPL Horizons (-135, DART Reconstructed Flight Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2021-11-24T07:58:50.817Z",
+        "end_utc": "2022-09-25T23:58:50.817Z",
+        "start_jd": 2459542.8333333,
+        "end_jd": 2459848.5,
+        "n_samples": 747
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "DAWN": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/dawn_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 240603.16,
+          "vel_rmse_ms": 112.3,
+          "n_samples": 810
+        }
+      ],
+      "source": "NASA/JPL Horizons (-203, Dawn Reconstructed SEP Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2007-09-27T12:58:54.817Z",
+        "end_utc": "2018-10-25T23:58:50.817Z",
+        "start_jd": 2454371.0416667,
+        "end_jd": 2458417.5,
+        "n_samples": 1513
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "DEEP_IMPACT": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/deep_impact_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 640604.64,
+          "vel_rmse_ms": 98.98,
+          "n_samples": 626
+        }
+      ],
+      "source": "NASA/JPL Horizons (-140, Deep Impact / EPOXI Reconstructed Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2005-01-12T19:58:55.815Z",
+        "end_utc": "2013-08-04T23:58:52.816Z",
+        "start_jd": 2453383.3333333,
+        "end_jd": 2456509.5,
+        "n_samples": 2969
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 5
+    },
+    "DEEP_SPACE_1": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/deep_space_1_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 94138.34,
+          "vel_rmse_ms": 51.57,
+          "n_samples": 230
+        }
+      ],
+      "source": "NASA/JPL Horizons (-30, Deep Space 1 Reconstructed SEP Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1998-10-24T23:58:56.817Z",
+        "end_utc": "2001-12-13T23:58:55.816Z",
+        "start_jd": 2451111.5,
+        "end_jd": 2452257.5,
+        "n_samples": 681
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 2
+    },
+    "DSCOVR": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/dscovr_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 2100.01,
+          "vel_rmse_ms": 8.215,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-78)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2015-02-19T23:58:52.814Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2457073.5,
+        "end_jd": 2461393.5,
+        "n_samples": 3026
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "EQUULEUS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/equuleus_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 1610.21,
+          "vel_rmse_ms": 26.79,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-101)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-11-16T23:58:50.817Z",
+        "end_utc": "2023-05-17T23:58:50.814Z",
+        "start_jd": 2459900.5,
+        "end_jd": 2460082.5,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ESCAPADE_BLUE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/escapade_blue_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 3206.15,
+          "vel_rmse_ms": 73.393,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-9)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-11-13T23:58:50.817Z",
+        "end_utc": "2027-09-05T23:58:50.817Z",
+        "start_jd": 2460993.5,
+        "end_jd": 2461654.5,
+        "n_samples": 4629
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "ESCAPADE_GOLD": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/escapade_gold_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 8320.88,
+          "vel_rmse_ms": 128.04,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-10)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-11-13T23:58:50.817Z",
+        "end_utc": "2027-09-07T23:58:50.817Z",
+        "start_jd": 2460993.5,
+        "end_jd": 2461656.5,
+        "n_samples": 4643
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "EUCLID": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/euclid_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 1567.89,
+          "vel_rmse_ms": 1.303,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-680)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2023-07-01T23:58:50.815Z",
+        "end_utc": "2026-12-16T23:58:50.816Z",
+        "start_jd": 2460127.5,
+        "end_jd": 2461391.5,
+        "n_samples": 797
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "EUROPA_CLIPPER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/europa_clipper_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 245953.37,
+          "vel_rmse_ms": 73.08,
+          "n_samples": 402
+        }
+      ],
+      "source": "NASA/JPL Horizons (-159, Europa Clipper Flight & Predicted MEGA Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2024-10-14T17:58:50.817Z",
+        "end_utc": "2030-10-27T04:42:09.226Z",
+        "start_jd": 2460598.25,
+        "end_jd": 2462801.6967408,
+        "n_samples": 2938
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 6
+    },
+    "EXOMARS_TGO": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/EXOMARS_TGO.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "ExoMars16 TGO (spacecraft) (-143) {source: ExoMars16_merged}",
+          "center": "Earth (399)                     {source: ExoMars16_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 52,
+          "sample_start_jd_tdb": 2457462.375,
+          "sample_end_jd_tdb": 2457465.0,
+          "pos_rmse_km": 10974.07867,
+          "vel_rmse_ms": 150.694952
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "ExoMars16 TGO (spacecraft) (-143) {source: ExoMars16_merged}",
+          "center": "Sun (10)                        {source: ExoMars16_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 435,
+          "sample_start_jd_tdb": 2457462.5,
+          "sample_end_jd_tdb": 2457680.5,
+          "pos_rmse_km": 24620.246143,
+          "vel_rmse_ms": 7.444245
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "ExoMars16 TGO (spacecraft) (-143) {source: ExoMars16_merged}",
+          "center": "Mars (499)                      {source: ExoMars16_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 190,
+          "sample_start_jd_tdb": 2457677.5,
+          "sample_end_jd_tdb": 2457685.5,
+          "pos_rmse_km": 58778.145339,
+          "vel_rmse_ms": 671.308411
+        },
+        {
+          "arc": "horizons_mars_science_1h",
+          "status": "insufficient_overlap",
+          "target": "ExoMars16 TGO (spacecraft) (-143) {source: ExoMars16_merged}",
+          "center": "Mars (499)                      {source: ExoMars16_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 0
+        }
+      ],
+      "primary": {
+        "start_utc": "2016-03-14T20:12:45.000Z",
+        "end_utc": "2016-10-30T09:42:46.524Z",
+        "start_jd": 2457462.3429767,
+        "end_jd": 2457691.9054943,
+        "n_samples": 4267
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 6
+    },
+    "EXPLORER_33": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/explorer_33_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-07-01T16:15:00.000Z",
+        "end_utc": "1966-08-07T11:59:59.920Z",
+        "start_jd": 2439308.1775115,
+        "end_jd": 2439345.0004282,
+        "n_samples": 1932
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "EXPLORER_35": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/explorer_35_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-07-19T14:29:59.999Z",
+        "end_utc": "1967-08-03T08:59:59.973Z",
+        "start_jd": 2439691.1046055,
+        "end_jd": 2439705.8754389,
+        "n_samples": 2028
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "EXPLORER_49": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/explorer_49_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-06-10T14:39:59.999Z",
+        "end_utc": "1973-06-27T07:21:00.000Z",
+        "start_jd": 2441844.1116225,
+        "end_jd": 2441860.8067614,
+        "n_samples": 2796
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "GAIA": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/gaia_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 885.32,
+          "vel_rmse_ms": 1.853,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-139479)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2014-01-09T23:58:52.815Z",
+        "end_utc": "2025-03-22T23:58:50.814Z",
+        "start_jd": 2456667.5,
+        "end_jd": 2460757.5,
+        "n_samples": 2865
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "GALILEO": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/galileo_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 377400.35,
+          "vel_rmse_ms": 308.79,
+          "n_samples": 449
+        }
+      ],
+      "source": "NASA/JPL Horizons (-77, Galileo Reconstructed Flight Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1989-10-19T03:59:03.817Z",
+        "end_utc": "1996-06-27T12:00:00.000Z",
+        "start_jd": 2447818.6666667,
+        "end_jd": 2450262.0007197,
+        "n_samples": 2479
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 8
+    },
+    "GENESIS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/genesis_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 6652.42,
+          "vel_rmse_ms": 3.297,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-47)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2001-08-11T23:58:55.817Z",
+        "end_utc": "2004-09-04T23:58:55.817Z",
+        "start_jd": 2452133.5,
+        "end_jd": 2453253.5,
+        "n_samples": 707
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "GIOTTO": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/GIOTTO.json",
+      "source": "ESA archived spacecraft SPK",
+      "arcs": [
+        {
+          "arc": "halley_encounter_1",
+          "status": "compared",
+          "target": "Giotto (-78)",
+          "center": "Sun (10)",
+          "frame": "J2000",
+          "n_samples": 1566,
+          "sample_start_jd_tdb": 2446494.531380391,
+          "sample_end_jd_tdb": 2446506.45997407,
+          "pos_rmse_km": 1614.306082,
+          "vel_rmse_ms": 10.596053
+        }
+      ],
+      "primary": {
+        "start_utc": "1985-07-03T19:25:00.000Z",
+        "end_utc": "1992-07-23T00:00:00.000Z",
+        "start_jd": 2446250.3097128,
+        "end_jd": 2448826.500685,
+        "n_samples": 4555
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 4
+    },
+    "GRAIL": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2011-09-10T13:50:00.000Z",
+        "end_utc": "2012-01-03T15:30:28.581Z",
+        "start_jd": 2455815.0771549,
+        "end_jd": 2455930.1469302,
+        "n_samples": 2852
+      },
+      "branches": {
+        "GRAIL_Flow": {
+          "start_utc": "2011-09-10T13:50:00.000Z",
+          "end_utc": "2012-01-04T15:52:58.361Z",
+          "start_jd": 2455815.0771549,
+          "end_jd": 2455931.1625526,
+          "n_samples": 2250
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "HAKUTO_R_M1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/hakuto_r_m1_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2023-03-16T12:00:00.000Z",
+        "end_utc": "2023-04-25T15:48:00.000Z",
+        "start_jd": 2460020.0008008,
+        "end_jd": 2460060.1591341,
+        "n_samples": 3613
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "HAKUTO_R_M2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/hakuto_r_m2_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2025-05-01T18:00:00.000Z",
+        "end_utc": "2025-06-05T19:17:00.000Z",
+        "start_jd": 2460797.2508008,
+        "end_jd": 2460832.304273,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "HAYABUSA": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/hayabusa_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 70145.04,
+          "vel_rmse_ms": 46.93,
+          "n_samples": 252
+        }
+      ],
+      "source": "JAXA/JPL Horizons (-130, Hayabusa Return Leg 2009-01 to 2010-06) + 25143 Itokawa (2025143)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2003-05-09T05:29:59.999Z",
+        "end_utc": "2010-06-13T13:30:23.951Z",
+        "start_jd": 2452768.7299096,
+        "end_jd": 2455361.0635432,
+        "n_samples": 3358
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 4
+    },
+    "HAYABUSA2": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/hayabusa2_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 111835.76,
+          "vel_rmse_ms": 23.48,
+          "n_samples": 895
+        }
+      ],
+      "source": "JAXA/JPL Horizons (-37, Hayabusa2 / Hayabusa2# SEP Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2014-12-03T06:58:52.816Z",
+        "end_utc": "2027-03-01T23:58:50.814Z",
+        "start_jd": 2456994.7916667,
+        "end_jd": 2461466.5,
+        "n_samples": 1990
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 4
+    },
+    "HELIOS_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/helios_1_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1974-12-10T07:11:00.999Z",
+        "end_utc": "1975-12-25T07:11:00.999Z",
+        "start_jd": 2442391.8000021,
+        "end_jd": 2442771.8000021,
+        "n_samples": 351
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "HELIOS_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/helios_2_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1976-01-15T05:34:00.000Z",
+        "end_utc": "1977-01-20T05:33:59.999Z",
+        "start_jd": 2442792.7326294,
+        "end_jd": 2443163.7326294,
+        "n_samples": 351
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "HERA": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/hera_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 298286.24,
+          "vel_rmse_ms": 51.13,
+          "n_samples": 402
+        }
+      ],
+      "source": "ESA/JPL Horizons (-91, Hera Operational SPK Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2024-10-07T16:58:50.817Z",
+        "end_utc": "2026-12-19T23:58:50.816Z",
+        "start_jd": 2460591.2083333,
+        "end_jd": 2461394.5,
+        "n_samples": 945
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "HERSCHEL": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/herschel_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 16474.75,
+          "vel_rmse_ms": 16.901,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-486)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2009-05-14T23:58:53.814Z",
+        "end_utc": "2013-06-12T23:58:52.815Z",
+        "start_jd": 2454966.5,
+        "end_jd": 2456456.5,
+        "n_samples": 752
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "HGS_1": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/hgs_1_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 292.42,
+          "vel_rmse_ms": 45.366,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-125126)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1998-05-07T23:58:56.814Z",
+        "end_utc": "1998-06-09T23:58:56.815Z",
+        "start_jd": 2450941.5,
+        "end_jd": 2450974.5,
+        "n_samples": 2906
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "HITEN": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1991-04-18T11:59:59.999Z",
+        "end_utc": "1991-08-20T17:59:57.992Z",
+        "start_jd": 2448365.0006734,
+        "end_jd": 2448489.2506502,
+        "n_samples": 2073
+      },
+      "branches": {
+        "HITEN_Hagoromo": {
+          "start_utc": "1990-03-18T20:04:08.999Z",
+          "end_utc": "1990-04-02T20:04:08.999Z",
+          "start_jd": 2447969.3368771,
+          "end_jd": 2447984.3368771,
+          "n_samples": 1009
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "HOPE": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/HOPE.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "EMM (spacecraft) (-62)          {source: EMM_merged}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 61,
+          "sample_start_jd_tdb": 2459050.5,
+          "sample_end_jd_tdb": 2459053.5,
+          "pos_rmse_km": 4336.9335,
+          "vel_rmse_ms": 28.512405
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "EMM (spacecraft) (-62)          {source: EMM_merged}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 408,
+          "sample_start_jd_tdb": 2459050.5,
+          "sample_end_jd_tdb": 2459255.0,
+          "pos_rmse_km": 9753.19399,
+          "vel_rmse_ms": 10.164152
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "EMM (spacecraft) (-62)          {source: EMM_merged}",
+          "center": "Mars (499)                      {source: mar099}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 143,
+          "sample_start_jd_tdb": 2459251.5,
+          "sample_end_jd_tdb": 2459257.5,
+          "pos_rmse_km": 1916.220608,
+          "vel_rmse_ms": 141.343151
+        }
+      ],
+      "primary": {
+        "start_utc": "2020-07-19T22:55:11.000Z",
+        "end_utc": "2021-02-26T17:57:26.489Z",
+        "start_jd": 2459050.4557892,
+        "end_jd": 2459272.249024,
+        "n_samples": 3413
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 6
+    },
+    "ICE_ISEE3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ice_isee3_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1983-12-22T18:45:00.000Z",
+        "end_utc": "1986-01-09T11:01:59.998Z",
+        "start_jd": 2445691.2818771,
+        "end_jd": 2446439.9603609,
+        "n_samples": 950
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "IKAROS": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ikaros_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2010-05-20T21:58:21.999Z",
+        "end_utc": "2011-02-06T00:00:00.000Z",
+        "start_jd": 2455337.4162984,
+        "end_jd": 2455598.500766,
+        "n_samples": 2512
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "IM1_ODYSSEUS": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/im1_odysseus_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2024-02-15T06:05:36.999Z",
+        "end_utc": "2024-02-22T22:53:36.999Z",
+        "start_jd": 2460355.7547012,
+        "end_jd": 2460363.4547012,
+        "n_samples": 1110
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "IM2_ATHENA": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/im2_athena_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2025-02-27T01:02:00.000Z",
+        "end_utc": "2025-03-06T17:21:23.999Z",
+        "start_jd": 2460733.5438563,
+        "end_jd": 2460741.2239952,
+        "n_samples": 1823
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "IMAP": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/imap_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 3566.87,
+          "vel_rmse_ms": 25.812,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-43)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-09-24T23:58:50.817Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2460943.5,
+        "end_jd": 2461393.5,
+        "n_samples": 572
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "INSIGHT": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/insight_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 700.39,
+          "vel_rmse_ms": 1.216,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-189)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-05-05T23:58:50.814Z",
+        "end_utc": "2018-11-23T23:58:50.817Z",
+        "start_jd": 2458244.5,
+        "end_jd": 2458446.5,
+        "n_samples": 167
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "JUICE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/juice_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 56490.84,
+          "vel_rmse_ms": 8.93,
+          "n_samples": 604
+        }
+      ],
+      "source": "ESA/JPL Horizons (-28, JUICE Flight & Predicted Ephemeris 2023-2031)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2023-04-14T13:58:50.814Z",
+        "end_utc": "2032-01-17T22:06:52.148Z",
+        "start_jd": 2460049.0833333,
+        "end_jd": 2463249.4222376,
+        "n_samples": 5167
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 10
+    },
+    "JUNO": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/juno_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 20063.62,
+          "vel_rmse_ms": 3.65,
+          "n_samples": 360
+        }
+      ],
+      "source": "NASA/JPL Horizons (-61, Juno Reconstructed juno_rec_orbit.bsp)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2011-08-05T17:58:53.816Z",
+        "end_utc": "2016-12-12T15:09:33.804Z",
+        "start_jd": 2455779.25,
+        "end_jd": 2457735.1324304,
+        "n_samples": 2986
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 6
+    },
+    "JWST": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/jwst_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 22.09,
+          "vel_rmse_ms": 0.087,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-170)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-01-24T23:58:50.815Z",
+        "end_utc": "2026-12-17T23:58:50.816Z",
+        "start_jd": 2459604.5,
+        "end_jd": 2461392.5,
+        "n_samples": 2088
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "KAGUYA": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2007-09-22T00:29:55.201Z",
+        "end_utc": "2007-10-07T17:27:32.005Z",
+        "start_jd": 2454365.5215322,
+        "end_jd": 2454381.2282082,
+        "n_samples": 2991
+      },
+      "branches": {
+        "KAGUYA_Okina": {
+          "start_utc": "2007-10-05T02:32:58.883Z",
+          "end_utc": "2007-10-06T19:47:05.211Z",
+          "start_jd": 2454378.6069915,
+          "end_jd": 2454380.3251203,
+          "n_samples": 1437
+        },
+        "KAGUYA_Ouna": {
+          "start_utc": "2007-10-05T06:36:00.136Z",
+          "end_utc": "2007-10-06T18:41:03.154Z",
+          "start_jd": 2454378.775756,
+          "end_jd": 2454380.2792632,
+          "n_samples": 1934
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "KEPLER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/kepler_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 2535.39,
+          "vel_rmse_ms": 0.568,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-227)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2009-03-07T23:58:53.814Z",
+        "end_utc": "2018-11-05T23:58:50.817Z",
+        "start_jd": 2454898.5,
+        "end_jd": 2458428.5,
+        "n_samples": 452
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "LADEE": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2013-09-06T18:43:07.513Z",
+        "end_utc": "2013-10-10T04:33:44.589Z",
+        "start_jd": 2456542.2807257,
+        "end_jd": 2456575.690877,
+        "n_samples": 3704
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "LCROSS": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2009-06-18T22:11:59.999Z",
+        "end_utc": "2009-10-09T09:30:44.115Z",
+        "start_jd": 2455001.425766,
+        "end_jd": 2455113.8971099,
+        "n_samples": 2696
+      },
+      "branches": {
+        "Centaur_Impactor": {
+          "start_utc": "2009-10-08T23:45:44.138Z",
+          "end_utc": "2009-10-09T09:26:44.114Z",
+          "start_jd": 2455113.4908602,
+          "end_jd": 2455113.8943321,
+          "n_samples": 138
+        }
+      },
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "LISA_PATHFINDER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/lisa_pathfinder_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 418.57,
+          "vel_rmse_ms": 0.478,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-141043)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2015-12-14T23:58:51.816Z",
+        "end_utc": "2017-06-27T23:58:50.815Z",
+        "start_jd": 2457371.5,
+        "end_jd": 2457932.5,
+        "n_samples": 482
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "LONGJIANG_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/longjiang_1_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2018-05-20T21:59:59.999Z",
+        "end_utc": "2018-06-06T14:00:00.000Z",
+        "start_jd": 2458259.4174674,
+        "end_jd": 2458276.0841341,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LONGJIANG_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/longjiang_2_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2018-05-20T21:59:59.999Z",
+        "end_utc": "2018-06-08T14:08:00.000Z",
+        "start_jd": 2458259.4174674,
+        "end_jd": 2458278.0896896,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LRO": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2009-06-18T21:22:34.790Z",
+        "end_utc": "2009-06-29T04:41:51.438Z",
+        "start_jd": 2455001.3914465,
+        "end_jd": 2455011.6965003,
+        "n_samples": 4150
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "LUCY": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/lucy_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 154990.91,
+          "vel_rmse_ms": 11.52,
+          "n_samples": 833
+        }
+      ],
+      "source": "NASA/JPL Horizons (-49, Lucy Reconstructed & Predicted Trojan Tour Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2021-10-16T10:58:50.817Z",
+        "end_utc": "2033-03-08T23:58:50.814Z",
+        "start_jd": 2459503.9583333,
+        "end_jd": 2463665.5,
+        "n_samples": 2403
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 5
+    },
+    "LUNAH_MAP": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunah_map_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T10:32:59.999Z",
+        "end_utc": "2022-12-16T16:09:59.999Z",
+        "start_jd": 2459899.9403841,
+        "end_jd": 2459930.1744118,
+        "n_samples": 902
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_FLASHLIGHT": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/lunar_flashlight_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 346.56,
+          "vel_rmse_ms": 1.349,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-164)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-12-11T23:58:50.816Z",
+        "end_utc": "2023-05-10T23:58:50.814Z",
+        "start_jd": 2459925.5,
+        "end_jd": 2460075.5,
+        "n_samples": 452
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "LUNAR_ICECUBE": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_icecube_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T10:32:59.999Z",
+        "end_utc": "2022-12-16T16:44:59.999Z",
+        "start_jd": 2459899.9403841,
+        "end_jd": 2459930.1987174,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNAR_ORBITER_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_orbiter_1_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-08-10T20:03:59.999Z",
+        "end_utc": "1966-08-24T15:31:59.976Z",
+        "start_jd": 2439348.3365404,
+        "end_jd": 2439362.1476516,
+        "n_samples": 2402
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_ORBITER_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_orbiter_2_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-11-06T23:55:00.000Z",
+        "end_utc": "1966-11-20T19:59:59.976Z",
+        "start_jd": 2439436.4969595,
+        "end_jd": 2439450.3337651,
+        "n_samples": 2410
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_ORBITER_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_orbiter_3_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-02-05T01:50:00.000Z",
+        "end_utc": "1967-02-18T21:53:59.975Z",
+        "start_jd": 2439526.5768231,
+        "end_jd": 2439540.4129343,
+        "n_samples": 2417
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_ORBITER_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_orbiter_4_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-05-04T22:57:59.999Z",
+        "end_utc": "1967-05-20T21:53:59.970Z",
+        "start_jd": 2439615.4573812,
+        "end_jd": 2439631.4129369,
+        "n_samples": 2107
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_ORBITER_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_orbiter_5_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-08-01T23:04:59.999Z",
+        "end_utc": "1967-08-15T16:47:59.977Z",
+        "start_jd": 2439704.4622448,
+        "end_jd": 2439718.2004393,
+        "n_samples": 2373
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNAR_PROSPECTOR": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "1998-01-07T03:20:00.000Z",
+        "end_utc": "1998-01-15T18:50:45.168Z",
+        "start_jd": 2450820.6396202,
+        "end_jd": 2450829.2859763,
+        "n_samples": 3287
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "LUNAR_TRAILBLAZER": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunar_trailblazer_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2025-02-27T00:16:29.999Z",
+        "end_utc": "2025-03-29T00:16:29.999Z",
+        "start_jd": 2460733.5122591,
+        "end_jd": 2460763.5122591,
+        "n_samples": 4321
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "LUNA_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_1_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1959-01-02T16:50:00.000Z",
+        "end_utc": "1959-01-18T02:58:59.980Z",
+        "start_jd": 2436571.2017671,
+        "end_jd": 2436586.6246837,
+        "n_samples": 541
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_10": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_10_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-03-31T11:53:00.000Z",
+        "end_utc": "1966-04-17T18:43:59.965Z",
+        "start_jd": 2439215.9955644,
+        "end_jd": 2439233.2809812,
+        "n_samples": 4379
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_11": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_11_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-08-24T09:10:00.000Z",
+        "end_utc": "1966-09-08T21:48:59.971Z",
+        "start_jd": 2439361.8823741,
+        "end_jd": 2439377.4094575,
+        "n_samples": 3706
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_12": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_12_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-10-22T09:45:00.000Z",
+        "end_utc": "1966-11-06T20:44:59.971Z",
+        "start_jd": 2439420.9066812,
+        "end_jd": 2439436.3650147,
+        "n_samples": 3691
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_13": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_13_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-12-21T11:23:00.000Z",
+        "end_utc": "1966-12-24T18:00:59.999Z",
+        "start_jd": 2439480.9747385,
+        "end_jd": 2439484.2511274,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_14": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_14_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-04-07T11:15:59.999Z",
+        "end_utc": "1968-04-24T19:24:59.964Z",
+        "start_jd": 2439953.9698905,
+        "end_jd": 2439971.3094739,
+        "n_samples": 3604
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_15": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_15_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-07-13T04:23:59.999Z",
+        "end_utc": "1969-07-21T15:45:35.988Z",
+        "start_jd": 2440415.6837932,
+        "end_jd": 2440424.1571267,
+        "n_samples": 1639
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 2
+    },
+    "LUNA_16": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_16_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1970-09-12T14:34:00.000Z",
+        "end_utc": "1970-09-24T04:46:51.333Z",
+        "start_jd": 2440842.1074177,
+        "end_jd": 2440853.6996788,
+        "n_samples": 2030
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "LUNA_17": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_17_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1970-11-10T15:54:00.000Z",
+        "end_utc": "1970-11-17T03:46:50.000Z",
+        "start_jd": 2440901.162975,
+        "end_jd": 2440907.6579983,
+        "n_samples": 964
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "LUNA_19": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_19_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1971-09-28T11:10:00.000Z",
+        "end_utc": "1971-10-16T22:59:59.958Z",
+        "start_jd": 2441222.9657633,
+        "end_jd": 2441241.458819,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "LUNA_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_2_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1959-09-12T06:49:59.999Z",
+        "end_utc": "1959-09-13T21:02:23.999Z",
+        "start_jd": 2436823.7851043,
+        "end_jd": 2436825.3770487,
+        "n_samples": 231
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNA_20": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_20_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1972-02-14T04:37:00.000Z",
+        "end_utc": "1972-02-25T19:05:00.000Z",
+        "start_jd": 2441361.6928494,
+        "end_jd": 2441373.2956271,
+        "n_samples": 2063
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "LUNA_21": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_21_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-01-08T08:04:59.999Z",
+        "end_utc": "1973-01-15T22:34:59.999Z",
+        "start_jd": 2441690.8373169,
+        "end_jd": 2441698.4414836,
+        "n_samples": 1650
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "LUNA_22": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_22_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1974-05-29T10:06:00.000Z",
+        "end_utc": "1974-06-20T12:00:00.000Z",
+        "start_jd": 2442196.9213563,
+        "end_jd": 2442219.000523,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "LUNA_24": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_24_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4417 (Beyond Earth) / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1976-08-09T16:14:00.000Z",
+        "end_utc": "1976-08-22T16:52:01.999Z",
+        "start_jd": 2443000.176935,
+        "end_jd": 2443013.203347,
+        "n_samples": 2403
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "LUNA_25": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_25_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2023-08-11T00:30:00.000Z",
+        "end_utc": "2023-08-19T11:52:48.000Z",
+        "start_jd": 2460167.5216341,
+        "end_jd": 2460175.9958007,
+        "n_samples": 1671
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_3_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1959-10-04T00:55:00.000Z",
+        "end_utc": "1959-10-21T14:15:59.980Z",
+        "start_jd": 2436845.5385768,
+        "end_jd": 2436863.0948268,
+        "n_samples": 660
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_4_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1963-04-02T09:20:00.000Z",
+        "end_utc": "1963-04-15T13:24:59.985Z",
+        "start_jd": 2438121.8892894,
+        "end_jd": 2438135.0594283,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNA_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_5_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-05-09T08:54:59.999Z",
+        "end_utc": "1965-05-12T19:09:59.999Z",
+        "start_jd": 2438889.8719448,
+        "end_jd": 2438893.2990282,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNA_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_6_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-06-08T08:45:00.000Z",
+        "end_utc": "1965-06-19T16:59:59.982Z",
+        "start_jd": 2438919.8650011,
+        "end_jd": 2438931.2087512,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNA_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_7_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-10-04T09:00:00.000Z",
+        "end_utc": "1965-10-07T22:08:23.999Z",
+        "start_jd": 2439037.8754207,
+        "end_jd": 2439041.4229208,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNA_8": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_8_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-12-03T11:49:59.999Z",
+        "end_utc": "1965-12-06T21:51:30.000Z",
+        "start_jd": 2439097.9934778,
+        "end_jd": 2439101.4111862,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "LUNA_9": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/luna_9_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-01-31T12:48:00.000Z",
+        "end_utc": "1966-02-03T18:45:30.000Z",
+        "start_jd": 2439157.0337572,
+        "end_jd": 2439160.2820212,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "LUNIR": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/lunir_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T10:32:59.999Z",
+        "end_utc": "2022-12-16T16:59:59.999Z",
+        "start_jd": 2459899.9403841,
+        "end_jd": 2459930.2091341,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "MAGELLAN": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/magellan_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1989-05-04T18:46:59.999Z",
+        "end_utc": "1990-08-16T01:10:27.909Z",
+        "start_jd": 2447651.2832892,
+        "end_jd": 2448119.549596,
+        "n_samples": 3940
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 9
+    },
+    "MARCO_A_WALLE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/marco_a_walle_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 2400.94,
+          "vel_rmse_ms": 1.41,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-65)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-05-05T23:58:50.814Z",
+        "end_utc": "2018-12-19T23:58:50.816Z",
+        "start_jd": 2458244.5,
+        "end_jd": 2458472.5,
+        "n_samples": 182
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MARCO_B_EVA": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/marco_b_eva_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 3462.69,
+          "vel_rmse_ms": 2.287,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-66)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-05-05T23:58:50.814Z",
+        "end_utc": "2018-12-19T23:58:50.816Z",
+        "start_jd": 2458244.5,
+        "end_jd": 2458472.5,
+        "n_samples": 182
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MARINER_10": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_10_validation.json",
+      "arcs": [],
+      "source": "Official NASA SP-424 / JPL TM 33-734 Flight Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-11-03T05:45:00.000Z",
+        "end_utc": "1975-03-24T12:00:00.000Z",
+        "start_jd": 2441989.7402683,
+        "end_jd": 2442496.000685,
+        "n_samples": 2790
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 9
+    },
+    "MARINER_2": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/mariner_2_validation.json",
+      "arcs": [
+        {
+          "arc": "post_tcm_heliocentric_comparison",
+          "status": "reported",
+          "pos_rmse_km": 233310.91,
+          "vel_rmse_ms": 58.352,
+          "n_samples": 232
+        },
+        {
+          "arc": "venus_encounter_comparison",
+          "status": "reported",
+          "pos_rmse_km": 9501.31,
+          "vel_rmse_ms": 75.279,
+          "n_samples": 721
+        }
+      ],
+      "source": "NASA/JPL Horizons System (-2, m2_620827_621231_ja_v1, J. D. Anderson Doppler fit)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1962-08-27T07:19:59.999Z",
+        "end_utc": "1963-01-03T06:59:59.999Z",
+        "start_jd": 2437903.8062405,
+        "end_jd": 2438032.7923517,
+        "n_samples": 1692
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARINER_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_3_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-11-05T19:22:05.000Z",
+        "end_utc": "1965-05-04T19:22:04.615Z",
+        "start_jd": 2438705.3074147,
+        "end_jd": 2438885.3074147,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "MARINER_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_4_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-11-28T14:22:01.000Z",
+        "end_utc": "1965-10-13T13:00:56.803Z",
+        "start_jd": 2438728.0990356,
+        "end_jd": 2439047.0427451,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARINER_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_5_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-06-14T06:00:59.999Z",
+        "end_utc": "1967-12-04T00:00:00.000Z",
+        "start_jd": 2439655.7513795,
+        "end_jd": 2439828.500685,
+        "n_samples": 2243
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "MARINER_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_6_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-02-25T01:29:01.999Z",
+        "end_utc": "1969-10-29T17:19:06.765Z",
+        "start_jd": 2440277.5622842,
+        "end_jd": 2440524.2220692,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "MARINER_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_7_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-03-27T22:21:59.999Z",
+        "end_utc": "1969-11-03T17:00:48.765Z",
+        "start_jd": 2440308.432401,
+        "end_jd": 2440529.209361,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "MARINER_9": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mariner_9_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1971-05-30T22:23:04.000Z",
+        "end_utc": "1971-11-29T00:41:59.955Z",
+        "start_jd": 2441102.4331666,
+        "end_jd": 2441284.5296537,
+        "n_samples": 2153
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARS_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_1_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1962-11-01T16:14:00.000Z",
+        "end_utc": "1963-08-18T23:59:59.904Z",
+        "start_jd": 2437970.1767869,
+        "end_jd": 2438260.5004018,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "MARS_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_2_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1971-05-19T16:22:43.999Z",
+        "end_utc": "1971-12-12T20:18:59.955Z",
+        "start_jd": 2441091.1829348,
+        "end_jd": 2441298.3470153,
+        "n_samples": 1604
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARS_2020": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MARS_2020.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "Mars2020 (spacecraft) (-168)    {source: Mars2020_merged}",
+          "center": "Earth (399)                     {source: Mars2020_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 60,
+          "sample_start_jd_tdb": 2459061.041666667,
+          "sample_end_jd_tdb": 2459064.0,
+          "pos_rmse_km": 6212.744795,
+          "vel_rmse_ms": 632.353984
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "Mars2020 (spacecraft) (-168)    {source: Mars2020_merged}",
+          "center": "Sun (10)                        {source: Mars2020_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 403,
+          "sample_start_jd_tdb": 2459061.5,
+          "sample_end_jd_tdb": 2459264.0,
+          "pos_rmse_km": 9104.462866,
+          "vel_rmse_ms": 2.77434
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Mars2020 (spacecraft) (-168)    {source: Mars2020_merged}",
+          "center": "Mars (499)                      {source: Mars2020_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 69,
+          "sample_start_jd_tdb": 2459261.5,
+          "sample_end_jd_tdb": 2459264.333333333,
+          "pos_rmse_km": 895.286153,
+          "vel_rmse_ms": 17.908703
+        }
+      ],
+      "primary": {
+        "start_utc": "2020-07-30T12:51:30.000Z",
+        "end_utc": "2021-02-18T22:06:19.551Z",
+        "start_jd": 2459061.0365646,
+        "end_jd": 2459264.4218604,
+        "n_samples": 2607
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 5
+    },
+    "MARS_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_3_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1971-05-28T15:26:29.999Z",
+        "end_utc": "1972-01-09T13:51:59.954Z",
+        "start_jd": 2441100.1438841,
+        "end_jd": 2441326.0782655,
+        "n_samples": 1233
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARS_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_4_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-07-21T19:30:59.000Z",
+        "end_utc": "1974-04-12T03:33:59.999Z",
+        "start_jd": 2441885.3136943,
+        "end_jd": 2442149.6491341,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 2
+    },
+    "MARS_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_5_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-07-25T18:55:47.999Z",
+        "end_utc": "1974-02-28T15:44:59.999Z",
+        "start_jd": 2441889.2892614,
+        "end_jd": 2442107.156773,
+        "n_samples": 1309
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "MARS_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_6_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-08-05T17:45:47.999Z",
+        "end_utc": "1974-04-26T21:05:53.000Z",
+        "start_jd": 2441900.2406503,
+        "end_jd": 2442164.3796086,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 3
+    },
+    "MARS_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_7_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1973-08-09T17:00:17.000Z",
+        "end_utc": "1974-04-23T23:59:59.999Z",
+        "start_jd": 2441904.2090415,
+        "end_jd": 2442161.500523,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 2
+    },
+    "MARS_96": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_96_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1996-11-16T20:48:52.999Z",
+        "end_utc": "1996-11-17T01:32:05.000Z",
+        "start_jd": 2450404.3679998,
+        "end_jd": 2450404.5646665,
+        "n_samples": 568
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "MARS_CLIMATE_ORBITER": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_climate_orbiter_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1998-12-11T18:45:51.000Z",
+        "end_utc": "1999-09-23T09:00:45.999Z",
+        "start_jd": 2451159.2825716,
+        "end_jd": 2451444.8762753,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MARS_EXPRESS": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MARS_EXPRESS.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "Mars Express (spacecraft) (-41) {source: MEX_merged}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 66,
+          "sample_start_jd_tdb": 2452793.333333333,
+          "sample_end_jd_tdb": 2452796.5,
+          "pos_rmse_km": 20476.785909,
+          "vel_rmse_ms": 208.04935
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "Mars Express (spacecraft) (-41) {source: MEX_merged}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 409,
+          "sample_start_jd_tdb": 2452793.5,
+          "sample_end_jd_tdb": 2452998.5,
+          "pos_rmse_km": 32583.306849,
+          "vel_rmse_ms": 8.225179
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Mars Express (spacecraft) (-41) {source: MEX_merged}",
+          "center": "Mars (499)                      {source: MEX_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 150,
+          "sample_start_jd_tdb": 2452996.291666667,
+          "sample_end_jd_tdb": 2453002.5,
+          "pos_rmse_km": 6092.866574,
+          "vel_rmse_ms": 170.337142
+        },
+        {
+          "arc": "horizons_mars_science_1h",
+          "status": "insufficient_overlap",
+          "target": "Mars Express (spacecraft) (-41) {source: MEX_merged}",
+          "center": "Mars (499)                      {source: MEX_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 0
+        }
+      ],
+      "primary": {
+        "start_utc": "2003-06-02T19:17:00.000Z",
+        "end_utc": "2004-01-15T23:32:16.007Z",
+        "start_jd": 2452793.3042151,
+        "end_jd": 2453020.4814837,
+        "n_samples": 5041
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 6
+    },
+    "MARS_GLOBAL_SURVEYOR": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_global_surveyor_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1996-11-07T17:00:00.000Z",
+        "end_utc": "1997-09-11T01:17:00.000Z",
+        "start_jd": 2450395.209053,
+        "end_jd": 2450702.5542035,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MARS_OBSERVER": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_observer_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1992-09-25T17:05:00.999Z",
+        "end_utc": "1993-10-24T00:00:00.000Z",
+        "start_jd": 2448891.2125021,
+        "end_jd": 2449284.5006966,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "MARS_ODYSSEY": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MARS_ODYSSEY.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "not_compared",
+          "reason": "no_vector_table",
+          "expected_center_id": 399
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 397,
+          "sample_start_jd_tdb": 2452007.5,
+          "sample_end_jd_tdb": 2452206.5,
+          "pos_rmse_km": 107194.381244,
+          "vel_rmse_ms": 23.888532
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+          "center": "Mars (499)                      {source: Odyssey_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 121,
+          "sample_start_jd_tdb": 2452203.5,
+          "sample_end_jd_tdb": 2452208.5,
+          "pos_rmse_km": 21651.936875,
+          "vel_rmse_ms": 1228.817505
+        },
+        {
+          "arc": "horizons_mars_science_1h",
+          "status": "insufficient_overlap",
+          "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+          "center": "Mars (499)                      {source: Odyssey_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 0
+        }
+      ],
+      "primary": {
+        "start_utc": "2001-04-07T15:34:59.999Z",
+        "end_utc": "2001-10-29T20:12:33.810Z",
+        "start_jd": 2452007.1500484,
+        "end_jd": 2452212.3428008,
+        "n_samples": 4337
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 6
+    },
+    "MARS_PATHFINDER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/mars_pathfinder_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 29.85,
+          "vel_rmse_ms": 0.04,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-530)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1997-02-04T23:58:57.815Z",
+        "end_utc": "1997-07-02T23:58:56.815Z",
+        "start_jd": 2450484.5,
+        "end_jd": 2450632.5,
+        "n_samples": 122
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MARS_POLAR_LANDER": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/mars_polar_lander_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1999-01-03T20:21:10.000Z",
+        "end_utc": "1999-12-03T20:01:00.000Z",
+        "start_jd": 2451182.3487753,
+        "end_jd": 2451516.3347706,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MAVEN": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MAVEN.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "MAVEN (spacecraft) (-202)       {source: MAVEN_merged}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 65,
+          "sample_start_jd_tdb": 2456615.333333333,
+          "sample_end_jd_tdb": 2456618.5,
+          "pos_rmse_km": 9030.893502,
+          "vel_rmse_ms": 124.127388
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "MAVEN (spacecraft) (-202)       {source: MAVEN_merged}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 613,
+          "sample_start_jd_tdb": 2456615.5,
+          "sample_end_jd_tdb": 2456922.5,
+          "pos_rmse_km": 14313.872796,
+          "vel_rmse_ms": 5.523399
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "MAVEN (spacecraft) (-202)       {source: MAVEN_merged}",
+          "center": "Mars (499)                      {source: MAVEN_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 169,
+          "sample_start_jd_tdb": 2456918.5,
+          "sample_end_jd_tdb": 2456925.5,
+          "pos_rmse_km": 36355.848686,
+          "vel_rmse_ms": 1443.511032
+        },
+        {
+          "arc": "horizons_mars_science_1h",
+          "status": "insufficient_overlap",
+          "target": "MAVEN (spacecraft) (-202)       {source: MAVEN_merged}",
+          "center": "Mars (499)                      {source: MAVEN_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 0
+        }
+      ],
+      "primary": {
+        "start_utc": "2013-11-18T19:20:59.999Z",
+        "end_utc": "2014-10-04T18:01:02.142Z",
+        "start_jd": 2456615.3070276,
+        "end_jd": 2456935.2514968,
+        "n_samples": 6467
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 6
+    },
+    "MER_A_SPIRIT": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/mer_a_spirit_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 4535.27,
+          "vel_rmse_ms": 5.233,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-254)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2003-06-10T23:58:55.815Z",
+        "end_utc": "2004-01-02T23:58:55.816Z",
+        "start_jd": 2452801.5,
+        "end_jd": 2453007.5,
+        "n_samples": 167
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MER_B_OPPORTUNITY": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/mer_b_opportunity_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 4482.93,
+          "vel_rmse_ms": 5.188,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-253)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2003-07-08T23:58:55.816Z",
+        "end_utc": "2004-01-22T23:58:55.815Z",
+        "start_jd": 2452829.5,
+        "end_jd": 2453027.5,
+        "n_samples": 152
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MESSENGER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/messenger_validation.json",
+      "arcs": [
+        {
+          "arc": "Heliocentric Cruise (2004-2011, 3d)",
+          "status": "reported",
+          "pos_rmse_km": 32891266.93,
+          "vel_rmse_ms": 5782.64,
+          "n_samples": 806,
+          "frame": "SUN_ICRF",
+          "sample_start_utc": "A.D. 2004-Aug-03 08:00:00.0000",
+          "sample_end_utc": "A.D. 2011-Mar-15 08:00:00.0000"
+        },
+        {
+          "arc": "Mercury MOI & 12h Orbit (Mar 2011, 15m)",
+          "status": "reported",
+          "pos_rmse_km": 20037.95,
+          "vel_rmse_ms": 2061.31,
+          "n_samples": 433,
+          "frame": "MeCI_ICRF",
+          "sample_start_utc": "A.D. 2011-Mar-17 12:00:00.0000",
+          "sample_end_utc": "A.D. 2011-Mar-22 00:00:00.0000"
+        }
+      ],
+      "source": "NASA/JPL Horizons NAIF -236 (msgr_20040803_20150501_od423sc_0)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2004-08-03T06:15:56.000Z",
+        "end_utc": "2011-03-23T05:13:19.956Z",
+        "start_jd": 2453220.7618077,
+        "end_jd": 2455643.7183581,
+        "n_samples": 8281
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 14
+    },
+    "MMX": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/mmx_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 55.44,
+          "vel_rmse_ms": 0.063,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-239)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2026-10-19T23:58:50.817Z",
+        "end_utc": "2027-01-14T23:58:50.815Z",
+        "start_jd": 2461333.5,
+        "end_jd": 2461420.5,
+        "n_samples": 137
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "MOM": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MOM.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "Mars Orbiter Mission (spacecraft) (-3) {source: MOM_merged}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 61,
+          "sample_start_jd_tdb": 2456627.5,
+          "sample_end_jd_tdb": 2456630.5,
+          "pos_rmse_km": 3605.480824,
+          "vel_rmse_ms": 11.926398
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "Mars Orbiter Mission (spacecraft) (-3) {source: MOM_merged}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 593,
+          "sample_start_jd_tdb": 2456627.5,
+          "sample_end_jd_tdb": 2456924.5,
+          "pos_rmse_km": 6754.7958,
+          "vel_rmse_ms": 3.58417
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Mars Orbiter Mission (spacecraft) (-3) {source: MOM_merged}",
+          "center": "Mars (499)                      {source: MOM_merged}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 193,
+          "sample_start_jd_tdb": 2456920.5,
+          "sample_end_jd_tdb": 2456928.5,
+          "pos_rmse_km": 3521.99884,
+          "vel_rmse_ms": 78.385427
+        }
+      ],
+      "primary": {
+        "start_utc": "2013-11-30T19:41:32.999Z",
+        "end_utc": "2014-10-09T02:13:00.046Z",
+        "start_jd": 2456627.3212984,
+        "end_jd": 2456939.5931392,
+        "n_samples": 3241
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "MRO": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/MRO.json",
+      "source": "JPL Horizons spacecraft vectors; solution name retained per arc",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "Mars Reconnaissance Orbiter (spacecraft) (-74) {source: MRO_MERGED}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 60,
+          "sample_start_jd_tdb": 2453595.041666667,
+          "sample_end_jd_tdb": 2453598.0,
+          "pos_rmse_km": 3893.837274,
+          "vel_rmse_ms": 329.684177
+        },
+        {
+          "arc": "horizons_helio_cruise_12h",
+          "status": "compared",
+          "target": "Mars Reconnaissance Orbiter (spacecraft) (-74) {source: MRO_MERGED}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 417,
+          "sample_start_jd_tdb": 2453595.5,
+          "sample_end_jd_tdb": 2453805.0,
+          "pos_rmse_km": 7094.293721,
+          "vel_rmse_ms": 1.326037
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Mars Reconnaissance Orbiter (spacecraft) (-74) {source: MRO_MERGED}",
+          "center": "Mars (499)                      {source: MRO_MERGED}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 145,
+          "sample_start_jd_tdb": 2453802.5,
+          "sample_end_jd_tdb": 2453808.5,
+          "pos_rmse_km": 2716.634562,
+          "vel_rmse_ms": 443.666998
+        },
+        {
+          "arc": "horizons_mars_science_1h",
+          "status": "insufficient_overlap",
+          "target": "Mars Reconnaissance Orbiter (spacecraft) (-74) {source: MRO_MERGED}",
+          "center": "Mars (499)                      {source: MRO_MERGED}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 0
+        }
+      ],
+      "primary": {
+        "start_utc": "2005-08-12T12:40:52.000Z",
+        "end_utc": "2006-03-18T06:28:31.567Z",
+        "start_jd": 2453595.0291225,
+        "end_jd": 2453812.7705643,
+        "n_samples": 4920
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 6
+    },
+    "MSL_CURIOSITY": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/msl_curiosity_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 2337.69,
+          "vel_rmse_ms": 1.89,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-76)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2011-11-26T23:58:53.817Z",
+        "end_utc": "2012-08-04T23:58:52.816Z",
+        "start_jd": 2455892.5,
+        "end_jd": 2456144.5,
+        "n_samples": 137
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "NEAR_SHOEMAKER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/near_shoemaker_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 50977.75,
+          "vel_rmse_ms": 15.64,
+          "n_samples": 364
+        }
+      ],
+      "source": "NASA/APL/JPL Horizons (-93, NEAR Shoemaker Reconstructed Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1996-02-19T02:58:57.814Z",
+        "end_utc": "2001-02-07T23:58:55.815Z",
+        "start_jd": 2450132.625,
+        "end_jd": 2451948.5,
+        "n_samples": 1286
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "NEA_SCOUT": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/nea_scout_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 145828.52,
+          "vel_rmse_ms": 28.113,
+          "n_samples": 113
+        }
+      ],
+      "source": "horizons_nea_scout.txt",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-11-16T23:58:50.817Z",
+        "end_utc": "2023-06-28T23:58:50.815Z",
+        "start_jd": 2459900.5,
+        "end_jd": 2460124.5,
+        "n_samples": 113
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "NEW_HORIZONS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/new_horizons_validation.json",
+      "arcs": [
+        {
+          "arc": "full_helio_comparison",
+          "status": "reported",
+          "pos_rmse_km": 31845.2,
+          "vel_rmse_ms": 1.7,
+          "n_samples": 1144
+        }
+      ],
+      "source": "NASA/JPL Horizons (-98, New Horizons Reconstructed OD122/OD147 + OD166)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2006-01-19T19:58:54.815Z",
+        "end_utc": "2026-12-19T23:58:50.816Z",
+        "start_jd": 2453755.3333333,
+        "end_jd": 2461394.5,
+        "n_samples": 2977
+      },
+      "branches": {},
+      "web_references": 5,
+      "web_benchmarks": 3
+    },
+    "NOZOMI_PLANET_B": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/nozomi_planet_b_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 22642.53,
+          "vel_rmse_ms": 13.958,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-178)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1999-02-08T23:58:55.815Z",
+        "end_utc": "2003-12-08T23:58:55.816Z",
+        "start_jd": 2451218.5,
+        "end_jd": 2452982.5,
+        "n_samples": 632
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "ODIN": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/odin_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 43945.99,
+          "vel_rmse_ms": 7.886,
+          "n_samples": 92
+        }
+      ],
+      "source": "horizons_odin.txt",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-02-27T23:58:50.814Z",
+        "end_utc": "2026-02-28T23:58:50.814Z",
+        "start_jd": 2460734.5,
+        "end_jd": 2461100.5,
+        "n_samples": 184
+      },
+      "branches": {},
+      "web_references": 1,
+      "web_benchmarks": 1
+    },
+    "OMOTENASHI": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/omotenashi_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 2.69,
+          "vel_rmse_ms": 0.03,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-75)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2022-11-16T11:58:50.817Z",
+        "end_utc": "2022-12-14T23:58:50.816Z",
+        "start_jd": 2459900.0,
+        "end_jd": 2459928.5,
+        "n_samples": 1355
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "OSIRIS_REX": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/osiris_rex_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 425943.12,
+          "vel_rmse_ms": 95.19,
+          "n_samples": 935
+        }
+      ],
+      "source": "NASA/JPL Horizons (-64, OSIRIS-REx / OSIRIS-APEX Flight & Predicted Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2016-09-08T23:58:51.817Z",
+        "end_utc": "2029-06-25T00:00:00.000Z",
+        "start_jd": 2457640.5,
+        "end_jd": 2462312.5008007,
+        "n_samples": 3726
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 6
+    },
+    "PARKER_SOLAR_PROBE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/parker_solar_probe_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 3480.08,
+          "vel_rmse_ms": 4.456,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-96)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-08-12T23:58:50.816Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2458343.5,
+        "end_jd": 2461393.5,
+        "n_samples": 2297
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PEREGRINE_M1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/peregrine_m1_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2024-01-08T07:18:37.999Z",
+        "end_utc": "2024-01-18T19:18:37.999Z",
+        "start_jd": 2460317.8054072,
+        "end_jd": 2460328.3054072,
+        "n_samples": 1513
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PHOBOS_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/phobos_1_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1988-07-07T17:38:04.000Z",
+        "end_utc": "1989-02-22T23:59:59.999Z",
+        "start_jd": 2447350.2354188,
+        "end_jd": 2447580.5006503,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "PHOBOS_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/phobos_2_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1988-07-12T17:01:43.000Z",
+        "end_utc": "1989-03-23T02:54:59.999Z",
+        "start_jd": 2447355.2101757,
+        "end_jd": 2447608.6221781,
+        "n_samples": 2951
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "PHOBOS_GRUNT": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/phobos_grunt_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2011-11-08T20:16:01.999Z",
+        "end_utc": "2011-11-15T20:16:01.999Z",
+        "start_jd": 2455874.3452336,
+        "end_jd": 2455881.3452336,
+        "n_samples": 2400
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "PHOENIX": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/phoenix_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 12029.45,
+          "vel_rmse_ms": 5.611,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-84)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2007-08-04T23:58:54.816Z",
+        "end_utc": "2008-05-21T23:58:54.814Z",
+        "start_jd": 2454317.5,
+        "end_jd": 2454608.5,
+        "n_samples": 152
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_10": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/pioneer_validation.json",
+      "arcs": [
+        {
+          "arc": "planetary_tour",
+          "status": "reported",
+          "pos_rmse_km": 347954.2,
+          "vel_rmse_ms": 9.3,
+          "n_samples": 700
+        },
+        {
+          "arc": "interstellar_cruise",
+          "status": "reported",
+          "pos_rmse_km": 16742176.6,
+          "vel_rmse_ms": 17.92,
+          "n_samples": 1242
+        },
+        {
+          "arc": "full_mission",
+          "status": "reported",
+          "pos_rmse_km": 13394064.9,
+          "vel_rmse_ms": 15.38,
+          "n_samples": 1941
+        }
+      ],
+      "source": "NASA/JPL Horizons (-23, Pioneer 10 Reconstructed PN10A-G, ICRF)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1972-03-03T02:09:00.814Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2441379.5902778,
+        "end_jd": 2461393.5,
+        "n_samples": 1941
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 4
+    },
+    "PIONEER_11": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/pioneer_validation.json",
+      "arcs": [
+        {
+          "arc": "planetary_tour",
+          "status": "reported",
+          "pos_rmse_km": 8483387.1,
+          "vel_rmse_ms": 343.36,
+          "n_samples": 1414
+        },
+        {
+          "arc": "interstellar_cruise",
+          "status": "reported",
+          "pos_rmse_km": 534866312.1,
+          "vel_rmse_ms": 600.29,
+          "n_samples": 1120
+        },
+        {
+          "arc": "full_mission",
+          "status": "reported",
+          "pos_rmse_km": 355717145.9,
+          "vel_rmse_ms": 474.23,
+          "n_samples": 2533
+        }
+      ],
+      "source": "NASA/JPL Horizons (-24, Pioneer 11 Reconstructed PN11A-G, ICRF)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1973-04-06T02:29:00.814Z",
+        "end_utc": "2026-12-15T23:58:50.816Z",
+        "start_jd": 2441778.6041667,
+        "end_jd": 2461390.5,
+        "n_samples": 2685
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 5
+    },
+    "PIONEER_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_4_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1959-03-03T05:19:59.999Z",
+        "end_utc": "1959-03-18T22:23:59.980Z",
+        "start_jd": 2436630.7226013,
+        "end_jd": 2436646.4337125,
+        "n_samples": 636
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "PIONEER_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_5_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1960-03-11T13:00:06.999Z",
+        "end_utc": "1960-06-26T13:00:07.001Z",
+        "start_jd": 2437005.0424327,
+        "end_jd": 2437112.0424327,
+        "n_samples": 351
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_6": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/pioneer_6_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 9641.63,
+          "vel_rmse_ms": 2.422,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-6)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1996-01-01T23:58:57.816Z",
+        "end_utc": "1999-12-21T23:58:55.816Z",
+        "start_jd": 2450084.5,
+        "end_jd": 2451534.5,
+        "n_samples": 152
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_7_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-08-17T15:20:16.999Z",
+        "end_utc": "1967-09-24T15:20:17.000Z",
+        "start_jd": 2439355.1397706,
+        "end_jd": 2439758.1397706,
+        "n_samples": 351
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_8": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/pioneer_8_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 8665.98,
+          "vel_rmse_ms": 1.889,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-20)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1997-07-01T23:58:56.815Z",
+        "end_utc": "1999-12-28T23:58:55.816Z",
+        "start_jd": 2450631.5,
+        "end_jd": 2451541.5,
+        "n_samples": 107
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_9": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_9_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-11-08T09:46:29.000Z",
+        "end_utc": "1969-09-02T09:46:29.000Z",
+        "start_jd": 2440168.9079651,
+        "end_jd": 2440466.9079651,
+        "n_samples": 352
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PIONEER_VENUS_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_venus_1_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1978-05-20T13:12:59.999Z",
+        "end_utc": "1978-12-12T06:13:46.271Z",
+        "start_jd": 2443649.0513795,
+        "end_jd": 2443854.7602483,
+        "n_samples": 4191
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "PIONEER_VENUS_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/pioneer_venus_2_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1978-08-08T07:32:59.999Z",
+        "end_utc": "1978-12-09T20:52:01.192Z",
+        "start_jd": 2443728.8152683,
+        "end_jd": 2443852.3701432,
+        "n_samples": 1842
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "PLANCK": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/planck_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 757.92,
+          "vel_rmse_ms": 6.458,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-489)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2009-07-04T23:58:53.816Z",
+        "end_utc": "2013-10-20T23:58:52.817Z",
+        "start_jd": 2455017.5,
+        "end_jd": 2456586.5,
+        "n_samples": 1836
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "PROCYON": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/procyon_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2014-12-03T04:22:04.000Z",
+        "end_utc": "2015-12-03T03:59:59.999Z",
+        "start_jd": 2456994.6827683,
+        "end_jd": 2457359.6674558,
+        "n_samples": 608
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "PSYCHE": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/psyche_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 42579.05,
+          "vel_rmse_ms": 28.4,
+          "n_samples": 393
+        }
+      ],
+      "source": "NASA/JPL Horizons (-255, Psyche Reconstructed & Predicted SEP Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2023-10-13T15:58:50.817Z",
+        "end_utc": "2029-02-24T23:58:50.814Z",
+        "start_jd": 2460231.1666667,
+        "end_jd": 2462192.5,
+        "n_samples": 1018
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 3
+    },
+    "RANGER_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_3_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1962-01-26T20:49:59.999Z",
+        "end_utc": "1962-02-09T23:24:59.983Z",
+        "start_jd": 2437691.3684494,
+        "end_jd": 2437705.4760883,
+        "n_samples": 588
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "RANGER_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_4_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1962-04-23T21:04:59.999Z",
+        "end_utc": "1962-04-26T12:49:53.000Z",
+        "start_jd": 2437778.3788674,
+        "end_jd": 2437781.0350365,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "RANGER_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_5_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1962-10-18T17:37:00.000Z",
+        "end_utc": "1962-11-02T15:52:59.984Z",
+        "start_jd": 2437956.2344256,
+        "end_jd": 2437971.1622034,
+        "n_samples": 1164
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "RANGER_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_6_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-01-30T16:18:59.999Z",
+        "end_utc": "1964-02-02T09:24:31.999Z",
+        "start_jd": 2438425.1802673,
+        "end_jd": 2438427.8924432,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "RANGER_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_7_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-07-28T17:22:00.000Z",
+        "end_utc": "1964-07-31T13:25:48.999Z",
+        "start_jd": 2438605.2240214,
+        "end_jd": 2438608.0600053,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "RANGER_8": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_8_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-02-17T17:29:59.999Z",
+        "end_utc": "1965-02-20T09:57:36.999Z",
+        "start_jd": 2438809.2295816,
+        "end_jd": 2438811.9154265,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "RANGER_9": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/ranger_9_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-03-21T21:52:00.000Z",
+        "end_utc": "1965-03-24T14:08:19.999Z",
+        "start_jd": 2438841.4115268,
+        "end_jd": 2438844.0895362,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "ROMAN": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/roman_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2026-08-30T11:26:04.000Z",
+        "end_utc": "2026-12-20T11:26:03.999Z",
+        "start_jd": 2461282.9772359,
+        "end_jd": 2461394.9772359,
+        "n_samples": 1417
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "ROSETTA": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/rosetta_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 36495.48,
+          "vel_rmse_ms": 16.04,
+          "n_samples": 919
+        }
+      ],
+      "source": "ESA/JPL Horizons (-226, Rosetta Reconstructed Flight Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2004-03-02T09:58:55.814Z",
+        "end_utc": "2016-09-26T23:58:51.817Z",
+        "start_jd": 2453066.9166667,
+        "end_jd": 2457658.5,
+        "n_samples": 3007
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 6
+    },
+    "SAKIGAKE": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/sakigake_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1985-01-07T19:26:00.000Z",
+        "end_utc": "1986-09-07T04:18:00.002Z",
+        "start_jd": 2446073.3103494,
+        "end_jd": 2446680.6798054,
+        "n_samples": 665
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "SHIN_EN": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/shin_en_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2010-05-20T21:58:21.999Z",
+        "end_utc": "2011-01-15T00:00:00.000Z",
+        "start_jd": 2455337.4162984,
+        "end_jd": 2455576.500766,
+        "n_samples": 1812
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "SLIM": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2023-09-26T08:00:00.000Z",
+        "end_utc": "2023-12-14T20:13:30.243Z",
+        "start_jd": 2460213.8341341,
+        "end_jd": 2460293.3435119,
+        "n_samples": 1924
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "SMART_1": {
+      "grade": "D",
+      "state": "unmapped",
+      "reference_role": "not_established",
+      "report": null,
+      "source": null,
+      "arcs": [],
+      "primary": {
+        "start_utc": "2003-09-27T23:14:45.999Z",
+        "end_utc": "2004-06-02T06:41:07.276Z",
+        "start_jd": 2452910.4693308,
+        "end_jd": 2453158.7792993,
+        "n_samples": 7378
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 0
+    },
+    "SOHO": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/soho_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 736.11,
+          "vel_rmse_ms": 0.397,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-21)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1996-02-14T23:58:57.814Z",
+        "end_utc": "2026-12-17T23:58:50.816Z",
+        "start_jd": 2450128.5,
+        "end_jd": 2461392.5,
+        "n_samples": 4930
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "SOLAR_ORBITER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/solar_orbiter_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 5890.68,
+          "vel_rmse_ms": 4.301,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-144)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2020-02-10T23:58:50.814Z",
+        "end_utc": "2026-12-15T23:58:50.816Z",
+        "start_jd": 2458890.5,
+        "end_jd": 2461390.5,
+        "n_samples": 1502
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "SPEKTR_RG": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/spektr_rg_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2019-07-13T12:31:00.000Z",
+        "end_utc": "2020-01-09T12:30:59.999Z",
+        "start_jd": 2458678.0223285,
+        "end_jd": 2458858.0223285,
+        "n_samples": 1417
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "SPITZER": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/spitzer_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 7637.86,
+          "vel_rmse_ms": 1.459,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-79)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2003-08-25T23:58:55.817Z",
+        "end_utc": "2020-01-28T23:58:50.815Z",
+        "start_jd": 2452877.5,
+        "end_jd": 2458877.5,
+        "n_samples": 512
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "STARDUST": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/stardust_validation.json",
+      "arcs": [
+        {
+          "arc": "helio_cruise_comparison",
+          "status": "reported",
+          "pos_rmse_km": 90945.02,
+          "vel_rmse_ms": 13.5,
+          "n_samples": 883
+        }
+      ],
+      "source": "NASA/JPL Horizons (-29, Stardust / Stardust-NExT Flight Ephemeris)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1999-02-07T21:58:55.815Z",
+        "end_utc": "2011-03-07T23:58:53.814Z",
+        "start_jd": 2451217.4166667,
+        "end_jd": 2455628.5,
+        "n_samples": 2436
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "STEREO_A": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/stereo_a_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 3253.89,
+          "vel_rmse_ms": 4.403,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-234) + 6h 2023-08 flyby splice",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2007-01-21T23:58:54.815Z",
+        "end_utc": "2026-12-19T23:58:50.816Z",
+        "start_jd": 2454122.5,
+        "end_jd": 2461394.5,
+        "n_samples": 4902
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "STEREO_B": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/stereo_b_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 6275.59,
+          "vel_rmse_ms": 4.925,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-235)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2007-01-21T23:58:54.815Z",
+        "end_utc": "2018-10-15T23:58:50.817Z",
+        "start_jd": 2454122.5,
+        "end_jd": 2458407.5,
+        "n_samples": 3005
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "SUISEI": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/suisei_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1985-08-18T23:33:00.000Z",
+        "end_utc": "1986-09-04T13:07:30.002Z",
+        "start_jd": 2446296.4818887,
+        "end_jd": 2446678.0475137,
+        "n_samples": 559
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "SURVEYOR_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_1_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-05-30T14:52:59.999Z",
+        "end_utc": "1966-06-02T06:17:35.999Z",
+        "start_jd": 2439276.1205661,
+        "end_jd": 2439278.7626496,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_2_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1966-09-20T12:44:00.000Z",
+        "end_utc": "1966-09-23T03:18:00.000Z",
+        "start_jd": 2439389.0309859,
+        "end_jd": 2439391.6379304,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_3_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-04-17T07:38:00.000Z",
+        "end_utc": "1967-04-20T00:04:53.000Z",
+        "start_jd": 2439597.8184918,
+        "end_jd": 2439600.5038275,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_4_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-07-14T12:04:59.999Z",
+        "end_utc": "1967-07-17T02:05:11.000Z",
+        "start_jd": 2439686.0039109,
+        "end_jd": 2439688.5873717,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_5_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-09-08T08:29:59.999Z",
+        "end_utc": "1967-09-11T00:46:43.999Z",
+        "start_jd": 2439741.8546068,
+        "end_jd": 2439744.5328939,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_6_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-11-07T08:12:00.000Z",
+        "end_utc": "1967-11-10T01:01:05.999Z",
+        "start_jd": 2439801.8421084,
+        "end_jd": 2439804.5428724,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SURVEYOR_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/surveyor_7_validation.json",
+      "arcs": [],
+      "source": "NASA SP-2018-4041 (Beyond Earth) / NSSDCA / NAIF Lunar Orbiter SPK Index",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-01-07T07:03:00.000Z",
+        "end_utc": "1968-01-10T01:05:36.000Z",
+        "start_jd": 2439862.7941934,
+        "end_jd": 2439865.545999,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "SWFO_L1": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/swfo_l1_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 10190.84,
+          "vel_rmse_ms": 16.348,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-231)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2025-09-24T23:58:50.817Z",
+        "end_utc": "2026-12-18T23:58:50.816Z",
+        "start_jd": 2460943.5,
+        "end_jd": 2461393.5,
+        "n_samples": 572
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "TEAM_MILES": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/team_miles_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2022-11-16T10:32:59.999Z",
+        "end_utc": "2022-12-16T17:14:59.999Z",
+        "start_jd": 2459899.9403841,
+        "end_jd": 2459930.2195507,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 1
+    },
+    "TESS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/tess_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 13258.02,
+          "vel_rmse_ms": 119.472,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-95)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2018-06-14T23:58:50.815Z",
+        "end_utc": "2026-11-13T23:58:50.817Z",
+        "start_jd": 2458284.5,
+        "end_jd": 2461358.5,
+        "n_samples": 5000
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "TIANDU_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/tiandu_1_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2024-03-20T00:59:59.999Z",
+        "end_utc": "2024-04-07T17:42:59.999Z",
+        "start_jd": 2460389.5424674,
+        "end_jd": 2460408.2389952,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "TIANDU_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/tiandu_2_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "2024-03-20T00:59:59.999Z",
+        "end_utc": "2024-04-07T17:42:59.999Z",
+        "start_jd": 2460389.5424674,
+        "end_jd": 2460408.2389952,
+        "n_samples": 900
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "TIANWEN_1": {
+      "grade": "A",
+      "state": "recomputed_partial",
+      "reference_role": "spacecraft",
+      "report": "hpop/outputs/quality_validation/TIANWEN_1.json",
+      "source": "JPL Horizons; target solution marked unofficial, not an official CNSA reconstruction",
+      "arcs": [
+        {
+          "arc": "horizons_earth_dep_1h",
+          "status": "compared",
+          "target": "Tianwen-1 (spacecraft) (-9901491) {source: tianwen-1_unofficial}",
+          "center": "Earth (399)                     {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 399,
+          "n_samples": 55,
+          "sample_start_jd_tdb": 2459054.0,
+          "sample_end_jd_tdb": 2459056.5,
+          "pos_rmse_km": 8973.814231,
+          "vel_rmse_ms": 10.463617
+        },
+        {
+          "arc": "horizons_helio_cruise_6h",
+          "status": "compared",
+          "target": "Tianwen-1 (spacecraft) (-9901491) {source: tianwen-1_unofficial}",
+          "center": "Sun (10)                        {source: DE441}",
+          "frame": "ICRF",
+          "expected_center_id": 10,
+          "n_samples": 804,
+          "sample_start_jd_tdb": 2459054.0,
+          "sample_end_jd_tdb": 2459256.0,
+          "pos_rmse_km": 88396.154433,
+          "vel_rmse_ms": 172.317524
+        },
+        {
+          "arc": "horizons_mars_arr_1h",
+          "status": "compared",
+          "target": "Tianwen-1 (spacecraft) (-9901491) {source: tianwen-1_unofficial}",
+          "center": "Mars (499)                      {source: mar099}",
+          "frame": "ICRF",
+          "expected_center_id": 499,
+          "n_samples": 132,
+          "sample_start_jd_tdb": 2459250.5,
+          "sample_end_jd_tdb": 2459256.0,
+          "pos_rmse_km": 6648.247422,
+          "vel_rmse_ms": 475.897552
+        }
+      ],
+      "primary": {
+        "start_utc": "2020-07-23T05:16:59.999Z",
+        "end_utc": "2021-06-09T13:06:07.897Z",
+        "start_jd": 2459053.7209396,
+        "end_jd": 2459375.0467255,
+        "n_samples": 10347
+      },
+      "branches": {
+        "lander_zhurong": {
+          "start_utc": "2021-05-15T07:21:04.697Z",
+          "end_utc": "2021-05-15T09:43:46.578Z",
+          "start_jd": 2459349.8071051,
+          "end_jd": 2459349.906201,
+          "n_samples": 319
+        }
+      },
+      "web_references": 4,
+      "web_benchmarks": 8
+    },
+    "TIANWEN_2": {
+      "grade": "C",
+      "state": "target_only",
+      "report": "hpop/outputs/tianwen_2_validation.json",
+      "arcs": [],
+      "source": "JPL Horizons Target Ephemerides: 469219 Kamo'oalewa (20469219) & 311P/PANSTARRS (90001292) (No public CNSA SPICE)",
+      "reference_relation": "not_established",
+      "reference_role": "destination_only",
+      "primary": {
+        "start_utc": "2025-05-28T17:48:59.999Z",
+        "end_utc": "2035-01-23T23:59:59.999Z",
+        "start_jd": 2460824.2431619,
+        "end_jd": 2464351.5008007,
+        "n_samples": 1621
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 2
+    },
+    "ULYSSES": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/ulysses_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 49144.59,
+          "vel_rmse_ms": 8.963,
+          "center": "sun"
+        }
+      ],
+      "source": "JPL Horizons (-55)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1990-10-06T23:59:02.817Z",
+        "end_utc": "2009-06-20T23:58:53.815Z",
+        "start_jd": 2448171.5,
+        "end_jd": 2455003.5,
+        "n_samples": 1472
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "VEGA_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/vega_1_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1984-12-15T09:16:24.000Z",
+        "end_utc": "1986-04-05T00:00:00.000Z",
+        "start_jd": 2446049.8870739,
+        "end_jd": 2446525.500685,
+        "n_samples": 5207
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VEGA_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/vega_2_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1984-12-21T09:13:51.999Z",
+        "end_utc": "1986-04-10T00:00:00.000Z",
+        "start_jd": 2446055.8853146,
+        "end_jd": 2446530.500685,
+        "n_samples": 5168
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_1_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1961-02-12T00:34:36.000Z",
+        "end_utc": "1961-09-17T22:37:07.853Z",
+        "start_jd": 2437342.5247128,
+        "end_jd": 2437560.443137,
+        "n_samples": 1568
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_10": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_10_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1975-06-14T03:00:30.999Z",
+        "end_utc": "1975-11-04T09:45:38.210Z",
+        "start_jd": 2442577.6260438,
+        "end_jd": 2442720.9073772,
+        "n_samples": 3122
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_11": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_11_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1978-09-09T03:25:38.999Z",
+        "end_utc": "1979-05-01T00:00:00.000Z",
+        "start_jd": 2443760.6434975,
+        "end_jd": 2443994.500685,
+        "n_samples": 2246
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_12": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_12_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1978-09-14T02:25:13.000Z",
+        "end_utc": "1979-05-01T00:00:00.000Z",
+        "start_jd": 2443765.6015299,
+        "end_jd": 2443994.500685,
+        "n_samples": 2202
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_13": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_13_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1981-10-30T06:03:59.999Z",
+        "end_utc": "1982-04-25T00:00:00.000Z",
+        "start_jd": 2444907.7534628,
+        "end_jd": 2445084.500685,
+        "n_samples": 1987
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_14": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_14_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1981-11-04T05:30:59.999Z",
+        "end_utc": "1982-05-05T00:00:00.000Z",
+        "start_jd": 2444912.7305461,
+        "end_jd": 2445094.500685,
+        "n_samples": 2074
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_15": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_15_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1983-06-02T02:38:38.999Z",
+        "end_utc": "1983-10-16T05:48:05.330Z",
+        "start_jd": 2445487.6108586,
+        "end_jd": 2445623.7424133,
+        "n_samples": 3451
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENERA_16": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_16_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1983-06-07T02:32:00.000Z",
+        "end_utc": "1983-10-20T09:01:23.981Z",
+        "start_jd": 2445492.6062406,
+        "end_jd": 2445627.876657,
+        "n_samples": 3435
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_2_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-11-12T05:02:00.000Z",
+        "end_utc": "1966-06-28T12:47:26.717Z",
+        "start_jd": 2439076.7104072,
+        "end_jd": 2439305.0336331,
+        "n_samples": 1643
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_3_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-11-16T04:18:59.999Z",
+        "end_utc": "1966-03-01T07:23:41.553Z",
+        "start_jd": 2439080.6805461,
+        "end_jd": 2439185.8088049,
+        "n_samples": 1999
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_4_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1967-06-12T02:39:44.999Z",
+        "end_utc": "1967-10-18T05:42:16.670Z",
+        "start_jd": 2439653.6116225,
+        "end_jd": 2439781.7383779,
+        "n_samples": 2545
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENERA_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_5_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-01-05T06:28:08.000Z",
+        "end_utc": "1969-05-16T06:33:06.826Z",
+        "start_jd": 2440226.770222,
+        "end_jd": 2440357.7736807,
+        "n_samples": 2179
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENERA_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_6_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-01-10T05:51:51.999Z",
+        "end_utc": "1969-05-17T06:37:16.882Z",
+        "start_jd": 2440231.7450369,
+        "end_jd": 2440358.7765749,
+        "n_samples": 2169
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENERA_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_7_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1970-08-17T05:38:22.000Z",
+        "end_utc": "1970-12-15T05:29:52.949Z",
+        "start_jd": 2440815.7356618,
+        "end_jd": 2440935.7297701,
+        "n_samples": 1729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "VENERA_8": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_8_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1972-03-27T04:15:01.000Z",
+        "end_utc": "1972-07-22T08:56:02.884Z",
+        "start_jd": 2441403.6777799,
+        "end_jd": 2441520.8729406,
+        "n_samples": 2281
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENERA_9": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/venera_9_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1975-06-08T02:37:59.999Z",
+        "end_utc": "1975-11-01T07:15:15.754Z",
+        "start_jd": 2442571.6104072,
+        "end_jd": 2442717.8029507,
+        "n_samples": 3117
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 4
+    },
+    "VENUS_EXPRESS": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/venus_express_validation.json",
+      "arcs": [
+        {
+          "arc": "Earth Departure (1h)",
+          "status": "reported",
+          "pos_rmse_km": 501.649,
+          "vel_rmse_ms": 2.735,
+          "n_samples": 96,
+          "frame": "EME2000/ICRF",
+          "sample_start_utc": "2005-11-09T05:03:57.366Z",
+          "sample_end_utc": "2005-11-13T04:03:57.365Z"
+        },
+        {
+          "arc": "Heliocentric Cruise (1d)",
+          "status": "reported",
+          "pos_rmse_km": 672.852,
+          "vel_rmse_ms": 0.489,
+          "n_samples": 153,
+          "frame": "SUN_ICRF",
+          "sample_start_utc": "2005-11-09T05:03:57.366Z",
+          "sample_end_utc": "2006-04-10T05:03:56.363Z"
+        },
+        {
+          "arc": "Venus VOI & Lowering Apr 2006 (30m)",
+          "status": "reported",
+          "pos_rmse_km": 15405.853,
+          "vel_rmse_ms": 2030.741,
+          "n_samples": 998,
+          "frame": "VCI_ICRF",
+          "sample_start_utc": "2006-04-09T21:14:19.380Z",
+          "sample_end_utc": "2006-04-30T15:44:19.394Z"
+        },
+        {
+          "arc": "Venus Final Trim & Science May 2006 (30m)",
+          "status": "reported",
+          "pos_rmse_km": 31241.844,
+          "vel_rmse_ms": 3984.492,
+          "n_samples": 677,
+          "frame": "VCI_ICRF",
+          "sample_start_utc": "2006-04-30T15:54:59.999Z",
+          "sample_end_utc": "2006-05-14T17:55:00.008Z"
+        }
+      ],
+      "source": "ESA SPICE Service (ORHV_T19_00030, ORVV_T19_060409, ORVV_T19_060501) + JPL Horizons (-248)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2005-11-09T05:03:57.366Z",
+        "end_utc": "2006-05-14T18:19:27.504Z",
+        "start_jd": 2453683.7118235,
+        "end_jd": 2453870.2642672,
+        "n_samples": 10328
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 5
+    },
+    "VIKING_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/viking_1_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1975-08-20T21:22:00.000Z",
+        "end_utc": "1976-06-19T19:40:00.000Z",
+        "start_jd": 2442645.3909628,
+        "end_jd": 2442949.3201294,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "VIKING_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/viking_2_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NAIF PDS / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1975-09-09T18:38:59.999Z",
+        "end_utc": "1976-08-07T11:58:00.000Z",
+        "start_jd": 2442665.2777683,
+        "end_jd": 2442997.9992961,
+        "n_samples": 301
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "VOYAGER_1": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/voyager_validation.json",
+      "arcs": [
+        {
+          "arc": "planetary_tour",
+          "status": "reported",
+          "pos_rmse_km": 119789.4,
+          "vel_rmse_ms": 22.68,
+          "n_samples": 790
+        },
+        {
+          "arc": "interstellar_cruise",
+          "status": "reported",
+          "pos_rmse_km": 703703.1,
+          "vel_rmse_ms": 1.59,
+          "n_samples": 1095
+        },
+        {
+          "arc": "full_mission",
+          "status": "reported",
+          "pos_rmse_km": 542040.7,
+          "vel_rmse_ms": 14.73,
+          "n_samples": 1884
+        }
+      ],
+      "source": "NASA/JPL Horizons (-31, Voyager 1 Reconstructed + Jacobson 2022 DE440 Refit)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1977-09-05T14:29:00.817Z",
+        "end_utc": "2026-12-05T23:58:50.816Z",
+        "start_jd": 2443392.1041667,
+        "end_jd": 2461380.5,
+        "n_samples": 2236
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 5
+    },
+    "VOYAGER_2": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/voyager_validation.json",
+      "arcs": [
+        {
+          "arc": "planetary_tour",
+          "status": "reported",
+          "pos_rmse_km": 77335.5,
+          "vel_rmse_ms": 10.55,
+          "n_samples": 2259
+        },
+        {
+          "arc": "interstellar_cruise",
+          "status": "reported",
+          "pos_rmse_km": 399251.3,
+          "vel_rmse_ms": 1.01,
+          "n_samples": 901
+        },
+        {
+          "arc": "full_mission",
+          "status": "reported",
+          "pos_rmse_km": 223023.7,
+          "vel_rmse_ms": 8.94,
+          "n_samples": 3159
+        }
+      ],
+      "source": "NASA/JPL Horizons (-32, Voyager 2 Reconstructed + Jacobson 2022 DE440 Refit)",
+      "reference_relation": "not_established",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "1977-08-20T15:59:00.817Z",
+        "end_utc": "2026-12-17T23:58:50.816Z",
+        "start_jd": 2443376.1666667,
+        "end_jd": 2461392.5,
+        "n_samples": 3398
+      },
+      "branches": {},
+      "web_references": 4,
+      "web_benchmarks": 7
+    },
+    "WIND": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/wind_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 14918.49,
+          "vel_rmse_ms": 20.886,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-8)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2004-05-31T23:58:55.815Z",
+        "end_utc": "2026-12-14T23:58:50.816Z",
+        "start_jd": 2453157.5,
+        "end_jd": 2461389.5,
+        "n_samples": 4804
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "WMAP": {
+      "grade": "B",
+      "state": "legacy_rmse",
+      "report": "hpop/outputs/wmap_validation.json",
+      "arcs": [
+        {
+          "arc": "reported",
+          "status": "reported",
+          "pos_rmse_km": 247.69,
+          "vel_rmse_ms": 0.452,
+          "center": "earth"
+        }
+      ],
+      "source": "JPL Horizons (-165)",
+      "reference_relation": "same_series_arc_endpoints",
+      "reference_role": "as_reported_not_reverified",
+      "primary": {
+        "start_utc": "2001-10-04T23:58:55.817Z",
+        "end_utc": "2009-04-05T23:58:53.814Z",
+        "start_jd": 2452187.5,
+        "end_jd": 2454927.5,
+        "n_samples": 2403
+      },
+      "branches": {},
+      "web_references": 0,
+      "web_benchmarks": 1
+    },
+    "ZOND_1": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_1_validation.json",
+      "arcs": [],
+      "source": null,
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-04-02T02:42:40.000Z",
+        "end_utc": "1964-11-17T15:36:58.774Z",
+        "start_jd": 2438487.613648,
+        "end_jd": 2438717.1513652,
+        "n_samples": 1525
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 3
+    },
+    "ZOND_2": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_2_validation.json",
+      "arcs": [],
+      "source": "NSSDCA / NASA SP-2018-4413 (Beyond Earth) / Official Mission Reports",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1964-11-30T13:11:59.999Z",
+        "end_utc": "1965-10-05T23:59:59.868Z",
+        "start_jd": 2438730.050413,
+        "end_jd": 2439039.5004192,
+        "n_samples": 729
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ZOND_3": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_3_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1965-07-18T15:34:59.999Z",
+        "end_utc": "1965-08-08T23:39:59.956Z",
+        "start_jd": 2438960.1497243,
+        "end_jd": 2438981.4865299,
+        "n_samples": 673
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ZOND_4": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_4_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-03-02T19:41:19.000Z",
+        "end_utc": "1968-03-09T18:21:00.000Z",
+        "start_jd": 2439918.3208038,
+        "end_jd": 2439925.2650285,
+        "n_samples": 467
+      },
+      "branches": {},
+      "web_references": 3,
+      "web_benchmarks": 2
+    },
+    "ZOND_5": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_5_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-09-14T22:49:00.000Z",
+        "end_utc": "1968-09-21T16:07:59.999Z",
+        "start_jd": 2440114.4511451,
+        "end_jd": 2440121.1726731,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ZOND_6": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_6_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1968-11-10T20:18:29.999Z",
+        "end_utc": "1968-11-17T14:10:00.000Z",
+        "start_jd": 2440171.3466328,
+        "end_jd": 2440178.0907302,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ZOND_7": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_7_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1969-08-08T00:55:00.000Z",
+        "end_utc": "1969-08-14T18:08:00.000Z",
+        "start_jd": 2440441.5386551,
+        "end_jd": 2440448.2560164,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    },
+    "ZOND_8": {
+      "grade": "C",
+      "state": "explicit_no_comparison",
+      "report": "hpop/outputs/zond_8_validation.json",
+      "arcs": [],
+      "source": "Official Mission Reports / NSSDCA (JPL Horizons & NAIF PDS SPK = NONE)",
+      "reference_relation": "not_established",
+      "reference_role": "not_established",
+      "primary": {
+        "start_utc": "1970-10-20T21:00:00.000Z",
+        "end_utc": "1970-10-27T13:54:59.999Z",
+        "start_jd": 2440880.3754744,
+        "end_jd": 2440887.0803357,
+        "n_samples": 600
+      },
+      "branches": {},
+      "web_references": 2,
+      "web_benchmarks": 2
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "estimated_scale": 0.8,
+  "unconstrained_scale": 0.20968006946148232,
+  "source": "Fit 1 positive constant effective drag multiplier; bounds exploratory, not a covariance for area.",
+  "training_utc": [
+    "2014-11-16T01:21:59.999Z",
+    "2014-11-16T11:22:00.000Z",
+    "2014-11-16T21:22:00.000Z",
+    "2014-11-17T07:21:59.999Z"
+  ],
+  "initial_position_rms3d_km": 10.549620103219791,
+  "fitted_position_rms3d_km": 7.882255999458778
+}

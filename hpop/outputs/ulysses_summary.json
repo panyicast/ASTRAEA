@@ -7,7 +7,7 @@
   "cospar_id": "1990-090B",
   "horizons_id": "-55",
   "center": "sun",
-  "launch_utc": "1990-10-06T23:59:02.817Z",
+  "launch_utc": "1990-10-06T11:47:16Z",
   "end_utc": "2009-06-20T23:58:53.815Z",
   "total_tof_days": 6832.0,
   "initial_mass_kg": 371.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 447957.71,
     "arc_vel_rmse_ms": 8.963,
     "arc_vel_max_ms": 87.031
-  }
+  },
+  "launch_source": "papers/research/solar_helio_early.md",
+  "trajectory_start_utc": "1990-10-06T23:59:02.817Z",
+  "trajectory_end_utc": "2009-06-20T23:58:53.815Z"
 }

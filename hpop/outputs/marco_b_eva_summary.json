@@ -7,7 +7,7 @@
   "cospar_id": "2018-042C",
   "horizons_id": "-66",
   "center": "sun",
-  "launch_utc": "2018-05-05T23:58:50.814Z",
+  "launch_utc": "2018-05-05T11:05Z",
   "end_utc": "2018-12-19T23:58:50.816Z",
   "total_tof_days": 228.0,
   "initial_mass_kg": 13.5,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 7407.74,
     "arc_vel_rmse_ms": 2.287,
     "arc_vel_max_ms": 4.24
-  }
+  },
+  "launch_source": "papers/research/mars_modern_us_japan.md",
+  "trajectory_start_utc": "2018-05-05T23:58:50.814Z",
+  "trajectory_end_utc": "2018-12-19T23:58:50.816Z"
 }

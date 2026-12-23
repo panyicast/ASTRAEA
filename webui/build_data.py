@@ -28,6 +28,8 @@ if str(HPOP_SRC) not in sys.path:
 from lunar_hpop.constants import (
     GM_EARTH, GM_MARS, GM_MOON, R_EARTH, R_MARS, R_MERCURY, R_MOON, R_VENUS, SECONDS_PER_DAY,
 )
+from lunar_hpop.atlas_metadata import china_metrics, launch_registry, wave_dates
+from sync_mission_metadata import ledger_burns, sync as sync_metadata
 from lunar_hpop.elements import rv_to_coe
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.time_frames import eme2000_to_synodic, utc_to_jd_tdb
@@ -5653,6 +5655,8 @@ def build_wave_packages(
         wet_kg = float(item.get("initial_mass_kg", tr.get("mass_initial_kg", 0.0)))
         dry_kg = float(item.get("dry_mass_kg", 0.0))
         fin_kg = float(item.get("final_mass_kg", tr.get("mass_final_kg", wet_kg)))
+        if mid in launch_registry():
+            item.update(wave_dates(mid, tr["series"]["utc"][0], tr["series"]["utc"][-1]))
         year = int(str(item.get("launch_utc", "2000"))[:4])
         orbit_cn = str(item.get("orbit_type_cn") or orbit_cn)
         orbit_en = str(item.get("orbit_type_en") or orbit_en)
@@ -5725,6 +5729,8 @@ def build_wave_packages(
                 }
             ],
         }
+        if mid in launch_registry():
+            pkg.update({k: item[k] for k in ("launch_source","trajectory_start_utc","trajectory_end_utc")})
         if domain is not None:
             pkg["domain"] = domain
         (MISSIONS_OUT / f"{mid}.json").write_text(
@@ -5747,6 +5753,8 @@ def build_wave_packages(
         }
         if domain is not None:
             entry["domain"] = domain
+        if mid in launch_registry():
+            entry.update({k: pkg[k] for k in ("launch_source","trajectory_start_utc","trajectory_end_utc")})
         out_catalog.append(entry)
         print(f"  [OK] {mid} ({pkg['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases")
     return out_catalog
@@ -5785,6 +5793,7 @@ def build_all(only_mars: bool = False) -> None:
 
         # --- Part A: 10 Chinese Lunar Missions ---
         print("2) Building 10 Chinese lunar mission packages ...")
+        cn_ledgers = {m["mission_id"]: m for m in json.loads((HPOP_ROOT / "outputs" / "mission_summary.json").read_text("utf-8"))}
         for mid, prof in CN_MISSION_PROFILES.items():
             full_csv_path = traj_dir / f"{mid}_full.csv"
             use_ce5_full = (
@@ -5798,83 +5807,19 @@ def build_all(only_mars: bool = False) -> None:
                 continue
             tr = read_csv_trajectory(csv_path, max_points=5500 if use_ce5_full else 4500, ephem=ephem)
             sc = prof["spacecraft"]
-            g0 = 9.80665
-            # Enrich inferred burns with Tsiolkovsky dv estimate from exact engine Isp
-            maneuvers = []
-            total_dv_ms = 0.0
-            total_prop_kg = 0.0
+            ledger = (json.loads((HPOP_ROOT / "outputs" / "ce5_full_summary.json").read_text("utf-8"))
+                      if use_ce5_full else cn_ledgers[mid])
+            maneuvers = ledger_burns(ledger)
             benchmarks = list(prof["target_benchmarks"])
-            converged_flag = True
+            converged_flag = bool(ledger["converged"])
             if use_ce5_full:
-                ce5_sum = json.loads((HPOP_ROOT / "outputs" / "ce5_full_summary.json").read_text(encoding="utf-8"))
-                ce5_md = HPOP_ROOT / "outputs" / "ce5_full_summary.md"
-                converged_flag = bool(ce5_sum.get("converged", True))
-                total_dv_ms = float(ce5_sum.get("total_dv_ms", 0.0))
-                if isinstance(ce5_sum.get("maneuvers"), list) and ce5_sum["maneuvers"]:
-                    maneuvers = _attach_maneuver_jds(ce5_sum["maneuvers"], tr)
-                    total_prop_kg = sum(float(m.get("propellant_used_kg", 0.0)) for m in maneuvers)
-                elif ce5_md.exists():
-                    pat_ce5 = re.compile(
-                        r"^\s*-\s+\*\*(.+?)\*\*\s*\|\s*`(.+?)`\s*\|\s*`([^`]+)`\s*→\s*`([^`]+)`\s*\(\*\*([0-9.]+)\s*s\*\*\)\s*\|\s*\$\\Delta v\s*=\s*([0-9.]+)\\text\{\s*m/s\}\$\s*\|\s*耗油\s*`([0-9.]+)\s*kg`"
-                    )
-                    utc_list = tr["series"]["utc"]
-                    jd_list = tr["series"]["jd"]
-                    for line in ce5_md.read_text(encoding="utf-8").splitlines():
-                        m_5 = pat_ce5.match(line)
-                        if m_5:
-                            eng = m_5.group(2)
-                            thrust_n = 3000.0 if "3000" in eng else (600.0 if "4×150" in eng else 300.0)
-                            isp_s = 310.0 if "3000" in eng else 295.0
-                            prop_kg = float(m_5.group(7))
-                            total_prop_kg += prop_kg
-                            target_utc = m_5.group(3)
-                            best_i = 0
-                            for idx, u in enumerate(utc_list):
-                                if u >= target_utc:
-                                    best_i = idx
-                                    break
-                            maneuvers.append({
-                                "name": m_5.group(1),
-                                "engine_name": eng,
-                                "thrust_n": thrust_n,
-                                "isp_s": isp_s,
-                                "ignition_utc": target_utc,
-                                "cutoff_utc": m_5.group(4),
-                                "burn_duration_s": float(m_5.group(5)),
-                                "dv_mag_ms": float(m_5.group(6)),
-                                "gravity_loss_ms": 0.0,
-                                "propellant_used_kg": prop_kg,
-                                "jd": jd_list[best_i],
-                            })
+                ce5_sum = ledger
                 benchmarks = [
                     {"metric": "发射与地月转移 (TLI)", "historical": "2020-11-23 20:30:00 UTC", "reconstructed": "hp = 200 km, i = 28.5° → LOI-1/2 (200 km 圆轨)"},
                     {"metric": "月地返回与轨返分离", "historical": "2020-12-16 17:13 UTC (5,000 km 高度)", "reconstructed": f"{ce5_sum['returner_sep_utc']} (高度 {ce5_sum['returner_sep_alt_km']:.1f} km)"},
                     {"metric": "日地 L1 拓展周期轨", "historical": "2021-03-15 入轨 (距地 ~150 万 km)", "reconstructed": f"地心距 {ce5_sum['sel1_min_r_km']/1e6:.2f}–{ce5_sum['sel1_max_r_km']/1e6:.2f}M km"},
                     {"metric": "地月空间 DRO 拓展轨", "historical": "2022-01 首次入轨 (月心距 ~7 万 km)", "reconstructed": f"月心距 {ce5_sum['dro_min_r_moon_km']:,.0f}–{ce5_sum['dro_max_r_moon_km']:,.0f} km (绕飞 30 d)"},
                 ]
-            else:
-                for b in tr["inferred_burns"]:
-                    m0, m1 = b["mass_before_kg"], b["mass_after_kg"]
-                    isp = sc["isp_s"]
-                    dv = isp * g0 * math.log(m0 / m1) if m1 > 0 and m0 > m1 else 0.0
-                    total_dv_ms += dv
-                    total_prop_kg += b["propellant_used_kg"]
-                    maneuvers.append({
-                        "name": b["name"],
-                        "engine_name": sc["engine_name"],
-                        "thrust_n": sc["main_thrust_n"],
-                        "isp_s": isp,
-                        "ignition_utc": b["ignition_utc"],
-                        "cutoff_utc": b["cutoff_utc"],
-                        "burn_duration_s": b["burn_duration_s"],
-                        "dv_mag_ms": round(dv, 2),
-                        "gravity_loss_ms": 0.0,
-                        "propellant_used_kg": b["propellant_used_kg"],
-                        "mass_before_kg": m0,
-                        "mass_after_kg": m1,
-                        "jd": b["jd"],
-                    })
-
             mid_jd = 0.5 * (tr["start_jd"] + tr["end_jd"])
             sun_dir = sun_unit_vec(ephem, mid_jd)
             branches = _discover_branches(traj_dir, mid, ephem, prof["name_cn"] + " 主器", prof["name_en"] + " Primary")
@@ -5903,9 +5848,6 @@ def build_all(only_mars: bool = False) -> None:
                 "spacecraft_image": get_spacecraft_image_meta(mid),
                 "metrics": {
                     "tof_days": tr["tof_days"],
-                    "total_dv_ms": round(total_dv_ms, 1),
-                    "spacecraft_dv_ms": round(total_dv_ms, 1),
-                    "propellant_used_kg": round(total_prop_kg, 1),
                     "min_lunar_alt_km": round(tr["min_r_moon_km"] - R_MOON, 2),
                     "min_earth_alt_km": round(tr["min_r_earth_km"] - R_EARTH, 2),
                     "mass_initial_kg": tr["mass_initial_kg"],
@@ -5928,6 +5870,7 @@ def build_all(only_mars: bool = False) -> None:
                 "branches": branches,
             }
 
+            metric = china_metrics(pkg, ledger)
             (MISSIONS_OUT / f"{mid}.json").write_text(
                 json.dumps(pkg, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
             )
@@ -5941,10 +5884,10 @@ def build_all(only_mars: bool = False) -> None:
                 "year": prof["year"],
                 "launch_utc": prof["launch_utc"],
                 "orbit_type_cn": prof["orbit_type_cn"],
-                "tof_days": tr["tof_days"],
-                "total_dv_ms": round(total_dv_ms, 1),
+                **{k: metric[k] for k in ("total_dv_ms","spacecraft_dv_ms","carrier_dv_ms","tof_days","metric_scope")},
+                "all_branch_span_days": metric["all_branch_coverage"]["span_days"],
                 "phase_count": len(tr["phases"]),
-                "converged": True,
+                "converged": converged_flag,
             })
             print(f"  [OK] {mid} ({prof['name_cn']}): {tr['sampled_count']} pts, {len(tr['phases'])} phases, {len(maneuvers)} burns")
 
@@ -6246,7 +6189,8 @@ def build_all(only_mars: bool = False) -> None:
                 "launch_utc": cap_sum["launch_utc"],
                 "orbit_type_cn": "四体 BLT + 9:2 南 L2 NRHO",
                 "tof_days": cap_tr["tof_days"],
-                "total_dv_ms": round(cap_sum["spacecraft_dv_ms"], 1),
+                "total_dv_ms": cap_pkg["metrics"]["total_dv_ms"],
+                "spacecraft_dv_ms": cap_pkg["metrics"]["spacecraft_dv_ms"],
                 "phase_count": len(cap_tr["phases"]),
                 "converged": bool(cap_sum["converged"]),
             })
@@ -6401,7 +6345,8 @@ def build_all(only_mars: bool = False) -> None:
                     "launch_utc": item["launch_utc"],
                     "orbit_type_cn": orbit_cn,
                     "tof_days": item["total_tof_days"],
-                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "total_dv_ms": art_pkg["metrics"]["total_dv_ms"],
+                    "spacecraft_dv_ms": art_pkg["metrics"]["spacecraft_dv_ms"],
                     "phase_count": len(tr["phases"]),
                     "converged": bool(item["converged"]),
                 })
@@ -6525,7 +6470,8 @@ def build_all(only_mars: bool = False) -> None:
                     "launch_utc": item["launch_utc"],
                     "orbit_type_cn": orbit_cn,
                     "tof_days": item["total_tof_days"],
-                    "total_dv_ms": round(item["spacecraft_dv_ms"], 1),
+                    "total_dv_ms": ll_pkg["metrics"]["total_dv_ms"],
+                    "spacecraft_dv_ms": ll_pkg["metrics"]["spacecraft_dv_ms"],
                     "phase_count": len(tr["phases"]),
                     "converged": bool(item["converged"]),
                 })
@@ -6817,6 +6763,7 @@ def _merge_incremental_catalog(built_items: list[dict[str, Any]], label: str) ->
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build ASTRAEA 3D WebUI mission data packages.")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--sync-metadata", action="store_true", help="Refresh launch facts and scoped mission metrics without reintegration or downloads.")
     group.add_argument("--only-mars", action="store_true", help="Rebuild core Mars mission packages.")
     group.add_argument("--only-chandrayaan1", action="store_true", help="Rebuild Chandrayaan-1 package.")
     group.add_argument("--only-danuri", action="store_true", help="Rebuild Danuri package.")
@@ -6828,7 +6775,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     only_ids = set(args.mission_ids) or None
 
-    if args.only_chandrayaan1:
+    if args.sync_metadata:
+        sync_metadata()
+    elif args.only_chandrayaan1:
         DATA_OUT.mkdir(parents=True, exist_ok=True)
         MISSIONS_OUT.mkdir(parents=True, exist_ok=True)
         ephem = DE440Ephemeris(HPOP_ROOT / "data" / "ephemeris" / "de440s.bsp")

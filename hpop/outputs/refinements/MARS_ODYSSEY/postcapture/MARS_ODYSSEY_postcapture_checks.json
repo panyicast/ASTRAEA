@@ -1,0 +1,60 @@
+{
+  "continuous_csv_strict": [
+    {
+      "file": "MARS_ODYSSEY_walkin.csv",
+      "sha256": "dcebf408cb0f167fe9d6ae7a011e3ef8e85103c324ade5862e25037559cc9d38",
+      "strict_audit_pass": true
+    },
+    {
+      "file": "MARS_ODYSSEY_p120.csv",
+      "sha256": "e955dc75ad5d6f79be6ef76bfbda0ee5f3a2a3b410f80a4f63457c59dbcc2456",
+      "strict_audit_pass": true
+    },
+    {
+      "file": "MARS_ODYSSEY_exit.csv",
+      "sha256": "234cf2ba09951fbe0724ce930f726054a7b0c609a5b1f0be79298011eeadd33a",
+      "strict_audit_pass": true
+    },
+    {
+      "file": "MARS_ODYSSEY_mapping.csv",
+      "sha256": "2e09d7a66d64911ada541845780a593783d84c9852160099566cbd2b6b13d9e2",
+      "strict_audit_pass": true
+    },
+    {
+      "file": "MARS_ODYSSEY_transition.csv",
+      "sha256": "28d718d80ed0d922b33fb9aa2949e7121db5a1815cd885df9980d2e6c05b3136",
+      "strict_audit_pass": true
+    },
+    {
+      "file": "MARS_ODYSSEY_science21_feb_prior.csv",
+      "sha256": "f2e33fe4b32022dc84527c2127fe16a95f611b3550566abf100b06645846bb64",
+      "strict_audit_pass": true
+    }
+  ],
+  "local_windows": {
+    "pass_windows": {
+      "groups": 326,
+      "rows": 2282,
+      "min_mars_radius_km": 3476.204725009264,
+      "separate_arcs_no_cross_gap_interpolation": true,
+      "mass_present": true,
+      "sha256": "a200ec9a5123eb9875e91306fe34037dcb6fe048dd3978a0e383ec7aa3f6d526"
+    },
+    "science_checkpoints": {
+      "groups": 102,
+      "rows": 714,
+      "min_mars_radius_km": 3762.4793111676713,
+      "separate_arcs_no_cross_gap_interpolation": true,
+      "mass_present": false,
+      "sha256": "55ae9abaaa1c8c397b4d039b3999d655523196df5fd2b5891c1d558141832789"
+    }
+  },
+  "verified_prior_csv_sha256": "640c628de46d63126ee26393e07e2be124b42e413647e0decdb55e2cba49c6c8",
+  "verified_legacy_sha256": "1b90721656498e17e750b7ed8787b171a9b2ab909d1c791fd899f9dbe96abf32",
+  "frozen_join_position_velocity_mass_jumps": [
+    0,
+    0,
+    0
+  ],
+  "original_primary_replaced": false
+}

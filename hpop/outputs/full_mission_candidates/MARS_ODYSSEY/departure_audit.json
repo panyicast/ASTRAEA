@@ -1,0 +1,51 @@
+{
+  "method": "Earth-centred degree 8 spherical harmonics, DE440s n-body, SRP/relativity; reversibly integrate from first frozen 7D cruise state; no new tuning. Old cruise mean residual acceleration retained. Constant mass. All rows from forward DOP853.",
+  "assumed_separation_utc": "2001-04-07T15:33:22.000Z",
+  "separation_time_qualification": "Rounded 31 vs 33 minutes post-launch; 850 nautical miles published (1574.2 km), geodetic/geocentric definition unspecified. No separated-spacecraft six-state before first NAV. Not an ascent model.",
+  "start_mass_kg": 729.7,
+  "roundtrip_seam_km_ms": [
+    3.3893400103303305e-07,
+    1.3194588693850084e-08
+  ],
+  "first_reference_utc": "2001-04-07T16:23:55.814Z",
+  "untracked_before_first_reference_s": 3033.814355134964,
+  "last_utc": "2001-04-07T23:58:55.814Z",
+  "holdout": {
+    "pos_rmse_km": 1.4228703523206447,
+    "pos_median_km": 1.4335494368778892,
+    "pos_max_km": 1.435585065785282,
+    "vel_rmse_ms": 0.026571638842129233,
+    "vel_median_ms": 0.005657931465766227,
+    "vel_max_ms": 0.10041761254609165,
+    "n": 104
+  },
+  "reference": "NASA NAIF m01_cruise.bsp, native Earth center 399 J2000 geometric ET, hash 13b3e79777f3f1af0ac104d0be804fcbb04c3bc7ee7613ab793d2ad4fe607940",
+  "prior_cruise_sha256": "640c628de46d63126ee26393e07e2be124b42e413647e0decdb55e2cba49c6c8",
+  "first_state_altitude_estimates": {
+    "31_minutes": {
+      "utc": "2001-04-07T15:33:22.000Z",
+      "geocentric_radius_minus_earth_equator_km": 691.9266453864911,
+      "radius_minus_mean_earth_km": 699.0636453864909
+    },
+    "33_minutes": {
+      "utc": "2001-04-07T15:35:21.999Z",
+      "geocentric_radius_minus_earth_equator_km": 1117.8857756919124,
+      "radius_minus_mean_earth_km": 1125.022775691912
+    }
+  },
+  "independent_initial_state_sensitivity": {
+    "frozen_cruise_backprop_forward": {
+      "crossing_reported_850_nmi_radius_minus_equator_utc": "2001-04-07T15:37:08.485Z",
+      "minutes_after_launch": 34.7747604261133,
+      "altitude_at_31_min_km": 691.9266453864911,
+      "altitude_at_33_min_km": 1117.8857756919124
+    },
+    "first_NAV_independent_initialization": {
+      "crossing_reported_850_nmi_radius_minus_equator_utc": "2001-04-07T15:37:08.415Z",
+      "minutes_after_launch": 34.77358467558643,
+      "altitude_at_31_min_km": 692.4355045860693,
+      "altitude_at_33_min_km": 1118.2953930743997
+    }
+  },
+  "altitude_interpretation": "Model and separate first-NAV backward trajectory both cross the operator-reported spherical altitude at a different time. This comparison cannot determine exact separation; do not adjust the mission clock to remove the discrepancy."
+}

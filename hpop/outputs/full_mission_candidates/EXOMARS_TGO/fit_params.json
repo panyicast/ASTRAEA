@@ -1,0 +1,27 @@
+{
+  "parameters": [
+    2918.9223702777876,
+    0.06677518663839174,
+    0.0014418840389694232,
+    0.0017518515733412447,
+    -29.999997383874494,
+    44.99999993228019
+  ],
+  "order": [
+    "initial_mass_kg_effective",
+    "linear_thrust_slope",
+    "body_cant_y_ratio",
+    "body_cant_z_ratio",
+    "ignition_offset_s",
+    "cutoff_offset_s"
+  ],
+  "train_minutes_TDB_from_start": [
+    200,
+    225,
+    255,
+    285,
+    315,
+    360,
+    480
+  ]
+}

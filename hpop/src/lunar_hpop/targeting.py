@@ -579,7 +579,7 @@ def shoot_targeted_finite_burn_transfer(
     ve = isp_s * G0_KM_S2
     mdot = thrust_n / (isp_s * 9.80665)
     dry_m = prop.fm.sc.dry_mass_kg
-    max_prop_s = max(0.5, (mass_kg - dry_m) / mdot) if mass_kg > dry_m else 0.5
+    max_prop_s = max(0.5, (mass_kg - dry_m - 1e-6) / mdot) if mass_kg > dry_m + 1e-6 else 0.5
 
     def eval_fb(
         dv_vec: np.ndarray,

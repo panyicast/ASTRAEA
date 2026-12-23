@@ -1062,10 +1062,10 @@ def _shoot_earth_to_moon(
     h_hat = h_m / np.linalg.norm(h_m)
     t_hat = np.cross(h_hat, m_hat)
 
-    # Place perigee departure opposite Moon arrival direction at 240 km altitude
-    r0 = -(R_EARTH + 240.0) * m_hat + 800.0 * h_hat
-    # Offset arrival point by (R_MOON + target_hp_km) on the leading/polar side of Moon
-    r_target = r_m_arr + (R_MOON + target_hp_km) * (0.85 * t_hat + 0.5268 * h_hat)
+    # Place perigee departure 15 deg off the 180 deg antipode to avoid Lambert plane singularity
+    r0 = (R_EARTH + 240.0) * (-0.9659 * m_hat - 0.2588 * t_hat)
+    # Approach on Earth-facing/trailing lunar quadrant so transfer never cuts through Moon's center
+    r_target = r_m_arr + (R_MOON + target_hp_km) * (-0.65 * m_hat - 0.55 * t_hat + 0.5244 * h_hat)
 
     v1_guess, _ = solve_lambert_universal(r0, r_target, tof_s, mu=GM_EARTH, prograde=True)
 
@@ -1075,7 +1075,7 @@ def _shoot_earth_to_moon(
             central_body="earth",
             use_earth_harmonics=True,
             use_moon=True,
-            use_moon_harmonics=True,
+            use_moon_harmonics=False,
             use_mars_harmonics=False,
             use_sun_and_planets=True,
             use_srp=False,
@@ -1085,18 +1085,94 @@ def _shoot_earth_to_moon(
     )
     prop_coarse = HPOPPropagator(fm_coarse)
 
-    def resid(dv_vec: np.ndarray) -> np.ndarray:
-        seg = prop_coarse.propagate(
-            jd_dep, r0, v1_guess + dv_vec, tof_s,
+    def _lm_shoot(
+        prop: HPOPPropagator,
+        v_start: np.ndarray,
+        rtol: float,
+        max_iter: int,
+        tol_km: float,
+        max_step: float = 0.25,
+    ) -> tuple[np.ndarray, float]:
+        v = v_start.copy()
+        eps_v = 1e-5
+        s0 = prop.propagate(
+            jd_dep, r0, v, tof_s,
             mass_kg=sc.mass_kg, phase="cislunar_transfer",
-            rtol=1e-7, atol=1e-7, dense_step_s=max(3600.0, tof_s / 24.0),
+            rtol=rtol, atol=rtol, save_dense=False,
         )
-        return (seg.r_km[-1] - r_target) / 100.0
+        dr = s0.r_km[-1] - r_target
+        err = float(np.linalg.norm(dr))
+        for _ in range(max_iter):
+            if err < tol_km:
+                break
+            J = np.zeros((3, 3))
+            for c in range(3):
+                dv = np.zeros(3)
+                dv[c] = eps_v
+                sp = prop.propagate(
+                    jd_dep, r0, v + dv, tof_s,
+                    mass_kg=sc.mass_kg, phase="cislunar_transfer",
+                    rtol=rtol, atol=rtol, save_dense=False,
+                )
+                J[:, c] = (sp.r_km[-1] - s0.r_km[-1]) / eps_v
+            try:
+                step = np.linalg.solve(J, -dr)
+            except np.linalg.LinAlgError:
+                step, *_ = np.linalg.lstsq(J, -dr, rcond=1e-9)
+            step_norm = float(np.linalg.norm(step))
+            if step_norm > max_step:
+                step = step * (max_step / step_norm)
+            accepted = False
+            for alpha in (1.0, 0.5, 0.25, 0.1, 0.03, 0.01, 0.003, 0.001):
+                v_try = v + alpha * step
+                st = prop.propagate(
+                    jd_dep, r0, v_try, tof_s,
+                    mass_kg=sc.mass_kg, phase="cislunar_transfer",
+                    rtol=rtol, atol=rtol, save_dense=False,
+                )
+                dr_try = st.r_km[-1] - r_target
+                err_try = float(np.linalg.norm(dr_try))
+                if err_try < err:
+                    v = v_try
+                    s0 = st
+                    dr = dr_try
+                    err = err_try
+                    accepted = True
+                    break
+            if not accepted:
+                break
+        return v, err
 
-    sol = least_squares(resid, np.zeros(3), method="trf", ftol=1e-7, xtol=1e-7, max_nfev=35)
-    v0_opt = v1_guess + sol.x
+    # Stage 1: fast point-mass N-body damped Newton shooting (small max_step avoids tunneling across Moon)
+    v_hat = v1_guess / max(1e-9, float(np.linalg.norm(v1_guess)))
+    v0_opt, best_coarse_km = _lm_shoot(
+        prop_coarse, v1_guess, rtol=1e-8, max_iter=45, tol_km=1.0, max_step=0.08,
+    )
+    if best_coarse_km > 50.0:
+        # Upper-branch (>180 deg) fallback for super-Hohmann TOF (>5 d) using TRF
+        r0_alt = (R_EARTH + 240.0) * (-0.9659 * m_hat + 0.2588 * t_hat)
+        v1_alt, _ = solve_lambert_universal(r0_alt, r_target, tof_s, mu=GM_EARTH, prograde=True)
 
-    # Final high-precision DOP853 pass with full EGM96 8x8 + LP165P 8x8 + SRP + 1PN
+        def _resid_alt(dv_vec: np.ndarray) -> np.ndarray:
+            seg = prop_coarse.propagate(
+                jd_dep, r0_alt, v1_alt + dv_vec, tof_s,
+                mass_kg=sc.mass_kg, phase="cislunar_transfer",
+                rtol=1e-8, atol=1e-8, save_dense=False,
+            )
+            return (seg.r_km[-1] - r_target) / 100.0
+
+        sol_alt = least_squares(
+            _resid_alt, np.zeros(3), method="trf",
+            diff_step=1e-5, bounds=(-1.5, 1.5),
+            ftol=1e-8, xtol=1e-8, max_nfev=60,
+        )
+        e_alt = float(np.linalg.norm(sol_alt.fun) * 100.0)
+        if e_alt < best_coarse_km:
+            r0 = r0_alt
+            v0_opt = v1_alt + sol_alt.x
+            best_coarse_km = e_alt
+
+    # Stage 2: full-fidelity damped Newton polish (EGM96 8x8 + LP165P 8x8 + SRP + 1PN)
     fm_hi = HPOPForceModel(
         ephem, eg, mg, sc,
         ForceModelConfig(
@@ -1112,12 +1188,38 @@ def _shoot_earth_to_moon(
         ),
     )
     prop_hi = HPOPPropagator(fm_hi)
+
+    v0_opt, _ = _lm_shoot(
+        prop_hi, v0_opt, rtol=1e-8, max_iter=10, tol_km=5.0, max_step=0.015,
+    )
+
     seg_tr = prop_hi.propagate(
         jd_dep, r0, v0_opt, tof_s,
         mass_kg=sc.mass_kg, phase="cislunar_transfer",
-        rtol=1e-10, atol=1e-10, dense_step_s=max(600.0, tof_s / 300.0),
+        rtol=1e-10, atol=1e-10, dense_step_s=min(1500.0, max(600.0, tof_s / 300.0)),
     )
+    # Guard against unphysical lunar-tunneling approach branches (r_moon < R_MOON + 25 km)
+    near_idx = np.where(seg_tr.jd_tdb >= jd_arr - 1.5)[0]
+    min_r_moon = min(
+        (float(np.linalg.norm(seg_tr.r_km[k] - ephem.moon_geocentric_state(float(seg_tr.jd_tdb[k]))[0])) for k in near_idx),
+        default=1e9,
+    )
+    if min_r_moon < R_MOON + 25.0:
+        r_target = r_m_arr + (R_MOON + max(target_hp_km, 220.0)) * (-0.50 * m_hat + 0.65 * t_hat + 0.5723 * h_hat)
+        v1_safe, _ = solve_lambert_universal(r0, r_target, tof_s, mu=GM_EARTH, prograde=True)
+        v0_opt, best_coarse_km = _lm_shoot(
+            prop_coarse, v1_safe, rtol=1e-8, max_iter=45, tol_km=1.0, max_step=0.08,
+        )
+        v0_opt, _ = _lm_shoot(
+            prop_hi, v0_opt, rtol=1e-8, max_iter=10, tol_km=5.0, max_step=0.015,
+        )
+        seg_tr = prop_hi.propagate(
+            jd_dep, r0, v0_opt, tof_s,
+            mass_kg=sc.mass_kg, phase="cislunar_transfer",
+            rtol=1e-10, atol=1e-10, dense_step_s=min(1500.0, max(600.0, tof_s / 300.0)),
+        )
     miss_km = float(np.linalg.norm(seg_tr.r_km[-1] - r_target))
+    print(f"    [shoot] miss_km={miss_km:.3f} km (coarse={best_coarse_km:.1f} km)", flush=True)
     return r0, v0_opt, seg_tr, (miss_km < 1500.0)
 
 

@@ -77,8 +77,8 @@ def main() -> None:
             for item in json.loads(summary_path.read_text(encoding="utf-8")):
                 if isinstance(item, dict) and item.get("mission_id"):
                     existing_by_id[item["mission_id"]] = item
-        except Exception:
-            pass
+        except (json.JSONDecodeError, OSError) as exc:
+            log(f"[WARN] Could not load existing {summary_path.name}: {exc}")
 
     failures: list[str] = []
     for mid, fn in runners:

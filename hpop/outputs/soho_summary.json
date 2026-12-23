@@ -7,7 +7,7 @@
   "cospar_id": "1995-065A",
   "horizons_id": "-21",
   "center": "earth",
-  "launch_utc": "1996-02-14T23:58:57.814Z",
+  "launch_utc": "1995-12-02T08:08:01Z",
   "end_utc": "2026-12-17T23:58:50.816Z",
   "total_tof_days": 11264.0,
   "initial_mass_kg": 1864.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 13799.32,
     "arc_vel_rmse_ms": 0.397,
     "arc_vel_max_ms": 8.744
-  }
+  },
+  "launch_source": "papers/research/solar_helio_early.md",
+  "trajectory_start_utc": "1996-02-14T23:58:57.814Z",
+  "trajectory_end_utc": "2026-12-17T23:58:50.816Z"
 }

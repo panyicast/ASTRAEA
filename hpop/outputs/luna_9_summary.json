@@ -10,8 +10,8 @@
   "horizons_id": null,
   "center": "earth",
   "launch_utc": "1966-01-31T11:41:37Z",
-  "trajectory_start_utc": "1966-01-31T12:47:59.999Z",
-  "end_utc": "1966-02-03T18:45:29.999Z",
+  "trajectory_start_utc": "1966-01-31T12:48:00.000Z",
+  "end_utc": "1966-02-03T18:45:30.000Z",
   "total_tof_days": 3.25,
   "initial_mass_kg": 1583.7,
   "dry_mass_kg": 550.0,
@@ -25,7 +25,7 @@
   "orbit_type_en": "First Soft Landing on the Moon (Planitia Descensus)",
   "description_cn": "NPO 拉沃奇金接手 Ye-6 项目后的首次成功（Ye-6 No.13，发射质量 1,583.7 kg，着陆舱 99 kg）。1966-02-03 在 75 km 高度启动 KTDU-5A 主制动发动机持续减速 48 秒，于 18:45:30 UTC 通过气囊缓冲软着陆于风暴洋降落平原（7.13°N, 64.37°W），传回人类首批月面近景全景照片，证明月壤足以承重，工作至 1966-02-06 22:55 UTC。",
   "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [],
   "benchmarks": [
     {

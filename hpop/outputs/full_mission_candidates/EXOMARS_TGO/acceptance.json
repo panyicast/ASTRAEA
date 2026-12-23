@@ -1,0 +1,208 @@
+{
+  "mission": "EXOMARS_TGO",
+  "full_life_accepted": false,
+  "public_candidate": null,
+  "scope_utc": [
+    "2016-10-19T09:58:51.817Z",
+    "2017-01-17T23:58:50.815Z"
+  ],
+  "target": -143,
+  "published_asof_measured_attitude": {
+    "url": "https://naif.jpl.nasa.gov/pub/naif/EXOMARS2016/kernels/ck/em16_tgo_sc_ssm_20260101_20261220_s20261201_v01.bc",
+    "frame_center": -143000,
+    "type": 3,
+    "clock": "em16_tgo_step_20261201.tsc",
+    "last_segment_utc_start": "2026-12-17T15:08:11.770",
+    "last_segment_utc_stop": "2026-12-20T23:59:59.991",
+    "evidence": "CSPICE SCLK conversion of actual final measured CK segment descriptor. Attitude telemetry proves operations as of this time, not orbit determination, not mission end. Range reads; bulk mission attitudes not downloaded.",
+    "last_summary_record": 527143,
+    "descriptor": [
+      22257021236150.0,
+      22276099290038.0,
+      -143000,
+      1,
+      3,
+      1,
+      67474433,
+      68057194
+    ]
+  },
+  "burn_step_convergence": {
+    "n": 601,
+    "pos_rmse_km": 1.507599303241595e-05,
+    "vel_rmse_ms": 1.4387955680161897e-06,
+    "max_position_km": 3.4032826076258845e-05,
+    "max_velocity_ms": 3.367073869162184e-06
+  },
+  "other_archive": {
+    "source": "FPP008, alternative ESA FD solution delivered 2017-01-21; coordinates -143 w.r.t. 499 J2000 using DE440s/MAR097s for origin conversion. Product not independent Doppler. Source switches Sun to Mars body center at 15:25:00.908 UTC. No correction fitted across this seam.",
+    "position_join_km": 97.80664536288093,
+    "velocity_difference_ms": 48.76680817307095,
+    "time_spacing_s": 0.10000014305114746,
+    "FPP008_vs_Horizons_10h": {
+      "n": 601,
+      "pos_rmse_km": 0.4203254481927809,
+      "vel_rmse_ms": 5.889399126281789e-05,
+      "max_position_km": 0.570220333956871,
+      "max_velocity_ms": 0.00018717539562155517
+    },
+    "FPP008_vs_Horizons_waiting": {
+      "n": 722,
+      "pos_rmse_km": 0.0034090237761535518,
+      "vel_rmse_ms": 2.8300884833886045e-05,
+      "max_position_km": 0.04994751708742436,
+      "max_velocity_ms": 0.0004208654420933993
+    },
+    "continuous_model_vs_FPP008_waiting": {
+      "n": 722,
+      "pos_rmse_km": 43503.302466198766,
+      "vel_rmse_ms": 1229.4237834481678,
+      "max_position_km": 102062.87435395892,
+      "max_velocity_ms": 4909.962849995999
+    }
+  },
+  "separately_seeded_post_cutoff_control_not_stitched": {
+    "seed_utc": "2016-10-19T15:58:51.817Z",
+    "mass_kg_engineering_estimate": 1909.246,
+    "score_all_waiting": {
+      "n": 722,
+      "pos_rmse_km": 55.782086141769085,
+      "vel_rmse_ms": 11.523597386547305,
+      "max_position_km": 285.20642104818586,
+      "max_velocity_ms": 192.92745025354523
+    },
+    "score_before_November": {
+      "n": 98,
+      "pos_rmse_km": 18.570312712943277,
+      "vel_rmse_ms": 1.5441259973931498,
+      "max_position_km": 43.96446649560048,
+      "max_velocity_ms": 12.072363885594077
+    },
+    "score_later": {
+      "n": 624,
+      "pos_rmse_km": 59.54971205698399,
+      "vel_rmse_ms": 12.380395507129114,
+      "max_position_km": 285.20642104818586,
+      "max_velocity_ms": 192.92745025354523
+    }
+  },
+  "center": 499,
+  "reference": "ExoMars16_merged spacecraft states, geometric Mars-center ICRF, JD TDB, km and km/s. Ref 2016 intervals traceable to ESA FSP_048_01; not independent ranging/Doppler.",
+  "fit_mode": "replay frozen sparse calibration",
+  "seed": "First pre-MOI reference state only; thereafter continuous integration; no resets at ignition/cutoff nor any periapsis.",
+  "force": "Mars GMM2B through 12x12 with rotation, tidal Sun/third bodies/Phobos/Deimos and shadowed SRP. Burn = ESA operational planned CK body +X, nominal mean 424 N with linear pressure-profile surrogate, engine Isp 321 s assumed; effective mass/cant/edge times sparsely calibrated; mass loss physically integrated. Not as-flown telemetry.",
+  "calibration_indices": [
+    200,
+    225,
+    255,
+    285,
+    315,
+    360,
+    480
+  ],
+  "initial_mass_effective_kg": 2918.9223702777876,
+  "initial_mass_old_model_kg": 3289.407,
+  "mass_after_burn_kg": 1783.7425160780922,
+  "propellant_used_kg": 1135.1798541996955,
+  "fitted_ignition_utc": "2016-10-19T13:04:17.000Z",
+  "fitted_cutoff_utc": "2016-10-19T15:24:44.999Z",
+  "parameters": [
+    2918.9223702777876,
+    0.06677518663839174,
+    0.0014418840389694232,
+    0.0017518515733412447,
+    -29.999997383874494,
+    44.99999993228019
+  ],
+  "burn_impulse_delta_v_ms": 1550.3603419740716,
+  "minute_nav_holdout": {
+    "n": 593,
+    "pos_rmse_km": 42.62503819437516,
+    "vel_rmse_ms": 12.163231388594404,
+    "max_position_km": 110.11955556423756,
+    "max_velocity_ms": 48.65057020819391
+  },
+  "uncalibrated_nominal_on_same_holdout": {
+    "n": 593,
+    "pos_rmse_km": 3885.5234549767156,
+    "vel_rmse_ms": 402.3254651072583,
+    "max_position_km": 9931.77249601356,
+    "max_velocity_ms": 669.2135019144171
+  },
+  "legacy_same_holdout": {
+    "n": 559,
+    "pos_rmse_km": 18383.20256698091,
+    "vel_rmse_ms": 1599.4003796276388,
+    "max_position_km": 36459.58319725089,
+    "max_velocity_ms": 3552.9740206677448
+  },
+  "candidate_same_legacy_holdout": {
+    "n": 559,
+    "pos_rmse_km": 42.91025288546633,
+    "vel_rmse_ms": 12.27424407241266,
+    "max_position_km": 110.11955556423756,
+    "max_velocity_ms": 48.65057020819391
+  },
+  "post_burn_unseen_three_hour_epochs": {
+    "n": 722,
+    "pos_rmse_km": 43503.30254946365,
+    "vel_rmse_ms": 1229.4237831943344,
+    "max_position_km": 102062.87435395853,
+    "max_velocity_ms": 4909.962849995999
+  },
+  "first_seven_days_after_burn": {
+    "n": 55,
+    "pos_rmse_km": 14941.886716155568,
+    "vel_rmse_ms": 940.6974267319995,
+    "max_position_km": 44732.80261975917,
+    "max_velocity_ms": 4697.257023688869
+  },
+  "waiting_later": {
+    "n": 667,
+    "pos_rmse_km": 45057.56197512105,
+    "vel_rmse_ms": 1250.259624524365,
+    "max_position_km": 102062.87435395853,
+    "max_velocity_ms": 4909.962849995999
+  },
+  "sparse_fit_identifiability": "Both fitted timing offsets reached their engineering bounds; estimated mass differs from the legacy estimated inventory. Do not claim as-flown exact parameters or mass closure. Never widen edges to absorb a navigation source seam.",
+  "source_quality": "Actual radiometric covariance and maneuver tank/flow telemetry not verified. FCP is flight-dynamics operational pointing, not a measured CK; named measured CK tested has a gap for MOI. Nominal engineering bounds in calibration are not flight acceptance tolerances.",
+  "legacy_claimed_aerobraking_starts": "2016-10-23T21:56:47.324Z",
+  "project_strict_audit": [
+    {
+      "file": "DIAGNOSTIC_ONLY_moi_waiting.csv",
+      "status": "PASS",
+      "rows": 9257,
+      "duration_days": 90.583,
+      "mass_range_kg": [
+        1783.74,
+        2918.92
+      ],
+      "min_r_earth_km": 175800681.27,
+      "min_r_moon_km": 176102905.46,
+      "min_r_planets_km": {
+        "mars": 3663.51,
+        "sun": 206628019.78
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "hashes": {
+    "moi_ref_60s.txt": "dc9eb59df583d1db95a2e58fd22e4d2adb043aa72c545c1a85512da8f29c3161",
+    "waiting_ref_3h.txt": "e9b2f7b779acef704664e3f1f11cd9c75ced773b5e3ce3218b8e9abfd72d3fe2",
+    "moi_fd_axes_5s.csv": "ced5ffb7214287eb0d8cd3afe79b08acdf620c1b2b35279e5c1f2cd4f4de8b45",
+    "EXOMARS_TGO_full.csv": "0fea042e3926540318f73f1e27759baf3ef37f840ec9c5f8edd9b6ff51aac85c",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "mar097s.bsp": "cbe84c5d6830e2fa1086b8f71d51b811a94be9345d22a5cc94167489cfe65f38",
+    "GMM2B.cof": "8e78242b421bce5d38dc21698e9ba4cf0b67205f38902b92c85f141caf971e6f",
+    "DIAGNOSTIC_ONLY_moi_waiting.csv": "2eaef450252ea3f5f1721ab07ee9b2d0bcae582e776c51c5bf17000fbe132ca5",
+    "FPP008_holdout_geometry.csv": "7e35b4acca1c818619e737b54c279c43dd434d2949d9b75b36808e09ceefd38a",
+    "FPP008_join.csv": "3f5ccf233b730e4e5c03a7c07c61e9f18a1946e197ab563598978706f29e36ef"
+  },
+  "blockers": [
+    "No continuous solution linking launch, both DSM operations, trims, EDM separation recoil and RCT ORM to this pre-MOI initial state.",
+    "In-burn calibration does not establish absolute tank mass or exact thrust law. Waiting orbit validation does not cover January inclination maneuvers.",
+    "No validated density, attitude, ballistic coefficient and executed periapsis control through the 952 atmospheric passages (2017-03-15 to 2018-02-20).",
+    "April 2018 onward maintenance and current operational end not validated. Active orbiter; future reference tails are not observations."
+  ]
+}

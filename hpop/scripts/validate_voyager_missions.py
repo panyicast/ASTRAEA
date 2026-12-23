@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -18,13 +19,12 @@ from typing import Any
 
 import numpy as np
 
-AU_KM = 149597870.7
-R_JUPITER = 71492.0
-R_SATURN = 60268.0
-R_URANUS = 25559.0
-R_NEPTUNE = 24764.0
-
 HPOP_DIR = Path(__file__).resolve().parents[1]
+if str(HPOP_DIR / "src") not in sys.path:
+    sys.path.insert(0, str(HPOP_DIR / "src"))
+
+from lunar_hpop.constants import AU_KM, R_JUPITER, R_NEPTUNE, R_SATURN, R_URANUS
+
 EPHEM_BASE = HPOP_DIR / "data" / "flight_ephem"
 TRAJ_DIR = HPOP_DIR / "outputs" / "trajectories"
 

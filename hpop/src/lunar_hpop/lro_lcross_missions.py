@@ -189,6 +189,7 @@ def _make_centered_finite_burn(
         jd_ig, seg_back.final_r, seg_back.final_v, mass_pre,
         thrust_n=thrust_n, isp_s=isp_s, burn_sec=burn_sec,
         attitude_law=attitude_law, dir_vec=u_dir, phase=phase,
+        dry_mass_kg=prop.fm.sc.dry_mass_kg,
         rtol=rtol, atol=atol, dense_step_s=dense_step_s, method=method,
     )
     m_post = seg_burn.final_mass

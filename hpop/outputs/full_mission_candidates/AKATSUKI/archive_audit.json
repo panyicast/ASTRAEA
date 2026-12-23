@@ -1,0 +1,75 @@
+{
+  "bounds": {
+    "physical_launch_UTC": "2010-05-20T21:58:22Z",
+    "actual_sc_separation_UTC": "2010-05-20T22:25:51Z",
+    "first_archived_position_UTC": "2010-05-21T00:50:59.999Z",
+    "last_archived_position_UTC": "2024-04-26T06:59:59.999Z",
+    "last_contact": "late April 2024; JAXA does not state exact last telemetry epoch in the cited release",
+    "mission_close": "2025-09-18; administrative cessation, no subsequent measured trajectory asserted"
+  },
+  "archive_files_verified": 16,
+  "target": "-5 Planet-C (not the launch vehicle, Venus, or IKAROS)",
+  "frames": "native J2000, ET TDB seconds past J2000; native 10 or 299. J2000 heliocentric only for comparing same-epoch seam states, transformed with mission DE423/430.",
+  "source_quality": "PDS reference/navigation states, with occasional propagated periods and independently determined weekly solutions. No claim of uniform tracking accuracy.",
+  "separation_to_first_state_gap_s": 8709.000008881092,
+  "internal_true_time_gaps": [],
+  "seams_tested": 753,
+  "seams_gt_1km": 2,
+  "worst_seam_position": {
+    "epoch_utc": "2015-12-07T01:59:59.999Z",
+    "et": 502725668.183219,
+    "outgoing": "vco_2015_v01.bsp:36",
+    "incoming": "vco_2015_v01.bsp:54",
+    "center_out": 10,
+    "center_in": 299,
+    "position_difference_km": 116.1507423080964,
+    "velocity_difference_ms": 22.555349357107726
+  },
+  "worst_seam_velocity": {
+    "epoch_utc": "2015-12-07T01:59:59.999Z",
+    "et": 502725668.183219,
+    "outgoing": "vco_2015_v01.bsp:36",
+    "incoming": "vco_2015_v01.bsp:54",
+    "center_out": 10,
+    "center_in": 299,
+    "position_difference_km": 116.1507423080964,
+    "velocity_difference_ms": 22.555349357107726
+  },
+  "capture_seam": [
+    {
+      "epoch_utc": "2015-12-07T01:59:59.999Z",
+      "et": 502725668.183219,
+      "outgoing": "vco_2015_v01.bsp:36",
+      "incoming": "vco_2015_v01.bsp:54",
+      "center_out": 10,
+      "center_in": 299,
+      "position_difference_km": 116.1507423080964,
+      "velocity_difference_ms": 22.555349357107726
+    }
+  ],
+  "event_list_from_2024_kernel": [
+    "Test maneuver                    APH-1      2010-06-28T10:00:00",
+    "Trim maneuver 1                  TRM-1      2010-11-08T01:00:00",
+    "Trim maneuver 2                  TRM-2      2010-11-22T00:00:00",
+    "Trim maneuver 3                  TRM-3      2010-12-01T00:00:00",
+    "Venus orbit insertion 1          VOI-1      2010-12-07T00:00:00",
+    "Test maneuver 1                  TM1        2011-09-07T02:50:00",
+    "Test maneuver 2                  TM2        2011-09-14T02:50:00",
+    "Disposal of Oxidizer Test        DOX Test   2011-09-30T03:02:00",
+    "Disposal of Oxidizer 1           DOX1       2011-10-06T02:53:00",
+    "Disposal of Oxidizer 2           DOX2       2011-10-12T03:23:00",
+    "Disposal of Oxidizer 3           DOX3       2011-10-13T04:53:00",
+    "Delta-V 1                        DV1        2011-11-01T04:22:00",
+    "Delta-V 2                        DV2        2011-11-10T04:37:00",
+    "Delta-V 3                        DV3        2011-11-21T04:57:00",
+    "Delta-V 4-1                      DV4-1      2015-07-17T04:00:00",
+    "Delta-V 4-2                      DV4-2      2015-07-24T04:00:00",
+    "Delta-V 4-3                      DV4-3      2015-07-31T04:00:00",
+    "Trim maneuver for VOI-R1         TRM-R1     2015-09-11T02:30:00",
+    "Venus orbit insertion, Revenge   VOI-R1     2015-12-07T00:00:00",
+    "Maneuver for phase control       VOI-R2     2015-12-20T14:11:00",
+    "Maneuver for phase control 1     PC1        2016-04-04T07:28:00",
+    "Maneuver for phase control 2     PC2        2020-10-07T12:22:00"
+  ],
+  "archive_not_a_model": true
+}

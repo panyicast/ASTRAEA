@@ -7,7 +7,7 @@
   "cospar_id": "2007-034A",
   "horizons_id": "-84",
   "center": "sun",
-  "launch_utc": "2007-08-04T23:58:54.816Z",
+  "launch_utc": "2007-08-04T09:26:34Z",
   "end_utc": "2008-05-21T23:58:54.814Z",
   "total_tof_days": 291.0,
   "initial_mass_kg": 670.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 37836.21,
     "arc_vel_rmse_ms": 5.611,
     "arc_vel_max_ms": 17.297
-  }
+  },
+  "launch_source": "papers/research/mars_modern_us_japan.md",
+  "trajectory_start_utc": "2007-08-04T23:58:54.816Z",
+  "trajectory_end_utc": "2008-05-21T23:58:54.814Z"
 }

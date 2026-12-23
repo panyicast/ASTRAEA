@@ -24,7 +24,7 @@ from typing import Any
 
 import numpy as np
 
-from .constants import AU_KM, GM_EARTH, R_JUPITER, SECONDS_PER_DAY
+from .constants import AU_KM, GM_EARTH, R_JUPITER, R_PLUTO, SECONDS_PER_DAY
 from .ephemeris import DE440Ephemeris
 from .forces import SpacecraftConfig
 from .gravity import SphericalHarmonicsGravity
@@ -38,9 +38,6 @@ from .voyager_missions import (
     _propagate_cruise_and_flyby,
     _solve_finite_tcm_leg,
 )
-
-R_PLUTO = 1188.3  # km (IAU mean radius)
-
 
 def _make_new_horizons_sc_config() -> SpacecraftConfig:
     """Official New Horizons spacecraft parameters (NASA/APL & Guo & Farquhar 2008)."""

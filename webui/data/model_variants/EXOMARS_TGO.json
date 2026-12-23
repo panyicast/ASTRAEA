@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "mission_id": "EXOMARS_TGO",
+  "variants": [
+    {
+      "id": "post_moi_capture_coast",
+      "title_zh": "ExoMars TGO 火星首次捕获轨道 · 入轨后滑行",
+      "title_en": "ExoMars TGO first Martian capture orbit · post-MOI coast",
+      "start_utc": "2016-10-19T15:58:51.817Z",
+      "end_utc": "2016-10-23T23:58:51.817Z",
+      "method_zh": "用一次入轨后的轨道器导航状态，在火星 12×12 引力场、第三体和遮影光压下连续积分；不把 2017 年的气动制动提前到 2016 年。",
+      "method_en": "Continuous post-burn integration from one orbiter navigation seed with Mars 12×12, solar/planetary/moon tides and shadowed SRP; no premature aerobraking.",
+      "holdout_n": 104,
+      "baseline_pos_rmse_km": 79077.22451166157,
+      "pos_rmse_km": 1.6195232187641269,
+      "baseline_vel_rmse_ms": 834.7599856606005,
+      "vel_rmse_ms": 0.6086096758744733,
+      "criteria_zh": "首个近火点 309.3 km（ESA 描述 230–310 km），远火点约 98,396 km；远火点间周期估计 102.21 h，补充星历 102.21 h；与回顾报告仍差约 32 分钟，无已公布绝对 RMSE 合格线。",
+      "criteria_en": "First periapsis 309.3 km (ESA describes 230–310); apoapsis 98,396 km, modeled apoapsis period 102.21 h, supplemental Horizons 102.21 h. Flight-team recap differs by ~32 min. No absolute vector RMSE threshold identified.",
+      "limits_zh": "主表只比较入轨后首圈，另用后续 15 分钟星历核对第二个远火点；不验证点火、着陆器或后续气动制动。不是独立测轨。",
+      "limits_en": "First post-MOI coast only. Second apoapsis checked with a separate later 15-minute navigation export. No burn, EDM or subsequent aerobraking validation. Not independent orbit determination.",
+      "summary_path": "hpop/outputs/exomars_tgo_capture_coast/summary.json",
+      "trajectory_url": "data/model_variants/EXOMARS_TGO_post_moi.csv"
+    }
+  ]
+}

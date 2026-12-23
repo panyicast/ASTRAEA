@@ -54,6 +54,7 @@ def _save_outputs(
     dry_mass_kg: float,
     final_mass_kg: float,
     benchmark_note: str,
+    *, launch_utc: str,
 ) -> dict[str, Any]:
     traj_csv = ROOT / "outputs" / "trajectories" / f"{mid}_full.csv"
     export_outer_planet_trajectory_csv(segments, fm_sun, traj_csv, max_points_per_phase=1800)
@@ -64,7 +65,7 @@ def _save_outputs(
 
     jd0 = float(only_segs[0].jd_tdb[0])
     jd1 = float(only_segs[-1].jd_tdb[-1])
-    launch_utc = jd_tdb_to_utc_iso(jd0)
+    start_utc = jd_tdb_to_utc_iso(jd0)
     end_utc = jd_tdb_to_utc_iso(jd1)
     tof_d = jd1 - jd0
 
@@ -83,6 +84,8 @@ def _save_outputs(
         "horizons_id": None,
         "center": center,
         "launch_utc": launch_utc,
+        "trajectory_start_utc": start_utc,
+        "trajectory_end_utc": end_utc,
         "end_utc": end_utc,
         "total_tof_days": round(tof_d, 2),
         "initial_mass_kg": wet_mass_kg,
@@ -102,7 +105,7 @@ def _save_outputs(
             f"# {name_cn} ({name_en}) HPOP 轨道重构摘要",
             "",
             f"- **批次**: `{batch}` | **COSPAR ID**: `{cospar_id}` | **中心体**: `{center}`",
-            f"- **覆盖时间窗**: `{launch_utc}` → `{end_utc}` (`{tof_d:.2f}` 天)",
+            f"- **覆盖时间窗**: `{start_utc}` → `{end_utc}` (`{tof_d:.2f}` 天)",
             f"- **质量**: `{wet_mass_kg} kg` → `{final_mass_kg:.2f} kg` (干重 `{dry_mass_kg} kg`)",
             f"- **基准说明**: {benchmark_note}",
         ]) + "\n",
@@ -133,7 +136,7 @@ def run_mars_lambert(ephem, eg, mg, mid, name_cn, name_en, cospar, launch_utc, a
     seg = prop.propagate(jd0, r_start, v1, tof_s, mass_kg=wet, phase="interplanetary_cruise",
                          rtol=1e-10, atol=1e-10, dense_step_s=max(3600.0, tof_s / 300.0))
     return _save_outputs(mid, "mars_wave1", name_cn, name_en, "NASA/JPL", cospar, "sun",
-                         [(seg, "sun")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note)
+                         [(seg, "sun")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note, launch_utc=launch_utc)
 
 
 def run_helio_apsis(ephem, eg, mg, mid, batch, name_cn, name_en, agency, cospar, launch_utc, tof_days, r_start_au, r_other_au, inc_deg, wet, dry, note):
@@ -165,7 +168,7 @@ def run_helio_apsis(ephem, eg, mg, mid, batch, name_cn, name_en, agency, cospar,
     seg = prop.propagate(jd0, r0, v0, tof_s, mass_kg=wet, phase="heliocentric_cruise",
                          rtol=1e-10, atol=1e-10, dense_step_s=max(3600.0, tof_s / 350.0))
     return _save_outputs(mid, batch, name_cn, name_en, agency, cospar, "sun",
-                         [(seg, "sun")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note)
+                         [(seg, "sun")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note, launch_utc=launch_utc)
 
 
 def run_l2_transfer(ephem, eg, mg, mid, name_cn, name_en, agency, cospar, launch_utc, tof_days, wet, dry, note):
@@ -193,7 +196,7 @@ def run_l2_transfer(ephem, eg, mg, mid, name_cn, name_en, agency, cospar, launch
     seg = prop.propagate(jd0, r0, v0, tof_s, mass_kg=wet, phase="sun_earth_l2_transfer",
                          rtol=1e-10, atol=1e-10, dense_step_s=max(3600.0, tof_s / 300.0))
     return _save_outputs(mid, "solar_l1_l2_wave1", name_cn, name_en, agency, cospar, "earth",
-                         [(seg, "earth")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note)
+                         [(seg, "earth")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note, launch_utc=launch_utc)
 
 
 def run_cislunar_transfer(ephem, eg, mg, mid, name_cn, name_en, agency, cospar, launch_utc, tof_days, apogee_km, wet, dry, note):
@@ -222,7 +225,7 @@ def run_cislunar_transfer(ephem, eg, mg, mid, name_cn, name_en, agency, cospar, 
     seg = prop.propagate(jd0, r0, v0, tof_s, mass_kg=wet, phase="cislunar_transfer",
                          rtol=1e-10, atol=1e-10, dense_step_s=max(300.0, tof_s / 300.0))
     return _save_outputs(mid, "lunar_modern_wave1", name_cn, name_en, agency, cospar, "earth",
-                         [(seg, "earth")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note)
+                         [(seg, "earth")], fm_sun, wet, dry, float(seg.mass_kg[-1]), note, launch_utc=launch_utc)
 
 
 def main() -> None:

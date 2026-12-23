@@ -280,6 +280,7 @@ def _run_sep_arc_helio(
         phase=phase, rtol=1e-11, atol=1e-11,
         dense_step_s=dense_days * SECONDS_PER_DAY,
         method="DOP853",
+        dry_mass_kg=prop_s.fm.sc.dry_mass_kg,
     )
     prop_used = max(0.0, mass - seg.final_mass)
     dv_ms = isp_s * 9.80665 * math.log(mass / max(seg.final_mass, 1e-6))

@@ -1,0 +1,4066 @@
+{
+  "scope": "Each independent 3-hour initial-value problem uses only one spacecraft seed; seven future states held out, no output in between windows. No common mass assumed over decades. 65x65 nonspherical gravity + third bodies + relativity; explicitly omit SRP, atmospheric drag, and thrust. This is not 24 years of continuous dynamics. No post-2026-Dec-06 predicted data.",
+  "mission_end_command_date": "2026-12-07",
+  "official_mission_url": "https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/",
+  "cache_source_sha256": {
+    "science_seed_000.txt": "572e9f41029e6997b484b00eb65f08a6c399a6b5d8dde4ef757c752c24813e44",
+    "science_seed_001.txt": "9eb4024316c71f2e6564f0db98c0e45034e0db7875a83017a726d1030e6cee58",
+    "science_seed_002.txt": "5cbb46c6330caa68f21f2f6011562d5f05d0519ca7e90446cad378edcbe6179e",
+    "science_test_000.txt": "159aa01ef88721a153d252d4aeb9185f4d4d5d1bd7a42dfe3c2c90f32d326fc3",
+    "science_test_001.txt": "1ce631bcc919700ed6feaa20fda710055f8ad9417bb89e60a6afd3e7ea1187ba",
+    "science_test_002.txt": "a4ecd012641147af96e5482796f20d1fc2b8cd280958b8da623da6fdb9055c5e",
+    "science_test_003.txt": "56a51b60edc116e2d7bc43282e61105859ae68a535568168a415b2aaf11bc9c9",
+    "science_test_004.txt": "956689586252a38ef8a764c63ff47dc5fd1d6c2052c985e46c7f74b9fbe401d8",
+    "science_test_005.txt": "9e38e4d878f7a6ac62c6062c72b050483c92271156eaf836cec275a74842f4df",
+    "science_test_006.txt": "5014a178ae7a3f7cff00495d26deb229328bcb4ed29feb365ea5a5680abf327e",
+    "science_test_007.txt": "3379bec4ffdf52070b12bc7031ff2c64ade0c10a9153131180a2d61f7c8ee15f",
+    "science_test_008.txt": "a03d8c0a6f088089506bf84eda1a1f45ff7422390e94c5bab85371583ef9635c",
+    "science_test_009.txt": "8010f1c8dfc4425a9de0ad7bb4cceb4aa04e3f5a2ab894f812a63dc8fa010861",
+    "science_test_010.txt": "985f2255c29a12ace7571ab3e1c37541dc12bf1aa104c8cdd2613db6ba7a242a",
+    "science_test_011.txt": "fad6463163c2a7e5bdc14a978003048b865ab58fdd09b473ddf5106288fc7252",
+    "science_test_012.txt": "8a93ec8470c3623078202c29d100693ce7fd2b32d2fd8718dc82c0e48e2c2d50",
+    "science_test_013.txt": "90fd97809c6244c0cee5cdab398180c493760d55ed4f7977d77a3058eb74ab31",
+    "science_test_014.txt": "ca57d048f4ccf3dd2aa3f4e08666679cf9720d27948d5578c1bac9e96aa0e3fa",
+    "mission_coverage.txt": "a71aabd96fa79fe6f4e25319427e8bf2fea97a36b0ae4d2da0155df1f0fd298a"
+  },
+  "arc_n": 102,
+  "holdout_n": 714,
+  "total_modeled_hours": 306,
+  "groups": {
+    "all": {
+      "windows": 102,
+      "holdout_n": 714,
+      "model": {
+        "pos_rmse_km": 0.0062328800337560185,
+        "vel_rmse_ms": 0.005427361884067457
+      },
+      "control": {
+        "pos_rmse_km": 72.82738981279682,
+        "vel_rmse_ms": 64.68062732511405
+      }
+    },
+    "primary": {
+      "windows": 11,
+      "holdout_n": 77,
+      "model": {
+        "pos_rmse_km": 0.008456236439063547,
+        "vel_rmse_ms": 0.00715788606980456
+      },
+      "control": {
+        "pos_rmse_km": 70.49430809787461,
+        "vel_rmse_ms": 62.43634383206668
+      }
+    },
+    "extended": {
+      "windows": 89,
+      "holdout_n": 623,
+      "model": {
+        "pos_rmse_km": 0.00591554207739202,
+        "vel_rmse_ms": 0.005201545693499452
+      },
+      "control": {
+        "pos_rmse_km": 71.87330917418885,
+        "vel_rmse_ms": 63.84276566277475
+      }
+    },
+    "late_or_end": {
+      "windows": 2,
+      "holdout_n": 14,
+      "model": {
+        "pos_rmse_km": 0.005547786429145678,
+        "vel_rmse_ms": 0.0040594732844101465
+      },
+      "control": {
+        "pos_rmse_km": 115.26674935881935,
+        "vel_rmse_ms": 102.68706864081635
+      }
+    }
+  },
+  "arcs": [
+    {
+      "start_utc": "2002-02-19T23:59:59.999Z",
+      "end_utc": "2002-02-20T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.02010639990175292,
+        "pos_median_km": 0.012355079126754456,
+        "pos_max_km": 0.032499766008132216,
+        "vel_rmse_ms": 0.0172119219346772,
+        "vel_median_ms": 0.012281410633905952,
+        "vel_max_ms": 0.026332535691002357,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.003294151611965029,
+          "max_abs_km": 0.007027278867311538,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.019827607736194183,
+          "max_abs_km": 0.03244406932775723,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005308988851094237,
+          "max_abs_km": 0.0009532262108826652,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 9.781939930577877,
+        "pos_median_km": 10.356764440540665,
+        "pos_max_km": 14.979795205734682,
+        "vel_rmse_ms": 9.234088047164072,
+        "vel_median_ms": 9.120949354593701,
+        "vel_max_ms": 14.862658262506676,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2002-04-15T00:00:00.000Z",
+      "end_utc": "2002-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.000448388480299068,
+        "pos_median_km": 0.00035126072878286966,
+        "pos_max_km": 0.0008787114236823567,
+        "vel_rmse_ms": 0.00037205300134830196,
+        "vel_median_ms": 0.00030458831854341707,
+        "vel_max_ms": 0.000765793531655686,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00019676606339688764,
+          "max_abs_km": 0.00032195927762675955,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0003467539579104744,
+          "max_abs_km": 0.0007829146419841273,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00020517562777684043,
+          "max_abs_km": 0.0003543523622021755,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 25.65140106970906,
+        "pos_median_km": 28.994682183476282,
+        "pos_max_km": 37.54112644842471,
+        "vel_rmse_ms": 23.439061371152533,
+        "vel_median_ms": 22.325274037549725,
+        "vel_max_ms": 37.829493575097096,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2002-07-15T00:00:00.000Z",
+      "end_utc": "2002-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.017706212180834905,
+        "pos_median_km": 0.0017400625897873315,
+        "pos_max_km": 0.03591090522579587,
+        "vel_rmse_ms": 0.014494608889585099,
+        "vel_median_ms": 0.001284028820972832,
+        "vel_max_ms": 0.029036075227769912,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00331982319029477,
+          "max_abs_km": 0.006406560421598252,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.017378559918339052,
+          "max_abs_km": 0.03586475951535597,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0006887517278575276,
+          "max_abs_km": 0.0013668503117003124,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 60.509445003275104,
+        "pos_median_km": 64.71909097686243,
+        "pos_max_km": 99.26152463708452,
+        "vel_rmse_ms": 54.77212405597748,
+        "vel_median_ms": 48.12817147996308,
+        "vel_max_ms": 93.20686152125633,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2002-10-14T23:59:59.999Z",
+      "end_utc": "2002-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0017613886754798858,
+        "pos_median_km": 0.0016421773215539383,
+        "pos_max_km": 0.0024871980635948134,
+        "vel_rmse_ms": 0.001576504119980913,
+        "vel_median_ms": 0.0017566760054729105,
+        "vel_max_ms": 0.0023642932656371784,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00034395940077235645,
+          "max_abs_km": 0.0005791697894811384,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0017149102614980678,
+          "max_abs_km": 0.002466337661192526,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00020800190320700715,
+          "max_abs_km": 0.0003787406370179025,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 35.49069969952161,
+        "pos_median_km": 37.42482762748661,
+        "pos_max_km": 58.5231684974763,
+        "vel_rmse_ms": 31.207907754227843,
+        "vel_median_ms": 29.50079072154371,
+        "vel_max_ms": 51.25973899248551,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2003-01-15T00:00:00.000Z",
+      "end_utc": "2003-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0029279802912865866,
+        "pos_median_km": 0.0024885243257511402,
+        "pos_max_km": 0.00520687127876047,
+        "vel_rmse_ms": 0.0028169609549386515,
+        "vel_median_ms": 0.0024156319011682135,
+        "vel_max_ms": 0.005381006977045243,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.000551218516703014,
+          "max_abs_km": 0.0010089554160423867,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0028748583218930696,
+          "max_abs_km": 0.005108173190814412,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 6.645571494294145e-05,
+          "max_abs_km": 0.00011543348904538369,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 92.09237914235491,
+        "pos_median_km": 91.16108726329135,
+        "pos_max_km": 154.42142639994816,
+        "vel_rmse_ms": 80.79755898182349,
+        "vel_median_ms": 76.0131648353172,
+        "vel_max_ms": 130.18698705023098,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2003-04-15T00:00:00.000Z",
+      "end_utc": "2003-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004012582992417479,
+        "pos_median_km": 0.0003904907930163291,
+        "pos_max_km": 0.01050995198012019,
+        "vel_rmse_ms": 0.004051545672020147,
+        "vel_median_ms": 0.000207057365993851,
+        "vel_max_ms": 0.010037989570751988,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00220222183022557,
+          "max_abs_km": 0.005697598557349782,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0033018078699940724,
+          "max_abs_km": 0.008724565862178247,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005908519875240814,
+          "max_abs_km": 0.0013705516481446107,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 27.49833103676074,
+        "pos_median_km": 29.734814900704812,
+        "pos_max_km": 43.09730251208184,
+        "vel_rmse_ms": 24.190775424311372,
+        "vel_median_ms": 23.616278894187104,
+        "vel_max_ms": 38.477423466979445,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2003-07-15T00:00:00.000Z",
+      "end_utc": "2003-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0010439711364719556,
+        "pos_median_km": 0.0008964011289065026,
+        "pos_max_km": 0.0018196073019520898,
+        "vel_rmse_ms": 0.000707949633010612,
+        "vel_median_ms": 0.0007736583511955661,
+        "vel_max_ms": 0.0010818016953937834,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003948073992162322,
+          "max_abs_km": 0.0006952957997910365,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0008128690391627546,
+          "max_abs_km": 0.0012915990045665204,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005227301182075517,
+          "max_abs_km": 0.0010767109619173939,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 25.58683263085911,
+        "pos_median_km": 24.359651665464977,
+        "pos_max_km": 43.482866346625585,
+        "vel_rmse_ms": 22.20904881574744,
+        "vel_median_ms": 19.970802398113584,
+        "vel_max_ms": 37.077743654716194,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2003-10-14T23:59:59.999Z",
+      "end_utc": "2003-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0027617824334342208,
+        "pos_median_km": 0.002173200606891128,
+        "pos_max_km": 0.005373016718954626,
+        "vel_rmse_ms": 0.002199161330815585,
+        "vel_median_ms": 0.001666720620275857,
+        "vel_max_ms": 0.0037692788810707476,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.000538499942589152,
+          "max_abs_km": 0.0011077715033061875,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002704959217828705,
+          "max_abs_km": 0.005356204877889345,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00014372074081651695,
+          "max_abs_km": 0.0002421477355272967,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 86.6315646712336,
+        "pos_median_km": 85.77930140205449,
+        "pos_max_km": 146.2372824288499,
+        "vel_rmse_ms": 76.52233105828088,
+        "vel_median_ms": 74.18864341907017,
+        "vel_max_ms": 125.25901614278598,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2004-01-15T00:00:00.000Z",
+      "end_utc": "2004-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0011516609796225837,
+        "pos_median_km": 0.0011507775084667771,
+        "pos_max_km": 0.0017096662833111628,
+        "vel_rmse_ms": 0.0010437007581140527,
+        "vel_median_ms": 0.0010153232121861444,
+        "vel_max_ms": 0.0016300564251681097,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00029098559583618715,
+          "max_abs_km": 0.000580070372952247,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0011078976744785167,
+          "max_abs_km": 0.0016046063963391028,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00011921886547943046,
+          "max_abs_km": 0.0001845819389617011,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 123.41069279966997,
+        "pos_median_km": 128.00458841675018,
+        "pos_max_km": 203.91115926944434,
+        "vel_rmse_ms": 108.91300148775714,
+        "vel_median_ms": 104.02253230357042,
+        "vel_max_ms": 175.5177788855629,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2004-04-15T00:00:00.000Z",
+      "end_utc": "2004-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00442583890929828,
+        "pos_median_km": 0.005190068078760553,
+        "pos_max_km": 0.006406832087616882,
+        "vel_rmse_ms": 0.003855178500900175,
+        "vel_median_ms": 0.004862777611225392,
+        "vel_max_ms": 0.005283452948070597,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00022514345386569817,
+          "max_abs_km": 0.0003358953404743495,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004406661238147232,
+          "max_abs_km": 0.0064000813967916076,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00034452461225682285,
+          "max_abs_km": 0.0005091165781267816,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 12.46630579061564,
+        "pos_median_km": 11.259685578521932,
+        "pos_max_km": 20.35869317539845,
+        "vel_rmse_ms": 10.74621135460147,
+        "vel_median_ms": 10.798893447402502,
+        "vel_max_ms": 16.85034438156853,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2004-07-15T00:00:00.000Z",
+      "end_utc": "2004-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003346773205017117,
+        "pos_median_km": 0.003430655752447053,
+        "pos_max_km": 0.004847235100444381,
+        "vel_rmse_ms": 0.002996902318310374,
+        "vel_median_ms": 0.0028285291845331997,
+        "vel_max_ms": 0.004674250415059053,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00033477605844958166,
+          "max_abs_km": 0.0005622790383249699,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0033094798492304687,
+          "max_abs_km": 0.0048327440671469,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00036899729544670164,
+          "max_abs_km": 0.0008558571623335757,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 127.30582235717405,
+        "pos_median_km": 133.73945537237935,
+        "pos_max_km": 212.10639632730192,
+        "vel_rmse_ms": 113.28203378188127,
+        "vel_median_ms": 106.8529509748533,
+        "vel_max_ms": 187.81870919474022,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2004-10-14T23:59:59.999Z",
+      "end_utc": "2004-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.004283106431759032,
+        "pos_median_km": 0.003978945420288357,
+        "pos_max_km": 0.007586625546958179,
+        "vel_rmse_ms": 0.0037377484395293885,
+        "vel_median_ms": 0.0033098386627597285,
+        "vel_max_ms": 0.006335144792169261,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.000544885641908901,
+          "max_abs_km": 0.0008140865892012515,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004246819916432099,
+          "max_abs_km": 0.007545578806405346,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00011234295889271453,
+          "max_abs_km": 0.00018162565933715783,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 60.441828889133625,
+        "pos_median_km": 59.72709516486847,
+        "pos_max_km": 97.91944813532247,
+        "vel_rmse_ms": 52.88990576105652,
+        "vel_median_ms": 54.40863508823063,
+        "vel_max_ms": 80.7422796002775,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2005-01-15T00:00:00.000Z",
+      "end_utc": "2005-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.007092914775419519,
+        "pos_median_km": 0.002876602597107912,
+        "pos_max_km": 0.013293687116880193,
+        "vel_rmse_ms": 0.006342266218087568,
+        "vel_median_ms": 0.0025112477034846662,
+        "vel_max_ms": 0.012083428071874017,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003810755262320361,
+          "max_abs_km": 0.0006101325115329876,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0069267174415837485,
+          "max_abs_km": 0.01320668392407583,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0014781092446537897,
+          "max_abs_km": 0.0036304605246018818,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 19.835040418603235,
+        "pos_median_km": 19.37732420463757,
+        "pos_max_km": 34.621639325047695,
+        "vel_rmse_ms": 18.144651754252603,
+        "vel_median_ms": 12.048267767589422,
+        "vel_max_ms": 33.88681285251743,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2005-04-15T00:00:00.000Z",
+      "end_utc": "2005-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0053999010956056175,
+        "pos_median_km": 0.0034571373932091205,
+        "pos_max_km": 0.01053985525991534,
+        "vel_rmse_ms": 0.0053794231475998155,
+        "vel_median_ms": 0.002906850112104612,
+        "vel_max_ms": 0.009868704239685765,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0004014344830593538,
+          "max_abs_km": 0.0006221736031305877,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003519588890687584,
+          "max_abs_km": 0.0057678469062968545,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.004075570664174793,
+          "max_abs_km": 0.008799624479093092,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 83.04472045501774,
+        "pos_median_km": 81.89406300631481,
+        "pos_max_km": 139.53909824256297,
+        "vel_rmse_ms": 73.42448774466502,
+        "vel_median_ms": 71.77088091676244,
+        "vel_max_ms": 119.88496814950884,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2005-07-15T00:00:00.000Z",
+      "end_utc": "2005-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003120589612695916,
+        "pos_median_km": 0.0024731978532185977,
+        "pos_max_km": 0.005030899926460747,
+        "vel_rmse_ms": 0.002674170317898107,
+        "vel_median_ms": 0.0022140045324038574,
+        "vel_max_ms": 0.00411677955069585,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0002674160728155404,
+          "max_abs_km": 0.00036459999733995564,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003043120202107272,
+          "max_abs_km": 0.004851683890036176,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0006371715706088529,
+          "max_abs_km": 0.0013205083247368585,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 9.410338885274681,
+        "pos_median_km": 8.875120481875276,
+        "pos_max_km": 15.91225517685258,
+        "vel_rmse_ms": 7.914008862250285,
+        "vel_median_ms": 6.539008355437566,
+        "vel_max_ms": 11.095836526761774,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2005-10-14T23:59:59.999Z",
+      "end_utc": "2005-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.005592290345396235,
+        "pos_median_km": 0.005686524262516727,
+        "pos_max_km": 0.009320549702037353,
+        "vel_rmse_ms": 0.004948583153722292,
+        "vel_median_ms": 0.005156136202488487,
+        "vel_max_ms": 0.008036634132852875,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0008816372925026604,
+          "max_abs_km": 0.0015715158010702807,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005521176304652807,
+          "max_abs_km": 0.009187095527986367,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00011418933672148923,
+          "max_abs_km": 0.00021325294492978127,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 99.07510052347826,
+        "pos_median_km": 101.33578825543867,
+        "pos_max_km": 166.87586728091293,
+        "vel_rmse_ms": 88.58430480709107,
+        "vel_median_ms": 78.9956452084476,
+        "vel_max_ms": 150.00454902822628,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2006-01-15T00:00:00.000Z",
+      "end_utc": "2006-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.001614408340862865,
+        "pos_median_km": 0.0010345386163743103,
+        "pos_max_km": 0.002839026586190181,
+        "vel_rmse_ms": 0.0013658283508497535,
+        "vel_median_ms": 0.0010740388537420782,
+        "vel_max_ms": 0.0021797198351850163,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00020720093733458546,
+          "max_abs_km": 0.00038058980616606405,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.001584197591163901,
+          "max_abs_km": 0.002783871826102016,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002317327226909338,
+          "max_abs_km": 0.000551610519032523,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 132.1080853541015,
+        "pos_median_km": 134.80390984069172,
+        "pos_max_km": 223.87814203757148,
+        "vel_rmse_ms": 117.55747480558828,
+        "vel_median_ms": 107.84549433403492,
+        "vel_max_ms": 197.74097438808346,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2006-04-15T00:00:00.000Z",
+      "end_utc": "2006-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00316976564073552,
+        "pos_median_km": 0.0033268978406899258,
+        "pos_max_km": 0.005105067910314953,
+        "vel_rmse_ms": 0.0028329063050835865,
+        "vel_median_ms": 0.002601950015877657,
+        "vel_max_ms": 0.00469230632854027,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003838475402718498,
+          "max_abs_km": 0.000632392883508238,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0031414001053854893,
+          "max_abs_km": 0.005057362343239557,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0001779906202549608,
+          "max_abs_km": 0.0002986192169309946,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 79.54140786708606,
+        "pos_median_km": 81.9041125651508,
+        "pos_max_km": 132.1051622754611,
+        "vel_rmse_ms": 71.56596746457538,
+        "vel_median_ms": 62.64753290207389,
+        "vel_max_ms": 121.44056441706545,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2006-07-15T00:00:00.000Z",
+      "end_utc": "2006-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002931870738093107,
+        "pos_median_km": 0.002709507148320209,
+        "pos_max_km": 0.004288647481291315,
+        "vel_rmse_ms": 0.0020218090854561923,
+        "vel_median_ms": 0.00205355785707399,
+        "vel_max_ms": 0.0032761727400965127,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.000866660798807376,
+          "max_abs_km": 0.0017886834596130357,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002786518435628441,
+          "max_abs_km": 0.0042643509828958915,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00028298426210658493,
+          "max_abs_km": 0.0006172428616690659,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 59.67674900987749,
+        "pos_median_km": 60.54000700638799,
+        "pos_max_km": 96.60910471034033,
+        "vel_rmse_ms": 52.46914396881979,
+        "vel_median_ms": 53.46174173814181,
+        "vel_max_ms": 80.7582755180178,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2006-10-14T23:59:59.999Z",
+      "end_utc": "2006-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.002071658283101572,
+        "pos_median_km": 0.0018032557272493616,
+        "pos_max_km": 0.0036351335753935874,
+        "vel_rmse_ms": 0.0017747083659755017,
+        "vel_median_ms": 0.0016167842236083883,
+        "vel_max_ms": 0.002878964600012778,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00022550312525630405,
+          "max_abs_km": 0.00043415878423602993,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0020528734561517923,
+          "max_abs_km": 0.0036188193217411937,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00016317768067473977,
+          "max_abs_km": 0.0003140636673930032,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 15.45582479857913,
+        "pos_median_km": 13.673464267456643,
+        "pos_max_km": 28.426477682623513,
+        "vel_rmse_ms": 13.874130725484557,
+        "vel_median_ms": 8.170919082091256,
+        "vel_max_ms": 26.471797537992124,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2007-01-15T00:00:00.000Z",
+      "end_utc": "2007-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0012346215787863877,
+        "pos_median_km": 0.0008331567199794132,
+        "pos_max_km": 0.002182128710634283,
+        "vel_rmse_ms": 0.0010688364486115634,
+        "vel_median_ms": 0.0007227894201716886,
+        "vel_max_ms": 0.0017502890614681872,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 7.183412696089833e-05,
+          "max_abs_km": 0.00013623132722139842,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0011322584974086762,
+          "max_abs_km": 0.0018837510967700116,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004869507121409771,
+          "max_abs_km": 0.00110128559459168,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 17.311038776717794,
+        "pos_median_km": 19.504627425444895,
+        "pos_max_km": 26.178525288816026,
+        "vel_rmse_ms": 16.029449996743292,
+        "vel_median_ms": 15.433107485196503,
+        "vel_max_ms": 25.661595859878624,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2007-04-15T00:00:00.000Z",
+      "end_utc": "2007-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002190839194342097,
+        "pos_median_km": 0.001760368725545597,
+        "pos_max_km": 0.003413515902985723,
+        "vel_rmse_ms": 0.00192191597581279,
+        "vel_median_ms": 0.0017286688371879824,
+        "vel_max_ms": 0.0029199012565024286,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00022999908981567296,
+          "max_abs_km": 0.00042057020789223624,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002096934738421977,
+          "max_abs_km": 0.0033264963308498336,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005913894630010282,
+          "max_abs_km": 0.0010942560102023592,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 37.39671023664968,
+        "pos_median_km": 36.431483100767785,
+        "pos_max_km": 63.96162589736008,
+        "vel_rmse_ms": 32.4654622263085,
+        "vel_median_ms": 28.636394904485762,
+        "vel_max_ms": 53.70341042755942,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2007-07-15T00:00:00.000Z",
+      "end_utc": "2007-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004653928276970206,
+        "pos_median_km": 0.005219389672681755,
+        "pos_max_km": 0.007417758214289842,
+        "vel_rmse_ms": 0.00419981688597772,
+        "vel_median_ms": 0.004355964227600869,
+        "vel_max_ms": 0.006770292914423258,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007146417458614477,
+          "max_abs_km": 0.0013864046264616286,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0045836124547449005,
+          "max_abs_km": 0.00728495321181029,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00037260226376444744,
+          "max_abs_km": 0.0006724566039076456,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 123.50582097358894,
+        "pos_median_km": 123.14314805394551,
+        "pos_max_km": 207.81815121629333,
+        "vel_rmse_ms": 109.3251107345516,
+        "vel_median_ms": 99.85237699669939,
+        "vel_max_ms": 180.87780125219655,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2007-10-14T23:59:59.999Z",
+      "end_utc": "2007-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.001232757991205308,
+        "pos_median_km": 0.0006513706459129552,
+        "pos_max_km": 0.002168889545355393,
+        "vel_rmse_ms": 0.000992075355005127,
+        "vel_median_ms": 0.0007345879608573807,
+        "vel_max_ms": 0.0015832176799434482,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00017386123939542545,
+          "max_abs_km": 0.0002654496434545193,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0012118412493473457,
+          "max_abs_km": 0.002146497804252849,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00014458672379128688,
+          "max_abs_km": 0.00020835065992393854,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 45.7496715700686,
+        "pos_median_km": 41.609774586893266,
+        "pos_max_km": 79.15135093918941,
+        "vel_rmse_ms": 40.19090543394255,
+        "vel_median_ms": 37.352063630274635,
+        "vel_max_ms": 65.65622482681101,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2008-01-15T00:00:00.000Z",
+      "end_utc": "2008-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002182235373078732,
+        "pos_median_km": 0.0024216766524278563,
+        "pos_max_km": 0.003603036212053771,
+        "vel_rmse_ms": 0.001711039821776502,
+        "vel_median_ms": 0.0010792637779506297,
+        "vel_max_ms": 0.002697934148664929,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003777194804572323,
+          "max_abs_km": 0.0007070695724079884,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0021076974046610416,
+          "max_abs_km": 0.003532848148650987,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00042082165816923,
+          "max_abs_km": 0.0007896765789103933,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 6.8246202679614845,
+        "pos_median_km": 8.064511013306543,
+        "pos_max_km": 9.574743122709425,
+        "vel_rmse_ms": 6.162878946889912,
+        "vel_median_ms": 6.196840862353049,
+        "vel_max_ms": 7.822704697482689,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2008-04-15T00:00:00.000Z",
+      "end_utc": "2008-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004013151342801768,
+        "pos_median_km": 0.004461322463039711,
+        "pos_max_km": 0.006512630394414674,
+        "vel_rmse_ms": 0.0036122811899508187,
+        "vel_median_ms": 0.0037296381729773863,
+        "vel_max_ms": 0.006044346304789545,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005926550157175659,
+          "max_abs_km": 0.0011506029411097512,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003946896940531975,
+          "max_abs_km": 0.006404873819812922,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00041970021848431057,
+          "max_abs_km": 0.0008428483776998226,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 12.424366705342075,
+        "pos_median_km": 8.673760571212695,
+        "pos_max_km": 20.791235310277663,
+        "vel_rmse_ms": 10.57282816159023,
+        "vel_median_ms": 9.81902382474605,
+        "vel_max_ms": 18.081349066871365,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2008-07-15T00:00:00.000Z",
+      "end_utc": "2008-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002110243084287869,
+        "pos_median_km": 0.0019593505105684394,
+        "pos_max_km": 0.0037797864391852735,
+        "vel_rmse_ms": 0.001899158251269586,
+        "vel_median_ms": 0.0016752942694224498,
+        "vel_max_ms": 0.003348761643538384,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003262848724508459,
+          "max_abs_km": 0.0005568161178026395,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002078179732815492,
+          "max_abs_km": 0.0037275521594961076,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00016683241564349388,
+          "max_abs_km": 0.00028652440566204695,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 117.07740124681682,
+        "pos_median_km": 120.94061960876792,
+        "pos_max_km": 193.18181294089493,
+        "vel_rmse_ms": 103.19998024506226,
+        "vel_median_ms": 98.72236262526391,
+        "vel_max_ms": 165.70547025325794,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2008-10-14T23:59:59.999Z",
+      "end_utc": "2008-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0008744981492855642,
+        "pos_median_km": 0.0006502194028698489,
+        "pos_max_km": 0.0014857959725524306,
+        "vel_rmse_ms": 0.0007139345238507695,
+        "vel_median_ms": 0.0004209584786758832,
+        "vel_max_ms": 0.0013017590799239756,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00014831647147976442,
+          "max_abs_km": 0.0002723178603304899,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0008322149684673914,
+          "max_abs_km": 0.0014844193345684429,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00022398098948457181,
+          "max_abs_km": 0.0004865243340509982,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 17.238311994497842,
+        "pos_median_km": 18.98899822474735,
+        "pos_max_km": 27.28969624678171,
+        "vel_rmse_ms": 16.009601827101704,
+        "vel_median_ms": 14.595298552807092,
+        "vel_max_ms": 27.12417226415437,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2009-01-15T00:00:00.000Z",
+      "end_utc": "2009-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0025795587732950053,
+        "pos_median_km": 0.002429811924375198,
+        "pos_max_km": 0.0043555908070001745,
+        "vel_rmse_ms": 0.0022229519805374723,
+        "vel_median_ms": 0.0021242381927530315,
+        "vel_max_ms": 0.003423749687436498,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00041620711725338277,
+          "max_abs_km": 0.0005944994729495778,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002519351989039286,
+          "max_abs_km": 0.00427478979993062,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00036573303891588996,
+          "max_abs_km": 0.0007333124002933301,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 19.125804075100053,
+        "pos_median_km": 17.286181006671832,
+        "pos_max_km": 35.07692277444711,
+        "vel_rmse_ms": 16.88003977552443,
+        "vel_median_ms": 11.515060512948992,
+        "vel_max_ms": 31.401405987639333,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2009-04-15T00:00:00.000Z",
+      "end_utc": "2009-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0019053547818085018,
+        "pos_median_km": 0.0016492154460912315,
+        "pos_max_km": 0.0037968732867502174,
+        "vel_rmse_ms": 0.001695387490971255,
+        "vel_median_ms": 0.0013070590046097088,
+        "vel_max_ms": 0.0032726751833316386,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003827913640114775,
+          "max_abs_km": 0.0008078840667576355,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0018088962344155297,
+          "max_abs_km": 0.0035917713757274597,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00046015435379454233,
+          "max_abs_km": 0.0009288425457640364,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 6.140234033426987,
+        "pos_median_km": 6.959505787497792,
+        "pos_max_km": 9.103043966685913,
+        "vel_rmse_ms": 4.716140435560473,
+        "vel_median_ms": 4.693512833853409,
+        "vel_max_ms": 6.462282169374853,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2009-07-15T00:00:00.000Z",
+      "end_utc": "2009-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0016149435824231934,
+        "pos_median_km": 0.0008890017247589907,
+        "pos_max_km": 0.0032754437460549885,
+        "vel_rmse_ms": 0.0013366626931498378,
+        "vel_median_ms": 0.0008373290348981812,
+        "vel_max_ms": 0.002631228098183643,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0002520017887071527,
+          "max_abs_km": 0.0005379705937367718,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.001516288906276797,
+          "max_abs_km": 0.0032150242926651156,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004953845229719713,
+          "max_abs_km": 0.0008715821733996324,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 30.334849976519834,
+        "pos_median_km": 33.111172757791664,
+        "pos_max_km": 46.56657881995397,
+        "vel_rmse_ms": 26.94477984364792,
+        "vel_median_ms": 26.097421709924575,
+        "vel_max_ms": 42.994035348515865,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2009-10-14T23:59:59.999Z",
+      "end_utc": "2009-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0048480064453826945,
+        "pos_median_km": 0.005190368998215982,
+        "pos_max_km": 0.007165867988204712,
+        "vel_rmse_ms": 0.0037230431926832674,
+        "vel_median_ms": 0.003001014800738569,
+        "vel_max_ms": 0.005917205442498212,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0012016542117401477,
+          "max_abs_km": 0.002873357203362908,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004609289990429696,
+          "max_abs_km": 0.007151447416042574,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0009020196416951916,
+          "max_abs_km": 0.0023333010551803467,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 18.84324423847945,
+        "pos_median_km": 17.619156734395823,
+        "pos_max_km": 30.914523036865194,
+        "vel_rmse_ms": 17.868773742217044,
+        "vel_median_ms": 13.194721165669632,
+        "vel_max_ms": 32.47759976539258,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2010-01-15T00:00:00.000Z",
+      "end_utc": "2010-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0023201367467261553,
+        "pos_median_km": 0.0016040265254306139,
+        "pos_max_km": 0.004539672392388394,
+        "vel_rmse_ms": 0.0019536991676692137,
+        "vel_median_ms": 0.0015804118407864362,
+        "vel_max_ms": 0.003484163797389254,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003765247465310189,
+          "max_abs_km": 0.0007023141721249347,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002279260723912732,
+          "max_abs_km": 0.004505356732368062,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002150213737924423,
+          "max_abs_km": 0.00034389424337232194,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 83.91497778621165,
+        "pos_median_km": 85.71976292756366,
+        "pos_max_km": 138.0229459437722,
+        "vel_rmse_ms": 75.22296662699632,
+        "vel_median_ms": 67.25705460172716,
+        "vel_max_ms": 126.20251015949938,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2010-04-15T00:00:00.000Z",
+      "end_utc": "2010-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.000905214599144448,
+        "pos_median_km": 0.0005568985936987052,
+        "pos_max_km": 0.0016878051285170743,
+        "vel_rmse_ms": 0.0006167884627946965,
+        "vel_median_ms": 0.0004978440105561596,
+        "vel_max_ms": 0.0011426014330870955,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00023130357796011472,
+          "max_abs_km": 0.00036214705585212544,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0007629586632299894,
+          "max_abs_km": 0.001438685189104323,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00042872625710282844,
+          "max_abs_km": 0.0008460336964281161,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 27.264329478753353,
+        "pos_median_km": 28.948809649847092,
+        "pos_max_km": 45.008233630055514,
+        "vel_rmse_ms": 25.005377180723187,
+        "vel_median_ms": 22.14125739863858,
+        "vel_max_ms": 43.05557916953298,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2010-07-15T00:00:00.000Z",
+      "end_utc": "2010-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.034709689778211046,
+        "pos_median_km": 0.005771911474749365,
+        "pos_max_km": 0.08737602967180515,
+        "vel_rmse_ms": 0.03102375935588992,
+        "vel_median_ms": 0.004813416657134984,
+        "vel_max_ms": 0.07754620414526531,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.01799784974817516,
+          "max_abs_km": 0.04257366945467564,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.029168058333648564,
+          "max_abs_km": 0.07628046017616517,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00548309602201481,
+          "max_abs_km": 0.01350544486603818,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 46.20431121939437,
+        "pos_median_km": 42.06605686749453,
+        "pos_max_km": 77.19085688180262,
+        "vel_rmse_ms": 40.27269743712314,
+        "vel_median_ms": 38.5054304466379,
+        "vel_max_ms": 62.592700336951964,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2010-10-14T23:59:59.999Z",
+      "end_utc": "2010-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0021710090102823863,
+        "pos_median_km": 0.002354040679781565,
+        "pos_max_km": 0.003467840244588896,
+        "vel_rmse_ms": 0.0019370523650620768,
+        "vel_median_ms": 0.002127599164943613,
+        "vel_max_ms": 0.0026779533483352186,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003033241359400271,
+          "max_abs_km": 0.0004708463619097304,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0021185780336002765,
+          "max_abs_km": 0.0034526273224327756,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003645568636439702,
+          "max_abs_km": 0.0005168868917940412,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 44.22597090407706,
+        "pos_median_km": 47.15471089075408,
+        "pos_max_km": 73.25039215423257,
+        "vel_rmse_ms": 40.04331646313433,
+        "vel_median_ms": 35.07758795216495,
+        "vel_max_ms": 68.19102417141114,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2011-01-15T00:00:00.000Z",
+      "end_utc": "2011-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004934474819148475,
+        "pos_median_km": 0.005428013286093673,
+        "pos_max_km": 0.007558427108751655,
+        "vel_rmse_ms": 0.004410754055498945,
+        "vel_median_ms": 0.004666524038681888,
+        "vel_max_ms": 0.006826961270830647,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007321221567686156,
+          "max_abs_km": 0.0012819748106833889,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00485937669903972,
+          "max_abs_km": 0.007426288541869086,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00044665085380941915,
+          "max_abs_km": 0.0007613395788949001,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 118.47198757981798,
+        "pos_median_km": 125.2565446685561,
+        "pos_max_km": 194.76813439575116,
+        "vel_rmse_ms": 104.59754563393942,
+        "vel_median_ms": 101.62718965264126,
+        "vel_max_ms": 167.8941733391017,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2011-04-15T00:00:00.000Z",
+      "end_utc": "2011-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00433280749379649,
+        "pos_median_km": 0.0038605708472838653,
+        "pos_max_km": 0.006852504826775874,
+        "vel_rmse_ms": 0.00389645324065995,
+        "vel_median_ms": 0.004223100568125225,
+        "vel_max_ms": 0.00623029799373451,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0008576695413725431,
+          "max_abs_km": 0.0016765192178929667,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004236502898232742,
+          "max_abs_km": 0.006634040821837579,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002994443677319854,
+          "max_abs_km": 0.0005236767361779149,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 121.54601347667797,
+        "pos_median_km": 127.33718326970532,
+        "pos_max_km": 201.1132952656087,
+        "vel_rmse_ms": 107.81054160230762,
+        "vel_median_ms": 101.13391937725082,
+        "vel_max_ms": 176.74476896072096,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2011-07-15T00:00:00.000Z",
+      "end_utc": "2011-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.000995966246044,
+        "pos_median_km": 0.0006489162210925947,
+        "pos_max_km": 0.0018862461609741655,
+        "vel_rmse_ms": 0.0008293844964979631,
+        "vel_median_ms": 0.0006993844090483341,
+        "vel_max_ms": 0.0012680910140863322,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0002681209322290865,
+          "max_abs_km": 0.00043835584502760786,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0009268379532710099,
+          "max_abs_km": 0.0018674353617195865,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002470452131412156,
+          "max_abs_km": 0.00053377727048881,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 44.15012536306743,
+        "pos_median_km": 46.12918722686029,
+        "pos_max_km": 74.57632108122823,
+        "vel_rmse_ms": 38.73908276703657,
+        "vel_median_ms": 35.19680880780109,
+        "vel_max_ms": 65.1104147454237,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2011-10-14T23:59:59.999Z",
+      "end_utc": "2011-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.015772177428936916,
+        "pos_median_km": 0.0140767730714693,
+        "pos_max_km": 0.02668304577698754,
+        "vel_rmse_ms": 0.01363744395710999,
+        "vel_median_ms": 0.013597777281532258,
+        "vel_max_ms": 0.02210660906300838,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0025314840431537693,
+          "max_abs_km": 0.003576581493425,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.01547886345098222,
+          "max_abs_km": 0.026394487346778187,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0016607093830564152,
+          "max_abs_km": 0.002291934253316644,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 59.640562868831516,
+        "pos_median_km": 55.72580276914665,
+        "pos_max_km": 101.18090558967701,
+        "vel_rmse_ms": 52.13572182080515,
+        "vel_median_ms": 50.7702195902012,
+        "vel_max_ms": 82.93775096757706,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2012-01-15T00:00:00.000Z",
+      "end_utc": "2012-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.01325387335851297,
+        "pos_median_km": 0.00353904750419908,
+        "pos_max_km": 0.023828770081975783,
+        "vel_rmse_ms": 0.011165846298579614,
+        "vel_median_ms": 0.005360393280219198,
+        "vel_max_ms": 0.020106568217897056,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00198911821878939,
+          "max_abs_km": 0.004369746705177318,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.01310284770019056,
+          "max_abs_km": 0.023822964397911865,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00015475742564061628,
+          "max_abs_km": 0.00033203997022080746,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 8.513458356912471,
+        "pos_median_km": 7.117580431043802,
+        "pos_max_km": 11.918392593047766,
+        "vel_rmse_ms": 8.604433415589698,
+        "vel_median_ms": 6.711805126488726,
+        "vel_max_ms": 15.438832256222986,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2012-04-15T00:00:00.000Z",
+      "end_utc": "2012-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.006077979074060925,
+        "pos_median_km": 0.0013173180755214654,
+        "pos_max_km": 0.0154851068516601,
+        "vel_rmse_ms": 0.006494483305090385,
+        "vel_median_ms": 0.0011752446614042697,
+        "vel_max_ms": 0.016159374971310043,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.003107235533556487,
+          "max_abs_km": 0.008193960719717324,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005216961827983804,
+          "max_abs_km": 0.013131838666957833,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00026500235675617367,
+          "max_abs_km": 0.0004498390334900709,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 24.343948409928856,
+        "pos_median_km": 21.553686436171397,
+        "pos_max_km": 40.7993414203956,
+        "vel_rmse_ms": 20.7657790054765,
+        "vel_median_ms": 20.589433827289522,
+        "vel_max_ms": 33.15631475390154,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2012-07-15T00:00:00.000Z",
+      "end_utc": "2012-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004547825950914882,
+        "pos_median_km": 0.004500077371119902,
+        "pos_max_km": 0.007801090384026014,
+        "vel_rmse_ms": 0.004033374353696529,
+        "vel_median_ms": 0.0038154357070590748,
+        "vel_max_ms": 0.006682793520871369,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006223031779181996,
+          "max_abs_km": 0.001030827081358267,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004482704880148732,
+          "max_abs_km": 0.007696845743531279,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000448125643161035,
+          "max_abs_km": 0.000743621078484175,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 10.686961036294113,
+        "pos_median_km": 10.713107606387357,
+        "pos_max_km": 18.2800165808524,
+        "vel_rmse_ms": 9.773835513620405,
+        "vel_median_ms": 7.248113918487758,
+        "vel_max_ms": 17.517312164125133,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2012-10-14T23:59:59.999Z",
+      "end_utc": "2012-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.0025478065014796878,
+        "pos_median_km": 0.0023883070665361335,
+        "pos_max_km": 0.0038614776099750543,
+        "vel_rmse_ms": 0.002254748860916969,
+        "vel_median_ms": 0.002039994389522069,
+        "vel_max_ms": 0.0033542593773529315,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00026446434097237274,
+          "max_abs_km": 0.0004338661658639917,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002497190696713731,
+          "max_abs_km": 0.0038176028559698196,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00043059865952253606,
+          "max_abs_km": 0.0007089376992389042,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 74.56795454416606,
+        "pos_median_km": 76.80890025512379,
+        "pos_max_km": 123.75678936537831,
+        "vel_rmse_ms": 67.05642009619709,
+        "vel_median_ms": 58.80610705262483,
+        "vel_max_ms": 113.53586770136131,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2013-01-15T00:00:00.000Z",
+      "end_utc": "2013-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.01486216417678224,
+        "pos_median_km": 0.015746442261408984,
+        "pos_max_km": 0.021511380868993613,
+        "vel_rmse_ms": 0.013241757180544236,
+        "vel_median_ms": 0.016242569292002806,
+        "vel_max_ms": 0.018585020611200914,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005389095391582781,
+          "max_abs_km": 0.0010237924591507464,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.01392009656498863,
+          "max_abs_km": 0.020077815749955645,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.005179228914387282,
+          "max_abs_km": 0.008844192642864967,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 129.79333636396004,
+        "pos_median_km": 133.9086443654223,
+        "pos_max_km": 217.4646615246402,
+        "vel_rmse_ms": 115.62188581308169,
+        "vel_median_ms": 107.2714656103304,
+        "vel_max_ms": 192.99162495472555,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2013-04-15T00:00:00.000Z",
+      "end_utc": "2013-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.007316641302690544,
+        "pos_median_km": 0.007393523000781831,
+        "pos_max_km": 0.012101072313190932,
+        "vel_rmse_ms": 0.006194455047169362,
+        "vel_median_ms": 0.005946291095368913,
+        "vel_max_ms": 0.009594514612116438,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0011309426559593732,
+          "max_abs_km": 0.001846037475851308,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.007225142397469724,
+          "max_abs_km": 0.01205853850828257,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00022699338636664353,
+          "max_abs_km": 0.0004127092824781083,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 75.37192140518138,
+        "pos_median_km": 82.29263225148001,
+        "pos_max_km": 124.00866610981066,
+        "vel_rmse_ms": 67.40204647337019,
+        "vel_median_ms": 63.124614811039095,
+        "vel_max_ms": 112.02371273379775,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2013-07-15T00:00:00.000Z",
+      "end_utc": "2013-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.009097937052723446,
+        "pos_median_km": 0.009223639812277269,
+        "pos_max_km": 0.014729898430578621,
+        "vel_rmse_ms": 0.007735823030862387,
+        "vel_median_ms": 0.007822045435914127,
+        "vel_max_ms": 0.011802688666378916,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0013266267328133517,
+          "max_abs_km": 0.0022105741456577305,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.008973016845750501,
+          "max_abs_km": 0.014685347194296455,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000705328868671137,
+          "max_abs_km": 0.0011320126475031834,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 121.850500251738,
+        "pos_median_km": 126.3378349359143,
+        "pos_max_km": 201.02094049716857,
+        "vel_rmse_ms": 107.68562258158394,
+        "vel_median_ms": 102.39441905560996,
+        "vel_max_ms": 174.09869312809434,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2013-10-14T23:59:59.999Z",
+      "end_utc": "2013-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.005187364351408887,
+        "pos_median_km": 0.004648153426318501,
+        "pos_max_km": 0.009555273389653845,
+        "vel_rmse_ms": 0.004912797506895391,
+        "vel_median_ms": 0.003898717621111225,
+        "vel_max_ms": 0.009510317143974191,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0010321138890186138,
+          "max_abs_km": 0.002314817536923363,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0050627577987687215,
+          "max_abs_km": 0.009238428453928974,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004604055878995204,
+          "max_abs_km": 0.0007722104787002537,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 108.04630734986345,
+        "pos_median_km": 115.10745336176502,
+        "pos_max_km": 177.18409521683495,
+        "vel_rmse_ms": 96.0538196409459,
+        "vel_median_ms": 90.36802800288689,
+        "vel_max_ms": 157.5965964486962,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2014-01-15T00:00:00.000Z",
+      "end_utc": "2014-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002427819807327414,
+        "pos_median_km": 0.0017377852555974468,
+        "pos_max_km": 0.004677175515052773,
+        "vel_rmse_ms": 0.0020826382155105377,
+        "vel_median_ms": 0.00155201899840529,
+        "vel_max_ms": 0.003778972132987406,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003498629214186208,
+          "max_abs_km": 0.0006260476838471794,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0023841309280239384,
+          "max_abs_km": 0.004639469970990886,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00029635227535395166,
+          "max_abs_km": 0.0005204355023092917,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 94.33937142282633,
+        "pos_median_km": 99.88972047835765,
+        "pos_max_km": 157.3662192052065,
+        "vel_rmse_ms": 84.24032468306906,
+        "vel_median_ms": 77.11723068639817,
+        "vel_max_ms": 141.16057258481976,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2014-04-15T00:00:00.000Z",
+      "end_utc": "2014-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00307312237400213,
+        "pos_median_km": 0.002994973463850043,
+        "pos_max_km": 0.004893718778165875,
+        "vel_rmse_ms": 0.002763324421197098,
+        "vel_median_ms": 0.0025686669665574264,
+        "vel_max_ms": 0.004476166299903251,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003162627792265392,
+          "max_abs_km": 0.000538308278715428,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0030342599362352344,
+          "max_abs_km": 0.004810457153400898,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003705747150388703,
+          "max_abs_km": 0.0007198678018454977,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 14.469818042699968,
+        "pos_median_km": 15.452518950060895,
+        "pos_max_km": 20.93844592276178,
+        "vel_rmse_ms": 12.301476532534476,
+        "vel_median_ms": 12.130098591203636,
+        "vel_max_ms": 15.781316572269013,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2014-07-15T00:00:00.000Z",
+      "end_utc": "2014-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.005026494972384338,
+        "pos_median_km": 0.005175168337649653,
+        "pos_max_km": 0.008500573310637529,
+        "vel_rmse_ms": 0.004444213223654618,
+        "vel_median_ms": 0.004392171450404494,
+        "vel_max_ms": 0.00740322751185267,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007605383744936833,
+          "max_abs_km": 0.0012727152092320332,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0049521453186326305,
+          "max_abs_km": 0.008387678069599102,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004043387583109577,
+          "max_abs_km": 0.000765197137202257,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 95.53399090936134,
+        "pos_median_km": 94.25114601566058,
+        "pos_max_km": 162.85418791710694,
+        "vel_rmse_ms": 84.65260227471819,
+        "vel_median_ms": 78.9267786397495,
+        "vel_max_ms": 141.1446074402369,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2014-10-14T23:59:59.999Z",
+      "end_utc": "2014-10-15T02:59:59.999Z",
+      "hpop": {
+        "pos_rmse_km": 0.009758137844021249,
+        "pos_median_km": 0.004274869344239099,
+        "pos_max_km": 0.02149114753534517,
+        "vel_rmse_ms": 0.008188590426599087,
+        "vel_median_ms": 0.00344183423002826,
+        "vel_max_ms": 0.016690848215639018,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0019173188819762341,
+          "max_abs_km": 0.004025439806849987,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.009562319616624737,
+          "max_abs_km": 0.021288801752820684,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00032739278741412975,
+          "max_abs_km": 0.0007147488869755705,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 119.78698471544425,
+        "pos_median_km": 123.01449714862473,
+        "pos_max_km": 199.71379484958865,
+        "vel_rmse_ms": 105.8879299658423,
+        "vel_median_ms": 100.29197316703309,
+        "vel_max_ms": 172.32219935128305,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2015-01-15T00:00:00.000Z",
+      "end_utc": "2015-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0017928660884937915,
+        "pos_median_km": 0.001313497335758779,
+        "pos_max_km": 0.0030750070606022396,
+        "vel_rmse_ms": 0.0014791695633422073,
+        "vel_median_ms": 0.00154892091934447,
+        "vel_max_ms": 0.0022812122317864224,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00041421269239093117,
+          "max_abs_km": 0.000554787244266999,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0017137951926425306,
+          "max_abs_km": 0.0029589064322599894,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003251195078869219,
+          "max_abs_km": 0.0006266994985499149,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 36.39785318569123,
+        "pos_median_km": 33.61971141613836,
+        "pos_max_km": 61.27342473736862,
+        "vel_rmse_ms": 32.061969453853806,
+        "vel_median_ms": 29.302699454523093,
+        "vel_max_ms": 50.10240863148327,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2015-04-15T00:00:00.000Z",
+      "end_utc": "2015-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0006545205070496121,
+        "pos_median_km": 0.0005294957158442855,
+        "pos_max_km": 0.0010827489999948176,
+        "vel_rmse_ms": 0.0006100063244465943,
+        "vel_median_ms": 0.0004995936122910701,
+        "vel_max_ms": 0.0009869087399873838,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 9.184494353578337e-05,
+          "max_abs_km": 0.00022093305140349288,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.000537218782595543,
+          "max_abs_km": 0.0009418467390268904,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00036243286291664096,
+          "max_abs_km": 0.0006209724154220405,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 59.594460525859965,
+        "pos_median_km": 57.46041136753171,
+        "pos_max_km": 99.30827341024683,
+        "vel_rmse_ms": 52.41051579875452,
+        "vel_median_ms": 51.74445508873138,
+        "vel_max_ms": 83.52809174574242,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2015-07-15T00:00:00.000Z",
+      "end_utc": "2015-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0017860002053372778,
+        "pos_median_km": 0.001917843256193702,
+        "pos_max_km": 0.0025494099872500667,
+        "vel_rmse_ms": 0.0016390092744938767,
+        "vel_median_ms": 0.0015161410399493638,
+        "vel_max_ms": 0.0028657600825380794,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00019093391201317446,
+          "max_abs_km": 0.0003261719627333508,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0016948500760100745,
+          "max_abs_km": 0.002502848986559089,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005299284806054386,
+          "max_abs_km": 0.001228310475971109,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 125.0672480694346,
+        "pos_median_km": 127.93661899456508,
+        "pos_max_km": 208.28222808461788,
+        "vel_rmse_ms": 110.781035966202,
+        "vel_median_ms": 103.74304807460439,
+        "vel_max_ms": 182.61709893834248,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2015-10-15T00:00:00.000Z",
+      "end_utc": "2015-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0004522163171825375,
+        "pos_median_km": 0.0003622631603725597,
+        "pos_max_km": 0.0009191063963139245,
+        "vel_rmse_ms": 0.0003096306475420165,
+        "vel_median_ms": 0.0002678741742795281,
+        "vel_max_ms": 0.0005075262548192097,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00010335295404553452,
+          "max_abs_km": 0.00020106819663951174,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0003198193406556697,
+          "max_abs_km": 0.0007496668746504612,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00030254479628440443,
+          "max_abs_km": 0.0005241324022827104,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 7.228891437714431,
+        "pos_median_km": 7.677587979201805,
+        "pos_max_km": 10.945470845197654,
+        "vel_rmse_ms": 6.900834308470212,
+        "vel_median_ms": 7.278954146278138,
+        "vel_max_ms": 10.368836192173463,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2016-01-15T00:00:00.000Z",
+      "end_utc": "2016-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0018480783132394983,
+        "pos_median_km": 0.00174825462475165,
+        "pos_max_km": 0.0035382799319120363,
+        "vel_rmse_ms": 0.0014773237629383711,
+        "vel_median_ms": 0.0013794652867760613,
+        "vel_max_ms": 0.0024166569651682492,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003997178478839127,
+          "max_abs_km": 0.000705208317171149,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0017889817234419242,
+          "max_abs_km": 0.003473007413293572,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00023486908510905974,
+          "max_abs_km": 0.00044938811469968974,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 13.219900728524324,
+        "pos_median_km": 11.322335542411901,
+        "pos_max_km": 23.64660326184574,
+        "vel_rmse_ms": 12.241082597827678,
+        "vel_median_ms": 6.455546576700017,
+        "vel_max_ms": 23.55610791208758,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2016-04-15T00:00:00.000Z",
+      "end_utc": "2016-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0014681457365035018,
+        "pos_median_km": 0.0017038066522243498,
+        "pos_max_km": 0.002108140910188959,
+        "vel_rmse_ms": 0.0012248644692002123,
+        "vel_median_ms": 0.0014049641113601295,
+        "vel_max_ms": 0.0016913717194480791,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00021591862809118947,
+          "max_abs_km": 0.00044900667181264274,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.001365245382284364,
+          "max_abs_km": 0.002098697468947591,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004949101896383312,
+          "max_abs_km": 0.0011415262038157055,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 9.697771748785016,
+        "pos_median_km": 9.644276840454653,
+        "pos_max_km": 15.051552305637,
+        "vel_rmse_ms": 9.162673817702268,
+        "vel_median_ms": 9.028682994169792,
+        "vel_max_ms": 14.081876910841949,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2016-07-15T00:00:00.000Z",
+      "end_utc": "2016-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003737249540270698,
+        "pos_median_km": 0.0031372572417704536,
+        "pos_max_km": 0.00677466779075748,
+        "vel_rmse_ms": 0.0033289221968257785,
+        "vel_median_ms": 0.0030608788617930804,
+        "vel_max_ms": 0.00590214075717093,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006685516401386478,
+          "max_abs_km": 0.0012822330162991348,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0036434298913485554,
+          "max_abs_km": 0.006628201751297205,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004954709452120453,
+          "max_abs_km": 0.0007778291068210926,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 118.51494122000057,
+        "pos_median_km": 122.35730102792597,
+        "pos_max_km": 199.17779784394756,
+        "vel_rmse_ms": 105.33777309272025,
+        "vel_median_ms": 99.18652907733707,
+        "vel_max_ms": 175.4378843325906,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2016-10-15T00:00:00.000Z",
+      "end_utc": "2016-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0029055133983810996,
+        "pos_median_km": 0.0027867056948041426,
+        "pos_max_km": 0.00406391753334213,
+        "vel_rmse_ms": 0.0026493439060606317,
+        "vel_median_ms": 0.002665873164281691,
+        "vel_max_ms": 0.004198899953031396,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0004424748631530458,
+          "max_abs_km": 0.0007912700870939587,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002837945359047236,
+          "max_abs_km": 0.00397660352123186,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00043850911360202765,
+          "max_abs_km": 0.0008582897725407056,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 21.897385820439567,
+        "pos_median_km": 22.002142848168663,
+        "pos_max_km": 32.3018667515754,
+        "vel_rmse_ms": 19.597969791822607,
+        "vel_median_ms": 18.427265266481204,
+        "vel_max_ms": 31.17689713946578,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2017-01-15T00:00:00.000Z",
+      "end_utc": "2017-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004971670748836954,
+        "pos_median_km": 0.005392114236697607,
+        "pos_max_km": 0.007949069506878553,
+        "vel_rmse_ms": 0.004451750609762499,
+        "vel_median_ms": 0.004480471481965551,
+        "vel_max_ms": 0.007104816979256961,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006312047981070804,
+          "max_abs_km": 0.0010323726965000436,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004913347399427474,
+          "max_abs_km": 0.007873401350241121,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00042202828131167515,
+          "max_abs_km": 0.0007801887758664009,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 127.99807177650796,
+        "pos_median_km": 128.2769075831943,
+        "pos_max_km": 215.63061689546578,
+        "vel_rmse_ms": 113.34607094604702,
+        "vel_median_ms": 103.78651992592383,
+        "vel_max_ms": 187.97381752583465,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2017-04-15T00:00:00.000Z",
+      "end_utc": "2017-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002211158967879799,
+        "pos_median_km": 0.0019460518898466572,
+        "pos_max_km": 0.003441389649504503,
+        "vel_rmse_ms": 0.001930488431320386,
+        "vel_median_ms": 0.0018574968827176166,
+        "vel_max_ms": 0.002990356557776169,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003083619043840081,
+          "max_abs_km": 0.0004371262120269307,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002033675875555867,
+          "max_abs_km": 0.0032697245428489554,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0008113564878288716,
+          "max_abs_km": 0.0015072378790480989,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 4.867494128764999,
+        "pos_median_km": 4.730977409485435,
+        "pos_max_km": 6.683174126154577,
+        "vel_rmse_ms": 4.951492527806577,
+        "vel_median_ms": 4.92398903125352,
+        "vel_max_ms": 6.60459004587406,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2017-07-15T00:00:00.000Z",
+      "end_utc": "2017-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003170206510102316,
+        "pos_median_km": 0.002749608029365897,
+        "pos_max_km": 0.005687347255541612,
+        "vel_rmse_ms": 0.002687012093629883,
+        "vel_median_ms": 0.0024131104124657157,
+        "vel_max_ms": 0.004498608809552627,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0004024968355733813,
+          "max_abs_km": 0.0006970167407798636,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0031173796663904203,
+          "max_abs_km": 0.005651571589502262,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00041249197522384376,
+          "max_abs_km": 0.000787850925154539,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 18.92965563144729,
+        "pos_median_km": 18.359748180499867,
+        "pos_max_km": 32.10244926275036,
+        "vel_rmse_ms": 16.56007347076467,
+        "vel_median_ms": 14.567067323211099,
+        "vel_max_ms": 28.0472259142483,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2017-10-15T00:00:00.000Z",
+      "end_utc": "2017-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004608464749780978,
+        "pos_median_km": 0.0051470562310748195,
+        "pos_max_km": 0.007253318284994069,
+        "vel_rmse_ms": 0.004082542767233472,
+        "vel_median_ms": 0.004079361027847881,
+        "vel_max_ms": 0.006658920368870993,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005740066492676699,
+          "max_abs_km": 0.0009819979844635717,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004564568563840498,
+          "max_abs_km": 0.007209607218980088,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002705134794597865,
+          "max_abs_km": 0.0005253313167781982,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 67.11653275499063,
+        "pos_median_km": 64.21553513398493,
+        "pos_max_km": 112.31068691023886,
+        "vel_rmse_ms": 58.75930456045355,
+        "vel_median_ms": 58.3301304004606,
+        "vel_max_ms": 93.7385037694247,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2018-01-15T00:00:00.000Z",
+      "end_utc": "2018-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.006650319464501691,
+        "pos_median_km": 0.0015557629201422376,
+        "pos_max_km": 0.011916596074409163,
+        "vel_rmse_ms": 0.005160733921522967,
+        "vel_median_ms": 0.0016454235086174598,
+        "vel_max_ms": 0.00904755641642317,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0013418773856279781,
+          "max_abs_km": 0.002950336121692692,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.006436404612713294,
+          "max_abs_km": 0.011759122579341771,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0009994046844563587,
+          "max_abs_km": 0.0015700681736430582,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 92.963830852724,
+        "pos_median_km": 98.72534944928323,
+        "pos_max_km": 150.17385109829868,
+        "vel_rmse_ms": 82.88741446855276,
+        "vel_median_ms": 77.50054094132831,
+        "vel_max_ms": 135.72218937173776,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2018-04-15T00:00:00.000Z",
+      "end_utc": "2018-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0014862106721717223,
+        "pos_median_km": 0.0010038965553251463,
+        "pos_max_km": 0.002368590731122957,
+        "vel_rmse_ms": 0.0011739462835968755,
+        "vel_median_ms": 0.000950852141166384,
+        "vel_max_ms": 0.002054964913756999,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006090176901729339,
+          "max_abs_km": 0.0011267083553496322,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00130073720732992,
+          "max_abs_km": 0.002316109702720921,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000382102515826718,
+          "max_abs_km": 0.0005871221263006657,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 85.82325530223798,
+        "pos_median_km": 90.75269597729408,
+        "pos_max_km": 140.21399491346605,
+        "vel_rmse_ms": 77.11019675107526,
+        "vel_median_ms": 69.4234118469212,
+        "vel_max_ms": 129.2924203926959,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2018-07-15T00:00:00.000Z",
+      "end_utc": "2018-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002779669866017014,
+        "pos_median_km": 0.0017176921540540328,
+        "pos_max_km": 0.005991877376058311,
+        "vel_rmse_ms": 0.0025996835732377426,
+        "vel_median_ms": 0.0016268799818221487,
+        "vel_max_ms": 0.00561507761403581,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0008680829899348989,
+          "max_abs_km": 0.0019145934329391676,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002623649196066158,
+          "max_abs_km": 0.005674701532163172,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00029910095722035274,
+          "max_abs_km": 0.000525460632808521,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 32.637081222751995,
+        "pos_median_km": 35.25982696230055,
+        "pos_max_km": 53.6497926319973,
+        "vel_rmse_ms": 29.14581527572314,
+        "vel_median_ms": 25.744681621646276,
+        "vel_max_ms": 49.63370156894309,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2018-10-15T00:00:00.000Z",
+      "end_utc": "2018-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0035485471656699352,
+        "pos_median_km": 0.0025557925776348417,
+        "pos_max_km": 0.0055298473228941524,
+        "vel_rmse_ms": 0.002719268524091671,
+        "vel_median_ms": 0.002115782285296916,
+        "vel_max_ms": 0.004719092233807396,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0009423946402951729,
+          "max_abs_km": 0.001973081892639538,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0033833169060305817,
+          "max_abs_km": 0.005511775943084351,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005071942845643226,
+          "max_abs_km": 0.0010665273828764856,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 9.377302993439063,
+        "pos_median_km": 9.46104960042622,
+        "pos_max_km": 13.49176676732967,
+        "vel_rmse_ms": 7.215412712548288,
+        "vel_median_ms": 7.72427553648733,
+        "vel_max_ms": 10.058519742356971,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2019-01-15T00:00:00.000Z",
+      "end_utc": "2019-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003937869487637863,
+        "pos_median_km": 0.00446463570418629,
+        "pos_max_km": 0.005870021265818569,
+        "vel_rmse_ms": 0.003615033871010031,
+        "vel_median_ms": 0.003639053040799649,
+        "vel_max_ms": 0.005865108718318422,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005553796779581771,
+          "max_abs_km": 0.0009613551349300278,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0038587164879860746,
+          "max_abs_km": 0.005713847631704827,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005555866991971452,
+          "max_abs_km": 0.0009406865617021781,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 31.124282333609422,
+        "pos_median_km": 33.44816185943592,
+        "pos_max_km": 48.39602425996311,
+        "vel_rmse_ms": 27.12337430468958,
+        "vel_median_ms": 28.496281277651654,
+        "vel_max_ms": 41.27157521900044,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2019-04-15T00:00:00.000Z",
+      "end_utc": "2019-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003324376833113399,
+        "pos_median_km": 0.0035611815366624125,
+        "pos_max_km": 0.004697932397450307,
+        "vel_rmse_ms": 0.0026655576907910067,
+        "vel_median_ms": 0.0027632886051436457,
+        "vel_max_ms": 0.003799020692723955,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006258989063993987,
+          "max_abs_km": 0.0012892592096906317,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003253128868240873,
+          "max_abs_km": 0.004693810637426309,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00027728046113450854,
+          "max_abs_km": 0.00045789765463155824,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 76.4687031685585,
+        "pos_median_km": 79.3441799935397,
+        "pos_max_km": 128.80809835294355,
+        "vel_rmse_ms": 68.63630821069557,
+        "vel_median_ms": 60.998915435482694,
+        "vel_max_ms": 117.0768040460005,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2019-07-15T00:00:00.000Z",
+      "end_utc": "2019-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0010303815458260488,
+        "pos_median_km": 0.0005396613698744878,
+        "pos_max_km": 0.0018833036879824015,
+        "vel_rmse_ms": 0.0007809191215503276,
+        "vel_median_ms": 0.0005562673008588076,
+        "vel_max_ms": 0.0013126138937191662,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00022871345536605039,
+          "max_abs_km": 0.0003427999638084322,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0008980735204381655,
+          "max_abs_km": 0.0017066022689676092,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00045037788267320516,
+          "max_abs_km": 0.0007189086600783582,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 25.205663706202504,
+        "pos_median_km": 26.829972434198034,
+        "pos_max_km": 38.36348165652152,
+        "vel_rmse_ms": 23.31101046035832,
+        "vel_median_ms": 20.91657393982781,
+        "vel_max_ms": 39.26751309704348,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2019-10-15T00:00:00.000Z",
+      "end_utc": "2019-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004022877932553085,
+        "pos_median_km": 0.003859681454644503,
+        "pos_max_km": 0.0061800449055636275,
+        "vel_rmse_ms": 0.00326511245255685,
+        "vel_median_ms": 0.0027681049108725076,
+        "vel_max_ms": 0.004905747931868508,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0010216590258306773,
+          "max_abs_km": 0.0022868001542298002,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00380768054687928,
+          "max_abs_km": 0.006136911981419585,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000800829912077717,
+          "max_abs_km": 0.002001795582077315,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 84.56473695211153,
+        "pos_median_km": 84.03295909150263,
+        "pos_max_km": 141.68776534930177,
+        "vel_rmse_ms": 74.6279601162838,
+        "vel_median_ms": 72.45622107597397,
+        "vel_max_ms": 121.52806138938821,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2020-01-15T00:00:00.000Z",
+      "end_utc": "2020-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0008201511188227586,
+        "pos_median_km": 0.0006377685380597089,
+        "pos_max_km": 0.0016620715781205696,
+        "vel_rmse_ms": 0.0006827381290116449,
+        "vel_median_ms": 0.00046140350203234407,
+        "vel_max_ms": 0.0010986775684429396,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00010687355314510675,
+          "max_abs_km": 0.00024270829019313605,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00039429566661070687,
+          "max_abs_km": 0.0007052596620273903,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000711165823585738,
+          "max_abs_km": 0.0014853226672291568,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 5.000787121449953,
+        "pos_median_km": 5.565596427911391,
+        "pos_max_km": 6.95370610141737,
+        "vel_rmse_ms": 3.9089151490282323,
+        "vel_median_ms": 3.8044586110718384,
+        "vel_max_ms": 6.308213486515406,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2020-04-15T00:00:00.000Z",
+      "end_utc": "2020-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0025354560447001357,
+        "pos_median_km": 0.001459182361967887,
+        "pos_max_km": 0.004337974392989196,
+        "vel_rmse_ms": 0.0021276459923326944,
+        "vel_median_ms": 0.001524346131123912,
+        "vel_max_ms": 0.003418003699415938,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003189423474437031,
+          "max_abs_km": 0.0005754391866529093,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0024794094144748777,
+          "max_abs_km": 0.004272250556569834,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00042348800340375825,
+          "max_abs_km": 0.0007486387385232751,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 70.86715949942626,
+        "pos_median_km": 70.10702760877956,
+        "pos_max_km": 116.33376298724795,
+        "vel_rmse_ms": 61.86205816355123,
+        "vel_median_ms": 60.958000764233404,
+        "vel_max_ms": 96.17659711034943,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2020-07-15T00:00:00.000Z",
+      "end_utc": "2020-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.005147330284979902,
+        "pos_median_km": 0.005363096931512163,
+        "pos_max_km": 0.007658487422343259,
+        "vel_rmse_ms": 0.004622825796889213,
+        "vel_median_ms": 0.004361565380313224,
+        "vel_max_ms": 0.007417427220400069,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006589041824834165,
+          "max_abs_km": 0.0010762301968591224,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00509449203090956,
+          "max_abs_km": 0.007592098062999803,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00032711662748341187,
+          "max_abs_km": 0.0005803535130410575,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 96.67273660774126,
+        "pos_median_km": 104.0260227269677,
+        "pos_max_km": 158.5850717332366,
+        "vel_rmse_ms": 86.05770240534206,
+        "vel_median_ms": 80.86499854284585,
+        "vel_max_ms": 141.74299318933012,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2020-10-15T00:00:00.000Z",
+      "end_utc": "2020-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002596641200945582,
+        "pos_median_km": 0.002186141585264344,
+        "pos_max_km": 0.004877321673919731,
+        "vel_rmse_ms": 0.0018284711734615267,
+        "vel_median_ms": 0.001610540433956982,
+        "vel_max_ms": 0.0031374738020532042,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007645598211922262,
+          "max_abs_km": 0.0013020920695480606,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0023733475144208653,
+          "max_abs_km": 0.004683573977207277,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0007247174498098747,
+          "max_abs_km": 0.0013543465765323295,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 72.68300270961069,
+        "pos_median_km": 70.98972411165666,
+        "pos_max_km": 120.22263705296928,
+        "vel_rmse_ms": 63.83239270532173,
+        "vel_median_ms": 63.2950505378552,
+        "vel_max_ms": 101.7353388871566,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2021-01-15T00:00:00.000Z",
+      "end_utc": "2021-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002654572765867714,
+        "pos_median_km": 0.0017851611660842585,
+        "pos_max_km": 0.004949078220874959,
+        "vel_rmse_ms": 0.002369500176417178,
+        "vel_median_ms": 0.001573665697677266,
+        "vel_max_ms": 0.004435253330229189,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003070242472163695,
+          "max_abs_km": 0.0004811899779652946,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0025801622027701696,
+          "max_abs_km": 0.004856384605536496,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005433743537414794,
+          "max_abs_km": 0.000904365208479889,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 33.88506670565337,
+        "pos_median_km": 36.79470473799444,
+        "pos_max_km": 53.28242038433641,
+        "vel_rmse_ms": 30.21218043171758,
+        "vel_median_ms": 26.483725608430085,
+        "vel_max_ms": 49.31008421089746,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2021-04-15T00:00:00.000Z",
+      "end_utc": "2021-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.005784117934563438,
+        "pos_median_km": 0.00510350571454797,
+        "pos_max_km": 0.010190348928842293,
+        "vel_rmse_ms": 0.0050544992712804535,
+        "vel_median_ms": 0.004018896444405469,
+        "vel_max_ms": 0.008582507284790932,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006725045338395273,
+          "max_abs_km": 0.0009846057493995196,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005732529364169705,
+          "max_abs_km": 0.010145848236464031,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003766497336196835,
+          "max_abs_km": 0.0007267644581219735,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 15.324584816058543,
+        "pos_median_km": 10.388514575471392,
+        "pos_max_km": 27.20445902749602,
+        "vel_rmse_ms": 12.90358456994035,
+        "vel_median_ms": 11.368598022409607,
+        "vel_max_ms": 21.151096271813145,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2021-07-15T00:00:00.000Z",
+      "end_utc": "2021-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0014233963724835487,
+        "pos_median_km": 0.0014547506679072906,
+        "pos_max_km": 0.002432222834397337,
+        "vel_rmse_ms": 0.0011913277594967264,
+        "vel_median_ms": 0.0010800554163528852,
+        "vel_max_ms": 0.0018258654745140091,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00013487603531398836,
+          "max_abs_km": 0.00026924683798039905,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0013241079026474617,
+          "max_abs_km": 0.0023029678185110514,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005045829470402717,
+          "max_abs_km": 0.0008821713107173769,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 124.99870821288754,
+        "pos_median_km": 130.49127796427848,
+        "pos_max_km": 208.79370477631122,
+        "vel_rmse_ms": 111.20578856700564,
+        "vel_median_ms": 102.86498176116264,
+        "vel_max_ms": 184.9071611882771,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2021-10-15T00:00:00.000Z",
+      "end_utc": "2021-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00568960238921022,
+        "pos_median_km": 0.006330737008513721,
+        "pos_max_km": 0.008674043030610076,
+        "vel_rmse_ms": 0.005004764211018315,
+        "vel_median_ms": 0.005215881124078744,
+        "vel_max_ms": 0.007706988998859989,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006196827649817495,
+          "max_abs_km": 0.001044063085492973,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005605174751512611,
+          "max_abs_km": 0.008527872252802667,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0007547083033177519,
+          "max_abs_km": 0.0014017518888509402,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 67.6930979361405,
+        "pos_median_km": 65.67493223923968,
+        "pos_max_km": 113.98240531017504,
+        "vel_rmse_ms": 59.657783732297645,
+        "vel_median_ms": 59.097015121565754,
+        "vel_max_ms": 96.3686852418464,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2022-01-15T00:00:00.000Z",
+      "end_utc": "2022-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.005160804877247741,
+        "pos_median_km": 0.004905580193888378,
+        "pos_max_km": 0.009084624963593893,
+        "vel_rmse_ms": 0.004549402051831629,
+        "vel_median_ms": 0.004005055416302406,
+        "vel_max_ms": 0.007819560265237651,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006728904181054794,
+          "max_abs_km": 0.0011082618865479168,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005097339446447635,
+          "max_abs_km": 0.0090073219313913,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00044525951302002386,
+          "max_abs_km": 0.0007308086722458249,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 6.565546073779469,
+        "pos_median_km": 5.9087113234648525,
+        "pos_max_km": 10.941897547640634,
+        "vel_rmse_ms": 6.1150719314273285,
+        "vel_median_ms": 6.628961529712555,
+        "vel_max_ms": 7.92662257623304,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2022-04-15T00:00:00.000Z",
+      "end_utc": "2022-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0015422936769574254,
+        "pos_median_km": 0.0009095376384857701,
+        "pos_max_km": 0.002919548796296068,
+        "vel_rmse_ms": 0.0011897682659983645,
+        "vel_median_ms": 0.0009295461800556021,
+        "vel_max_ms": 0.002091582784226028,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00025102082327338,
+          "max_abs_km": 0.00040867113567578527,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.001457136252977249,
+          "max_abs_km": 0.0027345558865088412,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004386482332409795,
+          "max_abs_km": 0.0010144337213824116,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 8.331279513947965,
+        "pos_median_km": 6.784535266012472,
+        "pos_max_km": 15.247954895293729,
+        "vel_rmse_ms": 6.373099273387866,
+        "vel_median_ms": 5.7835972913493325,
+        "vel_max_ms": 9.584928252870098,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2022-07-15T00:00:00.000Z",
+      "end_utc": "2022-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0007867133745204722,
+        "pos_median_km": 0.0004858149533917409,
+        "pos_max_km": 0.00121732817407062,
+        "vel_rmse_ms": 0.0007409908343193612,
+        "vel_median_ms": 0.0005520420730643992,
+        "vel_max_ms": 0.0014767782946204502,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005016232182078141,
+          "max_abs_km": 0.0012047005013909344,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0006014525398751897,
+          "max_abs_km": 0.001109502905475199,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 7.44776670009724e-05,
+          "max_abs_km": 0.00017372231786616212,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 48.684673687131955,
+        "pos_median_km": 45.0253469290649,
+        "pos_max_km": 79.81377028354011,
+        "vel_rmse_ms": 42.27660173001168,
+        "vel_median_ms": 41.95621333252359,
+        "vel_max_ms": 64.1883449808783,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2022-10-15T00:00:00.000Z",
+      "end_utc": "2022-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0048379940584577395,
+        "pos_median_km": 0.0009653837364061265,
+        "pos_max_km": 0.00970161932100784,
+        "vel_rmse_ms": 0.003552194577829669,
+        "vel_median_ms": 0.0010595985966347788,
+        "vel_max_ms": 0.006735872793951841,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0010870832098882517,
+          "max_abs_km": 0.002219287456849129,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0045584053881637,
+          "max_abs_km": 0.009445853639984365,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0012022382965167886,
+          "max_abs_km": 0.0021967180749129364,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 14.17361298423079,
+        "pos_median_km": 11.359763980501409,
+        "pos_max_km": 24.97753067398977,
+        "vel_rmse_ms": 11.849123821493022,
+        "vel_median_ms": 10.652797206743044,
+        "vel_max_ms": 18.66296374926342,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2023-01-15T00:00:00.000Z",
+      "end_utc": "2023-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002688948773540415,
+        "pos_median_km": 0.0023984936697362628,
+        "pos_max_km": 0.004153838962408894,
+        "vel_rmse_ms": 0.002388871519147409,
+        "vel_median_ms": 0.0019353370628771081,
+        "vel_max_ms": 0.004032370789829993,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0002771530641679588,
+          "max_abs_km": 0.0004075982718530031,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0025967664067788913,
+          "max_abs_km": 0.004055466082830652,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0006406527252509437,
+          "max_abs_km": 0.0013459556660973312,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 119.75162511082334,
+        "pos_median_km": 124.48433854086325,
+        "pos_max_km": 198.57789163548145,
+        "vel_rmse_ms": 106.72615145973653,
+        "vel_median_ms": 98.23341637872001,
+        "vel_max_ms": 177.86434050003842,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2023-04-15T00:00:00.000Z",
+      "end_utc": "2023-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.00217095506540618,
+        "pos_median_km": 0.0017245522326071426,
+        "pos_max_km": 0.0033898184126484763,
+        "vel_rmse_ms": 0.001944520704532343,
+        "vel_median_ms": 0.0016072458888417103,
+        "vel_max_ms": 0.0030334243275205205,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00022736294387689211,
+          "max_abs_km": 0.0004334142488651939,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.002104149000181666,
+          "max_abs_km": 0.0032437433082887807,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00048364136795654673,
+          "max_abs_km": 0.0009743971230060774,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 88.34489045593811,
+        "pos_median_km": 90.4615257391603,
+        "pos_max_km": 149.11751801138962,
+        "vel_rmse_ms": 79.44308701028181,
+        "vel_median_ms": 68.7155307494505,
+        "vel_max_ms": 136.50896925949132,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2023-07-15T00:00:00.000Z",
+      "end_utc": "2023-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.007270803368991626,
+        "pos_median_km": 0.006970937012072012,
+        "pos_max_km": 0.012218090079477774,
+        "vel_rmse_ms": 0.006336777121532649,
+        "vel_median_ms": 0.00573960385296897,
+        "vel_max_ms": 0.010411858905096287,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007983940065591203,
+          "max_abs_km": 0.0010862476726499883,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.007219168720887858,
+          "max_abs_km": 0.012174611307743055,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00033279366007305243,
+          "max_abs_km": 0.0006623745516442642,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 25.525993062451168,
+        "pos_median_km": 26.71981855468358,
+        "pos_max_km": 38.93868744729065,
+        "vel_rmse_ms": 22.77521193261732,
+        "vel_median_ms": 21.7168935380712,
+        "vel_max_ms": 36.53717531035892,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2023-10-15T00:00:00.000Z",
+      "end_utc": "2023-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.002918787287132303,
+        "pos_median_km": 0.003282052216160851,
+        "pos_max_km": 0.0039602469235049224,
+        "vel_rmse_ms": 0.002578194249440701,
+        "vel_median_ms": 0.0027602067933530008,
+        "vel_max_ms": 0.0037187712711632967,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00021209402749852125,
+          "max_abs_km": 0.00043607314677059035,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00285120285192938,
+          "max_abs_km": 0.003946121470007197,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0005873479787778086,
+          "max_abs_km": 0.001229135625781506,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 71.03711053725401,
+        "pos_median_km": 74.63084116559327,
+        "pos_max_km": 119.09001149126368,
+        "vel_rmse_ms": 63.796447328502786,
+        "vel_median_ms": 57.319020096551995,
+        "vel_max_ms": 108.482001865521,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2024-01-15T00:00:00.000Z",
+      "end_utc": "2024-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0024484000231872046,
+        "pos_median_km": 0.00219231174796902,
+        "pos_max_km": 0.004361814936677974,
+        "vel_rmse_ms": 0.0020604768644427785,
+        "vel_median_ms": 0.0019020579020468651,
+        "vel_max_ms": 0.003419427085856768,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0003575183100500357,
+          "max_abs_km": 0.0005809500400153825,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0023130099665437534,
+          "max_abs_km": 0.004184778685753295,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0007189076617976303,
+          "max_abs_km": 0.0011811856482217698,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 125.89286236296562,
+        "pos_median_km": 128.87186397076474,
+        "pos_max_km": 212.12244587914992,
+        "vel_rmse_ms": 111.61006450540798,
+        "vel_median_ms": 104.47428303801415,
+        "vel_max_ms": 185.42820648694195,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2024-04-15T00:00:00.000Z",
+      "end_utc": "2024-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.005100780296420671,
+        "pos_median_km": 0.0040429130607780445,
+        "pos_max_km": 0.00938055919635552,
+        "vel_rmse_ms": 0.004390942600050753,
+        "vel_median_ms": 0.003146730397184013,
+        "vel_max_ms": 0.007768140111715274,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006756376055282215,
+          "max_abs_km": 0.0012043237432854742,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.005051169629915106,
+          "max_abs_km": 0.009356482362499157,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0002171608348039339,
+          "max_abs_km": 0.00037447863548549986,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 25.72048623462821,
+        "pos_median_km": 26.75748688364381,
+        "pos_max_km": 41.89029658570557,
+        "vel_rmse_ms": 23.608782586446114,
+        "vel_median_ms": 20.323359441147904,
+        "vel_max_ms": 40.3410103039429,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2024-07-15T00:00:00.000Z",
+      "end_utc": "2024-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0013137218392402087,
+        "pos_median_km": 0.0007444136804493366,
+        "pos_max_km": 0.0026654864564649053,
+        "vel_rmse_ms": 0.0010807333707466241,
+        "vel_median_ms": 0.00047364243598328043,
+        "vel_max_ms": 0.002131467718832005,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00027970595909144276,
+          "max_abs_km": 0.0006214887555330475,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0012056375928501198,
+          "max_abs_km": 0.0026522638184918864,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0004405310909027665,
+          "max_abs_km": 0.0006715845834099408,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 39.86782766175494,
+        "pos_median_km": 39.189279726528426,
+        "pos_max_km": 62.96229917894705,
+        "vel_rmse_ms": 35.00073306602959,
+        "vel_median_ms": 34.91304013294485,
+        "vel_max_ms": 51.300070198476135,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2024-10-15T00:00:00.000Z",
+      "end_utc": "2024-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0007233518922850401,
+        "pos_median_km": 0.0005955255435396141,
+        "pos_max_km": 0.0013472407203087987,
+        "vel_rmse_ms": 0.0005226660092609669,
+        "vel_median_ms": 0.0004426989478854316,
+        "vel_max_ms": 0.000870818889006439,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00016290343848162053,
+          "max_abs_km": 0.00029350546531034603,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.00039596279713506924,
+          "max_abs_km": 0.0006219034769560624,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000583021348741352,
+          "max_abs_km": 0.0011649216221608536,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 21.16961073942022,
+        "pos_median_km": 16.622513583987995,
+        "pos_max_km": 38.3948413348382,
+        "vel_rmse_ms": 17.94504296986867,
+        "vel_median_ms": 16.051735251206303,
+        "vel_max_ms": 30.663887095861476,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2025-01-15T00:00:00.000Z",
+      "end_utc": "2025-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0019234696502404742,
+        "pos_median_km": 0.0013148987711060565,
+        "pos_max_km": 0.00317940988828423,
+        "vel_rmse_ms": 0.00153801037839064,
+        "vel_median_ms": 0.0012657578051650054,
+        "vel_max_ms": 0.0027450320598692473,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0007843493538847768,
+          "max_abs_km": 0.0015383317586221594,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0016684076988233883,
+          "max_abs_km": 0.0028385653312185013,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.000548586672243859,
+          "max_abs_km": 0.0009011940566035317,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 107.77640043970104,
+        "pos_median_km": 113.01891198003179,
+        "pos_max_km": 178.00594632512707,
+        "vel_rmse_ms": 96.499198462668,
+        "vel_median_ms": 87.80575099788209,
+        "vel_max_ms": 161.5695581685454,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2025-04-15T00:00:00.000Z",
+      "end_utc": "2025-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0012223105699725701,
+        "pos_median_km": 0.000838437342573187,
+        "pos_max_km": 0.002442349905369561,
+        "vel_rmse_ms": 0.0014779230644275723,
+        "vel_median_ms": 0.000807784058007573,
+        "vel_max_ms": 0.0035081595920556817,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.000766967209313633,
+          "max_abs_km": 0.001859266190027331,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0008713817087279563,
+          "max_abs_km": 0.0015791405248445018,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003827510248172746,
+          "max_abs_km": 0.0006838910347497337,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 52.446763985931554,
+        "pos_median_km": 54.38841233251567,
+        "pos_max_km": 85.78755476637954,
+        "vel_rmse_ms": 47.788964100563994,
+        "vel_median_ms": 40.59199821099154,
+        "vel_max_ms": 82.19186929686434,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2025-07-15T00:00:00.000Z",
+      "end_utc": "2025-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0046366978696469816,
+        "pos_median_km": 0.00456457144725845,
+        "pos_max_km": 0.007829084034610169,
+        "vel_rmse_ms": 0.004053908502259431,
+        "vel_median_ms": 0.003621209367245647,
+        "vel_max_ms": 0.006709227784568688,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0004475375910149958,
+          "max_abs_km": 0.0006276837771257883,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004533247341260022,
+          "max_abs_km": 0.007693972221647091,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0008650698133539786,
+          "max_abs_km": 0.0014967894081898427,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 16.034900136677756,
+        "pos_median_km": 15.778744726367625,
+        "pos_max_km": 22.57143684388779,
+        "vel_rmse_ms": 14.401218235091534,
+        "vel_median_ms": 12.282048204969202,
+        "vel_max_ms": 22.08152828399279,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2025-10-15T00:00:00.000Z",
+      "end_utc": "2025-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004680845723376484,
+        "pos_median_km": 0.003668795145812724,
+        "pos_max_km": 0.00807034980345131,
+        "vel_rmse_ms": 0.0040171967925826686,
+        "vel_median_ms": 0.003039171250790429,
+        "vel_max_ms": 0.006003327647692145,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.001117898175030713,
+          "max_abs_km": 0.0025787115212718703,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004468798424350882,
+          "max_abs_km": 0.007962716056470956,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0008309398286482543,
+          "max_abs_km": 0.0014194833777978796,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 32.22560367430941,
+        "pos_median_km": 31.80486092880789,
+        "pos_max_km": 51.19500213204439,
+        "vel_rmse_ms": 29.653197826080937,
+        "vel_median_ms": 24.752958217025657,
+        "vel_max_ms": 51.237842420098005,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-01-15T00:00:00.000Z",
+      "end_utc": "2026-01-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0040706167022664585,
+        "pos_median_km": 0.0034016183619454267,
+        "pos_max_km": 0.007523113215173642,
+        "vel_rmse_ms": 0.0035494661848374082,
+        "vel_median_ms": 0.003135029887906036,
+        "vel_max_ms": 0.006290470871708058,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0006772611482216867,
+          "max_abs_km": 0.0011683535073020955,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003995271062485926,
+          "max_abs_km": 0.007420208780174896,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00038606581193195374,
+          "max_abs_km": 0.0005524219228286633,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 132.50405130064536,
+        "pos_median_km": 132.32784066228498,
+        "pos_max_km": 222.61845533891054,
+        "vel_rmse_ms": 117.86426324847274,
+        "vel_median_ms": 106.39141270790897,
+        "vel_max_ms": 197.63156694715119,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-04-15T00:00:00.000Z",
+      "end_utc": "2026-04-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.0027895467208784593,
+        "pos_median_km": 0.0016355189789048427,
+        "pos_max_km": 0.0050534841048634396,
+        "vel_rmse_ms": 0.0022740641211430705,
+        "vel_median_ms": 0.0013204014706564204,
+        "vel_max_ms": 0.0038709382226769897,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0004123790497574512,
+          "max_abs_km": 0.0007931638148995178,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0027399246800930144,
+          "max_abs_km": 0.00504556824045877,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0003229971744490968,
+          "max_abs_km": 0.0006371382056983869,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 118.40292445031567,
+        "pos_median_km": 121.93374089956843,
+        "pos_max_km": 197.6700654020062,
+        "vel_rmse_ms": 105.71000859674896,
+        "vel_median_ms": 95.29605029831689,
+        "vel_max_ms": 177.60026264143377,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-07-15T00:00:00.000Z",
+      "end_utc": "2026-07-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.003446068401693741,
+        "pos_median_km": 0.003662725520552697,
+        "pos_max_km": 0.004770447753679062,
+        "vel_rmse_ms": 0.002989397648136198,
+        "vel_median_ms": 0.0031322627208232234,
+        "vel_max_ms": 0.004244011969284894,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.00034738835738062413,
+          "max_abs_km": 0.0006521780917943292,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.003371056788484839,
+          "max_abs_km": 0.004672817270073281,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0006250479078588584,
+          "max_abs_km": 0.000957030708118486,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 14.795073554256403,
+        "pos_median_km": 15.16140394065636,
+        "pos_max_km": 24.240460386361583,
+        "vel_rmse_ms": 13.116426525253326,
+        "vel_median_ms": 11.61221911483816,
+        "vel_max_ms": 21.77459366531575,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-10-15T00:00:00.000Z",
+      "end_utc": "2026-10-15T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004760144407848901,
+        "pos_median_km": 0.002738385173395889,
+        "pos_max_km": 0.010478298313908951,
+        "vel_rmse_ms": 0.004098931751954825,
+        "vel_median_ms": 0.0025701009766915753,
+        "vel_max_ms": 0.008807724691776122,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0005307082649080509,
+          "max_abs_km": 0.0011086584891691622,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.0046271323249333675,
+          "max_abs_km": 0.010270345338511176,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0009833463116777211,
+          "max_abs_km": 0.002068078267575521,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 126.63660185790114,
+        "pos_median_km": 135.3147878894233,
+        "pos_max_km": 208.8841611844866,
+        "vel_rmse_ms": 112.3086756127935,
+        "vel_median_ms": 107.17113589654015,
+        "vel_max_ms": 183.4220470308778,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-11-05T00:00:00.000Z",
+      "end_utc": "2026-11-05T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.004482052205043342,
+        "pos_median_km": 0.002317436489160682,
+        "pos_max_km": 0.009550049655257336,
+        "vel_rmse_ms": 0.0032043079407263184,
+        "vel_median_ms": 0.0012668569484219046,
+        "vel_max_ms": 0.005720658912154538,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0015083075024328895,
+          "max_abs_km": 0.0029119561925495716,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.004196014892975059,
+          "max_abs_km": 0.009525087651844663,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.00045525758068377475,
+          "max_abs_km": 0.0006802387758592332,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 114.43201542614402,
+        "pos_median_km": 120.45425900188152,
+        "pos_max_km": 186.73437218674476,
+        "vel_rmse_ms": 101.7203126831581,
+        "vel_median_ms": 95.29478914374826,
+        "vel_max_ms": 166.15482193648268,
+        "n": 7
+      }
+    },
+    {
+      "start_utc": "2026-12-06T00:00:00.000Z",
+      "end_utc": "2026-12-06T03:00:00.000Z",
+      "hpop": {
+        "pos_rmse_km": 0.006439493501673251,
+        "pos_median_km": 0.0029704410638146843,
+        "pos_max_km": 0.011813059775923338,
+        "vel_rmse_ms": 0.004763513127375389,
+        "vel_median_ms": 0.003430732882174681,
+        "vel_max_ms": 0.007866960339470421,
+        "n": 7
+      },
+      "hpop_rtn": {
+        "radial": {
+          "rmse_km": 0.0020522579409191057,
+          "max_abs_km": 0.0032183357672284437,
+          "within_1km": 7
+        },
+        "downtrack": {
+          "rmse_km": 0.006070428341852113,
+          "max_abs_km": 0.011541880436672947,
+          "within_1km": 7
+        },
+        "crosstrack": {
+          "rmse_km": 0.0006365639390234945,
+          "max_abs_km": 0.0012118905015999965,
+          "within_1km": 7
+        }
+      },
+      "point_mass": {
+        "pos_rmse_km": 116.0954816563009,
+        "pos_median_km": 121.06853211680449,
+        "pos_max_km": 192.3401356642452,
+        "vel_rmse_ms": 103.6448074904286,
+        "vel_median_ms": 94.87273260545177,
+        "vel_max_ms": 173.21284185777827,
+        "n": 7
+      }
+    }
+  ],
+  "gravity_degree": 65,
+  "max_axis_residuals_km": {
+    "radial": 0.04257366945467564,
+    "downtrack": 0.07628046017616517,
+    "crosstrack": 0.01350544486603818
+  },
+  "sampled_arcs_entirely_inside_1km_per_axis": 102
+}

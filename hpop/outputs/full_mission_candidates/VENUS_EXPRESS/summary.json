@@ -1,0 +1,72 @@
+{
+  "mission_id": "VENUS_EXPRESS",
+  "classification": "partial_continuous_HPOP_increment",
+  "complete": false,
+  "can_promote": false,
+  "primary_dataset": null,
+  "partial_candidate_csv": "trajectory_model.csv",
+  "scope": {
+    "begin": "2006-04-24T05:48:43.723240Z",
+    "end": "2006-08-18T00:00:00Z",
+    "days": 115.75782724632572,
+    "samples": 16672,
+    "tracked_source_last_day": "2014-12-04",
+    "last_carrier_day": "2015-01-19"
+  },
+  "one_dynamical_trajectory": true,
+  "midarc_state_resets": 0,
+  "derived_initial_state_from_single_navigation_anchor": true,
+  "source_of_csv": "Forward DOP853 HPOP dynamics, not SPK resampling",
+  "same_epoch_legacy_overlap": {
+    "baseline": {
+      "n": 2949,
+      "pos_rmse_km": 27941.386276577887,
+      "pos_median_km": 18029.187873448056,
+      "pos_max_km": 58723.61399941501,
+      "vel_rmse_ms": 3767.7631435824087,
+      "vel_median_ms": 1182.5231568951722,
+      "vel_max_ms": 10420.381936386237
+    },
+    "candidate": {
+      "n": 2949,
+      "pos_rmse_km": 36.42380446765069,
+      "pos_median_km": 2.7227527047576676,
+      "pos_max_km": 270.7673869752158,
+      "vel_rmse_ms": 13.04566391275364,
+      "vel_median_ms": 0.15680247642551268,
+      "vel_max_ms": 225.91993619516867
+    }
+  },
+  "all_held_out": {
+    "n": 16664,
+    "pos_rmse_km": 183.72687198420016,
+    "pos_median_km": 63.33746042583971,
+    "pos_max_km": 1155.9409383242782,
+    "vel_rmse_ms": 68.82858703934734,
+    "vel_median_ms": 3.788443651677422,
+    "vel_max_ms": 956.9438337432249
+  },
+  "last_14_days": {
+    "n": 2017,
+    "pos_rmse_km": 114.50909888961976,
+    "pos_median_km": 79.80754104003728,
+    "pos_max_km": 557.6652110722123,
+    "vel_rmse_ms": 38.840634091404276,
+    "vel_median_ms": 3.5958058515525866,
+    "vel_max_ms": 451.4054434657258
+  },
+  "blocking_facts": [
+    "Earth launch and launch vehicle arc before validated spacecraft ephemeris",
+    "Earlier cruise, capture and lowering not reconciled by this single accepted state/force sequence; prior continuous 35-day experiment worsened position residual",
+    "After August 2006: repeat orbit maintenance, attitude control, variable area, 2014 aerobraking and drag-history gaps; a spacecraft state is not a thrust execution log",
+    "No Doppler-constrained terminal states after 2014-12-04 found; intermittent Jan 2015 carrier is neither a 6D trajectory nor an atmospheric-entry observation"
+  ],
+  "files": {
+    "dynamics": "dynamics.json",
+    "calibration_and_archive_provenance": "calibration.json",
+    "validation": "validation.json",
+    "source_disagreement": "source_crosscheck.json",
+    "failed_and_sensitivity_diagnostics": "diagnostics.json",
+    "guide": "README.md"
+  }
+}

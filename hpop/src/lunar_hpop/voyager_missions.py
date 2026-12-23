@@ -223,6 +223,7 @@ def _execute_heliocentric_finite_tcm(
         attitude_law="INERTIAL_VEC", dir_vec=u_dir,
         phase=phase, rtol=1e-11, atol=1e-11,
         dense_step_s=max(10.0, burn_s / 12.0), method="DOP853",
+        dry_mass_kg=sc.dry_mass_kg,
     )
     m_after = seg_burn.final_mass
     dv_actual_ms = sc.tcm_isp_s * 9.80665 * math.log(mass_kg / m_after)

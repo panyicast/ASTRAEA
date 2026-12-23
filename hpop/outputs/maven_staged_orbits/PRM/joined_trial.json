@@ -1,0 +1,36 @@
+{
+  "name": "joined",
+  "kind": "PRM",
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 235,
+      "position_rmse_km": 4885.522791519087,
+      "position_median_km": 1878.3570010262172,
+      "position_max_km": 14215.735597086772,
+      "velocity_rmse_ms": 1980.0997920779237,
+      "velocity_median_ms": 558.9442183590281,
+      "velocity_max_ms": 5636.461360453139
+    },
+    "heldout_time_blocks": {
+      "n": 235,
+      "position_rmse_km": 4885.522791519087,
+      "position_median_km": 1878.3570010262172,
+      "position_max_km": 14215.735597086772,
+      "velocity_rmse_ms": 1980.0997920779237,
+      "velocity_median_ms": 558.9442183590281,
+      "velocity_max_ms": 5636.461360453139
+    },
+    "final_unbroken_coast": {
+      "n": 45,
+      "position_rmse_km": 9539.41462614424,
+      "position_median_km": 9329.863416307137,
+      "position_max_km": 14215.735597086772,
+      "velocity_rmse_ms": 3662.270695294094,
+      "velocity_median_ms": 3048.462237221674,
+      "velocity_max_ms": 5636.461360453139
+    }
+  },
+  "anchor_utc": "2014-09-24T23:58:52.817Z",
+  "zero_state_jump": true,
+  "peri_count": 32
+}

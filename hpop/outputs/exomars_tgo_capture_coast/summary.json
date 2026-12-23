@@ -1,0 +1,144 @@
+{
+  "mission_id": "EXOMARS_TGO",
+  "scope": "Post-MOI closed-orbit coast from first archived UTC epoch after ESA cutoff to end of the local navigation arc; no MOI burn, EDM or long-term validation.",
+  "start_utc": "2016-10-19T15:58:51.817Z",
+  "end_utc": "2016-10-23T23:58:51.817Z",
+  "holdout_start_utc": "2016-10-19T16:58:51.817Z",
+  "dynamics_reference_points": 105,
+  "paired_holdout_points": 104,
+  "paired_exclusions_after_seed": {},
+  "identity": "JPL Horizons ExoMars16 TGO (-143), Mars body center (499), ExoMars16_merged, geometric ICRF (km, km/s), JD TDB. No individual reconstructed SPK name or radiometric accuracy is claimed from that header.",
+  "supplemental_newer_epochs_only": {
+    "scope": "Strictly later than last original reference, 15-min cadence. Same-product forecast test beyond the original archive. No fit or state reset, no legacy paired metric over its synthetic aerobraking phase.",
+    "start_utc": "2016-10-24T00:13:51.817Z",
+    "end_utc": "2016-10-26T03:58:51.817Z",
+    "score": {
+      "n": 208,
+      "pos_rmse_km": 1.0304035817855524,
+      "vel_rmse_ms": 0.02704375559317453,
+      "max_position_km": 2.999279860308546,
+      "max_velocity_ms": 0.12998631163606636
+    },
+    "raw_sha256": "a85509af9b7aa3b86f5c5d9f51cf6e4c49b12846ab4b63a31e79c4690b81b56f",
+    "source_file": "hpop/outputs/exomars_tgo_capture_coast/horizons_period_15m.txt"
+  },
+  "full_legacy_recheck": {
+    "n": 190,
+    "pos_rmse_km": 58778.145338859744,
+    "vel_rmse_ms": 671.3084106451508,
+    "max_position_km": 103285.23566344468,
+    "max_velocity_ms": 3550.4615895066104
+  },
+  "paired_legacy": {
+    "n": 104,
+    "pos_rmse_km": 79077.22451166157,
+    "vel_rmse_ms": 834.7599856606005,
+    "max_position_km": 103285.23566344468,
+    "max_velocity_ms": 3074.8312702570115
+  },
+  "paired_current": {
+    "n": 104,
+    "pos_rmse_km": 1.6195232187641269,
+    "vel_rmse_ms": 0.6086096758744733,
+    "max_position_km": 9.222549007253392,
+    "max_velocity_ms": 6.100222204140882
+  },
+  "all_nonseed_new": {
+    "n": 104,
+    "pos_rmse_km": 1.6195232187641269,
+    "vel_rmse_ms": 0.6086096758744733,
+    "max_position_km": 9.222549007253392,
+    "max_velocity_ms": 6.100222204140882
+  },
+  "same_seed_two_body": {
+    "n": 104,
+    "pos_rmse_km": 177.22813858371413,
+    "vel_rmse_ms": 65.89607362685618,
+    "max_position_km": 1010.4307949302274,
+    "max_velocity_ms": 658.0932815250475
+  },
+  "same_seed_degree_2_and_perturbations": {
+    "n": 104,
+    "pos_rmse_km": 7.854787585582469,
+    "vel_rmse_ms": 2.9743677125047823,
+    "max_position_km": 45.28430466641473,
+    "max_velocity_ms": 29.814942904385845
+  },
+  "higher_force_model_not_fit": true,
+  "held_out_time_halves": [
+    {
+      "n": 52,
+      "pos_rmse_km": 0.16532550543778923,
+      "vel_rmse_ms": 0.0024789303461493343,
+      "max_position_km": 0.3787313148170795,
+      "max_velocity_ms": 0.004707256737058044
+    },
+    {
+      "n": 52,
+      "pos_rmse_km": 2.284377024373161,
+      "vel_rmse_ms": 0.8607004879982362,
+      "max_position_km": 9.222549007253392,
+      "max_velocity_ms": 6.100222204140882
+    }
+  ],
+  "geometry": {
+    "min_radius_km": 3705.448173067124,
+    "periapsis_radial_ellipsoid_altitude_km": 309.2883447080467,
+    "periapsis_equatorial_sphere_alt_km": 309.25817306712406,
+    "apoapsis_equatorial_sphere_alt_km": 98395.71644169616,
+    "periapsis_utc": "2016-10-23T20:59:44.354Z",
+    "first_apoapsis_utc": "2016-10-21T17:53:52.068Z",
+    "second_apoapsis_utc": "2016-10-26T00:06:10.673Z",
+    "closed_bound": true,
+    "anomalistic_period_estimate_h": 102.20516797147931,
+    "flight_OD_period_h": 102.73916,
+    "period_difference_minutes": -32.03952171124115,
+    "period_note": "Both extrema checked against the supplemental export. Approximate ESOC flight-team recap (four solar days + 4 h 06 min) exceeds both actual navigation-product and modeled periods by about 32 min. Different report/definition/solution is unresolved; no as-flown timing acceptance claimed.",
+    "historic_altitudes": "ESA 2016-11-29 initial-operations description gives 230–310 km periapsis, around 98,000 km apoapsis and about 4.2 days; not formal insertion tolerances.",
+    "supplemental_navigator_apoapsis_times_utc": [
+      "2016-10-21T17:53:53.130Z",
+      "2016-10-26T00:06:13.574Z"
+    ],
+    "supplemental_navigation_apo_to_apo_h": 102.20567875602124,
+    "model_minus_navigation_period_seconds": -1.838824350949153,
+    "supplemental_provenance": "Later Horizons 15-minute export; same merged OD not independent tracking. Raw position+velocity Hermite interpolated to locate the two extrema; spacecraft propagation never uses these later records.",
+    "supplemental_reference_agrees_on_original_hourly_epochs": 59,
+    "published_ESA_periapsis_band_km": [
+      230,
+      310
+    ],
+    "first_periapsis_in_described_band": true
+  },
+  "physical_audit": {
+    "nominal_constant_mass_kg_from_old_product_not_telemetry": 1909.246,
+    "minimum_periapsis_radial_ellipsoid_altitude_km": 309.2883447080467,
+    "states_finite": true,
+    "no_cycle_resets_or_parameters_fit": true,
+    "first_old_mars_aerobraking_label_utc": "2016-10-23T21:56:47.324Z",
+    "actual_aerobraking_start_utc_date": "2017-03-15",
+    "difference_note": "Legacy source intentionally condenses later aerobraking into October 2016; unsuitable for same-epoch tracking. Corrected product stays a coast across this artificial boundary; the pairing algorithm forbids interpolating over any old phase transition.",
+    "numerical_refinement_max_km": 5.005388001137126e-07,
+    "numerical_refinement_max_ms": 3.1452049244945794e-07,
+    "old_max_interpolation_gap_s_on_holdout": 1794.2048728466034
+  },
+  "method": "One post-cutoff reference state. DOP853, 7D finite constant mass, no forced burns; rotating 12x12 GMM-2B field plus differential solar, planetary, Phobos and Deimos forces (DE440s / mar097s) and shadowed SRP. No orbital state library retrieval after seed; model state never reset. No atmospheric drag modeled on this short high-eccentricity coast; no measured mass or attitude timeline.",
+  "engineering_limits": "No official absolute state-vector RMSE threshold located; compare as-flown geometry and report residuals. Checking capture geometry seeded AFTER the burn is not verifying burn performance or predicting insertion from launch. Navigation samples share the seeded source, not independent radiometric measurements.",
+  "sources": {
+    "horizons": "https://ssd.jpl.nasa.gov/horizons/",
+    "supplemental_horizons_api": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-143%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40499%27&START_TIME=%272016-10-21+14%3A00%27&STOP_TIME=%272016-10-26+04%3A00%27&STEP_SIZE=%2715+m%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+    "initial_orbit_ESA_November": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/ExoMars/First_views_of_Mars_show_potential_for_ESA_s_new_orbiter",
+    "as_flown_cutoff_ESA": "https://www.esa.int/Newsroom/Press_Releases/ExoMars_TGO_reaches_Mars_orbit_while_EDM_situation_under_assessment",
+    "rounded_geometry_ESA": "https://www.esa.int/media/exomars-first-year-in-orbit-en-347589",
+    "flight_OD_and_actual_aerobraking": "https://issfd.org/ISSFD_2019/ISSFD_2019_AIAC18_Guilany%C3%A0_Jan%C3%A9-Robert.pdf",
+    "mars_gravity": "https://raw.githubusercontent.com/nasa/GMAT/main/application/data/gravity/mars/GMM2B.cof",
+    "mars_center_moons_only_no_MAVEN_states": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/mar097s.bsp",
+    "solar_system": "https://ssd.jpl.nasa.gov/doc/de440_de441.html"
+  },
+  "hashes": {
+    "hpop/data/flight_ephem/exomars_tgo/horizons_mars_arr_1h.txt": "da1f00f378874b5a48d019f9ba89bdb585b5df3e6a8cb9d5a254396ed02dab15",
+    "hpop/outputs/trajectories/EXOMARS_TGO_full.csv": "0fea042e3926540318f73f1e27759baf3ef37f840ec9c5f8edd9b6ff51aac85c",
+    "hpop/data/flight_ephem/maven/naif_rec/GMM2B.cof": "8e78242b421bce5d38dc21698e9ba4cf0b67205f38902b92c85f141caf971e6f",
+    "hpop/data/ephemeris/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "hpop/data/flight_ephem/maven/naif_rec/mar097s.bsp": "cbe84c5d6830e2fa1086b8f71d51b811a94be9345d22a5cc94167489cfe65f38"
+  }
+}

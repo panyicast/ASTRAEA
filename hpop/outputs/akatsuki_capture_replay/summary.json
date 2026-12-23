@@ -1,0 +1,456 @@
+{
+  "mission_id": "AKATSUKI",
+  "variant": "historical_voir1",
+  "sources": {
+    "flight_team": "https://doi.org/10.1186/s40623-016-0457-6",
+    "JAXA_198_ms_design_not_measurement": "https://www.isas.jaxa.jp/feature/special_issues/akatsuki/01.html",
+    "JAXA_postfit_orbit_approx": "https://global.jaxa.jp/press/2015/12/20151209_akatsuki.html",
+    "NAIF_archive_navigation_lineage": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/document/spiceds_v002.html",
+    "SPK_download": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/spice_kernels/spk/vco_2015_v01.bsp",
+    "ORBNUM_v09": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/miscellaneous/orbnum/vco_v09.orb",
+    "JAXA_archive": "https://darts.isas.jaxa.jp/missions/akatsuki/spice_en.html",
+    "reference_header": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+  },
+  "physical_source_handoff": {
+    "comparison_utc": "2015-12-07T02:04:59.999Z",
+    "sha256_vco_2015_v01": "ab066eb07e927ab9059c2d71e2669fa3c19db9b5768262eb1cf09e16a9b9b933",
+    "segments": [
+      {
+        "target": -5,
+        "center": 10,
+        "frame": 1,
+        "type": 13,
+        "start_jd": 2457357.1737058223,
+        "end_jd": 2457363.6257891576
+      },
+      {
+        "target": -5,
+        "center": 299,
+        "frame": 1,
+        "type": 13,
+        "start_jd": 2457363.584122491,
+        "end_jd": 2457370.52578916
+      }
+    ],
+    "priority_switch_utc": "2015-12-07T01:59:59.999Z",
+    "older_segment_end_utc": "2015-12-07T02:59:59.999Z",
+    "same_epoch_difference_ICRF": [
+      108.66325162921385,
+      -44.82552174423836,
+      -35.64412641359013,
+      0.018009725842835167,
+      -0.011537745836969204,
+      -0.00794967858925677
+    ],
+    "same_epoch_disagreement_position_km": 122.83132093267183,
+    "same_epoch_disagreement_velocity_ms": 22.818132999986492,
+    "older_solution_osculating": {
+      "r_km": 36882.56494575352,
+      "alt_km": 30830.76494575352,
+      "v_kms": 4.043590814640656,
+      "a_km": 256762.8961505221,
+      "e": 0.9743207929713386,
+      "c3_km2_s2": -1.2652084739282508,
+      "rp_km": 6593.467567527956,
+      "hp_km": 541.6675675279557,
+      "inc_eq_deg": 173.14681449969365,
+      "inc_icrf_deg": 150.6373334662566,
+      "ra_km": 506932.32473351626,
+      "ha_km": 500880.5247335163,
+      "period_h": 398.40849244694533,
+      "period_d": 16.600353851956054
+    },
+    "newer_solution_osculating": {
+      "r_km": 36786.71013050515,
+      "alt_km": 30734.910130505148,
+      "v_kms": 4.030284727799244,
+      "a_km": 229008.8591305623,
+      "e": 0.9712058284680211,
+      "c3_km2_s2": -1.4185415936891417,
+      "rp_km": 6594.1203721482125,
+      "hp_km": 542.3203721482123,
+      "inc_eq_deg": 173.15027058191043,
+      "inc_icrf_deg": 150.64005384553064,
+      "ra_km": 451423.59788897645,
+      "ha_km": 445371.79788897646,
+      "period_h": 335.5896927912751,
+      "period_d": 13.98290386630313
+    },
+    "pre_switch_PDS_vs_Horizons": {
+      "n": 53,
+      "position_rmse_median_max_km": [
+        0.1226190693770256,
+        0.1224213968036022,
+        0.1279500218865647
+      ],
+      "velocity_rmse_median_max_ms": [
+        4.5382378431186805e-05,
+        4.276321458787547e-05,
+        9.652743593230263e-05
+      ]
+    },
+    "post_switch_PDS_vs_Horizons": {
+      "n": 140,
+      "position_rmse_median_max_km": [
+        3.155595896387549e-05,
+        2.223046349770362e-05,
+        0.00010077349245770952
+      ],
+      "velocity_rmse_median_max_ms": [
+        6.338145915284295e-07,
+        9.319241328393378e-08,
+        4.980924696260107e-06
+      ]
+    },
+    "sources_note": "Native PDS Type 13 target -5 in J2000, center 10 and 299, both evaluated at the SAME epoch. Older Sun-centered states translated by project DE440s Venus; archived flight ephemeris used DE430. PDS and Horizons share navigation ancestry, not independent tracking."
+  },
+  "detached_first_orbit_coast": {
+    "initial_state_source": "PDS Venus-centered segment, one anchor only; no state/thrust fit or reset.",
+    "anchor_utc": "2015-12-07T02:04:59.999Z",
+    "last_utc": "2015-12-20T12:00:00.000Z",
+    "headline": "Frozen-model extrapolation past the end of the original 4-day dataset; only uniformly spaced 30-minute PDS samples. Terminal 12:00 UTC output is not included in this metric.",
+    "future_holdout_start": "2015-12-10T00:28:51.816Z",
+    "future_holdout_legacy": {
+      "n": 504,
+      "position_rmse_median_max_km": [
+        65645.64335726242,
+        44424.57029091263,
+        176650.43629205797
+      ],
+      "velocity_rmse_median_max_ms": [
+        1420.1759257289025,
+        137.98424131300612,
+        8176.425339102107
+      ]
+    },
+    "future_holdout_model": {
+      "n": 504,
+      "position_rmse_median_max_km": [
+        40.99149857916837,
+        29.984372232061077,
+        120.79715528061283
+      ],
+      "velocity_rmse_median_max_ms": [
+        0.523454814255673,
+        0.10104587189186305,
+        6.550319490324793
+      ]
+    },
+    "all_forward_excluding_anchor_model": {
+      "n": 645,
+      "position_rmse_median_max_km": [
+        36.55364744888813,
+        25.843353731776826,
+        121.12465701422516
+      ],
+      "velocity_rmse_median_max_ms": [
+        0.5313125731116807,
+        0.09226085479209072,
+        6.629588339511891
+      ]
+    },
+    "all_forward_excluding_anchor_legacy": {
+      "n": 645,
+      "position_rmse_median_max_km": [
+        66012.3130395522,
+        48338.38306861835,
+        176650.43629205797
+      ],
+      "velocity_rmse_median_max_ms": [
+        1298.3849770637644,
+        161.68167960795182,
+        8176.425339102107
+      ]
+    },
+    "apoapsis_model_utc": "2015-12-13T19:08:58.311Z",
+    "apoapsis_ORBNUM_utc": "2015-12-13T19:09:19Z",
+    "apoapsis_time_delta_s": -20.68875034514349,
+    "apoapsis_model_altitude_km": 440043.71061199607,
+    "mass_kg_constant": 335.1104783875359,
+    "note": "Post-handoff recovery variant, not stitched to the capture replay; ORBNUM is navigation-derived, not an independent measurement."
+  },
+  "archive_periapsis_check": {
+    "orbnum_utc": "2015-12-07T00:01:31Z",
+    "orbnum_altitude_km": 540.83,
+    "time_delta_s": -0.1978712367180151,
+    "altitude_delta_km": -0.40810482879271603
+  },
+  "reference": {
+    "target": "Planet-C (spacecraft) (-5), planet-c_merged",
+    "center": "Venus (299), body center",
+    "frame_units": "ICRF geometric km and km/s",
+    "time": "JDTDB; UTC rendered using repository time_frames",
+    "cadence_s": 1800,
+    "n": 193,
+    "type": "Navigation solution; not independent tracking or raw Doppler.",
+    "spk": "The incomplete .part and the 2010 SPK are not used. A full verified 2015 PDS4 copy (SHA256 recorded) is used to cross-check the navigation handoff and propagate/score a separate first-orbit coast; shared navigation ancestry.",
+    "utc_range": [
+      "2015-12-05T23:58:51.816Z",
+      "2015-12-09T23:58:51.816Z"
+    ]
+  },
+  "inputs_sha256": {
+    "hpop/data/flight_ephem/akatsuki/horizons_aka_voir1_30m.txt": "027e5fc51a5ca65f06387a1ee0d625117570ee5ca0e5e43cb8ec912992a15717",
+    "hpop/outputs/trajectories/AKATSUKI_full.csv": "56e132c62dc1a71887c0efc89ca75d258a31af82a5ff5b0c6c78f8e50a90e58b",
+    "hpop/outputs/akatsuki_summary.json": "67d665a7c5916fa003c8809b246ad7161133c955c40b0b8187cec143c0a0c178",
+    "hpop/outputs/akatsuki_validation.json": "a369889b5f5ccb4642744f08f78fb3a515c7fbc06a04e0a0f03cebc376eba630",
+    "hpop/data/ephemeris/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "hpop/data/gravity/venus_gravity.json": "ca2f3bb264c8348d66fdbda301c03d5047c87478767663c081bd44c939c62ac2"
+  },
+  "baseline_model_evidence": {
+    "published_ignition_utc": "2015-12-06T23:51:29Z",
+    "published_cutoff_utc": "2015-12-07T00:11:57Z",
+    "published_duration_s": 1228.0,
+    "legacy_ignition_utc": "2015-12-06T09:33:47.035Z",
+    "legacy_cutoff_utc": "2015-12-06T09:46:12.478Z",
+    "legacy_burn_duration_s": 745.44,
+    "legacy_ignition_early_s": 51461.96504384279,
+    "legacy_full_193": {
+      "n": 193,
+      "position_rmse_median_max_km": [
+        89006.59019903082,
+        68054.33663042469,
+        173302.25602781793
+      ],
+      "velocity_rmse_median_max_ms": [
+        2637.9848594016407,
+        369.3785398830634,
+        10164.488006892463
+      ]
+    }
+  },
+  "dynamics": "DOP853, Venus ICRF central, MGNP180U 6x6 with adaptive fade, DE440s third bodies (Sun, Mercury, Earth, Moon, Mars, Jupiter, Saturn), conical shadow SRP, 1PN, repository Venus drag below 250 km. No state reset.",
+  "assumptions": {
+    "mass_before_kg": 366.129,
+    "isp_s": 230.0,
+    "mass_and_isp": "From archived legacy reconstruction; no measured mass or tank-pressure/thrust telemetry. Thrust and modeled propellant depend on this scale; trajectory chiefly constrains acceleration.",
+    "cr": 1.35,
+    "area_m2": 8.0,
+    "cd": 2.2,
+    "srp": "legacy engineering estimates; no fitted coast acceleration",
+    "force_law": "single constant inertial effective thrust vector during the two published event boundaries",
+    "planet_ephemeris": "DE440s for forces; actual mission navigation used DE430 at the time. No reference state synthesized from DE440s."
+  },
+  "calibration": {
+    "anchor_index": 47,
+    "anchor_utc": "2015-12-06T23:28:51.816Z",
+    "post_burn_fit_indices": [
+      49,
+      50,
+      52
+    ],
+    "post_burn_fit_utc": [
+      "2015-12-07T00:28:51.816Z",
+      "2015-12-07T00:58:51.816Z",
+      "2015-12-07T01:58:51.816Z"
+    ],
+    "excluded_interleaved_indices": [
+      48,
+      51
+    ],
+    "headline_holdout": "strictly forward, index 53 to 192 inclusive; no intermediate state resets or fitted coast terms",
+    "objective": "3D position residuals plus 1800 seconds times 3D velocity residuals at the 3 post-burn epochs only.",
+    "nominal_198_ms_midpoint_retrograde_train": {
+      "n": 3,
+      "position_rmse_median_max_km": [
+        36.4423539153501,
+        27.168573946956347,
+        55.708058083050275
+      ],
+      "velocity_rmse_median_max_ms": [
+        8.304599968579632,
+        8.289539408374546,
+        8.557137108998912
+      ]
+    },
+    "constant_inertial_calibrated_train": {
+      "n": 3,
+      "position_rmse_median_max_km": [
+        1.9282369232772474,
+        1.546999625548542,
+        2.902508521956499
+      ],
+      "velocity_rmse_median_max_ms": [
+        0.7637312465758899,
+        0.5911475575776302,
+        1.0736697752254456
+      ]
+    },
+    "effective_thrust_icrf_N": [
+      -52.015550827399515,
+      18.446318307690177,
+      14.144634948001091
+    ],
+    "effective_thrust_norm_N": 56.97328220138473,
+    "direction_offset_from_midpoint_retrograde_deg": 1.3453532244641464,
+    "burn_dv_integral_ms": 199.67180148451146,
+    "jaxa_dv_design_ms": 198,
+    "model_mass_change_kg": 31.0185216124641,
+    "gravity_loss": "Not separately identifiable as flight telemetry; finite gravity integrated throughout; no impulsive substitute."
+  },
+  "forward_holdout": {
+    "utc_range": [
+      "2015-12-07T02:28:51.816Z",
+      "2015-12-09T23:58:51.816Z"
+    ],
+    "legacy": {
+      "n": 140,
+      "position_rmse_median_max_km": [
+        66449.23091468042,
+        58005.4460155777,
+        119526.77703129714
+      ],
+      "velocity_rmse_median_max_ms": [
+        545.332744758374,
+        251.13122068535898,
+        2242.716177046706
+      ]
+    },
+    "nominal_constant_direction_198_ms": {
+      "n": 140,
+      "position_rmse_median_max_km": [
+        8201.55012407147,
+        6316.247587079361,
+        15582.70696607072
+      ],
+      "velocity_rmse_median_max_ms": [
+        64.72777088452925,
+        64.021987255213,
+        87.27760131140039
+      ]
+    },
+    "new": {
+      "n": 140,
+      "position_rmse_median_max_km": [
+        6762.468699431901,
+        5168.887782845013,
+        12911.397788127932
+      ],
+      "velocity_rmse_median_max_ms": [
+        53.61875151891194,
+        53.061355170055634,
+        72.88086644082469
+      ]
+    }
+  },
+  "separate_backward_holdout": {
+    "indices": "0..46 backward from anchor; not part of future metric",
+    "legacy": {
+      "n": 47,
+      "position_rmse_median_max_km": [
+        130522.45162317195,
+        130365.68485180398,
+        173302.25602781793
+      ],
+      "velocity_rmse_median_max_ms": [
+        4753.442150274925,
+        5258.713720816161,
+        9015.35782244105
+      ]
+    },
+    "new": {
+      "n": 47,
+      "position_rmse_median_max_km": [
+        6.203574061434085,
+        6.450230868475006,
+        6.779645554839346
+      ],
+      "velocity_rmse_median_max_ms": [
+        0.07576170507539422,
+        0.018573937011277908,
+        0.34355081230120127
+      ]
+    }
+  },
+  "other_diagnostics": {
+    "inside_burn_single_epoch": {
+      "n": 1,
+      "position_rmse_median_max_km": [
+        1.5474765767184178,
+        1.5474765767184178,
+        1.5474765767184178
+      ],
+      "velocity_rmse_median_max_ms": [
+        5.685329749024091,
+        5.685329749024091,
+        5.685329749024091
+      ]
+    },
+    "withheld_interleaved_single_epoch": {
+      "n": 1,
+      "position_rmse_median_max_km": [
+        0.6754065739941658,
+        0.6754065739941658,
+        0.6754065739941658
+      ],
+      "velocity_rmse_median_max_ms": [
+        0.5052402221672061,
+        0.5052402221672061,
+        0.5052402221672061
+      ]
+    },
+    "all_193_includes_calibration": {
+      "n": 193,
+      "position_rmse_median_max_km": [
+        5759.578384054989,
+        2880.9586319210443,
+        12911.397788127932
+      ],
+      "velocity_rmse_median_max_ms": [
+        45.668918347966475,
+        44.767529396699885,
+        72.88086644082469
+      ]
+    },
+    "postburn_osculating_evaluation_utc": "2015-12-07T00:28:51.816Z",
+    "postburn_osculating_model": {
+      "r_km": 12444.827971792303,
+      "alt_km": 6393.027971792303,
+      "v_kms": 7.13711832758921,
+      "a_km": 255925.24326508364,
+      "e": 0.9742357355968675,
+      "c3_km2_s2": -1.2693495485457689,
+      "rp_km": 6593.725634917622,
+      "hp_km": 541.9256349176221,
+      "inc_eq_deg": 173.1468374882155,
+      "inc_icrf_deg": 150.63733627685608,
+      "ra_km": 505256.76089524967,
+      "ha_km": 499204.9608952497,
+      "period_h": 396.46045578605526,
+      "period_d": 16.519185657752303
+    },
+    "postburn_osculating_reference": {
+      "r_km": 12442.45774485784,
+      "alt_km": 6390.65774485784,
+      "v_kms": 7.138092833973552,
+      "a_km": 256727.36191332602,
+      "e": 0.9743166408531504,
+      "c3_km2_s2": -1.2653835944050087,
+      "rp_km": 6593.621038843191,
+      "hp_km": 541.8210388431908,
+      "inc_eq_deg": 173.146828077472,
+      "inc_icrf_deg": 150.63731691064942,
+      "ra_km": 506861.10278780886,
+      "ha_km": 500809.3027878089,
+      "period_h": 398.32578977304195,
+      "period_d": 16.59690790721008
+    },
+    "model_periapsis_altitude_km": 540.4218951712073,
+    "model_periapsis_utc": "2015-12-07T00:01:30.802Z",
+    "max_join_vector_difference": 0.0,
+    "tighter_integration_tolerance_delta": {
+      "n": 193,
+      "position_rmse_median_max_km": [
+        0.00014380053291187047,
+        7.240923217846522e-05,
+        0.0003215150380151228
+      ],
+      "velocity_rmse_median_max_ms": [
+        1.1371948768584422e-06,
+        1.1167751621660364e-06,
+        1.7973945417212711e-06
+      ]
+    }
+  },
+  "decision": "Localized navigation-conditioned capture replay only. No absolute RMSE pass threshold supplied, no independent tracking validation, no claim on five-year rescue arc, later trim/science, or launch-to-orbit continuity."
+}

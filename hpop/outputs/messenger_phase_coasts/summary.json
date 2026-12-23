@@ -1,0 +1,260 @@
+{
+  "mission": "MESSENGER",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jplephem": "2.24"
+  },
+  "sources": {
+    "reference": "NASA/JPL Horizons cached geometric spacecraft vectors, https://ssd.jpl.nasa.gov/horizons/ ; input headers govern identity, units, frame and time scale.",
+    "archive": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/data/spk/",
+    "events": "McAdams et al., AIAA 2008-7367, Table 3: TCM-3 2004-11-18, TCM-4 cancelled, TCM-5 2005-06-23. https://doi.org/10.2514/6.2008-7367",
+    "orbit_envelope": "McAdams et al., IAC-12-C1.5.6 (2012), sec. II, Orbit Insertion Requirements, pp. 3-5; project historical envelopes and initial outcome. https://studylib.net/doc/13623072/iac-12-c1.5.6-messenger-at-mercury--from-orbit-insertion-...",
+    "flight_team": "Johns Hopkins APL mission designers, MESSENGER trajectory and maneuvers. https://www.jhuapl.edu/sites/default/files/2024-09/34-01-McAdams.pdf",
+    "gravity": "Genova et al., HgM008, existing repo 6x6 truncation of NASA GSFC ggmes_100v08_sha.tab; https://pgda.gsfc.nasa.gov/products/71",
+    "de440": "Park et al. (2021), JPL DE440/441, https://doi.org/10.3847/1538-3881/abd414",
+    "srp_mass": "Projected area 6.5 m2 and Cr=1.35 are project engineering estimates, not telemetry. Nominal finite mass comes from unchanged phase-appropriate legacy summary/CSV; coast dm/dt=0. No maneuver or momentum dump is modeled."
+  },
+  "reference_id": -236,
+  "reference_hint": "The two vector files themselves say MESSENGER_MERGED_2. Do not infer an SPK file/version from the legacy report or call it independent Doppler/range data.",
+  "units": "ICRF geometric km and km/s; epochs JD TDB; display UTC uses leap seconds and periodic TDB−TT.",
+  "hashes": {
+    "hpop/data/flight_ephem/messenger/horizons_helio_cruise_3d.txt": "2b07d1d07f094eefc77ee6e6969e80ebe53039985f17bd12f383d4ebb61159a2",
+    "hpop/data/flight_ephem/messenger/horizons_merc_moi_15m.txt": "582a844d2bf6598621ae758fd79db5bfb0b41b4c2d7587807e68d0d0f69e03e9",
+    "hpop/data/ephemeris/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "hpop/data/gravity/mercury_gravity.json": "4603d5ef6800425e99decf9b3afd48dbd9c1560af124a7038c70dfa2719fcef7",
+    "hpop/outputs/trajectories/MESSENGER_full.csv": "62495e1a7edb2d5f2bedf4e99b6fa83c89b1e1727c4fbff0fd87827ebed082d2"
+  },
+  "full_legacy_recheck": {
+    "horizons_helio_cruise_3d.txt": {
+      "n": 806,
+      "pos_rmse_km": 32891266.932102002,
+      "vel_rmse_ms": 5782.64000777015,
+      "pos_max_km": 131010103.41879466,
+      "vel_max_ms": 19817.977961271
+    },
+    "horizons_merc_moi_15m.txt": {
+      "n": 433,
+      "pos_rmse_km": 20037.953414749532,
+      "vel_rmse_ms": 2061.3127346648084,
+      "pos_max_km": 30779.693653106915,
+      "vel_max_ms": 6116.303276919445
+    }
+  },
+  "arcs": {
+    "tcm3_to_tcm5": {
+      "start_utc": "2004-11-19T07:58:55.817Z",
+      "end_utc": "2005-06-23T07:58:55.815Z",
+      "frame": "Sun(10)/ICRF",
+      "baseline_interpolation": "unchanged CSV positions and velocities individually linearly interpolated on same JD TDB, no extrapolation",
+      "legacy_bracket_spacing": {
+        "median_s": 215558.80653709173,
+        "max_s": 215558.806617558,
+        "metric": "spacing between bracketing legacy CSV nodes on withheld Horizons epochs"
+      },
+      "numerical_refinement": {
+        "comparison": "Independently rerun DOP853 with half the allowed maximum integration step; differences on all evaluation epochs, not a truth score.",
+        "max_position_delta_km": 2.573418027038953e-07,
+        "max_velocity_delta_ms": 4.7312177315900366e-11
+      },
+      "seed_position_offset_vs_legacy_km": 94842644.01182207,
+      "physical_checks": {
+        "finite_states": true,
+        "monotonic_time": true,
+        "constant_mass_kg": 1103.023,
+        "mass_not_measured": true,
+        "no_crossing_central_body_at_nodes": true,
+        "minimum_sampled_central_distance_km": 138146467.59091485,
+        "positive_mass": true,
+        "gravity_is_navigation_informed": null
+      },
+      "holdout_start_utc": "2004-12-13T07:58:55.816Z",
+      "holdout_rows": 65,
+      "calibration": {
+        "n_early_rows_including_seed": 8,
+        "sole_fit_parameter_effective_CrA_m2": 16.010765061320303,
+        "raw_m2": 16.010765061320303,
+        "bounds_m2": [
+          0.0,
+          17.55
+        ],
+        "area_over_mass_m2_kg": 0.014515350143487765,
+        "bounds_basis": "Engineering sensitivity interval from zero to double the legacy nominal effective projected area, not a measured optical area.",
+        "last_calibration_utc": "2004-12-10T07:58:55.816Z"
+      },
+      "assumed_coast_mass_kg": 1103.023,
+      "force_ablation": {
+        "legacy_same_epochs": {
+          "n": 65,
+          "pos_rmse_km": 103114949.27326664,
+          "vel_rmse_ms": 16686.34025525856,
+          "pos_max_km": 131010103.41879466,
+          "vel_max_ms": 19817.977961271
+        },
+        "same_anchor_central_only": {
+          "n": 65,
+          "pos_rmse_km": 28488.22360319683,
+          "vel_rmse_ms": 7.942658937429263,
+          "pos_max_km": 77288.00437601324,
+          "vel_max_ms": 20.420489298269075
+        },
+        "dynamics": {
+          "n": 65,
+          "pos_rmse_km": 139.83789137568635,
+          "vel_rmse_ms": 0.038550889159584406,
+          "pos_max_km": 377.22703890899476,
+          "vel_max_ms": 0.09233895239177044
+        },
+        "same_anchor_full_forces_nominal_SRP": {
+          "n": 65,
+          "pos_rmse_km": 3245.9165552755626,
+          "vel_rmse_ms": 0.723326527000522,
+          "pos_max_km": 6518.578336847899,
+          "vel_max_ms": 1.2840664490809413
+        }
+      },
+      "dynamics_temporal_halves": {
+        "first_temporal_half": {
+          "n": 32,
+          "pos_rmse_km": 14.268363381780981,
+          "vel_rmse_ms": 0.004354802210724056,
+          "pos_max_km": 30.224907080633972,
+          "vel_max_ms": 0.01091100602249562
+        },
+        "second_temporal_half": {
+          "n": 33,
+          "pos_rmse_km": 195.75313558314244,
+          "vel_rmse_ms": 0.0539343767647937,
+          "pos_max_km": 377.22703890899476,
+          "vel_max_ms": 0.09233895239177044
+        }
+      },
+      "historical_orbit_checks": null,
+      "criterion": "No flight-team absolute vector RMSE threshold identified. This coast ends before TCM-5; no Earth-flyby accuracy claim.",
+      "output": "webui/data/model_variants/MESSENGER_tcm3_to_tcm5.csv"
+    },
+    "post_moi": {
+      "start_utc": "2011-03-18T01:13:53.814Z",
+      "end_utc": "2011-03-21T23:58:53.814Z",
+      "frame": "Mercury(199)/ICRF",
+      "baseline_interpolation": "unchanged CSV positions and velocities individually linearly interpolated on same JD TDB, no extrapolation",
+      "legacy_bracket_spacing": {
+        "median_s": 179.9923449754715,
+        "max_s": 179.99246567487717,
+        "metric": "spacing between bracketing legacy CSV nodes on withheld Horizons epochs"
+      },
+      "numerical_refinement": {
+        "comparison": "Independently rerun DOP853 with half the allowed maximum integration step; differences on all evaluation epochs, not a truth score.",
+        "max_position_delta_km": 8.928938625852776e-06,
+        "max_velocity_delta_ms": 7.080687120038842e-06
+      },
+      "seed_position_offset_vs_legacy_km": 4895.883825431083,
+      "physical_checks": {
+        "finite_states": true,
+        "monotonic_time": true,
+        "constant_mass_kg": 533.01,
+        "mass_not_measured": true,
+        "no_crossing_central_body_at_nodes": true,
+        "minimum_sampled_central_distance_km": 2648.1088265325343,
+        "positive_mass": true,
+        "gravity_is_navigation_informed": "HgM008 derived from this mission; reference and force model are not independent",
+        "second_Horizons_export_overlap": {
+          "same_navigation_product_not_independent": true,
+          "filename": "horizons_merc_orbit_2d.txt",
+          "sha256": "7356362430519011123621f80f270b203b1bc5d8595f0a608934ce81fa3c23ad",
+          "matches": 2,
+          "shared_epoch_reference_position_max_km": 0.0
+        },
+        "minimum_integrated_periapsis_km": 2646.7673953229323
+      },
+      "holdout_start_utc": "2011-03-18T01:28:53.814Z",
+      "holdout_rows": 379,
+      "calibration": null,
+      "assumed_coast_mass_kg": 533.01,
+      "force_ablation": {
+        "legacy_same_epochs": {
+          "n": 379,
+          "pos_rmse_km": 20861.416769683754,
+          "vel_rmse_ms": 2146.8279567541995,
+          "pos_max_km": 30779.693653106915,
+          "vel_max_ms": 6047.129123496655
+        },
+        "same_anchor_central_only": {
+          "n": 379,
+          "pos_rmse_km": 94.25634861039958,
+          "vel_rmse_ms": 42.87712170483668,
+          "pos_max_km": 412.959293625618,
+          "vel_max_ms": 316.3352497101432
+        },
+        "dynamics": {
+          "n": 379,
+          "pos_rmse_km": 1.209289998851311,
+          "vel_rmse_ms": 0.3525781629718202,
+          "pos_max_km": 2.859080800226687,
+          "vel_max_ms": 2.4081170653797095
+        }
+      },
+      "dynamics_temporal_halves": {
+        "first_temporal_half": {
+          "n": 189,
+          "pos_rmse_km": 0.6800476759459954,
+          "vel_rmse_ms": 0.17097164859210012,
+          "pos_max_km": 1.4574963500362133,
+          "vel_max_ms": 1.210589079474209
+        },
+        "second_temporal_half": {
+          "n": 190,
+          "pos_rmse_km": 1.5674938716344717,
+          "vel_rmse_ms": 0.46785788017034163,
+          "pos_max_km": 2.859080800226687,
+          "vel_max_ms": 2.4081170653797095
+        }
+      },
+      "historical_orbit_checks": {
+        "first_complete_post_MOI_orbit_measurements": {
+          "periapsis_alt_km": 207.08126128974436,
+          "periapsis_lat_deg": 59.97649630047229,
+          "inc_mercury_eq_deg": 82.52340236619706,
+          "apo_to_apo_period_hr": 12.071253880611462
+        },
+        "published_initial_orbit_bounds": {
+          "periapsis_alt_km": [
+            125,
+            225
+          ],
+          "periapsis_lat_deg": [
+            56,
+            62
+          ],
+          "inc_mercury_eq_deg": [
+            81.5,
+            83.5
+          ],
+          "apo_to_apo_period_hr": [
+            11.833333333333334,
+            12.166666666666666
+          ]
+        },
+        "within_range": {
+          "periapsis_alt_km": true,
+          "periapsis_lat_deg": true,
+          "inc_mercury_eq_deg": true,
+          "apo_to_apo_period_hr": true
+        },
+        "first_periapsis_utc": "2011-03-18T12:52:19.727Z",
+        "first_apoapsis_utc": "2011-03-18T06:50:11.634Z",
+        "comparison_scope": "First unpowered orbit geometry after seeded cutoff state; not proof the insertion maneuver or its cutoff state was reproduced. Periapsis altitude is relative to the 2439.7-km mean sphere; period is event to event."
+      },
+      "criterion": "Published initial geometry ranges only. No absolute position/velocity RMSE requirement supplied.",
+      "output": "webui/data/model_variants/MESSENGER_post_moi.csv"
+    }
+  },
+  "method": "State from first Horizons epoch of each independent named coast only; propagate in continuous time with DOP853. No interpolation between spacecraft reference points. N-body DE440s indirect accelerations; solar static-monopole 1PN for cruise, bounded effective radial solar pressure (spherical eclipse in Mercury frame), finite nominal constant mass. No thrust on these coasts. Mercury 6x6 rotating field, unequal planet/satellite GMs and local solar tide; momentum dumps, time-varying attitude, albedo and IR not available. The only calibrated scalar is cruise SRP area-to-mass on early data.",
+  "legacy_cruise_concentration": {
+    "before_first_Earth_flyby_samples": 122,
+    "whole_window_samples": 806,
+    "before_first_Earth_flyby_fraction_of_legacy_position_squared_error": 0.9997052101105832,
+    "note": "Descriptive decomposition of fixed legacy baseline, not new whole-mission residuals.",
+    "selected_65_holdouts_fraction_of_whole_legacy_position_squared_error": 0.7926115108201403
+  }
+}

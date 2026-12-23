@@ -28,10 +28,9 @@ _HPOP_SRC = pathlib.Path(__file__).resolve().parents[1] / "hpop" / "src"
 if _HPOP_SRC.exists() and str(_HPOP_SRC) not in sys.path:
     sys.path.insert(0, str(_HPOP_SRC))
 
+from lunar_hpop.constants import GM_EARTH as MU_EARTH, GM_MOON as MU_MOON
 from lunar_hpop.time_frames import jd_tdb_to_utc_iso as _jd_tdb_to_utc_iso
 
-MU_EARTH = 398600.4418
-MU_MOON = 4902.800066
 R_MOON_SOI = 150000.0  # km, check lunar curvature inside this radius
 
 # --- Vector helpers ---

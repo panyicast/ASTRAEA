@@ -5,7 +5,7 @@
   "cospar_id": "1985-001A",
   "launch_utc": "1985-01-07T19:26:00Z",
   "end_utc": "1986-09-07T04:18:00.002Z",
-  "c3_km2_s2": 558.197,
+  "c3_km2_s2": 7.328,
   "total_tof_days": 607.37,
   "initial_mass_kg": 138.0,
   "dry_mass_kg": 128.0,
@@ -16,18 +16,18 @@
   "flybys": {
     "1P_halley": {
       "ca_utc": "1986-03-11T04:18:00.000Z",
-      "distance_km": 6990011.8,
+      "distance_km": 6990000.5,
       "historical_distance_km": 6990000.0,
-      "v_rel_kms": 82.434,
+      "v_rel_kms": 75.547,
       "historical_v_rel_kms": 75.3
     }
   },
   "maneuvers": [],
   "heliocentric_orbit": {
-    "perihelion_au": 0.367,
-    "aphelion_au": 2.135,
-    "eccentricity": 0.70661,
-    "period_days": 511.08
+    "perihelion_au": 0.8134,
+    "aphelion_au": 1.0125,
+    "eccentricity": 0.10903,
+    "period_days": 318.63
   },
   "note": "Japan's first deep-space probe. Uses real JPL Horizons 1P/Halley ephemeris (sunward 6.99M km flyby)."
 }

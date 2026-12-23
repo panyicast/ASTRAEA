@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "mission_id": "AKATSUKI",
+  "variants": [
+    {
+      "id": "historical_voir1_capture",
+      "title_zh": "破晓号 · 2015年金星入轨四日重放",
+      "title_en": "Akatsuki · four-day Venus orbit insertion replay",
+      "start_utc": "2015-12-05T23:58:51.816Z",
+      "end_utc": "2015-12-09T23:58:51.816Z",
+      "method_zh": "按任务组公布的点火至关机时间连续传播金心 7D 状态；用点火前一个状态和关机后三个历元估计平均推力矢量，不重置轨道。",
+      "method_en": "Continuous Venus-centered 7D propagation; published onboard burn boundaries, one approach state and three early post-burn navigation epochs for effective thrust. No resets.",
+      "holdout_n": 140,
+      "baseline_pos_rmse_km": 66449.23091468042,
+      "pos_rmse_km": 6762.468699431901,
+      "baseline_vel_rmse_ms": 545.332744758374,
+      "vel_rmse_ms": 53.61875151891194,
+      "criteria_zh": "主指标仅用最后一次校准后的 140 个连续留出点。物理约束：有限推力持续 1228 s、保持束缚轨道、不穿体。",
+      "criteria_en": "Headline metrics: 140 strictly future navigation epochs; 1,228 s finite burn, bound exit, no surface crossing.",
+      "limits_zh": "仅入轨四日；02:00 UTC 源导航解切换后仍有数千公里偏差，无虚构机动拼接。参考来自同一导航解，不等于独立测轨；推力和耗质依赖旧模型质量与比冲。未拼接五年巡航、后续调轨或全程模型；无绝对精度门槛。",
+      "limits_en": "Four-day replay only; multi-thousand-km residual beyond the 02:00 UTC source handoff. No fictitious correction or independent tracking. Thrust/mass depend on legacy scale. No full-mission stitching or absolute RMSE acceptance criterion.",
+      "summary_path": "hpop/outputs/akatsuki_capture_replay/summary.json",
+      "trajectory_url": "data/model_variants/AKATSUKI_voir1_capture.csv"
+    },
+    {
+      "id": "first_orbit_after_navigation_handoff",
+      "title_zh": "破晓号 · 星历交界后的金星首圈滑行",
+      "title_en": "Akatsuki · first-orbit coast after navigation handoff",
+      "start_utc": "2015-12-07T02:04:59.999Z",
+      "end_utc": "2015-12-20T12:00:00.000Z",
+      "method_zh": "从正式归档金心导航解取一个初值，用 6×6 金星引力、多体、光压等连续传播至首次近金点调轨前。不拟合修正力，不重置状态。",
+      "method_en": "One PDS Venus-centered navigation state, continuously propagated to before first periapsis trim with 6×6 gravity, N-body and SRP; no coast corrections.",
+      "holdout_n": 504,
+      "baseline_pos_rmse_km": 65645.64335726242,
+      "pos_rmse_km": 40.99149857916837,
+      "baseline_vel_rmse_ms": 1420.1759257289025,
+      "vel_rmse_ms": 0.523454814255673,
+      "criteria_zh": "主指标仅统计原四日参考窗以后的外推检验点。另用官方轨道事件表核对首个远金点时间。",
+      "criteria_en": "Headline holdout is strictly beyond the original four-day capture dataset; first apoapsis time also checked against mission ORBNUM.",
+      "limits_zh": "与入轨重放分开，从新导航解初始化；同源导航星历，非独立测轨。止于 12 月 20 日调轨之前，不代表全程达标。",
+      "limits_en": "Separate post-handoff initialization, shared OD lineage, not independent tracking. Ends before Dec 20 trim; not full-mission acceptance.",
+      "summary_path": "hpop/outputs/akatsuki_capture_replay/summary.json",
+      "trajectory_url": "data/model_variants/AKATSUKI_first_orbit_coast.csv"
+    }
+  ]
+}

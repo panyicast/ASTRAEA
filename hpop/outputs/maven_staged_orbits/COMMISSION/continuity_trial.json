@@ -1,0 +1,937 @@
+{
+  "scope_utc": [
+    "2014-10-04T18:01:02.142Z",
+    "2014-11-15T23:58:52.817Z"
+  ],
+  "calibration": "None at the boundary; carries seven PRM ending components exactly. Only the two documented impulse windows are reconstructed from NAV; NO state resets; retained inherited atmospheric profile; no speculative momentum dumps.",
+  "cancelled": [
+    "PRM3",
+    "PLM4"
+  ],
+  "source": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf",
+  "status": "continuity_trial_not_primary",
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 170,
+      "position_rmse_km": 3335.3714757694365,
+      "position_median_km": 1796.3732723585977,
+      "position_max_km": 9640.45353814301,
+      "velocity_rmse_ms": 1639.2205277458725,
+      "velocity_median_ms": 656.8926924113684,
+      "velocity_max_ms": 5642.31281040179
+    },
+    "heldout_time_blocks": {
+      "n": 169,
+      "position_rmse_km": 3345.2236330700757,
+      "position_median_km": 1797.8126688604564,
+      "position_max_km": 9640.45353814301,
+      "velocity_rmse_ms": 1644.0629236310133,
+      "velocity_median_ms": 658.02407871491,
+      "velocity_max_ms": 5642.31281040179
+    },
+    "final_unbroken_coast": {
+      "n": 93,
+      "position_rmse_km": 4441.403997770154,
+      "position_median_km": 3557.436134237031,
+      "position_max_km": 9640.45353814301,
+      "velocity_rmse_ms": 2177.1955770869213,
+      "velocity_median_ms": 1248.4525877384906,
+      "velocity_max_ms": 5642.31281040179
+    }
+  },
+  "burns": [
+    {
+      "name": "PLM2",
+      "start": 1545219.818067698,
+      "end": 1545252.6820649302,
+      "dv": 2.5509223507390018,
+      "mass_start": 1102.6950891485253,
+      "mass_end": 1101.4377586779897,
+      "mean_thrust_N": 85.54301985613492,
+      "local_checks": [
+        {
+          "pos_km": 2.9118037843694986e-12,
+          "vel_ms": 5.952799756165562e-11,
+          "max_coefficient_change_N": 0.0028821249217259037
+        }
+      ],
+      "start_utc": "2014-10-05T21:12:32.635Z",
+      "end_utc": "2014-10-05T21:13:05.499Z"
+    },
+    {
+      "name": "PLM3",
+      "start": 3107703.9265541844,
+      "end": 3107726.438277263,
+      "dv": 2.699509452038692,
+      "mass_start": 1101.4377586779897,
+      "mass_end": 1100.1087520513338,
+      "mean_thrust_N": 132.0,
+      "representation": "SPK velocity step; finite-pulse equivalent only, actual attitude/thrust/duration not resolved",
+      "detected_nav_step_utc": "2014-10-23T23:14:08.000Z",
+      "equivalent_duration_s": 22.51172307914757,
+      "published_nominal_delta_v_ms": -2.7,
+      "used_nominal_thrust_N": 132.0,
+      "start_utc": "2014-10-23T23:13:56.744Z",
+      "end_utc": "2014-10-23T23:14:19.255Z"
+    }
+  ],
+  "zero_state_jump_at_oct4": true,
+  "nov16_error_vs_nav": {
+    "position_km": 5059.033395567442,
+    "velocity_ms": 1537.8220788356914,
+    "mass_estimate_kg": 1100.1052529322048,
+    "ACC_measured_mass_first_day_kg": 1132.576
+  },
+  "rows": [
+    {
+      "utc": "2014-10-04T18:01:02.142Z",
+      "position_error_km": 37.61112391773332,
+      "velocity_error_ms": 10.954001977394064
+    },
+    {
+      "utc": "2014-10-05T00:01:02.142Z",
+      "position_error_km": 89.32116391139961,
+      "velocity_error_ms": 50.63331401600728
+    },
+    {
+      "utc": "2014-10-05T06:01:02.142Z",
+      "position_error_km": 63.338876782532786,
+      "velocity_error_ms": 21.847281209840656
+    },
+    {
+      "utc": "2014-10-05T12:01:02.142Z",
+      "position_error_km": 48.37200282353093,
+      "velocity_error_ms": 14.114615614365269
+    },
+    {
+      "utc": "2014-10-05T18:01:02.142Z",
+      "position_error_km": 86.40103501297622,
+      "velocity_error_ms": 31.249606736547513
+    },
+    {
+      "utc": "2014-10-06T00:01:02.142Z",
+      "position_error_km": 118.33362009407698,
+      "velocity_error_ms": 58.04024004222197
+    },
+    {
+      "utc": "2014-10-06T06:01:02.142Z",
+      "position_error_km": 66.08541168708533,
+      "velocity_error_ms": 19.42926989048981
+    },
+    {
+      "utc": "2014-10-06T12:01:02.142Z",
+      "position_error_km": 87.77452269525784,
+      "velocity_error_ms": 26.764242336205513
+    },
+    {
+      "utc": "2014-10-06T18:01:02.142Z",
+      "position_error_km": 205.98176644480566,
+      "velocity_error_ms": 164.3309809376347
+    },
+    {
+      "utc": "2014-10-07T00:01:02.142Z",
+      "position_error_km": 97.17850727854403,
+      "velocity_error_ms": 29.807348793122756
+    },
+    {
+      "utc": "2014-10-07T06:01:02.142Z",
+      "position_error_km": 94.56783858693707,
+      "velocity_error_ms": 27.547724614706564
+    },
+    {
+      "utc": "2014-10-07T12:01:02.142Z",
+      "position_error_km": 206.9335153133106,
+      "velocity_error_ms": 109.44867487300206
+    },
+    {
+      "utc": "2014-10-07T18:01:02.142Z",
+      "position_error_km": 153.55252714558753,
+      "velocity_error_ms": 54.013023544902055
+    },
+    {
+      "utc": "2014-10-08T00:01:02.142Z",
+      "position_error_km": 109.70068138794446,
+      "velocity_error_ms": 31.926077892886052
+    },
+    {
+      "utc": "2014-10-08T06:01:02.142Z",
+      "position_error_km": 185.953916166919,
+      "velocity_error_ms": 66.40782014990499
+    },
+    {
+      "utc": "2014-10-08T12:01:02.142Z",
+      "position_error_km": 259.6003075020642,
+      "velocity_error_ms": 130.38304035974474
+    },
+    {
+      "utc": "2014-10-08T18:01:02.142Z",
+      "position_error_km": 139.1587500303158,
+      "velocity_error_ms": 40.978103164565034
+    },
+    {
+      "utc": "2014-10-09T00:01:02.142Z",
+      "position_error_km": 177.39418678800845,
+      "velocity_error_ms": 54.0697067786536
+    },
+    {
+      "utc": "2014-10-09T06:01:02.142Z",
+      "position_error_km": 414.2463425251267,
+      "velocity_error_ms": 331.37559951181464
+    },
+    {
+      "utc": "2014-10-09T12:01:02.142Z",
+      "position_error_km": 193.34351140267603,
+      "velocity_error_ms": 59.32740861107278
+    },
+    {
+      "utc": "2014-10-09T18:01:02.142Z",
+      "position_error_km": 180.58711568251886,
+      "velocity_error_ms": 52.67433551755211
+    },
+    {
+      "utc": "2014-10-10T00:01:02.142Z",
+      "position_error_km": 384.16485418301284,
+      "velocity_error_ms": 198.78864274916205
+    },
+    {
+      "utc": "2014-10-10T06:01:02.142Z",
+      "position_error_km": 288.6322510154988,
+      "velocity_error_ms": 102.34359430374063
+    },
+    {
+      "utc": "2014-10-10T12:01:02.142Z",
+      "position_error_km": 199.47074292063346,
+      "velocity_error_ms": 58.07277740658735
+    },
+    {
+      "utc": "2014-10-10T18:01:02.142Z",
+      "position_error_km": 328.0152527098561,
+      "velocity_error_ms": 116.14846342333247
+    },
+    {
+      "utc": "2014-10-11T00:01:02.142Z",
+      "position_error_km": 464.4169643362304,
+      "velocity_error_ms": 238.05606878500177
+    },
+    {
+      "utc": "2014-10-11T06:01:02.142Z",
+      "position_error_km": 242.93442547588273,
+      "velocity_error_ms": 71.48219480769362
+    },
+    {
+      "utc": "2014-10-11T12:01:02.142Z",
+      "position_error_km": 300.11138578294134,
+      "velocity_error_ms": 91.30530517546275
+    },
+    {
+      "utc": "2014-10-11T18:01:02.142Z",
+      "position_error_km": 697.6219395907613,
+      "velocity_error_ms": 557.9522872144557
+    },
+    {
+      "utc": "2014-10-12T00:01:02.142Z",
+      "position_error_km": 324.3971461326463,
+      "velocity_error_ms": 99.70632986692095
+    },
+    {
+      "utc": "2014-10-12T06:01:02.142Z",
+      "position_error_km": 294.26444661487744,
+      "velocity_error_ms": 85.97974847981166
+    },
+    {
+      "utc": "2014-10-12T12:01:02.142Z",
+      "position_error_km": 613.7934896625014,
+      "velocity_error_ms": 312.1438083369207
+    },
+    {
+      "utc": "2014-10-12T18:01:02.142Z",
+      "position_error_km": 466.88126604638205,
+      "velocity_error_ms": 166.77642135600985
+    },
+    {
+      "utc": "2014-10-13T00:01:02.142Z",
+      "position_error_km": 315.30290915167967,
+      "velocity_error_ms": 91.76899078910532
+    },
+    {
+      "utc": "2014-10-13T06:01:02.142Z",
+      "position_error_km": 506.5559366502542,
+      "velocity_error_ms": 178.19059748112994
+    },
+    {
+      "utc": "2014-10-13T12:01:02.142Z",
+      "position_error_km": 725.6221031659093,
+      "velocity_error_ms": 378.2782171216063
+    },
+    {
+      "utc": "2014-10-13T18:01:02.142Z",
+      "position_error_km": 372.89585499900363,
+      "velocity_error_ms": 109.6611560581965
+    },
+    {
+      "utc": "2014-10-14T00:01:02.142Z",
+      "position_error_km": 450.49615002158447,
+      "velocity_error_ms": 136.86539934584502
+    },
+    {
+      "utc": "2014-10-14T06:01:02.142Z",
+      "position_error_km": 1042.510182328287,
+      "velocity_error_ms": 830.8510642973274
+    },
+    {
+      "utc": "2014-10-14T12:01:02.142Z",
+      "position_error_km": 484.944185524698,
+      "velocity_error_ms": 149.31078076282284
+    },
+    {
+      "utc": "2014-10-14T18:01:02.142Z",
+      "position_error_km": 430.98154019663264,
+      "velocity_error_ms": 125.94341408680329
+    },
+    {
+      "utc": "2014-10-15T00:01:02.142Z",
+      "position_error_km": 885.2050342972753,
+      "velocity_error_ms": 443.9758280680674
+    },
+    {
+      "utc": "2014-10-15T06:01:02.142Z",
+      "position_error_km": 681.651491617694,
+      "velocity_error_ms": 245.09525416488748
+    },
+    {
+      "utc": "2014-10-15T12:01:02.142Z",
+      "position_error_km": 452.51768112008676,
+      "velocity_error_ms": 131.7586775473837
+    },
+    {
+      "utc": "2014-10-15T18:01:02.142Z",
+      "position_error_km": 715.7204166470835,
+      "velocity_error_ms": 250.53060433206602
+    },
+    {
+      "utc": "2014-10-16T00:01:02.142Z",
+      "position_error_km": 1034.6677378664288,
+      "velocity_error_ms": 546.4242896956966
+    },
+    {
+      "utc": "2014-10-16T06:01:02.141Z",
+      "position_error_km": 524.8283291210593,
+      "velocity_error_ms": 154.37867462129054
+    },
+    {
+      "utc": "2014-10-16T12:01:02.141Z",
+      "position_error_km": 624.2334148116225,
+      "velocity_error_ms": 189.51140821115644
+    },
+    {
+      "utc": "2014-10-16T18:01:02.141Z",
+      "position_error_km": 1437.585096993606,
+      "velocity_error_ms": 1139.744306048091
+    },
+    {
+      "utc": "2014-10-17T00:01:02.141Z",
+      "position_error_km": 669.9333955370118,
+      "velocity_error_ms": 206.55689048084275
+    },
+    {
+      "utc": "2014-10-17T06:01:02.141Z",
+      "position_error_km": 587.6687116321357,
+      "velocity_error_ms": 171.6628202163022
+    },
+    {
+      "utc": "2014-10-17T12:01:02.141Z",
+      "position_error_km": 1191.956619567781,
+      "velocity_error_ms": 592.2616651258633
+    },
+    {
+      "utc": "2014-10-17T18:01:02.141Z",
+      "position_error_km": 925.8669423701631,
+      "velocity_error_ms": 334.55611228100236
+    },
+    {
+      "utc": "2014-10-18T00:01:02.141Z",
+      "position_error_km": 606.6912278956005,
+      "velocity_error_ms": 176.8685224318931
+    },
+    {
+      "utc": "2014-10-18T06:01:02.141Z",
+      "position_error_km": 950.8710852918896,
+      "velocity_error_ms": 331.8177409140248
+    },
+    {
+      "utc": "2014-10-18T12:01:02.141Z",
+      "position_error_km": 1383.0502718228468,
+      "velocity_error_ms": 737.034745257219
+    },
+    {
+      "utc": "2014-10-18T18:01:02.141Z",
+      "position_error_km": 695.693338705826,
+      "velocity_error_ms": 204.65470254487494
+    },
+    {
+      "utc": "2014-10-19T00:01:02.141Z",
+      "position_error_km": 818.0747238353879,
+      "velocity_error_ms": 248.44918856778983
+    },
+    {
+      "utc": "2014-10-19T06:01:02.141Z",
+      "position_error_km": 1875.6182724965765,
+      "velocity_error_ms": 1476.77200910487
+    },
+    {
+      "utc": "2014-10-19T12:01:02.141Z",
+      "position_error_km": 875.926817437474,
+      "velocity_error_ms": 270.38825959761596
+    },
+    {
+      "utc": "2014-10-19T18:01:02.141Z",
+      "position_error_km": 760.4441310350212,
+      "velocity_error_ms": 222.399900738855
+    },
+    {
+      "utc": "2014-10-20T00:01:02.141Z",
+      "position_error_km": 1532.808045175111,
+      "velocity_error_ms": 758.6806274764883
+    },
+    {
+      "utc": "2014-10-20T06:01:02.141Z",
+      "position_error_km": 1195.4842051582236,
+      "velocity_error_ms": 433.17509004020735
+    },
+    {
+      "utc": "2014-10-20T12:01:02.141Z",
+      "position_error_km": 776.8732584007447,
+      "velocity_error_ms": 226.64724755514771
+    },
+    {
+      "utc": "2014-10-20T18:01:02.141Z",
+      "position_error_km": 1209.3115304436512,
+      "velocity_error_ms": 421.6532322534613
+    },
+    {
+      "utc": "2014-10-21T00:01:02.141Z",
+      "position_error_km": 1762.851931176723,
+      "velocity_error_ms": 944.9835112096362
+    },
+    {
+      "utc": "2014-10-21T06:01:02.141Z",
+      "position_error_km": 882.8754242020013,
+      "velocity_error_ms": 259.76031151769183
+    },
+    {
+      "utc": "2014-10-21T12:01:02.141Z",
+      "position_error_km": 1031.2356844630574,
+      "velocity_error_ms": 313.49923666671646
+    },
+    {
+      "utc": "2014-10-21T18:01:02.141Z",
+      "position_error_km": 2350.366699286013,
+      "velocity_error_ms": 1838.4585262402295
+    },
+    {
+      "utc": "2014-10-22T00:01:02.141Z",
+      "position_error_km": 1100.1626158287795,
+      "velocity_error_ms": 339.88071776422896
+    },
+    {
+      "utc": "2014-10-22T06:01:02.141Z",
+      "position_error_km": 951.0022003892509,
+      "velocity_error_ms": 278.22770918261716
+    },
+    {
+      "utc": "2014-10-22T12:01:02.141Z",
+      "position_error_km": 1907.9524116814287,
+      "velocity_error_ms": 945.0657056530681
+    },
+    {
+      "utc": "2014-10-22T18:01:02.141Z",
+      "position_error_km": 1485.765664573414,
+      "velocity_error_ms": 538.8710733068682
+    },
+    {
+      "utc": "2014-10-23T00:01:02.141Z",
+      "position_error_km": 962.2419988155607,
+      "velocity_error_ms": 280.816930482532
+    },
+    {
+      "utc": "2014-10-23T06:01:02.141Z",
+      "position_error_km": 1492.7818440000433,
+      "velocity_error_ms": 521.2378603911137
+    },
+    {
+      "utc": "2014-10-23T12:01:02.141Z",
+      "position_error_km": 2166.620495684,
+      "velocity_error_ms": 1162.3584451064671
+    },
+    {
+      "utc": "2014-10-23T18:01:02.141Z",
+      "position_error_km": 1082.3754296041102,
+      "velocity_error_ms": 318.64630534439607
+    },
+    {
+      "utc": "2014-10-24T00:01:02.141Z",
+      "position_error_km": 1261.3043829992926,
+      "velocity_error_ms": 384.09193407974135
+    },
+    {
+      "utc": "2014-10-24T06:01:02.141Z",
+      "position_error_km": 2858.5750711963283,
+      "velocity_error_ms": 2237.2647868190315
+    },
+    {
+      "utc": "2014-10-24T12:01:02.141Z",
+      "position_error_km": 1323.5174859651736,
+      "velocity_error_ms": 407.4556071035127
+    },
+    {
+      "utc": "2014-10-24T18:01:02.141Z",
+      "position_error_km": 1165.680822338944,
+      "velocity_error_ms": 341.85201916021464
+    },
+    {
+      "utc": "2014-10-25T00:01:02.141Z",
+      "position_error_km": 2403.9628603921683,
+      "velocity_error_ms": 1264.9580027234124
+    },
+    {
+      "utc": "2014-10-25T06:01:02.141Z",
+      "position_error_km": 1734.537611667667,
+      "velocity_error_ms": 609.9580712320748
+    },
+    {
+      "utc": "2014-10-25T12:01:02.141Z",
+      "position_error_km": 1167.5382223804543,
+      "velocity_error_ms": 341.055350398859
+    },
+    {
+      "utc": "2014-10-25T18:01:02.141Z",
+      "position_error_km": 1908.2203086831432,
+      "velocity_error_ms": 700.1832146369472
+    },
+    {
+      "utc": "2014-10-26T00:01:02.141Z",
+      "position_error_km": 2435.51621475759,
+      "velocity_error_ms": 1173.5281809409557
+    },
+    {
+      "utc": "2014-10-26T06:01:02.141Z",
+      "position_error_km": 1282.9867310951213,
+      "velocity_error_ms": 376.6917823528313
+    },
+    {
+      "utc": "2014-10-26T12:01:02.141Z",
+      "position_error_km": 1620.2131490425713,
+      "velocity_error_ms": 505.9154520636965
+    },
+    {
+      "utc": "2014-10-26T18:01:02.141Z",
+      "position_error_km": 3395.351325829609,
+      "velocity_error_ms": 2548.7042383790854
+    },
+    {
+      "utc": "2014-10-27T00:01:02.141Z",
+      "position_error_km": 1535.136806585561,
+      "velocity_error_ms": 464.1270986254581
+    },
+    {
+      "utc": "2014-10-27T06:01:02.141Z",
+      "position_error_km": 1472.2963590683362,
+      "velocity_error_ms": 435.1615865442574
+    },
+    {
+      "utc": "2014-10-27T12:01:02.141Z",
+      "position_error_km": 3224.768677959549,
+      "velocity_error_ms": 1977.0036978855296
+    },
+    {
+      "utc": "2014-10-27T18:01:02.141Z",
+      "position_error_km": 1975.019964571592,
+      "velocity_error_ms": 658.02407871491
+    },
+    {
+      "utc": "2014-10-28T00:01:02.141Z",
+      "position_error_km": 1442.747548848274,
+      "velocity_error_ms": 421.9833889009639
+    },
+    {
+      "utc": "2014-10-28T06:01:02.141Z",
+      "position_error_km": 2548.8197402832566,
+      "velocity_error_ms": 1025.1360816583222
+    },
+    {
+      "utc": "2014-10-28T12:01:02.141Z",
+      "position_error_km": 2711.5406837706323,
+      "velocity_error_ms": 1154.5094175679312
+    },
+    {
+      "utc": "2014-10-28T18:01:02.141Z",
+      "position_error_km": 1541.025196296389,
+      "velocity_error_ms": 451.90214776617023
+    },
+    {
+      "utc": "2014-10-29T00:01:02.141Z",
+      "position_error_km": 2122.8994414523913,
+      "velocity_error_ms": 689.6244303823077
+    },
+    {
+      "utc": "2014-10-29T06:01:02.141Z",
+      "position_error_km": 3862.5693950228124,
+      "velocity_error_ms": 2557.7493621264844
+    },
+    {
+      "utc": "2014-10-29T12:01:02.141Z",
+      "position_error_km": 1794.9338758567392,
+      "velocity_error_ms": 535.5562047462404
+    },
+    {
+      "utc": "2014-10-29T18:01:02.141Z",
+      "position_error_km": 1886.0759051418286,
+      "velocity_error_ms": 564.8957749752803
+    },
+    {
+      "utc": "2014-10-30T00:01:02.141Z",
+      "position_error_km": 4253.575365407808,
+      "velocity_error_ms": 2994.3286056096426
+    },
+    {
+      "utc": "2014-10-30T06:01:02.141Z",
+      "position_error_km": 2247.7450663264285,
+      "velocity_error_ms": 717.6842611307424
+    },
+    {
+      "utc": "2014-10-30T12:01:02.141Z",
+      "position_error_km": 1797.8126688604564,
+      "velocity_error_ms": 527.3274544848953
+    },
+    {
+      "utc": "2014-10-30T18:01:02.141Z",
+      "position_error_km": 3437.7634890967756,
+      "velocity_error_ms": 1572.235783332221
+    },
+    {
+      "utc": "2014-10-31T00:01:02.141Z",
+      "position_error_km": 3003.0000114075306,
+      "velocity_error_ms": 1150.9867085033386
+    },
+    {
+      "utc": "2014-10-31T06:01:02.141Z",
+      "position_error_km": 1855.5494266534556,
+      "velocity_error_ms": 544.3824762815548
+    },
+    {
+      "utc": "2014-10-31T12:01:02.141Z",
+      "position_error_km": 2800.3677669309773,
+      "velocity_error_ms": 965.7510320924807
+    },
+    {
+      "utc": "2014-10-31T18:01:02.141Z",
+      "position_error_km": 4228.777961796847,
+      "velocity_error_ms": 2371.550817303576
+    },
+    {
+      "utc": "2014-11-01T00:01:02.141Z",
+      "position_error_km": 2088.4809806497246,
+      "velocity_error_ms": 618.6086609357181
+    },
+    {
+      "utc": "2014-11-01T06:01:02.141Z",
+      "position_error_km": 2424.834940620357,
+      "velocity_error_ms": 742.737775544094
+    },
+    {
+      "utc": "2014-11-01T12:01:02.141Z",
+      "position_error_km": 5257.127456298491,
+      "velocity_error_ms": 3866.965204338195
+    },
+    {
+      "utc": "2014-11-01T18:01:02.141Z",
+      "position_error_km": 2537.6915112429488,
+      "velocity_error_ms": 785.1842251616002
+    },
+    {
+      "utc": "2014-11-02T00:01:02.141Z",
+      "position_error_km": 2239.631579485679,
+      "velocity_error_ms": 661.145572586101
+    },
+    {
+      "utc": "2014-11-02T06:01:02.141Z",
+      "position_error_km": 4612.353508159417,
+      "velocity_error_ms": 2490.292127352402
+    },
+    {
+      "utc": "2014-11-02T12:01:02.141Z",
+      "position_error_km": 3291.4215926843362,
+      "velocity_error_ms": 1159.622041191936
+    },
+    {
+      "utc": "2014-11-02T18:01:02.141Z",
+      "position_error_km": 2230.9432442440125,
+      "velocity_error_ms": 655.7613061078268
+    },
+    {
+      "utc": "2014-11-03T00:01:02.141Z",
+      "position_error_km": 3695.9543670158964,
+      "velocity_error_ms": 1395.1103352721345
+    },
+    {
+      "utc": "2014-11-03T06:01:02.141Z",
+      "position_error_km": 4515.7744501032275,
+      "velocity_error_ms": 2146.9443500841753
+    },
+    {
+      "utc": "2014-11-03T12:01:02.141Z",
+      "position_error_km": 2419.405964517828,
+      "velocity_error_ms": 713.9215603656049
+    },
+    {
+      "utc": "2014-11-03T18:01:02.141Z",
+      "position_error_km": 3113.1495544515233,
+      "velocity_error_ms": 990.166594637578
+    },
+    {
+      "utc": "2014-11-04T00:01:02.141Z",
+      "position_error_km": 5991.213761537994,
+      "velocity_error_ms": 4129.548483879255
+    },
+    {
+      "utc": "2014-11-04T06:01:02.141Z",
+      "position_error_km": 2835.2691840265993,
+      "velocity_error_ms": 858.7647022450515
+    },
+    {
+      "utc": "2014-11-04T12:01:02.141Z",
+      "position_error_km": 2787.118621407532,
+      "velocity_error_ms": 832.5615606577514
+    },
+    {
+      "utc": "2014-11-04T18:01:02.141Z",
+      "position_error_km": 5983.61392654849,
+      "velocity_error_ms": 3799.0211376028014
+    },
+    {
+      "utc": "2014-11-05T00:01:02.141Z",
+      "position_error_km": 3557.436134237031,
+      "velocity_error_ms": 1175.9650580226373
+    },
+    {
+      "utc": "2014-11-05T06:01:02.141Z",
+      "position_error_km": 2671.7195195388485,
+      "velocity_error_ms": 787.6794638146675
+    },
+    {
+      "utc": "2014-11-05T12:01:02.141Z",
+      "position_error_km": 4854.866431802312,
+      "velocity_error_ms": 2092.641362928422
+    },
+    {
+      "utc": "2014-11-05T18:01:02.141Z",
+      "position_error_km": 4730.477894202631,
+      "velocity_error_ms": 1950.8443587865356
+    },
+    {
+      "utc": "2014-11-06T00:01:02.141Z",
+      "position_error_km": 2782.6878373509644,
+      "velocity_error_ms": 820.9017957714782
+    },
+    {
+      "utc": "2014-11-06T06:01:02.141Z",
+      "position_error_km": 3987.4303936240053,
+      "velocity_error_ms": 1347.5730638646162
+    },
+    {
+      "utc": "2014-11-06T12:01:02.141Z",
+      "position_error_km": 6408.2014635887035,
+      "velocity_error_ms": 3857.718269036318
+    },
+    {
+      "utc": "2014-11-06T18:01:02.141Z",
+      "position_error_km": 3139.7538763062557,
+      "velocity_error_ms": 939.5906282777021
+    },
+    {
+      "utc": "2014-11-07T00:01:02.141Z",
+      "position_error_km": 3465.394832271635,
+      "velocity_error_ms": 1058.6304701912284
+    },
+    {
+      "utc": "2014-11-07T06:01:02.141Z",
+      "position_error_km": 7183.1407878276095,
+      "velocity_error_ms": 4843.3111276037025
+    },
+    {
+      "utc": "2014-11-07T12:01:02.141Z",
+      "position_error_km": 3809.7338449399995,
+      "velocity_error_ms": 1204.1861155663707
+    },
+    {
+      "utc": "2014-11-07T18:01:02.141Z",
+      "position_error_km": 3207.4387089599104,
+      "velocity_error_ms": 951.2383528772118
+    },
+    {
+      "utc": "2014-11-08T00:01:02.141Z",
+      "position_error_km": 6318.449345483108,
+      "velocity_error_ms": 3245.3051351855624
+    },
+    {
+      "utc": "2014-11-08T06:01:02.141Z",
+      "position_error_km": 4909.0395407656015,
+      "velocity_error_ms": 1811.326689061743
+    },
+    {
+      "utc": "2014-11-08T12:01:02.141Z",
+      "position_error_km": 3200.1533492597587,
+      "velocity_error_ms": 946.7323229577164
+    },
+    {
+      "utc": "2014-11-08T18:01:02.141Z",
+      "position_error_km": 5113.091449515948,
+      "velocity_error_ms": 1901.8309710156896
+    },
+    {
+      "utc": "2014-11-09T00:01:02.141Z",
+      "position_error_km": 6592.718582744753,
+      "velocity_error_ms": 3354.950105071317
+    },
+    {
+      "utc": "2014-11-09T06:01:02.141Z",
+      "position_error_km": 3472.1937156552144,
+      "velocity_error_ms": 1033.7869839901405
+    },
+    {
+      "utc": "2014-11-09T12:01:02.141Z",
+      "position_error_km": 4319.730096764602,
+      "velocity_error_ms": 1373.5877091706684
+    },
+    {
+      "utc": "2014-11-09T18:01:02.141Z",
+      "position_error_km": 7983.583322364529,
+      "velocity_error_ms": 5162.8030594730935
+    },
+    {
+      "utc": "2014-11-10T00:01:02.141Z",
+      "position_error_km": 4062.5079435383163,
+      "velocity_error_ms": 1248.4525877384906
+    },
+    {
+      "utc": "2014-11-10T06:01:02.141Z",
+      "position_error_km": 3863.772059183634,
+      "velocity_error_ms": 1161.439773163981
+    },
+    {
+      "utc": "2014-11-10T12:01:02.141Z",
+      "position_error_km": 7861.851817917992,
+      "velocity_error_ms": 4693.984356723103
+    },
+    {
+      "utc": "2014-11-10T18:01:02.141Z",
+      "position_error_km": 5068.942259871976,
+      "velocity_error_ms": 1724.5184092616362
+    },
+    {
+      "utc": "2014-11-11T00:01:02.141Z",
+      "position_error_km": 3702.6600045263394,
+      "velocity_error_ms": 1100.5589984021572
+    },
+    {
+      "utc": "2014-11-11T06:01:02.141Z",
+      "position_error_km": 6552.263657567571,
+      "velocity_error_ms": 2815.3655641828427
+    },
+    {
+      "utc": "2014-11-11T12:01:02.141Z",
+      "position_error_km": 6647.084172437378,
+      "velocity_error_ms": 2883.3997711891298
+    },
+    {
+      "utc": "2014-11-11T18:01:02.141Z",
+      "position_error_km": 3849.11031087194,
+      "velocity_error_ms": 1146.0281091161528
+    },
+    {
+      "utc": "2014-11-12T00:01:02.141Z",
+      "position_error_km": 5405.742514035101,
+      "velocity_error_ms": 1839.9061138232698
+    },
+    {
+      "utc": "2014-11-12T06:01:02.141Z",
+      "position_error_km": 8451.822568429694,
+      "velocity_error_ms": 4996.5655878757125
+    },
+    {
+      "utc": "2014-11-12T12:01:02.141Z",
+      "position_error_km": 4329.313311561769,
+      "velocity_error_ms": 1311.0853883037894
+    },
+    {
+      "utc": "2014-11-12T18:01:02.141Z",
+      "position_error_km": 4691.4878319407035,
+      "velocity_error_ms": 1446.2050134311673
+    },
+    {
+      "utc": "2014-11-13T00:01:02.141Z",
+      "position_error_km": 8961.484896262611,
+      "velocity_error_ms": 5485.977852784607
+    },
+    {
+      "utc": "2014-11-13T06:01:02.141Z",
+      "position_error_km": 5222.068190734689,
+      "velocity_error_ms": 1682.6765439322385
+    },
+    {
+      "utc": "2014-11-13T12:01:02.141Z",
+      "position_error_km": 4325.121042707622,
+      "velocity_error_ms": 1296.19236682906
+    },
+    {
+      "utc": "2014-11-13T18:01:02.141Z",
+      "position_error_km": 8251.690946358916,
+      "velocity_error_ms": 4233.967107169382
+    },
+    {
+      "utc": "2014-11-14T00:01:02.141Z",
+      "position_error_km": 6656.940837329804,
+      "velocity_error_ms": 2540.599534065719
+    },
+    {
+      "utc": "2014-11-14T06:01:02.141Z",
+      "position_error_km": 4301.186920241352,
+      "velocity_error_ms": 1285.3193661991222
+    },
+    {
+      "utc": "2014-11-14T12:01:02.141Z",
+      "position_error_km": 6798.257804008868,
+      "velocity_error_ms": 2582.6150368154276
+    },
+    {
+      "utc": "2014-11-14T18:01:02.141Z",
+      "position_error_km": 8620.298048047367,
+      "velocity_error_ms": 4469.342077410484
+    },
+    {
+      "utc": "2014-11-15T00:01:02.141Z",
+      "position_error_km": 4637.409164314547,
+      "velocity_error_ms": 1397.726930812274
+    },
+    {
+      "utc": "2014-11-15T06:01:02.141Z",
+      "position_error_km": 5743.254588468138,
+      "velocity_error_ms": 1855.6013238632136
+    },
+    {
+      "utc": "2014-11-15T12:01:02.141Z",
+      "position_error_km": 9640.45353814301,
+      "velocity_error_ms": 5642.31281040179
+    },
+    {
+      "utc": "2014-11-15T18:01:02.141Z",
+      "position_error_km": 5397.013370811039,
+      "velocity_error_ms": 1683.446110931657
+    },
+    {
+      "utc": "2014-11-15T23:58:52.817Z",
+      "position_error_km": 5059.033395567442,
+      "velocity_error_ms": 1537.8220788356914
+    }
+  ]
+}

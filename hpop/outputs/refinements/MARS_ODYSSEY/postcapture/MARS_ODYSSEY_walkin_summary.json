@@ -1,0 +1,878 @@
+{
+  "arc": "walkin",
+  "start_utc": "2001-10-25T23:58:55.817Z",
+  "end_utc": "2001-11-07T17:58:55.817Z",
+  "model_csv_sha256": "dcebf408cb0f167fe9d6ae7a011e3ef8e85103c324ade5862e25037559cc9d38",
+  "comparison_type": "same_initial_state_HPOP_no_archive_forces",
+  "model": {
+    "pos_rmse_km": 61.807074775221174,
+    "pos_median_km": 20.748349138936014,
+    "pos_max_km": 399.9445214186026,
+    "vel_rmse_ms": 21.78403642910476,
+    "vel_median_ms": 1.619787157920562,
+    "vel_max_ms": 244.5846603115146,
+    "n": 366
+  },
+  "control": {
+    "pos_rmse_km": 11686.341018587449,
+    "pos_median_km": 5062.517214866097,
+    "pos_max_km": 32578.885026124175,
+    "vel_rmse_ms": 1756.0402226564552,
+    "vel_median_ms": 474.0346078246348,
+    "vel_max_ms": 5209.522016713126,
+    "n": 366
+  },
+  "test_note": "Predeclared shifted temporal holdouts; all force calibration windows excluded. Same archived Odyssey_merged solution; not independent DSN observations. No test file is read by the solver.",
+  "mass_basis": "immutable upstream modeled capture endpoint, no reset",
+  "start_mass_kg": 459.01643177,
+  "end_mass_kg": 456.3810610026896,
+  "force_calibration": [
+    {
+      "nominal_apo_or_event_utc": "2001-10-26T19:34:40.000Z",
+      "start_model_utc": "2001-10-26T19:33:49.343Z",
+      "modeled_effective_duration_s": 110.66896356905188,
+      "effective_dv_ms": 9.071226522053433,
+      "inertial_dv_ms": [
+        -4.028970051625617,
+        -6.459088698743143,
+        -4.933023831209222
+      ],
+      "training_utc_start": "2001-10-26T17:34:55.817Z",
+      "training_utc_stop": "2001-10-26T21:31:55.817Z",
+      "calibration_jd_interval": [
+        2452209.233333333,
+        2452209.397916667
+      ],
+      "peak_bin_dv_ms": 5.4366126438751445
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-10-28T08:32:56.999Z",
+      "start_model_utc": "2001-10-28T08:32:00.380Z",
+      "modeled_effective_duration_s": 18.096562586781957,
+      "effective_dv_ms": 1.4833248021952423,
+      "inertial_dv_ms": [
+        -0.7350259249861474,
+        -1.0701660211623782,
+        -0.7174496815493736
+      ],
+      "training_utc_start": "2001-10-28T06:34:55.817Z",
+      "training_utc_stop": "2001-10-28T10:31:55.817Z",
+      "calibration_jd_interval": [
+        2452210.775,
+        2452210.939583333
+      ],
+      "peak_bin_dv_ms": 1.4833248021952423
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-10-29T21:27:36.999Z",
+      "start_model_utc": "2001-10-29T21:26:48.128Z",
+      "modeled_effective_duration_s": 6.782395900609059,
+      "effective_dv_ms": 0.5559340902138572,
+      "inertial_dv_ms": [
+        -0.2689434446365921,
+        -0.39536243290101863,
+        -0.28358540671110166
+      ],
+      "training_utc_start": "2001-10-29T19:28:55.817Z",
+      "training_utc_stop": "2001-10-29T23:25:55.817Z",
+      "calibration_jd_interval": [
+        2452212.3125,
+        2452212.477083333
+      ],
+      "peak_bin_dv_ms": 0.5559340902138572
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-10-31T10:17:33.999Z",
+      "start_model_utc": "2001-10-31T10:16:29.452Z",
+      "modeled_effective_duration_s": 6.758334780572584,
+      "effective_dv_ms": 0.5539618672600478,
+      "inertial_dv_ms": [
+        -0.27283542937864885,
+        -0.39084824687604136,
+        -0.28226269106619833
+      ],
+      "training_utc_start": "2001-10-31T08:19:55.817Z",
+      "training_utc_stop": "2001-10-31T12:16:55.817Z",
+      "calibration_jd_interval": [
+        2452213.847916667,
+        2452214.0125
+      ],
+      "peak_bin_dv_ms": 0.5539618672600478
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-11-01T22:54:53.999Z",
+      "start_model_utc": "2001-11-01T22:53:59.389Z",
+      "modeled_effective_duration_s": 3.6895360634152845,
+      "effective_dv_ms": 0.3024209888045315,
+      "inertial_dv_ms": [
+        -0.1466277232261971,
+        -0.21579369617105976,
+        -0.15294393071921697
+      ],
+      "training_utc_start": "2001-11-01T20:55:55.817Z",
+      "training_utc_stop": "2001-11-02T00:52:55.817Z",
+      "calibration_jd_interval": [
+        2452215.372916667,
+        2452215.5375
+      ],
+      "peak_bin_dv_ms": 0.3024209888045315
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-11-03T11:13:20.000Z",
+      "start_model_utc": "2001-11-03T11:12:35.635Z",
+      "modeled_effective_duration_s": 1.843037563535214,
+      "effective_dv_ms": 0.15106865274878803,
+      "inertial_dv_ms": [
+        -0.07267059207081852,
+        -0.10674877498347869,
+        -0.07839274157048735
+      ],
+      "training_utc_start": "2001-11-03T09:13:55.817Z",
+      "training_utc_stop": "2001-11-03T13:10:55.817Z",
+      "calibration_jd_interval": [
+        2452216.885416667,
+        2452217.05
+      ],
+      "peak_bin_dv_ms": 0.15106865274878803
+    },
+    {
+      "nominal_apo_or_event_utc": "2001-11-04T23:00:37.000Z",
+      "start_model_utc": "2001-11-04T22:59:36.545Z",
+      "modeled_effective_duration_s": 3.714815323083393,
+      "effective_dv_ms": 0.30449305926913056,
+      "inertial_dv_ms": [
+        -0.1480278729704171,
+        -0.21414121732201472,
+        -0.15794717791329463
+      ],
+      "training_utc_start": "2001-11-04T21:01:55.817Z",
+      "training_utc_stop": "2001-11-05T00:58:55.817Z",
+      "calibration_jd_interval": [
+        2452218.377083333,
+        2452218.541666667
+      ],
+      "peak_bin_dv_ms": 0.30449305926913056
+    },
+    {
+      "kind": "density-unmeasured single dissipative NAV energy estimate",
+      "center_utc": "2001-10-27T04:49:12.999Z",
+      "signed_drag_integral_ms": 0.0,
+      "profile_width_s": 90.0,
+      "calibration_jd_interval": [
+        2452209.69375,
+        2452209.7125
+      ]
+    },
+    {
+      "kind": "density-unmeasured single dissipative NAV energy estimate",
+      "center_utc": "2001-10-27T23:18:27.999Z",
+      "signed_drag_integral_ms": 0.014999596761057684,
+      "profile_width_s": 90.0,
+      "calibration_jd_interval": [
+        2452210.4625,
+        2452210.483333333
+      ]
+    },
+    {
+      "kind": "density-unmeasured single dissipative NAV energy estimate",
+      "center_utc": "2001-10-28T17:46:53.999Z",
+      "signed_drag_integral_ms": 0.11771591068223995,
+      "profile_width_s": 90.0,
+      "calibration_jd_interval": [
+        2452211.233333333,
+        2452211.252083333
+      ]
+    },
+    {
+      "kind": "density-unmeasured single dissipative NAV energy estimate",
+      "center_utc": "2001-10-29T12:14:13.000Z",
+      "signed_drag_integral_ms": 0.08698553486674147,
+      "profile_width_s": 90.0,
+      "calibration_jd_interval": [
+        2452212.002083333,
+        2452212.020833333
+      ]
+    },
+    {
+      "kind": "density-unmeasured single dissipative NAV energy estimate",
+      "center_utc": "2001-10-30T06:40:46.000Z",
+      "signed_drag_integral_ms": 0.1875911660108424,
+      "profile_width_s": 90.0,
+      "calibration_jd_interval": [
+        2452212.770833333,
+        2452212.789583333
+      ]
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-26T19:33:49.343Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452209.631244213,
+        2452209.6312557873
+      ],
+      "alongtrack_before_km": -7.419022153635791,
+      "alongtrack_after_km": -7.419022153635791
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-27T04:41:42.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        0.050000000000000044,
+        1.95
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452210.3374942127,
+        2452210.337505787
+      ],
+      "alongtrack_before_km": -16.637361401192738,
+      "alongtrack_after_km": -16.637361401192738
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-27T23:10:57.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.95,
+      "absolute_correction_ms": 0.014249608675318604,
+      "allowed_relative_range": [
+        0.050000000000000044,
+        1.95
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452210.7916608797,
+        2452210.791672454
+      ],
+      "alongtrack_before_km": -12.041245679177928,
+      "alongtrack_after_km": -11.467141540622018
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-28T08:32:00.380Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452211.1708275457,
+        2452211.17083912
+      ],
+      "alongtrack_before_km": -34.34516359738359,
+      "alongtrack_after_km": -34.34516359738359
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-28T17:39:23.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.4952253564519342,
+      "absolute_correction_ms": 0.0582958700859748,
+      "allowed_relative_range": [
+        0.11544700482312409,
+        1.8845529951768758
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452211.877077546,
+        2452211.8770891204
+      ],
+      "alongtrack_before_km": -27.32628916694311,
+      "alongtrack_after_km": 0.0074875998842784215
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-29T12:06:42.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.4029823719341126,
+      "absolute_correction_ms": 0.03505361687549226,
+      "allowed_relative_range": [
+        0.050000000000000044,
+        1.95
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452212.32916088,
+        2452212.3291724543
+      ],
+      "alongtrack_before_km": -1.3800493116127213,
+      "alongtrack_after_km": -0.00010989590357597538
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-29T21:26:48.128Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452212.708327546,
+        2452212.7083391203
+      ],
+      "alongtrack_before_km": 50.56320292114788,
+      "alongtrack_after_km": 50.56320292114788
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-30T06:33:15.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.4002329938773431,
+      "absolute_correction_ms": -0.11251092689195655,
+      "allowed_relative_range": [
+        0.4002329938773431,
+        1.599767006122657
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452213.4145775456,
+        2452213.41458912
+      ],
+      "alongtrack_before_km": 62.706952428734624,
+      "alongtrack_after_km": 9.57473660402482
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-31T01:02:01.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.8901778185661474,
+      "absolute_correction_ms": -0.029452398171733157,
+      "allowed_relative_range": [
+        0.5444077581929181,
+        1.455592241807082
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452213.864577546,
+        2452213.8645891203
+      ],
+      "alongtrack_before_km": 1.1549586881603384,
+      "alongtrack_after_km": 0.0017154017587707848
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-31T10:16:29.452Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452214.245827546,
+        2452214.2458391204
+      ],
+      "alongtrack_before_km": -49.082202424511536,
+      "alongtrack_after_km": -49.082202424511536
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-10-31T19:24:50.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.246365659660632,
+      "absolute_correction_ms": 0.17546625743896335,
+      "allowed_relative_range": [
+        0.7536343403393679,
+        1.246365659660632
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452214.943744213,
+        2452214.9437557873
+      ],
+      "alongtrack_before_km": -96.97993966817165,
+      "alongtrack_after_km": -14.896794969068848
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-01T13:43:12.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.232639903454372,
+      "absolute_correction_ms": 0.12842207937106648,
+      "allowed_relative_range": [
+        0.7169626826365597,
+        1.2830373173634402
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452215.39166088,
+        2452215.3916724543
+      ],
+      "alongtrack_before_km": -5.075683362885721,
+      "alongtrack_after_km": 0.008020400861218021
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-01T22:53:59.389Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452215.7687442126,
+        2452215.768755787
+      ],
+      "alongtrack_before_km": 93.03603994185562,
+      "alongtrack_after_km": 93.03603994185562
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-02T07:58:02.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.7889266303854934,
+      "absolute_correction_ms": -0.20858570782780972,
+      "allowed_relative_range": [
+        0.7889266303854934,
+        1.2110733696145066
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452216.4624942127,
+        2452216.462505787
+      ],
+      "alongtrack_before_km": 159.3429274765538,
+      "alongtrack_after_km": 62.02919514760611
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-03T02:07:12.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.7798220872684047,
+      "absolute_correction_ms": -0.19780819549451203,
+      "allowed_relative_range": [
+        0.7798220872684047,
+        1.2201779127315953
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452216.9041608796,
+        2452216.904172454
+      ],
+      "alongtrack_before_km": 24.52207878745116,
+      "alongtrack_after_km": 16.98884743527879
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-03T11:12:35.635Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452217.277077546,
+        2452217.2770891204
+      ],
+      "alongtrack_before_km": -63.17490084747877,
+      "alongtrack_after_km": -63.17490084747877
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-03T20:10:45.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.1787432906118913,
+      "absolute_correction_ms": 0.2738507834257037,
+      "allowed_relative_range": [
+        0.8212567093881087,
+        1.1787432906118913
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452217.9624942127,
+        2452217.962505787
+      ],
+      "alongtrack_before_km": -169.80040903254684,
+      "alongtrack_after_km": -44.98378773166992
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-04T14:04:41.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.1660744789294366,
+      "absolute_correction_ms": 0.3244030849820414,
+      "allowed_relative_range": [
+        0.8339255210705634,
+        1.1660744789294366
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452218.395827546,
+        2452218.3958391203
+      ],
+      "alongtrack_before_km": -20.238847069215275,
+      "alongtrack_after_km": -7.685853496918485
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-04T22:59:36.545Z",
+      "event": "burn",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.0,
+      "absolute_correction_ms": 0.0,
+      "allowed_relative_range": [
+        1.0,
+        1.0
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452218.762494213,
+        2452218.7625057874
+      ],
+      "alongtrack_before_km": 151.93482087611608,
+      "alongtrack_after_km": 151.93482087611608
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-05T07:47:33.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.8215937860325967,
+      "absolute_correction_ms": -0.27491183157373483,
+      "allowed_relative_range": [
+        0.8215937860325967,
+        1.1784062139674032
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452219.433327546,
+        2452219.4333391204
+      ],
+      "alongtrack_before_km": 243.0095939543096,
+      "alongtrack_after_km": 120.90314801387498
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-06T01:21:19.000Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 0.8809313342573968,
+      "absolute_correction_ms": -0.33556137225487603,
+      "allowed_relative_range": [
+        0.8480649180660318,
+        1.1519350819339682
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452220.1562442128,
+        2452220.1562557872
+      ],
+      "alongtrack_before_km": 146.1378810031646,
+      "alongtrack_after_km": 0.29475560183832783
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-06T18:40:06.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.1616544578905146,
+      "absolute_correction_ms": 0.3449947495583142,
+      "allowed_relative_range": [
+        0.8378286300624204,
+        1.1621713699375795
+      ],
+      "bound_hit": false,
+      "calibration_jd_interval": [
+        2452220.870827546,
+        2452220.8708391204
+      ],
+      "alongtrack_before_km": -147.2565353078745,
+      "alongtrack_after_km": 0.15050563685909016
+    },
+    {
+      "kind": "single physical-force magnitude, along-track calibration",
+      "start_model_utc": "2001-11-07T11:46:33.999Z",
+      "event": "drag",
+      "reference_scale": 1.0,
+      "fitted_scale": 1.1566906393937133,
+      "absolute_correction_ms": 0.3843530060653699,
+      "allowed_relative_range": [
+        0.8433093606062867,
+        1.1566906393937133
+      ],
+      "bound_hit": true,
+      "calibration_jd_interval": [
+        2452221.2062442126,
+        2452221.206255787
+      ],
+      "alongtrack_before_km": -3.3955615582039327,
+      "alongtrack_after_km": -1.6365927495677892
+    }
+  ],
+  "measured_atmospheric_profiles": [
+    {
+      "file": "ACCEL010.TAB",
+      "n": 467,
+      "utc_first": "2001-10-31T01:02:01Z",
+      "utc_last": "2001-10-31T01:09:47Z",
+      "bias_ms2": -1.726e-05,
+      "signed_drag_integral_ms": 0.2681889300000002,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL011.TAB",
+      "n": 501,
+      "utc_first": "2001-10-31T19:24:51Z",
+      "utc_last": "2001-10-31T19:33:11Z",
+      "bias_ms2": 0.00012330499999999999,
+      "signed_drag_integral_ms": 0.7127349750000002,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL012.TAB",
+      "n": 496,
+      "utc_first": "2001-11-01T13:43:12Z",
+      "utc_last": "2001-11-01T13:51:27Z",
+      "bias_ms2": 3.457e-05,
+      "signed_drag_integral_ms": 0.5518345299999998,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL013.TAB",
+      "n": 516,
+      "utc_first": "2001-11-02T07:58:02Z",
+      "utc_last": "2001-11-02T08:06:37Z",
+      "bias_ms2": -7.6335e-05,
+      "signed_drag_integral_ms": 0.9884209499999999,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL014.TAB",
+      "n": 514,
+      "utc_first": "2001-11-03T02:07:12Z",
+      "utc_last": "2001-11-03T02:15:45Z",
+      "bias_ms2": 9.229e-05,
+      "signed_drag_integral_ms": 0.8982866299999998,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL015.TAB",
+      "n": 525,
+      "utc_first": "2001-11-03T20:10:45Z",
+      "utc_last": "2001-11-03T20:19:29Z",
+      "bias_ms2": 0.000110275,
+      "signed_drag_integral_ms": 1.5320584949999991,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL016.TAB",
+      "n": 522,
+      "utc_first": "2001-11-04T14:04:41Z",
+      "utc_last": "2001-11-04T14:13:22Z",
+      "bias_ms2": -3.6685e-05,
+      "signed_drag_integral_ms": 1.9533368899999994,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL017.TAB",
+      "n": 538,
+      "utc_first": "2001-11-05T07:47:34Z",
+      "utc_last": "2001-11-05T07:56:31Z",
+      "bias_ms2": -1.6240000000000007e-05,
+      "signed_drag_integral_ms": 1.5408052499999996,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL018.TAB",
+      "n": 538,
+      "utc_first": "2001-11-06T01:21:19Z",
+      "utc_last": "2001-11-06T01:30:16Z",
+      "bias_ms2": -2.458e-05,
+      "signed_drag_integral_ms": 2.8185293899999997,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL019.TAB",
+      "n": 538,
+      "utc_first": "2001-11-06T18:40:07Z",
+      "utc_last": "2001-11-06T18:49:04Z",
+      "bias_ms2": 0.00012186,
+      "signed_drag_integral_ms": 2.133391019999998,
+      "bin_sec": 20
+    },
+    {
+      "file": "ACCEL020.TAB",
+      "n": 543,
+      "utc_first": "2001-11-07T11:46:34Z",
+      "utc_last": "2001-11-07T11:55:36Z",
+      "bias_ms2": 0.00011884000000000001,
+      "signed_drag_integral_ms": 2.45313997,
+      "bin_sec": 20
+    }
+  ],
+  "spans": 47,
+  "mass_dry_kg": 376.3,
+  "full_life_verified": false,
+  "original_overlap_only": {
+    "old": {
+      "pos_rmse_km": 24272.42989447325,
+      "pos_median_km": 24718.94625888492,
+      "pos_max_km": 34912.565183251,
+      "vel_rmse_ms": 3303.973192608251,
+      "vel_median_ms": 3200.8417460336086,
+      "vel_max_ms": 5875.405435342141,
+      "n": 110
+    },
+    "new": {
+      "pos_rmse_km": 17.21553879513762,
+      "pos_median_km": 6.960538590289922,
+      "pos_max_km": 72.26405771297235,
+      "vel_rmse_ms": 4.4692011311550335,
+      "vel_median_ms": 0.49420197094573814,
+      "vel_max_ms": 33.62051791890701,
+      "n": 110
+    },
+    "stop_available_utc": "2001-10-29T20:12:33.810Z"
+  },
+  "join_jump_km_ms_kg": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "altitude_check": {
+    "4": {
+      "navigation_utc": "2001-10-26T10:16:46.000Z",
+      "navigation_km": 293.7,
+      "model_ellipsoid_km": 294.14973073808596,
+      "time_delta_s": -1.1021192878431676
+    },
+    "5": {
+      "navigation_utc": "2001-10-27T04:49:12.999Z",
+      "navigation_km": 159.68,
+      "model_ellipsoid_km": 160.05802527942433,
+      "time_delta_s": 4.170642878714221
+    },
+    "6": {
+      "navigation_utc": "2001-10-27T23:18:27.999Z",
+      "navigation_km": 160.31,
+      "model_ellipsoid_km": 160.79054810042362,
+      "time_delta_s": 14.025488627695392
+    },
+    "7": {
+      "navigation_utc": "2001-10-28T17:46:53.999Z",
+      "navigation_km": 138.07,
+      "model_ellipsoid_km": 138.56474493434143,
+      "time_delta_s": 18.495247991866233
+    },
+    "8": {
+      "navigation_utc": "2001-10-29T12:14:13.000Z",
+      "navigation_km": 139.44,
+      "model_ellipsoid_km": 139.8964818358536,
+      "time_delta_s": 0.6969607101456003
+    },
+    "9": {
+      "navigation_utc": "2001-10-30T06:40:46.000Z",
+      "navigation_km": 130.34,
+      "model_ellipsoid_km": 130.7545887976621,
+      "time_delta_s": -26.449389830653597
+    },
+    "10": {
+      "navigation_utc": "2001-10-31T01:05:53.999Z",
+      "navigation_km": 131.07,
+      "model_ellipsoid_km": 131.47811895777932,
+      "time_delta_s": -6.9646612889352415
+    },
+    "11": {
+      "navigation_utc": "2001-10-31T19:29:00.999Z",
+      "navigation_km": 122.28,
+      "model_ellipsoid_km": 122.6645410304991,
+      "time_delta_s": 25.63744112434555
+    },
+    "12": {
+      "navigation_utc": "2001-11-01T13:47:19.999Z",
+      "navigation_km": 123.68,
+      "model_ellipsoid_km": 124.05340931849287,
+      "time_delta_s": 12.454419013461356
+    },
+    "13": {
+      "navigation_utc": "2001-11-02T08:02:18.999Z",
+      "navigation_km": 118.39,
+      "model_ellipsoid_km": 118.7130613294712,
+      "time_delta_s": -46.22695811195505
+    },
+    "14": {
+      "navigation_utc": "2001-11-03T02:11:27.999Z",
+      "navigation_km": 119.0,
+      "model_ellipsoid_km": 119.32030611120399,
+      "time_delta_s": -46.61938975021642
+    },
+    "15": {
+      "navigation_utc": "2001-11-03T20:15:07.000Z",
+      "navigation_km": 115.88,
+      "model_ellipsoid_km": 116.15840870151578,
+      "time_delta_s": 32.5720188234256
+    },
+    "16": {
+      "navigation_utc": "2001-11-04T14:09:02.000Z",
+      "navigation_km": 116.98,
+      "model_ellipsoid_km": 117.28217987007247,
+      "time_delta_s": 35.23409816907461
+    },
+    "17": {
+      "navigation_utc": "2001-11-05T07:52:02.999Z",
+      "navigation_km": 112.65,
+      "model_ellipsoid_km": 112.98474149865706,
+      "time_delta_s": -76.60771598440463
+    },
+    "18": {
+      "navigation_utc": "2001-11-06T01:25:47.999Z",
+      "navigation_km": 112.66,
+      "model_ellipsoid_km": 113.00918938027826,
+      "time_delta_s": -92.93274812760677
+    },
+    "19": {
+      "navigation_utc": "2001-11-06T18:44:35.000Z",
+      "navigation_km": 112.72,
+      "model_ellipsoid_km": 113.02346623987114,
+      "time_delta_s": -2.17856084135635
+    },
+    "20": {
+      "navigation_utc": "2001-11-07T11:51:05.000Z",
+      "navigation_km": 111.49,
+      "model_ellipsoid_km": 111.76986163639049,
+      "time_delta_s": -2.2220028585760803
+    }
+  }
+}

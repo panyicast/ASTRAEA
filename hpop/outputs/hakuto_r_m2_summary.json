@@ -15,9 +15,9 @@
   "total_tof_days": 35.05,
   "initial_mass_kg": 1000.0,
   "dry_mass_kg": 340.0,
-  "final_mass_kg": 710.907,
-  "propellant_margin_kg": 370.907,
-  "total_dv_ms": 1064.08,
+  "final_mass_kg": 811.288,
+  "propellant_margin_kg": 471.288,
+  "total_dv_ms": 652.18,
   "engine_name": "ArianeGroup ~400 N 双组元主发动机",
   "main_thrust_n": 400.0,
   "isp_s": 318.0,
@@ -25,14 +25,14 @@
   "orbit_type_en": "Lunar Flyby + BLT Transfer + 100 km Lunar Orbit + Mare Frigoris Attempt",
   "description_cn": "日本 ispace 第二次探月任务“韧性号”（搭载卢森堡 TENACIOUS 月球车，与 Blue Ghost M1 同乘猎鹰 9 号发射）。2025-02-14 22:43 UTC 实施月球借力远赴 110 万 km 深空，2025-05-06 捕获入环月轨，05-28 进入 100 km 圆轨；2025-06-05 19:17 UTC 降落冷海（60.5°N, 4.6°W）时因激光测距仪 (LRF) 延迟异常硬着陆。",
   "notes": "JPL Horizons 仅收录同箭猎鹰 9 号上面级 (-162719)，着陆器本体无公开 SPK；本版本重构末段抵月捕获与 29.9 天环月运行至 2025-06-05。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [
     {
       "name": "LOI-1 近月制动",
       "engine_name": "ArianeGroup ~400 N 双组元主发动机",
       "ignition_utc": "2025-05-06T21:41:00.000Z",
-      "dv_ms": 1064.08,
-      "propellant_kg": 289.09
+      "dv_ms": 652.18,
+      "propellant_kg": 188.71
     }
   ],
   "benchmarks": [

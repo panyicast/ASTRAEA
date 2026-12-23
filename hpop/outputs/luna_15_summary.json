@@ -11,13 +11,13 @@
   "center": "earth",
   "launch_utc": "1969-07-13T02:54:42Z",
   "trajectory_start_utc": "1969-07-13T04:23:59.999Z",
-  "end_utc": "1969-07-21T15:45:35.989Z",
+  "end_utc": "1969-07-21T15:45:35.988Z",
   "total_tof_days": 8.47,
   "initial_mass_kg": 5667.0,
   "dry_mass_kg": 2718.0,
-  "final_mass_kg": 4383.91,
-  "propellant_margin_kg": 1665.91,
-  "total_dv_ms": 790.51,
+  "final_mass_kg": 4133.488,
+  "propellant_margin_kg": 1415.488,
+  "total_dv_ms": 971.63,
   "engine_name": "KTDU-417 (18.92 kN, Isp 314 s) + KRD-61 上升级",
   "main_thrust_n": 18920.0,
   "isp_s": 314.0,
@@ -25,14 +25,14 @@
   "orbit_type_en": "Ye-8-5 Sample Return Attempt (Concurrent with Apollo 11, Mare Crisium Impact)",
   "description_cn": "苏联第三代 Ye-8-5 No.401 无人月面采样返回探测器（5,667 kg），早于阿波罗 11 号 3 天由质子-K 火箭发射。1969-07-17 10:00 UTC 捕获入 240×870 km、倾角 126° 逆行环月轨并逐级降至 16×110 km 预着陆轨；1969-07-21 15:51 UTC（距阿波罗 11 号月面起飞仅数小时）执行动力下降时撞毁于危海山脉（17°N, 60°E）。",
   "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [
     {
       "name": "LOI-1 近月制动",
       "engine_name": "KTDU-417 (18.92 kN, Isp 314 s) + KRD-61 上升级",
       "ignition_utc": "1969-07-17T09:59:59.999Z",
-      "dv_ms": 790.51,
-      "propellant_kg": 1283.09
+      "dv_ms": 971.63,
+      "propellant_kg": 1533.51
     }
   ],
   "benchmarks": [

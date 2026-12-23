@@ -1,0 +1,20 @@
+{
+  "purpose": "Only force-parameter starting vector for reproducing the last two bounded offline calibration iterations. No spacecraft states. Superseded pre-MDM experiment, not an accepted trajectory.",
+  "stage2_joint_force_offsets": [
+    -0.0011524888163360547,
+    -0.0300000001,
+    0.0300000001,
+    0.7223564813817182,
+    -0.24597416926161672,
+    0.5583682938160552,
+    0.208424908733492,
+    -0.06923541015378619,
+    0.42211874454821807,
+    -0.20863123405073802,
+    0.1890614086918195,
+    -0.6568691812361166,
+    0.2708276413796202,
+    -0.13677889740382637,
+    0.12412309711491838
+  ]
+}

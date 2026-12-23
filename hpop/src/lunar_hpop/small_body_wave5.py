@@ -31,6 +31,7 @@ from .small_body_missions import (
     _parse_horizons_vectors,
     _shoot_helio_to_pos,
 )
+from .magellan_mission import _solve_lambert_multirev
 from .small_body_wave4 import (
     _finalize_mission_result as _build_sb_result,
     _hyperbolic_earth_departure_state,
@@ -124,6 +125,40 @@ def _build_earth_dep(
     return seg_dep, jd_cur, r_es + seg_dep.r_km[-1], v_es + seg_dep.v_kms[-1], float(seg_dep.mass_kg[-1])
 
 
+def _lambert_min_c3(
+    r1: np.ndarray,
+    v1_ref: np.ndarray,
+    r2: np.ndarray,
+    tof_s: float,
+    mu: float = GM_SUN,
+    max_rev: int = 2,
+) -> tuple[np.ndarray, np.ndarray, int]:
+    """Select the minimum-C3 heliocentric Lambert solution across 0..max_rev revolutions."""
+    best: tuple[float, np.ndarray, np.ndarray, int] | None = None
+    try:
+        v1_0, v2_0 = _lambert_universal(r1, r2, tof_s, mu)
+        c3_0 = float(np.dot(v1_0 - v1_ref, v1_0 - v1_ref))
+        if math.isfinite(c3_0):
+            best = (c3_0, v1_0, v2_0, 0)
+    except Exception:
+        pass
+    for n_rev in range(1, max_rev + 1):
+        for high_branch in (False, True):
+            try:
+                v1_m, v2_m = _solve_lambert_multirev(
+                    r1, r2, tof_s, mu=mu, n_rev=n_rev, prograde=True, high_energy_branch=high_branch
+                )
+                c3_m = float(np.dot(v1_m - v1_ref, v1_m - v1_ref))
+                if math.isfinite(c3_m) and (best is None or c3_m < best[0]):
+                    best = (c3_m, v1_m, v2_m, n_rev)
+            except Exception:
+                continue
+    if best is None:
+        v1_f, v2_f = _lambert_universal(r1, r2, tof_s, mu)
+        return v1_f, v2_f, 0
+    return best[1], best[2], best[3]
+
+
 def _shoot_comet_flyby_ballistic(
     prop_s,
     jd_start: float,
@@ -134,12 +169,12 @@ def _shoot_comet_flyby_ballistic(
     mass_kg: float,
     tol_km: float = 200.0,
 ) -> tuple[np.ndarray, float]:
-    """Differential corrector on initial heliocentric velocity to hit comet target position."""
+    """Damped differential corrector on initial heliocentric velocity to hit comet target position."""
     dt = (jd_end - jd_start) * SECONDS_PER_DAY
     v_cur = v_guess.copy()
     eps_v = 1e-4
     err_km = 1e12
-    for _ in range(4):
+    for _ in range(8):
         seg0 = prop_s.propagate(
             jd_start, r_start, v_cur, dt,
             mass_kg=mass_kg, rtol=1e-10, atol=1e-10, save_dense=False,
@@ -157,7 +192,23 @@ def _shoot_comet_flyby_ballistic(
                 mass_kg=mass_kg, rtol=1e-10, atol=1e-10, save_dense=False,
             )
             J[:, c] = (sp.r_km[-1] - seg0.r_km[-1]) / eps_v
-        v_cur = v_cur + np.linalg.solve(J, -dr)
+        step = np.linalg.solve(J, -dr)
+        # Backtracking line search to avoid overshooting on multi-rev transfers
+        alpha = 1.0
+        for _ in range(4):
+            v_try = v_cur + alpha * step
+            st = prop_s.propagate(
+                jd_start, r_start, v_try, dt,
+                mass_kg=mass_kg, rtol=1e-10, atol=1e-10, save_dense=False,
+            )
+            err_try = float(np.linalg.norm(st.r_km[-1] - r_target))
+            if err_try < err_km:
+                v_cur = v_try
+                err_km = err_try
+                break
+            alpha *= 0.5
+        else:
+            v_cur = v_cur + 0.25 * step
     return v_cur, err_km
 
 
@@ -188,9 +239,9 @@ def reconstruct_ice_isee3(
     prop_e, prop_s = _make_voyager_propagators(ephem, earth_grav, moon_grav, sc)
 
     jds_21p, r_21p, v_21p = _parse_horizons_vectors(WAVE5_EPHEM / "horizons_21p_1985.txt")
-    # Anchor the heliocentric comet-intercept arc at 1984-10-01 (< 1 rev to 1985-09-11)
-    # because single-revolution Lambert cannot span the 1.72-rev 1983-12-22 -> 1985-09-11 arc.
-    jd_esc = utc_to_jd_tdb("1984-10-01T00:00:00Z")
+    # Anchor the heliocentric comet-intercept arc at the historical 1983-12-22 lunar escape swingby
+    # (~1.77 rev, 628.68 d to 1985-09-11) solved via multi-revolution Lambert (n_rev=1).
+    jd_esc = utc_to_jd_tdb("1983-12-22T18:45:00Z")
     jd_tcm = utc_to_jd_tdb("1985-06-05T00:00:00Z")
     jd_ca = utc_to_jd_tdb("1985-09-11T11:02:00Z")
     jd_end = jd_ca + 120.0
@@ -202,15 +253,15 @@ def reconstruct_ice_isee3(
     r_aim_ca = r_c_ca + 7862.0 * offset_dir
 
     r_e0, v_e0 = ephem.earth_heliocentric_state(jd_esc)
-    v_dep_h, _ = _lambert_universal(r_e0, r_aim_ca, (jd_ca - jd_esc) * SECONDS_PER_DAY, GM_SUN)
+    v_dep_h, _, _ = _lambert_min_c3(r_e0, v_e0, r_aim_ca, (jd_ca - jd_esc) * SECONDS_PER_DAY, GM_SUN)
     v_inf_dep = v_dep_h - v_e0
     c3 = float(np.dot(v_inf_dep, v_inf_dep))
 
-    # Approximate mass remaining in Oct 1984 after L1 halo & 1983 lunar swingbys (~435 kg)
+    # Approximate mass remaining in Dec 1983 after L1 halo & 5 lunar swingbys (~435 kg)
     m_start = 435.0
     seg_dep, jd_cur, r_h, v_h, m_cur = _build_earth_dep(prop_e, ephem, jd_esc, v_inf_dep, m_start, rp_km=R_EARTH + 400.0)
     # Differentially correct post-SOI heliocentric velocity to hit 21P aimpoint within 200 km
-    v_guess, _ = _lambert_universal(r_h, r_aim_ca, (jd_ca - jd_cur) * SECONDS_PER_DAY, GM_SUN)
+    v_guess, _, _ = _lambert_min_c3(r_h, v_h, r_aim_ca, (jd_ca - jd_cur) * SECONDS_PER_DAY, GM_SUN)
     v_h, _ = _shoot_comet_flyby_ballistic(prop_s, jd_cur, r_h, v_guess, jd_ca, r_aim_ca, m_cur, tol_km=200.0)
 
     seg_c1 = prop_s.propagate(
@@ -277,8 +328,8 @@ def reconstruct_ice_isee3(
         extra_summary={
             "heliocentric_orbit": _heliocentric_elements_au(seg_post.final_r, seg_post.final_v),
             "note": (
-                "Reconstructs the final <1-rev comet-intercept phase (anchored 1984-10-01 post-1983-12-22 lunar escape) targeting "
-                "real JPL Horizons 21P/Giacobini-Zinner (90000319). Launch was 1978-08-12 (Sun-Earth L1 halo 1978-1982)."
+                "Reconstructs the full 1.77-rev comet-intercept phase from the 1983-12-22 lunar escape swingby to "
+                "real JPL Horizons 21P/Giacobini-Zinner (90000319) via multi-rev Lambert + DE440s HPOP. Launch was 1978-08-12."
             ),
         },
     )
@@ -330,12 +381,12 @@ def _reconstruct_halley_twin(
     r_aim = r_h_ca + offset_km * sunward
 
     r_e0, v_e0 = ephem.earth_heliocentric_state(jd_launch)
-    v_dep_h, _ = _lambert_universal(r_e0, r_aim, (jd_ca - jd_launch) * SECONDS_PER_DAY, GM_SUN)
+    v_dep_h, _, _ = _lambert_min_c3(r_e0, v_e0, r_aim, (jd_ca - jd_launch) * SECONDS_PER_DAY, GM_SUN)
     v_inf_dep = v_dep_h - v_e0
     c3 = float(np.dot(v_inf_dep, v_inf_dep))
 
     seg_dep, jd_cur, r_cur, v_cur, m_cur = _build_earth_dep(prop_e, ephem, jd_launch, v_inf_dep, sc.mass_kg)
-    v_guess, _ = _lambert_universal(r_cur, r_aim, (jd_ca - jd_cur) * SECONDS_PER_DAY, GM_SUN)
+    v_guess, _, _ = _lambert_min_c3(r_cur, v_cur, r_aim, (jd_ca - jd_cur) * SECONDS_PER_DAY, GM_SUN)
     v_cur, _ = _shoot_comet_flyby_ballistic(prop_s, jd_cur, r_cur, v_guess, jd_ca, r_aim, m_cur, tol_km=500.0)
 
     seg_app = prop_s.propagate(

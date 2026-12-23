@@ -2210,7 +2210,7 @@
     "spacecraft_dv_ms": 2758.85,
     "initial_mass_kg": 8200.0,
     "dry_mass_kg": 850.0,
-    "propellant_used_kg": 1999.27,
+    "propellant_used_kg": 3099.96,
     "final_mass_kg": 1019.31,
     "converged": true,
     "touchdown_utc": "2024-06-01T20:31:11.128Z",

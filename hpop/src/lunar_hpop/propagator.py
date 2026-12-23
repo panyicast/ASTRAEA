@@ -450,12 +450,14 @@ class HPOPPropagator:
 
         target_inv_a = 1.0 / a_target_km
         # Fast 1D secant root-finder with RK45 (4-6 evals total, <0.6s)
-        t0_b = t_burn0
-        t1_b = t_burn0 * 1.02
+        max_burn_cap_s = min(5000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
+        t0_b = max(0.5, min(max_burn_cap_s, t_burn0))
+        t1_b = max(0.5, min(max_burn_cap_s, t_burn0 * 1.02))
+        if abs(t1_b - t0_b) < 1e-6:
+            t1_b = max(0.5, t0_b * 0.98)
         f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
-        max_burn_cap_s = min(5000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(5):
             if abs(f1) < 1e-8 or abs(f1 - f0) < 1e-14:
                 break
@@ -537,12 +539,14 @@ class HPOPPropagator:
             return seg_burn, jd_ign, r_ign, v_ign, inv_a_post
 
         target_inv_a = 1.0 / a_target_km
-        t0_b = t_burn0
-        t1_b = t_burn0 * 1.02
+        max_burn_cap_s = min(6000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
+        t0_b = max(0.5, min(max_burn_cap_s, t_burn0))
+        t1_b = max(0.5, min(max_burn_cap_s, t_burn0 * 1.02))
+        if abs(t1_b - t0_b) < 1e-6:
+            t1_b = max(0.5, t0_b * 0.98)
         f0 = eval_burn(t0_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-7, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
-        max_burn_cap_s = min(6000.0, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(5):
             if abs(f1) < 1e-9 or abs(f1 - f0) < 1e-15:
                 break
@@ -734,12 +738,14 @@ class HPOPPropagator:
             return seg_burn, jd_ign, r_ign, v_ign, inv_a_post
 
         target_inv_a = 1.0 / a_target_km
-        t0_b = t_burn0
-        t1_b = t_burn0 * 1.02
+        max_burn_cap_s = min(max_burn_s, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
+        t0_b = max(0.5, min(max_burn_cap_s, t_burn0))
+        t1_b = max(0.5, min(max_burn_cap_s, t_burn0 * 1.02))
+        if abs(t1_b - t0_b) < 1e-6:
+            t1_b = max(0.5, t0_b * 0.98)
         f0 = eval_burn(t0_b, rtol=1e-8, method="RK45")[4] - target_inv_a
         f1 = eval_burn(t1_b, rtol=1e-8, method="RK45")[4] - target_inv_a
         t_burn_f = t1_b
-        max_burn_cap_s = min(max_burn_s, max(0.5, (mass_kg - self.fm.sc.dry_mass_kg - 1e-6) / mdot))
         for _ in range(7):
             if abs(f1) < 1e-10 or abs(f1 - f0) < 1e-15:
                 break

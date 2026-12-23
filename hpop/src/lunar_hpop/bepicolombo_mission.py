@@ -248,6 +248,7 @@ def _execute_mercury_finite_burn(
         phase=phase, rtol=1e-11, atol=1e-11,
         dense_step_s=max(10.0, min(60.0, burn_s / 30.0)),
         method="DOP853",
+        dry_mass_kg=prop_m.fm.sc.dry_mass_kg,
     )
     prop_used = max(0.0, mass - seg.final_mass)
     dv_actual_ms = ve_ms * math.log(mass / max(seg.final_mass, 1e-6))

@@ -255,6 +255,7 @@ def _shoot_finite_burn_to_pos(
                 jd_burn, r0, v0, mass_kg,
                 thrust_n=thrust_n, isp_s=isp_s, burn_sec=burn_s,
                 attitude_law="INERTIAL_VEC", dir_vec=u_hat, phase=phase_name,
+                dry_mass_kg=prop.fm.sc.dry_mass_kg,
                 rtol=1e-10, atol=1e-10, dense_step_s=max(10.0, burn_s / 15.0),
             )
             rem_s = (jd_target - float(sb.jd_tdb[-1])) * SECONDS_PER_DAY
@@ -263,7 +264,7 @@ def _shoot_finite_burn_to_pos(
                 mass_kg=float(sb.mass_kg[-1]), rtol=1e-10, atol=1e-10, save_dense=False,
             )
             return sc.r_km[-1] - r_target
-        except Exception:
+        except (ValueError, RuntimeError):
             return np.full(3, 1e6)
 
     # Stage 1: impulsive differential corrector (smooth, noise-free Jacobian)

@@ -1,0 +1,87 @@
+{
+  "trajectory_source": "DOP853 dynamics, no state reset. Only R/T/N nominal anti-transverse orientation, published delta-v design and actual duration supplied at capture.",
+  "calibration_at_capture": false,
+  "burn_magnitude_design_ms": 198.0,
+  "integrated_burn_dv_ms": 200.0,
+  "mode": "executed_rounded_JPL",
+  "sources_execution": [
+    "https://www.isas.jaxa.jp/feature/special_issues/akatsuki/05.html",
+    "https://descanso.jpl.nasa.gov/evolution/AAS%2021-211.pdf"
+  ],
+  "mode_limits": "198 m/s design: fully withheld capture; JPL reports magnitude rounded to 200 m/s. Doppler proxy: JAXA 102.7% effective at cutoff times 198 m/s design, not an exact 3-axis achieved impulse. Execution-aware runs use contemporaneous published scalar only, not navigation states or measured XYZ.",
+  "source_anti_transverse_direction": "https://www.wakusei.jp/book/pp/2015/2015-2/2015-2-126.pdf",
+  "source_design": "https://www.isas.jaxa.jp/feature/special_issues/akatsuki/01.html",
+  "actual_duration_source": "https://doi.org/10.1186/s40623-016-0457-6",
+  "effective_thrust_vector_N": [
+    -51.765789251596296,
+    19.537420783703986,
+    14.663083051415656
+  ],
+  "no_state_resets": true,
+  "terminal_utc": "2015-12-20T12:00:00.000Z",
+  "hit_surface": false,
+  "bound_at_cutoff": true,
+  "phase_ends": [
+    {
+      "phase": "approach",
+      "utc": "2015-12-06T23:51:28.999Z",
+      "c3": 2.469525879922429,
+      "hp_km": 553.7515925008311,
+      "ha_km": null,
+      "pos_error_km": 87.86392497903218,
+      "vel_error_ms": 51.253659186291074
+    },
+    {
+      "phase": "VOI-R1",
+      "utc": "2015-12-07T00:11:57.000Z",
+      "c3": -1.2743596147186338,
+      "hp_km": 555.5061821394702,
+      "ha_km": 497179.0717512151,
+      "pos_error_km": 106.30528745650363,
+      "vel_error_ms": 67.31412767805782
+    },
+    {
+      "phase": "coast_after_capture_attempt",
+      "utc": "2015-12-20T12:00:00.000Z",
+      "c3": -1.2817591291789114,
+      "hp_km": 432.1651977306474,
+      "ha_km": 494359.14915033855,
+      "pos_error_km": 286094.68670633866,
+      "vel_error_ms": 3151.421984421878
+    }
+  ],
+  "four_day_navigation_holdout": {
+    "n": 192,
+    "position_rmse_km": 5685.834223545367,
+    "velocity_rmse_ms": 45.423107744619315,
+    "position_max_km": 12629.11556447524,
+    "velocity_max_ms": 78.4296458603846
+  },
+  "independent_spacecraft_measurement": false,
+  "archived_first_apoapsis_check": {
+    "model_apo_epoch": "2015-12-14T21:30:22.748Z",
+    "offset_s": 94863.74902534485,
+    "model_altitude_km": 488815.1432150719
+  },
+  "early_full_year_holdouts": [
+    {
+      "from_utc": "2012-05-01",
+      "to_utc_exclusive": "2013-05-01",
+      "n": 73,
+      "model_position_km": 784.563678587144,
+      "model_velocity_ms": 0.29023161624228305,
+      "legacy_position_km": 224970.00835937445,
+      "legacy_velocity_ms": 68.50274966444816
+    },
+    {
+      "from_utc": "2014-06-01",
+      "to_utc_exclusive": "2015-06-01",
+      "n": 73,
+      "model_position_km": 1246.289798638825,
+      "model_velocity_ms": 0.46036915293040687,
+      "legacy_position_km": 749410.1352599598,
+      "legacy_velocity_ms": 275.9596325593217
+    }
+  ],
+  "caution": "Bound energy alone does not establish historical geometry, physical accuracy, or full mission. No 2010 transfer or post-trim science phases are certified."
+}

@@ -1,0 +1,1392 @@
+{
+  "mission": "MAVEN",
+  "role": "REFERENCE ONLY, not a trajectory delivery or accepted dynamical model",
+  "naif_spacecraft": -202,
+  "ordered_kernel_count": 47,
+  "coverage_union_utc": [
+    [
+      "2013-11-18T19:20:42.160000Z",
+      "2025-12-06T06:03:50.816792Z"
+    ]
+  ],
+  "gaps": [],
+  "confirmed_separation_utc": "2013-11-18T19:20:45Z",
+  "official_last_contact_date": "2025-12-06",
+  "mission_declared_ended": "2026-06-03",
+  "terminal_note": "The exact SPK end is an OD cutoff; it is not evidence for the exact last telemetry second. Do not use Earth receive times for spacecraft event times. No trajectory beyond confirmed spacecraft tracking claimed.",
+  "source_switches": {
+    "count": 46,
+    "max_position_km": 5.241656469316359,
+    "median_position_km": 0.0,
+    "max_velocity_ms": 2.8566049412193717,
+    "largest_position_event_utc": "2025-12-06T00:26:50.816798Z"
+  },
+  "all_OD_boundaries": {
+    "count": 3245,
+    "max_position_km": 5.241656469316359,
+    "median_position_km": 0.01654982866958231,
+    "max_velocity_ms": 2.8566049412193717,
+    "largest_position_event_utc": "2025-12-06T00:26:50.816798Z"
+  },
+  "nonzero_boundary_note": "Each OD solution is individually continuous; steps between separately estimated solutions are real characteristics of the archive, NOT automatic evidence of physical impulses.",
+  "sources": [
+    {
+      "file": "trj_c_131118-140923_rec_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/trj_c_131118-140923_rec_v1.bsp",
+      "sha256": "07c76dfc2a1f66a54b4dd74105b2a5a70d72192813abee3659a74d4d21988dc5",
+      "bytes": 4797440,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/trj_c_131118-140923_rec_v1.bsp.lbl",
+      "label_sha256": "ea2611a6f7c38bc7ebb08bd15ef05359bdd926b1400866242b9deaa71aaaebd1",
+      "intervals_et_s": [
+        [
+          438074509.3428109,
+          464745600.0
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2013-11-18T19:20:42.160000Z",
+          "2014-09-23T11:58:52.817622Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          5
+        ],
+        [
+          10,
+          1,
+          1,
+          18
+        ],
+        [
+          399,
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_140922_150101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_140922_150101_v1.bsp",
+      "sha256": "a219402343815c519822285545a9118b63b70664fad717b51cf9b484afe2872e",
+      "bytes": 39453696,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_140922_150101_v1.bsp.lbl",
+      "label_sha256": "cabc34044200e8f555a01b26244d2e66ec79a76fa6fc0767cbde531caa7559a2",
+      "intervals_et_s": [
+        [
+          464625900.0,
+          473346067.1839171
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2014-09-22T02:43:52.817613Z",
+          "2015-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          109
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_150101_150401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150101_150401_v1.bsp",
+      "sha256": "43b6ba99d9bf96ee7f83951261e772828c2c48ea970445719983865a8c6f0f73",
+      "bytes": 38035456,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150101_150401_v1.bsp.lbl",
+      "label_sha256": "ccd051e1d4ade09bbf26e159d286a86754428ab09e58feef12635904ec3302d4",
+      "intervals_et_s": [
+        [
+          473342467.18391585,
+          481122067.1856545
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2015-01-01T00:00:00.000000Z",
+          "2015-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          106
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_150401_150701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150401_150701_v1.bsp",
+      "sha256": "fca3be9c0a951051d1d1ab8566e7e37928f0561309114628a49ad3d138951574",
+      "bytes": 34840576,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150401_150701_v1.bsp.lbl",
+      "label_sha256": "cb45ac3467fb0175c6aa4af1379b7dfe3bc0058f5e5dc6172b92081757a13ac8",
+      "intervals_et_s": [
+        [
+          481118467.1856544,
+          488984468.18412584
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2015-04-01T00:00:00.000000Z",
+          "2015-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          105
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_150701_151001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150701_151001_v1.bsp",
+      "sha256": "78a962c16a839bf0c0dfcba692b508d22ac0425bf739784cca4a9862a9eb13b1",
+      "bytes": 45705216,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_150701_151001_v1.bsp.lbl",
+      "label_sha256": "4e333d5de295bf2ff3c7e1476f13f6ae47be4b41e1460e13c81f057ac9aede5d",
+      "intervals_et_s": [
+        [
+          488980868.184127,
+          496933268.1823486
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2015-07-01T00:00:00.000000Z",
+          "2015-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          122
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_151001_160101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_151001_160101_v1.bsp",
+      "sha256": "e9eea5493eb2f397fffa0035e34f2af1cd3a188ceb1c623d00ed51b5fcedcc9b",
+      "bytes": 33652736,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_151001_160101_v1.bsp.lbl",
+      "label_sha256": "9fc58a439adf265f85207d8930d3e29934baa8af2489904b6fb92661e0d1028b",
+      "intervals_et_s": [
+        [
+          496929668.1823487,
+          504882068.1839096
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2015-10-01T00:00:00.000000Z",
+          "2016-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          94
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_160101_160401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160101_160401_v1.bsp",
+      "sha256": "5c410766e7edc0a1f359089a4002eff2c8fabef9ff5bbce902e8ca0d9201f622",
+      "bytes": 37907456,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160101_160401_v1.bsp.lbl",
+      "label_sha256": "062789c215ff6807613f52bc71e6214a5335d39373055002098b71f1dd9b81a7",
+      "intervals_et_s": [
+        [
+          504878468.18390834,
+          512744468.18565553
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2016-01-01T00:00:00.000000Z",
+          "2016-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          82
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_160401_160701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160401_160701_v1.bsp",
+      "sha256": "1f4f0199b2b24d3a3b63680057c911b1202fbfa34117a58f146c2bf34d85927c",
+      "bytes": 36500480,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160401_160701_v1.bsp.lbl",
+      "label_sha256": "242002df3a0b6629996c960e6f6181e2dd45e8288f473b14e552d5356905e9f7",
+      "intervals_et_s": [
+        [
+          512740868.1856555,
+          520606868.1841051
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2016-04-01T00:00:00.000000Z",
+          "2016-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          97
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_160701_161001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160701_161001_v1.bsp",
+      "sha256": "773c52db6b95a4af9f1ea1f9999d49f66da28d67fb8189ef64e11bce57256223",
+      "bytes": 41503744,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_160701_161001_v1.bsp.lbl",
+      "label_sha256": "e155be0b99b84d3afbc8a16f68446317c819f9ec8fca3a77ce6ef3a89c011f08",
+      "intervals_et_s": [
+        [
+          520603268.1841063,
+          528555668.182347
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2016-07-01T00:00:00.000000Z",
+          "2016-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          91
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_161001_170101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_161001_170101_v1.bsp",
+      "sha256": "eb80ce3a8af639d2d5d3200ab12fb2d5c8f0e7fdb338c9d90a2d17d05e79631b",
+      "bytes": 32368640,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_161001_170101_v1.bsp.lbl",
+      "label_sha256": "e1d5ba1291b27593d753d0a8fc78ef7b622d9e2d124395a4f1492f2c2784a087",
+      "intervals_et_s": [
+        [
+          528552068.1823471,
+          536504469.183931
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2016-10-01T00:00:00.000000Z",
+          "2017-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          79
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_170101_170401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170101_170401_v1.bsp",
+      "sha256": "700ebfd3cba6a66530971864393590618149eb83ef2e98abae83ae4f25e184a7",
+      "bytes": 36171776,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170101_170401_v1.bsp.lbl",
+      "label_sha256": "ca22617a57b62d2b839dc161a52c406195288c8dd7409b345d2ac7c34f6eb197",
+      "intervals_et_s": [
+        [
+          536500869.1839298,
+          544280469.1856552
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2017-01-01T00:00:00.000000Z",
+          "2017-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          79
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_170401_170701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170401_170701_v1.bsp",
+      "sha256": "b58db39649370120b37fcdd7686e543b20cc8efe88b6b3648311ea57294cb28f",
+      "bytes": 35726336,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170401_170701_v1.bsp.lbl",
+      "label_sha256": "740383b15430c702af23aa283da4c74204d917e401478fb23e9108eeb4f9472a",
+      "intervals_et_s": [
+        [
+          544276869.1856551,
+          552142869.1841124
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2017-04-01T00:00:00.000000Z",
+          "2017-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          77
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_170701_171001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170701_171001_v1.bsp",
+      "sha256": "bf6285ae55bf7587df852e75ca3a8d04dea60fd531256bf5c8b939e96c72b7fa",
+      "bytes": 33527808,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_170701_171001_v1.bsp.lbl",
+      "label_sha256": "a88060e3d60113181a70b9191b8bf83f16e4cb1be290694e3c40ad7993e89044",
+      "intervals_et_s": [
+        [
+          552139269.1841135,
+          560091669.1823475
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2017-07-01T00:00:00.000000Z",
+          "2017-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          79
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_171001_180101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_171001_180101_v1.bsp",
+      "sha256": "48e0ff38688c95455f2393a4772252d04a72430db11779e315e21c749123705a",
+      "bytes": 45042688,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_171001_180101_v1.bsp.lbl",
+      "label_sha256": "f0f7a8d31741c46cd9c68ce69b5e6e066617054c7122fa9ab650a4a2d5ffdea9",
+      "intervals_et_s": [
+        [
+          560088069.1823477,
+          568040469.1839235
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2017-10-01T00:00:00.000000Z",
+          "2018-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          80
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_180101_180401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180101_180401_v1.bsp",
+      "sha256": "2b97fb6bef35d23b0c2826058c7f8b808e8a01fe9bd87a1b1bb9a011c0971b7b",
+      "bytes": 42233856,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180101_180401_v1.bsp.lbl",
+      "label_sha256": "59d392279a11c31121c7922f0b38ca5f09fc59a6aeba39aeed1a82ababdce5f7",
+      "intervals_et_s": [
+        [
+          568036869.1839223,
+          575816469.1856549
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2018-01-01T00:00:00.000000Z",
+          "2018-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_180401_180701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180401_180701_v1.bsp",
+      "sha256": "0e96f4e6f31031fc654e1012603cf02feb05ebf5a8d72324780e2ae4de1f1f9d",
+      "bytes": 40520704,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180401_180701_v1.bsp.lbl",
+      "label_sha256": "718143a18c1b1bfb6a89ccc79e1edded14cc0fb1dc5247a555d0b622bb660293",
+      "intervals_et_s": [
+        [
+          575812869.1856548,
+          583678869.1841196
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2018-04-01T00:00:00.000000Z",
+          "2018-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          87
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_180701_181001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180701_181001_v1.bsp",
+      "sha256": "72dd6ff37511b49a57aa798eabc21edb4aeb01ba842e38e5bc2388e48ff99bea",
+      "bytes": 42502144,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_180701_181001_v1.bsp.lbl",
+      "label_sha256": "8c68966f5ea4896a720f3be3b82a96a0bc888907d81fe8aa4e70e47d76e56918",
+      "intervals_et_s": [
+        [
+          583675269.1841208,
+          591627669.1823481
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2018-07-01T00:00:00.000000Z",
+          "2018-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          72
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_181001_190101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_181001_190101_v1.bsp",
+      "sha256": "d41a25b959fad1ebf98436dee173bbde29b1ba7818199784bad2221916195cfa",
+      "bytes": 43657216,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_181001_190101_v1.bsp.lbl",
+      "label_sha256": "2919090b43ed421857a061e7fd4fbc03ed165254a51607ba6f592688b20b979f",
+      "intervals_et_s": [
+        [
+          591624069.1823483,
+          599576469.183916
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2018-10-01T00:00:00.000000Z",
+          "2019-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          65
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_190101_190401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190101_190401_v1.bsp",
+      "sha256": "4903c0482595a5ee69b099f9b9dc074d4b9e73039def32a833206e063217c47d",
+      "bytes": 65721344,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190101_190401_v1.bsp.lbl",
+      "label_sha256": "61bccab8c8ef8b60a6942bd864cee6e4428e149df7bc1e9bd9bf68b2e49e1bf3",
+      "intervals_et_s": [
+        [
+          599572869.1839148,
+          607352469.1856544
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2019-01-01T00:00:00.000000Z",
+          "2019-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          103
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_190401_190701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190401_190701_v1.bsp",
+      "sha256": "307977e3e94e83814cc9b0381fca486e263e3ee3cb76a407ac37bd7c15abb684",
+      "bytes": 50593792,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190401_190701_v1.bsp.lbl",
+      "label_sha256": "4dde137cf9da9087d786b9851680c5355590cdbe5fa7e892cd521b5aa9e30c24",
+      "intervals_et_s": [
+        [
+          607348869.1856544,
+          615214869.1841269
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2019-04-01T00:00:00.000000Z",
+          "2019-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          82
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_190701_191001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190701_191001_v1.bsp",
+      "sha256": "1978043a633dfdb6ad1ecc90796ac54b312b005b910230f3716c34fd461ebf3d",
+      "bytes": 47951872,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_190701_191001_v1.bsp.lbl",
+      "label_sha256": "009f8fcee2d300481d3ffb399c962f4edbec8d2e9cec9bb3d436288d285404b9",
+      "intervals_et_s": [
+        [
+          615211269.184128,
+          623163669.1823487
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2019-07-01T00:00:00.000000Z",
+          "2019-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          66
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_191001_200101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_191001_200101_v1.bsp",
+      "sha256": "d64f4ab8833dadb98715fbd68aef467495c2b01a6e7f3f0346155f935b3a1fe5",
+      "bytes": 52836352,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_191001_200101_v1.bsp.lbl",
+      "label_sha256": "2d957450f3b3ef556d9e3aae164f67bb0dc688dd4b9c8bc4b73a6ff2ae88ea70",
+      "intervals_et_s": [
+        [
+          623160069.1823488,
+          631112469.1839085
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2019-10-01T00:00:00.000000Z",
+          "2020-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          64
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_200101_200401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200101_200401_v1.bsp",
+      "sha256": "aab9ae352cf29a1f3ea16ab734938d60abd1ca8802327e7de5108c15632b2bc5",
+      "bytes": 52936704,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200101_200401_v1.bsp.lbl",
+      "label_sha256": "9aea7fdf21fa9f10cd99d1d0c3f313f367b5b33452b1467dcd72832c38a89132",
+      "intervals_et_s": [
+        [
+          631108869.1839073,
+          638974869.1856555
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2020-01-01T00:00:00.000000Z",
+          "2020-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          70
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_200401_200701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200401_200701_v1.bsp",
+      "sha256": "ed466e235f182d75e1c860536a0f23e5443dece1f9b418f16f720d624551eabb",
+      "bytes": 48128000,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200401_200701_v1.bsp.lbl",
+      "label_sha256": "da047a6405fe5f3e5cc7eb30ca21e925c1313e4872634434ea3c18fcbf6d549b",
+      "intervals_et_s": [
+        [
+          638971269.1856555,
+          646837269.1841062
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2020-04-01T00:00:00.000000Z",
+          "2020-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_200701_201001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200701_201001_v1.bsp",
+      "sha256": "4d056e5dcd92b5d68ca650cc887900a8abf3d37aaa00791c46afdfcf882a9002",
+      "bytes": 39537664,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_200701_201001_v1.bsp.lbl",
+      "label_sha256": "9a07cfb5b5da9c51e96668be8bb42e3c07e4c66e5425585611b244b9f1c8ebe9",
+      "intervals_et_s": [
+        [
+          646833669.1841073,
+          654786069.182347
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2020-07-01T00:00:00.000000Z",
+          "2020-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          75
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_201001_210101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_201001_210101_v1.bsp",
+      "sha256": "2f2de091b99d4c4ff7c698faf3c93efe61dc43f91813188e920d11f5e4f8b8e5",
+      "bytes": 38148096,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_201001_210101_v1.bsp.lbl",
+      "label_sha256": "954c56ba1e1301a962eba1351159148133ec2ce1c3b2751ca2289a3c74fbe429",
+      "intervals_et_s": [
+        [
+          654782469.1823472,
+          662734869.1839299
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2020-10-01T00:00:00.000000Z",
+          "2021-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_210101_210401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210101_210401_v1.bsp",
+      "sha256": "109105dd0124eb100235116e268a26a38b52b3be23f6ddf1b03d4039d3549335",
+      "bytes": 37157888,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210101_210401_v1.bsp.lbl",
+      "label_sha256": "47d796e3554ef980b9f1dcb1ff3313134acb4d51cd425f090fd00ee0fc73c0d0",
+      "intervals_et_s": [
+        [
+          662731269.1839287,
+          670510869.1856551
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2021-01-01T00:00:00.000000Z",
+          "2021-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_210401_210701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210401_210701_v1.bsp",
+      "sha256": "aa1cb0684193bc93a36e8cae415b82025600e4ee94075f9710e7b1df834e06c0",
+      "bytes": 29471744,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210401_210701_v1.bsp.lbl",
+      "label_sha256": "4c63f256ffbe7e04985c30468fffe857ead1b93991710500af7e32aebc97a817",
+      "intervals_et_s": [
+        [
+          670507269.1856551,
+          678373269.1841135
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2021-04-01T00:00:00.000000Z",
+          "2021-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          71
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_210701_211001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210701_211001_v1.bsp",
+      "sha256": "38506d987c39354bbb980bcf676dc0ad101b0e3d09a5eb79f6b028b8fcb9409c",
+      "bytes": 33610752,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_210701_211001_v1.bsp.lbl",
+      "label_sha256": "07aa6e6467bfeedfa8cf9fb333b973d7911faccffd48f4213f0a7cb2918bc67a",
+      "intervals_et_s": [
+        [
+          678369669.1841146,
+          686322069.1823477
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2021-07-01T00:00:00.000000Z",
+          "2021-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          62
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_211001_220101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_211001_220101_v1.bsp",
+      "sha256": "7e61b2ae29436ac08a45ab7459bed5f4db639c810baec5adc43597c03f10b5f3",
+      "bytes": 32399360,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_211001_220101_v1.bsp.lbl",
+      "label_sha256": "da2d3e1c17f1737ade891446020e0632f24585ea2c4ba229e54728082c7ffcb6",
+      "intervals_et_s": [
+        [
+          686318469.1823477,
+          694270869.1839224
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2021-10-01T00:00:00.000000Z",
+          "2022-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          54
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_220101_220401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220101_220401_v1.bsp",
+      "sha256": "fddcb23da29e18b8603d1a728f911ca8c57bd7f101b00d28a10e97c404fd4b39",
+      "bytes": 55316480,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220101_220401_v1.bsp.lbl",
+      "label_sha256": "32c20f3047a0ddbbdee88140e14d722542fce3241c638eb42dc5549909ea6d72",
+      "intervals_et_s": [
+        [
+          694267269.1839212,
+          702046869.1856548
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2022-01-01T00:00:00.000000Z",
+          "2022-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          60
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_220401_220701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220401_220701_v1.bsp",
+      "sha256": "fffd3f75ccf2339b2595d58a1d96a2d16bc511750b2e530647ccc57b9a635293",
+      "bytes": 39016448,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220401_220701_v1.bsp.lbl",
+      "label_sha256": "6d21af41f3e8e18060dd05073ef91aafa948274ca4b28b29caa816ba59806b3e",
+      "intervals_et_s": [
+        [
+          702043269.1856548,
+          709909269.1841208
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2022-04-01T00:00:00.000000Z",
+          "2022-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          61
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_220701_221001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220701_221001_v1.bsp",
+      "sha256": "f9b3eff77fc30230764380eac0ea6e4d2e3588002b18293bb6607445129f709e",
+      "bytes": 44490752,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_220701_221001_v1.bsp.lbl",
+      "label_sha256": "6b73771ee865347dc8ee4049c001af2d4983872eec30d078641dbd06f2f3d051",
+      "intervals_et_s": [
+        [
+          709905669.1841218,
+          717858069.1823481
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2022-07-01T00:00:00.000000Z",
+          "2022-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          61
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_221001_230101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_221001_230101_v1.bsp",
+      "sha256": "98e3f1056dae54edf76d56f65ab897a0c45d5afb232c8001646f5e1665b15e78",
+      "bytes": 45418496,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_221001_230101_v1.bsp.lbl",
+      "label_sha256": "0a0d5c07b22d795e3fd2b6c359372e8167dd1c15d186f3ba1508ed7e2a0deec1",
+      "intervals_et_s": [
+        [
+          717854469.1823483,
+          725806869.1839149
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2022-10-01T00:00:00.000000Z",
+          "2023-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          63
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_230101_230401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230101_230401_v1.bsp",
+      "sha256": "536f6bf94fe0cfa5e4260307325b3d4a66c0d2ed5880ad1aa55476c7604739e6",
+      "bytes": 37483520,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230101_230401_v1.bsp.lbl",
+      "label_sha256": "b3c0aab83c21f2af22cf3fe91b52f534434d6382e4eecdd473bb8d064c3c9a3a",
+      "intervals_et_s": [
+        [
+          725803269.1839136,
+          733582869.1856544
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2023-01-01T00:00:00.000000Z",
+          "2023-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          55
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_230401_230701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230401_230701_v1.bsp",
+      "sha256": "f411bbe23348a0b32165ae242612ee79c20d82933d450f6e97dc64c132b578ca",
+      "bytes": 37213184,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230401_230701_v1.bsp.lbl",
+      "label_sha256": "d32d5dda4c2dc7c4698832b28cf021967f412cc6a66a777face882c594dabc89",
+      "intervals_et_s": [
+        [
+          733579269.1856543,
+          741445269.1841279
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2023-04-01T00:00:00.000000Z",
+          "2023-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          57
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_230701_231001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230701_231001_v1.bsp",
+      "sha256": "9c107645984fb69a293d7d0802b315dc4d3c7b0b51568e33e9d5ad3ac7a6794b",
+      "bytes": 43155456,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_230701_231001_v1.bsp.lbl",
+      "label_sha256": "ec3ca426187cddc76f32cdd72e8d60fb19d3f52f40fd61b82dcf6da39cbd956c",
+      "intervals_et_s": [
+        [
+          741441669.1841291,
+          749394069.1823488
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2023-07-01T00:00:00.000000Z",
+          "2023-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          52
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_231001_240101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_231001_240101_v1.bsp",
+      "sha256": "2ce0e7d8b64878f25f87476a8b55f7222191b3cae73495e777ea31c67e336778",
+      "bytes": 41450496,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_231001_240101_v1.bsp.lbl",
+      "label_sha256": "6a232d51d819b545f0ff442e7383e2a41ac5a7448d257b62072806646a8c3203",
+      "intervals_et_s": [
+        [
+          749390469.1823488,
+          757342869.1839074
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2023-10-01T00:00:00.000000Z",
+          "2024-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          50
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_240101_240401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240101_240401_v1.bsp",
+      "sha256": "4c43f69411ef0e54333172f482ec8e385073d301c8d417aa8e02640755170de7",
+      "bytes": 42022912,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240101_240401_v1.bsp.lbl",
+      "label_sha256": "147b79e25049e678742f82660f581124f79c8af74f913824e3f1cc72bc0e68b1",
+      "intervals_et_s": [
+        [
+          757339269.1839061,
+          765205269.1856555
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2024-01-01T00:00:00.000000Z",
+          "2024-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          55
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_240401_240701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240401_240701_v1.bsp",
+      "sha256": "7567ade6fd714eceda3cb1a230427a69b4dbaa1ec006985e5536f3c2e9b1b3f2",
+      "bytes": 42890240,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240401_240701_v1.bsp.lbl",
+      "label_sha256": "9cbb474b311ec5f334b97716a91f7f1894fcd5aa2f5a3d7f087e452a53d7c7f5",
+      "intervals_et_s": [
+        [
+          765201669.1856554,
+          773067669.1841073
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2024-04-01T00:00:00.000000Z",
+          "2024-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          58
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_240701_241001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240701_241001_v1.bsp",
+      "sha256": "c94004d3ba2f0eb6f20e737c40bf94b854f3fbc13a3481659d565043f4243fe2",
+      "bytes": 43887616,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_240701_241001_v1.bsp.lbl",
+      "label_sha256": "5fcf1a688b5571b225fc98f1242972a603d148094651971cd4ac151eb1761e3a",
+      "intervals_et_s": [
+        [
+          773064069.1841085,
+          781016469.1823472
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2024-07-01T00:00:00.000000Z",
+          "2024-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          59
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_241001_250101_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_241001_250101_v1.bsp",
+      "sha256": "4fbd12a5416ad50cce18b948561cb6e37edc1a2d81331ec0866b3209592930bf",
+      "bytes": 41293824,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_241001_250101_v1.bsp.lbl",
+      "label_sha256": "1ef50c7fa949162aa5e211fa768148e68ab7ee510ce9559b48c9c1c0937b8122",
+      "intervals_et_s": [
+        [
+          781012869.1823473,
+          788965269.1839287
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2024-10-01T00:00:00.000000Z",
+          "2025-01-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          57
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_250101_250401_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250101_250401_v1.bsp",
+      "sha256": "a394f62d39a36ae801e174a7c90a667d7810f941fc50b63a0e422dea946ab4a9",
+      "bytes": 34287616,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250101_250401_v1.bsp.lbl",
+      "label_sha256": "b285c94fdc908b493e72df5cd5fa368e7fa7de7fff138b2f51bee998fa2af29e",
+      "intervals_et_s": [
+        [
+          788961669.1839275,
+          796741269.1856551
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2025-01-01T00:00:00.000000Z",
+          "2025-04-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          51
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_250401_250701_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250401_250701_v1.bsp",
+      "sha256": "9a92427ecbaf0f42c8fc7f631968fca91605c48eb8191227c22fbd83dbfa2739",
+      "bytes": 35965952,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250401_250701_v1.bsp.lbl",
+      "label_sha256": "bff2422173bcf9990fab7b858ce549ac5ce12545cc3f693948e462e7f4b3526e",
+      "intervals_et_s": [
+        [
+          796737669.185655,
+          804603669.1841146
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2025-04-01T00:00:00.000000Z",
+          "2025-07-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          52
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_250701_251001_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250701_251001_v1.bsp",
+      "sha256": "b2e6c588e451db9c13d274040e8bdf4ce6e1d8fcccac504f978634661f21eee4",
+      "bytes": 45056000,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_250701_251001_v1.bsp.lbl",
+      "label_sha256": "07087f379144a1cd27a9938a9d4083830fa0350f67da93c9e4af4a97bc930e47",
+      "intervals_et_s": [
+        [
+          804600069.1841156,
+          812552469.1823477
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2025-07-01T00:00:00.000000Z",
+          "2025-10-01T01:00:00.000000Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          53
+        ]
+      ]
+    },
+    {
+      "file": "maven_orb_rec_251001_251206_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_251001_251206_v1.bsp",
+      "sha256": "0f3c706cb3f91c20171fb68317220d4e982dc6035f830d4fd00ff614b13e7ecc",
+      "bytes": 41560064,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_251001_251206_v1.bsp.lbl",
+      "label_sha256": "577e3c4839514492452c29923cdbc8abed56c4415fb0fc17efc49be6b3f776e5",
+      "intervals_et_s": [
+        [
+          812548869.1823478,
+          818257200.0
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2025-10-01T00:00:00.000000Z",
+          "2025-12-06T01:38:50.816797Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          32
+        ]
+      ]
+    },
+    {
+      "file": "trj_orb_24945-24947_rec_v1.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/trj_orb_24945-24947_rec_v1.bsp",
+      "sha256": "1a133f0dfb98ddb909d6db0941292f9fceb6ed9a58a3a87e30290eb7af7fe7bc",
+      "bytes": 173056,
+      "label_url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/trj_orb_24945-24947_rec_v1.bsp.lbl",
+      "label_sha256": "4f6ba3d77b4fb0d4ec5219a7cf107f997eb04bb6c458263dd8357a72dfbd0660",
+      "intervals_et_s": [
+        [
+          818252880.0,
+          818273100.0
+        ]
+      ],
+      "intervals_utc": [
+        [
+          "2025-12-06T00:26:50.816798Z",
+          "2025-12-06T06:03:50.816792Z"
+        ]
+      ],
+      "center_frame_type_count": [
+        [
+          4,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "light_time_aberration": "NONE, J2000 geometric state for same epoch",
+  "support_kernels": [
+    {
+      "name": "de430s.bsp",
+      "sha256": "488970e63ddc0537964431da007336005be0a79ad36b041471b8a043f6457787",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/de430s.bsp"
+    },
+    {
+      "name": "mar097s.bsp",
+      "sha256": "cbe84c5d6830e2fa1086b8f71d51b811a94be9345d22a5cc94167489cfe65f38",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/mar097s.bsp"
+    },
+    {
+      "name": "naif0012.tls",
+      "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls"
+    }
+  ],
+  "excluded": [
+    "maven_orb.bsp (operational/mutable)",
+    "unversioned/symlink duplicates",
+    "trj_orb_24945-24946_26709_v2stoch4min-0451_v1.bsp (contains prediction into 2026)",
+    "trj_orb_251206-760101_dsf2.0-alt11_260430.bsp (post-contact long-term prediction)",
+    "launch stack before documented spacecraft separation"
+  ],
+  "history_sources": [
+    "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf",
+    "https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/",
+    "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/"
+  ]
+}

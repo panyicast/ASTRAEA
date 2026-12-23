@@ -15,9 +15,9 @@
   "total_tof_days": 18.7,
   "initial_mass_kg": 61.0,
   "dry_mass_kg": 42.0,
-  "final_mass_kg": 42.5,
-  "propellant_margin_kg": 0.5,
-  "total_dv_ms": 1015.42,
+  "final_mass_kg": 45.181,
+  "propellant_margin_kg": 3.181,
+  "total_dv_ms": 677.13,
   "engine_name": "深空探测实验室微推进系统 (工程估值)",
   "main_thrust_n": 20.0,
   "isp_s": 230.0,
@@ -25,14 +25,14 @@
   "orbit_type_en": "Direct Lunar Transfer + Lunar Frozen Elliptical Formation Orbit",
   "description_cn": "中国深空探测实验室研制的首批月球通导技术试验星主星（61 kg，随鹊桥二号长征八号同箭发射）。2024-03-24 17:43 UTC 与天都二号组合体完成近月制动进入环月大椭圆轨道，04-03 完成双星分离，04-08 建立约 200 km 间距编队开展星间测距与激光测月试验。",
   "notes": "JPL Horizons / NAIF PDS 无官方 SPK；业余光学观测（Project Pluto qq2c.tle）提供部分伪 MPEC；本版本基于 DE440s N 体打靶重构转移与环月大椭圆轨。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [
     {
       "name": "LOI-1 近月制动",
       "engine_name": "深空探测实验室微推进系统 (工程估值)",
       "ignition_utc": "2024-03-24T17:42:59.999Z",
-      "dv_ms": 1015.42,
-      "propellant_kg": 18.5
+      "dv_ms": 677.13,
+      "propellant_kg": 15.82
     }
   ],
   "benchmarks": [

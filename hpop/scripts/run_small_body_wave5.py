@@ -20,11 +20,14 @@ from run_small_bodies import plot_small_body
 
 
 def main() -> None:
+    only = set(sys.argv[1:])
     ephem = DE440Ephemeris(ROOT / "data" / "ephemeris" / "de440s.bsp")
     eg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "earth_gravity.json")
     mg = SphericalHarmonicsGravity.from_json(ROOT / "data" / "gravity" / "moon_gravity.json")
 
     for mid, runner in SMALL_BODY_WAVE5_RUNNERS.items():
+        if only and mid not in only:
+            continue
         print(f"\n=== [{mid}] Running Small-Body Wave 5 HPOP ===", flush=True)
         res = runner(ephem, eg, mg)
         s = res.summary

@@ -15,9 +15,9 @@
   "total_tof_days": 7.68,
   "initial_mass_kg": 2120.0,
   "dry_mass_kg": 675.0,
-  "final_mass_kg": 1396.846,
-  "propellant_margin_kg": 721.846,
-  "total_dv_ms": 1431.96,
+  "final_mass_kg": 1617.197,
+  "propellant_margin_kg": 942.197,
+  "total_dv_ms": 929.21,
   "engine_name": "Intuitive Machines VR900 液氧甲烷发动机 (3,100 N)",
   "main_thrust_n": 3100.0,
   "isp_s": 350.0,
@@ -25,14 +25,14 @@
   "orbit_type_en": "4.25-Day Direct Transfer + 100 km Polar LLO + Mons Mouton Landing",
   "description_cn": "Intuitive Machines 第二次 Nova-C 商业登月任务（2,120 kg，VR900 3,100 N 液氧甲烷主发动机），携带 NASA PRIME-1 冰钻与 Grace 跳跃器。2025-02-27 发射直飞月球，03-03 06:19 UTC 点火 492 秒进入 100 km 环月轨道；03-06 17:28:50 UTC 降落南极穆顿山（84.79°S, 29.20°E）一处 20 米陨坑内侧倾，供电持续至 03-07 06:15 UTC。",
   "notes": "JPL Horizons / NAIF PDS 无着陆器 SPK；本版本重构 4.25 天直接转移、03-03 06:19 UTC 492s 级 LOI 与 100 km 环月至 03-06 17:28:50 UTC 着陆。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [
     {
       "name": "LOI-1 近月制动",
       "engine_name": "Intuitive Machines VR900 液氧甲烷发动机 (3,100 N)",
       "ignition_utc": "2025-03-03T06:19:00.000Z",
-      "dv_ms": 1431.96,
-      "propellant_kg": 723.15
+      "dv_ms": 929.21,
+      "propellant_kg": 502.8
     }
   ],
   "benchmarks": [

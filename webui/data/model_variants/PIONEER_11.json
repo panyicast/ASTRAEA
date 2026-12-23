@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "mission_id": "PIONEER_11",
+  "variants": [
+    {
+      "id": "saturn_flyby_sat336",
+      "title_zh": "先驱者11号：土星飞越测轨重构",
+      "title_en": "Pioneer 11 Saturn encounter: SAT336 historical replay",
+      "start_utc": "1979-08-20T11:59:09.817Z",
+      "end_utc": "1979-09-04T23:59:09.817Z",
+      "method_zh": "仅用一个多普勒导航初始状态，连续传播土星非球形引力、八颗卫星、太阳和木星摄动与太阳光压。",
+      "method_en": "One Doppler-derived navigation initial state; Saturn zonals, eight moons, Sun/Jupiter tides and SRP. No state resets.",
+      "holdout_n": 1488,
+      "baseline_pos_rmse_km": 100436.58685990427,
+      "pos_rmse_km": 2.8920813402249306,
+      "baseline_vel_rmse_ms": 757.3310101787579,
+      "vel_rmse_ms": 0.029677452488225918,
+      "criteria_zh": "相同留出时刻对照；最近点时刻相差 0.1 秒，半径相差 0.2 公里。",
+      "criteria_en": "Same-epoch comparison; closest approach independently checked against the navigation solution.",
+      "limits_zh": "仅覆盖土星近遇15.5天。导航核不等于独立测量；不更改后续巡航，不设绝对通过线。",
+      "limits_en": "15.5-day Saturn encounter only. Held-out navigation states are not independent raw tracking. No claim for cruise/extrapolation or absolute acceptance.",
+      "summary_path": "hpop/outputs/pioneer11_sat336_replay/summary.json",
+      "trajectory_url": "data/model_variants/PIONEER_11_saturn_sat336.csv"
+    }
+  ]
+}

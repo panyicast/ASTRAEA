@@ -192,6 +192,7 @@ def _save_outputs(
     maneuvers: list[dict[str, Any]],
     references: list[dict[str, str]],
     converged: bool,
+    launch_utc: str,
     total_dv_ms: float = 0.0,
 ) -> dict[str, Any]:
     traj_csv = ROOT / "outputs" / "trajectories" / f"{mid}_full.csv"
@@ -209,7 +210,7 @@ def _save_outputs(
 
     jd0 = float(only_segs[0].jd_tdb[0])
     jd1 = float(only_segs[-1].jd_tdb[-1])
-    launch_utc = jd_tdb_to_utc_iso(jd0)
+    start_utc = jd_tdb_to_utc_iso(jd0)
     end_utc = jd_tdb_to_utc_iso(jd1)
     tof_d = jd1 - jd0
 
@@ -233,6 +234,8 @@ def _save_outputs(
         "horizons_id": None,
         "center": center,
         "launch_utc": launch_utc,
+        "trajectory_start_utc": start_utc,
+        "trajectory_end_utc": end_utc,
         "end_utc": end_utc,
         "total_tof_days": round(tof_d, 2),
         "initial_mass_kg": wet_mass_kg,
@@ -268,7 +271,7 @@ def _save_outputs(
                 f"# {name_cn} ({name_en}) HPOP 轨道重构摘要",
                 "",
                 f"- **批次**: `mars_wave2` | **COSPAR ID**: `{cospar_id}` | **中心体**: `{center}`",
-                f"- **覆盖时间窗**: `{launch_utc}` → `{end_utc}` (`{tof_d:.2f}` 天)",
+                f"- **覆盖时间窗**: `{start_utc}` → `{end_utc}` (`{tof_d:.2f}` 天)",
                 f"- **质量**: `{wet_mass_kg} kg` → `{final_mass_kg:.2f} kg` (干重 `{dry_mass_kg} kg`)",
                 f"- **推进系统**: {engine_name} (`{thrust_n} N`, `Isp {isp_s} s`)",
                 f"- **基准说明**: {benchmark_note}",
@@ -382,7 +385,7 @@ def run_mars_flyby(
         }
     ]
     return _save_outputs(
-        mid=spec["mid"],
+        mid=spec["mid"], launch_utc=spec["launch_utc"],
         name_cn=spec["name_cn"],
         name_en=spec["name_en"],
         agency=spec["agency"],
@@ -579,7 +582,7 @@ def run_mars_orbiter(
         }
     ]
     return _save_outputs(
-        mid=spec["mid"],
+        mid=spec["mid"], launch_utc=spec["launch_utc"],
         name_cn=spec["name_cn"],
         name_en=spec["name_en"],
         agency=spec["agency"],
@@ -647,7 +650,7 @@ def run_helio_derelict(
         dense_step_s=max(3600.0, tof_s / 300.0),
     )
     return _save_outputs(
-        mid=spec["mid"],
+        mid=spec["mid"], launch_utc=spec["launch_utc"],
         name_cn=spec["name_cn"],
         name_en=spec["name_en"],
         agency=spec["agency"],
@@ -741,7 +744,7 @@ def run_leo_parking_anomaly(
     )
     min_alt = float(np.min(np.linalg.norm(seg.r_km, axis=1)) - R_EARTH)
     return _save_outputs(
-        mid=spec["mid"],
+        mid=spec["mid"], launch_utc=spec["launch_utc"],
         name_cn=spec["name_cn"],
         name_en=spec["name_en"],
         agency=spec["agency"],

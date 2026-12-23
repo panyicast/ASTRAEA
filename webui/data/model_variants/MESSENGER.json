@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "mission_id": "MESSENGER",
+  "variants": [
+    {
+      "id": "tcm3_to_tcm5",
+      "title_zh": "MESSENGER 初期日心巡航 · TCM-3 至 TCM-5 间滑行",
+      "title_en": "MESSENGER early cruise coast between TCM-3 and TCM-5",
+      "start_utc": "2004-11-19T07:58:55.817Z",
+      "end_utc": "2005-06-23T07:58:55.815Z",
+      "method_zh": "用一次日心导航初值连续积分多体引力、太阳一阶相对论及光压；前 21 天估计一个有效光压面积，随后状态全部留出。",
+      "method_en": "One heliocentric seed; solar 1PN, third-body gravity and SRP. Estimate a single SRP area in the first 21 days, with every later sample held out.",
+      "holdout_n": 65,
+      "baseline_pos_rmse_km": 103114949.27326664,
+      "pos_rmse_km": 139.83789137568635,
+      "baseline_vel_rmse_ms": 16686.34025525856,
+      "vel_rmse_ms": 0.038550889159584406,
+      "criteria_zh": "位于已执行的 TCM-3 和 TCM-5 之间，TCM-4 取消。未找到该巡航段绝对 RMSE 验收限值。",
+      "criteria_en": "Between executed TCM-3 and TCM-5; TCM-4 cancelled. No absolute cruise vector RMSE requirement identified.",
+      "limits_zh": "不验证其他巡航、机动或地球飞越。评估参照同一导航产品，不是独立测轨；恒定质量和光压面积为模型量。",
+      "limits_en": "Does not test other cruise legs, burns or Earth flyby. Comparison to same navigation product, not independent tracking. Constant mass and optical area are model quantities.",
+      "summary_path": "hpop/outputs/messenger_phase_coasts/summary.json",
+      "trajectory_url": "data/model_variants/MESSENGER_tcm3_to_tcm5.csv"
+    },
+    {
+      "id": "post_moi",
+      "title_zh": "MESSENGER 入轨后 · 首批水星轨道滑行",
+      "title_en": "MESSENGER initial Mercury orbits after MOI",
+      "start_utc": "2011-03-18T01:13:53.814Z",
+      "end_utc": "2011-03-21T23:58:53.814Z",
+      "method_zh": "以点火结束后的一个导航状态起算；在水星固连 6×6 引力场、第三体及带遮影光压下连续积分，不回填星历。",
+      "method_en": "One post-burn navigation seed; continuous Mercury 6x6, third-body and shadowed SRP integration; no subsequent state resets.",
+      "holdout_n": 379,
+      "baseline_pos_rmse_km": 20861.416769683754,
+      "pos_rmse_km": 1.209289998851311,
+      "baseline_vel_rmse_ms": 2146.8279567541995,
+      "vel_rmse_ms": 0.3525781629718202,
+      "criteria_zh": "首个完整轨道：近水点高 207.08 km、纬度 59.98°N、水星赤道倾角 82.52°、远水点间周期 12.071 h，历史初轨几何要求满足 4/4 项。",
+      "criteria_en": "First complete orbit: 207.08 km periapsis, 59.98°N, 82.52° equatorial inclination, 12.071 h apoapsis-to-apoapsis; 4/4 historical geometry limits met.",
+      "limits_zh": "不验证入轨点火和后续四年。评估参照同一导航产品，不是独立测轨；恒定质量和光压面积为模型量。",
+      "limits_en": "Does not test the insertion burn or later four years. Comparison to same navigation product, not independent tracking. Constant mass and optical area are model quantities.",
+      "summary_path": "hpop/outputs/messenger_phase_coasts/summary.json",
+      "trajectory_url": "data/model_variants/MESSENGER_post_moi.csv"
+    }
+  ]
+}

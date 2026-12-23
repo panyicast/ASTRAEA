@@ -146,6 +146,7 @@ def _make_centered_finite_burn(
     seg_burn = prop.propagate_finite_burn(
         jd_ign, r_ign, v_ign, mass_before_kg, thrust_n, isp_s, t_burn,
         attitude_law="INERTIAL_VEC", dir_vec=u_hat, phase=phase,
+        dry_mass_kg=prop.fm.sc.dry_mass_kg,
         rtol=1e-11, atol=1e-11, dense_step_s=max(10.0, t_burn / 30.0), method="DOP853",
     )
     m_after = seg_burn.final_mass

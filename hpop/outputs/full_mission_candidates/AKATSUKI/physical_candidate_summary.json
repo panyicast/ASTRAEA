@@ -1,0 +1,207 @@
+{
+  "status": "INTERNAL PHYSICAL CANDIDATE ONLY; NOT accepted as a complete launch-to-end reconstruction",
+  "scope_start_utc": "2011-11-22T00:00:00.000Z",
+  "scope_end_utc": "2015-12-06T00:00:00.000Z",
+  "duration_days": 1475.0000231522135,
+  "rows": 1485,
+  "no_midarc_state_resets": true,
+  "physical_force_model": "Repository heliocentric HPOP: Sun, DE440s N-body differential gravitation, conical-shadow SRP, solar 1PN; DOP853 7D; 4 documented 2015 RCS events only. Solver evaluation never calls a spacecraft SPK.",
+  "calibration": {
+    "anchor_utc": "2011-11-22T00:00:00.000Z",
+    "anchor": "one geometric -5 relative to Sun J2000 PDS state",
+    "training_utc": [
+      "2011-12-21T23:59:59.999Z",
+      "2012-01-20T23:59:59.998Z",
+      "2012-02-19T23:59:59.997Z",
+      "2012-03-20T23:59:59.997Z",
+      "2012-04-19T23:59:59.997Z"
+    ],
+    "post_DV3_mass_kg": 381.956,
+    "mass_source": "legacy reconstructed model, not measured",
+    "effective_Isp_s": 230.0,
+    "nominal_Cr": 1.35,
+    "area_nominal_m2": 8.0,
+    "fitted_effective_area_m2": 4.72238286923472,
+    "initial_velocity_correction_ms": [
+      -0.0027118137373541035,
+      0.024766762709174103,
+      -0.04073500743077059
+    ],
+    "training_residual_before_and_after": [
+      15133.940332316435,
+      77.19841199880581
+    ],
+    "burn_parameters": "OD-conditioned equivalent mean RCS thrust/duration; August JAXA results confirm July maneuvers; September trim is in the mission SPK event table. Absolute thrust, mass, and pulse histories not telemetry; no attitude control microimpulses fabricated.",
+    "burn_calibration_margin": "10 min before to 15 min after each action; full 24 h on each side excluded from validation. Days after last burn are strictly forward.",
+    "withheld_truth": "Same-lineage geometric JPL Horizons -5 / Sun, ICRF, km-s, JD TDB; not independent radiometric tracking. PDS navigation only used for initial/5 training states/4 local burn windows."
+  },
+  "burns": [
+    {
+      "name": "DV4-1",
+      "representative_utc": "2015-07-17T04:00:00Z",
+      "center_seconds_from_anchor": 115185649.61329733,
+      "start": 115185605.67082776,
+      "end": 115185693.5557669,
+      "equivalent_duration_s": 87.8849391301141,
+      "effective_force_N": 76.0522421991366,
+      "force_icrf_N": [
+        -52.477470549166206,
+        -13.064972599895118,
+        53.47303170048916
+      ],
+      "inferred_dv_ms": 17.567230496264283,
+      "pre_mass_kg": 381.956,
+      "post_mass_kg": 378.9926839908856
+    },
+    {
+      "name": "DV4-2",
+      "representative_utc": "2015-07-24T04:00:00Z",
+      "center_seconds_from_anchor": 115790555.26415837,
+      "start": 115790402.573801,
+      "end": 115790707.95451574,
+      "equivalent_duration_s": 305.3807147402696,
+      "effective_force_N": 69.02840387617637,
+      "force_icrf_N": [
+        -47.49437954091823,
+        -22.716599811027777,
+        44.6448266514872
+      ],
+      "inferred_dv_ms": 56.318266057518386,
+      "pre_mass_kg": 378.9926839908856,
+      "post_mass_kg": 369.64678835392465
+    },
+    {
+      "name": "DV4-3",
+      "representative_utc": "2015-07-31T04:00:00Z",
+      "center_seconds_from_anchor": 116395240.03151613,
+      "start": 116395206.4491437,
+      "end": 116395273.61388858,
+      "equivalent_duration_s": 67.16474488104788,
+      "effective_force_N": 74.05332052899807,
+      "force_icrf_N": [
+        -45.579967362628466,
+        -17.489779990124994,
+        55.68185029692596
+      ],
+      "inferred_dv_ms": 13.495767981738785,
+      "pre_mass_kg": 369.64678835392465,
+      "post_mass_kg": 367.44164212066784
+    },
+    {
+      "name": "TRM-R1",
+      "representative_utc": "2015-09-11T02:30:00Z",
+      "center_seconds_from_anchor": 120018613.50109294,
+      "start": 120018610.81856939,
+      "end": 120018616.18361649,
+      "equivalent_duration_s": 5.365047094824399,
+      "effective_force_N": 74.05332052899807,
+      "force_icrf_N": [
+        -71.96594740767074,
+        13.83605140431488,
+        -10.647083010104305
+      ],
+      "inferred_dv_ms": 1.0815181679675996,
+      "pre_mass_kg": 367.44164212066784,
+      "post_mass_kg": 367.2654974272971
+    }
+  ],
+  "holdout": {
+    "all_withheld_after_training": {
+      "start_utc": "2012-04-24T23:58:53.814Z",
+      "end_utc": "2015-12-05T23:58:51.816Z",
+      "model": {
+        "n": 263,
+        "position_rmse_km": 1844.8168332453722,
+        "velocity_rmse_ms": 0.9847256292499107,
+        "position_p50_km": 1230.9702785481409,
+        "position_max_km": 5353.639053394098,
+        "velocity_p50_ms": 0.44360619334614343,
+        "velocity_max_ms": 11.670011346127783
+      },
+      "legacy": {
+        "n": 263,
+        "position_rmse_km": 563401.5511129942,
+        "velocity_rmse_ms": 204.97927080224528,
+        "position_p50_km": 410893.7172919332,
+        "position_max_km": 1224466.1882185284,
+        "velocity_p50_ms": 159.99520441666317,
+        "velocity_max_ms": 539.6880186026168
+      }
+    },
+    "unbroken_multiyear_coast": {
+      "start_utc": "2012-04-24T23:58:53.814Z",
+      "end_utc": "2015-07-13T23:58:51.816Z",
+      "model": {
+        "n": 236,
+        "position_rmse_km": 1500.4124120467288,
+        "velocity_rmse_ms": 0.5464510003112201,
+        "position_p50_km": 910.5675129147455,
+        "position_max_km": 3069.2239584656318,
+        "velocity_p50_ms": 0.3485155139991407,
+        "velocity_max_ms": 1.1355979887928336
+      },
+      "legacy": {
+        "n": 236,
+        "position_rmse_km": 525071.5575331566,
+        "velocity_rmse_ms": 190.70674522609403,
+        "position_p50_km": 394913.06305754307,
+        "position_max_km": 1077937.9507155756,
+        "velocity_p50_ms": 149.49383395855415,
+        "velocity_max_ms": 391.61614950568566
+      }
+    },
+    "final_return_after_all_burns": {
+      "start_utc": "2015-09-16T23:58:51.817Z",
+      "end_utc": "2015-12-05T23:58:51.816Z",
+      "model": {
+        "n": 17,
+        "position_rmse_km": 3863.165848518943,
+        "velocity_rmse_ms": 3.1298626791049258,
+        "position_p50_km": 3725.688521542095,
+        "position_max_km": 5353.639053394098,
+        "velocity_p50_ms": 1.3641774339538861,
+        "velocity_max_ms": 11.670011346127783
+      },
+      "legacy": {
+        "n": 17,
+        "position_rmse_km": 530499.7643221731,
+        "velocity_rmse_ms": 233.95165015728907,
+        "position_p50_km": 380849.24715978705,
+        "position_max_km": 983774.310693644,
+        "velocity_p50_ms": 171.7680024971668,
+        "velocity_max_ms": 539.6880186026168
+      }
+    }
+  },
+  "numerical_tighter_tolerance": {
+    "n": 295,
+    "position_rmse_km": 4.937561722302802e-05,
+    "velocity_rmse_ms": 3.917760104237609e-07,
+    "position_p50_km": 2.4260752788863812e-05,
+    "position_max_km": 0.0005454564655725925,
+    "velocity_p50_ms": 9.875948003022877e-09,
+    "velocity_max_ms": 6.709162381122207e-06
+  },
+  "SPK_vs_Horizons_same_lineage": {
+    "n": 295,
+    "position_rmse_km": 1.0742914485613817e-08,
+    "velocity_rmse_ms": 4.636575035176234e-12,
+    "position_p50_km": 3.725290298461914e-09,
+    "position_max_km": 4.5012853941301153e-08,
+    "velocity_p50_ms": 3.972054645195637e-12,
+    "velocity_max_ms": 9.05767818720588e-12
+  },
+  "return_endpoint": {
+    "end_utc": "2015-12-06T00:00:00.000Z",
+    "end_state_error_km": 5354.424786910111,
+    "end_velocity_error_ms": 11.684039077407277,
+    "true_venus_distance_km": 250731.96518557475,
+    "model_venus_distance_km": 255948.80761603947
+  },
+  "full_lifecycle_blockers": [
+    "Launch/ascent before spacecraft separation is not a spacecraft-only navigation arc. Separation to first SPK requires explicit independent accuracy evidence for a backcast.",
+    "2010 original transfer, failed 2010 VOI and 2011 test/jettison/phasing not integrated into THIS trajectory; no state stitching to legacy.",
+    "The return residual at the final approach is not precision VOI initialization. The overlapping 2015 navigation solutions jump across a source switch that is not an actual burn; no fictitious delta-v.",
+    "2015-12-20 VOI-R2, 2016-04-04 PC1, 2020-10-07 PC2, long observation/attitude effects and weekly OD changes to April 2024 still require continuous validation; no 2025 tracking implied."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "arc": "mapping",
+  "start_utc": "2002-02-19T17:14:55.814Z",
+  "end_utc": "2002-02-21T17:14:55.814Z",
+  "model_csv_sha256": "2e09d7a66d64911ada541845780a593783d84c9852160099566cbd2b6b13d9e2",
+  "comparison_type": "same_initial_state_point_mass_gravity",
+  "model": {
+    "pos_rmse_km": 5.156000997491503,
+    "pos_median_km": 4.664143691839099,
+    "pos_max_km": 9.184706672097604,
+    "vel_rmse_ms": 4.545416190688166,
+    "vel_median_ms": 4.1966537382422375,
+    "vel_max_ms": 7.819811964455042,
+    "n": 169
+  },
+  "control": {
+    "pos_rmse_km": 599.4838521132278,
+    "pos_median_km": 516.155028893463,
+    "pos_max_km": 1030.4970428811466,
+    "vel_rmse_ms": 529.0760253744938,
+    "vel_median_ms": 463.31528125666256,
+    "vel_max_ms": 921.6604252712918,
+    "n": 169
+  },
+  "test_note": "Predeclared shifted temporal holdouts; all force calibration windows excluded. Same archived Odyssey_merged solution; not independent DSN observations. No test file is read by the solver.",
+  "mass_basis": "456.0 kg PDS density-retrieval period AVERAGE, not measured at the epoch; standalone initial state, not a mass handoff",
+  "start_mass_kg": 456.0,
+  "end_mass_kg": 456.0,
+  "force_calibration": [],
+  "measured_atmospheric_profiles": [],
+  "spans": 1,
+  "mass_dry_kg": 376.3,
+  "full_life_verified": false,
+  "initial_osculating_period_min": 118.74643722911834,
+  "first_four_hour_ellipsoid_alt_range_km": [
+    387.54071575482567,
+    452.8146697495149
+  ],
+  "historical_event": "about 118 min and about 400 km; formal mapping phase 2002-02-19 17:14:32 UTC; local window only."
+}

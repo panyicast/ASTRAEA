@@ -1,0 +1,628 @@
+{
+  "mission": "MAVEN",
+  "arc": "Mars arrival; not whole mission",
+  "input_sha256": {
+    "hpop/data/flight_ephem/maven/horizons_mars_arr_1h.txt": "224b0e77ae9f8c5ae948c9214c63e63c6e9f0138b76def9a5339e37bdb1059bd",
+    "hpop/outputs/trajectories/MAVEN_full.csv": "0e66bf95ea22129eae6ff2346667d3219ca0d66ee6842a0c857b2d3974c6224d"
+  },
+  "source_header": {
+    "API SOURCE": "NASA/JPL Horizons API",
+    "Target body name": "MAVEN (spacecraft) (-202)       {source: MAVEN_merged}",
+    "Center body name": "Mars (499)                      {source: MAVEN_merged}",
+    "Center-site name": "BODY CENTER",
+    "Start time": "A.D. 2014-Sep-18 00:00:00.0000 TDB",
+    "Stop  time": "A.D. 2014-Sep-25 00:00:00.0000 TDB",
+    "Step-size": "60 minutes",
+    "Output units": "KM-S",
+    "Output type": "GEOMETRIC cartesian states",
+    "Reference frame": "ICRF"
+  },
+  "time_alignment": "decimal JD TDB -> seconds rel. JD2456918.5; no UTC offset applied; linear interpolate Cartesian components within a single phase",
+  "reference_count": 169,
+  "rejected": {},
+  "overall": {
+    "n": 169,
+    "first_tdb": "A.D. 2014-Sep-18 00:00:00.0000",
+    "last_tdb": "A.D. 2014-Sep-25 00:00:00.0000",
+    "position_km": {
+      "rms": 36355.8486862181,
+      "median": 13411.430339885868,
+      "max": 81808.98472222725,
+      "min": 5144.9364778836
+    },
+    "velocity_m_s": {
+      "rms": 1443.5110315936206,
+      "median": 4.006992943475862,
+      "max": 5832.096409510939,
+      "min": 1.992190804167389
+    },
+    "velocity_hermite_m_s": {
+      "rms": 1444.4699205188415,
+      "median": 4.0057142152395135,
+      "max": 5848.5680915450985,
+      "min": 1.9920693189381367
+    },
+    "velocity_speed_only_m_s": {
+      "rms": 597.7310624982758,
+      "median": 1.910125257778894,
+      "max": 3441.4550241850093,
+      "min": 0.7813368844807878
+    },
+    "bracket_seconds_median_max": [
+      599.9999615999986,
+      3599.313753600003
+    ],
+    "median_velocity_angle_deg": 0.06126929917062329,
+    "median_orbital_plane_angle_deg": 149.77197350870298
+  },
+  "same_epochs_hermite_vs_linear_velocity_difference_m_s": {
+    "rms": 4.3009576787818835,
+    "median": 0.002307874141996924,
+    "max": 43.84855268690072,
+    "min": 1.744134468709691e-05
+  },
+  "all_model_phase_starts_in_window": [
+    {
+      "phase": "finite_burn_moi",
+      "first_exported_utc": "2014-09-22T01:37:14.348Z"
+    },
+    {
+      "phase": "mars_capture_orbit",
+      "first_exported_utc": "2014-09-22T02:28:44.476Z"
+    },
+    {
+      "phase": "finite_burn_prm1",
+      "first_exported_utc": "2014-09-23T12:32:03.806Z"
+    },
+    {
+      "phase": "mars_transition_orbit",
+      "first_exported_utc": "2014-09-23T12:41:35.122Z"
+    },
+    {
+      "phase": "finite_burn_prm2",
+      "first_exported_utc": "2014-09-24T06:39:15.506Z"
+    },
+    {
+      "phase": "mars_transition_orbit",
+      "first_exported_utc": "2014-09-24T06:47:37.317Z"
+    },
+    {
+      "phase": "finite_burn_prm3",
+      "first_exported_utc": "2014-09-24T15:41:14.891Z"
+    },
+    {
+      "phase": "mars_transition_orbit",
+      "first_exported_utc": "2014-09-24T15:48:20.810Z"
+    },
+    {
+      "phase": "finite_burn_plm",
+      "first_exported_utc": "2014-09-24T18:00:18.625Z"
+    },
+    {
+      "phase": "mars_science_orbit",
+      "first_exported_utc": "2014-09-24T18:03:02.142Z"
+    }
+  ],
+  "per_model_phase": {
+    "mars_approach": {
+      "n": 98,
+      "first_tdb": "A.D. 2014-Sep-18 00:00:00.0000",
+      "last_tdb": "A.D. 2014-Sep-22 01:00:00.0000",
+      "position_km": {
+        "rms": 13316.279015912736,
+        "median": 13371.884509677591,
+        "max": 13432.588036335836,
+        "min": 11905.85662145037
+      },
+      "velocity_m_s": {
+        "rms": 35.11476424709245,
+        "median": 2.075450701296783,
+        "max": 324.96213409518765,
+        "min": 1.992190804167389
+      },
+      "velocity_hermite_m_s": {
+        "rms": 34.78402934954819,
+        "median": 2.0753621733127865,
+        "max": 321.5763809813311,
+        "min": 1.9920693189381367
+      },
+      "velocity_speed_only_m_s": {
+        "rms": 7.322629750494031,
+        "median": 1.558851523622229,
+        "max": 66.2749104442133,
+        "min": 1.5397814379447539
+      },
+      "bracket_seconds_median_max": [
+        599.9999615999986,
+        3599.313753600003
+      ],
+      "median_velocity_angle_deg": 0.024463553861276646,
+      "median_orbital_plane_angle_deg": 149.7689515672634,
+      "velocity_sse_fraction": 0.0003431457866251755
+    },
+    "finite_burn_moi": {
+      "n": 1,
+      "first_tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+      "last_tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+      "position_km": {
+        "rms": 6474.887862287414,
+        "median": 6474.887862287414,
+        "max": 6474.887862287414,
+        "min": 6474.887862287414
+      },
+      "velocity_m_s": {
+        "rms": 5482.448764763027,
+        "median": 5482.448764763027,
+        "max": 5482.448764763027,
+        "min": 5482.448764763027
+      },
+      "velocity_hermite_m_s": {
+        "rms": 5482.83212286187,
+        "median": 5482.83212286187,
+        "max": 5482.83212286187,
+        "min": 5482.83212286187
+      },
+      "velocity_speed_only_m_s": {
+        "rms": 94.94824409149594,
+        "median": 94.94824409149594,
+        "max": 94.94824409149594,
+        "min": 94.94824409149594
+      },
+      "bracket_seconds_median_max": [
+        56.27776319999248,
+        56.27776319999248
+      ],
+      "median_velocity_angle_deg": 65.46321093530645,
+      "median_orbital_plane_angle_deg": 149.6551776998429,
+      "velocity_sse_fraction": 0.08535367885161796
+    },
+    "mars_capture_orbit": {
+      "n": 34,
+      "first_tdb": "A.D. 2014-Sep-22 03:00:00.0000",
+      "last_tdb": "A.D. 2014-Sep-23 12:00:00.0000",
+      "position_km": {
+        "rms": 61872.18967075961,
+        "median": 64903.03106855296,
+        "max": 81808.98472222725,
+        "min": 6112.184057695983
+      },
+      "velocity_m_s": {
+        "rms": 1733.0875363017753,
+        "median": 1143.379102914038,
+        "max": 4990.68698555712,
+        "min": 59.42753279751074
+      },
+      "velocity_hermite_m_s": {
+        "rms": 1733.9724668635185,
+        "median": 1143.3363279841406,
+        "max": 4990.194770998212,
+        "min": 59.409338212507826
+      },
+      "velocity_speed_only_m_s": {
+        "rms": 147.56753294031563,
+        "median": 23.759554583295373,
+        "max": 758.7995406508053,
+        "min": 0.7813368844807878
+      },
+      "bracket_seconds_median_max": [
+        895.2952896000352,
+        895.2953760000528
+      ],
+      "median_velocity_angle_deg": 102.77956624029049,
+      "median_orbital_plane_angle_deg": 149.69530857645066,
+      "velocity_sse_fraction": 0.289996660023015
+    },
+    "mars_transition_orbit": {
+      "n": 30,
+      "first_tdb": "A.D. 2014-Sep-23 13:00:00.0000",
+      "last_tdb": "A.D. 2014-Sep-24 18:00:00.0000",
+      "position_km": {
+        "rms": 49449.62608355575,
+        "median": 50389.26297054197,
+        "max": 61981.90910597428,
+        "min": 5144.9364778836
+      },
+      "velocity_m_s": {
+        "rms": 2277.157645253567,
+        "median": 1665.9183670279428,
+        "max": 5832.096409510939,
+        "min": 225.6698080419069
+      },
+      "velocity_hermite_m_s": {
+        "rms": 2278.6477085405277,
+        "median": 1665.7396445896334,
+        "max": 5848.5680915450985,
+        "min": 225.6584791076852
+      },
+      "velocity_speed_only_m_s": {
+        "rms": 1235.987876916313,
+        "median": 595.0660278789161,
+        "max": 3441.4550241850093,
+        "min": 33.2052282215346
+      },
+      "bracket_seconds_median_max": [
+        449.7049152000109,
+        449.7050016000867
+      ],
+      "median_velocity_angle_deg": 86.96135372104555,
+      "median_orbital_plane_angle_deg": 149.81634241035334,
+      "velocity_sse_fraction": 0.4417540405751899
+    },
+    "mars_science_orbit": {
+      "n": 6,
+      "first_tdb": "A.D. 2014-Sep-24 19:00:00.0000",
+      "last_tdb": "A.D. 2014-Sep-25 00:00:00.0000",
+      "position_km": {
+        "rms": 20166.341843102426,
+        "median": 20929.415049686882,
+        "max": 27300.726720309263,
+        "min": 7085.1812057609695
+      },
+      "velocity_m_s": {
+        "rms": 3273.2689943918604,
+        "median": 3241.254367304349,
+        "max": 4056.896866810167,
+        "min": 2471.493463438252
+      },
+      "velocity_hermite_m_s": {
+        "rms": 3277.291471611419,
+        "median": 3248.250870894656,
+        "max": 4060.4411500750393,
+        "min": 2472.4003347381517
+      },
+      "velocity_speed_only_m_s": {
+        "rms": 1516.360143834644,
+        "median": 1087.566357054511,
+        "max": 2384.213504782327,
+        "min": 194.42801869047233
+      },
+      "bracket_seconds_median_max": [
+        600.0000048000365,
+        839.9999807999702
+      ],
+      "median_velocity_angle_deg": 101.1870398176425,
+      "median_orbital_plane_angle_deg": 150.12572178587266,
+      "velocity_sse_fraction": 0.18255247476355205
+    }
+  },
+  "period_reduction_and_later": {
+    "n": 36,
+    "first_tdb": "A.D. 2014-Sep-23 13:00:00.0000",
+    "last_tdb": "A.D. 2014-Sep-25 00:00:00.0000",
+    "position_km": {
+      "rms": 45885.743868784644,
+      "median": 46818.714416266725,
+      "max": 61981.90910597428,
+      "min": 5144.9364778836
+    },
+    "velocity_m_s": {
+      "rms": 2471.2184786838434,
+      "median": 1864.751579382064,
+      "max": 5832.096409510939,
+      "min": 225.6698080419069
+    },
+    "velocity_hermite_m_s": {
+      "rms": 2473.2507720299996,
+      "median": 1864.689765662874,
+      "max": 5848.5680915450985,
+      "min": 225.6584791076852
+    },
+    "velocity_speed_only_m_s": {
+      "rms": 1286.965309376461,
+      "median": 652.3579410813313,
+      "max": 3441.4550241850093,
+      "min": 33.2052282215346
+    },
+    "bracket_seconds_median_max": [
+      449.7049152000109,
+      839.9999807999702
+    ],
+    "median_velocity_angle_deg": 86.96135372104555,
+    "median_orbital_plane_angle_deg": 149.85772554064764,
+    "velocity_sse_fraction": 0.6243065153387418
+  },
+  "before_first_capture_orbit_sample": {
+    "n": 99,
+    "first_tdb": "A.D. 2014-Sep-18 00:00:00.0000",
+    "last_tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+    "position_km": {
+      "rms": 13264.826384519762,
+      "median": 13371.062396760351,
+      "max": 13432.588036335836,
+      "min": 6474.887862287414
+    },
+    "velocity_m_s": {
+      "rms": 552.1133230892085,
+      "median": 2.0775734992441173,
+      "max": 5482.448764763027,
+      "min": 1.992190804167389
+    },
+    "velocity_hermite_m_s": {
+      "rms": 552.1310514528948,
+      "median": 2.0774850009415897,
+      "max": 5482.83212286187,
+      "min": 1.9920693189381367
+    },
+    "velocity_speed_only_m_s": {
+      "rms": 12.005898335508782,
+      "median": 1.5594829133007693,
+      "max": 94.94824409149594,
+      "min": 1.5397814379447539
+    },
+    "bracket_seconds_median_max": [
+      599.9999615999986,
+      3599.313753600003
+    ],
+    "median_velocity_angle_deg": 0.024506307490570808,
+    "median_orbital_plane_angle_deg": 149.76592962582384,
+    "velocity_sse_fraction": 0.08569682463824313
+  },
+  "nearest_model_sample_lt30s": {
+    "n": 6,
+    "first_tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+    "last_tdb": "A.D. 2014-Sep-24 21:00:00.0000",
+    "position_km": {
+      "rms": 25666.325128808963,
+      "median": 24896.861321272812,
+      "max": 35105.79088622276,
+      "min": 6474.887862287414
+    },
+    "velocity_m_s": {
+      "rms": 3839.7193495942197,
+      "median": 3308.5315128441616,
+      "max": 5482.448764763027,
+      "min": 2327.2017530585335
+    },
+    "velocity_hermite_m_s": {
+      "rms": 3840.052599267406,
+      "median": 3309.3441492616453,
+      "max": 5482.83212286187,
+      "min": 2327.241997988234
+    },
+    "velocity_speed_only_m_s": {
+      "rms": 1398.783360348364,
+      "median": 893.894913922313,
+      "max": 2384.213504782327,
+      "min": 94.94824409149594
+    },
+    "bracket_seconds_median_max": [
+      268.9183152000187,
+      895.2952896000352
+    ],
+    "median_velocity_angle_deg": 95.09418341290016,
+    "median_orbital_plane_angle_deg": 149.95497264845733
+  },
+  "hourly_sample_local_radius_minima_not_event_solutions": {
+    "ref_radius_km": [
+      {
+        "tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+        "radius_km": 3977.3999823337717
+      },
+      {
+        "tdb": "A.D. 2014-Sep-23 13:00:00.0000",
+        "radius_km": 3882.1454783688355
+      }
+    ],
+    "model_radius_km": [
+      {
+        "tdb": "A.D. 2014-Sep-22 02:00:00.0000",
+        "radius_km": 3767.545532441567
+      },
+      {
+        "tdb": "A.D. 2014-Sep-23 13:00:00.0000",
+        "radius_km": 5687.6065631626325
+      },
+      {
+        "tdb": "A.D. 2014-Sep-24 07:00:00.0000",
+        "radius_km": 4605.0449053335615
+      },
+      {
+        "tdb": "A.D. 2014-Sep-24 16:00:00.0000",
+        "radius_km": 4138.146366434336
+      },
+      {
+        "tdb": "A.D. 2014-Sep-24 20:00:00.0000",
+        "radius_km": 4312.6903759239085
+      }
+    ]
+  },
+  "representative_samples": [
+    {
+      "calendar_tdb": "A.D. 2014-Sep-18 00:00:00.0000",
+      "jd_tdb": "2456918.500000000",
+      "phase": "mars_approach",
+      "bracket_s": 3599.3136672,
+      "nearest_epoch_s": 203.0953824,
+      "model_left_utc": "2014-09-17T23:55:29.722Z",
+      "model_right_utc": "2014-09-18T00:55:29.035Z",
+      "ref_radius_km": 1143795.36018595,
+      "model_radius_km": 1143218.7263333646,
+      "ref_osculating_period_h": null,
+      "model_osculating_period_h": null,
+      "position_km": 13432.588036335836,
+      "velocity_m_s": 1.992190804167389,
+      "velocity_hermite_m_s": 1.9920693189381367,
+      "velocity_linear_vs_hermite_m_s": 0.0001496143864519914,
+      "speed_difference_m_s": 1.5397814379447539,
+      "velocity_angle_deg": 0.022662165448837195,
+      "plane_angle_deg": 150.1101234073122,
+      "ref_x": 1113832.696171492,
+      "ref_y": 228024.1975290179,
+      "ref_z": 125098.0266171247,
+      "ref_vx": -3.112391807350612,
+      "ref_vy": -0.6423216478588083,
+      "ref_vz": -0.3307776882119371,
+      "model_x": 1114530.6635305998,
+      "model_y": 228678.09478498413,
+      "model_z": 111699.53113075861,
+      "model_vx": -3.113676786560071,
+      "model_vy": -0.6438356408865276,
+      "model_vz": -0.3306180707207785
+    },
+    {
+      "calendar_tdb": "A.D. 2014-Sep-22 03:00:00.0000",
+      "jd_tdb": "2456922.625000000",
+      "phase": "mars_capture_orbit",
+      "bracket_s": 895.2952896000352,
+      "nearest_epoch_s": 17.750620800012257,
+      "model_left_utc": "2014-09-22T02:58:35.067Z",
+      "model_right_utc": "2014-09-22T03:13:30.362Z",
+      "ref_radius_km": 9690.442622539906,
+      "model_radius_km": 10836.508104947015,
+      "ref_osculating_period_h": 34.96154166177957,
+      "model_osculating_period_h": 34.69851160890042,
+      "position_km": 15776.393132041756,
+      "velocity_m_s": 4990.68698555712,
+      "velocity_hermite_m_s": 4990.194770998212,
+      "velocity_linear_vs_hermite_m_s": 0.858701295750856,
+      "speed_difference_m_s": 182.20176797697806,
+      "velocity_angle_deg": 149.1619376551841,
+      "plane_angle_deg": 149.69417458491995,
+      "ref_x": -5412.96829174,
+      "ref_y": 947.3154906614005,
+      "ref_z": -7981.669365145889,
+      "ref_vx": 0.3115674087786559,
+      "ref_vy": 0.781111294014918,
+      "ref_vz": -2.544102868582962,
+      "model_x": -7660.828875122353,
+      "model_y": 704.3689771797646,
+      "model_z": 7631.872194858917,
+      "model_vx": -0.30774070714078255,
+      "model_vy": 0.5994052687583937,
+      "model_vz": 2.4046744517004033
+    },
+    {
+      "calendar_tdb": "A.D. 2014-Sep-23 13:00:00.0000",
+      "jd_tdb": "2456924.041666667",
+      "phase": "mars_transition_orbit",
+      "bracket_s": 449.7050016000285,
+      "nearest_epoch_s": 138.28518720000284,
+      "model_left_utc": "2014-09-23T12:56:34.532Z",
+      "model_right_utc": "2014-09-23T13:04:04.237Z",
+      "ref_radius_km": 3882.1454783688355,
+      "model_radius_km": 5687.6065631626325,
+      "ref_osculating_period_h": 34.63732090900813,
+      "model_osculating_period_h": 17.45547746581455,
+      "position_km": 5144.9364778836,
+      "velocity_m_s": 5832.096409510939,
+      "velocity_hermite_m_s": 5848.5680915450985,
+      "velocity_linear_vs_hermite_m_s": 22.340156093002154,
+      "speed_difference_m_s": 991.3501357074925,
+      "velocity_angle_deg": 92.15277320984568,
+      "plane_angle_deg": 149.79740898336127,
+      "ref_x": -1035.455100660183,
+      "ref_y": -1225.059658439942,
+      "ref_z": 3535.26732836421,
+      "ref_vx": -3.98923797406091,
+      "ref_vy": -0.3550544099455439,
+      "ref_vz": -2.086677792269427,
+      "model_x": -5535.835464794166,
+      "model_y": -708.7579134246428,
+      "model_z": 1095.9271619116628,
+      "model_vx": -1.5338123606170087,
+      "model_vy": 0.5673741649031978,
+      "model_vz": 3.1222913102475522
+    },
+    {
+      "calendar_tdb": "A.D. 2014-Sep-23 03:00:00.0000",
+      "jd_tdb": "2456923.625000000",
+      "phase": "mars_capture_orbit",
+      "bracket_s": 895.295289599977,
+      "nearest_epoch_s": 425.8951487999875,
+      "model_left_utc": "2014-09-23T02:51:03.417Z",
+      "model_right_utc": "2014-09-23T03:05:58.712Z",
+      "ref_radius_km": 41971.72168593894,
+      "model_radius_km": 41127.117178404194,
+      "ref_osculating_period_h": 35.01819363528049,
+      "model_osculating_period_h": 34.653486914485114,
+      "position_km": 58887.352794641636,
+      "velocity_m_s": 1217.2053359522502,
+      "velocity_hermite_m_s": 1217.1779917616716,
+      "velocity_linear_vs_hermite_m_s": 0.06575107182698467,
+      "speed_difference_m_s": 24.01459384495319,
+      "velocity_angle_deg": 149.46539923288933,
+      "plane_angle_deg": 149.69662608949213,
+      "ref_x": 30724.06836268501,
+      "ref_y": 14136.82643624359,
+      "ref_z": -24855.72736490524,
+      "ref_vx": -0.07208487074879817,
+      "ref_vy": -0.1804183419052691,
+      "ref_vz": 0.5875629270480767,
+      "model_x": 20722.185248076952,
+      "model_y": 12747.046383619674,
+      "model_z": 33159.366918631305,
+      "model_vx": 0.09907513462407606,
+      "model_vy": -0.1502086583017583,
+      "model_vz": -0.6171695982238045
+    },
+    {
+      "calendar_tdb": "A.D. 2014-Sep-24 20:00:00.0000",
+      "jd_tdb": "2456925.333333333",
+      "phase": "mars_science_orbit",
+      "bracket_s": 240.00001920002978,
+      "nearest_epoch_s": 9.325065599987283,
+      "model_left_utc": "2014-09-24T19:55:02.142Z",
+      "model_right_utc": "2014-09-24T19:59:02.142Z",
+      "ref_radius_km": 26060.16962669027,
+      "model_radius_km": 4312.6903759239085,
+      "ref_osculating_period_h": 34.84858914071438,
+      "model_osculating_period_h": 4.534339841019268,
+      "position_km": 22492.99592223636,
+      "velocity_m_s": 3507.9777131165874,
+      "velocity_hermite_m_s": 3509.5886522325445,
+      "velocity_linear_vs_hermite_m_s": 2.1873725268987396,
+      "speed_difference_m_s": 2384.213504782327,
+      "velocity_angle_deg": 73.15367519834842,
+      "plane_angle_deg": 150.03176005799008,
+      "ref_x": 23250.04555073676,
+      "ref_y": 7867.198364716006,
+      "ref_z": -8756.42693972522,
+      "ref_vx": -0.7218455778125237,
+      "ref_vy": -0.4342214198367755,
+      "ref_vz": 0.9560630667569792,
+      "model_x": 3064.0345298885036,
+      "model_y": -233.51899982865822,
+      "model_z": -3025.9642355713104,
+      "model_vx": -3.2050866816492514,
+      "model_vy": -0.993103535429415,
+      "model_vz": -1.4578698314009473
+    },
+    {
+      "calendar_tdb": "A.D. 2014-Sep-25 00:00:00.0000",
+      "jd_tdb": "2456925.500000000",
+      "phase": "mars_science_orbit",
+      "bracket_s": 479.99995200010017,
+      "nearest_epoch_s": 230.6749536000425,
+      "model_left_utc": "2014-09-24T23:55:02.142Z",
+      "model_right_utc": "2014-09-25T00:03:02.142Z",
+      "ref_radius_km": 3601.904703888272,
+      "model_radius_km": 6780.097771339909,
+      "ref_osculating_period_h": 34.78485764536375,
+      "model_osculating_period_h": 4.475701398220938,
+      "position_km": 8926.822987511727,
+      "velocity_m_s": 3289.5141132343897,
+      "velocity_hermite_m_s": 3298.8513105394536,
+      "velocity_linear_vs_hermite_m_s": 12.51497527510248,
+      "speed_difference_m_s": 2232.964011696518,
+      "velocity_angle_deg": 41.511834788435024,
+      "plane_angle_deg": 150.17877972819778,
+      "ref_x": -1810.969015490276,
+      "ref_y": -1216.518119255623,
+      "ref_z": 2866.041239471163,
+      "ref_vx": -3.838612478116583,
+      "ref_vy": -0.141692029785089,
+      "ref_vz": -2.71305891446742,
+      "model_x": 6500.387663424214,
+      "model_y": 1549.5737184846894,
+      "model_z": 1146.083463414518,
+      "model_vx": -0.6310515232578626,
+      "model_vy": -0.7252543598649754,
+      "model_vz": -2.2749826323591824
+    }
+  ],
+  "limitations": [
+    "Empirical discrepancy against cached Horizons vectors, not independent measurement/threshold or pass.",
+    "Hourly reference and per-phase interpolation are not resolved maneuver epoch determinations.",
+    "The cache names a merged solution, not segment-specific measurement covariance or observed/predicted status."
+  ]
+}

@@ -17,7 +17,7 @@
   "dry_mass_kg": 11.0,
   "final_mass_kg": 11.5,
   "propellant_margin_kg": 0.5,
-  "total_dv_ms": 1006.03,
+  "total_dv_ms": 671.43,
   "engine_name": "天都二号液氨冷气微推进系统 (组合体由天都一号制动)",
   "main_thrust_n": 5.0,
   "isp_s": 220.0,
@@ -25,13 +25,13 @@
   "orbit_type_en": "Direct Lunar Transfer + Post-Separation Lunar Formation Orbit",
   "description_cn": "中国深空探测实验室研制的 15 kg 通导技术试验伴星（NORAD 59279），搭载冷气微推进系统，与天都一号组合发射并于 2024-03-24 17:43 UTC 共同捕获环月。2024-04-03 与天都一号成功分离，2024-04-08 起在约 200 km 编队构型下完成星间高可靠通导链路验证。",
   "notes": "JPL Horizons / NAIF PDS 无官方 SPK；NORAD 59279 / Project Pluto 收录部分跟踪；本版本基于 DE440s 重构转移与分离后编队环月轨。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [
     {
       "name": "LOI-1 近月制动",
       "engine_name": "天都二号液氨冷气微推进系统 (组合体由天都一号制动)",
       "ignition_utc": "2024-03-24T17:42:59.999Z",
-      "dv_ms": 1006.03,
+      "dv_ms": 671.43,
       "propellant_kg": 3.5
     }
   ],

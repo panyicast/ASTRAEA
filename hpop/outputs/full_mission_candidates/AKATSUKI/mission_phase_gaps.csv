@@ -1,0 +1,8 @@
+start_utc,end_utc,phase,finding
+2010-05-20 21:58:22Z,2010-05-20 22:25:51Z,launch stack,No spacecraft-only public six-state; real launch/separation epochs. Not substituted by launcher or modeled from a schematic.
+2010-05-20 22:25:51Z,2010-05-21 00:51:00Z,separation to first flight kernel,8709 s without spacecraft SPK. Separate physically propagated backcast and injection-element/withheld surrogate checks; not proof of absolute position.
+2010-05-21 00:51:00Z,2011-11-22 00:00:00Z,"initial cruise, VOI-1 failure, jettison, phasing",Public PDS data. Earlier legacy reconstruction exists; no physically verified join from launch through failure and multi-burn phasing to this candidate.
+2011-11-22 00:00:00Z,2015-12-06 00:00:00Z,continuous rescue and return,Single 7D physically propagated candidate; three July 2015 burns and September trim (JPL rounded 18/56/13/1.1 m/s) with no state updates.
+2015-12-06 00:00:00Z,2015-12-20 12:00:00Z,VOI-R1 and first almost-complete orbit,"Same state transferred to Venus-centered physical integrator and back to heliocentric coordinates for storage. No reset. Bound, insufficient historical precision; ends before actual trim."
+2015-12-20 12:00:00Z,2024-04-26 07:00:00Z,"initial trim, regular science, extended science","Archive exists, not a verified continuous HPOP trajectory; documented VOI-R2, PC1 and PC2 plus attitude/SRP and unloads remain. Wrong first-orbit phase precludes a credible handoff."
+2024-04-26 07:00:00Z,2025-09-18 (administrative),loss of contact and closeout,No public post-coverage measurement demonstrated; month-level communications statement cannot supply exact orbital end state. No fabricated tracking extension.

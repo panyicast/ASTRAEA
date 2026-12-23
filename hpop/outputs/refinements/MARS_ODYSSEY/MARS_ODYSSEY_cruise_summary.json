@@ -1,0 +1,340 @@
+{
+  "mission_id": "MARS_ODYSSEY",
+  "scope": "Post-launch Apr 8 to pre-MOI Oct 24 00 TDB cruise, separate solution; never splice into the earlier/other trajectory without a continuity test.",
+  "reference": "JPL Horizons -53 / Odyssey_merged; Sun(10), ICRF geometric km and km/s; JD TDB.",
+  "reference_sha256": "5bb5991d9575818628294d43bbc9413a3dca41b418736aa5a18906cc1706bc5b",
+  "start_jd_tdb": 2452007.5,
+  "end_jd_tdb": 2452206.5,
+  "acceptance_threshold": null,
+  "precision_pass": null,
+  "method": "continuous DOP853 N-body 7D; four historically dated duration/magnitude-constrained finite burns; directions derived from pairs of cached spacecraft states; no reset after first epoch",
+  "calibration_indices": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    91,
+    92,
+    96,
+    112,
+    160,
+    171,
+    172,
+    176,
+    192,
+    208,
+    224,
+    240,
+    256,
+    304,
+    320,
+    324,
+    325,
+    336,
+    352,
+    368,
+    374,
+    375,
+    384,
+    393,
+    394
+  ],
+  "blind_block_indices": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    395,
+    396,
+    397,
+    398
+  ],
+  "maneuvers": [
+    {
+      "name": "TCM-1",
+      "start_utc": "2001-05-23T17:30:00Z",
+      "duration_s": 82.0,
+      "observed_delta_v_ms": 3.6,
+      "inferred_direction_ICRF": [
+        0.8698666193660046,
+        -0.48991624864481287,
+        -0.057568514194410836
+      ],
+      "local_fit_delta_v_magnitude_ms": 3.566676895718389,
+      "calibration_jd": [
+        2452053.0,
+        2452053.5
+      ],
+      "source": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-2/",
+      "effective_thrust_n": 32.008896881922354,
+      "model_propellant_kg": 1.2165814868285727,
+      "model_isp_s": 220.0
+    },
+    {
+      "name": "TCM-2",
+      "start_utc": "2001-07-02T16:30:00Z",
+      "duration_s": 23.0,
+      "observed_delta_v_ms": 0.9,
+      "inferred_direction_ICRF": [
+        0.9206692679499817,
+        -0.36342532221981294,
+        0.14244344218625823
+      ],
+      "local_fit_delta_v_magnitude_ms": 0.9030167771428745,
+      "calibration_jd": [
+        2452093.0,
+        2452093.5
+      ],
+      "source": "https://www.jpl.nasa.gov/news/mars-odyssey-fine-tunes-flight-path/",
+      "effective_thrust_n": 28.49992801804324,
+      "model_propellant_kg": 0.30382831335461813,
+      "model_isp_s": 220.0
+    },
+    {
+      "name": "TCM-3",
+      "start_utc": "2001-09-17T04:06:00Z",
+      "duration_s": 12.0,
+      "observed_delta_v_ms": 0.45,
+      "inferred_direction_ICRF": [
+        0.03968732644114533,
+        0.4458716585891346,
+        -0.8942166293392939
+      ],
+      "local_fit_delta_v_magnitude_ms": 0.4636905258352594,
+      "calibration_jd": [
+        2452169.5,
+        2452170.0
+      ],
+      "source": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-16/",
+      "effective_thrust_n": 27.303887034116325,
+      "model_propellant_kg": 0.15186663428730687,
+      "model_isp_s": 220.0
+    },
+    {
+      "name": "TCM-4",
+      "start_utc": "2001-10-12T04:00:00Z",
+      "duration_s": 3.0,
+      "observed_delta_v_ms": 0.077,
+      "inferred_direction_ICRF": [
+        -0.9832620546647715,
+        -0.1137954241251109,
+        0.14228961066992227
+      ],
+      "local_fit_delta_v_magnitude_ms": 0.07928520028003413,
+      "calibration_jd": [
+        2452194.5,
+        2452195.0
+      ],
+      "source": "https://www.jpl.nasa.gov/news/mars-odyssey-mission-status-17/",
+      "effective_thrust_n": 18.685711455692722,
+      "model_propellant_kg": 0.025982894894178103,
+      "model_isp_s": 220.0
+    }
+  ],
+  "metrics": {
+    "baseline_same_holdouts": {
+      "n": 368,
+      "position_rmse_km": 107629.5174459438,
+      "position_median_km": 100796.13200953571,
+      "position_max_km": 163406.5694508112,
+      "velocity_rmse_ms": 23.968324272320537,
+      "velocity_median_ms": 15.177756471303745,
+      "velocity_max_ms": 57.18257483859144
+    },
+    "model_same_holdouts": {
+      "n": 368,
+      "position_rmse_km": 25.708224840406476,
+      "position_median_km": 21.148157598663385,
+      "position_max_km": 50.32457607823919,
+      "velocity_rmse_ms": 0.025037021883169707,
+      "velocity_median_ms": 0.019681606419680905,
+      "velocity_max_ms": 0.056741463623150634
+    },
+    "baseline_blind_blocks": {
+      "n": 64,
+      "position_rmse_km": 121232.9266436931,
+      "position_median_km": 95188.11940386283,
+      "position_max_km": 158331.1937318361,
+      "velocity_rmse_ms": 16.334578959643277,
+      "velocity_median_ms": 15.0708705031907,
+      "velocity_max_ms": 57.18257483859144
+    },
+    "model_blind_blocks": {
+      "n": 64,
+      "position_rmse_km": 26.432145126950985,
+      "position_median_km": 27.155189228419594,
+      "position_max_km": 32.09842288646281,
+      "velocity_rmse_ms": 0.02114589946866076,
+      "velocity_median_ms": 0.018345124926955128,
+      "velocity_max_ms": 0.04748889352928517
+    },
+    "all_model": {
+      "n": 399,
+      "position_rmse_km": 25.43003249278391,
+      "position_median_km": 20.599857829463456,
+      "position_max_km": 50.32457607823919,
+      "velocity_rmse_ms": 0.025443921568538603,
+      "velocity_median_ms": 0.0197521783151235,
+      "velocity_max_ms": 0.06032596143179566
+    },
+    "four_observed_burns_before_empirical_fit_on_same_holdouts": {
+      "n": 368,
+      "position_rmse_km": 3335.7365320143026,
+      "position_median_km": 2339.8560912442863,
+      "position_max_km": 7024.808629612365,
+      "velocity_rmse_ms": 3.3932112549752693,
+      "velocity_median_ms": 0.5312552751599113,
+      "velocity_max_ms": 64.23512639843698
+    }
+  },
+  "calibration_policy": "First epoch, one pair bracketing each documented correction, one epoch every 8 days outside three blind windows and two approach-navigation epochs 2.5 and 2 days before cruise end (weight 25). The last 1.5d, not the last 5d, are held out; original model reported a different split. No other epochs or individual velocity resets enter fitting.",
+  "empirical_acceleration_units": "nm/s^2; five constant mean ICRF vectors for unresolved pressure/attitude effects, not flight commands or telemetry; coordinate bound +/-150",
+  "empirical_acceleration": [
+    [
+      66.30319475262338,
+      -6.165494819412865,
+      23.534683311928493
+    ],
+    [
+      51.22021283144,
+      72.0131628692369,
+      -36.73417724160561
+    ],
+    [
+      -31.499189691421943,
+      73.4275701234908,
+      -50.96582929740364
+    ],
+    [
+      -12.501883084242253,
+      -21.667994738134194,
+      22.196726294298365
+    ],
+    [
+      -22.052447100564258,
+      38.412214634344934,
+      -10.7809744643268
+    ]
+  ],
+  "training_iterations": [
+    {
+      "iteration": 0,
+      "weighted_train_norm_km": 230581.6767470342
+    },
+    {
+      "iteration": 1,
+      "weighted_train_norm_km": 145.8747709690573
+    }
+  ],
+  "phase_holdouts": {
+    "cruise_coast_1": {
+      "n": 85,
+      "position_rmse_km": 34.878544785525776,
+      "position_median_km": 34.7455003674911,
+      "position_max_km": 50.32457607823919,
+      "velocity_rmse_ms": 0.029770063442280562,
+      "velocity_median_ms": 0.026416356120766392,
+      "velocity_max_ms": 0.05101776098035855
+    },
+    "cruise_coast_2": {
+      "n": 75,
+      "position_rmse_km": 23.937558484667395,
+      "position_median_km": 24.43131439992787,
+      "position_max_km": 32.09842288646281,
+      "velocity_rmse_ms": 0.02023388877539736,
+      "velocity_median_ms": 0.01878826760327293,
+      "velocity_max_ms": 0.03845166675807715
+    },
+    "cruise_coast_3": {
+      "n": 143,
+      "position_rmse_km": 23.80870026799559,
+      "position_median_km": 19.92112578166445,
+      "position_max_km": 46.72446076735999,
+      "velocity_rmse_ms": 0.025238930200333416,
+      "velocity_median_ms": 0.01923722818214279,
+      "velocity_max_ms": 0.056741463623150634
+    },
+    "cruise_coast_4": {
+      "n": 45,
+      "position_rmse_km": 18.3841756824961,
+      "position_median_km": 19.428412984056365,
+      "position_max_km": 24.257719129308096,
+      "velocity_rmse_ms": 0.024539157161689293,
+      "velocity_median_ms": 0.019024625040024556,
+      "velocity_max_ms": 0.048049153696836475
+    },
+    "cruise_coast_5": {
+      "n": 19,
+      "position_rmse_km": 5.427864912273157,
+      "position_median_km": 3.122743902584962,
+      "position_max_km": 10.920548635462975,
+      "velocity_rmse_ms": 0.014867396910515428,
+      "velocity_median_ms": 0.011408702194073984,
+      "velocity_max_ms": 0.025874640645594315
+    }
+  },
+  "mass_checks": {
+    "start_kg": 729.7,
+    "end_kg": 728.0017406706355,
+    "dry_kg": 376.3,
+    "max_upstep_kg": 0.0
+  }
+}

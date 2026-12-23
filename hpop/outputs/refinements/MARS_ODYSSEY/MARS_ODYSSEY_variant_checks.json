@@ -1,0 +1,37 @@
+{
+  "mission_id": "MARS_ODYSSEY",
+  "variant": "reference_conditioned_cruise_initial_capture",
+  "start_utc": "2001-04-07T23:58:55.814Z",
+  "end_utc": "2001-10-25T23:58:55.817Z",
+  "arc_ranges": [
+    [
+      "2001-04-07T23:58:55.814Z",
+      "2001-10-23T23:58:55.817Z"
+    ],
+    [
+      "2001-10-23T23:58:55.817Z",
+      "2001-10-25T23:58:55.817Z"
+    ]
+  ],
+  "model_join": {
+    "position_jump_km": 0.0,
+    "velocity_jump_ms": 6.472718681661195e-10,
+    "mass_jump_kg": 0.0
+  },
+  "next_legacy_join_not_accepted": {
+    "position_gap_km": 35205.29019224055,
+    "velocity_gap_ms": 943.1397466968962,
+    "old_minus_new_mass_kg": -6.696431770000004
+  },
+  "max_mass_upstep_kg": 0.0,
+  "min_mass_kg": 459.01643177,
+  "dry_mass_kg": 376.3,
+  "min_radius_from_mars_center_km": 3672.0119570382585,
+  "uniform_precision_threshold": null,
+  "three_sigma_statistical_certification": false,
+  "full_life_verified": false,
+  "source_sha256": {
+    "MARS_ODYSSEY_reference_conditioned.csv": "640c628de46d63126ee26393e07e2be124b42e413647e0decdb55e2cba49c6c8",
+    "MARS_ODYSSEY_full.csv": "1b90721656498e17e750b7ed8787b171a9b2ab909d1c791fd899f9dbe96abf32"
+  }
+}

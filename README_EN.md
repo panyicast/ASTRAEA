@@ -1,4 +1,4 @@
-# ASTRAEA · 星轨志
+# ASTRAEA · 星槎纪年
 
 <p align="center">
   <b><a href="README_EN.md">English</a></b> &nbsp;|&nbsp; <a href="README.md">简体中文</a>
@@ -74,7 +74,9 @@ Pre-built lightweight trajectory packages for all 252 missions are already inclu
 python webui/serve.py
 ```
 
-Open the local URL printed in the terminal to explore the 3D trajectories, switch between **中文 / EN**, scrub timelines, switch reference frames, and inspect engineering dossiers.
+Select a year in Prologue or start the Chronicle. Use the arrow keys to browse and B to search. The Atlas offers reference frames and camera controls. Select a maneuver in the Dossier to inspect it in 3D. Deep links accept `?view=chronicle&mission=APOLLO_11`, `?view=3d` and `?view=dossier`.
+
+The opening and Apollo 11 chapter use AI illustrations. The Dossier retains mission image credits. The Atlas plays HPOP trajectory exports.
 
 ### 2. Set Up the Python HPOP Environment
 

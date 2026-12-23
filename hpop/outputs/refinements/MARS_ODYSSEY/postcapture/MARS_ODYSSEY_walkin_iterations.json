@@ -1,0 +1,66 @@
+[
+  {
+    "version": 1,
+    "method": "Only historical trims + measured drag from orbit 10",
+    "diagnostic_grid": {
+      "pos_rmse_km": 3498.8257227788604,
+      "pos_median_km": 742.6915367584295,
+      "pos_max_km": 17326.624387275588,
+      "vel_rmse_ms": 926.2250674939245,
+      "vel_median_ms": 66.43730809443784,
+      "vel_max_ms": 5204.682102458954,
+      "n": 369
+    },
+    "events_assessed": 17,
+    "joint_1p5km_225s": 6,
+    "warning": "first three are rejected, sample masks differ"
+  },
+  {
+    "version": 2,
+    "method": "Add NAV-inferred drag on missing orbits 5-9",
+    "diagnostic_grid": {
+      "pos_rmse_km": 448.44536477792434,
+      "pos_median_km": 120.67189007547684,
+      "pos_max_km": 2982.206536390858,
+      "vel_rmse_ms": 181.9688690974947,
+      "vel_median_ms": 11.325970148161707,
+      "vel_max_ms": 1893.906796075807,
+      "n": 366
+    },
+    "events_assessed": 17,
+    "joint_1p5km_225s": 12,
+    "warning": "first three are rejected, sample masks differ"
+  },
+  {
+    "version": 3,
+    "method": "Allow trimmed impulse scales to fit following coast phase; rejected altitude bias",
+    "diagnostic_grid": {
+      "pos_rmse_km": 26.376447683664413,
+      "pos_median_km": 11.154673404778222,
+      "pos_max_km": 164.1267660255564,
+      "vel_rmse_ms": 8.307033904608799,
+      "vel_median_ms": 0.7520088541541328,
+      "vel_max_ms": 82.90002678562459,
+      "n": 366
+    },
+    "events_assessed": 17,
+    "joint_1p5km_225s": 1,
+    "warning": "first three are rejected, sample masks differ"
+  },
+  {
+    "version": 4,
+    "method": "Freeze seven trim vectors; bounded navigation-conditioned drag-scale estimates",
+    "diagnostic_grid": {
+      "pos_rmse_km": 61.807074775221174,
+      "pos_median_km": 20.748349138936014,
+      "pos_max_km": 399.9445214186026,
+      "vel_rmse_ms": 21.78403642910476,
+      "vel_median_ms": 1.619787157920562,
+      "vel_max_ms": 244.5846603115146,
+      "n": 366
+    },
+    "events_assessed": 17,
+    "joint_1p5km_225s": 17,
+    "warning": "first three are rejected, sample masks differ"
+  }
+]

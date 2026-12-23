@@ -25,7 +25,7 @@
   "orbit_type_en": "Artemis I 1,300 km Lunar Flyby & Neutron Spectrometer Demo",
   "description_cn": "亚利桑那州立大学与 NASA 研制的 6U 月球极区中子谱立方星（随 Artemis I 发射）。2022-11-17 发现 BIT-3 离子推力器阀门部分卡滞无法执行环月捕获，仍于 2022-11-21 在距月面约 1,300 km 高度飞越月球并成功完成中子谱仪在轨验证，持续运行至 2023 年 5 月。",
   "notes": "JPL Horizons 实测 API 验证无公开 SPK；本版本以 DE440s N 体打靶精准复现 2022-11-21 约 1,300 km 近月飞越与后续逃逸弧段。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [],
   "benchmarks": [
     {

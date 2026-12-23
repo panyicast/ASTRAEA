@@ -1,0 +1,243 @@
+{
+  "mission": "NASA MAVEN (-202)",
+  "full_life_accepted": false,
+  "accepted_canonical_dataset": null,
+  "candidate_status": "rejected_for_full_life; internal research only; not a new main track",
+  "candidate_file": "model_candidate.csv",
+  "candidate_sha256": "c4819f19afab7c22628a4dcd6050711872fb6ad472aa39c6ebedb267f9e77376",
+  "candidate_type": "single forward physical initial-value integration, not spacecraft ephemeris resampling",
+  "rows": 4650,
+  "model_range_utc": [
+    "2013-11-18T19:20:44.999960Z",
+    "2014-11-28T13:30:07.999999Z"
+  ],
+  "model_days": 374.7565162065439,
+  "required_independent_spacecraft_range_utc": [
+    "2013-11-18T19:20:45Z",
+    "2025-12-06T06:03:50.816792Z"
+  ],
+  "launch_utc": "2013-11-18T18:28Z",
+  "last_contact_date": "2025-12-06",
+  "unmodeled_days_before_final_reconstructed_state": 4025.6901020484265,
+  "reference_type": "Only reconstructed spacecraft kernels; no extrapolation. Same-family time holdout is not independent radio tracking.",
+  "reference_coverage": "reference_coverage.json",
+  "forces_records": "operations_source_manifest.json",
+  "stage_results_and_gaps": [
+    {
+      "stage": "launch stack",
+      "start_utc": "2013-11-18T18:28:00Z",
+      "end_utc": "2013-11-18T19:20:45Z",
+      "decision": "outside independent-spacecraft scope",
+      "n": null,
+      "position_rmse_km": null,
+      "velocity_rmse_ms": null,
+      "reason": "Launch vehicle ascent is not the independently flying MAVEN state."
+    },
+    {
+      "stage": "Earth-departure validation",
+      "start_utc": "2013-11-18T19:58:52.817162Z",
+      "end_utc": "2013-11-21T23:58:52.817123Z",
+      "decision": "evaluated, not certified",
+      "n": 77,
+      "position_rmse_km": 9.727894075676975,
+      "velocity_rmse_ms": 0.06264072118123996,
+      "reason": "Earth-centred geometric validation; timeframe overlaps heliocentric cruise test."
+    },
+    {
+      "stage": "heliocentric cruise validation",
+      "start_utc": "2013-11-18T23:58:52.817185Z",
+      "end_utc": "2014-09-17T11:58:52.817578Z",
+      "decision": "evaluated, not certified",
+      "n": 606,
+      "position_rmse_km": 248.2088225252651,
+      "velocity_rmse_ms": 0.0371359029823346,
+      "reason": "Off-training time comparisons against cached Horizons spacecraft states, not independent tracking or flight covariance."
+    },
+    {
+      "stage": "arrival_week",
+      "start_utc": "2014-09-17T23:58:52.817582Z",
+      "end_utc": "2014-09-24T23:58:52.817630Z",
+      "decision": "evaluated; full-life acceptance failed",
+      "n": 168,
+      "position_rmse_km": 1582.7324268922064,
+      "velocity_rmse_ms": 391.6268643273856,
+      "reason": "Negative orbital energy and broad first-periapsis target boxes reached, but post-capture vector residual is too large to certify the arc."
+    },
+    {
+      "stage": "period_reduction",
+      "start_utc": "2014-09-25T00:58:52.817630Z",
+      "end_utc": "2014-10-04T17:58:52.817657Z",
+      "decision": "evaluated; full-life acceptance failed",
+      "n": 234,
+      "position_rmse_km": 22426.827917313938,
+      "velocity_rmse_ms": 2450.3858226404304,
+      "reason": "Historical finite burn windows, no state reset; timing and geometry diverge."
+    },
+    {
+      "stage": "commissioning",
+      "start_utc": "2014-10-04T18:01:01.999978Z",
+      "end_utc": "2014-11-15T18:01:01.999574Z",
+      "decision": "evaluated; full-life acceptance failed",
+      "n": 169,
+      "position_rmse_km": 25092.04263838107,
+      "velocity_rmse_ms": 2893.5663795781916,
+      "reason": "Historical orbit lowering is modeled but actual orbital phasing is not reproduced."
+    },
+    {
+      "stage": "science",
+      "start_utc": "2014-11-18T00:11:59.999985Z",
+      "end_utc": "2014-11-28T13:11:59.999758Z",
+      "decision": "evaluated; full-life acceptance failed",
+      "n": 254,
+      "position_rmse_km": 25594.76190767807,
+      "velocity_rmse_ms": 2927.2443344117164,
+      "reason": "Early near-science orbit not accurately reproduced. Not a successful reconstruction, prediction, or dispersion test."
+    },
+    {
+      "stage": "remaining science, deep-dips, 2019 aerobraking, relay",
+      "start_utc": "2014-11-28T13:30:07.999999Z",
+      "end_utc": "2025-12-04T18:06:51.703Z",
+      "decision": "not propagated from release",
+      "n": null,
+      "position_rmse_km": null,
+      "velocity_rmse_ms": null,
+      "reason": "Large mismatch already in early science. Time-resolved attitude, projected area, accelerometry/density, remaining mass and executed impulses must be modeled and tested through all regimes."
+    },
+    {
+      "stage": "last 1.4979 days",
+      "start_utc": "2025-12-04T18:06:51.703Z",
+      "end_utc": "2025-12-06T06:03:50.816792Z",
+      "decision": "separate local test only; not spliced",
+      "n": null,
+      "position_rmse_km": null,
+      "velocity_rmse_ms": null,
+      "reason": "No later reconstructed SFF firing record found. With a local OD seed the model still misses the end by >156 km. Cause and terminal force history not identifiable from endpoint states alone."
+    },
+    {
+      "stage": "after tracked reference",
+      "start_utc": "2025-12-06T06:03:50.816792Z",
+      "end_utc": "2026-06-03",
+      "decision": "excluded; no recovered trajectory",
+      "n": null,
+      "position_rmse_km": null,
+      "velocity_rmse_ms": null,
+      "reason": "Last contact day is known but the exact OD cutoff is not a telemetry timestamp. End-of-mission announcement is not an orbit endpoint."
+    }
+  ],
+  "fit_and_ablation": "continuous_operational_trial.json",
+  "final_sensitivity_trial": "continuous_critical_trial.json",
+  "sensitivity": {
+    "new_sparse_position_epoch": "2014-09-22T01:32:52.817Z",
+    "attempted_updates": [
+      {
+        "pass": 0,
+        "before_km": 27.581994300138383,
+        "after_km": 901.4125897313563,
+        "delta_fit_release_velocity_ms": [
+          0.0023859027437534205,
+          -0.10270167672257582,
+          0.11419281030920438
+        ]
+      }
+    ],
+    "retained_identical_native_data_sha256": "d4fb545abd8a4b6e22c8708b564e2ebe8311e7e150cff1d09d7d01ff92c74f5c",
+    "interpretation": "Initialization from previous fit. Worsening trial step rejected; not a second solution."
+  },
+  "candidate_frame": {
+    "axes": "geometric J2000; constant Sun origin 10",
+    "time": "ET/TDB seconds since J2000; UTC converted with NAIF0012",
+    "units": "km, km/s, kg",
+    "origin_transform": "Reuses original model DE440s planetary cache for Mars-centred integrated states, including position AND velocity. No spacecraft kernel loaded for export. The 499-minus-4 displacement and the project cached origin versus direct planetary-only SPICE 499/10 discrepancy are measured below; these are not evidence of a physical impulse.",
+    "mars_switch_et_tdb_s_j2000": 464270400.0,
+    "model_cached_minus_direct_SPICE_origin_position_km": 0.6443684244338354,
+    "model_cached_minus_direct_SPICE_origin_velocity_ms": 8.177250714721301e-05,
+    "direct_499_minus_4_position_km": 0.00020949074244218114,
+    "direct_499_minus_4_velocity_ms": 3.797412801840563e-05
+  },
+  "model_mass_kg": {
+    "first": 2454.0,
+    "last": 1102.8667510644627,
+    "nonincreasing": true,
+    "status": "engineering mass balance only; not measured full-flight mass or a recovered terminal mass"
+  },
+  "separation_velocity_fit_norm_ms": 0.14464014091096994,
+  "historical_capture": {
+    "achieved": true,
+    "period_hours": 35.454477555801375,
+    "mars_equator_inclination_deg": 74.30355468450949,
+    "ellipsoidal_periapsis_altitude_km": 388.8243987359667,
+    "historical_event_boxes": {
+      "hours": [
+        30,
+        40
+      ],
+      "degrees": [
+        73.5,
+        76.5
+      ],
+      "altitude_km": [
+        330,
+        430
+      ]
+    },
+    "not_a_full_life_pass": true
+  },
+  "science_criteria": "Published 3 km (3 sigma, atmospheric bloom exclusion) is an operational orbit-determination requirement, not a permissible replacement with a model vector-RMSE threshold. The 9.5-day element prediction and periapsis timing requirements have specific OD/command-upload and confidence conditions. No matching raw tracking/covariance; no certification or invented substitute threshold.",
+  "terminal_local_diagnostic": "terminal_dynamics_check.json",
+  "sept26_local_diagnostic": "sept26_dynamics_check.json",
+  "public_data_changed": false,
+  "physics_sanity_checks": {
+    "coarse_sampled_periapsis": {
+      "window_utc": [
+        "2014-11-20T00:28:52.817Z",
+        "2014-11-28T13:30:07.999Z"
+      ],
+      "n_points": 412,
+      "sample_interval_minutes": 30,
+      "n_local_minima": 8,
+      "consecutive_minima_separations_hours": [
+        26.0,
+        26.0,
+        26.0,
+        25.5,
+        26.0,
+        26.0,
+        26.0
+      ],
+      "science_orbit_period_criterion_h": [
+        4.39,
+        4.61
+      ],
+      "osculating_period_range_hours": [
+        25.823052392100614,
+        25.962908456367217
+      ],
+      "osculating_period_median_hours": 25.9116579240471,
+      "note": "30 min sample-extrema timing is approximate, not reconstructed mission periapsis timestamps; the ~26 h period misses the science orbit by far more than the cadence."
+    },
+    "mass_holdout": {
+      "date_utc": "2014-11-16",
+      "source": "https://doi.org/10.17189/1518947",
+      "acc_product_source_files": [
+        "mvn_acc_l3_pro-acc-p00257_20141116_v02_r01.tab",
+        "mvn_acc_l3_pro-acc-p00258_20141116_v02_r01.tab",
+        "mvn_acc_l3_pro-acc-p00259_20141116_v02_r01.tab",
+        "mvn_acc_l3_pro-acc-p00260_20141116_v02_r01.tab"
+      ],
+      "reference": "Median archived spacecraft mass column of four PDS L3 accelerometer profiles (orbits 257-260); ancillary reported mass, not a direct weigh-in.",
+      "reference_per_orbit_kg": [
+        1132.595,
+        1132.582,
+        1132.57,
+        1132.557
+      ],
+      "reference_median_kg": 1132.576,
+      "candidate_range_kg": [
+        1104.3438633179499,
+        1104.3438633179499
+      ],
+      "candidate_minus_reference_median_kg": -28.232136682050168,
+      "note": "Entire calendar-day candidate mass is constant. Finite-burn engineering equivalent ISP/starting mass/dump impulse expenditure are not validated full-history propellant bookkeeping."
+    }
+  }
+}

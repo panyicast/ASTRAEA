@@ -1,0 +1,45 @@
+{
+  "estimated_scale": 0.8,
+  "unconstrained_scale": 0.20968006946148232,
+  "source": "Fit 1 positive constant effective drag multiplier; bounds exploratory, not a covariance for area.",
+  "training_utc": [
+    "2014-11-16T01:21:59.999Z",
+    "2014-11-16T11:22:00.000Z",
+    "2014-11-16T21:22:00.000Z",
+    "2014-11-17T07:21:59.999Z"
+  ],
+  "initial_position_rms3d_km": 10.549620103219791,
+  "fitted_position_rms3d_km": 7.882255999458778,
+  "name": "drag",
+  "kind": "SCI",
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 241,
+      "position_rmse_km": 94.75075651365555,
+      "position_median_km": 30.45780015901635,
+      "position_max_km": 360.30606860709946,
+      "velocity_rmse_ms": 50.87333326648838,
+      "velocity_median_ms": 11.094163896840389,
+      "velocity_max_ms": 285.5255048317486
+    },
+    "heldout_time_blocks": {
+      "n": 192,
+      "position_rmse_km": 106.12365228700145,
+      "position_median_km": 53.75434356828178,
+      "position_max_km": 360.30606860709946,
+      "velocity_rmse_ms": 56.978718566319735,
+      "velocity_median_ms": 19.161913188373237,
+      "velocity_max_ms": 285.5255048317486
+    },
+    "final_unbroken_coast": {
+      "n": 167,
+      "position_rmse_km": 113.78329928907765,
+      "position_median_km": 66.5008662918354,
+      "position_max_km": 360.30606860709946,
+      "velocity_rmse_ms": 61.091337593557526,
+      "velocity_median_ms": 24.320823889130516,
+      "velocity_max_ms": 285.5255048317486
+    }
+  },
+  "anchor_utc": "2014-11-17T17:13:00.000Z"
+}

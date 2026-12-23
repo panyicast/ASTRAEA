@@ -7,7 +7,7 @@
   "cospar_id": "2022-168B",
   "horizons_id": "-164",
   "center": "earth",
-  "launch_utc": "2022-12-11T23:58:50.816Z",
+  "launch_utc": "2022-12-11T07:38:23Z",
   "end_utc": "2023-05-10T23:58:50.814Z",
   "total_tof_days": 150.0,
   "initial_mass_kg": 14.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 1343.58,
     "arc_vel_rmse_ms": 1.349,
     "arc_vel_max_ms": 5.559
-  }
+  },
+  "launch_source": "papers/research/lunar_modern_clps_intl.md",
+  "trajectory_start_utc": "2022-12-11T23:58:50.816Z",
+  "trajectory_end_utc": "2023-05-10T23:58:50.814Z"
 }

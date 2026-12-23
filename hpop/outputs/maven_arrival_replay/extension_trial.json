@@ -1,0 +1,61 @@
+{
+  "mode": "continuous_extension_feasibility_trial_NOT_canonical",
+  "legacy_primary_span_utc": [
+    "2013-11-18T19:20:59.999Z",
+    "2014-10-04T18:01:02.142Z"
+  ],
+  "backward_cruise_failure": "reached surface/integration failure at 2013-11-18T19:22:32.035Z",
+  "forward_mars_failure": null,
+  "metrics": {
+    "sun": {
+      "n": 585,
+      "position_rmse_km": 1401.269649754636,
+      "position_median_km": 1329.486576156338,
+      "position_max_km": 1976.509664072502,
+      "velocity_rmse_ms": 0.2150426607026015,
+      "velocity_median_ms": 0.19431063432866827,
+      "velocity_max_ms": 0.3613042910983746
+    },
+    "extended_mars_orbit_vs_OD_hourly": {
+      "n": 234,
+      "position_rmse_km": 4887.885260085751,
+      "position_median_km": 1867.8899039490448,
+      "position_max_km": 14212.47526380298,
+      "velocity_rmse_ms": 1982.9021014931996,
+      "velocity_median_ms": 568.655040876831,
+      "velocity_max_ms": 5644.984555405898
+    }
+  },
+  "cruise_burns": [
+    {
+      "name": "TCM2",
+      "start": "2014-02-26T18:00:00Z",
+      "end": "2014-02-26T18:00:19Z",
+      "arc_derived_dv_ms": 0.6845800341147055
+    },
+    {
+      "name": "TCM1",
+      "start": "2013-12-03T17:59:57Z",
+      "end": "2013-12-03T18:00:35Z",
+      "arc_derived_dv_ms": 4.842018673368865
+    }
+  ],
+  "post_arrival_burns": [
+    {
+      "name": "PRM1",
+      "start": 855207.8307822008,
+      "end": 855743.3710093205,
+      "dv": 454.93307452757364
+    },
+    {
+      "name": "PRM2",
+      "start": 1286615.4201506607,
+      "end": 1287542.8859128442,
+      "dv": 79.1414876868149
+    }
+  ],
+  "limitations": [
+    "No state resets; compare any candidate to published controls before promoting it.",
+    "Outside seven-day arrival, NAV and Horizons may share OD inputs; not independent flight measurement."
+  ]
+}

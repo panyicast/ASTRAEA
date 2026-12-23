@@ -1,0 +1,44 @@
+{
+  "arc": "p120",
+  "start_utc": "2001-12-17T07:58:55.816Z",
+  "end_utc": "2001-12-17T12:58:55.816Z",
+  "model_csv_sha256": "e955dc75ad5d6f79be6ef76bfbda0ee5f3a2a3b410f80a4f63457c59dbcc2456",
+  "comparison_type": "same_initial_state_HPOP_no_archive_forces",
+  "model": {
+    "pos_rmse_km": 5.554215196257701,
+    "pos_median_km": 3.1232569312903165,
+    "pos_max_km": 13.711820276996047,
+    "vel_rmse_ms": 1.672961973805282,
+    "vel_median_ms": 0.7407481351368461,
+    "vel_max_ms": 5.912407440123882,
+    "n": 100
+  },
+  "control": {
+    "pos_rmse_km": 291.42295349824553,
+    "pos_median_km": 148.6839456356118,
+    "pos_max_km": 742.2804133517036,
+    "vel_rmse_ms": 86.83367280738828,
+    "vel_median_ms": 38.11714299797376,
+    "vel_max_ms": 306.1707135255202,
+    "n": 100
+  },
+  "test_note": "Predeclared shifted temporal holdouts; all force calibration windows excluded. Same archived Odyssey_merged solution; not independent DSN observations. No test file is read by the solver.",
+  "mass_basis": "456.0 kg PDS density-retrieval period AVERAGE, not measured at the epoch; standalone initial state, not a mass handoff",
+  "start_mass_kg": 456.0,
+  "end_mass_kg": 456.0,
+  "force_calibration": [],
+  "measured_atmospheric_profiles": [
+    {
+      "file": "ACCEL120.TAB",
+      "n": 697,
+      "utc_first": "2001-12-17T08:23:50Z",
+      "utc_last": "2001-12-17T08:35:26Z",
+      "bias_ms2": 0.00023769999999999998,
+      "signed_drag_integral_ms": 6.296920519999993,
+      "bin_sec": 20
+    }
+  ],
+  "spans": 3,
+  "mass_dry_kg": 376.3,
+  "full_life_verified": false
+}

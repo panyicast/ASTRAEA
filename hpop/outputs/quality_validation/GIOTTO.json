@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "mission_id": "GIOTTO",
+  "method": "spacecraft SPK at model epochs",
+  "model": {
+    "path": "hpop/outputs/trajectories/GIOTTO_full.csv",
+    "sha256": "4c268e56d4614850b1e85777ef49be3bcca647adb69e045eec74d6b82c8fb360"
+  },
+  "reference_role": "spacecraft",
+  "provenance": "ESA archived spacecraft SPK",
+  "comparison_scope": "listed samples only; no claim of independent holdout or whole-flight accuracy",
+  "acceptance_threshold": null,
+  "precision_pass": null,
+  "compared": true,
+  "arcs": [
+    {
+      "arc": "halley_encounter_1",
+      "input": "hpop/data/flight_ephem/giotto/giotto_19860305_19860317.bsp",
+      "sha256": "6275c7c08c09835ea97ed4157874a7fccf44798e5fc12d58b76ba960666fe4ce",
+      "reference_bound_jd_tdb": [
+        2446494.5,
+        2446506.462962963
+      ],
+      "target": "Giotto (-78)",
+      "center": "Sun (10)",
+      "frame": "J2000",
+      "kernel_frame_handling": "CSPICE spkgeo transforms native SPK frames to J2000",
+      "time_scale": "JD TDB",
+      "units": "km, km/s",
+      "corrections": "geometric",
+      "sample_weighting": "native irregular model epochs, equal weight per epoch",
+      "status": "compared",
+      "n_samples": 1566,
+      "sample_start_jd_tdb": 2446494.531380391,
+      "sample_end_jd_tdb": 2446506.45997407,
+      "pos_rmse_km": 1614.306082,
+      "pos_max_km": 12347.928038,
+      "vel_rmse_ms": 10.596053,
+      "vel_max_ms": 20.400319
+    }
+  ],
+  "reproduce": "python hpop/scripts/validate_cached_arcs.py --missions GIOTTO"
+}

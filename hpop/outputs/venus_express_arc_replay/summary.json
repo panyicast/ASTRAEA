@@ -1,0 +1,2162 @@
+{
+  "mission_id": "VENUS_EXPRESS",
+  "kernel_source": "https://spiftp.esac.esa.int/data/SPICE/VENUS-EXPRESS/kernels/spk/",
+  "kernel_catalog": "https://naif.jpl.nasa.gov/pub/naif/VEX/kernels/spk/aareadme.txt",
+  "kernel_source_note": "ORVV reconstructed historical orbit products, not final end-of-mission ORVM; spacecraft target relative to Venus, no light-time or aberration.",
+  "kernel_segments": [
+    {
+      "target": -248,
+      "center": 299,
+      "frame": 1,
+      "type": 19,
+      "start_jd": 2453835.385700998,
+      "end_jd": 2453856.1639489005
+    },
+    {
+      "target": -248,
+      "center": 299,
+      "frame": 1,
+      "type": 19,
+      "start_jd": 2453856.1639489005,
+      "end_jd": 2453887.1820739005
+    }
+  ],
+  "output_frame": "Venus mass center (299), inertial SPICE J2000 (frame 1), km and km/s; simulation TDB seconds; labels UTC.",
+  "esa_operations_source": "https://sci.esa.int/documents/34571/36233/1567256615180-GroundWeb.pdf",
+  "esa_operations_reference": "ESA SP-1295, Table 2 (executed manoeuvres, final orbit 24 h / 90 degrees, reported 249 x 66582 km) and section 3.5 (orbit period strategy, operational periapsis maintained within 250–400 km). These are not position/velocity RMSE thresholds; an early periapsis outside band is reported, not waived.",
+  "legacy_diagnosis": "Legacy maneuver sequence lacks the 15 April periapsis-control maneuver and schedules lowering at successive modeled apsides, not historical times. Similar final osculating elements do not constrain phase. Compare first stored burn rows (not ignition) and calibrated intervals. Same-date legacy computed with cubic Hermite; the old arc-wide report uses linear interpolation.",
+  "significant_reference_splices": [
+    {
+      "utc": "2006-04-11T08:00:41.998Z",
+      "km": 3.8336003789133426,
+      "ms": 4.220849479574643
+    },
+    {
+      "utc": "2006-04-15T18:34:18.494Z",
+      "km": 13.44072927425473,
+      "ms": 0.025319730659429898
+    },
+    {
+      "utc": "2006-04-23T17:00:59.613Z",
+      "km": 0.08932870138887912,
+      "ms": 0.8097442202439809
+    },
+    {
+      "utc": "2006-04-25T14:40:46.409Z",
+      "km": 0.5141271398378321,
+      "ms": 0.016290751776737954
+    },
+    {
+      "utc": "2006-04-30T00:53:13.703Z",
+      "km": 0.47998478340995887,
+      "ms": 0.4383587157919105
+    },
+    {
+      "utc": "2006-05-03T01:25:05.997Z",
+      "km": 0.24286196154799827,
+      "ms": 0.32929330316876093
+    }
+  ],
+  "splice_screen": "0.02 s two-sided differences across kernel mini-segments, removing expected physical motion. Listing shows >0.1 km or >0.2 m/s, descriptive screen only; no splice is imposed as a change of simulated state/velocity. Thrust inferred from strictly interior bins only.",
+  "legacy_first_stored_burn_utc": {
+    "finite_burn_alm1": "2006-04-20T08:51:23.672Z",
+    "finite_burn_alm2": "2006-04-23T18:18:07.786Z",
+    "finite_burn_alm3": "2006-04-27T00:17:33.874Z",
+    "finite_burn_alm4": "2006-04-30T03:45:16.161Z",
+    "finite_burn_alm5": "2006-05-03T05:07:06.609Z",
+    "finite_burn_pcm1": "2006-05-06T17:57:15.327Z",
+    "finite_burn_tcm1": "2005-11-11T08:00:09.826Z",
+    "finite_burn_tcm2": "2006-02-17T02:00:01.816Z",
+    "finite_burn_tcm3": "2006-04-10T07:00:01.835Z",
+    "finite_burn_voi": "2006-04-11T07:04:13.677Z"
+  },
+  "inputs_sha256": {
+    "hpop/data/flight_ephem/venus_express/ORVV_T19_060409211524_00039.BSP": "96fd12e3f81afa9744857192690bc013c955e3d66aaa300e571acceb9dd0445e",
+    "hpop/data/flight_ephem/venus_express/ORVV_T19_060501000000_00048.BSP": "3de52edb1f0a5750d025da4bd9596b1947c3e8c39f8e6f5aff7016291f15c022",
+    "hpop/outputs/trajectories/VENUS_EXPRESS_full.csv": "6febd25e3a236d067911d26670136ef6bf282c6682f62e4c9a3c61748f7ff9d0",
+    "hpop/data/ephemeris/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "hpop/data/gravity/venus_gravity.json": "ca2f3bb264c8348d66fdbda301c03d5047c87478767663c081bd44c939c62ac2",
+    "hpop/data/flight_ephem/venus_express/ref_vex_venus_apr2006_30m.csv": "1beab8fb7df85dbd7ff324432542680b3759c4dfa935a2b932af505b8fd51d9c",
+    "hpop/data/flight_ephem/venus_express/ref_vex_venus_may2006_30m.csv": "0e7bf7d7e9351e6e6d8edea7c95990e07630c80a978403f442ae033222c3cf2b"
+  },
+  "force_model": "Existing HPOP, with the MGNP180U 6x6 coefficients explicitly supplied, IAU Venus rotation, DE440s, eclipse-aware radiation and project area/Cr/Cd with modeled mass. Small off-window attitude control forces, empirical accelerations, solar weather and variable area not identified; neglecting them can cause phase drift.",
+  "calibration_resolution": "20 s max; also split on ORVV interpolation boundaries. Effective force vector from SPK velocity increment minus Simpson gravity/other external acceleration integral, converted to piecewise-constant N using assumed Isp and rocket equation. Coasts do not read spacecraft reference states. This is a navigation-product-conditioned replay, not measured thrust.",
+  "diagnostics": "The unspliced full arrival_lowering run did not improve position accuracy: do not use it as the nominal product. The immediate post-ALM-2 seed is also documented, not promoted. An independently seeded variant at the first post-ALM-2 apoapsis avoids initializing at high curvature. The full set of published stages is not joined and their holdout counts overlap; no combined RMSE or pass is implied.",
+  "frozen_out_of_range_extension": {
+    "description": "Frozen 7 May coast prior and forces extended forward without a new navigation anchor; 7 new days after the legacy trajectory stops. Same ESA orbit solution, new epochs, not independent tracking.",
+    "n": 336,
+    "start_utc": "2006-05-14T18:49:27.504Z",
+    "end_utc": "2006-05-21T18:19:27.504Z",
+    "pos_rmse_km": 13.713709269883879,
+    "vel_rmse_ms": 4.446938831142719,
+    "pos_max_km": 60.281493915412725,
+    "vel_max_ms": 36.04476098487999,
+    "baseline": null
+  },
+  "arcs": [
+    {
+      "id": "arrival_lowering",
+      "start_utc": "2006-04-09T21:14:19.380Z",
+      "end_utc": "2006-05-14T18:19:27.504Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 1265.453,
+      "final_mass_kg": 761.8791776252857,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 1669,
+        "pos_rmse_km": 133864.5751495551,
+        "vel_rmse_ms": 2640.9568772692464,
+        "baseline_pos_rmse_km": 23126.037658189747,
+        "baseline_vel_rmse_ms": 2959.004672022376,
+        "pos_max_km": 261623.01216986176,
+        "vel_max_ms": 10081.507917701429
+      },
+      "phase_scores": {
+        "2006-04-09T21:14:19.380Z to 2006-04-11T08:02:00.000Z": {
+          "n": 67,
+          "pos_rmse_km": 0.16979388225244413,
+          "vel_rmse_ms": 0.005915301608988179,
+          "baseline_pos_rmse_km": 1.5125363936975542,
+          "baseline_vel_rmse_ms": 0.08748629480063115,
+          "pos_max_km": 0.4073880800968253,
+          "vel_max_ms": 0.033521763864451694
+        },
+        "2006-04-11T08:02:00.000Z to 2006-04-15T18:34:59.999Z": {
+          "n": 213,
+          "pos_rmse_km": 1597.4080508745562,
+          "vel_rmse_ms": 9.572039551453704,
+          "baseline_pos_rmse_km": 15338.394025741525,
+          "baseline_vel_rmse_ms": 72.19749481998734,
+          "pos_max_km": 3344.401405745396,
+          "vel_max_ms": 16.133479165580365
+        },
+        "2006-04-15T18:34:59.999Z to 2006-04-20T08:15:00.000Z": {
+          "n": 219,
+          "pos_rmse_km": 15523.998307091671,
+          "vel_rmse_ms": 1566.033716562405,
+          "baseline_pos_rmse_km": 16486.18220420866,
+          "baseline_vel_rmse_ms": 236.34321391436657,
+          "pos_max_km": 54714.13361559799,
+          "vel_max_ms": 10081.507917701429
+        },
+        "2006-04-20T08:15:00.000Z to 2006-04-23T17:02:00.000Z": {
+          "n": 161,
+          "pos_rmse_km": 147623.7966616521,
+          "vel_rmse_ms": 2244.8776801666468,
+          "baseline_pos_rmse_km": 8680.166845748658,
+          "baseline_vel_rmse_ms": 1651.6953588523652,
+          "pos_max_km": 260252.08158318777,
+          "vel_max_ms": 8780.683953791424
+        },
+        "2006-04-23T17:02:00.000Z to 2006-04-26T22:14:00.000Z": {
+          "n": 154,
+          "pos_rmse_km": 146311.3142791468,
+          "vel_rmse_ms": 3741.956749922808,
+          "baseline_pos_rmse_km": 14546.091418862248,
+          "baseline_vel_rmse_ms": 2891.427096282484,
+          "pos_max_km": 260390.8954516886,
+          "vel_max_ms": 10013.263185607644
+        },
+        "2006-04-26T22:14:00.000Z to 2006-04-30T00:54:00.000Z": {
+          "n": 149,
+          "pos_rmse_km": 171257.17023139962,
+          "vel_rmse_ms": 2775.776690426169,
+          "baseline_pos_rmse_km": 20257.752552335132,
+          "baseline_vel_rmse_ms": 3382.220087825853,
+          "pos_max_km": 254091.6218909424,
+          "vel_max_ms": 9254.290938620388
+        },
+        "2006-04-30T00:54:00.000Z to 2006-05-03T01:26:00.000Z": {
+          "n": 145,
+          "pos_rmse_km": 155446.5442493409,
+          "vel_rmse_ms": 3107.167496769315,
+          "baseline_pos_rmse_km": 25352.676763771833,
+          "baseline_vel_rmse_ms": 3661.880457959581,
+          "pos_max_km": 259024.3948941522,
+          "vel_max_ms": 9534.144055153705
+        },
+        "2006-05-03T01:26:00.000Z to 2006-05-06T13:31:59.999Z": {
+          "n": 167,
+          "pos_rmse_km": 164620.55374578288,
+          "vel_rmse_ms": 2914.0066571317275,
+          "baseline_pos_rmse_km": 31660.833336926727,
+          "baseline_vel_rmse_ms": 4146.634057868633,
+          "pos_max_km": 261623.01216986176,
+          "vel_max_ms": 10075.794448785637
+        },
+        "2006-05-06T13:31:59.999Z to 2006-05-14T18:19:27.504Z": {
+          "n": 394,
+          "pos_rmse_km": 164408.99170755944,
+          "vel_rmse_ms": 3253.222096129286,
+          "baseline_pos_rmse_km": 32513.40064129499,
+          "baseline_vel_rmse_ms": 4015.4814796050064,
+          "pos_max_km": 258105.99041207405,
+          "vel_max_ms": 9954.451805147053
+        }
+      },
+      "periapsides": [
+        {
+          "t": 123735.53539078521,
+          "utc": "2006-04-11T07:36:34.915Z",
+          "altitude_km": 389.43070965199604,
+          "inclination_deg": 89.60394139375272
+        },
+        {
+          "t": 891978.6284728062,
+          "utc": "2006-04-20T05:00:38.009Z",
+          "altitude_km": 237.8425447473992,
+          "inclination_deg": 89.91674664574437
+        },
+        {
+          "t": 1437049.85212975,
+          "utc": "2006-04-26T12:25:09.232Z",
+          "altitude_km": 9772.749571595661,
+          "inclination_deg": 90.01553163116398
+        },
+        {
+          "t": 1998289.5586583954,
+          "utc": "2006-05-03T00:19:08.939Z",
+          "altitude_km": 11237.600647157651,
+          "inclination_deg": 90.04428889698562
+        },
+        {
+          "t": 2554681.459369881,
+          "utc": "2006-05-09T10:52:20.840Z",
+          "altitude_km": 11408.13237682576,
+          "inclination_deg": 90.00014077503774
+        }
+      ],
+      "apoapsides": [
+        {
+          "t": 507813.9703711806,
+          "utc": "2006-04-15T18:17:53.350Z",
+          "altitude_km": 327368.72034819395,
+          "inclination_deg": 89.66860800491273
+        },
+        {
+          "t": 1159704.0397342094,
+          "utc": "2006-04-23T07:22:43.420Z",
+          "altitude_km": 253112.64474435462,
+          "inclination_deg": 89.94461708356359
+        },
+        {
+          "t": 1716723.824505927,
+          "utc": "2006-04-29T18:06:23.205Z",
+          "altitude_km": 252434.31582841606,
+          "inclination_deg": 90.02329581772466
+        },
+        {
+          "t": 2276388.115752342,
+          "utc": "2006-05-06T05:34:07.496Z",
+          "altitude_km": 250118.8438875595,
+          "inclination_deg": 90.04245592228455
+        },
+        {
+          "t": 2832371.2537656426,
+          "utc": "2006-05-12T16:00:30.634Z",
+          "altitude_km": 249687.17077174914,
+          "inclination_deg": 89.99019006013542
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": false,
+      "events": [
+        {
+          "id": "VOI",
+          "calibration_start_utc": "2006-04-11T07:07:00.000Z",
+          "calibration_end_utc": "2006-04-11T08:02:00.000Z",
+          "source_dv_ms": 1251.59,
+          "source_duration_s": 3163,
+          "effective_dv_ms": 1251.5419600647506,
+          "equivalent_peak_thrust_N": 436.3525473537181,
+          "starting_mass_kg": 1265.453,
+          "ending_mass_kg": 848.2006453720013,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-11T07:07:56.248Z",
+          "last_active_bin_utc": "2006-04-11T08:00:41.998Z"
+        },
+        {
+          "id": "PCM-A",
+          "calibration_start_utc": "2006-04-15T18:24:59.999Z",
+          "calibration_end_utc": "2006-04-15T18:34:59.999Z",
+          "source_dv_ms": 5.806,
+          "source_duration_s": 504,
+          "effective_dv_ms": 5.805456733005357,
+          "equivalent_peak_thrust_N": 12.348265098756395,
+          "starting_mass_kg": 848.2006453720013,
+          "ending_mass_kg": 846.470936076164,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-15T18:25:48.149Z",
+          "last_active_bin_utc": "2006-04-15T18:34:18.494Z"
+        },
+        {
+          "id": "ALM-1",
+          "calibration_start_utc": "2006-04-20T08:03:59.999Z",
+          "calibration_end_utc": "2006-04-20T08:15:00.000Z",
+          "source_dv_ms": 200.3,
+          "source_duration_s": 529,
+          "effective_dv_ms": 199.62432765586198,
+          "equivalent_peak_thrust_N": 445.6107775976107,
+          "starting_mass_kg": 846.470936076164,
+          "ending_mass_kg": 794.1432839190453,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-20T08:04:25.706Z",
+          "last_active_bin_utc": "2006-04-20T08:13:41.329Z"
+        },
+        {
+          "id": "ALM-2",
+          "calibration_start_utc": "2006-04-23T16:53:59.999Z",
+          "calibration_end_utc": "2006-04-23T17:02:00.000Z",
+          "source_dv_ms": 105.32,
+          "source_duration_s": 343,
+          "effective_dv_ms": 105.28617707521401,
+          "equivalent_peak_thrust_N": 440.8834100506414,
+          "starting_mass_kg": 794.1432839190453,
+          "ending_mass_kg": 767.8605161884531,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-23T16:55:19.488Z",
+          "last_active_bin_utc": "2006-04-23T17:00:59.613Z"
+        },
+        {
+          "id": "ALM-3",
+          "calibration_start_utc": "2006-04-26T21:59:59.999Z",
+          "calibration_end_utc": "2006-04-26T22:14:00.000Z",
+          "source_dv_ms": 9.165,
+          "source_duration_s": 670,
+          "effective_dv_ms": 9.144359142008375,
+          "equivalent_peak_thrust_N": 12.566540645534836,
+          "starting_mass_kg": 767.8605161884531,
+          "ending_mass_kg": 765.3955049137454,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-26T22:01:11.182Z",
+          "last_active_bin_utc": "2006-04-26T22:12:25.444Z"
+        },
+        {
+          "id": "ALM-4",
+          "calibration_start_utc": "2006-04-30T00:42:00.000Z",
+          "calibration_end_utc": "2006-04-30T00:54:00.000Z",
+          "source_dv_ms": 8.035,
+          "source_duration_s": 603,
+          "effective_dv_ms": 8.057552906546274,
+          "equivalent_peak_thrust_N": 12.705228176178991,
+          "starting_mass_kg": 765.3955049137454,
+          "ending_mass_kg": 763.230019249124,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-30T00:43:13.243Z",
+          "last_active_bin_utc": "2006-04-30T00:53:13.703Z"
+        },
+        {
+          "id": "ALM-5",
+          "calibration_start_utc": "2006-05-03T01:19:59.999Z",
+          "calibration_end_utc": "2006-05-03T01:26:00.000Z",
+          "source_dv_ms": 1.952,
+          "source_duration_s": 233,
+          "effective_dv_ms": 1.9566480934843917,
+          "equivalent_peak_thrust_N": 12.414115709825788,
+          "starting_mass_kg": 763.230019249124,
+          "ending_mass_kg": 762.7050908083952,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-03T01:21:15.321Z",
+          "last_active_bin_utc": "2006-05-03T01:25:05.997Z"
+        },
+        {
+          "id": "PCM-B",
+          "calibration_start_utc": "2006-05-06T13:25:00.000Z",
+          "calibration_end_utc": "2006-05-06T13:31:59.999Z",
+          "source_dv_ms": 3.101,
+          "source_duration_s": 301,
+          "effective_dv_ms": 3.0812836238419576,
+          "equivalent_peak_thrust_N": 12.537706258667441,
+          "starting_mass_kg": 762.7050908083952,
+          "ending_mass_kg": 761.8791776252849,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-06T13:25:46.039Z",
+          "last_active_bin_utc": "2006-05-06T13:30:45.405Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 123735.47239178712,
+            "utc": "2006-04-11T07:36:34.852Z",
+            "altitude_km": 389.32448099494104,
+            "inclination_deg": 89.60297805674026
+          },
+          {
+            "t": 903197.6441081645,
+            "utc": "2006-04-20T08:07:37.024Z",
+            "altitude_km": 256.283066309441,
+            "inclination_deg": 89.93780104386465
+          },
+          {
+            "t": 1048673.8201781816,
+            "utc": "2006-04-22T00:32:13.200Z",
+            "altitude_km": 258.9439448947551,
+            "inclination_deg": 89.9444879947704
+          },
+          {
+            "t": 1194160.6943411124,
+            "utc": "2006-04-23T16:57:00.074Z",
+            "altitude_km": 268.2351374326763,
+            "inclination_deg": 89.95076112443134
+          },
+          {
+            "t": 1286776.6391251786,
+            "utc": "2006-04-24T18:40:36.019Z",
+            "altitude_km": 268.8233519592741,
+            "inclination_deg": 89.95269612635514
+          },
+          {
+            "t": 1379398.7404767147,
+            "utc": "2006-04-25T20:24:18.121Z",
+            "altitude_km": 271.7591173499013,
+            "inclination_deg": 89.95496050171288
+          },
+          {
+            "t": 1472020.9050615781,
+            "utc": "2006-04-26T22:08:00.285Z",
+            "altitude_km": 274.700196366367,
+            "inclination_deg": 89.95671133606157
+          },
+          {
+            "t": 1561643.8940448908,
+            "utc": "2006-04-27T23:01:43.274Z",
+            "altitude_km": 277.4168936277565,
+            "inclination_deg": 89.95820431459433
+          },
+          {
+            "t": 1651266.843023125,
+            "utc": "2006-04-28T23:55:26.223Z",
+            "altitude_km": 280.1211139375673,
+            "inclination_deg": 89.95927727694594
+          },
+          {
+            "t": 1740889.7325644956,
+            "utc": "2006-04-30T00:49:09.113Z",
+            "altitude_km": 282.8411193369093,
+            "inclination_deg": 89.96024620144489
+          },
+          {
+            "t": 1827996.2443912793,
+            "utc": "2006-05-01T01:00:55.625Z",
+            "altitude_km": 285.33355721740736,
+            "inclination_deg": 89.9611026404042
+          },
+          {
+            "t": 1915102.7550297948,
+            "utc": "2006-05-02T01:12:42.135Z",
+            "altitude_km": 287.8382325220273,
+            "inclination_deg": 89.9615411977699
+          },
+          {
+            "t": 2002209.2066276122,
+            "utc": "2006-05-03T01:24:28.587Z",
+            "altitude_km": 290.3261317780507,
+            "inclination_deg": 89.96161578040658
+          },
+          {
+            "t": 2088717.4922490772,
+            "utc": "2006-05-04T01:26:16.873Z",
+            "altitude_km": 292.77669688988135,
+            "inclination_deg": 89.9609014075505
+          },
+          {
+            "t": 2175225.6665140255,
+            "utc": "2006-05-05T01:28:05.047Z",
+            "altitude_km": 295.1733315671336,
+            "inclination_deg": 89.96049192156124
+          },
+          {
+            "t": 2261733.7369216233,
+            "utc": "2006-05-06T01:29:53.117Z",
+            "altitude_km": 297.56775520332576,
+            "inclination_deg": 89.96000938886361
+          },
+          {
+            "t": 2348200.3882867373,
+            "utc": "2006-05-07T01:30:59.769Z",
+            "altitude_km": 249.87144904263369,
+            "inclination_deg": 89.95828334583751
+          },
+          {
+            "t": 2434626.0481680017,
+            "utc": "2006-05-08T01:31:25.429Z",
+            "altitude_km": 252.18168540200895,
+            "inclination_deg": 89.95725535264476
+          },
+          {
+            "t": 2521051.5820076396,
+            "utc": "2006-05-09T01:31:50.962Z",
+            "altitude_km": 254.45531156809102,
+            "inclination_deg": 89.95599148644688
+          },
+          {
+            "t": 2607476.9711142224,
+            "utc": "2006-05-10T01:32:16.351Z",
+            "altitude_km": 256.68830860131766,
+            "inclination_deg": 89.9544948366568
+          },
+          {
+            "t": 2693902.2226829967,
+            "utc": "2006-05-11T01:32:41.603Z",
+            "altitude_km": 258.8858173404951,
+            "inclination_deg": 89.95282237941515
+          },
+          {
+            "t": 2780327.3351707156,
+            "utc": "2006-05-12T01:33:06.716Z",
+            "altitude_km": 261.03578301119796,
+            "inclination_deg": 89.95093174192093
+          },
+          {
+            "t": 2866752.2607605867,
+            "utc": "2006-05-13T01:33:31.641Z",
+            "altitude_km": 263.14518076264994,
+            "inclination_deg": 89.94887815427843
+          },
+          {
+            "t": 2953177.0638192794,
+            "utc": "2006-05-14T01:33:56.444Z",
+            "altitude_km": 265.2163543680408,
+            "inclination_deg": 89.94664815762722
+          }
+        ],
+        "apo": [
+          {
+            "t": 513311.81097233924,
+            "utc": "2006-04-15T19:49:31.191Z",
+            "altitude_km": 330680.2355464252,
+            "inclination_deg": 89.65418485989304
+          },
+          {
+            "t": 975926.3792007315,
+            "utc": "2006-04-21T04:19:45.759Z",
+            "altitude_km": 99345.90435554255,
+            "inclination_deg": 89.93839316737123
+          },
+          {
+            "t": 1121413.1272540782,
+            "utc": "2006-04-22T20:44:32.507Z",
+            "altitude_km": 99336.78039334583,
+            "inclination_deg": 89.94544253441745
+          },
+          {
+            "t": 1240464.3301315722,
+            "utc": "2006-04-24T05:48:43.710Z",
+            "altitude_km": 70290.64501241177,
+            "inclination_deg": 89.95069497418865
+          },
+          {
+            "t": 1333086.5328036784,
+            "utc": "2006-04-25T07:32:25.913Z",
+            "altitude_km": 70287.65354898442,
+            "inclination_deg": 89.9530561821227
+          },
+          {
+            "t": 1425708.5712475507,
+            "utc": "2006-04-26T09:16:07.951Z",
+            "altitude_km": 70284.65248075909,
+            "inclination_deg": 89.95526578671497
+          },
+          {
+            "t": 1516831.2893427832,
+            "utc": "2006-04-27T10:34:50.670Z",
+            "altitude_km": 68487.58329745133,
+            "inclination_deg": 89.95694620078096
+          },
+          {
+            "t": 1606454.3087386198,
+            "utc": "2006-04-28T11:28:33.689Z",
+            "altitude_km": 68484.79528829336,
+            "inclination_deg": 89.95838577610178
+          },
+          {
+            "t": 1696077.1765556533,
+            "utc": "2006-04-29T12:22:16.557Z",
+            "altitude_km": 68482.00026359342,
+            "inclination_deg": 89.95940258019081
+          },
+          {
+            "t": 1784441.9722626002,
+            "utc": "2006-04-30T12:55:01.353Z",
+            "altitude_km": 66958.46851067766,
+            "inclination_deg": 89.96064201500953
+          },
+          {
+            "t": 1871548.5249115743,
+            "utc": "2006-05-01T13:06:47.905Z",
+            "altitude_km": 66955.92053258927,
+            "inclination_deg": 89.96111073139832
+          },
+          {
+            "t": 1958655.0023506326,
+            "utc": "2006-05-02T13:18:34.383Z",
+            "altitude_km": 66953.37961239259,
+            "inclination_deg": 89.96149371112239
+          },
+          {
+            "t": 2045462.3987508242,
+            "utc": "2006-05-03T13:25:21.779Z",
+            "altitude_km": 66587.21587555025,
+            "inclination_deg": 89.96083545376018
+          },
+          {
+            "t": 2131970.645799462,
+            "utc": "2006-05-04T13:27:10.026Z",
+            "altitude_km": 66584.7230550551,
+            "inclination_deg": 89.96073769626953
+          },
+          {
+            "t": 2218478.7700718897,
+            "utc": "2006-05-05T13:28:58.150Z",
+            "altitude_km": 66582.2678288725,
+            "inclination_deg": 89.96027811464937
+          },
+          {
+            "t": 2304986.5910679414,
+            "utc": "2006-05-06T13:30:45.971Z",
+            "altitude_km": 66579.83359752988,
+            "inclination_deg": 89.95886170592593
+          },
+          {
+            "t": 2391412.323202338,
+            "utc": "2006-05-07T13:31:11.704Z",
+            "altitude_km": 66577.43728880932,
+            "inclination_deg": 89.95796600443295
+          },
+          {
+            "t": 2477837.93457521,
+            "utc": "2006-05-08T13:31:37.315Z",
+            "altitude_km": 66575.06769574824,
+            "inclination_deg": 89.95689194153815
+          },
+          {
+            "t": 2564263.41282716,
+            "utc": "2006-05-09T13:32:02.793Z",
+            "altitude_km": 66572.72552548413,
+            "inclination_deg": 89.95558318191279
+          },
+          {
+            "t": 2650688.748049583,
+            "utc": "2006-05-10T13:32:28.128Z",
+            "altitude_km": 66570.42541986413,
+            "inclination_deg": 89.95404288334309
+          },
+          {
+            "t": 2737113.949056565,
+            "utc": "2006-05-11T13:32:53.329Z",
+            "altitude_km": 66568.1642602346,
+            "inclination_deg": 89.95232820419167
+          },
+          {
+            "t": 2823538.988978882,
+            "utc": "2006-05-12T13:33:18.369Z",
+            "altitude_km": 66565.92313896664,
+            "inclination_deg": 89.9503970324853
+          },
+          {
+            "t": 2909963.8675590367,
+            "utc": "2006-05-13T13:33:43.248Z",
+            "altitude_km": 66563.75317522066,
+            "inclination_deg": 89.94830488076396
+          },
+          {
+            "t": 2996388.600025153,
+            "utc": "2006-05-14T13:34:07.980Z",
+            "altitude_km": 66561.59193019944,
+            "inclination_deg": 89.94603893113587
+          }
+        ]
+      },
+      "trajectory_sha256": "5bd44fe07b16aa0bc9c89e2d4f0c9f5c75d44b96013f48ab75bf735b80430c2a",
+      "role": "diagnostic_only_not_selected"
+    },
+    {
+      "id": "arrival_voi",
+      "start_utc": "2006-04-09T21:14:19.380Z",
+      "end_utc": "2006-04-12T00:00:00.000Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 1265.453,
+      "final_mass_kg": 848.2006453720011,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 100,
+        "pos_rmse_km": 60.46181883033785,
+        "vel_rmse_ms": 1.965123132655632,
+        "baseline_pos_rmse_km": 3367.8619470814738,
+        "baseline_vel_rmse_ms": 88.92429840547003,
+        "pos_max_km": 188.85100725162033,
+        "vel_max_ms": 4.420707048156789
+      },
+      "phase_scores": {
+        "2006-04-09T21:14:19.380Z to 2006-04-11T08:02:00.000Z": {
+          "n": 67,
+          "pos_rmse_km": 0.16979388225244413,
+          "vel_rmse_ms": 0.005915301608988179,
+          "baseline_pos_rmse_km": 1.5125363936975542,
+          "baseline_vel_rmse_ms": 0.08748629480063115,
+          "pos_max_km": 0.4073880800968253,
+          "vel_max_ms": 0.033521763864451694
+        },
+        "2006-04-11T08:02:00.000Z to 2006-04-12T00:00:00.000Z": {
+          "n": 33,
+          "pos_rmse_km": 105.25023889986211,
+          "vel_rmse_ms": 3.4208299022609556,
+          "baseline_pos_rmse_km": 5862.69473716651,
+          "baseline_vel_rmse_ms": 154.797284045789,
+          "pos_max_km": 188.85100725162033,
+          "vel_max_ms": 4.420707048156789
+        }
+      },
+      "periapsides": [
+        {
+          "t": 123735.53539078521,
+          "utc": "2006-04-11T07:36:34.915Z",
+          "altitude_km": 389.43070965199604,
+          "inclination_deg": 89.60394139375272
+        }
+      ],
+      "apoapsides": [],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": null,
+      "events": [
+        {
+          "id": "VOI",
+          "calibration_start_utc": "2006-04-11T07:07:00.000Z",
+          "calibration_end_utc": "2006-04-11T08:02:00.000Z",
+          "source_dv_ms": 1251.59,
+          "source_duration_s": 3163,
+          "effective_dv_ms": 1251.5419600647506,
+          "equivalent_peak_thrust_N": 436.3525473537181,
+          "starting_mass_kg": 1265.453,
+          "ending_mass_kg": 848.2006453720013,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-11T07:07:56.248Z",
+          "last_active_bin_utc": "2006-04-11T08:00:41.998Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 123735.47239178712,
+            "utc": "2006-04-11T07:36:34.852Z",
+            "altitude_km": 389.32448099494104,
+            "inclination_deg": 89.60297805674026
+          }
+        ],
+        "apo": []
+      },
+      "trajectory_sha256": "c8df856a9d530806fd2f1dca7d0ba53f6d7eb502f986f558c7f11afdfbe0cd55",
+      "role": "separately_initialized_stage",
+      "comparison_to_local_ESA_events": [
+        {
+          "id": "VOI",
+          "effective_minus_published_dv_ms": -0.04803993524933503
+        }
+      ]
+    },
+    {
+      "id": "capture_orbit",
+      "start_utc": "2006-04-11T08:02:00.000Z",
+      "end_utc": "2006-04-20T08:03:59.999Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 847.076,
+      "final_mass_kg": 845.348584189775,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 433,
+        "pos_rmse_km": 6.617100989597097,
+        "vel_rmse_ms": 0.25329401242608873,
+        "baseline_pos_rmse_km": 15939.522828667967,
+        "baseline_vel_rmse_ms": 373.06138267057645,
+        "pos_max_km": 15.28846987374346,
+        "vel_max_ms": 5.0343873190602775
+      },
+      "phase_scores": {
+        "2006-04-11T08:02:00.000Z to 2006-04-15T18:34:59.999Z": {
+          "n": 213,
+          "pos_rmse_km": 1.8029497558770395,
+          "vel_rmse_ms": 0.00866893486205256,
+          "baseline_pos_rmse_km": 15338.394025741525,
+          "baseline_vel_rmse_ms": 72.19749481998734,
+          "pos_max_km": 2.599848983840759,
+          "vel_max_ms": 0.017385014833557807
+        },
+        "2006-04-15T18:34:59.999Z to 2006-04-20T08:03:59.999Z": {
+          "n": 220,
+          "pos_rmse_km": 9.112171011194041,
+          "vel_rmse_ms": 0.3552486000391015,
+          "baseline_pos_rmse_km": 16500.67263668917,
+          "baseline_vel_rmse_ms": 518.5312670065043,
+          "pos_max_km": 15.28846987374346,
+          "vel_max_ms": 5.0343873190602775
+        }
+      },
+      "periapsides": [],
+      "apoapsides": [
+        {
+          "t": 513304.5565797833,
+          "utc": "2006-04-15T19:49:23.937Z",
+          "altitude_km": 330683.43257626577,
+          "inclination_deg": 89.65676404211683
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": null,
+      "events": [
+        {
+          "id": "PCM-A",
+          "calibration_start_utc": "2006-04-15T18:24:59.999Z",
+          "calibration_end_utc": "2006-04-15T18:34:59.999Z",
+          "source_dv_ms": 5.806,
+          "source_duration_s": 504,
+          "effective_dv_ms": 5.80545662820748,
+          "equivalent_peak_thrust_N": 12.331892154114266,
+          "starting_mass_kg": 847.076,
+          "ending_mass_kg": 845.3485841897748,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-15T18:25:48.149Z",
+          "last_active_bin_utc": "2006-04-15T18:34:18.494Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [],
+        "apo": [
+          {
+            "t": 513311.8110010889,
+            "utc": "2006-04-15T19:49:31.191Z",
+            "altitude_km": 330680.2355464252,
+            "inclination_deg": 89.65418485989304
+          }
+        ]
+      },
+      "trajectory_sha256": "f8875456150753ea314b6743fd0015f01f5a0688522436ebbee68301860de46f",
+      "role": "separately_initialized_stage",
+      "comparison_to_local_ESA_events": [
+        {
+          "id": "PCM-A",
+          "effective_minus_published_dv_ms": -0.0005433717925198422
+        }
+      ]
+    },
+    {
+      "id": "major_lowering",
+      "start_utc": "2006-04-20T08:03:59.999Z",
+      "end_utc": "2006-04-24T05:48:43.710Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 847.076,
+      "final_mass_kg": 768.4093887915978,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 188,
+        "pos_rmse_km": 136.57652327738418,
+        "vel_rmse_ms": 41.608477441073916,
+        "baseline_pos_rmse_km": 9599.717302695448,
+        "baseline_vel_rmse_ms": 2008.3890486749438,
+        "pos_max_km": 668.4509737396855,
+        "vel_max_ms": 396.8158634212322
+      },
+      "phase_scores": {
+        "2006-04-20T08:15:00.000Z to 2006-04-23T17:02:00.000Z": {
+          "n": 161,
+          "pos_rmse_km": 113.61091843488438,
+          "vel_rmse_ms": 38.1992364180672,
+          "baseline_pos_rmse_km": 8680.166845748658,
+          "baseline_vel_rmse_ms": 1651.6953588523652,
+          "pos_max_km": 668.4509737396855,
+          "vel_max_ms": 396.8158634212322
+        },
+        "2006-04-23T17:02:00.000Z to 2006-04-24T05:48:43.710Z": {
+          "n": 27,
+          "pos_rmse_km": 230.0316898276979,
+          "vel_rmse_ms": 57.91105776921514,
+          "baseline_pos_rmse_km": 13870.38793438437,
+          "baseline_vel_rmse_ms": 3437.7969280850357,
+          "pos_max_km": 608.2141546506296,
+          "vel_max_ms": 284.79039255208994
+        }
+      },
+      "periapsides": [
+        {
+          "t": 903197.6441014644,
+          "utc": "2006-04-20T08:07:37.024Z",
+          "altitude_km": 256.28306861925284,
+          "inclination_deg": 89.93779982498869
+        },
+        {
+          "t": 1048635.576736721,
+          "utc": "2006-04-22T00:31:34.957Z",
+          "altitude_km": 258.2599062265281,
+          "inclination_deg": 89.94575294302831
+        },
+        {
+          "t": 1194084.0334980274,
+          "utc": "2006-04-23T16:55:43.414Z",
+          "altitude_km": 267.5693397515179,
+          "inclination_deg": 89.95201230017203
+        }
+      ],
+      "apoapsides": [
+        {
+          "t": 975907.2945091365,
+          "utc": "2006-04-21T04:19:26.675Z",
+          "altitude_km": 99326.96755123461,
+          "inclination_deg": 89.93963379112164
+        },
+        {
+          "t": 1121355.6793297539,
+          "utc": "2006-04-22T20:43:35.059Z",
+          "altitude_km": 99317.7832626649,
+          "inclination_deg": 89.9466683434126
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": null,
+      "events": [
+        {
+          "id": "ALM-1",
+          "calibration_start_utc": "2006-04-20T08:03:59.999Z",
+          "calibration_end_utc": "2006-04-20T08:15:00.000Z",
+          "source_dv_ms": 200.3,
+          "source_duration_s": 529,
+          "effective_dv_ms": 199.62432762961112,
+          "equivalent_peak_thrust_N": 445.9293035247445,
+          "starting_mass_kg": 847.076,
+          "ending_mass_kg": 794.7109436420461,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-20T08:04:25.706Z",
+          "last_active_bin_utc": "2006-04-20T08:13:41.329Z"
+        },
+        {
+          "id": "ALM-2",
+          "calibration_start_utc": "2006-04-23T16:53:59.999Z",
+          "calibration_end_utc": "2006-04-23T17:02:00.000Z",
+          "source_dv_ms": 105.32,
+          "source_duration_s": 343,
+          "effective_dv_ms": 105.28617705680408,
+          "equivalent_peak_thrust_N": 441.1985568216518,
+          "starting_mass_kg": 794.7109436420461,
+          "ending_mass_kg": 768.4093887915973,
+          "effective_isp_s": 319,
+          "first_active_bin_utc": "2006-04-23T16:55:19.488Z",
+          "last_active_bin_utc": "2006-04-23T17:00:59.613Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 903197.644124417,
+            "utc": "2006-04-20T08:07:37.024Z",
+            "altitude_km": 256.283066309441,
+            "inclination_deg": 89.93780104386465
+          },
+          {
+            "t": 1048673.8201355499,
+            "utc": "2006-04-22T00:32:13.200Z",
+            "altitude_km": 258.94394489476235,
+            "inclination_deg": 89.94448799478084
+          },
+          {
+            "t": 1194160.6943264704,
+            "utc": "2006-04-23T16:57:00.074Z",
+            "altitude_km": 268.2351374326763,
+            "inclination_deg": 89.95076112443134
+          }
+        ],
+        "apo": [
+          {
+            "t": 975926.3792238188,
+            "utc": "2006-04-21T04:19:45.759Z",
+            "altitude_km": 99345.90435554256,
+            "inclination_deg": 89.9383931673727
+          },
+          {
+            "t": 1121413.1272594824,
+            "utc": "2006-04-22T20:44:32.507Z",
+            "altitude_km": 99336.78039334583,
+            "inclination_deg": 89.94544253441745
+          },
+          {
+            "t": 1240464.3301692375,
+            "utc": "2006-04-24T05:48:43.710Z",
+            "altitude_km": 70290.64501241177,
+            "inclination_deg": 89.95069497418919
+          }
+        ]
+      },
+      "trajectory_sha256": "118f1edbd65b613d07040ba828e5d9f0be644e9a2295363a60700c943ed11bd4",
+      "role": "separately_initialized_stage",
+      "comparison_to_local_ESA_events": [
+        {
+          "id": "ALM-1",
+          "effective_minus_published_dv_ms": -0.6756723703888952
+        },
+        {
+          "id": "ALM-2",
+          "effective_minus_published_dv_ms": -0.033822943195914945
+        }
+      ]
+    },
+    {
+      "id": "trim_orbits",
+      "start_utc": "2006-04-23T17:02:00.000Z",
+      "end_utc": "2006-05-07T00:00:00.000Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 793.247,
+      "final_mass_kg": 787.0679115743028,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 637,
+        "pos_rmse_km": 13855.449374535134,
+        "vel_rmse_ms": 2268.5234426266,
+        "baseline_pos_rmse_km": 23901.568349089637,
+        "baseline_vel_rmse_ms": 3511.918077445586,
+        "pos_max_km": 51474.383267879835,
+        "vel_max_ms": 10541.5334530661
+      },
+      "phase_scores": {
+        "2006-04-23T17:02:00.000Z to 2006-04-26T22:14:00.000Z": {
+          "n": 154,
+          "pos_rmse_km": 630.1331803854252,
+          "vel_rmse_ms": 191.54695518122915,
+          "baseline_pos_rmse_km": 14546.091418862248,
+          "baseline_vel_rmse_ms": 2891.427096282484,
+          "pos_max_km": 2746.835767737543,
+          "vel_max_ms": 1381.5509296789407
+        },
+        "2006-04-26T22:14:00.000Z to 2006-04-30T00:54:00.000Z": {
+          "n": 149,
+          "pos_rmse_km": 2620.3657975591336,
+          "vel_rmse_ms": 846.0763478225388,
+          "baseline_pos_rmse_km": 20257.752552335132,
+          "baseline_vel_rmse_ms": 3382.220087825853,
+          "pos_max_km": 9711.735199617839,
+          "vel_max_ms": 6243.602063890184
+        },
+        "2006-04-30T00:54:00.000Z to 2006-05-03T01:26:00.000Z": {
+          "n": 145,
+          "pos_rmse_km": 10190.167888522792,
+          "vel_rmse_ms": 2268.9452134506278,
+          "baseline_pos_rmse_km": 25352.676763771833,
+          "baseline_vel_rmse_ms": 3661.880457959581,
+          "pos_max_km": 29144.468990801943,
+          "vel_max_ms": 10541.5334530661
+        },
+        "2006-05-03T01:26:00.000Z to 2006-05-06T13:31:59.999Z": {
+          "n": 167,
+          "pos_rmse_km": 23929.79060611753,
+          "vel_rmse_ms": 3772.417569589598,
+          "baseline_pos_rmse_km": 31660.833336926727,
+          "baseline_vel_rmse_ms": 4146.634057868633,
+          "pos_max_km": 51474.383267879835,
+          "vel_max_ms": 10511.101660196739
+        },
+        "2006-05-06T13:31:59.999Z to 2006-05-07T00:00:00.000Z": {
+          "n": 22,
+          "pos_rmse_km": 21863.335941439927,
+          "vel_rmse_ms": 1393.8429320675657,
+          "baseline_pos_rmse_km": 20862.766721865206,
+          "baseline_vel_rmse_ms": 1487.2855151137137,
+          "pos_max_km": 38013.97189665666,
+          "vel_max_ms": 2730.8237270827035
+        }
+      },
+      "periapsides": [
+        {
+          "t": 1286909.082671634,
+          "utc": "2006-04-24T18:42:48.463Z",
+          "altitude_km": 268.26021377492725,
+          "inclination_deg": 89.95364252348148
+        },
+        {
+          "t": 1379663.2935018742,
+          "utc": "2006-04-25T20:28:42.674Z",
+          "altitude_km": 271.2319297009726,
+          "inclination_deg": 89.95565572121573
+        },
+        {
+          "t": 1472418.2097128865,
+          "utc": "2006-04-26T22:14:37.590Z",
+          "altitude_km": 274.3207063856271,
+          "inclination_deg": 89.95740483826124
+        },
+        {
+          "t": 1562399.7847630007,
+          "utc": "2006-04-27T23:14:19.165Z",
+          "altitude_km": 277.10697469373827,
+          "inclination_deg": 89.95884463886395
+        },
+        {
+          "t": 1652381.307978615,
+          "utc": "2006-04-29T00:14:00.688Z",
+          "altitude_km": 279.89848565778084,
+          "inclination_deg": 89.96004870074327
+        },
+        {
+          "t": 1742364.2429451547,
+          "utc": "2006-04-30T01:13:43.623Z",
+          "altitude_km": 287.2345145526706,
+          "inclination_deg": 89.96113130054216
+        },
+        {
+          "t": 1831073.6146836167,
+          "utc": "2006-05-01T01:52:12.995Z",
+          "altitude_km": 289.92445236755793,
+          "inclination_deg": 89.96183442545484
+        },
+        {
+          "t": 1919782.927767839,
+          "utc": "2006-05-02T02:30:42.308Z",
+          "altitude_km": 292.60600950963544,
+          "inclination_deg": 89.96230005846465
+        },
+        {
+          "t": 2008494.7929892852,
+          "utc": "2006-05-03T03:09:14.173Z",
+          "altitude_km": 304.67107280919663,
+          "inclination_deg": 89.96270762742978
+        },
+        {
+          "t": 2097162.3655313686,
+          "utc": "2006-05-04T03:47:01.746Z",
+          "altitude_km": 307.3114541228124,
+          "inclination_deg": 89.96269181220032
+        },
+        {
+          "t": 2185829.872052038,
+          "utc": "2006-05-05T04:24:49.252Z",
+          "altitude_km": 309.9305729164689,
+          "inclination_deg": 89.96243482404057
+        },
+        {
+          "t": 2274497.31015837,
+          "utc": "2006-05-06T05:02:36.690Z",
+          "altitude_km": 312.52429418544943,
+          "inclination_deg": 89.9619368126864
+        }
+      ],
+      "apoapsides": [
+        {
+          "t": 1240530.7996317002,
+          "utc": "2006-04-24T05:49:50.180Z",
+          "altitude_km": 70369.7567552168,
+          "inclination_deg": 89.95178999814277
+        },
+        {
+          "t": 1333285.0227015954,
+          "utc": "2006-04-25T07:35:44.403Z",
+          "altitude_km": 70366.78063696604,
+          "inclination_deg": 89.95400483883931
+        },
+        {
+          "t": 1426039.2031159638,
+          "utc": "2006-04-26T09:21:38.583Z",
+          "altitude_km": 70363.78261853558,
+          "inclination_deg": 89.9559790414784
+        },
+        {
+          "t": 1517407.9118695986,
+          "utc": "2006-04-27T10:44:27.292Z",
+          "altitude_km": 68703.4417810876,
+          "inclination_deg": 89.95767488701402
+        },
+        {
+          "t": 1607389.458357404,
+          "utc": "2006-04-28T11:44:08.839Z",
+          "altitude_km": 68700.62941828715,
+          "inclination_deg": 89.959073401138
+        },
+        {
+          "t": 1697370.9538115624,
+          "utc": "2006-04-29T12:43:50.334Z",
+          "altitude_km": 68697.81221284198,
+          "inclination_deg": 89.96023368121064
+        },
+        {
+          "t": 1786717.8830322183,
+          "utc": "2006-04-30T13:32:57.263Z",
+          "altitude_km": 67924.43696993834,
+          "inclination_deg": 89.96126755338925
+        },
+        {
+          "t": 1875427.2282273502,
+          "utc": "2006-05-01T14:11:26.608Z",
+          "altitude_km": 67921.72122418352,
+          "inclination_deg": 89.96192410825373
+        },
+        {
+          "t": 1964136.515718161,
+          "utc": "2006-05-02T14:49:55.896Z",
+          "altitude_km": 67919.01438231993,
+          "inclination_deg": 89.96234134819719
+        },
+        {
+          "t": 2052827.5514252852,
+          "utc": "2006-05-03T15:28:06.932Z",
+          "altitude_km": 67881.80691968232,
+          "inclination_deg": 89.96269866871505
+        },
+        {
+          "t": 2141495.0988910883,
+          "utc": "2006-05-04T16:05:54.479Z",
+          "altitude_km": 67879.14049773346,
+          "inclination_deg": 89.96263155644708
+        },
+        {
+          "t": 2230162.5808029473,
+          "utc": "2006-05-05T16:43:41.961Z",
+          "altitude_km": 67876.49517379884,
+          "inclination_deg": 89.9623221601865
+        },
+        {
+          "t": 2318821.2739819246,
+          "utc": "2006-05-06T17:21:20.654Z",
+          "altitude_km": 67874.07276336469,
+          "inclination_deg": 89.96162883604163
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": null,
+      "events": [
+        {
+          "id": "ALM-3",
+          "calibration_start_utc": "2006-04-26T21:59:59.999Z",
+          "calibration_end_utc": "2006-04-26T22:14:00.000Z",
+          "source_dv_ms": 9.165,
+          "source_duration_s": 670,
+          "effective_dv_ms": 9.144356764044234,
+          "equivalent_peak_thrust_N": 12.982003178282651,
+          "starting_mass_kg": 793.247,
+          "ending_mass_kg": 790.7004928548419,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-26T22:01:11.182Z",
+          "last_active_bin_utc": "2006-04-26T22:12:25.444Z"
+        },
+        {
+          "id": "ALM-4",
+          "calibration_start_utc": "2006-04-30T00:42:00.000Z",
+          "calibration_end_utc": "2006-04-30T00:54:00.000Z",
+          "source_dv_ms": 8.035,
+          "source_duration_s": 603,
+          "effective_dv_ms": 8.057550650203119,
+          "equivalent_peak_thrust_N": 13.12527589115353,
+          "starting_mass_kg": 790.7004928548419,
+          "ending_mass_kg": 788.4634139949666,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-30T00:43:13.243Z",
+          "last_active_bin_utc": "2006-04-30T00:53:13.703Z"
+        },
+        {
+          "id": "ALM-5",
+          "calibration_start_utc": "2006-05-03T01:19:59.999Z",
+          "calibration_end_utc": "2006-05-03T01:26:00.000Z",
+          "source_dv_ms": 1.952,
+          "source_duration_s": 233,
+          "effective_dv_ms": 1.9566466383371641,
+          "equivalent_peak_thrust_N": 12.824538824344788,
+          "starting_mass_kg": 788.4634139949666,
+          "ending_mass_kg": 787.9211311282783,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-03T01:21:15.321Z",
+          "last_active_bin_utc": "2006-05-03T01:25:05.997Z"
+        },
+        {
+          "id": "PCM-B",
+          "calibration_start_utc": "2006-05-06T13:25:00.000Z",
+          "calibration_end_utc": "2006-05-06T13:31:59.999Z",
+          "source_dv_ms": 3.101,
+          "source_duration_s": 301,
+          "effective_dv_ms": 3.081285745981909,
+          "equivalent_peak_thrust_N": 12.952223388592701,
+          "starting_mass_kg": 787.9211311282783,
+          "ending_mass_kg": 787.0679115743022,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-06T13:25:46.039Z",
+          "last_active_bin_utc": "2006-05-06T13:30:45.405Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 1286776.639103521,
+            "utc": "2006-04-24T18:40:36.019Z",
+            "altitude_km": 268.8233519592759,
+            "inclination_deg": 89.9526961263655
+          },
+          {
+            "t": 1379398.7404701235,
+            "utc": "2006-04-25T20:24:18.121Z",
+            "altitude_km": 271.7591173499013,
+            "inclination_deg": 89.95496050171288
+          },
+          {
+            "t": 1472020.9050415303,
+            "utc": "2006-04-26T22:08:00.285Z",
+            "altitude_km": 274.70019636636516,
+            "inclination_deg": 89.95671133607222
+          },
+          {
+            "t": 1561643.894018802,
+            "utc": "2006-04-27T23:01:43.274Z",
+            "altitude_km": 277.4168936277565,
+            "inclination_deg": 89.95820431459433
+          },
+          {
+            "t": 1651266.8430347117,
+            "utc": "2006-04-28T23:55:26.223Z",
+            "altitude_km": 280.1211139375673,
+            "inclination_deg": 89.95927727694594
+          },
+          {
+            "t": 1740889.7325458613,
+            "utc": "2006-04-30T00:49:09.113Z",
+            "altitude_km": 282.8411193369102,
+            "inclination_deg": 89.96024620145559
+          },
+          {
+            "t": 1827996.2443782643,
+            "utc": "2006-05-01T01:00:55.625Z",
+            "altitude_km": 285.33355721740736,
+            "inclination_deg": 89.9611026404042
+          },
+          {
+            "t": 1915102.7550248438,
+            "utc": "2006-05-02T01:12:42.135Z",
+            "altitude_km": 287.8382325220273,
+            "inclination_deg": 89.9615411977699
+          },
+          {
+            "t": 2002209.2066376146,
+            "utc": "2006-05-03T01:24:28.587Z",
+            "altitude_km": 290.3261317780507,
+            "inclination_deg": 89.96161578040658
+          },
+          {
+            "t": 2088717.4922412008,
+            "utc": "2006-05-04T01:26:16.873Z",
+            "altitude_km": 292.77669688988135,
+            "inclination_deg": 89.9609014075505
+          },
+          {
+            "t": 2175225.66654958,
+            "utc": "2006-05-05T01:28:05.047Z",
+            "altitude_km": 295.1733315671354,
+            "inclination_deg": 89.96049192155135
+          },
+          {
+            "t": 2261733.736901149,
+            "utc": "2006-05-06T01:29:53.117Z",
+            "altitude_km": 297.56775520332576,
+            "inclination_deg": 89.96000938886361
+          }
+        ],
+        "apo": [
+          {
+            "t": 1240464.3301692375,
+            "utc": "2006-04-24T05:48:43.710Z",
+            "altitude_km": 70290.64501241177,
+            "inclination_deg": 89.95069497418919
+          },
+          {
+            "t": 1333086.5328245943,
+            "utc": "2006-04-25T07:32:25.913Z",
+            "altitude_km": 70287.65354898442,
+            "inclination_deg": 89.9530561821227
+          },
+          {
+            "t": 1425708.5712417045,
+            "utc": "2006-04-26T09:16:07.951Z",
+            "altitude_km": 70284.65248075909,
+            "inclination_deg": 89.95526578671497
+          },
+          {
+            "t": 1516831.2893611265,
+            "utc": "2006-04-27T10:34:50.670Z",
+            "altitude_km": 68487.58329745133,
+            "inclination_deg": 89.95694620078096
+          },
+          {
+            "t": 1606454.308720118,
+            "utc": "2006-04-28T11:28:33.689Z",
+            "altitude_km": 68484.79528829336,
+            "inclination_deg": 89.9583857761015
+          },
+          {
+            "t": 1696077.1765759415,
+            "utc": "2006-04-29T12:22:16.557Z",
+            "altitude_km": 68482.00026359342,
+            "inclination_deg": 89.95940258019081
+          },
+          {
+            "t": 1784441.9722692529,
+            "utc": "2006-04-30T12:55:01.353Z",
+            "altitude_km": 66958.46851067766,
+            "inclination_deg": 89.96064201500953
+          },
+          {
+            "t": 1871548.5249240063,
+            "utc": "2006-05-01T13:06:47.905Z",
+            "altitude_km": 66955.92053258927,
+            "inclination_deg": 89.96111073139832
+          },
+          {
+            "t": 1958655.0023582138,
+            "utc": "2006-05-02T13:18:34.383Z",
+            "altitude_km": 66953.37961239259,
+            "inclination_deg": 89.96149371112239
+          },
+          {
+            "t": 2045462.398777987,
+            "utc": "2006-05-03T13:25:21.779Z",
+            "altitude_km": 66587.21587555025,
+            "inclination_deg": 89.96083545376018
+          },
+          {
+            "t": 2131970.64579919,
+            "utc": "2006-05-04T13:27:10.026Z",
+            "altitude_km": 66584.7230550551,
+            "inclination_deg": 89.96073769626953
+          },
+          {
+            "t": 2218478.770066592,
+            "utc": "2006-05-05T13:28:58.150Z",
+            "altitude_km": 66582.2678288725,
+            "inclination_deg": 89.96027811464937
+          },
+          {
+            "t": 2304986.591023747,
+            "utc": "2006-05-06T13:30:45.971Z",
+            "altitude_km": 66579.8335975299,
+            "inclination_deg": 89.95886170592607
+          }
+        ]
+      },
+      "trajectory_sha256": "1d4b5dc18c74799454617f27cdb5c4e49ea95c1af659c76f91b4788e3f7631d1",
+      "role": "diagnostic_only_not_selected"
+    },
+    {
+      "id": "final_adjustments",
+      "start_utc": "2006-04-24T05:48:43.710Z",
+      "end_utc": "2006-05-07T00:00:00.000Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 766.356,
+      "final_mass_kg": 760.3863809751309,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 611,
+        "pos_rmse_km": 65.98275317137343,
+        "vel_rmse_ms": 24.668606335513267,
+        "baseline_pos_rmse_km": 24230.078601184763,
+        "baseline_vel_rmse_ms": 3512.2989415879283,
+        "pos_max_km": 376.13481048883045,
+        "vel_max_ms": 295.6131842404801
+      },
+      "phase_scores": {
+        "2006-04-24T05:48:43.710Z to 2006-04-26T22:14:00.000Z": {
+          "n": 128,
+          "pos_rmse_km": 2.6517786589293384,
+          "vel_rmse_ms": 0.671759443613891,
+          "baseline_pos_rmse_km": 14628.801601845273,
+          "baseline_vel_rmse_ms": 2750.6473795679544,
+          "pos_max_km": 8.593219831265522,
+          "vel_max_ms": 4.729090764753616
+        },
+        "2006-04-26T22:14:00.000Z to 2006-04-30T00:54:00.000Z": {
+          "n": 149,
+          "pos_rmse_km": 20.87410709105195,
+          "vel_rmse_ms": 6.014363466104241,
+          "baseline_pos_rmse_km": 20257.752552335132,
+          "baseline_vel_rmse_ms": 3382.220087825853,
+          "pos_max_km": 75.58303944709861,
+          "vel_max_ms": 47.624849159684025
+        },
+        "2006-04-30T00:54:00.000Z to 2006-05-03T01:26:00.000Z": {
+          "n": 145,
+          "pos_rmse_km": 64.37640936944572,
+          "vel_rmse_ms": 20.437981326333258,
+          "baseline_pos_rmse_km": 25352.676763771833,
+          "baseline_vel_rmse_ms": 3661.880457959581,
+          "pos_max_km": 218.95315493532152,
+          "vel_max_ms": 135.21869198584704
+        },
+        "2006-05-03T01:26:00.000Z to 2006-05-06T13:31:59.999Z": {
+          "n": 167,
+          "pos_rmse_km": 104.41545580390354,
+          "vel_rmse_ms": 42.704241800519796,
+          "baseline_pos_rmse_km": 31660.833336926727,
+          "baseline_vel_rmse_ms": 4146.634057868633,
+          "pos_max_km": 376.13481048883045,
+          "vel_max_ms": 295.6131842404801
+        },
+        "2006-05-06T13:31:59.999Z to 2006-05-07T00:00:00.000Z": {
+          "n": 22,
+          "pos_rmse_km": 88.58554676949511,
+          "vel_rmse_ms": 7.54536352528082,
+          "baseline_pos_rmse_km": 20862.766721865206,
+          "baseline_vel_rmse_ms": 1487.2855151137137,
+          "pos_max_km": 169.78180009441067,
+          "vel_max_ms": 19.44664599908042
+        }
+      },
+      "periapsides": [
+        {
+          "t": 1286776.3155547422,
+          "utc": "2006-04-24T18:40:35.696Z",
+          "altitude_km": 268.4900837729001,
+          "inclination_deg": 89.95254053845191
+        },
+        {
+          "t": 1379397.9405640075,
+          "utc": "2006-04-25T20:24:17.321Z",
+          "altitude_km": 271.44452520779214,
+          "inclination_deg": 89.95454731571833
+        },
+        {
+          "t": 1472019.690866144,
+          "utc": "2006-04-26T22:07:59.071Z",
+          "altitude_km": 274.4021432589798,
+          "inclination_deg": 89.95630656434209
+        },
+        {
+          "t": 1561638.979045157,
+          "utc": "2006-04-27T23:01:38.359Z",
+          "altitude_km": 277.15825280872923,
+          "inclination_deg": 89.9576784236223
+        },
+        {
+          "t": 1651258.3256460275,
+          "utc": "2006-04-28T23:55:17.706Z",
+          "altitude_km": 279.9065949239921,
+          "inclination_deg": 89.95887355175259
+        },
+        {
+          "t": 1740877.7067978075,
+          "utc": "2006-04-30T00:48:57.087Z",
+          "altitude_km": 282.6664173415911,
+          "inclination_deg": 89.9598313150561
+        },
+        {
+          "t": 1827977.4518179733,
+          "utc": "2006-05-01T01:00:36.832Z",
+          "altitude_km": 285.20984612975735,
+          "inclination_deg": 89.96045350863719
+        },
+        {
+          "t": 1915077.2717427255,
+          "utc": "2006-05-02T01:12:16.652Z",
+          "altitude_km": 287.7535934723155,
+          "inclination_deg": 89.96091477160454
+        },
+        {
+          "t": 2002177.0388638186,
+          "utc": "2006-05-03T01:23:56.419Z",
+          "altitude_km": 290.2887490251187,
+          "inclination_deg": 89.96114647980862
+        },
+        {
+          "t": 2088682.8073222737,
+          "utc": "2006-05-04T01:25:42.188Z",
+          "altitude_km": 292.76305837310156,
+          "inclination_deg": 89.96112107155757
+        },
+        {
+          "t": 2175188.518033371,
+          "utc": "2006-05-05T01:27:27.898Z",
+          "altitude_km": 295.21669774629754,
+          "inclination_deg": 89.96090395319696
+        },
+        {
+          "t": 2261694.161862023,
+          "utc": "2006-05-06T01:29:13.542Z",
+          "altitude_km": 297.6475811107275,
+          "inclination_deg": 89.9604620802562
+        }
+      ],
+      "apoapsides": [
+        {
+          "t": 1333085.9693811564,
+          "utc": "2006-04-25T07:32:25.350Z",
+          "altitude_km": 70287.68377004615,
+          "inclination_deg": 89.95290228775644
+        },
+        {
+          "t": 1425707.5631766971,
+          "utc": "2006-04-26T09:16:06.943Z",
+          "altitude_km": 70284.70205436279,
+          "inclination_deg": 89.95487025570007
+        },
+        {
+          "t": 1516828.2115214227,
+          "utc": "2006-04-27T10:34:47.592Z",
+          "altitude_km": 68485.62701226852,
+          "inclination_deg": 89.9565198883491
+        },
+        {
+          "t": 1606447.5817136413,
+          "utc": "2006-04-28T11:28:26.962Z",
+          "altitude_km": 68482.8573164293,
+          "inclination_deg": 89.95790644657387
+        },
+        {
+          "t": 1696066.8995218968,
+          "utc": "2006-04-29T12:22:06.280Z",
+          "altitude_km": 68480.08190279924,
+          "inclination_deg": 89.95905816497098
+        },
+        {
+          "t": 1784426.5269813056,
+          "utc": "2006-04-30T12:54:45.907Z",
+          "altitude_km": 66954.52984288095,
+          "inclination_deg": 89.9599016100832
+        },
+        {
+          "t": 1871526.3764124678,
+          "utc": "2006-05-01T13:06:25.757Z",
+          "altitude_km": 66951.95462193832,
+          "inclination_deg": 89.96054270203805
+        },
+        {
+          "t": 1958626.170125035,
+          "utc": "2006-05-02T13:18:05.550Z",
+          "altitude_km": 66949.38436440399,
+          "inclination_deg": 89.9609574824196
+        },
+        {
+          "t": 2045428.963356871,
+          "utc": "2006-05-03T13:24:48.344Z",
+          "altitude_km": 66585.70932959254,
+          "inclination_deg": 89.96110811313922
+        },
+        {
+          "t": 2131934.7127288217,
+          "utc": "2006-05-04T13:26:34.093Z",
+          "altitude_km": 66583.2107181343,
+          "inclination_deg": 89.96106700496168
+        },
+        {
+          "t": 2218440.398545633,
+          "utc": "2006-05-05T13:28:19.779Z",
+          "altitude_km": 66580.73005197795,
+          "inclination_deg": 89.96080011190006
+        },
+        {
+          "t": 2304945.855976591,
+          "utc": "2006-05-06T13:30:05.236Z",
+          "altitude_km": 66578.27166081328,
+          "inclination_deg": 89.95961298317329
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": null,
+      "events": [
+        {
+          "id": "ALM-3",
+          "calibration_start_utc": "2006-04-26T21:59:59.999Z",
+          "calibration_end_utc": "2006-04-26T22:14:00.000Z",
+          "source_dv_ms": 9.165,
+          "source_duration_s": 670,
+          "effective_dv_ms": 9.144359287883036,
+          "equivalent_peak_thrust_N": 12.54191848396098,
+          "starting_mass_kg": 766.356,
+          "ending_mass_kg": 763.895818533835,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-26T22:01:11.182Z",
+          "last_active_bin_utc": "2006-04-26T22:12:25.444Z"
+        },
+        {
+          "id": "ALM-4",
+          "calibration_start_utc": "2006-04-30T00:42:00.000Z",
+          "calibration_end_utc": "2006-04-30T00:54:00.000Z",
+          "source_dv_ms": 8.035,
+          "source_duration_s": 603,
+          "effective_dv_ms": 8.057553044960185,
+          "equivalent_peak_thrust_N": 12.680334276267505,
+          "starting_mass_kg": 763.895818533835,
+          "ending_mass_kg": 761.7345758010842,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-04-30T00:43:13.243Z",
+          "last_active_bin_utc": "2006-04-30T00:53:13.703Z"
+        },
+        {
+          "id": "ALM-5",
+          "calibration_start_utc": "2006-05-03T01:19:59.999Z",
+          "calibration_end_utc": "2006-05-03T01:26:00.000Z",
+          "source_dv_ms": 1.952,
+          "source_duration_s": 233,
+          "effective_dv_ms": 1.9566481827493833,
+          "equivalent_peak_thrust_N": 12.3897922066387,
+          "starting_mass_kg": 761.7345758010842,
+          "ending_mass_kg": 761.2106758609932,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-03T01:21:15.321Z",
+          "last_active_bin_utc": "2006-05-03T01:25:05.997Z"
+        },
+        {
+          "id": "PCM-B",
+          "calibration_start_utc": "2006-05-06T13:25:00.000Z",
+          "calibration_end_utc": "2006-05-06T13:31:59.999Z",
+          "source_dv_ms": 3.101,
+          "source_duration_s": 301,
+          "effective_dv_ms": 3.0812834936770788,
+          "equivalent_peak_thrust_N": 12.513140125878284,
+          "starting_mass_kg": 761.2106758609932,
+          "ending_mass_kg": 760.3863809751317,
+          "effective_isp_s": 290,
+          "first_active_bin_utc": "2006-05-06T13:25:46.039Z",
+          "last_active_bin_utc": "2006-05-06T13:30:45.405Z"
+        }
+      ],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 1286776.639095389,
+            "utc": "2006-04-24T18:40:36.019Z",
+            "altitude_km": 268.8233519592759,
+            "inclination_deg": 89.9526961263655
+          },
+          {
+            "t": 1379398.7404718576,
+            "utc": "2006-04-25T20:24:18.121Z",
+            "altitude_km": 271.7591173499013,
+            "inclination_deg": 89.95496050171288
+          },
+          {
+            "t": 1472020.9050629807,
+            "utc": "2006-04-26T22:08:00.285Z",
+            "altitude_km": 274.700196366367,
+            "inclination_deg": 89.95671133606157
+          },
+          {
+            "t": 1561643.8940337813,
+            "utc": "2006-04-27T23:01:43.274Z",
+            "altitude_km": 277.4168936277565,
+            "inclination_deg": 89.95820431459433
+          },
+          {
+            "t": 1651266.8430243973,
+            "utc": "2006-04-28T23:55:26.223Z",
+            "altitude_km": 280.1211139375673,
+            "inclination_deg": 89.95927727694594
+          },
+          {
+            "t": 1740889.7325707385,
+            "utc": "2006-04-30T00:49:09.113Z",
+            "altitude_km": 282.8411193369093,
+            "inclination_deg": 89.96024620144489
+          },
+          {
+            "t": 1827996.2443872425,
+            "utc": "2006-05-01T01:00:55.625Z",
+            "altitude_km": 285.33355721740736,
+            "inclination_deg": 89.9611026404042
+          },
+          {
+            "t": 1915102.7550316458,
+            "utc": "2006-05-02T01:12:42.135Z",
+            "altitude_km": 287.83823252202365,
+            "inclination_deg": 89.9615411977598
+          },
+          {
+            "t": 2002209.2066108773,
+            "utc": "2006-05-03T01:24:28.587Z",
+            "altitude_km": 290.3261317780507,
+            "inclination_deg": 89.96161578040658
+          },
+          {
+            "t": 2088717.4922331995,
+            "utc": "2006-05-04T01:26:16.873Z",
+            "altitude_km": 292.77669688988135,
+            "inclination_deg": 89.9609014075505
+          },
+          {
+            "t": 2175225.66653838,
+            "utc": "2006-05-05T01:28:05.047Z",
+            "altitude_km": 295.1733315671336,
+            "inclination_deg": 89.96049192156124
+          },
+          {
+            "t": 2261733.736929244,
+            "utc": "2006-05-06T01:29:53.117Z",
+            "altitude_km": 297.5677552033221,
+            "inclination_deg": 89.96000938885413
+          }
+        ],
+        "apo": [
+          {
+            "t": 1333086.5328012218,
+            "utc": "2006-04-25T07:32:25.913Z",
+            "altitude_km": 70287.65354898442,
+            "inclination_deg": 89.9530561821227
+          },
+          {
+            "t": 1425708.5712757783,
+            "utc": "2006-04-26T09:16:07.951Z",
+            "altitude_km": 70284.65248075909,
+            "inclination_deg": 89.9552657867154
+          },
+          {
+            "t": 1516831.2893787427,
+            "utc": "2006-04-27T10:34:50.670Z",
+            "altitude_km": 68487.58329745133,
+            "inclination_deg": 89.9569462007813
+          },
+          {
+            "t": 1606454.3087115658,
+            "utc": "2006-04-28T11:28:33.689Z",
+            "altitude_km": 68484.79528829336,
+            "inclination_deg": 89.9583857761015
+          },
+          {
+            "t": 1696077.176577881,
+            "utc": "2006-04-29T12:22:16.557Z",
+            "altitude_km": 68482.00026359342,
+            "inclination_deg": 89.95940258019081
+          },
+          {
+            "t": 1784441.9722998454,
+            "utc": "2006-04-30T12:55:01.353Z",
+            "altitude_km": 66958.46851067766,
+            "inclination_deg": 89.96064201500968
+          },
+          {
+            "t": 1871548.5249074302,
+            "utc": "2006-05-01T13:06:47.905Z",
+            "altitude_km": 66955.92053258927,
+            "inclination_deg": 89.96111073139832
+          },
+          {
+            "t": 1958655.002375452,
+            "utc": "2006-05-02T13:18:34.383Z",
+            "altitude_km": 66953.37961239259,
+            "inclination_deg": 89.96149371112244
+          },
+          {
+            "t": 2045462.3987759715,
+            "utc": "2006-05-03T13:25:21.779Z",
+            "altitude_km": 66587.21587555025,
+            "inclination_deg": 89.96083545376018
+          },
+          {
+            "t": 2131970.6457911874,
+            "utc": "2006-05-04T13:27:10.026Z",
+            "altitude_km": 66584.7230550551,
+            "inclination_deg": 89.96073769626958
+          },
+          {
+            "t": 2218478.7700756853,
+            "utc": "2006-05-05T13:28:58.150Z",
+            "altitude_km": 66582.2678288725,
+            "inclination_deg": 89.96027811464937
+          },
+          {
+            "t": 2304986.591033037,
+            "utc": "2006-05-06T13:30:45.971Z",
+            "altitude_km": 66579.8335975299,
+            "inclination_deg": 89.95886170592607
+          }
+        ]
+      },
+      "trajectory_sha256": "e03ee96e552c317c4e7b3a7757a92285267ea22da0a464d476cb51eb7a75eb28",
+      "role": "separately_initialized_stage",
+      "comparison_to_local_ESA_events": [
+        {
+          "id": "ALM-3",
+          "effective_minus_published_dv_ms": -0.020640712116962945
+        },
+        {
+          "id": "ALM-4",
+          "effective_minus_published_dv_ms": 0.022553044960185176
+        },
+        {
+          "id": "ALM-5",
+          "effective_minus_published_dv_ms": 0.004648182749383389
+        },
+        {
+          "id": "PCM-B",
+          "effective_minus_published_dv_ms": -0.019716506322921212
+        }
+      ]
+    },
+    {
+      "id": "commissioning_coast",
+      "start_utc": "2006-05-07T00:00:00.000Z",
+      "end_utc": "2006-05-14T18:19:27.504Z",
+      "initial_mass_source": "interpolated legacy mass, engineering assumption, not telemetry",
+      "state_initializations": 1,
+      "midarc_state_resets": 0,
+      "calibration": "SPK initial state; effective event thrust histories only in the explicitly listed UTC windows. No coast fitting.",
+      "initial_mass_kg": 751.761,
+      "final_mass_kg": 751.761,
+      "mass_nonincreasing": true,
+      "above_dry_mass": true,
+      "global_score": {
+        "n": 373,
+        "pos_rmse_km": 2.4980487844625,
+        "vel_rmse_ms": 0.7692500110886684,
+        "baseline_pos_rmse_km": 33091.16331832724,
+        "baseline_vel_rmse_ms": 4113.727043755064,
+        "pos_max_km": 12.907466534307847,
+        "vel_max_ms": 9.001682718630722
+      },
+      "phase_scores": {
+        "2006-05-07T00:00:00.000Z to 2006-05-14T18:19:27.504Z": {
+          "n": 373,
+          "pos_rmse_km": 2.4980487844625,
+          "vel_rmse_ms": 0.7692500110886684,
+          "baseline_pos_rmse_km": 33091.16331832724,
+          "baseline_vel_rmse_ms": 4113.727043755064,
+          "pos_max_km": 12.907466534307847,
+          "vel_max_ms": 9.001682718630722
+        }
+      },
+      "periapsides": [
+        {
+          "t": 2348200.391207743,
+          "utc": "2006-05-07T01:30:59.772Z",
+          "altitude_km": 249.8715050127512,
+          "inclination_deg": 89.95826102873515
+        },
+        {
+          "t": 2434626.0642093285,
+          "utc": "2006-05-08T01:31:25.445Z",
+          "altitude_km": 252.23317886145833,
+          "inclination_deg": 89.95737743453503
+        },
+        {
+          "t": 2521051.6638167496,
+          "utc": "2006-05-09T01:31:51.044Z",
+          "altitude_km": 254.56170646527426,
+          "inclination_deg": 89.95627359499956
+        },
+        {
+          "t": 2607477.1901716073,
+          "utc": "2006-05-10T01:32:16.571Z",
+          "altitude_km": 256.8537741439968,
+          "inclination_deg": 89.95495240887085
+        },
+        {
+          "t": 2693902.6394828893,
+          "utc": "2006-05-11T01:32:42.020Z",
+          "altitude_km": 259.10622168054215,
+          "inclination_deg": 89.9534176119138
+        },
+        {
+          "t": 2780328.010472253,
+          "utc": "2006-05-12T01:33:07.391Z",
+          "altitude_km": 261.3159519009332,
+          "inclination_deg": 89.95167365193934
+        },
+        {
+          "t": 2866753.3015750973,
+          "utc": "2006-05-13T01:33:32.682Z",
+          "altitude_km": 263.4800320570066,
+          "inclination_deg": 89.9497258039528
+        },
+        {
+          "t": 2953178.513739192,
+          "utc": "2006-05-14T01:33:57.894Z",
+          "altitude_km": 265.595603651871,
+          "inclination_deg": 89.94758000078944
+        }
+      ],
+      "apoapsides": [
+        {
+          "t": 2391412.3132028314,
+          "utc": "2006-05-07T13:31:11.693Z",
+          "altitude_km": 66577.42040428711,
+          "inclination_deg": 89.95805495547854
+        },
+        {
+          "t": 2477837.9622282684,
+          "utc": "2006-05-08T13:31:37.343Z",
+          "altitude_km": 66575.03074550888,
+          "inclination_deg": 89.95711947552165
+        },
+        {
+          "t": 2564263.539264866,
+          "utc": "2006-05-09T13:32:02.920Z",
+          "altitude_km": 66572.67521324028,
+          "inclination_deg": 89.95596365106744
+        },
+        {
+          "t": 2650689.042440287,
+          "utc": "2006-05-10T13:32:28.423Z",
+          "altitude_km": 66570.35462460408,
+          "inclination_deg": 89.9545907209274
+        },
+        {
+          "t": 2737114.4691760084,
+          "utc": "2006-05-11T13:32:53.850Z",
+          "altitude_km": 66568.07365656737,
+          "inclination_deg": 89.95300463932833
+        },
+        {
+          "t": 2823539.8179956106,
+          "utc": "2006-05-12T13:33:19.198Z",
+          "altitude_km": 66565.83513337105,
+          "inclination_deg": 89.9512101921514
+        },
+        {
+          "t": 2909965.0885399347,
+          "utc": "2006-05-13T13:33:44.469Z",
+          "altitude_km": 66563.64350685681,
+          "inclination_deg": 89.94921282907711
+        },
+        {
+          "t": 2996390.2807254423,
+          "utc": "2006-05-14T13:34:09.661Z",
+          "altitude_km": 66561.50031090244,
+          "inclination_deg": 89.94701895014707
+        }
+      ],
+      "post_May7_complete_periapsis_periods_h": [
+        24.007131389329313,
+        24.007111002061414,
+        24.007090654127143,
+        24.007069253133896,
+        24.007047497045455,
+        24.007025306345636,
+        24.007003378915186
+      ],
+      "post_May7_all_computed_periapsides_in_250_to_400_km": false,
+      "events": [],
+      "holdout_definition": "All available reference-export epochs and terminal epoch outside inclusive maneuver calibration windows, except initial epoch. No state or thrust fitting on the coast epochs. Stage selection was exploratory; these are out-of-calibration epochs from the same navigation product, not independent orbit determination. Same dates, target, frame, and metrics for the frozen legacy trajectory (cubic Hermite) and current variant. Some phases are scored with an independent navigation-conditioned start; they are not spliced together.",
+      "reference_apsides": {
+        "peri": [
+          {
+            "t": 2348200.388292255,
+            "utc": "2006-05-07T01:30:59.769Z",
+            "altitude_km": 249.87144904263369,
+            "inclination_deg": 89.95828334583751
+          },
+          {
+            "t": 2434626.0481538074,
+            "utc": "2006-05-08T01:31:25.429Z",
+            "altitude_km": 252.18168540200895,
+            "inclination_deg": 89.95725535264476
+          },
+          {
+            "t": 2521051.582032257,
+            "utc": "2006-05-09T01:31:50.962Z",
+            "altitude_km": 254.45531156810193,
+            "inclination_deg": 89.95599148643844
+          },
+          {
+            "t": 2607476.9710607,
+            "utc": "2006-05-10T01:32:16.351Z",
+            "altitude_km": 256.6883086013286,
+            "inclination_deg": 89.95449483667242
+          },
+          {
+            "t": 2693902.222675974,
+            "utc": "2006-05-11T01:32:41.603Z",
+            "altitude_km": 258.8858173404951,
+            "inclination_deg": 89.95282237941515
+          },
+          {
+            "t": 2780327.335178141,
+            "utc": "2006-05-12T01:33:06.716Z",
+            "altitude_km": 261.03578301119796,
+            "inclination_deg": 89.95093174192093
+          },
+          {
+            "t": 2866752.260752811,
+            "utc": "2006-05-13T01:33:31.641Z",
+            "altitude_km": 263.14518076264994,
+            "inclination_deg": 89.94887815427843
+          },
+          {
+            "t": 2953177.063812959,
+            "utc": "2006-05-14T01:33:56.444Z",
+            "altitude_km": 265.2163543680408,
+            "inclination_deg": 89.94664815762722
+          }
+        ],
+        "apo": [
+          {
+            "t": 2391412.323184873,
+            "utc": "2006-05-07T13:31:11.704Z",
+            "altitude_km": 66577.43728880932,
+            "inclination_deg": 89.95796600443295
+          },
+          {
+            "t": 2477837.934569859,
+            "utc": "2006-05-08T13:31:37.315Z",
+            "altitude_km": 66575.06769574824,
+            "inclination_deg": 89.95689194153815
+          },
+          {
+            "t": 2564263.4128076914,
+            "utc": "2006-05-09T13:32:02.793Z",
+            "altitude_km": 66572.72552548413,
+            "inclination_deg": 89.95558318191307
+          },
+          {
+            "t": 2650688.7480410654,
+            "utc": "2006-05-10T13:32:28.128Z",
+            "altitude_km": 66570.42541986413,
+            "inclination_deg": 89.95404288334309
+          },
+          {
+            "t": 2737113.949064483,
+            "utc": "2006-05-11T13:32:53.329Z",
+            "altitude_km": 66568.16426023461,
+            "inclination_deg": 89.9523282041913
+          },
+          {
+            "t": 2823538.988974215,
+            "utc": "2006-05-12T13:33:18.369Z",
+            "altitude_km": 66565.92313896664,
+            "inclination_deg": 89.9503970324853
+          },
+          {
+            "t": 2909963.8675714578,
+            "utc": "2006-05-13T13:33:43.248Z",
+            "altitude_km": 66563.75317522066,
+            "inclination_deg": 89.94830488076353
+          },
+          {
+            "t": 2996388.600027446,
+            "utc": "2006-05-14T13:34:07.980Z",
+            "altitude_km": 66561.59193019944,
+            "inclination_deg": 89.94603893113587
+          }
+        ]
+      },
+      "trajectory_sha256": "73529a3c1f0796f54a044b940585de6ae8607a84b9147f446efd910671d9bae4",
+      "role": "separately_initialized_stage",
+      "comparison_to_local_ESA_events": []
+    }
+  ],
+  "reproduction": "From checkout: hpop/.venv/Scripts/python.exe hpop/scripts/replay_venus_express_arcs.py"
+}

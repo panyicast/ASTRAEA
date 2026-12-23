@@ -1,0 +1,70 @@
+{
+  "method": "Central differencing actual spacecraft kernel minus the 40x40 force model; integrates vector over separate windows. Diagnostic only; no state/force change.",
+  "evidence_limit": "Near Sep26 periapsis a localized non-gravitational-or-OD feature is present. The kernel alone does not identify flight hardware activity vs reconstruction artifacts; without separate execution/OD evidence DO NOT invent a burn or claim unique cause.",
+  "observations": [
+    {
+      "peri_utc": "2014-09-24T23:59:56Z",
+      "window_half_width_s": 1800.0,
+      "largest_two_second_bin_utc": "2014-09-24T23:59:15.999Z",
+      "largest_two_second_delta_ms": 5.718202276985014e-05,
+      "centered_duration_s_sensitivity": {
+        "8": {
+          "effective_unmodeled_dv_vector_ms": [
+            2.0316865008071505e-05,
+            0.00019160243470289773,
+            0.00011830560289055603
+          ],
+          "norm_ms": 0.00022609839376504278
+        },
+        "20": {
+          "effective_unmodeled_dv_vector_ms": [
+            4.575430189585061e-05,
+            0.0004721642207494714,
+            0.00029515003039520815
+          ],
+          "norm_ms": 0.0005587003203330247
+        },
+        "60": {
+          "effective_unmodeled_dv_vector_ms": [
+            4.2746432060702944e-05,
+            0.0012503503314664766,
+            0.0008518670736312739
+          ],
+          "norm_ms": 0.0015135655651438951
+        }
+      }
+    },
+    {
+      "peri_utc": "2014-09-26T10:51:14Z",
+      "window_half_width_s": 1800.0,
+      "largest_two_second_bin_utc": "2014-09-26T10:46:52.000Z",
+      "largest_two_second_delta_ms": 0.3594213190169467,
+      "centered_duration_s_sensitivity": {
+        "8": {
+          "effective_unmodeled_dv_vector_ms": [
+            0.31789991801752654,
+            0.029233213615389303,
+            0.16512211083609396
+          ],
+          "norm_ms": 0.3594165412732146
+        },
+        "20": {
+          "effective_unmodeled_dv_vector_ms": [
+            0.3178906597255081,
+            0.029209086675589108,
+            0.1651411386439719
+          ],
+          "norm_ms": 0.3594151331785689
+        },
+        "60": {
+          "effective_unmodeled_dv_vector_ms": [
+            0.3179398017189583,
+            0.0291270858402623,
+            0.16526690317514303
+          ],
+          "norm_ms": 0.35950974108045897
+        }
+      }
+    }
+  ]
+}

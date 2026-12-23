@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mission_ids": [
+    "AKATSUKI",
+    "EXOMARS_TGO",
+    "MARS_ODYSSEY",
+    "MAVEN",
+    "MESSENGER",
+    "PIONEER_11",
+    "VENUS_EXPRESS"
+  ],
+  "mission_count": 7,
+  "variant_count": 21
+}

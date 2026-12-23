@@ -1,0 +1,129 @@
+{
+  "mission_id": "AKATSUKI",
+  "full_mission_high_precision_accepted": false,
+  "public_primary_replaced": false,
+  "trajectory_type": "physical 7D HPOP; single continuous model, NOT navigation-vector sampling",
+  "selected_internal_candidate": "AKATSUKI_continuous_hpop_candidate.csv",
+  "selected_sha256": "9c5edcdffc1365ab9d2072f6fbf9c4c364a71df085a01e1c5b1292d0f90d982d",
+  "rows": 2375,
+  "start_utc": "2011-11-22T00:00:00.000Z",
+  "end_utc": "2015-12-20T12:00:00.000Z",
+  "days": 1489.5000231568702,
+  "earliest_archive": "2010-05-21T00:50:59.999Z",
+  "latest_archive": "2024-04-26T06:59:59.999Z",
+  "archive_seams_checked": 753,
+  "burn_source_decision": "Preserve design-only blind test; 200 m/s rounded JPL as sensitivity; select JAXA as-flown Doppler-efficiency-conditioned 198×1.027 m/s physical replay, identifiable only as an approximation from two separately reported quantities. No capture state fitted. Event magnitude is not an independent three-axis flight measurement.",
+  "late_training": "Five early states plus 2013-05-01, 2014-05-01 and 2015-12-02 snapshots; only a single initial velocity offset and effective SRP area globally fitted. Four dated pre-VOI burns kept fixed. Trials and withheld metrics reported separately.",
+  "old_early_only_arrival": {
+    "end_utc": "2015-12-06T00:00:00.000Z",
+    "end_state_error_km": 5354.424786910111,
+    "end_velocity_error_ms": 11.684039077407277,
+    "true_venus_distance_km": 250731.96518557475,
+    "model_venus_distance_km": 255948.80761603947
+  },
+  "joint_arrival": {
+    "end_utc": "2015-12-06T00:00:00.000Z",
+    "end_state_error_km": 33.43183678328389,
+    "end_velocity_error_ms": 0.08875474026361652,
+    "true_venus_distance_km": 250731.96518557475,
+    "model_venus_distance_km": 250741.80035500322
+  },
+  "transfer_validation": {
+    "start_utc": "2012-04-24T23:58:53.814Z",
+    "end_utc": "2015-11-25T23:58:51.817Z",
+    "model": {
+      "n": 257,
+      "position_rmse_km": 1101.73246898265,
+      "velocity_rmse_ms": 0.40566384003608025,
+      "position_p50_km": 1004.0011865403951,
+      "position_max_km": 1771.857381505044,
+      "velocity_p50_ms": 0.37835001745724584,
+      "velocity_max_ms": 0.6499940739042739
+    },
+    "legacy": {
+      "n": 257,
+      "position_rmse_km": 568660.2951599277,
+      "velocity_rmse_ms": 203.98934187602492,
+      "position_p50_km": 434357.6966067013,
+      "position_max_km": 1224466.1882185284,
+      "velocity_p50_ms": 160.66243651080498,
+      "velocity_max_ms": 408.0691446425831
+    }
+  },
+  "uninterrupted_years": [
+    {
+      "from_utc": "2012-05-01",
+      "to_utc_exclusive": "2013-05-01",
+      "n": 73,
+      "model_position_km": 784.563678587144,
+      "model_velocity_ms": 0.29023161624228305,
+      "legacy_position_km": 224970.00835937445,
+      "legacy_velocity_ms": 68.50274966444816
+    },
+    {
+      "from_utc": "2014-06-01",
+      "to_utc_exclusive": "2015-06-01",
+      "n": 73,
+      "model_position_km": 1246.289798638825,
+      "model_velocity_ms": 0.46036915293040687,
+      "legacy_position_km": 749410.1352599598,
+      "legacy_velocity_ms": 275.9596325593217
+    }
+  ],
+  "strict_design_only_capture": {
+    "holdout": {
+      "n": 192,
+      "position_rmse_km": 7105.37539220962,
+      "velocity_rmse_ms": 56.55907735354249,
+      "position_max_km": 15793.622252972073,
+      "velocity_max_ms": 88.4128058680827
+    },
+    "cutoff_C3_km2s2": -1.2372850271217999,
+    "first_apo": {
+      "model_apo_epoch": "2015-12-15T05:22:36.650Z",
+      "offset_s": 123197.65085566044,
+      "model_altitude_km": 503028.9254744398
+    }
+  },
+  "executed_200ms_sensitivity": {
+    "holdout": {
+      "n": 192,
+      "position_rmse_km": 5685.834223545367,
+      "velocity_rmse_ms": 45.423107744619315,
+      "position_max_km": 12629.11556447524,
+      "velocity_max_ms": 78.4296458603846
+    },
+    "first_apo": {
+      "model_apo_epoch": "2015-12-14T21:30:22.748Z",
+      "offset_s": 94863.74902534485,
+      "model_altitude_km": 488815.1432150719
+    }
+  },
+  "execution_proxy_capture": {
+    "holdout": {
+      "n": 192,
+      "position_rmse_km": 3298.748581377027,
+      "velocity_rmse_ms": 26.79411396512508,
+      "position_max_km": 7295.764479422271,
+      "velocity_max_ms": 78.7502974955576
+    },
+    "bound": true,
+    "cutoff_C3_km2s2": -1.3363687696435562,
+    "first_apo": {
+      "model_apo_epoch": "2015-12-14T09:23:27.159Z",
+      "offset_s": 51248.15939295292,
+      "model_altitude_km": 466630.0482178845
+    },
+    "terminal_error_km": 193918.08933430933
+  },
+  "no_reset": true,
+  "legacy_preserved": true,
+  "not_accepted_reason": "Missing joined 2010–2011 and post-2015-12-20 physics; first modeled apoapsis still differs substantially from archived event and historical ~440000 km. No raw independent tracking validation or absolute pass threshold.",
+  "source_urls": [
+    "https://www.isas.jaxa.jp/feature/special_issues/akatsuki/05.html",
+    "https://www.isas.jaxa.jp/feature/special_issues/akatsuki/01.html",
+    "https://descanso.jpl.nasa.gov/evolution/AAS%2021-211.pdf",
+    "https://doi.org/10.1186/s40623-016-0457-6",
+    "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/miscellaneous/orbnum/vco_v09.orb"
+  ]
+}

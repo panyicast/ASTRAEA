@@ -1,0 +1,97 @@
+{
+  "status": "Local final-window physical replay only; NO whole mission pass",
+  "start_utc": "2025-12-04T18:06:51.703Z",
+  "end_utc": "2025-12-06T06:03:50.816Z",
+  "reference_switch_utc": "2025-12-06T00:26:50.816Z",
+  "continuous_physical_model": "Single initial NAV state at the last known archive SFF end; no later state substitution; 40x40 GMM2B, inherited drag/SRP and DE440s, DOP853. No final undocumented maneuver added.",
+  "actual_final_small_forces_record": {
+    "source": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/misc/sff/maven_orb_updated_nodups.sff",
+    "sha256": "3162a05ad5f9949101575315cf96f0acb914829e5e2a581e713ddda51e8847f0",
+    "last_accumulation_end_tdb": "2025-12-04 18:08:00.887",
+    "end_utc": "2025-12-04T18:06:51.703Z",
+    "kernel_minus_last_record_s": 129419.11300003529,
+    "limitation": "These are firing records, not a continuous coverage promise. A quiet interval is not evidence for a thruster maneuver OR for no anomalous force."
+  },
+  "runs": [
+    {
+      "diagnostic_mass_kg": 809.0,
+      "metrics": {
+        "prior_to_final_kernel": {
+          "n": 121,
+          "position_rmse_km": 0.5022231915772841,
+          "position_median_km": 0.2575473967753245,
+          "position_max_km": 1.4809243432209354,
+          "velocity_rmse_ms": 0.3020300040034518,
+          "velocity_median_ms": 0.1332200625219886,
+          "velocity_max_ms": 1.1836800830475218
+        },
+        "final_reconstruction": {
+          "n": 24,
+          "position_rmse_km": 72.26641007714687,
+          "position_median_km": 11.188897865801962,
+          "position_max_km": 169.1332438885558,
+          "velocity_rmse_ms": 45.797454973244285,
+          "velocity_median_ms": 6.156267328236924,
+          "velocity_max_ms": 121.37099887460231
+        }
+      },
+      "endpoint_dpos_km": 156.95764370872686,
+      "endpoint_dvel_ms": 70.0878777124273,
+      "separate_final_OD_seed_control": {
+        "holdout": {
+          "n": 23,
+          "position_rmse_km": 70.94723299396159,
+          "position_median_km": 7.418913926735414,
+          "position_max_km": 164.50679537224332,
+          "velocity_rmse_ms": 44.78475842949351,
+          "velocity_median_ms": 3.7600336138016512,
+          "velocity_max_ms": 116.78570957007148
+        },
+        "endpoint_dpos_km": 151.41344763817256,
+        "endpoint_dvel_ms": 67.55959397122577,
+        "seed_utc": "2025-12-06T00:26:50.816Z"
+      }
+    },
+    {
+      "diagnostic_mass_kg": 1132.576,
+      "metrics": {
+        "prior_to_final_kernel": {
+          "n": 121,
+          "position_rmse_km": 0.30726771103104683,
+          "position_median_km": 0.17849896459438894,
+          "position_max_km": 0.909548395835062,
+          "velocity_rmse_ms": 0.1869203505300879,
+          "velocity_median_ms": 0.08304316248486897,
+          "velocity_max_ms": 0.7198466311242645
+        },
+        "final_reconstruction": {
+          "n": 24,
+          "position_rmse_km": 71.85913936965953,
+          "position_median_km": 11.060070833541609,
+          "position_max_km": 168.29387494250588,
+          "velocity_rmse_ms": 45.5260429471637,
+          "velocity_median_ms": 6.01995504099574,
+          "velocity_max_ms": 120.64151685984947
+        }
+      },
+      "endpoint_dpos_km": 156.3384056015496,
+      "endpoint_dvel_ms": 69.78381008922413,
+      "separate_final_OD_seed_control": {
+        "holdout": {
+          "n": 23,
+          "position_rmse_km": 70.93886832301034,
+          "position_median_km": 7.4171983845770875,
+          "position_max_km": 164.48897415479718,
+          "velocity_rmse_ms": 44.779137922220656,
+          "velocity_median_ms": 3.7589931083510146,
+          "velocity_max_ms": 116.77053281969474
+        },
+        "endpoint_dpos_km": 151.3999424437492,
+        "endpoint_dvel_ms": 67.55235313060834,
+        "seed_utc": "2025-12-06T00:26:50.816Z"
+      }
+    }
+  ],
+  "position_reconstruction_3sigma_km": 3,
+  "limits": "Final mass and last atmospheric profile not independently known in this test. The position jump at the final OD file crossover is not a physical impulse measurement; use no fitted anomaly or per-point thrust. NASA reports loss of signal, unusual rotation, and changed trajectory, not a unique force/attitude history."
+}

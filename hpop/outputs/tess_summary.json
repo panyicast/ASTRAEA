@@ -7,8 +7,8 @@
   "cospar_id": "2018-038A",
   "horizons_id": "-95",
   "center": "earth",
-  "launch_utc": "2018-06-14T23:58:50.815Z",
-  "end_utc": "2026-12-19T23:58:50.816Z",
+  "launch_utc": "2018-04-18T22:51:30Z",
+  "end_utc": "2026-11-13T23:58:50.817Z",
   "total_tof_days": 3110.0,
   "initial_mass_kg": 362.0,
   "dry_mass_kg": 315.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 336071.96,
     "arc_vel_rmse_ms": 119.472,
     "arc_vel_max_ms": 3157.188
-  }
+  },
+  "launch_source": "papers/research/solar_l1_l2_modern.md",
+  "trajectory_start_utc": "2018-06-14T23:58:50.815Z",
+  "trajectory_end_utc": "2026-11-13T23:58:50.817Z"
 }

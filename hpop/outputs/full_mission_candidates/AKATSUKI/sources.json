@@ -1,0 +1,13 @@
+{
+  "JAXA_elapsed_separation": "https://global.jaxa.jp/projects/sas/planet_c/topics.html",
+  "flight_results": "https://www.jaxa.jp/press/2010/05/20100526_sac_h2af17.pdf",
+  "critical_phase": "https://www.jaxa.jp/press/2010/05/20100526_sac_akatsuki.pdf",
+  "phase_timeline": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco/document/vco_mission_event_timeline_v02.pdf",
+  "operations_loss": "https://www.isas.jaxa.jp/en/topics/003755.html",
+  "termination": "https://cosmos.isas.jaxa.jp/our-last-presence-at-venus-has-gone-silent/",
+  "pds_navigation": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/document/spiceds_v002.html",
+  "kernel_directory": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/vco/vco_spice/spice_kernels/spk/",
+  "mirror": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco_spice/spice_kernels/spk/",
+  "july_2015_campaign": "https://www.isas.jaxa.jp/topics/000220.html",
+  "VOI_R1": "https://doi.org/10.1186/s40623-016-0457-6"
+}

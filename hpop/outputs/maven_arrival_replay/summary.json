@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "mission": "MAVEN",
+  "variant": "bounded_historical_7d_arrival_replay",
+  "scope_utc": [
+    "2014-09-17T23:58:52.817Z",
+    "2014-09-24T23:58:52.817Z"
+  ],
+  "anchor_utc": "2014-09-22T01:34:52.817Z",
+  "initial_mass_kg_from_previous_model_not_telemetry": 2438.131,
+  "isp_s_nominal_from_existing_mission": 228.0,
+  "primary_variant": "degree6",
+  "effective_burns": [
+    {
+      "name": "MOI",
+      "start": 351570.358338768,
+      "end": 353583.7382340644,
+      "dv": 1230.3479813921542,
+      "mass_start": 2438.131,
+      "mass_end": 1406.3055203730307,
+      "mean_thrust_N": 1145.8718292576796,
+      "start_utc": "2014-09-22T01:38:23.175Z",
+      "end_utc": "2014-09-22T02:11:56.555Z",
+      "effective_thrust_segments": [
+        {
+          "start_utc": "2014-09-22T01:38:23.175Z",
+          "end_utc": "2014-09-22T01:38:54.257Z",
+          "legendre_coefficients_N": {
+            "0": [
+              [
+                102.30614037661702,
+                20.393991376150186,
+                13.357322589635269
+              ]
+            ],
+            "3": [
+              [
+                102.30614037661702,
+                20.393991376150186,
+                13.357322589635269
+              ],
+              [
+                19.850423175904638,
+                3.7417020496347346,
+                3.366333480616669
+              ],
+              [
+                2.5929299035757665,
+                0.4215439568111045,
+                0.6816140241435348
+              ],
+              [
+                54.9007422418179,
+                10.934562255772795,
+                7.2004855332033655
+              ]
+            ],
+            "6": [
+              [
+                102.30614037661702,
+                20.393991376150186,
+                13.357322589635269
+              ],
+              [
+                19.850423175904638,
+                3.7417020496347346,
+                3.366333480616669
+              ],
+              [
+                -0.3240257510358025,
+                -0.14071149943975403,
+                0.23168499953038155
+              ],
+              [
+                48.34168473123829,
+                9.630960389935947,
+                6.330288460963357
+              ],
+              [
+                8.614236377887904,
+                1.6025592552214805,
+                1.5370102714774228
+              ],
+              [
+                61.983093476709804,
+                12.31903763250258,
+                8.223362332898033
+              ],
+              [
+                27.639646461980384,
+                5.382552806916824,
+                4.065721873116875
+              ]
+            ]
+          }
+        },
+        {
+          "start_utc": "2014-09-22T01:38:54.257Z",
+          "end_utc": "2014-09-22T02:11:56.555Z",
+          "legendre_coefficients_N": {
+            "0": [
+              [
+                909.2854048964215,
+                35.76626630327819,
+                642.2663147728318
+              ]
+            ],
+            "3": [
+              [
+                909.2854048964215,
+                35.76626630327819,
+                642.2663147728318
+              ],
+              [
+                -318.09641246771537,
+                -194.57996275031593,
+                430.3954578818446
+              ],
+              [
+                -80.36301588181777,
+                -0.9325471944802961,
+                -64.9841195142156
+              ],
+              [
+                4.3721243349434,
+                4.7102426401988104,
+                -13.357592757966495
+              ]
+            ],
+            "6": [
+              [
+                909.2854048964215,
+                35.76626630327819,
+                642.2663147728318
+              ],
+              [
+                -318.09641246771537,
+                -194.57996275031593,
+                430.3954578818446
+              ],
+              [
+                -80.34505428859376,
+                -0.9350979543623958,
+                -64.9597486016888
+              ],
+              [
+                4.376245629834811,
+                4.706610883594657,
+                -13.341234015058564
+              ],
+              [
+                -5.494893028261023,
+                0.8752465662461701,
+                -7.754867359551787
+              ],
+              [
+                -2.336186784413796,
+                2.058688350775226,
+                -9.273075574426832
+              ],
+              [
+                -8.74656049876653,
+                1.1472968185650492,
+                -11.568706762838652
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PLM1",
+      "start": 541897.7029242842,
+      "end": 542010.2285700825,
+      "dv": 8.004330537011336,
+      "mass_start": 1406.3055203730307,
+      "mass_end": 1401.280104092009,
+      "mean_thrust_N": 99.85643356802402,
+      "start_utc": "2014-09-24T06:30:30.520Z",
+      "end_utc": "2014-09-24T06:32:23.046Z",
+      "effective_thrust_segments": [
+        {
+          "start_utc": "2014-09-24T06:30:30.520Z",
+          "end_utc": "2014-09-24T06:32:23.046Z",
+          "legendre_coefficients_N": {
+            "0": [
+              [
+                -78.67626390382009,
+                -1.305490900421741,
+                -61.47884582774419
+              ]
+            ],
+            "3": [
+              [
+                -78.67626390382009,
+                -1.305490900421741,
+                -61.47884582774419
+              ],
+              [
+                -0.0001036112271938081,
+                -1.929729900150294e-06,
+                -8.107785372346221e-05
+              ],
+              [
+                10.891677117252762,
+                0.18072855280051903,
+                8.510927594410584
+              ],
+              [
+                0.0022825904739249515,
+                3.7889131116291086e-05,
+                0.0017836046392835701
+              ]
+            ],
+            "6": [
+              [
+                -78.67626390382009,
+                -1.305490900421741,
+                -61.47884582774419
+              ],
+              [
+                -0.0001036112271938081,
+                -1.929729900150294e-06,
+                -8.107785372346221e-05
+              ],
+              [
+                10.058617552489636,
+                0.16690537011585124,
+                7.8599617618568605
+              ],
+              [
+                0.0021991848858586714,
+                3.6504304755022265e-05,
+                0.0017184332306971431
+              ],
+              [
+                16.637826067750087,
+                0.27607593655104273,
+                13.001058736949584
+              ],
+              [
+                0.002729035116149167,
+                4.531158951441763e-05,
+                0.0021324118290302085
+              ],
+              [
+                20.962627428954303,
+                0.3478385583358658,
+                16.380526387020545
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "all": {
+        "n": 169,
+        "position_rmse_km": 36355.8486862181,
+        "position_median_km": 13411.430339885868,
+        "position_max_km": 81808.98472222725,
+        "velocity_rmse_ms": 1443.5110315936206,
+        "velocity_median_ms": 4.006992943475862,
+        "velocity_max_ms": 5832.096409510939
+      },
+      "out_of_calibration_epochs": {
+        "n": 168,
+        "position_rmse_km": 36460.4680589991,
+        "position_median_km": 13412.009493946174,
+        "position_max_km": 81808.98472222725,
+        "velocity_rmse_ms": 1384.6353485922043,
+        "velocity_median_ms": 3.848835754870865,
+        "velocity_max_ms": 5832.096409510939
+      },
+      "after_moi": {
+        "n": 70,
+        "position_rmse_km": 54242.281967424744,
+        "position_median_km": 53371.45376201964,
+        "position_max_km": 81808.98472222725,
+        "velocity_rmse_ms": 2144.665440397441,
+        "velocity_median_ms": 1465.3557150902811,
+        "velocity_max_ms": 5832.096409510939
+      },
+      "after_plm": {
+        "n": 18,
+        "position_rmse_km": 40628.78274653582,
+        "position_median_km": 39955.035501017424,
+        "position_max_km": 58208.92961287127,
+        "velocity_rmse_ms": 2613.4248598314484,
+        "velocity_median_ms": 2399.347608248393,
+        "velocity_max_ms": 4056.896866810167
+      }
+    },
+    "degree0": {
+      "all": {
+        "n": 169,
+        "position_rmse_km": 39633.07976049913,
+        "position_median_km": 71.47229865585759,
+        "position_max_km": 107557.702537192,
+        "velocity_rmse_ms": 827.0667034569669,
+        "velocity_median_ms": 0.23537884177823598,
+        "velocity_max_ms": 4849.191475347559
+      },
+      "out_of_calibration_epochs": {
+        "n": 168,
+        "position_rmse_km": 39750.85940753851,
+        "position_median_km": 71.05630829348787,
+        "position_max_km": 107557.702537192,
+        "velocity_rmse_ms": 829.4460548073242,
+        "velocity_median_ms": 0.23523441120067762,
+        "velocity_max_ms": 4849.191475347559
+      },
+      "after_moi": {
+        "n": 70,
+        "position_rmse_km": 61581.74035682794,
+        "position_median_km": 61445.35651706945,
+        "position_max_km": 107557.702537192,
+        "velocity_rmse_ms": 1284.9722733568242,
+        "velocity_median_ms": 658.3374664702833,
+        "velocity_max_ms": 4849.191475347559
+      },
+      "after_plm": {
+        "n": 18,
+        "position_rmse_km": 76189.75976964209,
+        "position_median_km": 70256.09169839832,
+        "position_max_km": 107557.702537192,
+        "velocity_rmse_ms": 1491.021771674326,
+        "velocity_median_ms": 613.7866249446417,
+        "velocity_max_ms": 4849.191475347559
+      }
+    },
+    "degree3": {
+      "all": {
+        "n": 169,
+        "position_rmse_km": 76.89594258700886,
+        "position_median_km": 40.558089303437484,
+        "position_max_km": 546.0694811217285,
+        "velocity_rmse_ms": 32.61344007284485,
+        "velocity_median_ms": 0.23382418575576483,
+        "velocity_max_ms": 383.5935046599017
+      },
+      "out_of_calibration_epochs": {
+        "n": 168,
+        "position_rmse_km": 77.12445934754797,
+        "position_median_km": 40.82146634937827,
+        "position_max_km": 546.0694811217285,
+        "velocity_rmse_ms": 32.710358765553366,
+        "velocity_median_ms": 0.23390693646190974,
+        "velocity_max_ms": 383.5935046599017
+      },
+      "after_moi": {
+        "n": 70,
+        "position_rmse_km": 105.09177978585339,
+        "position_median_km": 38.20035758794246,
+        "position_max_km": 546.0694811217285,
+        "velocity_rmse_ms": 50.673924854230094,
+        "velocity_median_ms": 1.6743035246428095,
+        "velocity_max_ms": 383.5935046599017
+      },
+      "after_plm": {
+        "n": 18,
+        "position_rmse_km": 176.88782398196372,
+        "position_median_km": 84.70633005397455,
+        "position_max_km": 546.0694811217285,
+        "velocity_rmse_ms": 91.27711206343348,
+        "velocity_median_ms": 2.9554738641735585,
+        "velocity_max_ms": 383.5935046599017
+      }
+    },
+    "degree6": {
+      "all": {
+        "n": 169,
+        "position_rmse_km": 83.88121439375803,
+        "position_median_km": 41.47948613664442,
+        "position_max_km": 610.0178977868726,
+        "velocity_rmse_ms": 36.42709428066463,
+        "velocity_median_ms": 0.23398968716805466,
+        "velocity_max_ms": 428.3607875198481
+      },
+      "out_of_calibration_epochs": {
+        "n": 168,
+        "position_rmse_km": 84.13049044065183,
+        "position_median_km": 41.89683118857856,
+        "position_max_km": 610.0178977868726,
+        "velocity_rmse_ms": 36.53534372171226,
+        "velocity_median_ms": 0.23408395399581655,
+        "velocity_max_ms": 428.3607875198481
+      },
+      "after_moi": {
+        "n": 70,
+        "position_rmse_km": 117.28469397017487,
+        "position_median_km": 42.060107530077985,
+        "position_max_km": 610.0178977868726,
+        "velocity_rmse_ms": 56.59964406985284,
+        "velocity_median_ms": 1.8632449490694685,
+        "velocity_max_ms": 428.3607875198481
+      },
+      "after_plm": {
+        "n": 18,
+        "position_rmse_km": 197.53075018158478,
+        "position_median_km": 94.34327899790117,
+        "position_max_km": 610.0178977868726,
+        "velocity_rmse_ms": 101.93409362736247,
+        "velocity_median_ms": 3.2961215156816275,
+        "velocity_max_ms": 428.3607875198481
+      }
+    }
+  },
+  "first_post_moi_periapsis": {
+    "degree0": null,
+    "degree3": {
+      "utc": "2014-09-23T13:02:47.376Z",
+      "epoch": 479034.55857267656,
+      "apoapsis_to_apoapsis_period_h": 35.00590339899446,
+      "apoapsis_times_utc": [
+        "2014-09-22T19:32:47.076Z",
+        "2014-09-24T06:33:08.328Z"
+      ],
+      "equatorial_radius_altitude_km": 377.42973167892706,
+      "ellipsoidal_altitude_km": 382.02846486066755,
+      "peri_radius_km": 3773.6197316789358,
+      "apo_radius_km": 47966.727130289706,
+      "inc_mars_equator_deg": 74.22487535519929,
+      "period_h": 35.09219834845276,
+      "ecc": 0.8541324146223416
+    },
+    "degree6": {
+      "utc": "2014-09-23T13:02:40.488Z",
+      "epoch": 479027.6713155418,
+      "apoapsis_to_apoapsis_period_h": 35.00401911071201,
+      "apoapsis_times_utc": [
+        "2014-09-22T19:32:43.620Z",
+        "2014-09-24T06:32:58.089Z"
+      ],
+      "equatorial_radius_altitude_km": 377.42997711722455,
+      "ellipsoidal_altitude_km": 382.0291350106383,
+      "peri_radius_km": 3773.6199771172314,
+      "apo_radius_km": 47964.83112497759,
+      "inc_mars_equator_deg": 74.2248679133127,
+      "period_h": 35.09026970544499,
+      "ecc": 0.8541270603686687
+    }
+  },
+  "raw_input_sha256": {
+    "hpop/data/flight_ephem/maven/horizons_mars_arr_1h.txt": "224b0e77ae9f8c5ae948c9214c63e63c6e9f0138b76def9a5339e37bdb1059bd",
+    "hpop/outputs/trajectories/MAVEN_full.csv": "0e66bf95ea22129eae6ff2346667d3219ca0d66ee6842a0c857b2d3974c6224d",
+    "hpop/outputs/quality_rechecks/MAVEN_arrival/per-hour.csv": "47b6bbf2275cc67283a91842f4a5652931bd8890ca2095fb80621f3362ff2e57",
+    "hpop/data/ephemeris/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "hpop/data/gravity/mars_gravity.json": "3e7c5d31eb3dcda4cf77c2d940fefc638cad3c122dce0c2d756de718afafdd7f",
+    "hpop/data/flight_ephem/maven/naif_rec/mar097s.bsp": "cbe84c5d6830e2fa1086b8f71d51b811a94be9345d22a5cc94167489cfe65f38",
+    "hpop/data/flight_ephem/maven/naif_rec/trj_c_131118-140923_rec_v1.bsp": "07c76dfc2a1f66a54b4dd74105b2a5a70d72192813abee3659a74d4d21988dc5",
+    "hpop/data/flight_ephem/maven/naif_rec/maven_orb_rec_140922_150101_v1.bsp": "a219402343815c519822285545a9118b63b70664fad717b51cf9b484afe2872e",
+    "hpop/data/flight_ephem/maven/naif_rec/trj_c_131118-140923_rec_v1.bsp.lbl": "ea2611a6f7c38bc7ebb08bd15ef05359bdd926b1400866242b9deaa71aaaebd1",
+    "hpop/data/flight_ephem/maven/naif_rec/maven_orb_rec_140922_150101_v1.bsp.lbl": "cabc34044200e8f555a01b26244d2e66ec79a76fa6fc0767cbde531caa7559a2",
+    "hpop/data/flight_ephem/maven/naif_rec/maven_orb_rec_140922_150101_v1.orb": "37d0d302f75ef197870e9c67624e393db38ea4b7f6fce9ce74ae823218be2cd4"
+  },
+  "constraints": {
+    "dry_mass_kg": 809.0,
+    "min_sampled_mass_kg": 1401.2641014658964,
+    "mass_nonincreasing": true,
+    "min_sampled_mars_radius_km": 3602.1865584593625
+  },
+  "acceptance_threshold": {
+    "trajectory_rmse": null,
+    "independent_full_flight_precision_pass": null
+  },
+  "limitations": [
+    "One off-grid navigated initial state; PDS OD-derived effective thrust fits in two published burn windows only, not measured force telemetry. No state resets.",
+    "Scoring excludes all burn calibration epochs; remaining hours are time-held-out but not an independently determined orbit. Horizons and PDS may use related solutions.",
+    "Initial mass and propulsion efficiency are inherited engineering estimates, not independently observed mass histories. Period/periapsis targets apply to MOI only.",
+    "Do not splice this independently initialized window into the full-flight CSV without checking boundary state continuity."
+  ],
+  "sources": {
+    "flight_requirements": "https://descanso.jpl.nasa.gov/evolution/AAS%2020-447.pdf",
+    "flight_transition": "https://descanso.jpl.nasa.gov/evolution/AAS%2021-211.pdf",
+    "mission_status": "https://lasp.colorado.edu/maven/2014/09/23/maven-status-update-sept-22-2014/",
+    "post_moi_navigation": "https://lasp.colorado.edu/maven/features-news/events/",
+    "kernels": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/"
+  },
+  "flight_event_requirements": {
+    "source": "https://descanso.jpl.nasa.gov/evolution/AAS%2020-447.pdf",
+    "type": "historical insertion design 3-sigma envelopes, not residual thresholds",
+    "checks": [
+      {
+        "name": "capture_period_h",
+        "value": 35.00401911071201,
+        "min": 30.0,
+        "max": 40.0,
+        "historical_value": 35.02,
+        "interpretation": "elapsed time between successive integrated apoapses; PLM1 close to second apoapsis",
+        "within_historical_envelope": true
+      },
+      {
+        "name": "first_periapsis_height_km",
+        "value": 382.0291350106383,
+        "min": 330.0,
+        "max": 430.0,
+        "historical_value": 382.28,
+        "within_historical_envelope": true
+      },
+      {
+        "name": "inclination_to_mars_equator_deg",
+        "value": 74.2248679133127,
+        "min": 73.5,
+        "max": 76.5,
+        "historical_value": 74.2,
+        "within_historical_envelope": true
+      }
+    ],
+    "first_post_moi_periapsis_utc_reference": "2014-09-23T13:03:46Z",
+    "first_peri_time_error_s": -65.512,
+    "ellipsoidal_height_difference_km": -0.25086498936167345,
+    "moi_delta_v_difference_vs_1230_5_ms": -0.15201860784577548
+  },
+  "validation_partition": {
+    "total_hours": 169,
+    "excluded_hours": 1,
+    "held_out": "All original Horizons hourly vector epochs outside the PDS burn calibration windows (entire post-PLM coasting block also scored). Retrospective and same OD lineage, not blind independent tracking."
+  },
+  "canonical_primary_replaced": false
+}

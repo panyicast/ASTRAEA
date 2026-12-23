@@ -1,0 +1,1322 @@
+{
+  "frozen_csv_sha256": "a200ec9a5123eb9875e91306fe34037dcb6fe048dd3978a0e383ec7aa3f6d526",
+  "separate_csv_sha256": "7e18cf80fa3ac76ecacafb6027641300ab75826ef43203c84f7ee96abdf4febf",
+  "distinct_replay_pos_rms_km": 2.6667250717985937e-05,
+  "distinct_replay_pos_max_km": 0.00032580582952247206,
+  "distinct_replay_vel_rms_ms": 3.126041138487003e-05,
+  "distinct_replay_vel_max_ms": 0.00037898437887185264,
+  "note": "Separate execution, four vs three workers. Initial conditions/forces unchanged; interpolation-cache histories lead to small numerical differences. Frozen artifact not overwritten. Exact event minima evaluated from integration dense output, not sampled CSV.",
+  "event_comparisons": {
+    "jointly_inside_1p5km_225s": 326,
+    "max_abs_altitude_km": 0.39959508484032824,
+    "max_abs_time_s": 3.387628294626211,
+    "interpretation": "Deterministic replay comparison against archived NAIF orbit events, not the operational forecasting requirement: archive peri times also scheduled the local seed and sensor timing carries information."
+  },
+  "signed_y_impulses_sum_ms": 1093.199449625,
+  "events": {
+    "10": {
+      "model_minus_archived_peri_height_km": -0.07436206931316747,
+      "model_minus_archived_peri_seconds": -0.35604884174222207
+    },
+    "11": {
+      "model_minus_archived_peri_height_km": -0.10264343548013244,
+      "model_minus_archived_peri_seconds": 0.11423345449225053
+    },
+    "12": {
+      "model_minus_archived_peri_height_km": -0.09822652878591498,
+      "model_minus_archived_peri_seconds": -0.21414825566171203
+    },
+    "13": {
+      "model_minus_archived_peri_height_km": -0.10541447402796678,
+      "model_minus_archived_peri_seconds": 0.4845290009470773
+    },
+    "14": {
+      "model_minus_archived_peri_height_km": -0.08231655408326333,
+      "model_minus_archived_peri_seconds": 0.10322940696210026
+    },
+    "15": {
+      "model_minus_archived_peri_height_km": -0.10494695884642624,
+      "model_minus_archived_peri_seconds": 0.0043556505902415665
+    },
+    "16": {
+      "model_minus_archived_peri_height_km": -0.06454496440800028,
+      "model_minus_archived_peri_seconds": -0.01043196866839935
+    },
+    "17": {
+      "model_minus_archived_peri_height_km": -0.0913844743780885,
+      "model_minus_archived_peri_seconds": -0.3813868089011976
+    },
+    "18": {
+      "model_minus_archived_peri_height_km": -0.10024864160428137,
+      "model_minus_archived_peri_seconds": -0.12955585221038746
+    },
+    "19": {
+      "model_minus_archived_peri_height_km": -0.11408341966463809,
+      "model_minus_archived_peri_seconds": 0.4536264700911943
+    },
+    "20": {
+      "model_minus_archived_peri_height_km": -0.1088247163681757,
+      "model_minus_archived_peri_seconds": -0.1914332913522685
+    },
+    "21": {
+      "model_minus_archived_peri_height_km": -0.09842814082979601,
+      "model_minus_archived_peri_seconds": -0.12868664501661442
+    },
+    "22": {
+      "model_minus_archived_peri_height_km": -0.07758719090561783,
+      "model_minus_archived_peri_seconds": 0.340503523696043
+    },
+    "23": {
+      "model_minus_archived_peri_height_km": -0.10470335811011466,
+      "model_minus_archived_peri_seconds": 0.28058662756507147
+    },
+    "24": {
+      "model_minus_archived_peri_height_km": -0.09573830611088852,
+      "model_minus_archived_peri_seconds": 0.27138648260392984
+    },
+    "25": {
+      "model_minus_archived_peri_height_km": -0.09064426687696425,
+      "model_minus_archived_peri_seconds": -0.028820609203648928
+    },
+    "26": {
+      "model_minus_archived_peri_height_km": -0.10729252507915987,
+      "model_minus_archived_peri_seconds": 0.2697618328245426
+    },
+    "27": {
+      "model_minus_archived_peri_height_km": -0.08607096805762637,
+      "model_minus_archived_peri_seconds": -0.41298488182383153
+    },
+    "28": {
+      "model_minus_archived_peri_height_km": -0.07066057682347093,
+      "model_minus_archived_peri_seconds": 0.0337565002816973
+    },
+    "29": {
+      "model_minus_archived_peri_height_km": -0.06704555770386378,
+      "model_minus_archived_peri_seconds": -0.19903334493210423
+    },
+    "30": {
+      "model_minus_archived_peri_height_km": -0.08266066791236426,
+      "model_minus_archived_peri_seconds": 0.23932763878087826
+    },
+    "31": {
+      "model_minus_archived_peri_height_km": -0.10506673115503418,
+      "model_minus_archived_peri_seconds": -0.17777934633568293
+    },
+    "32": {
+      "model_minus_archived_peri_height_km": -0.07083865473190087,
+      "model_minus_archived_peri_seconds": -0.2631539788133068
+    },
+    "33": {
+      "model_minus_archived_peri_height_km": -0.08232241533499973,
+      "model_minus_archived_peri_seconds": -0.2331264171066323
+    },
+    "34": {
+      "model_minus_archived_peri_height_km": -0.10861416604433316,
+      "model_minus_archived_peri_seconds": -0.49851101456738434
+    },
+    "35": {
+      "model_minus_archived_peri_height_km": -0.09147592758594669,
+      "model_minus_archived_peri_seconds": -0.16672732998199535
+    },
+    "36": {
+      "model_minus_archived_peri_height_km": -0.058863446234269645,
+      "model_minus_archived_peri_seconds": -0.06214508645234673
+    },
+    "37": {
+      "model_minus_archived_peri_height_km": -0.10985258391154673,
+      "model_minus_archived_peri_seconds": 0.18560145185028887
+    },
+    "38": {
+      "model_minus_archived_peri_height_km": -0.08820718489749879,
+      "model_minus_archived_peri_seconds": 0.36316142957662123
+    },
+    "39": {
+      "model_minus_archived_peri_height_km": -0.08287656767491569,
+      "model_minus_archived_peri_seconds": -0.1042748783861498
+    },
+    "40": {
+      "model_minus_archived_peri_height_km": -0.09662960599882808,
+      "model_minus_archived_peri_seconds": -0.15632915953437987
+    },
+    "41": {
+      "model_minus_archived_peri_height_km": -0.08807073555155398,
+      "model_minus_archived_peri_seconds": -0.3101279792110745
+    },
+    "42": {
+      "model_minus_archived_peri_height_km": -0.09619397800945251,
+      "model_minus_archived_peri_seconds": 0.13288313326415846
+    },
+    "43": {
+      "model_minus_archived_peri_height_km": -0.08782767019469873,
+      "model_minus_archived_peri_seconds": -0.09467193450450395
+    },
+    "44": {
+      "model_minus_archived_peri_height_km": -0.09575364389920082,
+      "model_minus_archived_peri_seconds": -0.04652234775994657
+    },
+    "45": {
+      "model_minus_archived_peri_height_km": -0.07391909388915963,
+      "model_minus_archived_peri_seconds": -0.4641083833805624
+    },
+    "46": {
+      "model_minus_archived_peri_height_km": -0.09572155220882905,
+      "model_minus_archived_peri_seconds": -0.48858833788335687
+    },
+    "47": {
+      "model_minus_archived_peri_height_km": -0.08378570276430253,
+      "model_minus_archived_peri_seconds": -0.26866094337106006
+    },
+    "48": {
+      "model_minus_archived_peri_height_km": -0.062205472798325445,
+      "model_minus_archived_peri_seconds": -0.06611747216811636
+    },
+    "49": {
+      "model_minus_archived_peri_height_km": -0.10515418644463637,
+      "model_minus_archived_peri_seconds": -0.1730702421280057
+    },
+    "50": {
+      "model_minus_archived_peri_height_km": -0.08583963823784302,
+      "model_minus_archived_peri_seconds": -0.15895818061358113
+    },
+    "51": {
+      "model_minus_archived_peri_height_km": -0.05518013419963097,
+      "model_minus_archived_peri_seconds": -0.19822913362622785
+    },
+    "52": {
+      "model_minus_archived_peri_height_km": -0.09960902235987135,
+      "model_minus_archived_peri_seconds": 0.19213179985968054
+    },
+    "53": {
+      "model_minus_archived_peri_height_km": -0.0995005655418737,
+      "model_minus_archived_peri_seconds": 0.16917339672045273
+    },
+    "54": {
+      "model_minus_archived_peri_height_km": -0.08984367593225784,
+      "model_minus_archived_peri_seconds": 0.4296147037382525
+    },
+    "55": {
+      "model_minus_archived_peri_height_km": -0.09405418289333056,
+      "model_minus_archived_peri_seconds": -0.13218650912676821
+    },
+    "56": {
+      "model_minus_archived_peri_height_km": -0.07045884458864293,
+      "model_minus_archived_peri_seconds": 0.035959591986056694
+    },
+    "57": {
+      "model_minus_archived_peri_height_km": -0.06879479226840601,
+      "model_minus_archived_peri_seconds": -0.5118060244642493
+    },
+    "58": {
+      "model_minus_archived_peri_height_km": -0.08582028878993242,
+      "model_minus_archived_peri_seconds": 0.4057100358311345
+    },
+    "59": {
+      "model_minus_archived_peri_height_km": -0.11309771069664976,
+      "model_minus_archived_peri_seconds": 0.32078708606695727
+    },
+    "60": {
+      "model_minus_archived_peri_height_km": -0.09343338856888295,
+      "model_minus_archived_peri_seconds": -0.2734629183416928
+    },
+    "61": {
+      "model_minus_archived_peri_height_km": -0.11774668950698697,
+      "model_minus_archived_peri_seconds": 0.013895364580093883
+    },
+    "62": {
+      "model_minus_archived_peri_height_km": -0.094795653314236,
+      "model_minus_archived_peri_seconds": -0.05552694549487569
+    },
+    "63": {
+      "model_minus_archived_peri_height_km": -0.1143404047855654,
+      "model_minus_archived_peri_seconds": 0.013856142978056596
+    },
+    "64": {
+      "model_minus_archived_peri_height_km": -0.10343806444342363,
+      "model_minus_archived_peri_seconds": 0.17167240314915944
+    },
+    "65": {
+      "model_minus_archived_peri_height_km": -0.09494325999290254,
+      "model_minus_archived_peri_seconds": 0.28596736492954733
+    },
+    "66": {
+      "model_minus_archived_peri_height_km": -0.09852722331173425,
+      "model_minus_archived_peri_seconds": 0.21163981126869658
+    },
+    "67": {
+      "model_minus_archived_peri_height_km": -0.055234876790692056,
+      "model_minus_archived_peri_seconds": -0.3148904284132641
+    },
+    "68": {
+      "model_minus_archived_peri_height_km": -0.040936906156474606,
+      "model_minus_archived_peri_seconds": -0.4250624930507456
+    },
+    "69": {
+      "model_minus_archived_peri_height_km": -0.05550167191903199,
+      "model_minus_archived_peri_seconds": 0.4034101330114481
+    },
+    "70": {
+      "model_minus_archived_peri_height_km": -0.08008557454411402,
+      "model_minus_archived_peri_seconds": 0.2525422843398246
+    },
+    "71": {
+      "model_minus_archived_peri_height_km": -0.11267441682224444,
+      "model_minus_archived_peri_seconds": -0.13827036755742483
+    },
+    "72": {
+      "model_minus_archived_peri_height_km": -0.0998610458151461,
+      "model_minus_archived_peri_seconds": 0.279433938694865
+    },
+    "73": {
+      "model_minus_archived_peri_height_km": -0.10043621234224531,
+      "model_minus_archived_peri_seconds": -0.46197985413596143
+    },
+    "74": {
+      "model_minus_archived_peri_height_km": -0.08296157562713802,
+      "model_minus_archived_peri_seconds": -0.4500923670607335
+    },
+    "75": {
+      "model_minus_archived_peri_height_km": -0.11136151883668788,
+      "model_minus_archived_peri_seconds": -0.33652425802574726
+    },
+    "76": {
+      "model_minus_archived_peri_height_km": -0.08869112190160422,
+      "model_minus_archived_peri_seconds": -0.38098385081389097
+    },
+    "77": {
+      "model_minus_archived_peri_height_km": -0.06664050078499884,
+      "model_minus_archived_peri_seconds": 0.40223690658967826
+    },
+    "78": {
+      "model_minus_archived_peri_height_km": -0.09575854988456456,
+      "model_minus_archived_peri_seconds": -0.24128054544598854
+    },
+    "79": {
+      "model_minus_archived_peri_height_km": -0.08612509560504122,
+      "model_minus_archived_peri_seconds": -0.39368887942191577
+    },
+    "80": {
+      "model_minus_archived_peri_height_km": -0.06253264070926434,
+      "model_minus_archived_peri_seconds": -0.009555585821772183
+    },
+    "81": {
+      "model_minus_archived_peri_height_km": -0.09638544448671382,
+      "model_minus_archived_peri_seconds": 0.2217041303467795
+    },
+    "82": {
+      "model_minus_archived_peri_height_km": -0.08365710756920919,
+      "model_minus_archived_peri_seconds": -0.08750192125830836
+    },
+    "83": {
+      "model_minus_archived_peri_height_km": -0.07078333574436613,
+      "model_minus_archived_peri_seconds": -0.141959006577963
+    },
+    "84": {
+      "model_minus_archived_peri_height_km": -0.10755853043772845,
+      "model_minus_archived_peri_seconds": 0.2535762735649314
+    },
+    "85": {
+      "model_minus_archived_peri_height_km": -0.09600221822867638,
+      "model_minus_archived_peri_seconds": 0.4163330332373789
+    },
+    "86": {
+      "model_minus_archived_peri_height_km": -0.10194020426972372,
+      "model_minus_archived_peri_seconds": 0.18497831154331834
+    },
+    "87": {
+      "model_minus_archived_peri_height_km": -0.06597240157668693,
+      "model_minus_archived_peri_seconds": 0.4361398159226155
+    },
+    "88": {
+      "model_minus_archived_peri_height_km": -0.06920259654869199,
+      "model_minus_archived_peri_seconds": 0.428579465509074
+    },
+    "89": {
+      "model_minus_archived_peri_height_km": -0.021069324612824403,
+      "model_minus_archived_peri_seconds": 0.05822501829402427
+    },
+    "90": {
+      "model_minus_archived_peri_height_km": -0.10041835737300175,
+      "model_minus_archived_peri_seconds": 0.030004820658632525
+    },
+    "91": {
+      "model_minus_archived_peri_height_km": -0.042270947201146214,
+      "model_minus_archived_peri_seconds": -0.16467076597450614
+    },
+    "92": {
+      "model_minus_archived_peri_height_km": -0.0605779213240254,
+      "model_minus_archived_peri_seconds": 0.06767932874117832
+    },
+    "93": {
+      "model_minus_archived_peri_height_km": -0.05150054339253529,
+      "model_minus_archived_peri_seconds": -0.06739610733416157
+    },
+    "94": {
+      "model_minus_archived_peri_height_km": -0.09688713077929378,
+      "model_minus_archived_peri_seconds": 0.24689043063995086
+    },
+    "95": {
+      "model_minus_archived_peri_height_km": -0.06272061962205555,
+      "model_minus_archived_peri_seconds": -0.2234815868628175
+    },
+    "96": {
+      "model_minus_archived_peri_height_km": -0.028836924337554137,
+      "model_minus_archived_peri_seconds": 0.03482142390998888
+    },
+    "97": {
+      "model_minus_archived_peri_height_km": -0.11615499096639326,
+      "model_minus_archived_peri_seconds": -0.11115664523595115
+    },
+    "98": {
+      "model_minus_archived_peri_height_km": -0.05974357917597217,
+      "model_minus_archived_peri_seconds": 0.15236915324453548
+    },
+    "99": {
+      "model_minus_archived_peri_height_km": -0.0930452640783983,
+      "model_minus_archived_peri_seconds": -0.1320935451526566
+    },
+    "100": {
+      "model_minus_archived_peri_height_km": -0.10671236173804743,
+      "model_minus_archived_peri_seconds": 0.2973340025764628
+    },
+    "101": {
+      "model_minus_archived_peri_height_km": -0.03964034503560754,
+      "model_minus_archived_peri_seconds": 0.26301618981801766
+    },
+    "102": {
+      "model_minus_archived_peri_height_km": -0.03158079293547189,
+      "model_minus_archived_peri_seconds": -0.14876966239853573
+    },
+    "103": {
+      "model_minus_archived_peri_height_km": -0.07616590696457592,
+      "model_minus_archived_peri_seconds": -0.3238296473728042
+    },
+    "104": {
+      "model_minus_archived_peri_height_km": -0.10103360381272353,
+      "model_minus_archived_peri_seconds": -0.29754377991230285
+    },
+    "105": {
+      "model_minus_archived_peri_height_km": -0.04970562706188275,
+      "model_minus_archived_peri_seconds": 0.19836700012979236
+    },
+    "106": {
+      "model_minus_archived_peri_height_km": -0.040840056097209754,
+      "model_minus_archived_peri_seconds": -0.13342252976849522
+    },
+    "107": {
+      "model_minus_archived_peri_height_km": -0.08233701088519751,
+      "model_minus_archived_peri_seconds": 0.3965872452097301
+    },
+    "108": {
+      "model_minus_archived_peri_height_km": -0.07540707828340487,
+      "model_minus_archived_peri_seconds": 0.46666986797208665
+    },
+    "109": {
+      "model_minus_archived_peri_height_km": -0.11984897331610966,
+      "model_minus_archived_peri_seconds": 0.20665137543028322
+    },
+    "110": {
+      "model_minus_archived_peri_height_km": -0.07977783622170875,
+      "model_minus_archived_peri_seconds": -0.2594221652973374
+    },
+    "111": {
+      "model_minus_archived_peri_height_km": -0.047536254053198945,
+      "model_minus_archived_peri_seconds": -0.3493494045421812
+    },
+    "112": {
+      "model_minus_archived_peri_height_km": -0.03638364345749778,
+      "model_minus_archived_peri_seconds": 0.015758157241180015
+    },
+    "113": {
+      "model_minus_archived_peri_height_km": -0.01844811963941595,
+      "model_minus_archived_peri_seconds": 0.30980336476204684
+    },
+    "114": {
+      "model_minus_archived_peri_height_km": -0.04011371837279398,
+      "model_minus_archived_peri_seconds": -0.1461065757648612
+    },
+    "115": {
+      "model_minus_archived_peri_height_km": -0.026906232742064162,
+      "model_minus_archived_peri_seconds": 0.0980347473648635
+    },
+    "116": {
+      "model_minus_archived_peri_height_km": -0.06488049662658568,
+      "model_minus_archived_peri_seconds": -0.23241540323783738
+    },
+    "117": {
+      "model_minus_archived_peri_height_km": -0.06924589036675854,
+      "model_minus_archived_peri_seconds": 0.16590688146516186
+    },
+    "118": {
+      "model_minus_archived_peri_height_km": -0.09934634308278589,
+      "model_minus_archived_peri_seconds": 0.4407794992998788
+    },
+    "119": {
+      "model_minus_archived_peri_height_km": -0.09053893132666246,
+      "model_minus_archived_peri_seconds": -0.02613978932390637
+    },
+    "120": {
+      "model_minus_archived_peri_height_km": -0.06314122600510075,
+      "model_minus_archived_peri_seconds": -0.151426534097709
+    },
+    "121": {
+      "model_minus_archived_peri_height_km": -0.06494413547994782,
+      "model_minus_archived_peri_seconds": -0.2718905607209763
+    },
+    "122": {
+      "model_minus_archived_peri_height_km": -0.1014705600762369,
+      "model_minus_archived_peri_seconds": 0.5082608898608214
+    },
+    "123": {
+      "model_minus_archived_peri_height_km": -0.11375754725391118,
+      "model_minus_archived_peri_seconds": -0.31476337158233036
+    },
+    "124": {
+      "model_minus_archived_peri_height_km": -0.0769561270292769,
+      "model_minus_archived_peri_seconds": -0.14794172913298098
+    },
+    "125": {
+      "model_minus_archived_peri_height_km": -0.070085947373002,
+      "model_minus_archived_peri_seconds": -0.25862107047373684
+    },
+    "126": {
+      "model_minus_archived_peri_height_km": -0.07529639493426998,
+      "model_minus_archived_peri_seconds": -0.05359207641026842
+    },
+    "127": {
+      "model_minus_archived_peri_height_km": -0.08487452572576615,
+      "model_minus_archived_peri_seconds": -0.29812117701635543
+    },
+    "128": {
+      "model_minus_archived_peri_height_km": -0.07785350285753623,
+      "model_minus_archived_peri_seconds": 0.2975501493160664
+    },
+    "129": {
+      "model_minus_archived_peri_height_km": -0.05650684638469272,
+      "model_minus_archived_peri_seconds": 0.41685811068919065
+    },
+    "130": {
+      "model_minus_archived_peri_height_km": -0.01280806248301758,
+      "model_minus_archived_peri_seconds": -0.5101458864999131
+    },
+    "131": {
+      "model_minus_archived_peri_height_km": -0.07918958316209057,
+      "model_minus_archived_peri_seconds": 0.21138159912879928
+    },
+    "132": {
+      "model_minus_archived_peri_height_km": -0.014755829178469071,
+      "model_minus_archived_peri_seconds": -0.2983701821026443
+    },
+    "133": {
+      "model_minus_archived_peri_height_km": -0.00970081447387372,
+      "model_minus_archived_peri_seconds": 0.237288814382282
+    },
+    "134": {
+      "model_minus_archived_peri_height_km": -0.00223625537014982,
+      "model_minus_archived_peri_seconds": 0.17837398517804104
+    },
+    "135": {
+      "model_minus_archived_peri_height_km": -0.06293076503483519,
+      "model_minus_archived_peri_seconds": -0.18897087625077802
+    },
+    "136": {
+      "model_minus_archived_peri_height_km": -0.042452918524389816,
+      "model_minus_archived_peri_seconds": 0.17828179210528106
+    },
+    "137": {
+      "model_minus_archived_peri_height_km": -0.06467332995684671,
+      "model_minus_archived_peri_seconds": 0.4071181276024163
+    },
+    "138": {
+      "model_minus_archived_peri_height_km": -0.04727518411370113,
+      "model_minus_archived_peri_seconds": -0.026134918862226186
+    },
+    "139": {
+      "model_minus_archived_peri_height_km": -0.03170841356437393,
+      "model_minus_archived_peri_seconds": -0.1303459303192085
+    },
+    "140": {
+      "model_minus_archived_peri_height_km": 0.019718627470538763,
+      "model_minus_archived_peri_seconds": -0.41881706306480737
+    },
+    "141": {
+      "model_minus_archived_peri_height_km": -0.028078960714580603,
+      "model_minus_archived_peri_seconds": -0.45113444971525496
+    },
+    "142": {
+      "model_minus_archived_peri_height_km": -0.0016501214589510482,
+      "model_minus_archived_peri_seconds": 0.20410113134880703
+    },
+    "143": {
+      "model_minus_archived_peri_height_km": -0.05001647947436538,
+      "model_minus_archived_peri_seconds": -0.13502261027633722
+    },
+    "144": {
+      "model_minus_archived_peri_height_km": -0.03536360913126657,
+      "model_minus_archived_peri_seconds": -0.11683598083664037
+    },
+    "145": {
+      "model_minus_archived_peri_height_km": 0.0030010888057603324,
+      "model_minus_archived_peri_seconds": -0.511433585397981
+    },
+    "146": {
+      "model_minus_archived_peri_height_km": 0.06703843179244018,
+      "model_minus_archived_peri_seconds": -0.6574774232374239
+    },
+    "147": {
+      "model_minus_archived_peri_height_km": -0.0516004351074173,
+      "model_minus_archived_peri_seconds": 0.3373515702576242
+    },
+    "148": {
+      "model_minus_archived_peri_height_km": -0.06489397062891555,
+      "model_minus_archived_peri_seconds": -0.3941101443488151
+    },
+    "149": {
+      "model_minus_archived_peri_height_km": -0.0482442097482334,
+      "model_minus_archived_peri_seconds": -0.25707858512464554
+    },
+    "150": {
+      "model_minus_archived_peri_height_km": 0.005767332151123128,
+      "model_minus_archived_peri_seconds": 0.2505849993603988
+    },
+    "151": {
+      "model_minus_archived_peri_height_km": -0.033379457621762754,
+      "model_minus_archived_peri_seconds": -0.22520803699626413
+    },
+    "152": {
+      "model_minus_archived_peri_height_km": -0.08714593800829107,
+      "model_minus_archived_peri_seconds": 0.4890278595323707
+    },
+    "153": {
+      "model_minus_archived_peri_height_km": -0.04108699886592149,
+      "model_minus_archived_peri_seconds": -0.1847688642533285
+    },
+    "154": {
+      "model_minus_archived_peri_height_km": 0.008166358013809827,
+      "model_minus_archived_peri_seconds": -0.1414628109687328
+    },
+    "155": {
+      "model_minus_archived_peri_height_km": -0.02939886485590648,
+      "model_minus_archived_peri_seconds": 0.3585504121906524
+    },
+    "156": {
+      "model_minus_archived_peri_height_km": 0.06989504866642449,
+      "model_minus_archived_peri_seconds": 0.20130076686405118
+    },
+    "157": {
+      "model_minus_archived_peri_height_km": -0.07333422916273946,
+      "model_minus_archived_peri_seconds": -0.4487242157945275
+    },
+    "158": {
+      "model_minus_archived_peri_height_km": 0.008892214714521174,
+      "model_minus_archived_peri_seconds": -0.19282960979444397
+    },
+    "159": {
+      "model_minus_archived_peri_height_km": 0.04041962663565357,
+      "model_minus_archived_peri_seconds": -0.6162847878438242
+    },
+    "160": {
+      "model_minus_archived_peri_height_km": -0.0511624387946199,
+      "model_minus_archived_peri_seconds": 0.14596742193953105
+    },
+    "161": {
+      "model_minus_archived_peri_height_km": -0.029383428531474465,
+      "model_minus_archived_peri_seconds": -0.5053086415530288
+    },
+    "162": {
+      "model_minus_archived_peri_height_km": -0.06088187728464334,
+      "model_minus_archived_peri_seconds": -0.3186889568771676
+    },
+    "163": {
+      "model_minus_archived_peri_height_km": -0.014772241558461019,
+      "model_minus_archived_peri_seconds": -0.29536831595942203
+    },
+    "164": {
+      "model_minus_archived_peri_height_km": -0.07395655305735716,
+      "model_minus_archived_peri_seconds": -0.042566302968452874
+    },
+    "165": {
+      "model_minus_archived_peri_height_km": -0.023195747105887676,
+      "model_minus_archived_peri_seconds": -0.1244041415573065
+    },
+    "166": {
+      "model_minus_archived_peri_height_km": 0.05543710958797021,
+      "model_minus_archived_peri_seconds": -0.5272266287595357
+    },
+    "167": {
+      "model_minus_archived_peri_height_km": -0.04091830564804866,
+      "model_minus_archived_peri_seconds": 0.0923745652753496
+    },
+    "168": {
+      "model_minus_archived_peri_height_km": -0.02477693600724251,
+      "model_minus_archived_peri_seconds": -0.10386307200724332
+    },
+    "169": {
+      "model_minus_archived_peri_height_km": -0.05018275867853106,
+      "model_minus_archived_peri_seconds": 0.4324329980843231
+    },
+    "170": {
+      "model_minus_archived_peri_height_km": 0.013003588410342104,
+      "model_minus_archived_peri_seconds": -0.32578690636569263
+    },
+    "171": {
+      "model_minus_archived_peri_height_km": -0.07746984143381042,
+      "model_minus_archived_peri_seconds": -0.1416322117358959
+    },
+    "172": {
+      "model_minus_archived_peri_height_km": 0.04549793511216649,
+      "model_minus_archived_peri_seconds": -0.1204969508846716
+    },
+    "173": {
+      "model_minus_archived_peri_height_km": 0.02182451024587806,
+      "model_minus_archived_peri_seconds": -0.45494229277437626
+    },
+    "174": {
+      "model_minus_archived_peri_height_km": -0.018140928829510017,
+      "model_minus_archived_peri_seconds": -0.29846237464653314
+    },
+    "175": {
+      "model_minus_archived_peri_height_km": 0.026274280174291675,
+      "model_minus_archived_peri_seconds": 0.12076776168305514
+    },
+    "176": {
+      "model_minus_archived_peri_height_km": 0.012674127708052652,
+      "model_minus_archived_peri_seconds": -0.24695512632706595
+    },
+    "177": {
+      "model_minus_archived_peri_height_km": -0.08716508611736629,
+      "model_minus_archived_peri_seconds": -0.17318915515625122
+    },
+    "178": {
+      "model_minus_archived_peri_height_km": 0.0373644033733882,
+      "model_minus_archived_peri_seconds": -0.2390285966941974
+    },
+    "179": {
+      "model_minus_archived_peri_height_km": 0.012226674463548193,
+      "model_minus_archived_peri_seconds": -0.1121592830361351
+    },
+    "180": {
+      "model_minus_archived_peri_height_km": -0.05874977430394779,
+      "model_minus_archived_peri_seconds": -0.29831954966766716
+    },
+    "181": {
+      "model_minus_archived_peri_height_km": 0.023696927217557118,
+      "model_minus_archived_peri_seconds": 0.08939965774470693
+    },
+    "182": {
+      "model_minus_archived_peri_height_km": -0.038935417679425655,
+      "model_minus_archived_peri_seconds": 0.09357524740948975
+    },
+    "183": {
+      "model_minus_archived_peri_height_km": -0.028417064306282214,
+      "model_minus_archived_peri_seconds": 0.4513062310438727
+    },
+    "184": {
+      "model_minus_archived_peri_height_km": -0.017730380604206175,
+      "model_minus_archived_peri_seconds": -0.3749310371995307
+    },
+    "185": {
+      "model_minus_archived_peri_height_km": 0.14253744128825474,
+      "model_minus_archived_peri_seconds": 0.048531218484185956
+    },
+    "186": {
+      "model_minus_archived_peri_height_km": 0.028103945120932394,
+      "model_minus_archived_peri_seconds": -0.06148414082326781
+    },
+    "187": {
+      "model_minus_archived_peri_height_km": 0.01803382488294858,
+      "model_minus_archived_peri_seconds": -0.27015644279890694
+    },
+    "188": {
+      "model_minus_archived_peri_height_km": -0.05270343329121374,
+      "model_minus_archived_peri_seconds": 0.4289219793590746
+    },
+    "189": {
+      "model_minus_archived_peri_height_km": 0.014969625771556139,
+      "model_minus_archived_peri_seconds": -0.4876145469304447
+    },
+    "190": {
+      "model_minus_archived_peri_height_km": -0.020543705610094776,
+      "model_minus_archived_peri_seconds": -0.1237926825251634
+    },
+    "191": {
+      "model_minus_archived_peri_height_km": -0.010518185137073033,
+      "model_minus_archived_peri_seconds": 0.003792135416460951
+    },
+    "192": {
+      "model_minus_archived_peri_height_km": 0.006903114688086021,
+      "model_minus_archived_peri_seconds": 0.37216446516458745
+    },
+    "193": {
+      "model_minus_archived_peri_height_km": 0.03027649982772118,
+      "model_minus_archived_peri_seconds": -0.5479417752776499
+    },
+    "194": {
+      "model_minus_archived_peri_height_km": 0.040874737956343665,
+      "model_minus_archived_peri_seconds": -0.3478553828299482
+    },
+    "195": {
+      "model_minus_archived_peri_height_km": 0.03266977847765418,
+      "model_minus_archived_peri_seconds": -0.39304991925996546
+    },
+    "196": {
+      "model_minus_archived_peri_height_km": 0.013903856678965099,
+      "model_minus_archived_peri_seconds": -0.052862027836226844
+    },
+    "197": {
+      "model_minus_archived_peri_height_km": 0.07283737456009476,
+      "model_minus_archived_peri_seconds": -0.0025848328837128065
+    },
+    "198": {
+      "model_minus_archived_peri_height_km": 0.0011100771473167015,
+      "model_minus_archived_peri_seconds": 0.06017816909616158
+    },
+    "199": {
+      "model_minus_archived_peri_height_km": 0.043571021759476025,
+      "model_minus_archived_peri_seconds": 0.05871650742210477
+    },
+    "200": {
+      "model_minus_archived_peri_height_km": 0.08234009595241787,
+      "model_minus_archived_peri_seconds": -0.64417842328794
+    },
+    "201": {
+      "model_minus_archived_peri_height_km": 0.06414458979600113,
+      "model_minus_archived_peri_seconds": -0.43626014501296595
+    },
+    "202": {
+      "model_minus_archived_peri_height_km": -0.05257627916469687,
+      "model_minus_archived_peri_seconds": -0.3622920816030728
+    },
+    "203": {
+      "model_minus_archived_peri_height_km": -0.04391073453243166,
+      "model_minus_archived_peri_seconds": 0.19114807154255686
+    },
+    "204": {
+      "model_minus_archived_peri_height_km": 0.0920078846086767,
+      "model_minus_archived_peri_seconds": 0.12195408750289971
+    },
+    "205": {
+      "model_minus_archived_peri_height_km": -0.016671155627804524,
+      "model_minus_archived_peri_seconds": -0.166639103158559
+    },
+    "206": {
+      "model_minus_archived_peri_height_km": 0.027795046392640188,
+      "model_minus_archived_peri_seconds": -0.19414080524188648
+    },
+    "207": {
+      "model_minus_archived_peri_height_km": -0.011031147759965165,
+      "model_minus_archived_peri_seconds": 0.11802902861381881
+    },
+    "208": {
+      "model_minus_archived_peri_height_km": 0.019228459323954894,
+      "model_minus_archived_peri_seconds": -0.414785400610981
+    },
+    "209": {
+      "model_minus_archived_peri_height_km": 0.04148539871499679,
+      "model_minus_archived_peri_seconds": -0.6269134224637583
+    },
+    "210": {
+      "model_minus_archived_peri_height_km": 0.042494126375402175,
+      "model_minus_archived_peri_seconds": -0.08087467471841592
+    },
+    "211": {
+      "model_minus_archived_peri_height_km": -0.050569935390271326,
+      "model_minus_archived_peri_seconds": 0.4059479006186848
+    },
+    "212": {
+      "model_minus_archived_peri_height_km": -0.033189761046244826,
+      "model_minus_archived_peri_seconds": -0.4566272824556563
+    },
+    "213": {
+      "model_minus_archived_peri_height_km": 0.10339469038534332,
+      "model_minus_archived_peri_seconds": -0.15294784583011278
+    },
+    "214": {
+      "model_minus_archived_peri_height_km": -0.01628724868766085,
+      "model_minus_archived_peri_seconds": -0.3572587766416291
+    },
+    "215": {
+      "model_minus_archived_peri_height_km": 0.044465963217220406,
+      "model_minus_archived_peri_seconds": -0.036175208221948196
+    },
+    "216": {
+      "model_minus_archived_peri_height_km": 0.005994921323747349,
+      "model_minus_archived_peri_seconds": 0.1223765373988499
+    },
+    "217": {
+      "model_minus_archived_peri_height_km": 0.06933748315680077,
+      "model_minus_archived_peri_seconds": 0.3805927274577243
+    },
+    "218": {
+      "model_minus_archived_peri_height_km": 0.10018247513534106,
+      "model_minus_archived_peri_seconds": -0.5326974967872502
+    },
+    "219": {
+      "model_minus_archived_peri_height_km": 0.04840318269324939,
+      "model_minus_archived_peri_seconds": -0.389657032138075
+    },
+    "220": {
+      "model_minus_archived_peri_height_km": 0.08000580603473395,
+      "model_minus_archived_peri_seconds": -0.16686439056934432
+    },
+    "221": {
+      "model_minus_archived_peri_height_km": 0.02895964723380473,
+      "model_minus_archived_peri_seconds": 0.5266234597031598
+    },
+    "222": {
+      "model_minus_archived_peri_height_km": 0.0888855468076315,
+      "model_minus_archived_peri_seconds": 0.4363070636568409
+    },
+    "223": {
+      "model_minus_archived_peri_height_km": 0.04502306604801731,
+      "model_minus_archived_peri_seconds": -0.5741737004307197
+    },
+    "224": {
+      "model_minus_archived_peri_height_km": 0.055990566601906266,
+      "model_minus_archived_peri_seconds": -0.0784758842833071
+    },
+    "225": {
+      "model_minus_archived_peri_height_km": 0.0814512859931682,
+      "model_minus_archived_peri_seconds": -0.1701289297375297
+    },
+    "226": {
+      "model_minus_archived_peri_height_km": 0.015497409947499818,
+      "model_minus_archived_peri_seconds": -0.47855015050163274
+    },
+    "227": {
+      "model_minus_archived_peri_height_km": 0.02897697089780138,
+      "model_minus_archived_peri_seconds": -0.10885784138258714
+    },
+    "228": {
+      "model_minus_archived_peri_height_km": -0.011827468183113865,
+      "model_minus_archived_peri_seconds": -0.17804410077246757
+    },
+    "229": {
+      "model_minus_archived_peri_height_km": 0.054265842213823134,
+      "model_minus_archived_peri_seconds": -0.3589791645349578
+    },
+    "230": {
+      "model_minus_archived_peri_height_km": -0.05254205248249377,
+      "model_minus_archived_peri_seconds": 0.33501511359941105
+    },
+    "231": {
+      "model_minus_archived_peri_height_km": 0.025335042349254877,
+      "model_minus_archived_peri_seconds": 0.5907087584680539
+    },
+    "232": {
+      "model_minus_archived_peri_height_km": 0.06695188952045328,
+      "model_minus_archived_peri_seconds": -0.5717003411089081
+    },
+    "233": {
+      "model_minus_archived_peri_height_km": 0.027828982848660644,
+      "model_minus_archived_peri_seconds": -0.17691307083146057
+    },
+    "234": {
+      "model_minus_archived_peri_height_km": 0.08024393015617193,
+      "model_minus_archived_peri_seconds": -0.08688824856631072
+    },
+    "235": {
+      "model_minus_archived_peri_height_km": 0.11932581056336744,
+      "model_minus_archived_peri_seconds": -0.15358991478137796
+    },
+    "236": {
+      "model_minus_archived_peri_height_km": 0.002419917183019038,
+      "model_minus_archived_peri_seconds": 0.3456304207438734
+    },
+    "237": {
+      "model_minus_archived_peri_height_km": 0.008705865627860021,
+      "model_minus_archived_peri_seconds": -0.06888902836226407
+    },
+    "238": {
+      "model_minus_archived_peri_height_km": 0.00399127393758647,
+      "model_minus_archived_peri_seconds": -0.5151951701018334
+    },
+    "239": {
+      "model_minus_archived_peri_height_km": 0.1129261164901294,
+      "model_minus_archived_peri_seconds": 0.010336364232671258
+    },
+    "240": {
+      "model_minus_archived_peri_height_km": -0.07804538986944465,
+      "model_minus_archived_peri_seconds": 0.4896679137091269
+    },
+    "241": {
+      "model_minus_archived_peri_height_km": 0.09775761574722708,
+      "model_minus_archived_peri_seconds": -0.694136878947802
+    },
+    "242": {
+      "model_minus_archived_peri_height_km": 0.153041093807758,
+      "model_minus_archived_peri_seconds": -0.24955596608242558
+    },
+    "243": {
+      "model_minus_archived_peri_height_km": 0.08373635847701166,
+      "model_minus_archived_peri_seconds": -0.0178991462103113
+    },
+    "244": {
+      "model_minus_archived_peri_height_km": 0.006299007227056563,
+      "model_minus_archived_peri_seconds": 0.6458947337382597
+    },
+    "245": {
+      "model_minus_archived_peri_height_km": 0.07657599649006386,
+      "model_minus_archived_peri_seconds": 0.22570744020526945
+    },
+    "246": {
+      "model_minus_archived_peri_height_km": 0.03054277854361942,
+      "model_minus_archived_peri_seconds": 0.3790225444533917
+    },
+    "247": {
+      "model_minus_archived_peri_height_km": 0.120072500540644,
+      "model_minus_archived_peri_seconds": 0.26136333104182086
+    },
+    "248": {
+      "model_minus_archived_peri_height_km": 0.15807207100318976,
+      "model_minus_archived_peri_seconds": -0.6650334591629417
+    },
+    "249": {
+      "model_minus_archived_peri_height_km": -0.024761254235812657,
+      "model_minus_archived_peri_seconds": 0.16359488589637294
+    },
+    "250": {
+      "model_minus_archived_peri_height_km": 0.08861972048316602,
+      "model_minus_archived_peri_seconds": 0.0508811422484996
+    },
+    "251": {
+      "model_minus_archived_peri_height_km": 0.03508142671677206,
+      "model_minus_archived_peri_seconds": -0.46694790592323443
+    },
+    "252": {
+      "model_minus_archived_peri_height_km": 0.04376875475666964,
+      "model_minus_archived_peri_seconds": -0.003261656351014608
+    },
+    "253": {
+      "model_minus_archived_peri_height_km": 0.10395974576425715,
+      "model_minus_archived_peri_seconds": -0.3921002428735392
+    },
+    "254": {
+      "model_minus_archived_peri_height_km": 0.030592661586695158,
+      "model_minus_archived_peri_seconds": 0.4098096520153831
+    },
+    "255": {
+      "model_minus_archived_peri_height_km": 0.10293187463308584,
+      "model_minus_archived_peri_seconds": -0.5386944760027745
+    },
+    "256": {
+      "model_minus_archived_peri_height_km": 0.10551136884402013,
+      "model_minus_archived_peri_seconds": 0.30389464947074885
+    },
+    "257": {
+      "model_minus_archived_peri_height_km": 0.05107680629961919,
+      "model_minus_archived_peri_seconds": -0.49050167905511444
+    },
+    "258": {
+      "model_minus_archived_peri_height_km": 0.16521168276450737,
+      "model_minus_archived_peri_seconds": -0.9157147536539014
+    },
+    "259": {
+      "model_minus_archived_peri_height_km": 0.14624145265953814,
+      "model_minus_archived_peri_seconds": 0.10649403567549598
+    },
+    "260": {
+      "model_minus_archived_peri_height_km": -0.007677262804520524,
+      "model_minus_archived_peri_seconds": 0.5117409857291477
+    },
+    "261": {
+      "model_minus_archived_peri_height_km": 0.11882651215083229,
+      "model_minus_archived_peri_seconds": 0.2257796855938068
+    },
+    "262": {
+      "model_minus_archived_peri_height_km": 0.016939162691272713,
+      "model_minus_archived_peri_seconds": -0.17238223306799227
+    },
+    "263": {
+      "model_minus_archived_peri_height_km": 0.08207795753324376,
+      "model_minus_archived_peri_seconds": -0.006279846824099877
+    },
+    "264": {
+      "model_minus_archived_peri_height_km": 0.1973739262788854,
+      "model_minus_archived_peri_seconds": -0.09393134827746508
+    },
+    "265": {
+      "model_minus_archived_peri_height_km": 0.07417039261997616,
+      "model_minus_archived_peri_seconds": 0.06311433726955329
+    },
+    "266": {
+      "model_minus_archived_peri_height_km": 0.11694815095992794,
+      "model_minus_archived_peri_seconds": 0.06494805139345772
+    },
+    "267": {
+      "model_minus_archived_peri_height_km": 0.13172546558594433,
+      "model_minus_archived_peri_seconds": -0.9393536160685017
+    },
+    "268": {
+      "model_minus_archived_peri_height_km": 0.1341605002260593,
+      "model_minus_archived_peri_seconds": -0.24325760759370496
+    },
+    "269": {
+      "model_minus_archived_peri_height_km": 0.04574760647801668,
+      "model_minus_archived_peri_seconds": 0.6587643749724066
+    },
+    "270": {
+      "model_minus_archived_peri_height_km": 0.11603294049662338,
+      "model_minus_archived_peri_seconds": -0.34537315217312425
+    },
+    "271": {
+      "model_minus_archived_peri_height_km": 0.01090564580083253,
+      "model_minus_archived_peri_seconds": 0.5152648373316424
+    },
+    "272": {
+      "model_minus_archived_peri_height_km": 0.23745670706036037,
+      "model_minus_archived_peri_seconds": -1.6639240576694192
+    },
+    "273": {
+      "model_minus_archived_peri_height_km": 0.39959508484032824,
+      "model_minus_archived_peri_seconds": -1.3901000390806075
+    },
+    "274": {
+      "model_minus_archived_peri_height_km": 0.1279685067902534,
+      "model_minus_archived_peri_seconds": 0.0322186489311207
+    },
+    "275": {
+      "model_minus_archived_peri_height_km": 0.03326262464777585,
+      "model_minus_archived_peri_seconds": 0.9917818570741019
+    },
+    "276": {
+      "model_minus_archived_peri_height_km": 0.10159301054814307,
+      "model_minus_archived_peri_seconds": -0.09226931004855032
+    },
+    "277": {
+      "model_minus_archived_peri_height_km": 0.04812231135674949,
+      "model_minus_archived_peri_seconds": 0.10736387129190916
+    },
+    "278": {
+      "model_minus_archived_peri_height_km": 0.13487060524843741,
+      "model_minus_archived_peri_seconds": -0.1334322949660418
+    },
+    "279": {
+      "model_minus_archived_peri_height_km": 0.13468558576143153,
+      "model_minus_archived_peri_seconds": -0.023312329845339264
+    },
+    "280": {
+      "model_minus_archived_peri_height_km": 0.07169289558576963,
+      "model_minus_archived_peri_seconds": 0.7165304607267444
+    },
+    "281": {
+      "model_minus_archived_peri_height_km": 0.15896595903883792,
+      "model_minus_archived_peri_seconds": -1.2279416258879792
+    },
+    "282": {
+      "model_minus_archived_peri_height_km": 0.1307225261364522,
+      "model_minus_archived_peri_seconds": -0.2638604484091047
+    },
+    "283": {
+      "model_minus_archived_peri_height_km": 0.0033404887198713595,
+      "model_minus_archived_peri_seconds": 0.40588429585159247
+    },
+    "284": {
+      "model_minus_archived_peri_height_km": 0.20035978860305192,
+      "model_minus_archived_peri_seconds": -0.7358152712206447
+    },
+    "285": {
+      "model_minus_archived_peri_height_km": 0.2325999830095924,
+      "model_minus_archived_peri_seconds": -0.9360396269664761
+    },
+    "286": {
+      "model_minus_archived_peri_height_km": 0.1498764932622123,
+      "model_minus_archived_peri_seconds": -0.10035683766705006
+    },
+    "287": {
+      "model_minus_archived_peri_height_km": 0.053378860099641656,
+      "model_minus_archived_peri_seconds": -0.04417470772159504
+    },
+    "288": {
+      "model_minus_archived_peri_height_km": 0.12100112570860233,
+      "model_minus_archived_peri_seconds": -0.05618746778327477
+    },
+    "289": {
+      "model_minus_archived_peri_height_km": 0.06642066243495037,
+      "model_minus_archived_peri_seconds": -0.044739125954720294
+    },
+    "290": {
+      "model_minus_archived_peri_height_km": 0.13570703274697848,
+      "model_minus_archived_peri_seconds": -0.40730994717250724
+    },
+    "291": {
+      "model_minus_archived_peri_height_km": 0.15736358876235101,
+      "model_minus_archived_peri_seconds": 0.22476589192160645
+    },
+    "292": {
+      "model_minus_archived_peri_height_km": 0.10934973534106973,
+      "model_minus_archived_peri_seconds": 0.5773558968614907
+    },
+    "293": {
+      "model_minus_archived_peri_height_km": 0.13417436690366458,
+      "model_minus_archived_peri_seconds": -0.46479038059260347
+    },
+    "294": {
+      "model_minus_archived_peri_height_km": 0.17961558828163504,
+      "model_minus_archived_peri_seconds": -0.9113523381911364
+    },
+    "295": {
+      "model_minus_archived_peri_height_km": 0.13026151351017745,
+      "model_minus_archived_peri_seconds": -0.20233066882542516
+    },
+    "296": {
+      "model_minus_archived_peri_height_km": 0.10997940383730054,
+      "model_minus_archived_peri_seconds": 0.2274264555605896
+    },
+    "297": {
+      "model_minus_archived_peri_height_km": 0.15972426740886192,
+      "model_minus_archived_peri_seconds": -0.5061765455768636
+    },
+    "298": {
+      "model_minus_archived_peri_height_km": 0.2515419819612248,
+      "model_minus_archived_peri_seconds": -0.5085892470015096
+    },
+    "299": {
+      "model_minus_archived_peri_height_km": 0.10423780924261905,
+      "model_minus_archived_peri_seconds": 0.212894415580422
+    },
+    "300": {
+      "model_minus_archived_peri_height_km": 0.20250036042379804,
+      "model_minus_archived_peri_seconds": -0.931466090679578
+    },
+    "301": {
+      "model_minus_archived_peri_height_km": 0.11877416665282681,
+      "model_minus_archived_peri_seconds": 0.1754973944109679
+    },
+    "302": {
+      "model_minus_archived_peri_height_km": 0.20676439182695106,
+      "model_minus_archived_peri_seconds": -0.7695471262509272
+    },
+    "303": {
+      "model_minus_archived_peri_height_km": 0.14029490144056922,
+      "model_minus_archived_peri_seconds": -0.11139084714886849
+    },
+    "304": {
+      "model_minus_archived_peri_height_km": 0.1778587697193501,
+      "model_minus_archived_peri_seconds": -0.10317344043323828
+    },
+    "305": {
+      "model_minus_archived_peri_height_km": 0.08954546828499588,
+      "model_minus_archived_peri_seconds": 0.8250903787056814
+    },
+    "306": {
+      "model_minus_archived_peri_height_km": 0.20886268976046551,
+      "model_minus_archived_peri_seconds": -0.8386569251583751
+    },
+    "307": {
+      "model_minus_archived_peri_height_km": 0.225663588952969,
+      "model_minus_archived_peri_seconds": -0.42494032351419264
+    },
+    "308": {
+      "model_minus_archived_peri_height_km": 0.11716910866570629,
+      "model_minus_archived_peri_seconds": 0.2542887800830158
+    },
+    "309": {
+      "model_minus_archived_peri_height_km": 0.0665399136101712,
+      "model_minus_archived_peri_seconds": 1.027857802795097
+    },
+    "310": {
+      "model_minus_archived_peri_height_km": 0.13828245372793901,
+      "model_minus_archived_peri_seconds": 0.26453589781021947
+    },
+    "311": {
+      "model_minus_archived_peri_height_km": 0.1856349191514397,
+      "model_minus_archived_peri_seconds": -0.23240792931824217
+    },
+    "312": {
+      "model_minus_archived_peri_height_km": 0.09703486573873477,
+      "model_minus_archived_peri_seconds": -0.15555275272299696
+    },
+    "313": {
+      "model_minus_archived_peri_height_km": 0.21099375098512496,
+      "model_minus_archived_peri_seconds": -0.15599895102081973
+    },
+    "314": {
+      "model_minus_archived_peri_height_km": 0.1271935352938982,
+      "model_minus_archived_peri_seconds": 0.33412300507870896
+    },
+    "315": {
+      "model_minus_archived_peri_height_km": 0.15426162626417295,
+      "model_minus_archived_peri_seconds": -0.4589972467579173
+    },
+    "316": {
+      "model_minus_archived_peri_height_km": 0.16379690985456818,
+      "model_minus_archived_peri_seconds": 0.42440244270619587
+    },
+    "317": {
+      "model_minus_archived_peri_height_km": 0.13243616498877486,
+      "model_minus_archived_peri_seconds": 0.5789334054582014
+    },
+    "318": {
+      "model_minus_archived_peri_height_km": 0.22543257875588552,
+      "model_minus_archived_peri_seconds": -1.1228157386135535
+    },
+    "319": {
+      "model_minus_archived_peri_height_km": 0.21173232228095173,
+      "model_minus_archived_peri_seconds": -0.680299032470657
+    },
+    "320": {
+      "model_minus_archived_peri_height_km": 0.2115121054739717,
+      "model_minus_archived_peri_seconds": -0.12086417086038637
+    },
+    "321": {
+      "model_minus_archived_peri_height_km": 0.16281618293371025,
+      "model_minus_archived_peri_seconds": 0.35632334483489103
+    },
+    "322": {
+      "model_minus_archived_peri_height_km": 0.19997415714060196,
+      "model_minus_archived_peri_seconds": 0.48847158820876757
+    },
+    "323": {
+      "model_minus_archived_peri_height_km": 0.23918750536346067,
+      "model_minus_archived_peri_seconds": 0.11320184889336815
+    },
+    "324": {
+      "model_minus_archived_peri_height_km": 0.13247212391357266,
+      "model_minus_archived_peri_seconds": -0.5152890073745766
+    },
+    "325": {
+      "model_minus_archived_peri_height_km": 0.15864934537293607,
+      "model_minus_archived_peri_seconds": -0.7684209465528511
+    },
+    "326": {
+      "model_minus_archived_peri_height_km": 0.25141698849671457,
+      "model_minus_archived_peri_seconds": -0.3956815749334055
+    },
+    "328": {
+      "model_minus_archived_peri_height_km": 0.2080649804815522,
+      "model_minus_archived_peri_seconds": 0.012123911745447913
+    },
+    "329": {
+      "model_minus_archived_peri_height_km": 0.21116833556411052,
+      "model_minus_archived_peri_seconds": -0.3225995480968322
+    },
+    "330": {
+      "model_minus_archived_peri_height_km": 0.14325779833329477,
+      "model_minus_archived_peri_seconds": -0.20455599806359714
+    },
+    "331": {
+      "model_minus_archived_peri_height_km": 0.2399957074063792,
+      "model_minus_archived_peri_seconds": -0.5699176762600473
+    },
+    "332": {
+      "model_minus_archived_peri_height_km": 0.19695121935902193,
+      "model_minus_archived_peri_seconds": 0.08976814402490163
+    },
+    "333": {
+      "model_minus_archived_peri_height_km": 0.14388476323479438,
+      "model_minus_archived_peri_seconds": 0.49474952623904755
+    },
+    "334": {
+      "model_minus_archived_peri_height_km": 0.24697952815535018,
+      "model_minus_archived_peri_seconds": -0.6182880254284555
+    },
+    "335": {
+      "model_minus_archived_peri_height_km": 0.06632785868045232,
+      "model_minus_archived_peri_seconds": -3.168530480532354
+    },
+    "336": {
+      "model_minus_archived_peri_height_km": 0.16553193266413757,
+      "model_minus_archived_peri_seconds": 3.387628294626211
+    }
+  }
+}

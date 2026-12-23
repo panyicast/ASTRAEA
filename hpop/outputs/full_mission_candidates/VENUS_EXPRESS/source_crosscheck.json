@@ -1,0 +1,51 @@
+{
+  "description": "JPL Horizons identified VEX spacecraft -248 / Venus 299 / geometric ICRF / JD TDB / km-s. VEX_merged may share reconstructed inputs; not independent radio tracking. Model is interpolated only inside its grid for this comparison.",
+  "horizons_source_file": "horizons_vex_ext_5d.txt",
+  "horizons_hash": "261539928f062fda26e41167cae9c53485f7eafa1fca5c9de24b3730f3f9f4de",
+  "orvm_minus_horizons_through_last_tracking_date": {
+    "n": 626,
+    "pos_rmse_km": 74.4244257389459,
+    "pos_median_km": 4.6415143131510244e-07,
+    "pos_max_km": 1859.497051110448,
+    "vel_rmse_ms": 4.822302872464062,
+    "vel_median_ms": 0.00047160300528626623,
+    "vel_max_ms": 120.44491968405465
+  },
+  "partial_model_minus_horizons": {
+    "n": 20,
+    "pos_rmse_km": 236.7960343276013,
+    "pos_median_km": 128.09209359835438,
+    "pos_max_km": 423.3000152375743,
+    "vel_rmse_ms": 21.76581903926199,
+    "vel_median_ms": 11.77208358312017,
+    "vel_max_ms": 38.83388655672769
+  },
+  "five_largest_orvm_horizons_differences": [
+    {
+      "utc": "2014-12-03T23:58:52.817Z",
+      "km": 1859.497051110448,
+      "ms": 120.44491968405465
+    },
+    {
+      "utc": "2014-11-28T23:58:52.817Z",
+      "km": 98.37439562709497,
+      "ms": 7.099527636450097
+    },
+    {
+      "utc": "2014-11-23T23:58:52.817Z",
+      "km": 1.9752719912721153,
+      "ms": 0.01855807340302297
+    },
+    {
+      "utc": "2014-09-29T23:58:52.818Z",
+      "km": 0.5052238114448206,
+      "ms": 0.0158715769750713
+    },
+    {
+      "utc": "2006-11-25T23:58:54.817Z",
+      "km": 7.531816645529295e-05,
+      "ms": 0.00018870170084685635
+    }
+  ],
+  "orvm_reference_url": "https://naif.jpl.nasa.gov/pub/naif/VEX/kernels/spk/ORVM_T19___________00001.BSP"
+}

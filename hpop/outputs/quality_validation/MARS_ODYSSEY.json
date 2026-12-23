@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "mission_id": "MARS_ODYSSEY",
+  "method": "linear interpolation of model states at Horizons reference epochs",
+  "model": {
+    "path": "hpop/outputs/trajectories/MARS_ODYSSEY_full.csv",
+    "sha256": "1b90721656498e17e750b7ed8787b171a9b2ab909d1c791fd899f9dbe96abf32"
+  },
+  "reference_role": "spacecraft",
+  "provenance": "JPL Horizons spacecraft vectors; solution name retained per arc",
+  "comparison_scope": "listed samples only; no claim of independent holdout or whole-flight accuracy",
+  "acceptance_threshold": null,
+  "precision_pass": null,
+  "compared": true,
+  "arcs": [
+    {
+      "arc": "horizons_earth_dep_1h",
+      "input": "hpop/data/flight_ephem/mars_odyssey/horizons_earth_dep_1h.txt",
+      "sha256": "9d5748822309a52ccc42782ef0af2e1b5ed524fcd5635c3631366ab7092442e9",
+      "expected_target_id": -53,
+      "expected_center_id": 399,
+      "status": "not_compared",
+      "reason": "no_vector_table"
+    },
+    {
+      "arc": "horizons_helio_cruise_12h",
+      "input": "hpop/data/flight_ephem/mars_odyssey/horizons_helio_cruise_12h.txt",
+      "sha256": "5bb5991d9575818628294d43bbc9413a3dca41b418736aa5a18906cc1706bc5b",
+      "expected_target_id": -53,
+      "expected_center_id": 10,
+      "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+      "center": "Sun (10)                        {source: DE441}",
+      "frame": "ICRF",
+      "time_scale": "JD TDB",
+      "units": "km, km/s",
+      "corrections": "geometric",
+      "reference_samples": 399,
+      "excluded": {
+        "outside": 0,
+        "ambiguous_epoch": 0,
+        "phase_boundary": 2,
+        "long_gap": 0
+      },
+      "max_interpolation_gap_days": 1.0,
+      "status": "compared",
+      "n_samples": 397,
+      "sample_start_jd_tdb": 2452007.5,
+      "sample_end_jd_tdb": 2452206.5,
+      "pos_rmse_km": 107194.381244,
+      "pos_max_km": 163535.988438,
+      "vel_rmse_ms": 23.888532,
+      "vel_max_ms": 57.182575
+    },
+    {
+      "arc": "horizons_mars_arr_1h",
+      "input": "hpop/data/flight_ephem/mars_odyssey/horizons_mars_arr_1h.txt",
+      "sha256": "c8784633a2a86d6ffcd20e421c9b434a9eeb427121de10965bd18408d9c65509",
+      "expected_target_id": -53,
+      "expected_center_id": 499,
+      "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+      "center": "Mars (499)                      {source: Odyssey_merged}",
+      "frame": "ICRF",
+      "time_scale": "JD TDB",
+      "units": "km, km/s",
+      "corrections": "geometric",
+      "reference_samples": 121,
+      "excluded": {
+        "outside": 0,
+        "ambiguous_epoch": 0,
+        "phase_boundary": 0,
+        "long_gap": 0
+      },
+      "max_interpolation_gap_days": 1.0,
+      "status": "compared",
+      "n_samples": 121,
+      "sample_start_jd_tdb": 2452203.5,
+      "sample_end_jd_tdb": 2452208.5,
+      "pos_rmse_km": 21651.936875,
+      "pos_max_km": 43809.074908,
+      "vel_rmse_ms": 1228.817505,
+      "vel_max_ms": 5296.123696
+    },
+    {
+      "arc": "horizons_mars_science_1h",
+      "input": "hpop/data/flight_ephem/mars_odyssey/horizons_mars_science_1h.txt",
+      "sha256": "4004182cadd07002e46eac76569ebf6f9bf17336b53604d36b2285843b84be57",
+      "expected_target_id": -53,
+      "expected_center_id": 499,
+      "target": "Mars Odyssey (spacecraft) (-53) {source: Odyssey_merged}",
+      "center": "Mars (499)                      {source: Odyssey_merged}",
+      "frame": "ICRF",
+      "time_scale": "JD TDB",
+      "units": "km, km/s",
+      "corrections": "geometric",
+      "reference_samples": 49,
+      "excluded": {
+        "outside": 49,
+        "ambiguous_epoch": 0,
+        "phase_boundary": 0,
+        "long_gap": 0
+      },
+      "max_interpolation_gap_days": 1.0,
+      "status": "insufficient_overlap",
+      "n_samples": 0
+    }
+  ],
+  "reproduce": "python hpop/scripts/validate_cached_arcs.py --missions MARS_ODYSSEY"
+}

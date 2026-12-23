@@ -1,0 +1,193 @@
+{
+  "start_utc": "2002-01-11T06:28:55.815Z",
+  "end_utc": "2002-02-19T17:14:31.999Z",
+  "source_csv_sha256": "28d718d80ed0d922b33fb9aa2949e7121db5a1815cd885df9980d2e6c05b3136",
+  "gravity": {
+    "source": "https://pgda.gsfc.nasa.gov/data/MarsDensityRM1/sha.gmm3_l150_rm1_lambda_1",
+    "sha256": "b309917362bd2014df42a62cb19ea321ee8db97997b0688eda2774deb46ef538",
+    "degree": 65,
+    "gm_hdr_km3s2": 42828.3728502907,
+    "radius_hdr_km": 3396.0,
+    "accel_method": "project Pines Cartesian recursion (numba acceleration)",
+    "pines_direct_max_difference_kms2": 2.0338783377223296e-20
+  },
+  "force_records": [
+    {
+      "nominal_apo_or_event_utc": "2002-01-11T08:17:59.999Z",
+      "start_model_utc": "2002-01-11T08:02:44.890Z",
+      "modeled_effective_duration_s": 244.0,
+      "effective_dv_ms": 19.88615718757929,
+      "inertial_dv_ms": [
+        -7.89045722219419,
+        13.702947519202466,
+        -12.059401386462678
+      ],
+      "training_utc_start": "2002-01-11T07:56:55.815Z",
+      "training_utc_stop": "2002-01-11T08:32:55.815Z",
+      "calibration_jd_interval": [
+        2452285.831944444,
+        2452285.856944445
+      ],
+      "peak_bin_dv_ms": 3.76364479011427,
+      "historical_value_ms": 20,
+      "burn": "exit"
+    },
+    {
+      "nominal_apo_or_event_utc": "2002-01-15T15:59:59.999Z",
+      "start_model_utc": "2002-01-15T22:03:33.827Z",
+      "modeled_effective_duration_s": 398.0,
+      "effective_dv_ms": 56.08920111336177,
+      "inertial_dv_ms": [
+        -13.521150367348515,
+        12.986145204247986,
+        -52.86338058630834
+      ],
+      "training_utc_start": "2002-01-14T23:58:55.815Z",
+      "training_utc_stop": "2002-01-16T07:58:55.815Z",
+      "calibration_jd_interval": [
+        2452289.5,
+        2452290.833333333
+      ],
+      "peak_bin_dv_ms": 8.530493898719591,
+      "historical_value_ms": 56,
+      "burn": "jan15"
+    },
+    {
+      "nominal_apo_or_event_utc": "2002-01-17T21:59:59.999Z",
+      "start_model_utc": "2002-01-17T21:55:20.467Z",
+      "modeled_effective_duration_s": 195.0,
+      "effective_dv_ms": 26.817780521929482,
+      "inertial_dv_ms": [
+        -9.174683484033517,
+        22.50420491171427,
+        -11.339281122794254
+      ],
+      "training_utc_start": "2002-01-17T21:10:55.815Z",
+      "training_utc_stop": "2002-01-17T22:33:55.815Z",
+      "calibration_jd_interval": [
+        2452292.383333333,
+        2452292.440972222
+      ],
+      "peak_bin_dv_ms": 7.618049839061341,
+      "historical_value_ms": 27,
+      "burn": "jan17"
+    },
+    {
+      "nominal_apo_or_event_utc": "2002-01-28T15:59:59.999Z",
+      "start_model_utc": "2002-01-28T19:39:42.930Z",
+      "modeled_effective_duration_s": 15.0,
+      "effective_dv_ms": 1.0847814662787139,
+      "inertial_dv_ms": [
+        -0.5481270751249386,
+        0.4378435834206107,
+        -0.8274059073720558
+      ],
+      "training_utc_start": "2002-01-27T23:58:55.815Z",
+      "training_utc_stop": "2002-01-29T07:58:55.815Z",
+      "calibration_jd_interval": [
+        2452302.5,
+        2452303.833333333
+      ],
+      "peak_bin_dv_ms": 0.9140581708760499,
+      "historical_value_ms": 1,
+      "burn": "jan28"
+    },
+    {
+      "nominal_apo_or_event_utc": "2002-01-30T20:14:00.000Z",
+      "start_model_utc": "2002-01-30T19:59:22.269Z",
+      "modeled_effective_duration_s": 25.0,
+      "effective_dv_ms": 1.7683839219041861,
+      "inertial_dv_ms": [
+        -1.2296831155379357,
+        0.008732875856148903,
+        -1.2708205488932838
+      ],
+      "training_utc_start": "2002-01-30T19:33:55.815Z",
+      "training_utc_stop": "2002-01-30T20:43:55.815Z",
+      "calibration_jd_interval": [
+        2452305.315972222,
+        2452305.364583333
+      ],
+      "peak_bin_dv_ms": 1.7683839219041861,
+      "historical_value_ms": 2,
+      "burn": "jan30"
+    }
+  ],
+  "atmosphere": {
+    "file": "ACCEL336.TAB",
+    "n": 1199,
+    "utc_first": "2002-01-11T06:59:06Z",
+    "utc_last": "2002-01-11T07:19:04Z",
+    "bias_ms2": 3.729500000000001e-05,
+    "signed_drag_integral_ms": 1.1609858149999999,
+    "bin_sec": 20
+  },
+  "start_mass_kg": 456.0,
+  "end_mass_kg": 434.2085588194727,
+  "same_state_mass_through_all_5": true,
+  "control_source": "no original after 2001-10-29",
+  "model_heldout": {
+    "pos_rmse_km": 317.46288030908045,
+    "pos_median_km": 275.27541809408814,
+    "pos_max_km": 524.0270295157594,
+    "vel_rmse_ms": 280.47007146889456,
+    "vel_median_ms": 243.22601543135627,
+    "vel_max_ms": 465.74483205659476,
+    "n": 995
+  },
+  "components": {
+    "radial": {
+      "rmse_km": 17.904046306449075,
+      "max_abs_km": 40.53178399087898,
+      "within_1km": 109
+    },
+    "downtrack": {
+      "rmse_km": 316.95641179596527,
+      "max_abs_km": 522.9465696647644,
+      "within_1km": 3
+    },
+    "crosstrack": {
+      "rmse_km": 0.8709313523820007,
+      "max_abs_km": 1.7933011032869643,
+      "within_1km": 712
+    }
+  },
+  "post_event_orbits": {
+    "exit": {
+      "first_two_hour_ellipsoid_alt_min_max_km": [
+        200.45756062187684,
+        503.7692467610186
+      ],
+      "inclination_marseq_deg": 93.3647791330259
+    },
+    "jan15": {
+      "first_two_hour_ellipsoid_alt_min_max_km": [
+        417.66932623577395,
+        521.3652922860883
+      ],
+      "inclination_marseq_deg": 93.1109556246205
+    },
+    "jan17": {
+      "first_two_hour_ellipsoid_alt_min_max_km": [
+        390.2073059258996,
+        451.9471142623506
+      ],
+      "inclination_marseq_deg": 93.16647675152593
+    },
+    "jan28": {
+      "first_two_hour_ellipsoid_alt_min_max_km": [
+        389.64436385761246,
+        460.59052801311054
+      ],
+      "inclination_marseq_deg": 93.09304065264061
+    },
+    "jan30": {
+      "first_two_hour_ellipsoid_alt_min_max_km": [
+        386.9906473131232,
+        455.06153869053924
+      ],
+      "inclination_marseq_deg": 93.10664285649955
+    }
+  },
+  "note": "January transition navigation reconstruction. Time-integrated physical candidate, not a retrospective precision orbit determination. Full screened burn-day windows excluded from validation; no daily attitude-control mass telemetry."
+}

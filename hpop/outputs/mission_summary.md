@@ -1,5 +1,7 @@
 # 中国已发射探月航天器统一 HPOP 转移轨道复现报告
 
+> 历史快照：本表及后文记录早期转移段运行，不代表当前完整任务。最新机动账本见 [mission_summary.json](mission_summary.json)；嫦娥五号全任务另见 [ce5_full_summary.json](ce5_full_summary.json)。
+
 ## 一、统一高精度轨道动力学模型（HPOP）配置
 - **星历源**：JPL `de440s.bsp`（地心 EME2000/ICRF 坐标系，包含地球 399、月球 301、太阳 10、金星、火星、木星、土星）
 - **非球形引力场**：地球 EGM96 $8\times 8$ + 月球 LP165P/GRAIL $8\times 8$（无极点奇异 Pines 笛卡尔球谐算法）

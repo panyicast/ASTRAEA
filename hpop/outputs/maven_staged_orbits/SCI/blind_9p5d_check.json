@@ -1,0 +1,71 @@
+{
+  "stage": "MAVEN / 9.5 days after OTM1",
+  "decision": "unchanged model holdout; not flight certification",
+  "source": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf",
+  "reference": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_140922_150101_v1.bsp",
+  "start_utc": "2014-11-19T01:30:08.830Z",
+  "end_utc": "2014-11-28T13:30:08.829Z",
+  "source_state": "Model's predicted state at reconstructed OTM1 cutoff, NO reseed/no fit.",
+  "n": 228,
+  "duration_days": 9.5,
+  "other_events": "OTM2 canceled; next historical OTM Dec 6. No added ad hoc impulses. Safe-mode attitude changes and wheel unloading not resolved.",
+  "position_velocity": {
+    "n": 228,
+    "position_rmse_km": 201.74066768604507,
+    "position_median_km": 109.04334865743105,
+    "position_max_km": 653.2562137682272,
+    "velocity_rmse_ms": 109.98677362439699,
+    "velocity_median_ms": 38.76242065695982,
+    "velocity_max_ms": 516.0062827189026
+  },
+  "after_previous_validation_end": {
+    "n": 62,
+    "position_rmse_km": 338.9718699777914,
+    "position_median_km": 270.5315095579046,
+    "position_max_km": 653.2562137682272,
+    "velocity_rmse_ms": 184.3191095102097,
+    "velocity_median_ms": 94.28088182691029,
+    "velocity_max_ms": 516.0062827189026
+  },
+  "fresh_first_last_utc": [
+    "2014-11-26T00:30:08.829Z",
+    "2014-11-28T13:30:08.829Z"
+  ],
+  "elements_labels": [
+    "a_km",
+    "ecc",
+    "inclination_deg",
+    "RAAN_deg",
+    "arg_peri_deg"
+  ],
+  "direct_flight_prediction_budget_values": [
+    50.0,
+    0.025,
+    0.2,
+    0.04,
+    0.3
+  ],
+  "max_absolute_differences_vs_NAV": [
+    8.645650862744333,
+    0.0006826698987403845,
+    0.00373335952377829,
+    0.010494788929690912,
+    0.10181222152027658
+  ],
+  "all_228_sampled_epochs_inside_each_budget": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "position_within_3km": 0,
+  "first_peri_at_least_1p7days_after_cutoff": {
+    "orbit": 282,
+    "nav_utc": "2014-11-20T21:07:47.000Z",
+    "peri_epoch_offset_s": -12.90450705960393
+  },
+  "worst_abs_peri_timing_s": 170.41159636620432,
+  "sampled_peri_count": 50,
+  "status": "3-sigma and upload clock are flight operational definitions; a single retrospective arc cannot certify 3-sigma prediction or reconstruction. Component maxima in one realization are descriptive checks, not certified dispersion."
+}

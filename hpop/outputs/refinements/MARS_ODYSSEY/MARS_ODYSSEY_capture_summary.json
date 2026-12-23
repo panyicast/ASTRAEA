@@ -1,0 +1,211 @@
+{
+  "mission_id": "MARS_ODYSSEY",
+  "scope": "Primary historical pre-insertion plus initial Mars capture only; no accelerated aerobraking or long-duration extrapolation.",
+  "source": "JPL Horizons -53 Mars 499 Odyssey_merged, ICRF JD TDB km km/s",
+  "source_links": [
+    "https://descanso.jpl.nasa.gov/DPSummary/odyssey_telecom.pdf",
+    "https://descanso.jpl.nasa.gov/evolution/AAS_14-255.pdf",
+    "https://www.jpl.nasa.gov/news/press_kits/odysseyarrival.pdf"
+  ],
+  "calibration_indices": [
+    74,
+    75,
+    77,
+    80
+  ],
+  "holdout_epochs": 115,
+  "excluded_upstream_cruise_calibration_indices": [
+    12,
+    24
+  ],
+  "prepost_reference_role": "Sun- and Mars-centered files use the same parent JPL solution. Any same-time upstream cruise calibration sample is also excluded from the arrival holdouts.",
+  "burn": {
+    "historical_ERT": "2001-10-24T02:26:19Z",
+    "estimated_SCET_start": "2001-10-24T02:17:49Z",
+    "SCET_basis": "ERT less approximate 8m30s one-way light time; not precise telemetry ignition",
+    "duration_s": 1218.094531851857,
+    "historical_dv_ms": 1433,
+    "modeled_dv_ms": 1433.7903397643909,
+    "nominal_main_thrust_n": 695,
+    "effective_mean_thrust_n": 686.4793932263502,
+    "initial_mass_kg": 728.00174067,
+    "end_mass_kg": 459.01643176715913,
+    "orientation_sweep_fraction_change": -0.006150460381366959,
+    "training_objectives": [
+      1231.288396808979,
+      56.40203081816506,
+      3.8939059613750087,
+      3.893572213427059
+    ],
+    "optimizer_converged": true,
+    "estimated_angular_bias_parameters": [
+      -0.005929187055706764,
+      -2.035576721921386e-05
+    ],
+    "estimated_delta_v_minus_mission_history_ms": 0.7903397643909569,
+    "effective_start_utc": "2001-10-24T02:17:50.395Z",
+    "effective_end_utc": "2001-10-24T02:38:08.489Z",
+    "nominal_telecom_duration_s": 1184.0,
+    "historical_attitude_quadratic_coefficients": [
+      [
+        0.3318265884653187,
+        0.9074780310384748,
+        0.25722572142587397
+      ],
+      [
+        0.3326316592397785,
+        -0.29137216002220256,
+        0.6170959875535142
+      ],
+      [
+        -0.09021274869568971,
+        -0.24712297904263877,
+        -0.13717842589468293
+      ]
+    ],
+    "calibration_minute_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      45,
+      46,
+      50,
+      51,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "relative_thrust_slope": -0.0005354088265338235,
+    "direction_fit_method": "Quadratic inertial attitude from four archived minute intervals; two common orientation offsets, one bounded common scale on the quadratic angular sweep, and integrated DV estimated within the envelope of two stated sources (published nominal 1433 m/s; integrated minute-ephemeris nongrav. impulse approximately 1434 m/s), allowing 1432.5 to 1434.5 m/s from three early postburn hourly rows. The last calibration row also constrains orbital energy. Duration estimated from edge intervals; linear thrust trend. No state resets.",
+    "excluded_minute_indices_including_source_audit": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ]
+  },
+  "handoff": {
+    "utc": "2001-10-23T23:58:55.817Z",
+    "heliocentric_minus_mars_minus_mci_norm_km": 0.0,
+    "mass_jump_kg": 0,
+    "relative_to_old_primary_at_join_km": 10012.231502872039
+  },
+  "same_holdout_baseline": {
+    "n": 115,
+    "position_rmse_km": 21622.968085904948,
+    "position_median_km": 12189.263402836285,
+    "position_max_km": 43809.074908264585,
+    "velocity_rmse_ms": 1151.3702221677265,
+    "velocity_median_ms": 16.526651059761175,
+    "velocity_max_ms": 5296.123695913133
+  },
+  "same_holdout_model": {
+    "n": 115,
+    "position_rmse_km": 2.960274452224825,
+    "position_median_km": 2.160703638061374,
+    "position_max_km": 6.075031476415621,
+    "velocity_rmse_ms": 0.17388675709090493,
+    "velocity_median_ms": 0.006342285032186187,
+    "velocity_max_ms": 0.7326217873156122
+  },
+  "preburn_model_holdout": {
+    "n": 72,
+    "position_rmse_km": 2.066685698282291,
+    "position_median_km": 2.03277518437121,
+    "position_max_km": 5.135092265051091,
+    "velocity_rmse_ms": 0.012790843214005762,
+    "velocity_median_ms": 0.002882386224211787,
+    "velocity_max_ms": 0.0826246403725871
+  },
+  "postburn_model_holdout": {
+    "n": 43,
+    "position_rmse_km": 4.035439493375969,
+    "position_median_km": 3.4160929205512627,
+    "position_max_km": 6.075031476415621,
+    "velocity_rmse_ms": 0.2838862319328343,
+    "velocity_median_ms": 0.12636798423169737,
+    "velocity_max_ms": 0.7326217873156122
+  },
+  "unseen_after_last_calibration": {
+    "n": 40,
+    "position_rmse_km": 4.100486750278239,
+    "position_median_km": 3.487689712200372,
+    "position_max_km": 6.075031476415621,
+    "velocity_rmse_ms": 0.26916142991001213,
+    "velocity_median_ms": 0.12313073546459227,
+    "velocity_max_ms": 0.7326217873156122
+  },
+  "capture_cutoff_osculating": {
+    "hp_km": 276.1845597710558,
+    "period_h": 18.660911250718176,
+    "inclination_icrf_deg": 125.56640647957722
+  },
+  "second_passage": {
+    "utc": "2001-10-24T21:04:53.491Z",
+    "alt_km": 276.6803066066923,
+    "geodetic_height_IAU_km": 293.73944905330745
+  },
+  "sparse_reference_cubic_near_second_passage_km": 284.5466668517661,
+  "physical_flight_requirement": "Historical design 300 km altitude at second passage, +/-25 km (3 sigma). Single deterministic reconstruction cannot establish a covariance/3 sigma.",
+  "new_minute_reference_holdouts": {
+    "n": 84,
+    "position_rmse_km": 3.4904132256765585,
+    "position_median_km": 3.2386166233431357,
+    "position_max_km": 4.904033122946989,
+    "velocity_rmse_ms": 0.9315254192887206,
+    "velocity_median_ms": 0.9451976074090416,
+    "velocity_max_ms": 1.5349288797656049
+  },
+  "calibration_reference_inputs": [
+    "moi_1min.txt",
+    "horizons_mars_arr_1h.txt"
+  ],
+  "second_passage_101min_all_withheld": {
+    "n": 101,
+    "position_rmse_km": 1.7368061719459094,
+    "position_median_km": 1.433330144794577,
+    "position_max_km": 2.6191809687467025,
+    "velocity_rmse_ms": 0.8078857445987394,
+    "velocity_median_ms": 0.7540285912815704,
+    "velocity_max_ms": 1.3949701863849107
+  },
+  "actual_second_passage_from_minute_reference": {
+    "utc": "2001-10-24T21:04:53.229Z",
+    "alt_km": 276.20324643852655,
+    "model_minus_reference_alt_km": 0.4770601681657354,
+    "model_minus_reference_seconds": 0.26249681758054066,
+    "geodetic_height_IAU_km": 293.2627500560834
+  },
+  "capture_period_common_high_altitude_epoch": {
+    "utc": "2001-10-24T07:58:55.817Z",
+    "model_hours": 18.59933967917621,
+    "reference_hours": 18.599337560704193,
+    "role": "calibration (not holdout)"
+  }
+}

@@ -1,0 +1,92 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+*******************************************************************************
+ Revised: Jan 13, 2026      ExoMars16 TGO Spacecraft  / (Sun & Mars)       -143
+                http://exploration.esa.int/mars/46475-trace-gas-orbiter/
+      http://gizmodo.com/the-exomars-launch-was-a-resounding-success-1764722159
+
+ ExoMars was successfully launched March 14, 2016 @ 09:31 UTC from the
+ Baikonur Cosmodrome in Kazakhstan.
+
+ BACKGROUND
+  Mission objective is to search for evidence of methane and other trace 
+  atmospheric gases that could be signatures of active biological or geological
+  processes, and to test technologies for future ESA contributions to Mars
+  missions.
+
+  The Trace Gas Orbiter (TGO) and Schiaparelli lander will be launched together
+  in March 2016 on a Roscosmos Proton rocket. Cruise phase will be 7 months, 
+  with arrival at Mars on 2016-Oct-19. 
+
+  Three days before reaching the atmosphere of Mars, Schiaparelli will be 
+  ejected from TGO. Schiaparelli will then coast towards Mars, enter the 
+  Martian atmosphere at 21,000 km/h, decelerate using atmospheric drag and a 
+  parachute, then brake with a thruster system before landing. 
+
+  Schiaparelli surface communications will be supported by Mars Express (ESA)
+  and relay through NASA's MRO, Maven, and Odyssey spacecraft. 
+
+  NOTE: 2016-Oct-19
+   The Schiaparelli lander was destroyed on impact due to malfunction during
+   the landing phase and is not functional.
+
+  The ExoMars-2016 orbiter was inserted into an elliptical Martian orbit and 
+  will later aerobrake to a circular ~400-km altitude, 74 degree inclination 
+  orbit during Jan-Dec 2017, from which it will conduct its science mission 
+  from December 2017-2022.
+
+ PHYSICAL CHARACTERISTICS
+  Orbiter
+   3.2 x 2 x 2 meters, with solar panels 17.5 m tip-to-tip
+  Launch mass 
+   4332 kg (includes 112 kg science payload, 600 kg Schiaparelli lander)
+  Propulsion
+   Bipropellant, 424 N main engine
+  Power
+   * 2000 Watts from solar panels
+   * Two lithium-ion batteries for eclipses 
+   * 5100 Wh total capacity.
+
+  Communications
+   * 65 W X-band 2.2-m high-gain antenna, 
+   * 3 low-gain antennas 
+   * Electra UHF band transceivers (NASA)
+   * One helix antenna for Mars surface communications
+
+ SCIENCE INSTRUMENTS
+   * Atmospheric Chemistry Suite (ACS); 
+   * Colour and Stereo Surface Imaging System (CaSSIS); 
+   * Fine Resolution Epithermal Neutron Detector (FREND); 
+   * Nadir and Occultation for Mars Discovery (NOMAD)
+
+ TRAJECTORY 
+  From ESA (data-fit through 2025-Jun-21, short-term predicts, then 
+  reference trajectory after 2025-Oct-21):
+
+ Name                                     Start (TDB)        Stop (TDB)
+ ------------------------------------  -----------------  -----------------
+ fsp_048_01_20160314_20181231_v02      2016-Mar-14 08:14  2018-Nov-20 23:38
+ fsp_065_01_20181120_20190429_v02      2018-Nov-20 23:38  2019-Mar-18 18:41
+ fsp_082_01_20190318_20190903_v02      2019-Mar-18 18:41  2019-Jul-16 23:51
+ fsp_099_01_20190716_20191228_v01      2019-Jul-16 23:51  2019-Nov-11 23:53
+ fsp_116_01_20191111_20200425_v01      2019-Nov-11 23:53  2020-Mar-09 23:48
+ fsp_133_01_20200309_20200822_v01      2020-Mar-09 23:48  2020-Jul-06 23:33
+ fsp_150_01_20200706_20201219_v01      2020-Jul-06 23:33  2020-Nov-02 22:29
+ fsp_167_01_20201102_20210417_v01      2020-Nov-02 22:29  2021-Mar-01 23:55
+ fsp_184_01_20210301_20211002_v01      2021-Mar-01 23:55  2021-Apr-27 23:52
+ fsp_201_01_20210628_20211211_v01      2021-Jun-28 23:59  2021-Oct-25 23:54
+ fsp_218_01_20211025_20220409_v01      2021-Oct-25 23:54  2022-Feb-21 23:50
+ fsp_235_01_20220221_20220806_v01      2022-Feb-21 23:50  2022-May-28 00:00
+ fsp_252_01_20220620_20221203_v01      2022-Jun-20 23:59  2022-Sep-26 22:57
+ fsp_267_01_20221004_20230318_v01      2022-Oct-04 21:48  2023-Jan-24 12:26
+ fsp_284_01_20230124_20230805_v01      2023-Jan-24 12:26  2023-May-27 00:00
+ fsp_301_01_20230527_20231111_v01      2023-May-27 00:00  2023-Sep-25 12:37
+ fsp_318_01_20230925_20240309_v01      2023-Sep-25 12:37  2023-Jan-13 00:00
+ fsp_335_01_20240113_20240706_v01      2024-Jan-13 00:00  2024-May-20 22:46
+ fsp_352_01_20240520_20241102_v01      2024-May-20 22:46  2024-Sep-16 22:51
+ fsp_369_01_20240916_20250301_v01      2024-Sep-16 22:51  2024-Dec-30 23:36
+ fsp_384_01_20241230_20250621_v01      2024-Dec-30 23:36  2025-Jun-21 16:14
+  long-term predicts:
+ flp_011_01_20250203_20390104_v01      2025-Jun-21 16:14  2039-Jan-04 06:29
+*******************************************************************************

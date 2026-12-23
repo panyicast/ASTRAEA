@@ -1,4 +1,4 @@
-"""Local HTTP server for ASTRAEA (星轨志) 3D WebUI."""
+"""Local HTTP server for ASTRAEA (星槎纪年) 3D WebUI."""
 
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve ASTRAEA (星轨志) — Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas 3D WebUI.")
+    parser = argparse.ArgumentParser(description="Serve ASTRAEA (星槎纪年) — Archival Spacecraft Trajectory Reconstruction & Ephemeris Atlas 3D WebUI.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
     parser.add_argument("--no-browser", action="store_true", help="Do not auto-open browser")
@@ -97,7 +97,7 @@ def main() -> None:
     browser_host = "127.0.0.1" if args.host in ("0.0.0.0", "::") else args.host
     url = f"http://{browser_host}:{args.port}/"
     with ReusableThreadingTCPServer((args.host, args.port), handler) as httpd:
-        print(f"Serving ASTRAEA (星轨志) 3D WebUI at {url} (dir: {webui_dir})")
+        print(f"Serving ASTRAEA (星槎纪年) 3D WebUI at {url} (dir: {webui_dir})")
         print("Press Ctrl+C to stop.")
         if not args.no_browser:
             threading.Timer(0.25, webbrowser.open, args=(url,)).start()

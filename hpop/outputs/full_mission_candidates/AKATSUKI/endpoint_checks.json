@@ -1,0 +1,68 @@
+{
+  "departure_backcast": {
+    "separation_utc": "2010-05-20T22:25:51Z",
+    "anchor_utc": "2010-05-21T00:51:00.010Z",
+    "backpropagation_s": 8709.010036110878,
+    "method": "Earth-centered DOP853 7D, EGM96 8x8, Moon + Sun/planets, SRP and 1PN. No post-separation orbital correction reported in JAXA critical-phase report. Engine-off free flight only; neither launch stack nor an observation.",
+    "model_geocentric_altitude_at_separation_km": 421.87727309071306,
+    "model_osculating": [
+      -21533.213641908325,
+      1.31001728622299,
+      31.483317910920537
+    ],
+    "actual_JAXA_injection_a_km_e_i_deg": [
+      -21533.2,
+      1.31001,
+      31.537
+    ],
+    "model_minus_injection_report": [
+      -0.013641908324643737,
+      7.2862229900660935e-06,
+      -0.05368208907946226
+    ],
+    "note": "JAXA lists injection a/e/i without complete six-state, epoch or equator convention on this table. Differences are a sanity check only, not an independent meter-level separation truth. Backcast not promoted.",
+    "same_duration_adjacent_known_interval_validation": {
+      "n": 30,
+      "position_rmse_km": 0.0012002776081668136,
+      "velocity_rmse_ms": 0.00035555648578509036
+    }
+  },
+  "no_reset_capture_extension": {
+    "model_state_reset": false,
+    "sun_to_venus_coordinates_only": true,
+    "model_contact_surface": false,
+    "phases": [
+      {
+        "phase": "approach",
+        "utc": "2015-12-06T23:51:28.999Z",
+        "altitude_km": 12784.835376149553,
+        "position_error_km": 16495.99706727484,
+        "velocity_error_ms": 4903.409304651632,
+        "c3_km2_s2": 2.4702092815337338,
+        "osculating_peri_alt_km": 249.12851104942456,
+        "osculating_apo_alt_km": null
+      },
+      {
+        "phase": "VOI-R1",
+        "utc": "2015-12-07T00:11:57.000Z",
+        "altitude_km": 6563.002201086837,
+        "position_error_km": 19057.786469599483,
+        "velocity_error_ms": 9173.028112461507,
+        "c3_km2_s2": 0.6945533129378347,
+        "osculating_peri_alt_km": 448.00437491154935,
+        "osculating_apo_alt_km": null
+      },
+      {
+        "phase": "postburn",
+        "utc": "2015-12-07T02:04:59.999Z",
+        "altitude_km": 22922.66169262807,
+        "position_error_km": 9321.027628327029,
+        "velocity_error_ms": 946.2171493989565,
+        "c3_km2_s2": 0.6946436219493144,
+        "osculating_peri_alt_km": 448.0074976033302,
+        "osculating_apo_alt_km": null
+      }
+    ],
+    "conclusion": "A continuous execution with the four-year endpoint and locally inferred finite thrust has a nonzero arrival geometry error. Do not replace this state by navigation data or claim capture precision."
+  }
+}

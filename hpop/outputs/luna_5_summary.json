@@ -10,7 +10,7 @@
   "horizons_id": null,
   "center": "earth",
   "launch_utc": "1965-05-09T07:49:37Z",
-  "trajectory_start_utc": "1965-05-09T08:55:00.000Z",
+  "trajectory_start_utc": "1965-05-09T08:54:59.999Z",
   "end_utc": "1965-05-12T19:09:59.999Z",
   "total_tof_days": 3.43,
   "initial_mass_kg": 1476.0,
@@ -25,7 +25,7 @@
   "orbit_type_en": "Ye-6 Soft-Landing Attempt + Hard Impact Near Copernicus",
   "description_cn": "苏联 Ye-6 No.10 月面软着陆探测器（1,476 kg），1965-05-09 发射并完成中途修正。临近月球时因陀螺仪漂移导致探测器失控旋转，主制动发动机 KTDU-5A 未能正常点火，于 1965-05-12 19:10 UTC 硬撞击月球哥白尼环形山附近（约 8°N, 23°W）。",
   "notes": "JPL Horizons / NAIF PDS / NSSDCA 排查结论：该苏联早期探月任务无公开实测 SPK 星历，降级为基于 DE440s N 体 HPOP 与历史飞行公报、NSSDCA 及轨道根数基准定量对照。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [],
   "benchmarks": [
     {

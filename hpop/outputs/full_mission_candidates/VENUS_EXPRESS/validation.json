@@ -1,0 +1,356 @@
+{
+  "mission_id": "VENUS_EXPRESS",
+  "status": "partial_not_eligible_for_primary",
+  "complete_dynamics": false,
+  "interpretation": "All trajectory rows are from one forward HPOP propagation. Anchor and real event profiles were the only trajectory calibration inputs. Held-out vectors are from the final ESA orbit product, not independent radio tracking. No numerical RMSE acceptance defined by ESA was found.",
+  "coverage": {
+    "begin": "2006-04-24T05:48:43.723240Z",
+    "end": "2006-08-18T00:00:00Z",
+    "days": 115.75782724632572,
+    "samples": 16672,
+    "tracked_source_last_day": "2014-12-04",
+    "last_carrier_day": "2015-01-19"
+  },
+  "same_epoch_legacy_overlap": {
+    "baseline": {
+      "n": 2949,
+      "pos_rmse_km": 27941.386276577887,
+      "pos_median_km": 18029.187873448056,
+      "pos_max_km": 58723.61399941501,
+      "vel_rmse_ms": 3767.7631435824087,
+      "vel_median_ms": 1182.5231568951722,
+      "vel_max_ms": 10420.381936386237
+    },
+    "candidate": {
+      "n": 2949,
+      "pos_rmse_km": 36.42380446765069,
+      "pos_median_km": 2.7227527047576676,
+      "pos_max_km": 270.7673869752158,
+      "vel_rmse_ms": 13.04566391275364,
+      "vel_median_ms": 0.15680247642551268,
+      "vel_max_ms": 225.91993619516867
+    }
+  },
+  "all_outside_calibration_epochs": {
+    "n": 16664,
+    "pos_rmse_km": 183.72687198420016,
+    "pos_median_km": 63.33746042583971,
+    "pos_max_km": 1155.9409383242782,
+    "vel_rmse_ms": 68.82858703934734,
+    "vel_median_ms": 3.788443651677422,
+    "vel_max_ms": 956.9438337432249
+  },
+  "preanchor_retrodiction": {
+    "n": 1832,
+    "pos_rmse_km": 46.16483792271462,
+    "pos_median_km": 18.25818822524974,
+    "pos_max_km": 270.7673869752158,
+    "vel_rmse_ms": 16.537049313597866,
+    "vel_median_ms": 1.146476998526472,
+    "vel_max_ms": 225.91993619516867
+  },
+  "postanchor_free_propagation": {
+    "n": 14832,
+    "pos_rmse_km": 194.06623125734777,
+    "pos_median_km": 77.89082422571627,
+    "pos_max_km": 1155.9409383242782,
+    "vel_rmse_ms": 72.72372880692083,
+    "vel_median_ms": 4.715801019958191,
+    "vel_max_ms": 956.9438337432249
+  },
+  "last_14_days_unfitted": {
+    "n": 2017,
+    "pos_rmse_km": 114.50909888961976,
+    "pos_median_km": 79.80754104003728,
+    "pos_max_km": 557.6652110722123,
+    "vel_rmse_ms": 38.840634091404276,
+    "vel_median_ms": 3.5958058515525866,
+    "vel_max_ms": 451.4054434657258
+  },
+  "weekly": {
+    "2006-04-24T05:48:44": {
+      "n": 1005,
+      "pos_rmse_km": 62.0321714961316,
+      "pos_median_km": 35.49933659805516,
+      "pos_max_km": 270.7673869752158,
+      "vel_rmse_ms": 22.21981539842398,
+      "vel_median_ms": 1.8962918689645503,
+      "vel_max_ms": 225.91993619516867
+    },
+    "2006-05-01T05:48:44": {
+      "n": 1005,
+      "pos_rmse_km": 6.077782197150659,
+      "pos_median_km": 0.343695219237765,
+      "pos_max_km": 50.187967497530465,
+      "vel_rmse_ms": 2.189178544310636,
+      "vel_median_ms": 0.01920144114737775,
+      "vel_max_ms": 40.798357206741926
+    },
+    "2006-05-08T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 3.620055622043816,
+      "pos_median_km": 1.8778976144751058,
+      "pos_max_km": 20.151257999875106,
+      "vel_rmse_ms": 1.299070106588771,
+      "vel_median_ms": 0.09847507126262012,
+      "vel_max_ms": 15.966826139810209
+    },
+    "2006-05-15T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 16.52917050398513,
+      "pos_median_km": 9.166711153995148,
+      "pos_max_km": 80.02466258026799,
+      "vel_rmse_ms": 6.269022331521733,
+      "vel_median_ms": 0.5124898856486135,
+      "vel_max_ms": 65.44173950774845
+    },
+    "2006-05-22T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 33.7832364800768,
+      "pos_median_km": 18.943588993704225,
+      "pos_max_km": 130.07400572914472,
+      "vel_rmse_ms": 13.027467098984896,
+      "vel_median_ms": 1.0478761151131324,
+      "vel_max_ms": 108.25007420334347
+    },
+    "2006-05-29T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 39.87472213053639,
+      "pos_median_km": 22.48227402608692,
+      "pos_max_km": 135.13572010635346,
+      "vel_rmse_ms": 15.463497952892263,
+      "vel_median_ms": 1.2557356983483678,
+      "vel_max_ms": 111.72664311169342
+    },
+    "2006-06-05T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 40.27652080872884,
+      "pos_median_km": 22.099458777235625,
+      "pos_max_km": 142.10066978144047,
+      "vel_rmse_ms": 15.732529687629368,
+      "vel_median_ms": 1.2605504279904665,
+      "vel_max_ms": 111.72026026178379
+    },
+    "2006-06-12T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 46.97059804911909,
+      "pos_median_km": 20.740149863353935,
+      "pos_max_km": 281.92061573111556,
+      "vel_rmse_ms": 18.064987161119532,
+      "vel_median_ms": 1.2695987551935288,
+      "vel_max_ms": 233.06031761709679
+    },
+    "2006-06-19T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 154.83862093883448,
+      "pos_median_km": 84.47487541462058,
+      "pos_max_km": 663.930506941272,
+      "vel_rmse_ms": 59.59720267328126,
+      "vel_median_ms": 4.7359401236257845,
+      "vel_max_ms": 547.027800149394
+    },
+    "2006-06-26T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 255.94193127655257,
+      "pos_median_km": 146.1159671139173,
+      "pos_max_km": 952.631737902194,
+      "vel_rmse_ms": 98.0114812876425,
+      "vel_median_ms": 7.984822528372304,
+      "vel_max_ms": 746.4034997964496
+    },
+    "2006-07-03T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 325.6578002801556,
+      "pos_median_km": 189.89643333795857,
+      "pos_max_km": 1128.9976220025624,
+      "vel_rmse_ms": 124.06441804196308,
+      "vel_median_ms": 10.288314200474971,
+      "vel_max_ms": 921.6216704308451
+    },
+    "2006-07-10T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 349.096728892709,
+      "pos_median_km": 207.74807492609165,
+      "pos_max_km": 1155.9409383242782,
+      "vel_rmse_ms": 132.15766359302168,
+      "vel_median_ms": 11.200909496520204,
+      "vel_max_ms": 956.9438337432249
+    },
+    "2006-07-17T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 328.9211090861376,
+      "pos_median_km": 200.88042443733303,
+      "pos_max_km": 1125.9907183052617,
+      "vel_rmse_ms": 123.22226583972306,
+      "vel_median_ms": 10.639295597621075,
+      "vel_max_ms": 932.5712523411449
+    },
+    "2006-07-24T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 272.94804904771644,
+      "pos_median_km": 172.23780739718683,
+      "pos_max_km": 965.9362435376898,
+      "vel_rmse_ms": 100.4341774791636,
+      "vel_median_ms": 8.943223798298606,
+      "vel_max_ms": 776.9382994219891
+    },
+    "2006-07-31T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 187.17429119145493,
+      "pos_median_km": 125.26205159949421,
+      "pos_max_km": 694.2630037630165,
+      "vel_rmse_ms": 66.30420297405014,
+      "vel_median_ms": 6.263875220996274,
+      "vel_max_ms": 550.7833747706497
+    },
+    "2006-08-07T05:48:44": {
+      "n": 1008,
+      "pos_rmse_km": 104.14540606286141,
+      "pos_median_km": 81.1144956375962,
+      "pos_max_km": 392.0581601710592,
+      "vel_rmse_ms": 32.89153634524745,
+      "vel_median_ms": 3.5563966777012563,
+      "vel_max_ms": 323.3361534465143
+    },
+    "2006-08-14T05:48:44": {
+      "n": 542,
+      "pos_rmse_km": 50.03199962656803,
+      "pos_median_km": 50.70757594440426,
+      "pos_max_km": 101.42950755680647,
+      "vel_rmse_ms": 7.691036745178295,
+      "vel_median_ms": 1.528240380661479,
+      "vel_max_ms": 85.9407404762582
+    }
+  },
+  "physical": {
+    "peri": {
+      "reference_count": 103,
+      "model_count": 103,
+      "reference_alt_km": [
+        249.87144907581114,
+        362.2910388594346
+      ],
+      "model_alt_km": [
+        249.87018784670363,
+        365.8217041254966
+      ],
+      "reference_period_h_range": [
+        24.00533047094941,
+        24.00838425235616
+      ],
+      "model_period_h_range": [
+        24.00648130365699,
+        24.007134454299102
+      ],
+      "model_all_peri_in_thermal_band_250_400": false
+    },
+    "apo": {
+      "reference_count": 103,
+      "model_count": 103,
+      "reference_alt_km": [
+        66461.817961862,
+        66577.43728918076
+      ],
+      "model_alt_km": [
+        66461.02799462422,
+        66577.42843946483
+      ],
+      "reference_period_h_range": [
+        24.005297257279356,
+        24.00842279934221
+      ],
+      "model_period_h_range": [
+        24.006480727420033,
+        24.00712783479882
+      ],
+      "model_all_peri_in_thermal_band_250_400": null
+    }
+  },
+  "source_overlap_ORVV_minus_final_ORVM": {
+    "ORVV_T19_060409211524_00039.BSP": {
+      "n": 26,
+      "pos_rmse_km": 4.5128972552022013e-07,
+      "pos_median_km": 3.842802592469237e-07,
+      "pos_max_km": 7.017681145774975e-07,
+      "vel_rmse_ms": 0.00043717992148780153,
+      "vel_median_ms": 0.0004349478823435416,
+      "vel_max_ms": 0.0007080897980862809
+    },
+    "ORVV_T19_060501000000_00048.BSP": {
+      "n": 125,
+      "pos_rmse_km": 5.202954660299438e-07,
+      "pos_median_km": 4.3888787133673735e-07,
+      "pos_max_km": 1.951018047792981e-06,
+      "vel_rmse_ms": 0.0005099188330890275,
+      "vel_median_ms": 0.00045098789925718724,
+      "vel_max_ms": 0.0015887968886255368
+    },
+    "ORVV_T19_060601000000_00054.BSP": {
+      "n": 121,
+      "pos_rmse_km": 4.965331320894666e-07,
+      "pos_median_km": 4.544216288588445e-07,
+      "pos_max_km": 1.2497711624756502e-06,
+      "vel_rmse_ms": 0.0005118310791302438,
+      "vel_median_ms": 0.0004502541583985662,
+      "vel_max_ms": 0.0015567193897720376
+    }
+  },
+  "source_transitions": [
+    {
+      "utc": "2005-11-12T12:03:27.675Z",
+      "left_center": 399,
+      "right_center": 10,
+      "first_order_closure_position_km": 1.3091274742003514,
+      "velocity_change_over_0p2s_ms": 0.0013180690785587845
+    },
+    {
+      "utc": "2006-04-09T21:14:19.381Z",
+      "left_center": 10,
+      "right_center": 299,
+      "first_order_closure_position_km": 0.9509745443717027,
+      "velocity_change_over_0p2s_ms": 0.0026133505587302578
+    },
+    {
+      "utc": "2008-03-16T19:35:30.001Z",
+      "left_center": 299,
+      "right_center": 299,
+      "first_order_closure_position_km": 3.263182041802208e-07,
+      "velocity_change_over_0p2s_ms": 0.01351875128035695
+    },
+    {
+      "utc": "2009-10-30T00:35:52.001Z",
+      "left_center": 299,
+      "right_center": 299,
+      "first_order_closure_position_km": 1.6308675325290725e-06,
+      "velocity_change_over_0p2s_ms": 0.03204997312730157
+    },
+    {
+      "utc": "2011-09-18T04:25:08.000Z",
+      "left_center": 299,
+      "right_center": 299,
+      "first_order_closure_position_km": 1.7033923774690727e-06,
+      "velocity_change_over_0p2s_ms": 0.16433002704092256
+    },
+    {
+      "utc": "2013-07-04T04:46:28.000Z",
+      "left_center": 299,
+      "right_center": 299,
+      "first_order_closure_position_km": 1.5580006629357595e-06,
+      "velocity_change_over_0p2s_ms": 0.21130817027499438
+    }
+  ],
+  "next_unclassified_acceleration": {
+    "utc": "2006-08-18T02:10:00.003Z",
+    "residual_ms2": 0.00386013476783793
+  },
+  "event_screen_note": "60 s grid and 1 s central differences, gravity-subtracted acceleration >0.003 m/s^2 (not a quality threshold); threshold is not proof of zero omitted maneuvers. First unresolved signal after commissioning is not modeled or automatically interpreted as thrust.",
+  "exclusions": [
+    "Earth launch and launch vehicle arc before validated spacecraft ephemeris",
+    "Earlier cruise, capture and lowering not reconciled by this single accepted state/force sequence; prior continuous 35-day experiment worsened position residual",
+    "After August 2006: repeat orbit maintenance, attitude control, variable area, 2014 aerobraking and drag-history gaps; a spacecraft state is not a thrust execution log",
+    "No Doppler-constrained terminal states after 2014-12-04 found; intermittent Jan 2015 carrier is neither a 6D trajectory nor an atmospheric-entry observation"
+  ],
+  "verified_model_file": "trajectory_model.csv",
+  "source": "https://naif.jpl.nasa.gov/pub/naif/VEX/kernels/spk/ORVM_T19___________00001.BSP",
+  "source_hash": "6b422c694f96bd33c2104de04433c2853e2aacd3d07205f10c6ac490ab512dc9"
+}

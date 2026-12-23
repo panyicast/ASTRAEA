@@ -7,7 +7,7 @@
   "cospar_id": "2009-011A",
   "horizons_id": "-227",
   "center": "sun",
-  "launch_utc": "2009-03-07T23:58:53.814Z",
+  "launch_utc": "2009-03-07T03:49:57Z",
   "end_utc": "2018-11-05T23:58:50.817Z",
   "total_tof_days": 3530.0,
   "initial_mass_kg": 1052.4,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 7462.99,
     "arc_vel_rmse_ms": 0.568,
     "arc_vel_max_ms": 1.859
-  }
+  },
+  "launch_source": "papers/research/solar_l1_l2_modern.md",
+  "trajectory_start_utc": "2009-03-07T23:58:53.814Z",
+  "trajectory_end_utc": "2018-11-05T23:58:50.817Z"
 }

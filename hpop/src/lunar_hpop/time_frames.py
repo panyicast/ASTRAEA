@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 import math
 import numpy as np
 
-from .constants import JD_J2000, SECONDS_PER_DAY, TT_MINUS_TAI
+from .constants import GM_EARTH, GM_MOON, JD_J2000, SECONDS_PER_DAY, TT_MINUS_TAI
 
 # Complete IERS Bulletin C 72 leap seconds (TAI - UTC) table valid 1972-01-01 through 2026+
 # Primary sources: IERS Leap_Second.dat / Bulletin C 72, USNO tai-utc.dat
@@ -419,7 +419,7 @@ def eme2000_to_synodic(
     y_hat = np.cross(z_hat, x_hat)
     rot = np.vstack((x_hat, y_hat, z_hat))
     if center == "emb":
-        mu_ratio = 4902.800118 / (398600.435507 + 4902.800118)
+        mu_ratio = GM_MOON / (GM_EARTH + GM_MOON)
         r_rel = r_sc - mu_ratio * r_moon
     else:
         r_rel = r_sc

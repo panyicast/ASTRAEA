@@ -552,7 +552,18 @@ export const EXACT_EN = {
   "电喷雾低推力电推进系统 (Electrospray)": "Electrospray Low-Thrust Electric Propulsion System",
   "超小型固体反推火箭 (500 N, Isp 270 s)": "Micro Solid Retro-Rocket (500 N, Isp 270 s)",
 
-  // Maneuver Names (Mars Wave 2 & Lunar Waves 1-4)
+  // Maneuver Names (Mars Wave 2 & Lunar Waves 1-4 & Chang'e / DRO Full-Lifecycle)
+  "2011 近日点调相点火": "2011 Perigee Phasing Burn",
+  "环月圆化修正机动 1": "Lunar Orbit Circularization Trim 1",
+  "环月圆化修正机动 2": "Lunar Orbit Circularization Trim 2",
+  "虹湾近距成像降轨机动": "Sinus Iridum Close-Imaging Descent Burn",
+  "虹湾成像后恢复 100 km 轨机动": "Post-Sinus Iridum Imaging 100 km Orbit Recovery Burn",
+  "环月逃逸赴日地 L2 机动": "Lunar Escape Burn to Sun-Earth L2",
+  "日地 L2 轨道维持机动": "Sun-Earth L2 Station-Keeping Burn",
+  "离日地 L2 赴图塔蒂斯机动": "Sun-Earth L2 Departure Burn to Toutatis",
+  "周期缩减/近月修正机动 (PRM)": "Period Reduction / Perilune Correction Maneuver (PRM)",
+  "日地 L2 规避机动": "Sun-Earth L2 Avoidance Maneuver",
+  "日地 L2 Halo 入轨机动": "Sun-Earth L2 Halo Orbit Insertion Burn",
   "02-12 摄影轨重构 (55×1,847 km)": "02-12 Photographic Orbit Reconfiguration (55×1,847 km)",
   "06-09 超低近月高清成像轨 (25×244 km)": "06-09 Ultra-Low Perilune High-Res Imaging Orbit (25×244 km)",
   "06-13 抬升科学工作轨 (181×299 km)": "06-13 Science Working Orbit Raise (181×299 km)",
@@ -1301,6 +1312,8 @@ export function translateDataStringToEn(raw) {
   s = s.replace(/^全周期覆盖至 (.+)$/, "Full-lifecycle coverage to $1");
   s = s.replace(/^环月段覆(?:盖)?至 (.+)$/, "Lunar orbit arc covered to $1");
   s = s.replace(/^精准覆(?:盖)?至 (.+)$/, "Precisely covered to $1");
+  s = s.replace(/^地心距 (.+)$/, "Geocentric dist. $1");
+  s = s.replace(/^月心距 (.+?) \(绕飞 ([^)]+)\)$/, "Selenocentric dist. $1 ($2 orbit)");
   s = s.replace(/^覆盖至 (.+)$/, "Covered to $1");
   return s;
 }

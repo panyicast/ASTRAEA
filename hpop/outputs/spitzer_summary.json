@@ -7,7 +7,7 @@
   "cospar_id": "2003-038A",
   "horizons_id": "-79",
   "center": "sun",
-  "launch_utc": "2003-08-25T23:58:55.817Z",
+  "launch_utc": "2003-08-25T05:35:39Z",
   "end_utc": "2020-01-28T23:58:50.815Z",
   "total_tof_days": 6000.0,
   "initial_mass_kg": 950.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 38663.63,
     "arc_vel_rmse_ms": 1.459,
     "arc_vel_max_ms": 7.357
-  }
+  },
+  "launch_source": "papers/research/solar_helio_early.md",
+  "trajectory_start_utc": "2003-08-25T23:58:55.817Z",
+  "trajectory_end_utc": "2020-01-28T23:58:50.815Z"
 }

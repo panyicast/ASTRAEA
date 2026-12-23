@@ -1,0 +1,51 @@
+{
+  "numerical_refinement": {
+    "original_rtol": 2e-11,
+    "original_max_step_s": 1800,
+    "tighter_rtol": 3e-13,
+    "tighter_max_step_s": 900,
+    "original_vs_tighter": {
+      "n": 16672,
+      "pos_rmse_km": 3.5031410429187373,
+      "pos_median_km": 1.5356144276741581,
+      "pos_max_km": 21.58412777459834,
+      "vel_rmse_ms": 1.3477843657800581,
+      "vel_median_ms": 0.10219699278546931,
+      "vel_max_ms": 17.49376667022858
+    },
+    "same_run_full_state_evaluations": [
+      213548,
+      338576
+    ],
+    "anchor_roundtrip_position_m_before_after": [
+      327.5900188029349,
+      137.01212386191608
+    ]
+  },
+  "radiation_parameter_trial": {
+    "parameter": "effective radiation coefficient at fixed 10.5 m2; no state adjustment",
+    "original_cr": 1.35,
+    "fit_cr": 2.514578776252013,
+    "half_window_cr": [
+      1.8522911191143592,
+      2.5953308378799047
+    ],
+    "fit_epochs": 42,
+    "start_utc": "2006-05-07T00:00:00Z",
+    "end_utc": "2006-05-14T00:00:00Z",
+    "procedure": "1D finite-difference position sensitivity, delta Cr 0.1, 4-hour epochs with r >2*Venus radius; May 7 state fixed. Coefficient must be identifiable and physically credible, not a hidden acceleration.",
+    "nominal_fit_rmse_km": 1.9545643819704843,
+    "linearized_fit_rmse_km": 1.4052267915574326,
+    "decision": "REJECT: effective coefficient >2 for this fixed-area optical model; fitting two subwindows also disagrees. Does not justify a new SRP or accelerate through the missing mission."
+  },
+  "failed_capture_extension": {
+    "calibration": "8 source-window force estimates; single 7 May anchor, reverse to April 10 and forward again, no state resets; original-solver diagnostic.",
+    "command": "Use calibrate --capture-stress --out <separate empty dir>, propagate --original-solver with that directory. Never use as primary.",
+    "april_10_orvm_deviation_145_epochs": {
+      "pos_rmse_km": 192451.2752557,
+      "vel_rmse_ms": 3362.7024757
+    },
+    "forward_anchor_roundtrip_pos_m": 364613.46423880744,
+    "conclusion": "Gross April 10 track mismatch and loss of backward-forward closure across the sensitive capture phase. Rejected; early states are not present in the released trajectory."
+  }
+}

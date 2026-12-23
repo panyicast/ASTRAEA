@@ -30,6 +30,7 @@ jobs:
       - name: Check JS syntax
         run: |
           node --check webui/app.js
+          node --check webui/exhibition.js
           node --check webui/astro.js
           node --check webui/spacecraft.js
           node --check webui/starfield.js

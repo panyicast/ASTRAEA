@@ -1,0 +1,31 @@
+{
+  "source": "https://cdaweb.gsfc.nasa.gov/pub/data/pioneer/pioneer11/radio/pioneer11_doppler_tracking_SC_24.asc.gz",
+  "sha256": "9c6775e3470ac2540672598436f8bc2247693156b23d6ede892fb7ae19a72e15",
+  "lines": 7738357,
+  "records": 967272,
+  "earliest": "1973-04-10 00:02:30",
+  "latest": "1993-07-15 06:51:27",
+  "by_year": {
+    "1973": 2043,
+    "1974": 7488,
+    "1977": 524,
+    "1978": 71782,
+    "1979": 252684,
+    "1980": 173596,
+    "1981": 189059,
+    "1982": 82161,
+    "1983": 78075,
+    "1984": 143,
+    "1985": 15072,
+    "1986": 5417,
+    "1987": 23547,
+    "1988": 34577,
+    "1989": 18754,
+    "1990": 12325,
+    "1991": 8,
+    "1992": 10,
+    "1993": 7
+  },
+  "unmatched_examples": [],
+  "scope": "record headers only; not validated data or independent orbit solution"
+}

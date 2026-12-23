@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "missions": {
+    "MARS_ODYSSEY": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "连续候选已到最后一次大气制动过境，但后期近火点高度超过历史验收容差，科学阶段尚未连续闭合。",
+      "reason_en": "Continuous candidate reaches the final aerobraking pass, but late periapsis height errors exceed the historical tolerance and science operations are not continuously reconstructed."
+    },
+    "MAVEN": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "连续模型复现捕获，但科学阶段轨道周期及末期异常状态仍不满足验收。",
+      "reason_en": "Continuous model reproduces capture, but science-orbit period and final anomaly reconstruction do not meet acceptance."
+    },
+    "MESSENGER": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "连续模型已覆盖地球与首次金星飞越，金星飞越后的留出误差仍较大，余下弧段未闭合。",
+      "reason_en": "Continuous model reaches Earth and the first Venus flyby, but subsequent holdout errors remain too large and later stages are not closed."
+    },
+    "AKATSUKI": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "营救巡航与金星捕获已连续积分，但远金点事件时刻仍偏离历史值，首末任务段尚未闭合。",
+      "reason_en": "Continuous rescue cruise and Venus capture are integrated, but apoapsis timing remains inconsistent with history and earlier/later phases are not closed."
+    },
+    "PIONEER_11": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "土星飞越可复核，前段衔接不连续，1990 年后的精密导航资料不足以支持全寿命高精度验收。",
+      "reason_en": "Saturn encounter is verifiable, but the earlier connection is discontinuous and precision tracking after 1990 is insufficient for whole-life acceptance."
+    },
+    "VENUS_EXPRESS": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "已连续复算约116天；早期捕获衔接不满足要求，末期两套官方参考存在显著矛盾。",
+      "reason_en": "Nearly 116 continuous days are reconstructed; early capture linkage is not accepted and terminal official reference solutions conflict."
+    },
+    "EXOMARS_TGO": {
+      "full_life_accepted": false,
+      "status": "not_accepted",
+      "reason_zh": "捕获至等待阶段连续传播约90.58天，等待阶段残差仍大，后续气动制动和科学阶段未闭合。",
+      "reason_en": "Continuous propagation from capture through the waiting phase spans about 90.58 days; waiting-phase residuals remain large and later aerobraking/science phases are not closed."
+    }
+  }
+}

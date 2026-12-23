@@ -7,7 +7,7 @@
   "cospar_id": "2001-034A",
   "horizons_id": "-47",
   "center": "earth",
-  "launch_utc": "2001-08-11T23:58:55.817Z",
+  "launch_utc": "2001-08-08T16:13:40Z",
   "end_utc": "2004-09-04T23:58:55.817Z",
   "total_tof_days": 1120.0,
   "initial_mass_kg": 636.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 44262.91,
     "arc_vel_rmse_ms": 3.297,
     "arc_vel_max_ms": 17.109
-  }
+  },
+  "launch_source": "papers/research/solar_helio_early.md",
+  "trajectory_start_utc": "2001-08-11T23:58:55.817Z",
+  "trajectory_end_utc": "2004-09-04T23:58:55.817Z"
 }

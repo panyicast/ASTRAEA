@@ -1,0 +1,36 @@
+{
+  "new_grid": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-53%27&CENTER=%27500%40499%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272001-10-26+00%3A19%27&STOP_TIME=%272001-11-07+17%3A55%27&STEP_SIZE=%2737+m%27&TIME_TYPE=%27TDB%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27",
+  "generated_n": 496,
+  "unseen_n": 431,
+  "frozen_sha256": "dcebf408cb0f167fe9d6ae7a011e3ef8e85103c324ade5862e25037559cc9d38",
+  "new_reference_sha256": "75205991928b7533419901e5dfc94edbdf3f097393e6066f95553febc7d16ffa",
+  "same_solution_not_independent_DSN": true,
+  "all": {
+    "pos_rmse_km": 60.98741733789993,
+    "pos_median_km": 20.881004183517618,
+    "pos_max_km": 430.3026525779153,
+    "vel_rmse_ms": 23.327647076790992,
+    "vel_median_ms": 1.6372182116978269,
+    "vel_max_ms": 316.05688128300716,
+    "n": 431
+  },
+  "legacy_overlap_new": {
+    "pos_rmse_km": 16.14872679362381,
+    "pos_median_km": 6.798302072661365,
+    "pos_max_km": 62.83696075799039,
+    "vel_rmse_ms": 3.1023434330527966,
+    "vel_median_ms": 0.48478911283122783,
+    "vel_max_ms": 20.746398556335524,
+    "n": 128
+  },
+  "legacy_overlap_old": {
+    "pos_rmse_km": 24367.000976452928,
+    "pos_median_km": 24776.5674264893,
+    "pos_max_km": 34453.62987489933,
+    "vel_rmse_ms": 3292.9602025357212,
+    "vel_median_ms": 3201.674839688451,
+    "vel_max_ms": 5437.651868168556,
+    "n": 128
+  },
+  "phase_training_windows_and_all_old_diagnostic_grid_coincidences_removed": true
+}

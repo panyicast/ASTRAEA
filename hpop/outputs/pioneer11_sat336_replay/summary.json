@@ -1,0 +1,233 @@
+{
+  "mission_id": "PIONEER_11",
+  "reference": "JPL NAIF p11_sat336.bsp: -24 wrt 6, J2000, geometric, km/s, input times TDB. 2010 Jacobson solution derived from spacecraft Doppler; NAV model DE421 + SAT336. Legacy merged Horizons has unknown regeneration pedigree; post-contact extrapolated states are not measurements.",
+  "start_utc": "1979-08-20T11:59:09.817Z",
+  "end_utc": "1979-09-04T23:59:09.817Z",
+  "spacecraft_reference_rows": 1489,
+  "calibration": "One six-component SAT336 spacecraft state at first epoch only; no impulses, patch points, parameter fits or body-state substitution. Every subsequent native kernel evaluation held out, not independent tracking.",
+  "before": {
+    "n": 1488,
+    "pos_rmse_km": 100436.58685990427,
+    "vel_rmse_ms": 757.3310101787579,
+    "max_position_km": 337813.31549907645,
+    "max_velocity_ms": 8119.003678011339
+  },
+  "after": {
+    "n": 1488,
+    "pos_rmse_km": 2.8920813402249306,
+    "vel_rmse_ms": 0.029677452488225918,
+    "max_position_km": 9.87112620484902,
+    "max_velocity_ms": 0.3648287577095928
+  },
+  "same_initial_state_without_saturn_zonals": {
+    "n": 1488,
+    "pos_rmse_km": 17380.614285655214,
+    "vel_rmse_ms": 104.11731316994633,
+    "max_position_km": 61242.01170945374,
+    "max_velocity_ms": 449.69451393344843
+  },
+  "solution_spread_legacy_horizons_vs_sat336": {
+    "n": 193,
+    "pos_rmse_km": 917.4257889080542,
+    "vel_rmse_ms": 22.65372654492041,
+    "max_position_km": 1609.5800839537042,
+    "max_velocity_ms": 201.8122544895917
+  },
+  "published_gravity_one_sigma_oat": {
+    "planet_GM": {
+      "published_one_sigma": 1.1,
+      "units": "km^3/s^2",
+      "half_difference": {
+        "n": 1488,
+        "pos_rmse_km": 0.033735015873648286,
+        "vel_rmse_ms": 0.0009226185991721316,
+        "max_position_km": 0.09955408521712618,
+        "max_velocity_ms": 0.013751353334421353
+      }
+    },
+    "J2": {
+      "published_one_sigma": 2.7e-07,
+      "units": "dimensionless",
+      "half_difference": {
+        "n": 1488,
+        "pos_rmse_km": 0.2812878394329021,
+        "vel_rmse_ms": 0.0016858221120034402,
+        "max_position_km": 0.9911522876852962,
+        "max_velocity_ms": 0.0072966135651434975
+      }
+    },
+    "J4": {
+      "published_one_sigma": 2.8e-06,
+      "units": "dimensionless",
+      "half_difference": {
+        "n": 1488,
+        "pos_rmse_km": 1.6388041023651083,
+        "vel_rmse_ms": 0.00972453045645341,
+        "max_position_km": 5.773259186178424,
+        "max_velocity_ms": 0.04056908344655565
+      }
+    },
+    "J6": {
+      "published_one_sigma": 1e-05,
+      "units": "dimensionless",
+      "half_difference": {
+        "n": 1488,
+        "pos_rmse_km": 2.979535958307676,
+        "vel_rmse_ms": 0.017652814629751826,
+        "max_position_km": 10.481799853276232,
+        "max_velocity_ms": 0.07532522772502868
+      }
+    }
+  },
+  "numerical_sensitivity_tighter_steps": {
+    "n": 1488,
+    "pos_rmse_km": 3.994753932829168e-05,
+    "vel_rmse_ms": 7.13095431349973e-07,
+    "max_position_km": 0.00012918802812977124,
+    "max_velocity_ms": 1.0057837461929662e-05
+  },
+  "closest_approach": {
+    "replay": {
+      "utc": "1979-09-01T16:30:33.928Z",
+      "seconds": 1053084.111159697,
+      "radius_km": 80930.27269348559
+    },
+    "SAT336_10s_Hermite": {
+      "utc": "1979-09-01T16:30:33.874Z",
+      "seconds": 1053084.057462423,
+      "radius_km": 80930.09398627376
+    },
+    "NAIF_published_UTC": "1979-09-01T16:30:33.4Z",
+    "delta_time_s": 0.05369727383367717,
+    "delta_radius_km": 0.17870721183135174
+  },
+  "legacy_Hermite_interpolation_sensitivity": {
+    "n": 1488,
+    "pos_rmse_km": 100366.59566767445,
+    "vel_rmse_ms": 612.0664106278581,
+    "max_position_km": 337814.36201180523,
+    "max_velocity_ms": 3747.334907660058
+  },
+  "legacy_export_interval_hours": {
+    "min": 1.9999999925494194,
+    "median": 1.9999999925494194,
+    "max": 71.93453877791762
+  },
+  "legacy_report_reproduction": {
+    "horizons_helio_1973_1981_2d.txt": {
+      "n": 1414,
+      "pos_rmse_km": 8483387.11643397,
+      "vel_rmse_ms": 343.35854215608487,
+      "max_position_km": 34735159.65177075,
+      "max_velocity_ms": 1098.9828736206155
+    },
+    "horizons_helio_1981_2026_15d.txt": {
+      "n": 1120,
+      "pos_rmse_km": 534866312.138382,
+      "vel_rmse_ms": 600.2879667725012,
+      "max_position_km": 894234938.6163572,
+      "max_velocity_ms": 796.6176472539472
+    }
+  },
+  "mass_kg_legacy_estimate": 237.27,
+  "earth_moon_frame": "DE440s geocentric J2000; comparison in Saturn-center J2000; Saturn-center conversion uses SAT441L extracted geometric states. Geocentric/heliocentric export does not change fit.",
+  "force_model": "7D Saturn-planet-centered DOP853; Jacobson 2006 J2/J4/J6, 8 satellite tides, solar and Jovian tides, inverse-square SRP. IAU Saturn pole evaluated at encounter start; A=6 m2, Cr=1.3 inherited engineering estimates. No undocumented thrust, actual attitude telemetry, eclipse/ring shadow, ring masses or fitted radiation/clock biases.",
+  "limits": "Reconstruction agreement, not truth covariance. Legacy PN11 vs dedicated SAT336 spread and integrator convergence assess different uncertainties. Not stitched; no full mission improvement and no absolute acceptance threshold. Legacy export's cadence and linear interpolation affect before values; zonal ablation isolates force improvement at same initialization. All 15-minute samples belong to one solution and are correlated.",
+  "sources": [
+    "https://naif.jpl.nasa.gov/pub/naif/PIONEER11/kernels/spk/",
+    "https://doi.org/10.1086/508812",
+    "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-24%27&MAKE_EPHEM=NO&OBJ_DATA=YES",
+    "https://science.nasa.gov/mission/pioneer-11/",
+    "https://doi.org/10.1103/PhysRevD.65.082004"
+  ],
+  "project_audit": [
+    {
+      "file": "PIONEER_11_saturn_sat336.csv",
+      "status": "PASS",
+      "rows": 1489,
+      "duration_days": 15.5,
+      "mass_range_kg": [
+        237.27,
+        237.27
+      ],
+      "min_r_earth_km": 1536723450.16,
+      "min_r_moon_km": 1536424460.23,
+      "min_r_planets_km": {
+        "saturn": 80953.71,
+        "sun": 1393476280.47
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "input_sha256": {
+    "p11_sat336.bsp": "e7687cfd0bf04088cfd2e692cfe6330535e922555d6de9733cb1723ab55ed9d5",
+    "reference_sat336_15min.csv": "1fd3405d3d5fee1b9a0c3abc3c074f5c242fe5d5645001b2aa86f27016b5472e",
+    "reference_sat336_ca_10s.csv": "9064cc9fdeae69693772c3260fa6fc19f1a021256f8b1485f77ccf803bfb1488",
+    "saturn_system_699.txt": "4eba18a8b59a76cec1ec863028eb55b301f443df7f44434cba24362ad0b8dc10",
+    "saturn_system_601.txt": "ce2e71d060a9f0908e93cd6281ffbce52cb26f286865ffba3c29834f367a29e5",
+    "saturn_system_602.txt": "c46fcdeafe930a5391e9a86096e9c975e4b84a1862875702f1f42ae9c423af3f",
+    "saturn_system_603.txt": "944a1f04352bc6f172e6174abc44bf62a873444928b275c408290d99e402686d",
+    "saturn_system_604.txt": "0eb22e79fa124034cba3a018dab7435035b89a88886b18d8dcef1d2e9f2cd073",
+    "saturn_system_605.txt": "c3c7ba5ff012be860de539174b3cf695297b9b236f3be09340c961e9a2f7bbba",
+    "saturn_system_606.txt": "8337281db53b74b8e852356385b88853b94c0f62615d746ddb0421b8eeb929f1",
+    "saturn_system_607.txt": "00eba7688072c9f2778bd64566d77169cd4215f74b883a8091c47625665d5609",
+    "saturn_system_608.txt": "9da6f731bba3a3ba437e5669eae4eab924657233c9b74e2874159e5f276d4ca3",
+    "horizons_saturn_flyby_1h.txt": "5d5a80d8bdf08a33d50b8d020ab2c9fd35496ae5cec411cc80cd6c345720d68d",
+    "PIONEER_11_full.csv": "f42411f150cd9ffe7eccccb316b3171bca666318a31ff99403733b28d51b235c",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "trajectory_sha256": "a71643d29bc6d1721805fbee325051ccd305780918d8b882a33959f8e6cb6498",
+  "phase_holdouts": {
+    "inbound": {
+      "before": {
+        "n": 1074,
+        "pos_rmse_km": 27920.726174327294,
+        "vel_rmse_ms": 24.9993283028356,
+        "max_position_km": 30939.731780062866,
+        "max_velocity_ms": 28.616859434889296
+      },
+      "after": {
+        "n": 1074,
+        "pos_rmse_km": 0.20745816207846238,
+        "vel_rmse_ms": 0.001752430599961704,
+        "max_position_km": 0.4337003945227487,
+        "max_velocity_ms": 0.0034220614600070586
+      }
+    },
+    "near_CA": {
+      "before": {
+        "n": 191,
+        "pos_rmse_km": 61678.43242044728,
+        "vel_rmse_ms": 1797.909854710233,
+        "max_position_km": 131824.4430035381,
+        "max_velocity_ms": 8119.003678011339
+      },
+      "after": {
+        "n": 191,
+        "pos_rmse_km": 2.0511746308177465,
+        "vel_rmse_ms": 0.07610815907071032,
+        "max_position_km": 4.016505689031356,
+        "max_velocity_ms": 0.3648287577095928
+      }
+    },
+    "outbound": {
+      "before": {
+        "n": 223,
+        "pos_rmse_km": 245555.55412453992,
+        "vel_rmse_ms": 1027.3565733150947,
+        "max_position_km": 337813.31549907645,
+        "max_velocity_ms": 1159.367868073379
+      },
+      "after": {
+        "n": 223,
+        "pos_rmse_km": 7.21110588418011,
+        "vel_rmse_ms": 0.03001503274702432,
+        "max_position_km": 9.87112620484902,
+        "max_velocity_ms": 0.033784116454363376
+      }
+    }
+  }
+}

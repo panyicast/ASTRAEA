@@ -1,0 +1,816 @@
+{
+  "mission_id": "MAVEN",
+  "variant_id": "historical_prm_orbit_stage",
+  "stage": "PRM",
+  "status": "navigation_calibrated_partial_replay",
+  "frame": "spacecraft -202 relative to Mars center 499, geometric J2000/ICRF, dynamics seconds JD TDB; UTC is separately converted",
+  "served_hourly_scope_utc": [
+    "2014-09-24T23:58:52.817Z",
+    "2014-10-04T17:58:52.817Z"
+  ],
+  "integration_scope_utc": [
+    "2014-09-24T23:58:52.817Z",
+    "2014-10-04T18:01:02.142Z"
+  ],
+  "state_anchor_utc": "2014-09-27T21:14:59.999Z",
+  "hourly_n": 235,
+  "scoring": {
+    "heldout_first_last_utc": [
+      "2014-09-24T23:58:52.817Z",
+      "2014-10-04T17:58:52.817Z"
+    ],
+    "independent_tracking": false,
+    "withheld_definition": "PRM: all hourly epochs outside burn windows; includes backward propagation before the single pre-PRM1 anchor. SCI: post-Nov18 UTC hourly only; excludes the local OTM burn. Final unbroken coast contains NO later maneuver inputs.",
+    "reference": "JPL reconstructed spacecraft SPK (UTC orbit table for event checks)",
+    "no_per_sample_state_snap": true
+  },
+  "holdout": {
+    "n": 235,
+    "position_rmse_km": 160.89648153302534,
+    "position_median_km": 1.4090078460116464,
+    "position_max_km": 1735.8723860765165,
+    "velocity_rmse_ms": 77.2923828640716,
+    "velocity_median_ms": 0.40545382602987534,
+    "velocity_max_ms": 1163.8498581779563
+  },
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 235,
+      "position_rmse_km": 160.89648153302534,
+      "position_median_km": 1.4090078460116464,
+      "position_max_km": 1735.8723860765165,
+      "velocity_rmse_ms": 77.2923828640716,
+      "velocity_median_ms": 0.40545382602987534,
+      "velocity_max_ms": 1163.8498581779563
+    },
+    "heldout_time_blocks": {
+      "n": 235,
+      "position_rmse_km": 160.89648153302534,
+      "position_median_km": 1.4090078460116464,
+      "position_max_km": 1735.8723860765165,
+      "velocity_rmse_ms": 77.2923828640716,
+      "velocity_median_ms": 0.40545382602987534,
+      "velocity_max_ms": 1163.8498581779563
+    },
+    "final_unbroken_coast": {
+      "n": 45,
+      "position_rmse_km": 32.86484448605085,
+      "position_median_km": 24.098917537919185,
+      "position_max_km": 84.2815509955988,
+      "velocity_rmse_ms": 17.656745814128506,
+      "velocity_median_ms": 8.40149305331818,
+      "velocity_max_ms": 61.61403882004891
+    },
+    "segment_0": {
+      "n": 70,
+      "position_rmse_km": 293.6158261679034,
+      "position_median_km": 1.5669805843934412,
+      "position_max_km": 1735.8723860765165,
+      "velocity_rmse_ms": 140.90603844825722,
+      "velocity_median_ms": 0.6879221280205363,
+      "velocity_max_ms": 1163.8498581779563
+    },
+    "segment_1": {
+      "n": 120,
+      "position_rmse_km": 1.5333226552078711,
+      "position_median_km": 1.0341924743856172,
+      "position_max_km": 4.575854735260106,
+      "velocity_rmse_ms": 0.7712447364926613,
+      "velocity_median_ms": 0.2963585659182393,
+      "velocity_max_ms": 3.4996405081807747
+    },
+    "segment_2": {
+      "n": 45,
+      "position_rmse_km": 32.86484448605085,
+      "position_median_km": 24.098917537919185,
+      "position_max_km": 84.2815509955988,
+      "velocity_rmse_ms": 17.656745814128506,
+      "velocity_median_ms": 8.40149305331818,
+      "velocity_max_ms": 61.61403882004891
+    }
+  },
+  "same_epochs_legacy": {
+    "n": 235,
+    "position_rmse_km": 23976.773107545232,
+    "position_median_km": 14400.504069904613,
+    "position_max_km": 54780.63628139279,
+    "velocity_rmse_ms": 3335.855051128937,
+    "velocity_median_ms": 2729.7341338788874,
+    "velocity_max_ms": 6571.2561673274095
+  },
+  "worst_heldout_position_utc": "2014-09-24T23:58:52.817Z",
+  "worst_heldout_velocity_utc": "2014-09-24T23:58:52.817Z",
+  "burns": [
+    {
+      "name": "PRM1",
+      "start": 855207.8264687957,
+      "end": 855743.3723752333,
+      "dv": 454.93589942704926,
+      "mass_start": 1401.2641014658964,
+      "mass_end": 1143.286979292609,
+      "mean_thrust_N": 1077.0602833332432,
+      "local_checks": [
+        {
+          "pos_km": 3.762679735417445e-05,
+          "vel_ms": 0.00038563308339461015,
+          "max_coefficient_change_N": 0.6102040201317322
+        }
+      ],
+      "start_utc": "2014-09-27T21:32:20.644Z",
+      "end_utc": "2014-09-27T21:41:16.190Z"
+    },
+    {
+      "name": "PRM2",
+      "start": 1286615.4189063804,
+      "end": 1287542.8852551929,
+      "dv": 79.17359770637952,
+      "mass_start": 1143.286979292609,
+      "mass_end": 1103.5116632446973,
+      "mean_thrust_N": 95.88948819993473,
+      "local_checks": [
+        {
+          "pos_km": 4.0128552298029036e-07,
+          "vel_ms": 1.8351948081318015e-06,
+          "max_coefficient_change_N": 0.0021640547693380086
+        }
+      ],
+      "start_utc": "2014-10-02T21:22:28.236Z",
+      "end_utc": "2014-10-02T21:37:55.702Z"
+    }
+  ],
+  "events": {
+    "nav_peri_count": 34,
+    "model_peri_count": 34,
+    "matched_unique_count": 34,
+    "unmatched_nav_orbits": [],
+    "first_peri_after_anchor_time_offset_s": 0.2764756550313905,
+    "all_peri_max_abs_timing_s": 376.04998747387435,
+    "all_peri_median_abs_timing_s": 0.7477570130722597,
+    "all_peri_max_abs_height_km": 0.13824128905605448,
+    "periods_by_stage": {
+      "0": {
+        "n": 1,
+        "sim_median_h": 34.750521663576365,
+        "nav_median_h": 34.85500027611852
+      },
+      "1": {
+        "n": 20,
+        "sim_median_h": 5.449725419282913,
+        "nav_median_h": 5.4498611111193895
+      },
+      "2": {
+        "n": 8,
+        "sim_median_h": 4.625554170459509,
+        "nav_median_h": 4.626111248508096
+      }
+    },
+    "periapses": [
+      {
+        "orbit": 3,
+        "nav_utc": "2014-09-24T23:59:55.999Z",
+        "sim_utc": "2014-09-25T00:06:12.049Z",
+        "time_error_s": 376.04998747387435,
+        "nav_peri_km": 204.58,
+        "sim_peri_km": 204.5424959815823,
+        "inclination_deg": 74.21862741523205
+      },
+      {
+        "orbit": 4,
+        "nav_utc": "2014-09-26T10:51:14.000Z",
+        "sim_utc": "2014-09-26T10:51:13.927Z",
+        "time_error_s": -0.0721530239097774,
+        "nav_peri_km": 203.97,
+        "sim_peri_km": 203.9570587102602,
+        "inclination_deg": 74.21419342832283
+      },
+      {
+        "orbit": 5,
+        "nav_utc": "2014-09-27T21:37:11.000Z",
+        "sim_utc": "2014-09-27T21:37:11.276Z",
+        "time_error_s": 0.2764756550313905,
+        "nav_peri_km": 200.39,
+        "sim_peri_km": 200.39406446474788,
+        "inclination_deg": 74.21638007035479
+      },
+      {
+        "orbit": 6,
+        "nav_utc": "2014-09-28T03:03:39.000Z",
+        "sim_utc": "2014-09-28T03:03:39.445Z",
+        "time_error_s": 0.4455625981790945,
+        "nav_peri_km": 197.46,
+        "sim_peri_km": 197.5734597316327,
+        "inclination_deg": 74.21598237254858
+      },
+      {
+        "orbit": 7,
+        "nav_utc": "2014-09-28T08:30:37.999Z",
+        "sim_utc": "2014-09-28T08:30:37.943Z",
+        "time_error_s": -0.05694203113671392,
+        "nav_peri_km": 196.73,
+        "sim_peri_km": 196.8500905529138,
+        "inclination_deg": 74.22736393026716
+      },
+      {
+        "orbit": 8,
+        "nav_utc": "2014-09-28T13:57:34.000Z",
+        "sim_utc": "2014-09-28T13:57:34.393Z",
+        "time_error_s": 0.39336298347916454,
+        "nav_peri_km": 197.52,
+        "sim_peri_km": 197.63121702522957,
+        "inclination_deg": 74.2179955422061
+      },
+      {
+        "orbit": 9,
+        "nav_utc": "2014-09-28T19:24:34.999Z",
+        "sim_utc": "2014-09-28T19:24:35.183Z",
+        "time_error_s": 0.1838439271086827,
+        "nav_peri_km": 197.57,
+        "sim_peri_km": 197.68562683857542,
+        "inclination_deg": 74.22268996400906
+      },
+      {
+        "orbit": 10,
+        "nav_utc": "2014-09-29T00:51:28.999Z",
+        "sim_utc": "2014-09-29T00:51:29.705Z",
+        "time_error_s": 0.7050330663332716,
+        "nav_peri_km": 197.38,
+        "sim_peri_km": 197.49385710948152,
+        "inclination_deg": 74.23123500365986
+      },
+      {
+        "orbit": 11,
+        "nav_utc": "2014-09-29T06:18:31.000Z",
+        "sim_utc": "2014-09-29T06:18:31.416Z",
+        "time_error_s": 0.41623331187292933,
+        "nav_peri_km": 197.49,
+        "sim_peri_km": 197.61267973586115,
+        "inclination_deg": 74.20951156423695
+      },
+      {
+        "orbit": 12,
+        "nav_utc": "2014-09-29T11:45:27.999Z",
+        "sim_utc": "2014-09-29T11:45:29.313Z",
+        "time_error_s": 1.3132077734917402,
+        "nav_peri_km": 196.86,
+        "sim_peri_km": 196.97597568695366,
+        "inclination_deg": 74.21965174339691
+      },
+      {
+        "orbit": 13,
+        "nav_utc": "2014-09-29T17:12:28.000Z",
+        "sim_utc": "2014-09-29T17:12:28.790Z",
+        "time_error_s": 0.7904809598112479,
+        "nav_peri_km": 197.9,
+        "sim_peri_km": 198.01842708874096,
+        "inclination_deg": 74.21198461939903
+      },
+      {
+        "orbit": 14,
+        "nav_utc": "2014-09-29T22:39:28.000Z",
+        "sim_utc": "2014-09-29T22:39:28.871Z",
+        "time_error_s": 0.8715216390555725,
+        "nav_peri_km": 197.27,
+        "sim_peri_km": 197.39800968648706,
+        "inclination_deg": 74.21336337815988
+      },
+      {
+        "orbit": 15,
+        "nav_utc": "2014-09-30T04:06:28.000Z",
+        "sim_utc": "2014-09-30T04:06:28.412Z",
+        "time_error_s": 0.4129575102124363,
+        "nav_peri_km": 198.16,
+        "sim_peri_km": 198.28175902817827,
+        "inclination_deg": 74.21401401901824
+      },
+      {
+        "orbit": 16,
+        "nav_utc": "2014-09-30T09:33:25.999Z",
+        "sim_utc": "2014-09-30T09:33:27.019Z",
+        "time_error_s": 1.019785880111158,
+        "nav_peri_km": 197.46,
+        "sim_peri_km": 197.5825526561057,
+        "inclination_deg": 74.22448534780084
+      },
+      {
+        "orbit": 17,
+        "nav_utc": "2014-09-30T15:00:22.999Z",
+        "sim_utc": "2014-09-30T15:00:23.524Z",
+        "time_error_s": 0.524214378092438,
+        "nav_peri_km": 198.18,
+        "sim_peri_km": 198.2994403134535,
+        "inclination_deg": 74.21533488470656
+      },
+      {
+        "orbit": 18,
+        "nav_utc": "2014-09-30T20:27:23.999Z",
+        "sim_utc": "2014-09-30T20:27:24.413Z",
+        "time_error_s": 0.413644841639325,
+        "nav_peri_km": 198.28,
+        "sim_peri_km": 198.40333726141338,
+        "inclination_deg": 74.21959830384277
+      },
+      {
+        "orbit": 19,
+        "nav_utc": "2014-10-01T01:54:19.000Z",
+        "sim_utc": "2014-10-01T01:54:19.089Z",
+        "time_error_s": 0.08905223454348743,
+        "nav_peri_km": 198.05,
+        "sim_peri_km": 198.1658832617433,
+        "inclination_deg": 74.22861209267161
+      },
+      {
+        "orbit": 20,
+        "nav_utc": "2014-10-01T07:21:20.999Z",
+        "sim_utc": "2014-10-01T07:21:21.217Z",
+        "time_error_s": 0.21766483038663864,
+        "nav_peri_km": 198.23,
+        "sim_peri_km": 198.3587811522644,
+        "inclination_deg": 74.2050218841751
+      },
+      {
+        "orbit": 21,
+        "nav_utc": "2014-10-01T12:48:19.000Z",
+        "sim_utc": "2014-10-01T12:48:19.613Z",
+        "time_error_s": 0.6136076687835157,
+        "nav_peri_km": 197.55,
+        "sim_peri_km": 197.6764432490284,
+        "inclination_deg": 74.21567204159469
+      },
+      {
+        "orbit": 22,
+        "nav_utc": "2014-10-01T18:15:19.000Z",
+        "sim_utc": "2014-10-01T18:15:19.408Z",
+        "time_error_s": 0.4085969638545066,
+        "nav_peri_km": 198.62,
+        "sim_peri_km": 198.74547809803843,
+        "inclination_deg": 74.20745148759026
+      },
+      {
+        "orbit": 23,
+        "nav_utc": "2014-10-01T23:42:19.999Z",
+        "sim_utc": "2014-10-01T23:42:20.082Z",
+        "time_error_s": 0.08271718118339777,
+        "nav_peri_km": 198.0,
+        "sim_peri_km": 198.13569172524495,
+        "inclination_deg": 74.20930039381065
+      },
+      {
+        "orbit": 24,
+        "nav_utc": "2014-10-02T05:09:19.999Z",
+        "sim_utc": "2014-10-02T05:09:19.387Z",
+        "time_error_s": -0.6128253971692175,
+        "nav_peri_km": 198.87,
+        "sim_peri_km": 199.00034034878837,
+        "inclination_deg": 74.2123338540943
+      },
+      {
+        "orbit": 25,
+        "nav_utc": "2014-10-02T10:36:18.999Z",
+        "sim_utc": "2014-10-02T10:36:18.105Z",
+        "time_error_s": -0.8944765860214829,
+        "nav_peri_km": 198.2,
+        "sim_peri_km": 198.32514295155437,
+        "inclination_deg": 74.22173985968267
+      },
+      {
+        "orbit": 26,
+        "nav_utc": "2014-10-02T16:03:16.000Z",
+        "sim_utc": "2014-10-02T16:03:14.677Z",
+        "time_error_s": -1.32225456321612,
+        "nav_peri_km": 198.86,
+        "sim_peri_km": 198.97807750205678,
+        "inclination_deg": 74.21288139593769
+      },
+      {
+        "orbit": 27,
+        "nav_utc": "2014-10-02T21:30:27.999Z",
+        "sim_utc": "2014-10-02T21:30:26.396Z",
+        "time_error_s": -1.6034060302190483,
+        "nav_peri_km": 196.55,
+        "sim_peri_km": 196.68824128905607,
+        "inclination_deg": 74.21751987158288
+      },
+      {
+        "orbit": 28,
+        "nav_utc": "2014-10-03T02:07:48.000Z",
+        "sim_utc": "2014-10-03T02:07:44.604Z",
+        "time_error_s": -3.3950262488797307,
+        "nav_peri_km": 194.34,
+        "sim_peri_km": 194.46182091768918,
+        "inclination_deg": 74.22841991924754
+      },
+      {
+        "orbit": 29,
+        "nav_utc": "2014-10-03T06:45:24.999Z",
+        "sim_utc": "2014-10-03T06:45:19.032Z",
+        "time_error_s": -5.967718040803447,
+        "nav_peri_km": 195.21,
+        "sim_peri_km": 195.32303554686388,
+        "inclination_deg": 74.20343766916301
+      },
+      {
+        "orbit": 30,
+        "nav_utc": "2014-10-03T11:22:59.000Z",
+        "sim_utc": "2014-10-03T11:22:51.089Z",
+        "time_error_s": -7.91099080001004,
+        "nav_peri_km": 194.53,
+        "sim_peri_km": 194.65065139952225,
+        "inclination_deg": 74.22234572306095
+      },
+      {
+        "orbit": 31,
+        "nav_utc": "2014-10-03T16:00:31.000Z",
+        "sim_utc": "2014-10-03T16:00:21.094Z",
+        "time_error_s": -9.905214776750654,
+        "nav_peri_km": 194.96,
+        "sim_peri_km": 195.0665193699454,
+        "inclination_deg": 74.21288289415709
+      },
+      {
+        "orbit": 32,
+        "nav_utc": "2014-10-03T20:38:07.000Z",
+        "sim_utc": "2014-10-03T20:37:54.518Z",
+        "time_error_s": -12.48105941619724,
+        "nav_peri_km": 195.68,
+        "sim_peri_km": 195.7954771903873,
+        "inclination_deg": 74.210800236731
+      },
+      {
+        "orbit": 33,
+        "nav_utc": "2014-10-04T01:15:39.999Z",
+        "sim_utc": "2014-10-04T01:15:25.421Z",
+        "time_error_s": -14.57879515341483,
+        "nav_peri_km": 194.98,
+        "sim_peri_km": 195.0882001363449,
+        "inclination_deg": 74.21973319853802
+      },
+      {
+        "orbit": 34,
+        "nav_utc": "2014-10-04T05:53:13.999Z",
+        "sim_utc": "2014-10-04T05:52:57.354Z",
+        "time_error_s": -16.645627479534596,
+        "nav_peri_km": 195.85,
+        "sim_peri_km": 195.9590696932512,
+        "inclination_deg": 74.21177670180721
+      },
+      {
+        "orbit": 35,
+        "nav_utc": "2014-10-04T10:30:49.000Z",
+        "sim_utc": "2014-10-04T10:30:29.892Z",
+        "time_error_s": -19.107030457118526,
+        "nav_peri_km": 195.43,
+        "sim_peri_km": 195.5418171017327,
+        "inclination_deg": 74.21711243846102
+      },
+      {
+        "orbit": 36,
+        "nav_utc": "2014-10-04T15:08:21.000Z",
+        "sim_utc": "2014-10-04T15:07:59.627Z",
+        "time_error_s": -21.372160131810233,
+        "nav_peri_km": 195.09,
+        "sim_peri_km": 195.197509591029,
+        "inclination_deg": 74.22095867328255
+      }
+    ],
+    "elapsed_periods": [
+      {
+        "first_orbit": 3,
+        "last_orbit": 4,
+        "start_utc": "2014-09-25T00:06:12.049Z",
+        "sim_h": 34.750521663576365,
+        "nav_h": 34.85500027611852,
+        "stage": 0,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 4,
+        "last_orbit": 5,
+        "start_utc": "2014-09-26T10:51:13.927Z",
+        "sim_h": 34.76593028381467,
+        "nav_h": 34.76583333313465,
+        "stage": 0,
+        "crosses_burn": true
+      },
+      {
+        "first_orbit": 5,
+        "last_orbit": 6,
+        "start_utc": "2014-09-27T21:37:11.276Z",
+        "sim_h": 5.441158052533865,
+        "nav_h": 5.441111113876104,
+        "stage": 0,
+        "crosses_burn": true
+      },
+      {
+        "first_orbit": 6,
+        "last_orbit": 7,
+        "start_utc": "2014-09-28T03:03:39.445Z",
+        "sim_h": 5.449582781642675,
+        "nav_h": 5.449721943587065,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 7,
+        "last_orbit": 8,
+        "start_utc": "2014-09-28T08:30:37.943Z",
+        "sim_h": 5.449013885110617,
+        "nav_h": 5.448889162391424,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 8,
+        "last_orbit": 9,
+        "start_utc": "2014-09-28T13:57:34.393Z",
+        "sim_h": 5.450219448655844,
+        "nav_h": 5.450277496129274,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 9,
+        "last_orbit": 10,
+        "start_utc": "2014-09-28T19:24:35.183Z",
+        "sim_h": 5.448478326201439,
+        "nav_h": 5.448333341628313,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 10,
+        "last_orbit": 11,
+        "start_utc": "2014-09-29T00:51:29.705Z",
+        "sim_h": 5.450475286692381,
+        "nav_h": 5.450555831193924,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 11,
+        "last_orbit": 12,
+        "start_utc": "2014-09-29T06:18:31.416Z",
+        "sim_h": 5.449415825307369,
+        "nav_h": 5.449166391044855,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 12,
+        "last_orbit": 13,
+        "start_utc": "2014-09-29T11:45:29.313Z",
+        "sim_h": 5.449854724109173,
+        "nav_h": 5.450000278651714,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 13,
+        "last_orbit": 14,
+        "start_utc": "2014-09-29T17:12:28.790Z",
+        "sim_h": 5.450022496283054,
+        "nav_h": 5.449999999254942,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 14,
+        "last_orbit": 15,
+        "start_utc": "2014-09-29T22:39:28.871Z",
+        "sim_h": 5.449872504919767,
+        "nav_h": 5.449999999254942,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 15,
+        "last_orbit": 16,
+        "start_utc": "2014-09-30T04:06:28.412Z",
+        "sim_h": 5.449613057076931,
+        "nav_h": 5.44944416731596,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 16,
+        "last_orbit": 17,
+        "start_utc": "2014-09-30T09:33:27.019Z",
+        "sim_h": 5.449029162526131,
+        "nav_h": 5.449166659265757,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 17,
+        "last_orbit": 18,
+        "start_utc": "2014-09-30T15:00:23.524Z",
+        "sim_h": 5.450246941298246,
+        "nav_h": 5.450277775526047,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 18,
+        "last_orbit": 19,
+        "start_utc": "2014-09-30T20:27:24.413Z",
+        "sim_h": 5.448521118611097,
+        "nav_h": 5.44861139729619,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 19,
+        "last_orbit": 20,
+        "start_utc": "2014-10-01T01:54:19.089Z",
+        "sim_h": 5.450591113418341,
+        "nav_h": 5.450555272400379,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 20,
+        "last_orbit": 21,
+        "start_utc": "2014-10-01T07:21:21.217Z",
+        "sim_h": 5.449554439634085,
+        "nav_h": 5.449444726109505,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 21,
+        "last_orbit": 22,
+        "start_utc": "2014-10-01T12:48:19.613Z",
+        "sim_h": 5.44994305819273,
+        "nav_h": 5.449999999254942,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 22,
+        "last_orbit": 23,
+        "start_utc": "2014-10-01T18:15:19.408Z",
+        "sim_h": 5.450187217444181,
+        "nav_h": 5.450277496129274,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 23,
+        "last_orbit": 24,
+        "start_utc": "2014-10-01T23:42:20.082Z",
+        "sim_h": 5.449806947261095,
+        "nav_h": 5.449999999254942,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 24,
+        "last_orbit": 25,
+        "start_utc": "2014-10-02T05:09:19.387Z",
+        "sim_h": 5.449643891304731,
+        "nav_h": 5.449722222983837,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 25,
+        "last_orbit": 26,
+        "start_utc": "2014-10-02T10:36:18.105Z",
+        "sim_h": 5.4490477703511715,
+        "nav_h": 5.4491669498384,
+        "stage": 1,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 26,
+        "last_orbit": 27,
+        "start_utc": "2014-10-02T16:03:14.677Z",
+        "sim_h": 5.453255284577608,
+        "nav_h": 5.453333057463169,
+        "stage": 1,
+        "crosses_burn": true
+      },
+      {
+        "first_orbit": 27,
+        "last_orbit": 28,
+        "start_utc": "2014-10-02T21:30:26.396Z",
+        "sim_h": 4.62172444537282,
+        "nav_h": 4.622222498059273,
+        "stage": 1,
+        "crosses_burn": true
+      },
+      {
+        "first_orbit": 28,
+        "last_orbit": 29,
+        "start_utc": "2014-10-03T02:07:44.604Z",
+        "sim_h": 4.626229997724295,
+        "nav_h": 4.6269441694021225,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 29,
+        "last_orbit": 30,
+        "start_utc": "2014-10-03T06:45:19.032Z",
+        "sim_h": 4.625571392476559,
+        "nav_h": 4.626111388206482,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 30,
+        "last_orbit": 31,
+        "start_utc": "2014-10-03T11:22:51.089Z",
+        "sim_h": 4.625001389533281,
+        "nav_h": 4.6255555562675,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 31,
+        "last_orbit": 32,
+        "start_utc": "2014-10-03T16:00:21.094Z",
+        "sim_h": 4.6259511038661,
+        "nav_h": 4.626666661351919,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 32,
+        "last_orbit": 33,
+        "start_utc": "2014-10-03T20:37:54.518Z",
+        "sim_h": 4.625250834971666,
+        "nav_h": 4.625833053141832,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 33,
+        "last_orbit": 34,
+        "start_utc": "2014-10-04T01:15:25.421Z",
+        "sim_h": 4.625536948442459,
+        "nav_h": 4.6261111088097095,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 34,
+        "last_orbit": 35,
+        "start_utc": "2014-10-04T05:52:57.354Z",
+        "sim_h": 4.625705000013113,
+        "nav_h": 4.626389175653458,
+        "stage": 2,
+        "crosses_burn": false
+      },
+      {
+        "first_orbit": 35,
+        "last_orbit": 36,
+        "start_utc": "2014-10-04T10:30:29.892Z",
+        "sim_h": 4.624926388263702,
+        "nav_h": 4.6255555562675,
+        "stage": 2,
+        "crosses_burn": false
+      }
+    ]
+  },
+  "min_peri_height_km": 194.46182091768918,
+  "mass_start_end_kg": [
+    1401.2641014658964,
+    1102.6950891485253
+  ],
+  "dry_mass_guard_kg": 809.0,
+  "polynomial_force_degree": 6,
+  "tools": "DOP853 rtol 3e-11; 40x40 normalized GMM2B/SHTOOLS, monopole applied once; DE440s perturbations, SRP, Mars drag, 7D variable mass. Project inertia/gravity/SRP convention retained; effective Cd=2.2/area=20m2/Cr=1.3 and Isp=228s model estimates, not telemetry.",
+  "sources": {
+    "orbital_requirements_primary": "https://drewryanjones.com/assets/conf_paper_2016_no1.pdf",
+    "flight_history": "https://descanso.jpl.nasa.gov/evolution/AAS%2021-211.pdf",
+    "nav_spk": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_140922_150101_v1.bsp",
+    "orbit_table": "https://naif.jpl.nasa.gov/pub/naif/MAVEN/kernels/spk/maven_orb_rec_140922_150101_v1.orb",
+    "gravity": "https://raw.githubusercontent.com/nasa/GMAT/main/application/data/gravity/mars/GMM2B.cof",
+    "pds_accelerometer": "https://doi.org/10.17189/1518947",
+    "acc_files": "https://atmos.nmsu.edu/PDS/data/PDS4/MAVEN/acc_bundle/l3/2014/11/"
+  },
+  "inputs_sha256": {
+    "hpop\\data\\flight_ephem\\maven\\naif_rec\\GMM2B.cof": "8e78242b421bce5d38dc21698e9ba4cf0b67205f38902b92c85f141caf971e6f",
+    "hpop\\data\\flight_ephem\\maven\\naif_rec\\maven_orb_rec_140922_150101_v1.orb": "37d0d302f75ef197870e9c67624e393db38ea4b7f6fce9ce74ae823218be2cd4",
+    "hpop\\data\\flight_ephem\\maven\\naif_rec\\maven_orb_rec_140922_150101_v1.bsp": "a219402343815c519822285545a9118b63b70664fad717b51cf9b484afe2872e",
+    "hpop\\outputs\\trajectories\\MAVEN_full.csv": "0e66bf95ea22129eae6ff2346667d3219ca0d66ee6842a0c857b2d3974c6224d"
+  },
+  "absolute_RMSE_acceptance": null,
+  "no_default_trajectory_replacement": true,
+  "related_trials": {
+    "joined_trial.json": {
+      "n": 235,
+      "position_rmse_km": 4885.522791519087,
+      "position_median_km": 1878.3570010262172,
+      "position_max_km": 14215.735597086772,
+      "velocity_rmse_ms": 1980.0997920779237,
+      "velocity_median_ms": 558.9442183590281,
+      "velocity_max_ms": 5636.461360453139
+    }
+  },
+  "discontinuity_if_spliced_to_arrival": {
+    "position_km": 2339.1528798033632,
+    "velocity_ms": 1576.50304064439,
+    "mass_kg": 0.0
+  }
+}

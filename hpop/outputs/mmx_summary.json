@@ -7,7 +7,7 @@
   "cospar_id": "2026-236A",
   "horizons_id": "-239",
   "center": "sun",
-  "launch_utc": "2026-10-19T23:58:50.817Z",
+  "launch_utc": "2026-10-19T19:41:03Z",
   "end_utc": "2027-01-14T23:58:50.815Z",
   "total_tof_days": 87.0,
   "initial_mass_kg": 4480.0,
@@ -27,5 +27,8 @@
     "arc_pos_max_km": 162.72,
     "arc_vel_rmse_ms": 0.063,
     "arc_vel_max_ms": 0.184
-  }
+  },
+  "launch_source": "papers/research/mars_modern_us_japan.md",
+  "trajectory_start_utc": "2026-10-19T23:58:50.817Z",
+  "trajectory_end_utc": "2027-01-14T23:58:50.815Z"
 }

@@ -1,0 +1,307 @@
+{
+  "case": "mar",
+  "start_utc": "2002-03-21T00:58:55.814Z",
+  "end_utc": "2002-04-11T00:58:55.814Z",
+  "csv_sha256": "2d139319e21d25c9391e268c9c0d0fa6eb666fbc1de8f7d359f6268ee4377b9a",
+  "gravity": {
+    "source": "https://pgda.gsfc.nasa.gov/data/MarsDensityRM1/sha.gmm3_l150_rm1_lambda_1",
+    "sha256": "b309917362bd2014df42a62cb19ea321ee8db97997b0688eda2774deb46ef538",
+    "degree": 65,
+    "gm_hdr_km3s2": 42828.3728502907,
+    "radius_hdr_km": 3396.0,
+    "accel_method": "project Pines Cartesian recursion (numba acceleration)",
+    "pines_direct_max_difference_kms2": 2.0338783377223296e-20
+  },
+  "source_prior_interval_utc": [
+    "2002-03-14T00:58:55.814Z",
+    "2002-03-21T00:58:55.814Z"
+  ],
+  "prior_subarcs": 28,
+  "signed_tangential_acc_ms2": 4.7908717225508905e-08,
+  "training_specific_acc_samples_ms2": [
+    5.1082154916828485e-08,
+    5.2735072688813425e-08,
+    4.688406204006267e-08,
+    5.144212401059662e-08,
+    4.8288047173841456e-08,
+    5.051063796714484e-08,
+    4.927738340066564e-08,
+    5.1213047906885674e-08,
+    5.152181653027262e-08,
+    5.280652045845965e-08,
+    5.139353238687741e-08,
+    5.430675496447527e-08,
+    4.960320617646154e-08,
+    4.9918511875751035e-08,
+    4.752938727717636e-08,
+    5.119541060578197e-08,
+    4.530013409144363e-08,
+    4.728311962305744e-08,
+    4.742569041918751e-08,
+    3.466689132462168e-08,
+    2.8131789240942657e-08,
+    3.2141912310717456e-08,
+    2.5935607508955796e-08,
+    3.194161127911847e-08,
+    2.5444028244958688e-08,
+    2.163308613492011e-08,
+    2.7030844868976738e-08,
+    2.995043226488155e-08
+  ],
+  "coast_mass_assumption": "456 kg, archival aerobraking mean; approximate mapping SRP area/mass",
+  "direct_daily_unloads_available_here": false,
+  "test_after_build": true,
+  "groups": {
+    "48h": {
+      "cartesian": {
+        "pos_rmse_km": 0.3982943604118778,
+        "pos_median_km": 0.2176455965972,
+        "pos_max_km": 0.9022229326034403,
+        "vel_rmse_ms": 0.3517325719916293,
+        "vel_median_ms": 0.19138023795700937,
+        "vel_max_ms": 0.7864107896750429,
+        "n": 720
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.01006925056133445,
+          "max_abs_km": 0.02930617610180536,
+          "within_1km": 720
+        },
+        "downtrack": {
+          "rmse_km": 0.39816461294758954,
+          "max_abs_km": 0.9022027053246933,
+          "within_1km": 720
+        },
+        "crosstrack": {
+          "rmse_km": 0.001395967526888644,
+          "max_abs_km": 0.0033143265644707542,
+          "within_1km": 720
+        }
+      }
+    },
+    "day1_7": {
+      "cartesian": {
+        "pos_rmse_km": 5.4242363275688374,
+        "pos_median_km": 2.786830000984308,
+        "pos_max_km": 13.296955552627226,
+        "vel_rmse_ms": 4.7913267094427185,
+        "vel_median_ms": 2.4520521280287815,
+        "vel_max_ms": 11.820188866778896,
+        "n": 2520
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.040396826057990345,
+          "max_abs_km": 0.11645729529395954,
+          "within_1km": 2520
+        },
+        "downtrack": {
+          "rmse_km": 5.424084815286709,
+          "max_abs_km": 13.296883527177268,
+          "within_1km": 758
+        },
+        "crosstrack": {
+          "rmse_km": 0.003427876608791939,
+          "max_abs_km": 0.010619478608511645,
+          "within_1km": 2520
+        }
+      }
+    },
+    "day8_21": {
+      "cartesian": {
+        "pos_rmse_km": 111.399324171299,
+        "pos_median_km": 82.74191672047426,
+        "pos_max_km": 220.04201143551342,
+        "vel_rmse_ms": 98.41348544370861,
+        "vel_median_ms": 72.96898578183689,
+        "vel_max_ms": 195.9119702807612,
+        "n": 5040
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 2.3498862221894843,
+          "max_abs_km": 7.799655475488649,
+          "within_1km": 2794
+        },
+        "downtrack": {
+          "rmse_km": 111.37453300885325,
+          "max_abs_km": 219.9452899382097,
+          "within_1km": 0
+        },
+        "crosstrack": {
+          "rmse_km": 0.029285231509806133,
+          "max_abs_km": 0.08264550571352913,
+          "within_1km": 5040
+        }
+      }
+    },
+    "all": {
+      "cartesian": {
+        "pos_rmse_km": 91.01106378051269,
+        "pos_median_km": 39.31196241681975,
+        "pos_max_km": 220.04201143551342,
+        "vel_rmse_ms": 80.4018761099406,
+        "vel_median_ms": 34.944121325768954,
+        "vel_max_ms": 195.9119702807612,
+        "n": 7560
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 1.91881581694088,
+          "max_abs_km": 7.799655475488649,
+          "within_1km": 5314
+        },
+        "downtrack": {
+          "rmse_km": 90.99083086033762,
+          "max_abs_km": 219.9452899382097,
+          "within_1km": 758
+        },
+        "crosstrack": {
+          "rmse_km": 0.023993053906016127,
+          "max_abs_km": 0.08264550571352913,
+          "within_1km": 7560
+        }
+      }
+    },
+    "equator_crossings": {
+      "ref_count": 510,
+      "matched": 510,
+      "max_abs_s": 65.03394232667051,
+      "rms_s": 27.117052938751108,
+      "within_6s": 199,
+      "within_6s_first_week": 170,
+      "first_week_n": 170
+    }
+  },
+  "note": "One prior NAV state per 6h turn; segment endpoint energy differences estimate past mean non-gravitational along-velocity acceleration. No test state used to estimate coefficients or correct the 21d forecast.",
+  "same_initial_no_empirical": {
+    "48h": {
+      "cartesian": {
+        "pos_rmse_km": 0.557478537645178,
+        "pos_median_km": 0.32518650602576715,
+        "pos_max_km": 1.2863204034287954,
+        "vel_rmse_ms": 0.49249865777454194,
+        "vel_median_ms": 0.28836808748570597,
+        "vel_max_ms": 1.122337912194443,
+        "n": 720
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.011464489737088206,
+          "max_abs_km": 0.036269827583213794,
+          "within_1km": 720
+        },
+        "downtrack": {
+          "rmse_km": 0.5573585750642723,
+          "max_abs_km": 1.2863156816922814,
+          "within_1km": 651
+        },
+        "crosstrack": {
+          "rmse_km": 0.0015179632400580245,
+          "max_abs_km": 0.003661233751845294,
+          "within_1km": 720
+        }
+      }
+    },
+    "day1_7": {
+      "cartesian": {
+        "pos_rmse_km": 6.301592017738949,
+        "pos_median_km": 3.7410925997725544,
+        "pos_max_km": 13.102058132863824,
+        "vel_rmse_ms": 5.567180631393374,
+        "vel_median_ms": 3.305625344195026,
+        "vel_max_ms": 11.640384401341757,
+        "n": 2520
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.05901307691333452,
+          "max_abs_km": 0.19813973651352867,
+          "within_1km": 2520
+        },
+        "downtrack": {
+          "rmse_km": 6.301314784748645,
+          "max_abs_km": 13.101288502141202,
+          "within_1km": 651
+        },
+        "crosstrack": {
+          "rmse_km": 0.0033761357504105373,
+          "max_abs_km": 0.00774580565062033,
+          "within_1km": 2520
+        }
+      }
+    },
+    "day8_21": {
+      "cartesian": {
+        "pos_rmse_km": 18.924579046753482,
+        "pos_median_km": 19.43634944083793,
+        "pos_max_km": 21.884150528789636,
+        "vel_rmse_ms": 16.719477928824304,
+        "vel_median_ms": 17.168016333122516,
+        "vel_max_ms": 19.3846720906912,
+        "n": 5040
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.18132670183555952,
+          "max_abs_km": 0.34583696183644985,
+          "within_1km": 5040
+        },
+        "downtrack": {
+          "rmse_km": 18.92369823502844,
+          "max_abs_km": 21.88414324306656,
+          "within_1km": 0
+        },
+        "crosstrack": {
+          "rmse_km": 0.021397046615086297,
+          "max_abs_km": 0.05059190161676774,
+          "within_1km": 5040
+        }
+      }
+    },
+    "all": {
+      "cartesian": {
+        "pos_rmse_km": 15.874397061008573,
+        "pos_median_km": 16.833113150815628,
+        "pos_max_km": 21.884150528789636,
+        "vel_rmse_ms": 14.02468519679316,
+        "vel_median_ms": 14.869905967471023,
+        "vel_max_ms": 19.3846720906912,
+        "n": 7560
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.15192244605269595,
+          "max_abs_km": 0.34583696183644985,
+          "within_1km": 7560
+        },
+        "downtrack": {
+          "rmse_km": 15.87366034029674,
+          "max_abs_km": 21.88414324306656,
+          "within_1km": 651
+        },
+        "crosstrack": {
+          "rmse_km": 0.01757901685060489,
+          "max_abs_km": 0.05059190161676774,
+          "within_1km": 7560
+        }
+      }
+    },
+    "equator_crossings": {
+      "ref_count": 510,
+      "matched": 510,
+      "max_abs_s": 6.456186157418415,
+      "rms_s": 4.730820787263201,
+      "within_6s": 371,
+      "within_6s_first_week": 170,
+      "first_week_n": 170
+    }
+  },
+  "prediction_gate": {
+    "downtrack": false,
+    "crosstrack": true,
+    "radial": true,
+    "equator_time": false
+  }
+}

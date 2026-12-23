@@ -26,6 +26,7 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+from lunar_hpop.atlas_metadata import horizons_report, wave_dates
 from lunar_hpop.constants import G0_KM_S2, SECONDS_PER_DAY
 from lunar_hpop.ephemeris import DE440Ephemeris
 from lunar_hpop.forces import ForceModelConfig, HPOPForceModel, SpacecraftConfig
@@ -190,7 +191,7 @@ def run_refined(
     pos_arr = np.asarray(pos_errs) if pos_errs else np.zeros(1)
     vel_arr = np.asarray(vel_errs) if vel_errs else np.zeros(1)
     total_tof_d = float(jds_h[-1] - jds_h[0])
-    launch_utc = jd_tdb_to_utc_iso(float(jds_h[0]))
+    start_utc = jd_tdb_to_utc_iso(float(jds_h[0]))
     end_utc = jd_tdb_to_utc_iso(float(jds_h[-1]))
     val_payload = {
         "compared": True,
@@ -213,7 +214,7 @@ def run_refined(
         "cospar_id": spec.cospar_id,
         "horizons_id": spec.horizons_id,
         "center": spec.center,
-        "launch_utc": launch_utc,
+        **wave_dates(spec.mission_id, start_utc, end_utc),
         "end_utc": end_utc,
         "total_tof_days": round(total_tof_d, 2),
         "initial_mass_kg": spec.wet_mass_kg,
@@ -227,6 +228,10 @@ def run_refined(
     slug = spec.mission_id.lower()
     (ROOT / "outputs" / f"{slug}_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     (ROOT / "outputs" / f"{slug}_validation.json").write_text(json.dumps(val_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    rep_md = ROOT / "outputs" / "reports" / f"{slug}_summary.md"
+    rep_md.parent.mkdir(parents=True, exist_ok=True)
+    previous = rep_md.read_text("utf-8") if rep_md.exists() else ""
+    rep_md.write_text(horizons_report(summary, previous), encoding="utf-8")
     print(
         f"[REFINED] {spec.mission_id:18s}: arcs={n_arcs:4d}, "
         f"pos_rmse={val_payload['arc_pos_rmse_km']:9.2f} km, "

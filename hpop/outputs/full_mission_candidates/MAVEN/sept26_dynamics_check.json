@@ -1,0 +1,165 @@
+{
+  "without_logged_window": {
+    "arrival_week": {
+      "n": 168,
+      "position_rmse_km": 62.34290958396286,
+      "position_median_km": 36.39617283978821,
+      "position_max_km": 407.7021759051155,
+      "velocity_rmse_ms": 24.40643732362605,
+      "velocity_median_ms": 0.23342137308424488,
+      "velocity_max_ms": 286.41436639700777
+    },
+    "prm_stage": {
+      "n": 234,
+      "position_rmse_km": 7851.671718800545,
+      "position_median_km": 5520.106193895597,
+      "position_max_km": 14906.968587393909,
+      "velocity_rmse_ms": 2824.1087402614603,
+      "velocity_median_ms": 1647.2089044594677,
+      "velocity_max_ms": 5597.560280173443
+    },
+    "moi_events": {
+      "utc": "2014-09-23T13:03:02.221Z",
+      "epoch": 479049.404286087,
+      "apoapsis_to_apoapsis_period_h": 35.009988632298935,
+      "apoapsis_times_utc": [
+        "2014-09-22T19:32:54.476Z",
+        "2014-09-24T06:33:30.435Z"
+      ],
+      "equatorial_radius_altitude_km": 377.4426899525024,
+      "ellipsoidal_altitude_km": 382.04190832755194,
+      "peri_radius_km": 3773.6326899524993,
+      "apo_radius_km": 47973.6593357127,
+      "inc_mars_equator_deg": 74.22471870364349,
+      "period_h": 35.09926428215841,
+      "ecc": 0.8541514911319076
+    },
+    "integration": "One pre-MOI state forward through every modeled maneuver without resetting. Backward to Sept18 before the initial epoch."
+  },
+  "with_logged_window": {
+    "arrival_week": {
+      "n": 168,
+      "position_rmse_km": 62.34290958396286,
+      "position_median_km": 36.39617283978821,
+      "position_max_km": 407.7021759051155,
+      "velocity_rmse_ms": 24.40643732362605,
+      "velocity_median_ms": 0.23342137308424488,
+      "velocity_max_ms": 286.41436639700777
+    },
+    "prm_stage": {
+      "n": 234,
+      "position_rmse_km": 6588.632769571763,
+      "position_median_km": 4116.451111370509,
+      "position_max_km": 15015.155751983568,
+      "velocity_rmse_ms": 2494.063101447463,
+      "velocity_median_ms": 1100.4181674961428,
+      "velocity_max_ms": 5653.841602836791
+    },
+    "moi_events": {
+      "utc": "2014-09-23T13:03:02.221Z",
+      "epoch": 479049.404286087,
+      "apoapsis_to_apoapsis_period_h": 35.009988632298935,
+      "apoapsis_times_utc": [
+        "2014-09-22T19:32:54.476Z",
+        "2014-09-24T06:33:30.435Z"
+      ],
+      "equatorial_radius_altitude_km": 377.4426899525024,
+      "ellipsoidal_altitude_km": 382.04190832755194,
+      "peri_radius_km": 3773.6326899524993,
+      "apo_radius_km": 47973.6593357127,
+      "inc_mars_equator_deg": 74.22471870364349,
+      "period_h": 35.09926428215841,
+      "ecc": 0.8541514911319076
+    },
+    "integration": "One pre-MOI state forward through every modeled maneuver without resetting. Backward to Sept18 before the initial epoch."
+  },
+  "scope": "Partial diagnostics only. ADDITIVE force pulse, no navigated state inserted in flight.",
+  "event_input": {
+    "name": "NAV_correlated_DeltaV_mode_20140926",
+    "start": 730077.1435871633,
+    "end": 730081.0879406736,
+    "dv": 0.3618198845092455,
+    "mass_start": 1401.2716980600746,
+    "mass_end": 1401.044960160098,
+    "mean_thrust_N": 128.52979387084153,
+    "start_utc": "2014-09-26T10:46:49.961Z",
+    "end_utc": "2014-09-26T10:46:53.905Z"
+  },
+  "reverse_pre_feature_diagnostic": {
+    "omitted": {
+      "n": 35,
+      "position_rmse_km": 415.2343868592408,
+      "position_median_km": 126.19560800924366,
+      "position_max_km": 1735.8720151489197,
+      "velocity_rmse_ms": 199.2711435239591,
+      "velocity_median_ms": 3.6859890097291874,
+      "velocity_max_ms": 1163.8496302637768
+    },
+    "included": {
+      "n": 35,
+      "position_rmse_km": 1.4625910683195982,
+      "position_median_km": 1.2798891510402244,
+      "position_max_km": 4.348814788156326,
+      "velocity_rmse_ms": 0.5294905117903261,
+      "velocity_median_ms": 0.027384005872124563,
+      "velocity_max_ms": 3.088032985032308
+    }
+  },
+  "burns": [
+    {
+      "name": "MOI",
+      "start": 351570.3583392872,
+      "end": 353583.7372271729,
+      "dv": 1230.361394131543,
+      "mass_start": 2438.131,
+      "mass_end": 1406.297084299769,
+      "mean_thrust_N": 1145.8817711104246,
+      "start_utc": "2014-09-22T01:38:23.175Z",
+      "end_utc": "2014-09-22T02:11:56.554Z"
+    },
+    {
+      "name": "PLM1",
+      "start": 541897.7029242405,
+      "end": 542010.2285701326,
+      "dv": 8.004330704363696,
+      "mass_start": 1406.297084299769,
+      "mass_end": 1401.2716980600746,
+      "mean_thrust_N": 99.85583655514148,
+      "start_utc": "2014-09-24T06:30:30.520Z",
+      "end_utc": "2014-09-24T06:32:23.046Z"
+    },
+    {
+      "name": "NAV_correlated_DeltaV_mode_20140926",
+      "start": 730077.1435871633,
+      "end": 730081.0879406736,
+      "dv": 0.3618198845092455,
+      "mass_start": 1401.2716980600746,
+      "mass_end": 1401.044960160098,
+      "mean_thrust_N": 128.52979387084153,
+      "start_utc": "2014-09-26T10:46:49.961Z",
+      "end_utc": "2014-09-26T10:46:53.905Z"
+    },
+    {
+      "name": "PRM1",
+      "start": 855207.8264687958,
+      "end": 855743.3723752333,
+      "dv": 454.935899291019,
+      "mass_start": 1401.044960160098,
+      "mass_end": 1143.108182659033,
+      "mean_thrust_N": 1076.8918434201705,
+      "start_utc": "2014-09-27T21:32:20.644Z",
+      "end_utc": "2014-09-27T21:41:16.190Z"
+    },
+    {
+      "name": "PRM2",
+      "start": 1286615.4189063804,
+      "end": 1287542.885255193,
+      "dv": 79.17359747348902,
+      "mass_start": 1143.108182659033,
+      "mass_end": 1103.3390871175445,
+      "mean_thrust_N": 95.87449193497726,
+      "start_utc": "2014-10-02T21:22:28.236Z",
+      "end_utc": "2014-10-02T21:37:55.702Z"
+    }
+  ]
+}

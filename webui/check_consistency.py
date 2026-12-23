@@ -270,19 +270,44 @@ def check_webui_offline_vendor() -> list[str]:
         errors.append(f"Missing local Three.js vendor files: {missing_vendor}")
 
     cdn_markers = ("cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "fonts.googleapis.com")
-    for html_name in ("index.html", "promo_ce5.html"):
-        hp = WEBUI / html_name
-        if hp.is_file():
-            text = hp.read_text(encoding="utf-8")
+    runtime_files = (
+        "index.html",
+        "promo_ce5.html",
+        "app.js",
+        "exhibition.js",
+        "exhibition.css",
+        "astro.js",
+        "spacecraft.js",
+        "starfield.js",
+        "i18n.js",
+        "i18n_data_en.js",
+    )
+    for fname in runtime_files:
+        fp = WEBUI / fname
+        if fp.is_file():
+            text = fp.read_text(encoding="utf-8")
             hits = [m for m in cdn_markers if m in text]
             if hits:
-                errors.append(f"External CDN reference(s) found in webui/{html_name}: {hits}")
+                errors.append(f"External CDN reference(s) found in webui/{fname}: {hits}")
 
     deploy_yml = ROOT / ".github" / "workflows" / "deploy-pages.yml"
     if deploy_yml.is_file():
         deploy_text = deploy_yml.read_text(encoding="utf-8")
-        if "vendor" not in deploy_text:
-            errors.append(".github/workflows/deploy-pages.yml whitelist missing 'vendor' directory")
+        m_wl = re.search(r"for item in ([^;]+);", deploy_text)
+        if not m_wl:
+            errors.append(".github/workflows/deploy-pages.yml missing 'for item in ...;' whitelist")
+        else:
+            wl_items = set(m_wl.group(1).split())
+            required_wl = {
+                "index.html", "styles.css", "exhibition.css", "app.js", "exhibition.js", "registry", "astro.js", "spacecraft.js",
+                "starfield.js", "i18n.js", "i18n_data_en.js", "assets", "data", "vendor",
+            }
+            missing_wl = sorted(required_wl - wl_items)
+            if missing_wl:
+                errors.append(f".github/workflows/deploy-pages.yml whitelist missing: {missing_wl}")
+            py_in_wl = sorted(x for x in wl_items if x.endswith(".py"))
+            if py_in_wl:
+                errors.append(f".github/workflows/deploy-pages.yml whitelist must not include .py files: {py_in_wl}")
 
     print(f"[CHECK] WebUI offline vendor={len(required_vendor) - len(missing_vendor)}/{len(required_vendor)} files, errors={len(errors)}")
     return errors

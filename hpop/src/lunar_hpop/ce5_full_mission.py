@@ -251,6 +251,8 @@ def _find_sel1_forward_manifold(
                 best_cost = tot_dv
                 best_dv = dv
                 best_t_ins = jd_ins
+    if best_cost >= 1e17:
+        raise RuntimeError("No valid SEL1 forward manifold found.")
     return best_dv, best_t_ins, best_cost
 
 
@@ -301,6 +303,8 @@ def run_ce5_full_mission(
     segments: list[PropagationSegment] = list(res_out.segments)
     maneuvers: list[ManeuverRecord] = list(res_out.maneuvers)
 
+    # Orbiter + returner wet mass at lunar orbit departure (~2420 kg; CNSA/Zhang et al. 2021);
+    # dry_mass_kg=850.0 is an engineering estimate for the post-returner-separation orbiter bus dry mass.
     sc_orb_ret = SpacecraftConfig(
         mass_kg=2420.0, dry_mass_kg=850.0, area_m2=14.0,
         isp_s=295.0, main_thrust_n=600.0, tcm_thrust_n=300.0, tcm_isp_s=295.0,
@@ -724,12 +728,14 @@ def run_ce5_full_mission(
         "returner_sep_alt_km": round(sep_alt_km, 2),
         "sel1_min_r_km": round(min(sel1_dists), 1),
         "sel1_max_r_km": round(max(sel1_dists), 1),
+        "sel1_join_err_km": round(err_l1a, 2),
         "dro_min_r_moon_km": round(min(dro_dists), 1),
         "dro_max_r_moon_km": round(max(dro_dists), 1),
         "total_dv_ms": round(total_dv, 2),
         "maneuver_count": len(maneuvers),
         "converged": bool(
             abs(sep_alt_km - 5000.0) < 500.0
+            and err_l1a < 25000.0
             and min(sel1_dists) > 1.2e6
             and 30000.0 < min(dro_dists)
             and max(dro_dists) < 150000.0

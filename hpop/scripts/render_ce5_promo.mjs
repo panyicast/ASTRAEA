@@ -10,7 +10,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,8 +43,17 @@ function startStaticServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const cleanUrl = (req.url || "/").split("?")[0];
-      const filePath = path.join(WEBUI_DIR, decodeURIComponent(cleanUrl));
-      if (!filePath.startsWith(WEBUI_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+      let decodedPath;
+      try {
+        decodedPath = decodeURIComponent(cleanUrl);
+      } catch {
+        res.writeHead(400);
+        res.end("Bad request");
+        return;
+      }
+      const filePath = path.resolve(WEBUI_DIR, decodedPath.replace(/^\/+/, ""));
+      const insideWebui = filePath === WEBUI_DIR || filePath.startsWith(WEBUI_DIR + path.sep);
+      if (!insideWebui || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         res.writeHead(404);
         res.end("Not found");
         return;
@@ -60,15 +69,37 @@ function startStaticServer() {
 }
 
 function findChrome() {
-  const candidates = [
-    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
-  ];
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
+  const pathNames = process.platform === "win32"
+    ? ["chrome.exe", "msedge.exe", "chromium.exe"]
+    : ["google-chrome", "chromium", "chromium-browser", "microsoft-edge"];
+  const locator = process.platform === "win32" ? "where" : "which";
+  for (const bin of pathNames) {
+    const res = spawnSync(locator, [bin], { encoding: "utf8" });
+    if (res.status === 0 && res.stdout) {
+      const first = res.stdout.split(/\r?\n/).map((s) => s.trim()).find((s) => s && fs.existsSync(s));
+      if (first) return first;
+    }
+  }
+  const candidates = process.platform === "darwin"
+    ? [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+      ]
+    : process.platform === "win32"
+      ? [
+          path.join(process.env.PROGRAMFILES || "C:\\Program Files", "Google", "Chrome", "Application", "chrome.exe"),
+          path.join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Microsoft", "Edge", "Application", "msedge.exe"),
+          path.join(process.env.PROGRAMFILES || "C:\\Program Files", "Microsoft", "Edge", "Application", "msedge.exe"),
+        ]
+      : ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
   for (const p of candidates) {
     if (fs.existsSync(p)) return p;
   }
-  throw new Error("No Chrome/Edge executable found.");
+  throw new Error("No Chrome/Chromium/Edge executable found. Set CHROME_PATH to specify one.");
 }
 
 async function waitForCDP(port, timeoutMs = 20000) {

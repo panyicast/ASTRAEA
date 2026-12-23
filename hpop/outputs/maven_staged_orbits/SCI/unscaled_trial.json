@@ -1,0 +1,34 @@
+{
+  "name": "unscaled",
+  "kind": "SCI",
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 241,
+      "position_rmse_km": 164.05277410937273,
+      "position_median_km": 47.53820358466008,
+      "position_max_km": 626.449977246223,
+      "velocity_rmse_ms": 87.9563100596607,
+      "velocity_median_ms": 17.74673040293213,
+      "velocity_max_ms": 493.7354096118698
+    },
+    "heldout_time_blocks": {
+      "n": 192,
+      "position_rmse_km": 183.76581313287704,
+      "position_median_km": 88.40033025602675,
+      "position_max_km": 626.449977246223,
+      "velocity_rmse_ms": 98.52439272776041,
+      "velocity_median_ms": 31.02633669357351,
+      "velocity_max_ms": 493.7354096118698
+    },
+    "final_unbroken_coast": {
+      "n": 167,
+      "position_rmse_km": 197.03366444669655,
+      "position_median_km": 114.36896179543028,
+      "position_max_km": 626.449977246223,
+      "velocity_rmse_ms": 105.63789338347547,
+      "velocity_median_ms": 41.491839260178665,
+      "velocity_max_ms": 493.7354096118698
+    }
+  },
+  "anchor_utc": "2014-11-17T17:13:00.000Z"
+}

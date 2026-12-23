@@ -28,6 +28,7 @@ R_JUPITER = 71492.0
 R_SATURN = 60268.0
 R_URANUS = 25559.0
 R_NEPTUNE = 24764.0
+R_PLUTO = 1188.3
 R_SUN = 695700.0
 
 # Speed of light (km/s), Astronomical Unit (km), standard gravity (km/s^2)

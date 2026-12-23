@@ -1,0 +1,55 @@
+{
+  "note": "Inputs requested after the solution was frozen. Unseen temporal samples, same JPL orbit product, not an independent tracking source. Same Hermite interpolation for both CSVs. Arrival epochs inside the two previously examined minute-reference windows are excluded.",
+  "frozen_sha256": "640c628de46d63126ee26393e07e2be124b42e413647e0decdb55e2cba49c6c8",
+  "source_sha256": "1b90721656498e17e750b7ed8787b171a9b2ab909d1c791fd899f9dbe96abf32",
+  "arcs": {
+    "cruise": {
+      "original_n": 398,
+      "after_exclusions": 395,
+      "cache_sha256": "46d8f01be5009ef39fe05c9af7503c4403e5fc57b1e0690129ad353a58bdfa16",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-53%27&CENTER=%27500%4010%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272001-04-08+06%3A00%27&STOP_TIME=%272001-10-23+18%3A00%27&STEP_SIZE=%2712+h%27&TIME_TYPE=%27TDB%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27",
+      "baseline": {
+        "n": 395,
+        "position_rmse_km": 107437.40025038402,
+        "position_median_km": 100591.97866018499,
+        "position_max_km": 163425.0705296414,
+        "velocity_rmse_ms": 23.64711098992931,
+        "velocity_median_ms": 15.179774936962374,
+        "velocity_max_ms": 50.02432425396043
+      },
+      "new": {
+        "n": 395,
+        "position_rmse_km": 25.51908978242225,
+        "position_median_km": 20.749986303472777,
+        "position_max_km": 50.37028172666497,
+        "velocity_rmse_ms": 0.02526939421575813,
+        "velocity_median_ms": 0.01966601642655502,
+        "velocity_max_ms": 0.05496051721946522
+      }
+    },
+    "arrival": {
+      "original_n": 120,
+      "after_exclusions": 116,
+      "cache_sha256": "dac07443dd446162b27334d2a019a059df819d7ceb4f8a3719273f1b00a3b1b0",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-53%27&CENTER=%27500%40499%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272001-10-21+00%3A30%27&STOP_TIME=%272001-10-25+23%3A30%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27TDB%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&MAKE_EPHEM=%27YES%27&OBJ_DATA=%27NO%27",
+      "baseline": {
+        "n": 116,
+        "position_rmse_km": 21927.505219947514,
+        "position_median_km": 12229.0064449249,
+        "position_max_km": 43768.70316097054,
+        "velocity_rmse_ms": 1011.1156783196681,
+        "velocity_median_ms": 16.426736389670502,
+        "velocity_max_ms": 4226.6608387040515
+      },
+      "new": {
+        "n": 116,
+        "position_rmse_km": 2.9259096930829442,
+        "position_median_km": 2.1367278726019157,
+        "position_max_km": 6.069558031538406,
+        "velocity_rmse_ms": 0.13714323345766063,
+        "velocity_median_ms": 0.006074069087740025,
+        "velocity_max_ms": 0.666829236092066
+      }
+    }
+  }
+}

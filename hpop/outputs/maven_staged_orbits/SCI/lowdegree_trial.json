@@ -1,0 +1,34 @@
+{
+  "name": "lowdegree",
+  "kind": "SCI",
+  "metrics": {
+    "whole_span_all_epochs": {
+      "n": 241,
+      "position_rmse_km": 424.2735930420067,
+      "position_median_km": 92.46233131270493,
+      "position_max_km": 1642.4333284665197,
+      "velocity_rmse_ms": 225.85347594942425,
+      "velocity_median_ms": 34.05941358239008,
+      "velocity_max_ms": 1258.1190989469262
+    },
+    "heldout_time_blocks": {
+      "n": 192,
+      "position_rmse_km": 475.3188014409283,
+      "position_median_km": 193.20799638426647,
+      "position_max_km": 1642.4333284665197,
+      "velocity_rmse_ms": 253.02571168641262,
+      "velocity_median_ms": 68.4443741151573,
+      "velocity_max_ms": 1258.1190989469262
+    },
+    "final_unbroken_coast": {
+      "n": 167,
+      "position_rmse_km": 509.65480302956985,
+      "position_median_km": 269.85947864604833,
+      "position_max_km": 1642.4333284665197,
+      "velocity_rmse_ms": 271.3037891094088,
+      "velocity_median_ms": 99.73432214198998,
+      "velocity_max_ms": 1258.1190989469262
+    }
+  },
+  "anchor_utc": "2014-11-17T17:13:00.000Z"
+}

@@ -1,0 +1,544 @@
+{
+  "epoch_jd_tdb": 2452221.25,
+  "gravity": {
+    "source": "https://pgda.gsfc.nasa.gov/data/MarsDensityRM1/sha.gmm3_l150_rm1_lambda_1",
+    "sha256": "b309917362bd2014df42a62cb19ea321ee8db97997b0688eda2774deb46ef538",
+    "degree": 32,
+    "gm_hdr_km3s2": 42828.3728502907,
+    "radius_hdr_km": 3396.0,
+    "accel_method": "project Pines Cartesian recursion (numba acceleration)",
+    "pines_direct_max_difference_kms2": 2.032996253953134e-20
+  },
+  "count_consistent": 16,
+  "rules": "Screen only: archive dynamics residual near apo; does not authenticate an individual historical commanded ABM. Kept only coherent >0.18 m/s tangential signatures in one NAV solution, not the documented campaign count by construction.",
+  "rows": [
+    {
+      "orbit": 26,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9999993078687869,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-11-11T20:48:45.999Z",
+      "start_model_utc": "2001-11-11T20:48:46.585Z",
+      "modeled_effective_duration_s": 1.8195168601640521,
+      "effective_dv_ms": 0.14914072624295507,
+      "inertial_dv_ms": [
+        0.06800028097175663,
+        0.10814799251816255,
+        0.07696057254419092
+      ],
+      "training_utc_start": "2001-11-11T20:03:45.999Z",
+      "training_utc_stop": "2001-11-11T21:33:45.999Z",
+      "calibration_jd_interval": [
+        2452225.336691929,
+        2452225.399191929
+      ],
+      "peak_bin_dv_ms": 0.14914072624295507
+    },
+    {
+      "orbit": 33,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9983536634673005,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-11-16T02:18:12.999Z",
+      "start_model_utc": "2001-11-16T02:17:53.894Z",
+      "modeled_effective_duration_s": 1.853649139915472,
+      "effective_dv_ms": 0.1519384540914321,
+      "inertial_dv_ms": [
+        -0.07367934556468418,
+        -0.10672957699946281,
+        -0.07915456564450227
+      ],
+      "training_utc_start": "2001-11-16T01:33:12.999Z",
+      "training_utc_stop": "2001-11-16T03:03:12.999Z",
+      "calibration_jd_interval": [
+        2452229.5654766522,
+        2452229.6279766522
+      ],
+      "peak_bin_dv_ms": 0.1519384540914321
+    },
+    {
+      "orbit": 45,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9965093467186035,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-11-22T11:23:58.000Z",
+      "start_model_utc": "2001-11-22T11:23:55.923Z",
+      "modeled_effective_duration_s": 1.1930146494550131,
+      "effective_dv_ms": 0.0977880860209027,
+      "inertial_dv_ms": [
+        -0.03910926117771038,
+        -0.07953452299821595,
+        -0.041318701688356115
+      ],
+      "training_utc_start": "2001-11-22T10:38:58.000Z",
+      "training_utc_stop": "2001-11-22T12:08:58.000Z",
+      "calibration_jd_interval": [
+        2452235.9444697094,
+        2452236.0069697094
+      ],
+      "peak_bin_dv_ms": 0.0977880860209027
+    },
+    {
+      "orbit": 49,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9946885012791132,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-11-24T09:42:48.999Z",
+      "start_model_utc": "2001-11-24T09:41:19.066Z",
+      "modeled_effective_duration_s": 1.2421114965241142,
+      "effective_dv_ms": 0.1018124177478782,
+      "inertial_dv_ms": [
+        -0.0419317037769055,
+        -0.08444452171923589,
+        -0.03842685750414434
+      ],
+      "training_utc_start": "2001-11-24T08:57:48.999Z",
+      "training_utc_stop": "2001-11-24T10:27:48.999Z",
+      "calibration_jd_interval": [
+        2452237.874226654,
+        2452237.936726654
+      ],
+      "peak_bin_dv_ms": 0.1018124177478782
+    },
+    {
+      "orbit": 54,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9993810713087574,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-11-26T16:55:56.000Z",
+      "start_model_utc": "2001-11-26T16:52:54.296Z",
+      "modeled_effective_duration_s": 2.471628697839935,
+      "effective_dv_ms": 0.2025925162163881,
+      "inertial_dv_ms": [
+        -0.08206354470626734,
+        -0.16463793759120912,
+        -0.08487432923353841
+      ],
+      "training_utc_start": "2001-11-26T16:10:56.000Z",
+      "training_utc_stop": "2001-11-26T17:40:56.000Z",
+      "calibration_jd_interval": [
+        2452240.175002118,
+        2452240.237502118
+      ],
+      "peak_bin_dv_ms": 0.12040576156611825
+    },
+    {
+      "orbit": 66,
+      "accepted_signature": true,
+      "tangential_fraction": 0.999597242610135,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-01T17:04:39.999Z",
+      "start_model_utc": "2001-12-01T17:04:35.858Z",
+      "modeled_effective_duration_s": 2.4784936117123535,
+      "effective_dv_ms": 0.20315521407478304,
+      "inertial_dv_ms": [
+        -0.07818051989346049,
+        -0.16659797847008456,
+        -0.08605208239572358
+      ],
+      "training_utc_start": "2001-12-01T16:19:39.999Z",
+      "training_utc_stop": "2001-12-01T17:49:39.999Z",
+      "calibration_jd_interval": [
+        2452245.181066934,
+        2452245.243566934
+      ],
+      "peak_bin_dv_ms": 0.20315521407478304
+    },
+    {
+      "orbit": 74,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9999809256856416,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-04T16:12:19.000Z",
+      "start_model_utc": "2001-12-04T16:12:19.545Z",
+      "modeled_effective_duration_s": 3.4733625984122654,
+      "effective_dv_ms": 0.2847018523288742,
+      "inertial_dv_ms": [
+        0.1079773447981644,
+        0.23406141589508989,
+        0.12087717451618463
+      ],
+      "training_utc_start": "2001-12-04T15:27:19.000Z",
+      "training_utc_stop": "2001-12-04T16:57:19.000Z",
+      "calibration_jd_interval": [
+        2452248.144712768,
+        2452248.207212768
+      ],
+      "peak_bin_dv_ms": 0.2847018523288742
+    },
+    {
+      "orbit": 88,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9985960169622725,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-09T08:07:26.000Z",
+      "start_model_utc": "2001-12-09T08:07:23.739Z",
+      "modeled_effective_duration_s": 1.8591063552679423,
+      "effective_dv_ms": 0.15238576682524116,
+      "inertial_dv_ms": [
+        -0.061001966903447696,
+        -0.12471474600323461,
+        -0.06282049103736864
+      ],
+      "training_utc_start": "2001-12-09T07:22:26.000Z",
+      "training_utc_stop": "2001-12-09T08:52:26.000Z",
+      "calibration_jd_interval": [
+        2452252.8079882325,
+        2452252.8704882325
+      ],
+      "peak_bin_dv_ms": 0.15238576682524116
+    },
+    {
+      "orbit": 91,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9970755159902517,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-10T05:51:03.000Z",
+      "start_model_utc": "2001-12-10T05:50:28.975Z",
+      "modeled_effective_duration_s": 1.8580500983126838,
+      "effective_dv_ms": 0.15229918838628553,
+      "inertial_dv_ms": [
+        -0.06163635897397414,
+        -0.1238075504236772,
+        -0.06377846418377693
+      ],
+      "training_utc_start": "2001-12-10T05:06:03.000Z",
+      "training_utc_stop": "2001-12-10T06:36:03.000Z",
+      "calibration_jd_interval": [
+        2452253.713277585,
+        2452253.775777585
+      ],
+      "peak_bin_dv_ms": 0.15229918838628553
+    },
+    {
+      "orbit": 99,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9954526029456173,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-12T12:06:03.999Z",
+      "start_model_utc": "2001-12-12T12:05:11.943Z",
+      "modeled_effective_duration_s": 1.8636757063715632,
+      "effective_dv_ms": 0.1527603038009478,
+      "inertial_dv_ms": [
+        -0.06069904043613794,
+        -0.12517376043191808,
+        -0.06310995647932846
+      ],
+      "training_utc_start": "2001-12-12T11:21:03.999Z",
+      "training_utc_stop": "2001-12-12T12:51:03.999Z",
+      "calibration_jd_interval": [
+        2452255.9737058263,
+        2452256.0362058263
+      ],
+      "peak_bin_dv_ms": 0.1527603038009478
+    },
+    {
+      "orbit": 129,
+      "accepted_signature": false,
+      "tangential_fraction": 0.9994285919737286,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-19T06:08:21.000Z",
+      "start_model_utc": "2001-12-19T06:08:14.292Z",
+      "modeled_effective_duration_s": 1.8064765161250584,
+      "effective_dv_ms": 0.14807184558402117,
+      "inertial_dv_ms": [
+        0.04135421914473053,
+        0.13652029602625668,
+        0.03971534698943291
+      ],
+      "training_utc_start": "2001-12-19T05:35:29.520Z",
+      "training_utc_stop": "2001-12-19T06:39:59.520Z",
+      "calibration_jd_interval": [
+        2452262.733723421,
+        2452262.778515088
+      ],
+      "peak_bin_dv_ms": 0.14807184558402117
+    },
+    {
+      "orbit": 146,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9994041022909981,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-22T05:56:15.000Z",
+      "start_model_utc": "2001-12-22T05:56:24.445Z",
+      "modeled_effective_duration_s": 12.287190622945227,
+      "effective_dv_ms": 1.0071467723725596,
+      "inertial_dv_ms": [
+        0.2649636679926092,
+        0.9371138858288685,
+        0.256819860468549
+      ],
+      "training_utc_start": "2001-12-22T05:28:19.200Z",
+      "training_utc_stop": "2001-12-22T06:23:49.200Z",
+      "calibration_jd_interval": [
+        2452265.7287428663,
+        2452265.767284533
+      ],
+      "peak_bin_dv_ms": 1.0071467723725596
+    },
+    {
+      "orbit": 179,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9836671932667274,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-27T03:10:13.000Z",
+      "start_model_utc": "2001-12-27T03:07:25.444Z",
+      "modeled_effective_duration_s": 10.407448505213157,
+      "effective_dv_ms": 0.8530695496076357,
+      "inertial_dv_ms": [
+        0.1407562061541065,
+        0.8136921146875299,
+        0.21405721055879623
+      ],
+      "training_utc_start": "2001-12-27T02:47:17.440Z",
+      "training_utc_stop": "2001-12-27T03:32:17.440Z",
+      "calibration_jd_interval": [
+        2452270.6169169424,
+        2452270.6481669424
+      ],
+      "peak_bin_dv_ms": 0.8530695496076357
+    },
+    {
+      "orbit": 197,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9993307745107098,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-29T09:59:06.999Z",
+      "start_model_utc": "2001-12-29T09:58:21.816Z",
+      "modeled_effective_duration_s": 7.411113180478062,
+      "effective_dv_ms": 0.6074682934818083,
+      "inertial_dv_ms": [
+        0.032598351609951226,
+        0.6063163588926161,
+        0.018317969243744625
+      ],
+      "training_utc_start": "2001-12-29T09:38:20.319Z",
+      "training_utc_stop": "2001-12-29T10:18:50.319Z",
+      "calibration_jd_interval": [
+        2452272.9023669423,
+        2452272.9304919424
+      ],
+      "peak_bin_dv_ms": 0.6074682934818083
+    },
+    {
+      "orbit": 213,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9996868014230885,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2001-12-31T06:22:08.999Z",
+      "start_model_utc": "2001-12-31T06:23:31.459Z",
+      "modeled_effective_duration_s": 10.423642406481681,
+      "effective_dv_ms": 0.8543969185640722,
+      "inertial_dv_ms": [
+        0.04987388014962568,
+        0.8524832916435126,
+        0.0279092815967108
+      ],
+      "training_utc_start": "2001-12-31T06:03:03.840Z",
+      "training_utc_stop": "2001-12-31T06:40:33.839Z",
+      "calibration_jd_interval": [
+        2452274.7528706472,
+        2452274.7789123137
+      ],
+      "peak_bin_dv_ms": 0.8543969185640722
+    },
+    {
+      "orbit": 229,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9983006206653812,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-01T23:33:37.000Z",
+      "start_model_utc": "2002-01-01T23:33:35.015Z",
+      "modeled_effective_duration_s": 7.360490305148292,
+      "effective_dv_ms": 0.6033188774711714,
+      "inertial_dv_ms": [
+        -0.03015251676447006,
+        0.5993296896999335,
+        -0.06235717031764787
+      ],
+      "training_utc_start": "2002-01-01T23:15:48.040Z",
+      "training_utc_stop": "2002-01-01T23:50:18.040Z",
+      "calibration_jd_interval": [
+        2452276.4700488886,
+        2452276.494007222
+      ],
+      "peak_bin_dv_ms": 0.6033188774711714
+    },
+    {
+      "orbit": 241,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9988173254753759,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-03T04:33:04.000Z",
+      "start_model_utc": "2002-01-03T04:32:24.135Z",
+      "modeled_effective_duration_s": 7.447211004892094,
+      "effective_dv_ms": 0.6104271315485322,
+      "inertial_dv_ms": [
+        -0.027592348470537043,
+        0.6028756509201365,
+        -0.09165639510733126
+      ],
+      "training_utc_start": "2002-01-03T04:16:07.960Z",
+      "training_utc_stop": "2002-01-03T04:49:07.960Z",
+      "calibration_jd_interval": [
+        2452277.678612778,
+        2452277.7015294447
+      ],
+      "peak_bin_dv_ms": 0.6104271315485322
+    },
+    {
+      "orbit": 257,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9980318176369896,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-04T16:59:04.999Z",
+      "start_model_utc": "2002-01-04T16:57:33.011Z",
+      "modeled_effective_duration_s": 13.352610254332248,
+      "effective_dv_ms": 1.0944762503551022,
+      "inertial_dv_ms": [
+        -0.2150069865451687,
+        1.0281876654768818,
+        -0.30737661408983263
+      ],
+      "training_utc_start": "2002-01-04T16:43:14.119Z",
+      "training_utc_stop": "2002-01-04T17:14:44.119Z",
+      "calibration_jd_interval": [
+        2452279.1974340742,
+        2452279.2193090743
+      ],
+      "peak_bin_dv_ms": 1.0944762503551022
+    },
+    {
+      "orbit": 270,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9992849553311286,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-05T21:02:10.000Z",
+      "start_model_utc": "2002-01-05T21:01:57.976Z",
+      "modeled_effective_duration_s": 10.910310239332928,
+      "effective_dv_ms": 0.8942877245354858,
+      "inertial_dv_ms": [
+        -0.19850504101430466,
+        0.8397147884661449,
+        -0.23500075952648247
+      ],
+      "training_utc_start": "2002-01-05T20:46:57.640Z",
+      "training_utc_stop": "2002-01-05T21:16:57.640Z",
+      "calibration_jd_interval": [
+        2452280.366687779,
+        2452280.3875211123
+      ],
+      "peak_bin_dv_ms": 0.7579316228749456
+    },
+    {
+      "orbit": 282,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9920194243747926,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-06T22:00:28.999Z",
+      "start_model_utc": "2002-01-06T22:00:01.201Z",
+      "modeled_effective_duration_s": 14.537371580103466,
+      "effective_dv_ms": 1.1915878344347102,
+      "inertial_dv_ms": [
+        -0.32188206053218593,
+        1.0268139824884948,
+        -0.511787604037528
+      ],
+      "training_utc_start": "2002-01-06T21:45:45.560Z",
+      "training_utc_stop": "2002-01-06T22:14:15.559Z",
+      "calibration_jd_interval": [
+        2452281.407520186,
+        2452281.4273118526
+      ],
+      "peak_bin_dv_ms": 1.1915878344347102
+    },
+    {
+      "orbit": 294,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9978754705149824,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-07T22:16:46.000Z",
+      "start_model_utc": "2002-01-07T22:16:07.618Z",
+      "modeled_effective_duration_s": 14.433724998966184,
+      "effective_dv_ms": 1.183092213030015,
+      "inertial_dv_ms": [
+        -0.3032099843512659,
+        1.0156454259905578,
+        -0.5255808773028392
+      ],
+      "training_utc_start": "2002-01-07T22:02:22.000Z",
+      "training_utc_stop": "2002-01-07T22:30:52.000Z",
+      "calibration_jd_interval": [
+        2452282.419053057,
+        2452282.4388447236
+      ],
+      "peak_bin_dv_ms": 1.183092213030015
+    },
+    {
+      "orbit": 306,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9995346492772296,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-08T22:06:23.999Z",
+      "start_model_utc": "2002-01-08T22:04:37.035Z",
+      "modeled_effective_duration_s": 12.218735166446931,
+      "effective_dv_ms": 1.0015356693808959,
+      "inertial_dv_ms": [
+        -0.32137578556221125,
+        0.8123108384234246,
+        -0.48983916061942634
+      ],
+      "training_utc_start": "2002-01-08T21:52:13.919Z",
+      "training_utc_stop": "2002-01-08T22:19:13.919Z",
+      "calibration_jd_interval": [
+        2452283.4120150944,
+        2452283.4307650942
+      ],
+      "peak_bin_dv_ms": 1.0015356693808959
+    },
+    {
+      "orbit": 318,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9971482661333735,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-09T21:34:07.000Z",
+      "start_model_utc": "2002-01-09T21:35:39.633Z",
+      "modeled_effective_duration_s": 11.676215154438719,
+      "effective_dv_ms": 0.9570668159375998,
+      "inertial_dv_ms": [
+        -0.3109201385212562,
+        0.7726669501791628,
+        -0.4714778274019782
+      ],
+      "training_utc_start": "2002-01-09T21:20:09.639Z",
+      "training_utc_stop": "2002-01-09T21:47:09.640Z",
+      "calibration_jd_interval": [
+        2452284.3897433355,
+        2452284.408493336
+      ],
+      "peak_bin_dv_ms": 0.9570668159375998
+    },
+    {
+      "orbit": 330,
+      "accepted_signature": true,
+      "tangential_fraction": 0.9987011854139781,
+      "same_source_segment_near_peak": true,
+      "nominal_apo_or_event_utc": "2002-01-10T20:40:13.999Z",
+      "start_model_utc": "2002-01-10T20:38:28.531Z",
+      "modeled_effective_duration_s": 14.869959718955439,
+      "effective_dv_ms": 1.2188491572914293,
+      "inertial_dv_ms": [
+        -0.4511643773322943,
+        0.8601424482016229,
+        -0.7363415930518313
+      ],
+      "training_utc_start": "2002-01-10T20:26:29.360Z",
+      "training_utc_stop": "2002-01-10T20:53:29.359Z",
+      "calibration_jd_interval": [
+        2452285.3524715765,
+        2452285.3712215764
+      ],
+      "peak_bin_dv_ms": 1.0215429729897338
+    }
+  ]
+}

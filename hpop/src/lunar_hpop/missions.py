@@ -3339,6 +3339,7 @@ def run_ce6(ephem, eg, mg) -> MissionResult:
         "total_dv_ms": round(total_dv_ms, 2),
         "spacecraft_dv_ms": round(sc_dv_ms, 2),
         "dry_mass_kg": sc_orb_ret.dry_mass_kg,
+        "propellant_used_kg": round(sum(m.propellant_used_kg for m in maneuvers), 2),
         "final_mass_kg": round(seg_l2_ops.final_mass, 2),
         "data_cutoff_note": cutoff_note,
     })

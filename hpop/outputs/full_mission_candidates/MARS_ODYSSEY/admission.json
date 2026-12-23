@@ -1,0 +1,315 @@
+{
+  "mission_id": "MARS_ODYSSEY",
+  "admission": "REJECT_FULL_MODEL",
+  "release_primary": false,
+  "start_utc": "2001-04-07T15:33:22.000Z",
+  "end_utc": "2002-01-11T07:54:59.999Z",
+  "seams": [
+    {
+      "from": "conditional_departure_time",
+      "to": "frozen_cruise_and_capture",
+      "epoch_utc": "2001-04-07T23:58:55.814Z",
+      "km": 3.3893400103303305e-07,
+      "ms": 1.3194588693850084e-08,
+      "kg": 0.0
+    },
+    {
+      "from": "frozen_cruise_and_capture",
+      "to": "frozen_walkin",
+      "epoch_utc": "2001-10-25T23:58:55.817Z",
+      "km": 0.0,
+      "ms": 0.0,
+      "kg": 0.0
+    },
+    {
+      "from": "frozen_walkin",
+      "to": "new_telemetry_registered_force",
+      "epoch_utc": "2001-11-07T17:58:55.817Z",
+      "km": 0.0,
+      "ms": 0.0,
+      "kg": 0.0
+    },
+    {
+      "from": "new_telemetry_registered_force",
+      "to": "P336_final_uncalibrated_force_before_exit_burn",
+      "epoch_utc": "2002-01-11T06:41:45.320Z",
+      "km": 0.0,
+      "ms": 0.0,
+      "kg": 0.0
+    }
+  ],
+  "strict_audit": {
+    "file": "internal compressed CSV, verified after reconstruction",
+    "status": "PASS",
+    "rows": 89714,
+    "duration_days": 278.682,
+    "mass_range_kg": [
+      453.46,
+      729.7
+    ],
+    "min_r_earth_km": 7070.06,
+    "min_r_moon_km": 296921.9,
+    "min_r_planets_km": {
+      "mars": 3472.91,
+      "sun": 149770489.74
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "same_unseen_epochs": {
+    "first_utc": "2001-11-07T18:03:27.187Z",
+    "last_utc": "2001-11-30T21:09:21.186Z",
+    "comparison": {
+      "post_walkin_physical_diagnostic": {
+        "pos_rmse_km": 250.7253602052909,
+        "pos_median_km": 88.12736024121784,
+        "pos_max_km": 1726.9290692518869,
+        "vel_rmse_ms": 111.73026724967791,
+        "vel_median_ms": 13.193028193283382,
+        "vel_max_ms": 1291.313681105022,
+        "n": 1592
+      },
+      "post_walkin_energy_phase_diagnostic": {
+        "pos_rmse_km": 273.580402550706,
+        "pos_median_km": 90.12693617142796,
+        "pos_max_km": 1519.1388568832551,
+        "vel_rmse_ms": 124.28095156701572,
+        "vel_median_ms": 15.066330118989255,
+        "vel_max_ms": 1129.313425517689,
+        "n": 1592
+      },
+      "registered_force_diagnostic": {
+        "pos_rmse_km": 35.5984490262701,
+        "pos_median_km": 20.31727656056941,
+        "pos_max_km": 392.1708216197105,
+        "vel_rmse_ms": 9.382780530452463,
+        "vel_median_ms": 1.445056471123293,
+        "vel_max_ms": 206.38913560797113,
+        "n": 1592
+      }
+    },
+    "note": "Geometric Mars-centered NAV archive, independent times but same tracking solution family. No firsthand DSN validation claim."
+  },
+  "earlier_primary_sha256": "1b90721656498e17e750b7ed8787b171a9b2ab909d1c791fd899f9dbe96abf32",
+  "stages": [
+    {
+      "name": "conditional_departure_time",
+      "count": 507,
+      "first": "2001-04-07T15:33:22.000Z",
+      "end": "2001-04-07T23:58:55.814Z"
+    },
+    {
+      "name": "frozen_cruise_and_capture",
+      "count": 3662,
+      "first": "2001-04-07T23:58:55.814Z",
+      "end": "2001-10-25T23:58:55.817Z"
+    },
+    {
+      "name": "frozen_walkin",
+      "count": 12494,
+      "first": "2001-10-25T23:58:55.817Z",
+      "end": "2001-11-07T17:58:55.817Z"
+    },
+    {
+      "name": "new_telemetry_registered_force",
+      "count": 72957,
+      "first": "2001-11-07T17:58:55.817Z",
+      "end": "2002-01-11T06:41:45.320Z"
+    },
+    {
+      "name": "P336_final_uncalibrated_force_before_exit_burn",
+      "count": 98,
+      "first": "2002-01-11T06:41:45.320Z",
+      "end": "2002-01-11T07:54:59.999Z"
+    }
+  ],
+  "full_life_accepted": false,
+  "canonical_internal_partial": {
+    "file": "MARS_ODYSSEY_continuous_partial.csv.gz",
+    "sha256_gzip": "c0f91221400f18f5c6d5fa3bba7566e919f0b9eb078560b15cc303af4843996e",
+    "sha256_inflated_csv": "980bfeaca90785ed839fe4819559fcbe95e905798f721d3d9beebfe509a74a4f",
+    "not_the_public_primary": true
+  },
+  "actual_last_atmospheric_pass_if_reached": {
+    "orbit": 336,
+    "start_utc": "2002-01-11T06:41:45.320Z",
+    "end_utc": "2002-01-11T07:54:59.999Z",
+    "phase_shift_force_only_s": -33.56001461990763,
+    "time_error_s": -32.18389522235657,
+    "height_error_km": -2.6803308649987656,
+    "historical_gate_pass": false,
+    "no_NAV_calibration": true,
+    "heldout": {
+      "pos_rmse_km": 24.29689313658452,
+      "pos_median_km": 24.656107155032913,
+      "pos_max_km": 30.070559340254214,
+      "vel_rmse_ms": 18.938810412369765,
+      "vel_median_ms": 17.587668742680762,
+      "vel_max_ms": 27.580239942038887,
+      "n": 40
+    },
+    "stop_reason": "end of atmospheric reconstruction before the separately modeled January 11 exit maneuver; no independent stage appended"
+  },
+  "near_periapsis_admission": {
+    "inspected_orbits": 316,
+    "passed_both": 237,
+    "first_failure": {
+      "orbit": 258,
+      "actual_event_utc": "2002-01-04T18:05:19.999Z",
+      "height_error_km": -1.8870510364072146,
+      "time_error_s": -33.34978969395161
+    },
+    "has_any_failed_index": true,
+    "interpretation": "retrospective event recovery, not a truly blind operational forecast"
+  },
+  "two_whole_orbit_no_NAV_force_fit": {
+    "pairs": [
+      [
+        29,
+        30
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        77,
+        78
+      ],
+      [
+        89,
+        90
+      ],
+      [
+        101,
+        102
+      ],
+      [
+        113,
+        114
+      ],
+      [
+        125,
+        126
+      ],
+      [
+        137,
+        138
+      ],
+      [
+        149,
+        150
+      ],
+      [
+        161,
+        162
+      ],
+      [
+        173,
+        174
+      ],
+      [
+        185,
+        186
+      ],
+      [
+        209,
+        210
+      ],
+      [
+        221,
+        222
+      ],
+      [
+        233,
+        234
+      ],
+      [
+        245,
+        246
+      ]
+    ],
+    "statistics": {
+      "pos_rmse_km": 32.62970017892378,
+      "pos_median_km": 28.26808911869363,
+      "pos_max_km": 59.24268403134099,
+      "vel_rmse_ms": 9.599194279538725,
+      "vel_median_ms": 5.705451113519805,
+      "vel_max_ms": 41.63048458887924,
+      "n": 524
+    },
+    "measurement": "New epochs; in each pair neither orbit consumed NAV for maneuver or drag fitting. True past history propagated across both entire held-out intervals; actual accelerometer was available. This is not raw independent DSN validation."
+  },
+  "next_stage_boundary": {
+    "temporal_overlap_s": 5164.184260368347,
+    "comparison_utc": "2002-01-11T07:54:59.999Z",
+    "unaccepted_reset_km_ms_kg": [
+      29.87512598412309,
+      7.560473156354608,
+      2.5442403781520966
+    ],
+    "spliced": false
+  },
+  "required_lifecycle": {
+    "from": "historical separated spacecraft; launch event at 2001-04-07T15:02:22Z; separation timing approximate",
+    "to": "mission end 2026-12-07; exact command/physical terminal time not established",
+    "last_reconstructed_reference_boundary_utc_from_NAIF": "2026-12-07T21:28:50.817Z"
+  },
+  "gates": {
+    "no_primary_from_SPK": true,
+    "position_velocity_mass_continuous": true,
+    "physical_audit_is_not_precision": true,
+    "aerobraking_next_peri_prediction_km_s": [
+      1.5,
+      225.0
+    ],
+    "primary_mapping_21_day_prediction_down_cross_radial_km": [
+      20,
+      10,
+      10
+    ],
+    "mapping_equator_prediction_s": 6,
+    "mapping_reconstruction_each_axis_km": 1,
+    "global_3D_RMSE_requirement": null
+  },
+  "evidence_gaps": [
+    {
+      "stage": "departure",
+      "first_geometric_reference_utc": "2001-04-07T16:23:55.814Z",
+      "untracked_seconds_for_31_minute_assumption": 3033.814355134964,
+      "operator_altitude_and_time_consistent_with_backprop": false
+    },
+    {
+      "stage": "aerobraking",
+      "continuous_model_until_utc": "2002-01-11T07:54:59.999Z",
+      "individual_APO_signatures_after_7": 24,
+      "all_33_commanded_thrust_events_authenticated": false,
+      "P327_accelerometer_missing": true
+    },
+    {
+      "stage": "transition",
+      "boundary": {
+        "temporal_overlap_s": 5164.184260368347,
+        "comparison_utc": "2002-01-11T07:54:59.999Z",
+        "unaccepted_reset_km_ms_kg": [
+          29.87512598412309,
+          7.560473156354608,
+          2.5442403781520966
+        ],
+        "spliced": false
+      }
+    },
+    {
+      "stage": "science_and_extended",
+      "whole_model_meets_21_day_prediction": false,
+      "whole_lifetime_DSNRANGE_Doppler_validation": false,
+      "independent_daily_angular_momentum_desaturation_and_mass_history_assimilated": false
+    },
+    {
+      "stage": "reference_provenance",
+      "labels_checked": 112,
+      "actual_binary_reference_windows": 3,
+      "predicted_fill_in_archived_aerobraking_kernel": true
+    }
+  ]
+}

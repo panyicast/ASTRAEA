@@ -241,6 +241,88 @@ class TestReviewRegressions(unittest.TestCase):
             rel_err = float(np.linalg.norm(acc - grad) / max(np.linalg.norm(grad), 1e-18))
             self.assertLess(rel_err, 1e-7, f"Fade-zone grad mismatch at {mult} R_ref: {rel_err}")
 
+    def test_oblate_ellipsoid_polar_drag_altitude(self) -> None:
+        from lunar_hpop.constants import R_EARTH
+        from lunar_hpop.forces import ForceModelConfig, HPOPForceModel, SpacecraftConfig
+        from lunar_hpop.time_frames import utc_to_jd_tdb
+
+        sc = SpacecraftConfig(mass_kg=500.0, dry_mass_kg=400.0, area_m2=10.0, cd=2.2)
+        cfg = ForceModelConfig(
+            use_earth_harmonics=False, use_moon=False, use_moon_harmonics=False,
+            use_sun_and_planets=False, use_srp=False, use_drag=True, use_relativity=False,
+        )
+        fm = HPOPForceModel(None, None, None, sc, cfg)
+        jd = utc_to_jd_tdb("2020-01-01T00:00:00Z")
+        r_eq = np.array([R_EARTH + 200.0, 0.0, 0.0])
+        v_eq = np.array([0.0, 7.78, 0.0])
+        r_pole = np.array([0.0, 0.0, R_EARTH + 200.0])
+        v_pole = np.array([7.78, 0.0, 0.0])
+        # Subtract central gravity to isolate drag magnitude
+        a_eq = fm.acceleration(jd, r_eq, v_eq, 500.0)
+        a_pole = fm.acceleration(jd, r_pole, v_pole, 500.0)
+        drag_eq = float(abs(np.dot(a_eq, v_eq / np.linalg.norm(v_eq))))
+        drag_pole = float(abs(np.dot(a_pole, v_pole / np.linalg.norm(v_pole))))
+        self.assertGreater(drag_eq, 0.0)
+        self.assertGreater(drag_pole, 0.0)
+        # At the same geocentric radius, polar altitude is ~21.4 km higher than equatorial -> smaller drag
+        self.assertLess(drag_pole, drag_eq * 0.7)
+
+    def test_export_ccsds_oem_splits_on_velocity_jump_and_time_gap(self) -> None:
+        import tempfile
+        from lunar_hpop.propagator import PropagationSegment, export_ccsds_oem
+
+        seg1 = PropagationSegment(
+            phase="coast1",
+            jd_tdb=np.array([2451545.0, 2451545.01]),
+            r_km=np.array([[7000.0, 0.0, 0.0], [7000.0, 100.0, 0.0]]),
+            v_kms=np.array([[0.0, 7.5, 0.0], [0.0, 7.5, 0.0]]),
+            mass_kg=np.array([1000.0, 1000.0]),
+        )
+        # Same epoch & mass, but impulsive dv jump (> 1e-4 km/s)
+        seg2 = PropagationSegment(
+            phase="coast2",
+            jd_tdb=np.array([2451545.01, 2451545.02]),
+            r_km=np.array([[7000.0, 100.0, 0.0], [7000.0, 200.0, 0.0]]),
+            v_kms=np.array([[0.0, 8.2, 0.0], [0.0, 8.2, 0.0]]),
+            mass_kg=np.array([1000.0, 1000.0]),
+        )
+        # Time gap (> 1e-6 days)
+        seg3 = PropagationSegment(
+            phase="coast3",
+            jd_tdb=np.array([2451545.10, 2451545.11]),
+            r_km=np.array([[7000.0, 500.0, 0.0], [7000.0, 600.0, 0.0]]),
+            v_kms=np.array([[0.0, 8.2, 0.0], [0.0, 8.2, 0.0]]),
+            mass_kg=np.array([1000.0, 1000.0]),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "test.oem"
+            export_ccsds_oem([seg1, seg2, seg3], out, object_name="TEST", object_id="2026-001A")
+            text = out.read_text(encoding="utf-8")
+        self.assertEqual(text.count("META_START"), 3)
+
+    def test_astro_js_time_frames_parity(self) -> None:
+        import re
+        from lunar_hpop.time_frames import _HISTORICAL_DELTA_T_KNOTS, _LEAP_SECOND_EPOCHS
+
+        astro_path = pathlib.Path(__file__).resolve().parents[2] / "webui" / "astro.js"
+        if not astro_path.is_file():
+            self.skipTest("webui/astro.js not available")
+        text = astro_path.read_text(encoding="utf-8")
+
+        m_ls = re.search(r"LEAP_SECOND_JD_EPOCHS\s*=\s*\[(.*?)\];", text, re.S)
+        self.assertIsNotNone(m_ls)
+        js_ls = [
+            (int(y), int(m) + 1, int(d), int(ls))
+            for y, m, d, ls in re.findall(r"Date\.UTC\((\d+),\s*(\d+),\s*(\d+)\)[^,]*,\s*(\d+)", m_ls.group(1))
+        ]
+        py_ls = [(dt.year, dt.month, dt.day, ls) for dt, ls in _LEAP_SECOND_EPOCHS]
+        self.assertEqual(js_ls, py_ls)
+
+        m_dt = re.search(r"HISTORICAL_DELTA_T_KNOTS\s*=\s*\[(.*?)\];", text, re.S)
+        self.assertIsNotNone(m_dt)
+        js_dt = [(float(y), float(v)) for y, v in re.findall(r"\[\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]", m_dt.group(1))]
+        self.assertEqual(js_dt, list(_HISTORICAL_DELTA_T_KNOTS))
+
 
 if __name__ == "__main__":
     unittest.main()

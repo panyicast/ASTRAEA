@@ -1,0 +1,77 @@
+{
+  "arc": "exit",
+  "start_utc": "2002-01-11T06:28:55.815Z",
+  "end_utc": "2002-01-11T23:58:55.815Z",
+  "model_csv_sha256": "234cf2ba09951fbe0724ce930f726054a7b0c609a5b1f0be79298011eeadd33a",
+  "comparison_type": "same_initial_state_HPOP_no_archive_forces",
+  "model": {
+    "pos_rmse_km": 3.779743114254033,
+    "pos_median_km": 3.0953655813392094,
+    "pos_max_km": 7.581668855808243,
+    "vel_rmse_ms": 3.379972048674039,
+    "vel_median_ms": 2.9794774674675564,
+    "vel_max_ms": 6.442754483240281,
+    "n": 145
+  },
+  "control": {
+    "pos_rmse_km": 1661.4266142507101,
+    "pos_median_km": 1397.6249852273766,
+    "pos_max_km": 2871.4891647808304,
+    "vel_rmse_ms": 1512.0249064817433,
+    "vel_median_ms": 1268.0853695711103,
+    "vel_max_ms": 2683.1299927585637,
+    "n": 145
+  },
+  "test_note": "Predeclared shifted temporal holdouts; all force calibration windows excluded. Same archived Odyssey_merged solution; not independent DSN observations. No test file is read by the solver.",
+  "mass_basis": "456.0 kg PDS density-retrieval period AVERAGE, not measured at the epoch; standalone initial state, not a mass handoff",
+  "start_mass_kg": 456.0,
+  "end_mass_kg": 451.8146931352859,
+  "force_calibration": [
+    {
+      "nominal_apo_or_event_utc": "2002-01-11T08:17:59.999Z",
+      "start_model_utc": "2002-01-11T08:02:44.917Z",
+      "modeled_effective_duration_s": 244.0,
+      "effective_dv_ms": 19.893286037914432,
+      "inertial_dv_ms": [
+        -7.896341222262238,
+        13.69105040271454,
+        -12.080801445194496
+      ],
+      "training_utc_start": "2002-01-11T07:56:55.815Z",
+      "training_utc_stop": "2002-01-11T08:32:55.815Z",
+      "calibration_jd_interval": [
+        2452285.831944444,
+        2452285.856944445
+      ],
+      "peak_bin_dv_ms": 3.765598834908222
+    }
+  ],
+  "measured_atmospheric_profiles": [
+    {
+      "file": "ACCEL336.TAB",
+      "n": 1199,
+      "utc_first": "2002-01-11T06:59:06Z",
+      "utc_last": "2002-01-11T07:19:04Z",
+      "bias_ms2": 3.729500000000001e-05,
+      "signed_drag_integral_ms": 1.1609858149999999,
+      "bin_sec": 20
+    }
+  ],
+  "spans": 5,
+  "mass_dry_kg": 376.3,
+  "full_life_verified": false,
+  "exit_events": {
+    "336": {
+      "archived_peri_alt_km": 117.79,
+      "model_ellipsoid_km": 117.93404384598352,
+      "time_delta_s": 3.6636194727834464
+    },
+    "337": {
+      "archived_peri_alt_km": 201.22,
+      "model_ellipsoid_km": 201.09299989396413,
+      "time_delta_s": -5.022550455125689
+    }
+  },
+  "first_post_raise_apo_alt_km": 503.1128189231358,
+  "historical_event": "JPL 2002-01-11: 244 s, 20 m/s, ~201 x 500 km. Effective burn fitted from partial archive, independent later altitude checks."
+}

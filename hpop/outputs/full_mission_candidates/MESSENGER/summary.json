@@ -1,0 +1,460 @@
+{
+  "mission": "MESSENGER",
+  "release_status": "NOT_ACCEPTED_FULL_LIFECYCLE",
+  "trajectory_kind": "7D continuous physical numerical integration, heliocentric J2000, geometric km and km/s, ET/TDB seconds, no spacecraft SPK queries inside integration; never remapped to a new spacecraft state. One exported trajectory only.",
+  "scope": {
+    "modeled_start_utc": "2004-08-04T00:00:00.000000Z",
+    "modeled_end_utc": "2005-09-02T12:00:00.000000Z",
+    "days": 394.49999999317305,
+    "rows": 3373,
+    "launch_utc": "2004-08-03T06:15:56.537000Z",
+    "impact_utc": "2015-04-30T19:26:01.166000Z",
+    "state_seed_from": "OD431_2 only at model start; after poorly time-tagged 0.46 m/s 3 Aug wheel desaturation.",
+    "initial_mass_kg": 1107.25,
+    "final_mass_kg": 1093.4959999995797,
+    "summed_reported_fuel_kg": 13.754000000000001,
+    "mass_status": "Initial 1107.25 kg is published departure mass proxy. Small launch-day attitude control expenditure is unquantified here. Relative burn mass use comes from flight report, not a fitted tank level."
+  },
+  "pure_reference_coverage": {
+    "spacecraft_id": -236,
+    "spkcov_windows": 1,
+    "uninterrupted_start_utc": "2004-08-03T07:13:35.210002Z",
+    "uninterrupted_end_utc": "2015-04-30T19:26:02.166000Z",
+    "liftoff_to_reference_gap_s": 3458.6730005443096,
+    "after_impact_reference_s_discarded": 1.0,
+    "includes_launch_vehicle_ascent": false,
+    "file_label_stop_not_spacecraft_stop": true,
+    "kernel": "msgr_040803_150430_150430_od431sc_2.bsp",
+    "sha256": "2f0b08f3d45ec21f11ccc2286d538d714367c04710bdf391d5c48909d5f22125",
+    "pds_label": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/data/spk/msgr_040803_150430_150430_od431sc_2.lbl",
+    "kind": "PDS ACTUAL; OD431 solution 2, not predictions; includes planet states. Reference only; not output as dynamical trajectory."
+  },
+  "tracking_weights_not_state_error": "KinetX RECON001 archive comments list 1-sigma observational weights for range/Doppler. These are measurement weights, not 3-sigma spacecraft-position requirements. Later orbital reconstruction files report formal uncertainties, not realized errors.",
+  "formal_orbit_uncertainty_only": [
+    {
+      "source_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/document/spkrecon/orecon1_sigmas_m.asc",
+      "sha256": "4a964415ba2f69377bf01b904e07d107dd2052c11acd96e8e2acd6da8d671cb5",
+      "n_formal_samples": 19980,
+      "start_utc": "2011-01-01T00:50:38.796082Z",
+      "end_utc": "2012-04-26T03:08:58.064467Z",
+      "axis_order": [
+        "radius",
+        "along_track",
+        "orbit_normal"
+      ],
+      "median_reported_1sigma_km": [
+        0.003,
+        0.057,
+        0.052
+      ]
+    },
+    {
+      "source_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/document/spkrecon/orecon2_sigmas_m.asc",
+      "sha256": "e465f42046560a6beccf4ed19c7c0677625630d1d28c825824e25739df346950",
+      "n_formal_samples": 56713,
+      "start_utc": "2012-04-26T03:08:58.094467Z",
+      "end_utc": "2014-11-26T23:42:40.477019Z",
+      "axis_order": [
+        "radius",
+        "along_track",
+        "orbit_normal"
+      ],
+      "median_reported_1sigma_km": [
+        0.004,
+        0.149,
+        0.079
+      ]
+    },
+    {
+      "source_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/document/spkrecon/orecon3_sigmas_m.asc",
+      "sha256": "3bc041749e72d5d08db43e0dcfcd61535e560fb7832ad97b4b1dd6d55ee8957b",
+      "n_formal_samples": 9013,
+      "start_utc": "2014-11-26T23:42:40.517019Z",
+      "end_utc": "2015-04-30T19:26:28.034512Z",
+      "axis_order": [
+        "radius",
+        "along_track",
+        "orbit_normal"
+      ],
+      "median_reported_1sigma_km": [
+        0.012,
+        0.484,
+        0.258
+      ]
+    }
+  ],
+  "force_model": "Solar monopole + 1PN, differential gravity of eight major planets plus Moon, rotating EGM96 8x8 near Earth, effective attitude-regime radiation response, five finite composite monitored thruster burns with linear mass flow. Earth/vectors from matching official planetary ephemeris bundled in OD431; only external bodies in RHS. Eclipse and full articulated surface response not modeled; no atmospheric drag at flyby.",
+  "calibration": {
+    "optical_windows": [
+      {
+        "start_utc": "2004-08-13T00:00:00.000000Z",
+        "end_utc": "2004-08-18T00:00:00.000000Z",
+        "raw_CrA_m2_RTN": [
+          16.981563825918066,
+          -0.5286655506443675,
+          -0.3345469568239466
+        ],
+        "bounded_m2_RTN": [
+          16.981563825918066,
+          -0.5286655506443675,
+          -0.3345469568239466
+        ]
+      },
+      {
+        "start_utc": "2005-03-19T00:00:00.000000Z",
+        "end_utc": "2005-03-24T00:00:00.000000Z",
+        "raw_CrA_m2_RTN": [
+          16.529458670829097,
+          0.023236551697253634,
+          0.009189035449157995
+        ],
+        "bounded_m2_RTN": [
+          16.529458670829097,
+          0.023236551697253634,
+          0.009189035449157995
+        ]
+      },
+      {
+        "start_utc": "2005-06-15T00:00:00.000000Z",
+        "end_utc": "2005-06-20T00:00:00.000000Z",
+        "raw_CrA_m2_RTN": [
+          16.11106755259262,
+          -0.7632871193482998,
+          0.06011276555352858
+        ],
+        "bounded_m2_RTN": [
+          16.11106755259262,
+          -0.7632871193482998,
+          0.06011276555352858
+        ]
+      }
+    ],
+    "global_sparse_refinement": {
+      "epochs_utc": [
+        "2004-08-20T00:00:00.000000Z",
+        "2004-09-15T00:00:00.000000Z",
+        "2004-10-15T00:00:00.000000Z",
+        "2004-12-15T00:00:00.000000Z",
+        "2005-02-15T00:00:00.000000Z",
+        "2005-04-15T00:00:00.000000Z",
+        "2005-06-01T00:00:00.000000Z",
+        "2005-07-06T00:00:00.000000Z",
+        "2005-07-25T00:00:00.000000Z",
+        "2005-07-29T00:00:00.000000Z"
+      ],
+      "details": "10 pre-encounter position/velocity observations, ±12 h around each excluded from scoring. One initial velocity adjustment (each axis ±0.08 m/s) and three radiation coefficient deviations per each of three physical attitude regimes (±3 m²); no position/velocity resets. Initial position unchanged. Last fitted epoch 4.8 days before Earth encounter; no flyby or outbound trajectory observations used for fit. Coefficients fitted to MESSENGER navigation, not independent radiometry.",
+      "parameters": [
+        0.007814769613761702,
+        -0.008324218998794972,
+        -0.007111397222925026,
+        -1.1449915238876343,
+        0.6109594906942085,
+        0.2568049302848748,
+        -0.011990934137833979,
+        0.13607917440206177,
+        -0.17668993876718675,
+        -0.47504171403202344,
+        0.8686063662739644,
+        -0.5391068683580048
+      ],
+      "initial_velocity_offset_m_s": [
+        0.007814769613761702,
+        -0.008324218998794972,
+        -0.007111397222925026
+      ],
+      "final_CrA_m2_by_regime_RTN": [
+        [
+          15.836572302030431,
+          0.08229394004984103,
+          -0.0777420265390718
+        ],
+        [
+          16.517467736691263,
+          0.1593157260993154,
+          -0.16750090331802875
+        ],
+        [
+          15.636025838560595,
+          0.10531924692566452,
+          -0.47899410280447624
+        ]
+      ],
+      "relative_scales": "Position and velocity-day residuals; final two pre-flyby calibration epoch weights 3, other weights 1. Regularization on deviation from local optical model and source velocity. No ESA/NASA requirement implied."
+    },
+    "force_model_equivalent_parameters": "Effective CrA RTN constrained (radial 1..35 m², lateral ±8 m²) from endpoint residuals, not direct measurements. Boundaries are noon UTC proxies for reported 8 March / 14 June flips with exact times unavailable.",
+    "burns": [
+      {
+        "name": "TCM-1",
+        "t": 146653271.18273586,
+        "duration_s": 203.0,
+        "achieved_dv_ms": 17.901,
+        "navigation_local_dv_ms": 17.89514481269253,
+        "direction_icrf": [
+          -0.4370975700120855,
+          -0.8415906188783223,
+          -0.3172868489325275
+        ],
+        "propellant_kg": 8.88,
+        "calibration_half_flank_s": 360.0,
+        "utc": "2004-08-24T21:00:07.000000Z"
+      },
+      {
+        "name": "TCM-2",
+        "t": 149320864.18236843,
+        "duration_s": 62.93,
+        "achieved_dv_ms": 4.589,
+        "navigation_local_dv_ms": 4.598638619230212,
+        "direction_icrf": [
+          0.01858230988483601,
+          -0.9119103912534787,
+          -0.40996845742480126
+        ],
+        "propellant_kg": 2.354,
+        "calibration_half_flank_s": 360.0,
+        "utc": "2004-09-24T18:00:00.000000Z"
+      },
+      {
+        "name": "TCM-3",
+        "t": 154078264.18281782,
+        "duration_s": 48.93,
+        "achieved_dv_ms": 3.247,
+        "navigation_local_dv_ms": 3.2476740277352483,
+        "direction_icrf": [
+          0.6913080302309741,
+          -0.673098107840342,
+          -0.2627396897309616
+        ],
+        "propellant_kg": 1.705,
+        "calibration_half_flank_s": 360.0,
+        "utc": "2004-11-18T19:30:00.000000Z"
+      },
+      {
+        "name": "TCM-5",
+        "t": 172809064.18431574,
+        "duration_s": 171.23,
+        "achieved_dv_ms": 1.103,
+        "navigation_local_dv_ms": 1.0983048826509054,
+        "direction_icrf": [
+          -0.5055608062741035,
+          -0.8603505436588302,
+          0.0648476151098354
+        ],
+        "propellant_kg": 0.715,
+        "calibration_half_flank_s": 360.0,
+        "utc": "2005-06-23T14:30:00.000000Z"
+      },
+      {
+        "name": "TCM-6",
+        "t": 175240865.183535,
+        "duration_s": 22.73,
+        "achieved_dv_ms": 0.15,
+        "navigation_local_dv_ms": 0.15048926339116125,
+        "direction_icrf": [
+          -0.24832801454834613,
+          -0.9666800536852477,
+          0.062151999143738076
+        ],
+        "propellant_kg": 0.1,
+        "calibration_half_flank_s": 360.0,
+        "utc": "2005-07-21T18:00:01.000000Z"
+      }
+    ],
+    "excluded_from_holdout": "all calibration windows and burn flanks; exact sparse calibration timestamps may constrain neighboring OD arcs. Single spacecraft initial state; never nudged, piece boundaries continuous. No independent raw DSN reprocessing."
+  },
+  "heldout_against_official_navigation": {
+    "all": {
+      "legacy_same_epoch": {
+        "n": 466,
+        "position_rmse_km": 73279501.7323469,
+        "velocity_rmse_m_s": 13108.819890589642,
+        "position_max_km": 131018630.73130251,
+        "velocity_max_m_s": 19823.111506663827
+      },
+      "nominal_optical_reported_burns": {
+        "n": 466,
+        "position_rmse_km": 564777.3809066275,
+        "velocity_rmse_m_s": 703.0089132132096,
+        "position_max_km": 3662657.9191058744,
+        "velocity_max_m_s": 4525.078424017835
+      },
+      "calibrated_optical_reported_burns": {
+        "n": 466,
+        "position_rmse_km": 140405.02408689857,
+        "velocity_rmse_m_s": 187.3797696964179,
+        "position_max_km": 922967.8473627905,
+        "velocity_max_m_s": 1737.6237432761031
+      },
+      "local_optical_nav_burns": {
+        "n": 466,
+        "position_rmse_km": 166479.3193019166,
+        "velocity_rmse_m_s": 220.86037883521163,
+        "position_max_km": 1091853.5427659983,
+        "velocity_max_m_s": 1974.2450475707253
+      },
+      "continuous_refit_nav_burns": {
+        "n": 466,
+        "position_rmse_km": 120.04154673135903,
+        "velocity_rmse_m_s": 0.18463383808319894,
+        "position_max_km": 783.9559325065462,
+        "velocity_max_m_s": 2.4466699973343777
+      }
+    },
+    "before_flyby_day": {
+      "legacy_same_epoch": {
+        "n": 338,
+        "position_rmse_km": 86043150.05552974,
+        "velocity_rmse_m_s": 15031.787447148217,
+        "position_max_km": 131018630.73130251,
+        "velocity_max_m_s": 19823.111506663827
+      },
+      "nominal_optical_reported_burns": {
+        "n": 338,
+        "position_rmse_km": 6065.037912387056,
+        "velocity_rmse_m_s": 1.227577781949407,
+        "position_max_km": 9492.687274543494,
+        "velocity_max_m_s": 2.4081960485849554
+      },
+      "calibrated_optical_reported_burns": {
+        "n": 338,
+        "position_rmse_km": 614.942679095965,
+        "velocity_rmse_m_s": 0.13131992332781406,
+        "position_max_km": 1893.2118671969624,
+        "velocity_max_m_s": 0.4189116054215799
+      },
+      "local_optical_nav_burns": {
+        "n": 338,
+        "position_rmse_km": 773.036465503557,
+        "velocity_rmse_m_s": 0.16232338917062222,
+        "position_max_km": 2271.871199710721,
+        "velocity_max_m_s": 0.5084119148226754
+      },
+      "continuous_refit_nav_burns": {
+        "n": 338,
+        "position_rmse_km": 5.9311733331187595,
+        "velocity_rmse_m_s": 0.002440130602820067,
+        "position_max_km": 9.357935676265217,
+        "velocity_max_m_s": 0.012263710564514127
+      }
+    },
+    "encounter_48h": {
+      "legacy_same_epoch": {
+        "n": 98,
+        "position_rmse_km": 307706.1976453195,
+        "velocity_rmse_m_s": 6148.910750419287,
+        "position_max_km": 719756.0536237494,
+        "velocity_max_m_s": 14132.52558311501
+      },
+      "nominal_optical_reported_burns": {
+        "n": 98,
+        "position_rmse_km": 64014.88452776501,
+        "velocity_rmse_m_s": 1332.3391934982358,
+        "position_max_km": 144853.77175320897,
+        "velocity_max_m_s": 4525.078424017835
+      },
+      "calibrated_optical_reported_burns": {
+        "n": 98,
+        "position_rmse_km": 15608.309766160972,
+        "velocity_rmse_m_s": 360.8389966816412,
+        "position_max_km": 35295.243056587904,
+        "velocity_max_m_s": 1737.6237432761031
+      },
+      "local_optical_nav_burns": {
+        "n": 98,
+        "position_rmse_km": 18581.95494933961,
+        "velocity_rmse_m_s": 424.9434149750727,
+        "position_max_km": 42016.777578954636,
+        "velocity_max_m_s": 1974.2450475707253
+      },
+      "continuous_refit_nav_burns": {
+        "n": 98,
+        "position_rmse_km": 12.85163308493518,
+        "velocity_rmse_m_s": 0.36817602784707076,
+        "position_max_km": 29.49121167211338,
+        "velocity_max_m_s": 2.4466699973343777
+      }
+    },
+    "after_flyby_day": {
+      "legacy_same_epoch": {
+        "n": 30,
+        "position_rmse_km": 59004.46918018586,
+        "velocity_rmse_m_s": 26.88265059743312,
+        "position_max_km": 69346.45962679073,
+        "velocity_max_m_s": 30.85502840218604
+      },
+      "nominal_optical_reported_burns": {
+        "n": 30,
+        "position_rmse_km": 2222818.169019607,
+        "velocity_rmse_m_s": 1370.452569900621,
+        "position_max_km": 3662657.9191058744,
+        "velocity_max_m_s": 1445.0403508057284
+      },
+      "calibrated_optical_reported_burns": {
+        "n": 30,
+        "position_rmse_km": 552645.8020791735,
+        "velocity_rmse_m_s": 346.49360611119766,
+        "position_max_km": 922967.8473627905,
+        "velocity_max_m_s": 354.4211739052005
+      },
+      "local_optical_nav_burns": {
+        "n": 30,
+        "position_rmse_km": 655268.8811779246,
+        "velocity_rmse_m_s": 409.65885590142767,
+        "position_max_km": 1091853.5427659983,
+        "velocity_max_m_s": 418.1483362867205
+      },
+      "continuous_refit_nav_burns": {
+        "n": 30,
+        "position_rmse_km": 472.1218356978338,
+        "velocity_rmse_m_s": 0.2943645549119695,
+        "position_max_km": 783.9559325065462,
+        "velocity_max_m_s": 0.30553872953155603
+      }
+    }
+  },
+  "closest_earth_flyby": {
+    "reference_utc": "2005-08-02T19:13:08.325946Z",
+    "model_utc": "2005-08-02T19:13:08.750041Z",
+    "reference_geocentric_radius_km": 8714.194841556066,
+    "model_geocentric_radius_km": 8714.649582973085,
+    "delta_closest_radius_km": 0.45474141701924964,
+    "delta_time_s": 0.4240948743086153
+  },
+  "half_maxstep_model_difference": {
+    "n": 466,
+    "position_rmse_km": 0.05712924221368558,
+    "velocity_rmse_m_s": 7.494386034271247e-05,
+    "position_max_km": 0.37054400858821673,
+    "velocity_max_m_s": 0.0006869347007134154
+  },
+  "maximum_ODE_join_state_jump": 0.0,
+  "legacy_interpolation": "Positions and velocities independently linearly interpolated in same frame/time from existing CSV. Old full-flight model is preserved.",
+  "unmodeled_intervals": [
+    {
+      "start": "2004-08-03T06:15:56.537000Z",
+      "stop": "2004-08-04T00:00:00.000000Z",
+      "why": "No OD431 spacecraft record pre-TIP (about 57m39s postlaunch). Subday launch-day wheel desaturation not modeled."
+    },
+    {
+      "start": "2005-09-02T12:00:00.000000Z",
+      "stop": "2015-04-30T19:26:01.166000Z",
+      "why": "Later DSM, Venus/Mercury flybys, capture, 4,104 Mercury revolutions, momentum dumps, corrections and terminal impact not yet replayed as one uninterrupted integration."
+    }
+  ],
+  "next_boundaries": [
+    "Extend same output state through DSM-1 and both Venus flybys; reconstruct dated TCM/CMD force integrals and attitude/SRP changes. Quantify flyby residuals before proceeding.",
+    "Recover cruise force histories for all three Mercury flybys, DSM, and MOI timed mass/thrust history. No restart at Mercury from a new navigation record.",
+    "Four Mercury years need pointing-dependent SRP, Mercury gravity/thermal forces, OCM, frequent momentum dumps and terminal propulsive/helium campaign; compare independent phasewise radiometric records where available. No precision guarantee if data incomplete."
+  ],
+  "sources": {
+    "mission": "https://science.nasa.gov/mission/messenger/",
+    "final_impact": "https://science.nasa.gov/photojournal/best-determination-of-messengers-impact-location/",
+    "propulsion": "Wiley et al., MESSENGER Propulsion System Flight Performance, Tables 1-3, https://studylib.net/doc/13623148/messenger-propulsion-system-flight-performance",
+    "maneuver_times": "McAdams et al. AIAA 2008-7367 Table 3, https://doi.org/10.2514/6.2008-7367",
+    "public_flight_design": "https://www.jhuapl.edu/sites/default/files/2024-09/34-01-McAdams.pdf",
+    "launch_mass": "AAS 11-546, MESSENGER – Six Primary Maneuvers, Six Planetary Flybys, and 6.6 Years to Mercury Orbit",
+    "gravity_hash": "afafa282e9abaddec646252edc8192c705438d4f0a0c1b2d283955e69a3af5a2",
+    "legacy_hash": "62495e1a7edb2d5f2bedf4e99b6fa83c89b1e1727c4fbff0fd87827ebed082d2",
+    "lsk_sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+  },
+  "accuracy_gate": "No end-to-end propagated trajectory, independent error bound or project-approved whole-life threshold. Do not promote. No public variant or primary overwritten."
+}

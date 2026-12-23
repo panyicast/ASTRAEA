@@ -1,0 +1,145 @@
+{
+  "note": "Predeclared canonical transform hypotheses using scalar-last quaternions; compares to the same NAV/HPOP gravity, not independent truth. Never choose an undocumented orientation from a match. Raw archive prose says Mars equatorial, in one location saying MRO body instead of Odyssey. Replaying an unsupported 3-vector is not an improvement.",
+  "cases": [
+    {
+      "orbit": 21,
+      "raw_source": "https://pds-atmospheres.nmsu.edu/PDS/data/odya_0001/DATA/RAW_DATA/P001_099/P021/RATEQUAT.TAB",
+      "raw_sha256": "29d873d545d853d7c19cd97c773232afdc6f2b38468a43133247b456e4f3ee67",
+      "samples": 16,
+      "comparisons": {
+        "naif_direct": {
+          "angle_deg_median": 4.3931484945268675,
+          "acc_rms_diff_ms2": 0.004226054473463514
+        },
+        "naif_inverse": {
+          "angle_deg_median": 131.71155709732122,
+          "acc_rms_diff_ms2": 0.03218323703569758
+        },
+        "icrf_direct": {
+          "angle_deg_median": 32.427606346526346,
+          "acc_rms_diff_ms2": 0.010362743071090207
+        },
+        "icrf_inverse": {
+          "angle_deg_median": 103.61765267325434,
+          "acc_rms_diff_ms2": 0.02778693236769888
+        },
+        "antirelativewind": {
+          "angle_deg_median": 0.6293075386622516,
+          "acc_rms_diff_ms2": 0.004030963508504715
+        }
+      }
+    },
+    {
+      "orbit": 55,
+      "raw_source": "https://pds-atmospheres.nmsu.edu/PDS/data/odya_0001/DATA/RAW_DATA/P001_099/P055/RATEQUAT.TAB",
+      "raw_sha256": "2583bb90c6ec8176a3c4b45f979ecc7f1567e52cf64afa547cf85e44d065006d",
+      "samples": 20,
+      "comparisons": {
+        "naif_direct": {
+          "angle_deg_median": 3.6957877847731777,
+          "acc_rms_diff_ms2": 0.0015168583297392507
+        },
+        "naif_inverse": {
+          "angle_deg_median": 129.25831017448377,
+          "acc_rms_diff_ms2": 0.02241863864526205
+        },
+        "icrf_direct": {
+          "angle_deg_median": 34.707555504778064,
+          "acc_rms_diff_ms2": 0.0076506992076783124
+        },
+        "icrf_inverse": {
+          "angle_deg_median": 96.022505007984,
+          "acc_rms_diff_ms2": 0.01846909594221437
+        },
+        "antirelativewind": {
+          "angle_deg_median": 1.3832994304789632,
+          "acc_rms_diff_ms2": 0.0013044419504051716
+        }
+      }
+    },
+    {
+      "orbit": 120,
+      "raw_source": "https://pds-atmospheres.nmsu.edu/PDS/data/odya_0001/DATA/RAW_DATA/P100_199/P120/RATEQUAT.TAB",
+      "raw_sha256": "69e82481daa52cc3358505bc15eb312d1ce4394318a3c7fef2d10e1dddb08dd9",
+      "samples": 27,
+      "comparisons": {
+        "naif_direct": {
+          "angle_deg_median": 2.710807057315521,
+          "acc_rms_diff_ms2": 0.004672359628619247
+        },
+        "naif_inverse": {
+          "angle_deg_median": 121.26438783159632,
+          "acc_rms_diff_ms2": 0.049536180885553775
+        },
+        "icrf_direct": {
+          "angle_deg_median": 46.465637922798415,
+          "acc_rms_diff_ms2": 0.022701857098448297
+        },
+        "icrf_inverse": {
+          "angle_deg_median": 80.4646568508611,
+          "acc_rms_diff_ms2": 0.036522402744764815
+        },
+        "antirelativewind": {
+          "angle_deg_median": 0.7874356318517088,
+          "acc_rms_diff_ms2": 0.004451739777752748
+        }
+      }
+    },
+    {
+      "orbit": 282,
+      "raw_source": "https://pds-atmospheres.nmsu.edu/PDS/data/odya_0001/DATA/RAW_DATA/P200_299/P282/RATEQUAT.TAB",
+      "raw_sha256": "b1cba829d85711b3430d5f45cb8dfbad7dc4f91591f0b2ffe00ee061a60375a6",
+      "samples": 44,
+      "comparisons": {
+        "naif_direct": {
+          "angle_deg_median": 6.384782042626043,
+          "acc_rms_diff_ms2": 0.0015206315058492266
+        },
+        "naif_inverse": {
+          "angle_deg_median": 119.21595227393291,
+          "acc_rms_diff_ms2": 0.013343507288768207
+        },
+        "icrf_direct": {
+          "angle_deg_median": 60.76966489691561,
+          "acc_rms_diff_ms2": 0.007830325559847898
+        },
+        "icrf_inverse": {
+          "angle_deg_median": 60.53861741511449,
+          "acc_rms_diff_ms2": 0.007893168234794428
+        },
+        "antirelativewind": {
+          "angle_deg_median": 1.3328253346935395,
+          "acc_rms_diff_ms2": 0.0012699929285589985
+        }
+      }
+    },
+    {
+      "orbit": 336,
+      "raw_source": "https://pds-atmospheres.nmsu.edu/PDS/data/odya_0001/DATA/RAW_DATA/P300_399/P336/RATEQUAT.TAB",
+      "raw_sha256": "acc6eaa27efbc56e4486e29cd24c2b70beff6517be18812a96e9214ab34b4eec",
+      "samples": 52,
+      "comparisons": {
+        "naif_direct": {
+          "angle_deg_median": 49.11184996237255,
+          "acc_rms_diff_ms2": 0.0026032388126293114
+        },
+        "naif_inverse": {
+          "angle_deg_median": 123.66584555615621,
+          "acc_rms_diff_ms2": 0.004682940561339669
+        },
+        "icrf_direct": {
+          "angle_deg_median": 63.13767430958234,
+          "acc_rms_diff_ms2": 0.003141502297316428
+        },
+        "icrf_inverse": {
+          "angle_deg_median": 81.6259860257005,
+          "acc_rms_diff_ms2": 0.0038201722356184134
+        },
+        "antirelativewind": {
+          "angle_deg_median": 44.393545273663435,
+          "acc_rms_diff_ms2": 0.0024532503975041777
+        }
+      }
+    }
+  ]
+}

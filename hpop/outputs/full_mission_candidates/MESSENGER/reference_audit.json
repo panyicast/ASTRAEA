@@ -1,0 +1,2199 @@
+{
+  "role": "Validation/calibration reference only; NOT a dynamical trajectory file. Native SPK input never served as user model.",
+  "object": -236,
+  "file": "msgr_040803_150430_150430_od431sc_2.bsp",
+  "all_target_segments": 241,
+  "all_target_coverage_windows": 1,
+  "center_types": {
+    "1": 219,
+    "10": 18,
+    "2": 2,
+    "399": 2
+  },
+  "generation_in_utc": "2015-11-05T10:14:56",
+  "label_stop_utc": "2015-04-30T19:34:16Z",
+  "actual_-236_stop_utc": "2015-04-30T19:26:02.166000Z",
+  "actual_-236_start_utc": "2004-08-03T07:13:35.210002Z",
+  "actual_intervals": [
+    [
+      "2004-08-03T07:13:35.210002Z",
+      "2015-04-30T19:26:02.166000Z"
+    ]
+  ],
+  "impact_utc": "2015-04-30T19:26:01.166Z",
+  "tail_policy": "Last second of -236 solution beyond inferred surface contact is not a flight state. Later planetary coverage is unrelated.",
+  "spacecraft_separation_context": "Mission-team launch report says solar-orbit delivery about 57 min after launch; RECON001 internal KinetX comments explicitly call start TIP time. No archive-backed launcher ascent before that.",
+  "source_archive": "https://naif.jpl.nasa.gov/pub/naif/pds/data/mess-e_v_h-spice-6-v1.0/messsp_1000/data/spk/",
+  "physical_error_context": "No uniform flight-life absolute radial/velocity accuracy: 1-sigma range/Doppler observational weights and formal covariance are not state-space validation bounds. ORECON1–3 position-axis formal statistics are in summary.json. Decisions require separate stage criteria and holdouts.",
+  "native_target_segments": [
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-11-26T22:58:52.817020Z",
+      "end_utc": "2014-12-03T18:58:52.816857Z",
+      "source_identifier": "p.001.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-12-03T18:58:52.816857Z",
+      "end_utc": "2014-12-10T23:58:52.816672Z",
+      "source_identifier": "p.002.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-12-10T23:58:52.816672Z",
+      "end_utc": "2014-12-17T19:58:52.816487Z",
+      "source_identifier": "p.003.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-12-17T19:58:52.816487Z",
+      "end_utc": "2014-12-25T00:58:52.816284Z",
+      "source_identifier": "p.004.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-12-25T00:58:52.816284Z",
+      "end_utc": "2014-12-31T20:58:52.816088Z",
+      "source_identifier": "p.005.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-12-31T20:58:52.816088Z",
+      "end_utc": "2015-01-08T00:58:52.815880Z",
+      "source_identifier": "p.006.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-01-08T00:58:52.815880Z",
+      "end_utc": "2015-01-14T21:58:52.815683Z",
+      "source_identifier": "p.007.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-01-14T21:58:52.815683Z",
+      "end_utc": "2015-01-22T01:58:52.815482Z",
+      "source_identifier": "p.008.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-01-22T01:58:52.815482Z",
+      "end_utc": "2015-01-28T23:58:52.815296Z",
+      "source_identifier": "p.009.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-01-28T23:58:52.815296Z",
+      "end_utc": "2015-02-04T20:58:52.815122Z",
+      "source_identifier": "p.010.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-02-04T20:58:52.815122Z",
+      "end_utc": "2015-02-12T02:58:52.814952Z",
+      "source_identifier": "p.011.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-02-12T02:58:52.814952Z",
+      "end_utc": "2015-02-19T00:58:52.814805Z",
+      "source_identifier": "p.012.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-02-19T00:58:52.814805Z",
+      "end_utc": "2015-02-25T21:58:52.814677Z",
+      "source_identifier": "p.013.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-02-25T21:58:52.814677Z",
+      "end_utc": "2015-03-04T19:58:52.814567Z",
+      "source_identifier": "p.014.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-03-04T19:58:52.814567Z",
+      "end_utc": "2015-03-12T00:58:52.814474Z",
+      "source_identifier": "p.015.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-03-12T00:58:52.814474Z",
+      "end_utc": "2015-03-18T22:58:52.814408Z",
+      "source_identifier": "p.016.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-03-18T22:58:52.814408Z",
+      "end_utc": "2015-03-25T20:58:52.814365Z",
+      "source_identifier": "p.017.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-03-25T20:58:52.814365Z",
+      "end_utc": "2015-04-02T02:58:52.814344Z",
+      "source_identifier": "p.018.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-04-02T02:58:52.814344Z",
+      "end_utc": "2015-04-09T00:58:52.814349Z",
+      "source_identifier": "p.019.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-04-09T00:58:52.814349Z",
+      "end_utc": "2015-04-15T23:58:52.814377Z",
+      "source_identifier": "p.020.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-04-15T23:58:52.814377Z",
+      "end_utc": "2015-04-22T22:58:52.814428Z",
+      "source_identifier": "p.021.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2015-04-22T22:58:52.814428Z",
+      "end_utc": "2015-04-30T19:26:02.166000Z",
+      "source_identifier": "p.022.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-08-14T19:58:52.817056Z",
+      "end_utc": "2013-08-21T20:58:52.817201Z",
+      "source_identifier": "p.001.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-08-21T20:58:52.817201Z",
+      "end_utc": "2013-08-28T20:58:52.817328Z",
+      "source_identifier": "p.002.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-08-28T20:58:52.817328Z",
+      "end_utc": "2013-09-04T20:58:52.817437Z",
+      "source_identifier": "p.003.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-09-04T20:58:52.817437Z",
+      "end_utc": "2013-09-11T20:58:52.817525Z",
+      "source_identifier": "p.004.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-09-11T20:58:52.817525Z",
+      "end_utc": "2013-09-18T20:58:52.817592Z",
+      "source_identifier": "p.005.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-09-18T20:58:52.817592Z",
+      "end_utc": "2013-09-25T20:58:52.817635Z",
+      "source_identifier": "p.006.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-09-25T20:58:52.817635Z",
+      "end_utc": "2013-10-02T20:58:52.817656Z",
+      "source_identifier": "p.007.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-10-02T20:58:52.817656Z",
+      "end_utc": "2013-10-09T20:58:52.817652Z",
+      "source_identifier": "p.008.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-10-09T20:58:52.817652Z",
+      "end_utc": "2013-10-16T20:58:52.817624Z",
+      "source_identifier": "p.009.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-10-16T20:58:52.817624Z",
+      "end_utc": "2013-10-23T20:58:52.817573Z",
+      "source_identifier": "p.010.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-10-23T20:58:52.817573Z",
+      "end_utc": "2013-10-30T20:58:52.817498Z",
+      "source_identifier": "p.011.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-10-30T20:58:52.817498Z",
+      "end_utc": "2013-11-06T20:58:52.817401Z",
+      "source_identifier": "p.012.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-11-06T20:58:52.817401Z",
+      "end_utc": "2013-11-13T20:58:52.817284Z",
+      "source_identifier": "p.013.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-11-13T20:58:52.817284Z",
+      "end_utc": "2013-11-20T20:58:52.817147Z",
+      "source_identifier": "p.014.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-11-20T20:58:52.817147Z",
+      "end_utc": "2013-11-27T20:58:52.816993Z",
+      "source_identifier": "p.015.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-11-27T20:58:52.816993Z",
+      "end_utc": "2013-12-04T20:58:52.816824Z",
+      "source_identifier": "p.016.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-12-04T20:58:52.816824Z",
+      "end_utc": "2013-12-11T20:58:52.816642Z",
+      "source_identifier": "p.017.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-12-11T20:58:52.816642Z",
+      "end_utc": "2013-12-18T20:58:52.816451Z",
+      "source_identifier": "p.018.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-12-18T20:58:52.816451Z",
+      "end_utc": "2013-12-25T20:58:52.816253Z",
+      "source_identifier": "p.019.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-12-25T20:58:52.816253Z",
+      "end_utc": "2014-01-01T20:58:52.816051Z",
+      "source_identifier": "p.020.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-01-01T20:58:52.816051Z",
+      "end_utc": "2014-01-08T20:58:52.815849Z",
+      "source_identifier": "p.021.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-01-08T20:58:52.815849Z",
+      "end_utc": "2014-01-15T20:58:52.815648Z",
+      "source_identifier": "p.022.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-01-15T20:58:52.815648Z",
+      "end_utc": "2014-01-22T20:58:52.815453Z",
+      "source_identifier": "p.023.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-01-22T20:58:52.815453Z",
+      "end_utc": "2014-01-29T20:58:52.815267Z",
+      "source_identifier": "p.024.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-01-29T20:58:52.815267Z",
+      "end_utc": "2014-02-05T20:58:52.815091Z",
+      "source_identifier": "p.025.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-02-05T20:58:52.815091Z",
+      "end_utc": "2014-02-12T21:58:52.814928Z",
+      "source_identifier": "p.026.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-02-12T21:58:52.814928Z",
+      "end_utc": "2014-02-19T21:58:52.814783Z",
+      "source_identifier": "p.027.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-02-19T21:58:52.814783Z",
+      "end_utc": "2014-02-26T21:58:52.814655Z",
+      "source_identifier": "p.028.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-02-26T21:58:52.814655Z",
+      "end_utc": "2014-03-05T21:58:52.814548Z",
+      "source_identifier": "p.029.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-03-05T21:58:52.814548Z",
+      "end_utc": "2014-03-12T21:58:52.814462Z",
+      "source_identifier": "p.030.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-03-12T21:58:52.814462Z",
+      "end_utc": "2014-03-19T21:58:52.814399Z",
+      "source_identifier": "p.031.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-03-19T21:58:52.814399Z",
+      "end_utc": "2014-03-26T21:58:52.814359Z",
+      "source_identifier": "p.032.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-03-26T21:58:52.814359Z",
+      "end_utc": "2014-04-02T21:58:52.814343Z",
+      "source_identifier": "p.033.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-04-02T21:58:52.814343Z",
+      "end_utc": "2014-04-09T21:58:52.814352Z",
+      "source_identifier": "p.034.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-04-09T21:58:52.814352Z",
+      "end_utc": "2014-04-16T21:58:52.814384Z",
+      "source_identifier": "p.035.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-04-16T21:58:52.814384Z",
+      "end_utc": "2014-04-23T21:58:52.814439Z",
+      "source_identifier": "p.036.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-04-23T21:58:52.814439Z",
+      "end_utc": "2014-04-30T21:58:52.814516Z",
+      "source_identifier": "p.037.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-04-30T21:58:52.814516Z",
+      "end_utc": "2014-05-07T21:58:52.814615Z",
+      "source_identifier": "p.038.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-05-07T21:58:52.814615Z",
+      "end_utc": "2014-05-14T21:58:52.814733Z",
+      "source_identifier": "p.039.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-05-14T21:58:52.814733Z",
+      "end_utc": "2014-05-21T21:58:52.814869Z",
+      "source_identifier": "p.040.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-05-21T21:58:52.814869Z",
+      "end_utc": "2014-05-28T21:58:52.815020Z",
+      "source_identifier": "p.041.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-05-28T21:58:52.815020Z",
+      "end_utc": "2014-06-04T21:58:52.815185Z",
+      "source_identifier": "p.042.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-06-04T21:58:52.815185Z",
+      "end_utc": "2014-06-11T21:58:52.815362Z",
+      "source_identifier": "p.043.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-06-11T21:58:52.815362Z",
+      "end_utc": "2014-06-18T22:58:52.815548Z",
+      "source_identifier": "p.044.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-06-18T22:58:52.815548Z",
+      "end_utc": "2014-06-25T22:58:52.815740Z",
+      "source_identifier": "p.045.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-06-25T22:58:52.815740Z",
+      "end_utc": "2014-07-02T23:58:52.815936Z",
+      "source_identifier": "p.046.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-07-02T23:58:52.815936Z",
+      "end_utc": "2014-07-10T00:58:52.816133Z",
+      "source_identifier": "p.047.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-07-10T00:58:52.816133Z",
+      "end_utc": "2014-07-17T00:58:52.816328Z",
+      "source_identifier": "p.048.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-07-17T00:58:52.816328Z",
+      "end_utc": "2014-07-24T01:58:52.816518Z",
+      "source_identifier": "p.049.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-07-24T01:58:52.816518Z",
+      "end_utc": "2014-07-31T02:58:52.816702Z",
+      "source_identifier": "p.050.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-07-31T02:58:52.816702Z",
+      "end_utc": "2014-08-06T19:58:52.816868Z",
+      "source_identifier": "p.051.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-08-06T19:58:52.816868Z",
+      "end_utc": "2014-08-13T19:58:52.817029Z",
+      "source_identifier": "p.052.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-08-13T19:58:52.817029Z",
+      "end_utc": "2014-08-20T20:58:52.817177Z",
+      "source_identifier": "p.053.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-08-20T20:58:52.817177Z",
+      "end_utc": "2014-08-27T21:58:52.817308Z",
+      "source_identifier": "p.054.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-08-27T21:58:52.817308Z",
+      "end_utc": "2014-09-03T22:58:52.817420Z",
+      "source_identifier": "p.055.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-09-03T22:58:52.817420Z",
+      "end_utc": "2014-09-10T22:58:52.817512Z",
+      "source_identifier": "p.056.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-09-10T22:58:52.817512Z",
+      "end_utc": "2014-09-18T00:58:52.817583Z",
+      "source_identifier": "p.057.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-09-18T00:58:52.817583Z",
+      "end_utc": "2014-09-25T02:58:52.817630Z",
+      "source_identifier": "p.058.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-09-25T02:58:52.817630Z",
+      "end_utc": "2014-10-01T19:58:52.817654Z",
+      "source_identifier": "p.059.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-10-01T19:58:52.817654Z",
+      "end_utc": "2014-10-08T21:58:52.817654Z",
+      "source_identifier": "p.060.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-10-08T21:58:52.817654Z",
+      "end_utc": "2014-10-15T23:58:52.817630Z",
+      "source_identifier": "p.061.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-10-15T23:58:52.817630Z",
+      "end_utc": "2014-10-23T01:58:52.817582Z",
+      "source_identifier": "p.062.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-10-23T01:58:52.817582Z",
+      "end_utc": "2014-10-29T21:58:52.817513Z",
+      "source_identifier": "p.063.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-10-29T21:58:52.817513Z",
+      "end_utc": "2014-11-06T01:58:52.817417Z",
+      "source_identifier": "p.064.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-11-06T01:58:52.817417Z",
+      "end_utc": "2014-11-12T21:58:52.817306Z",
+      "source_identifier": "p.065.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-11-12T21:58:52.817306Z",
+      "end_utc": "2014-11-20T02:58:52.817168Z",
+      "source_identifier": "p.066.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2014-11-20T02:58:52.817168Z",
+      "end_utc": "2014-11-26T22:58:52.817020Z",
+      "source_identifier": "p.067.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-04-26T02:58:53.814467Z",
+      "end_utc": "2012-05-03T02:58:53.814552Z",
+      "source_identifier": "p.001.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-05-03T02:58:53.814552Z",
+      "end_utc": "2012-05-10T02:58:53.814659Z",
+      "source_identifier": "p.002.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-05-10T02:58:53.814659Z",
+      "end_utc": "2012-05-17T02:58:53.814784Z",
+      "source_identifier": "p.003.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-05-17T02:58:53.814784Z",
+      "end_utc": "2012-05-24T02:58:53.814926Z",
+      "source_identifier": "p.004.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-05-24T02:58:53.814926Z",
+      "end_utc": "2012-05-31T02:58:53.815083Z",
+      "source_identifier": "p.005.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-05-31T02:58:53.815083Z",
+      "end_utc": "2012-06-07T02:58:53.815253Z",
+      "source_identifier": "p.006.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-06-07T02:58:53.815253Z",
+      "end_utc": "2012-06-14T02:58:53.815433Z",
+      "source_identifier": "p.007.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-06-14T02:58:53.815433Z",
+      "end_utc": "2012-06-21T02:58:53.815621Z",
+      "source_identifier": "p.008.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-06-21T02:58:53.815621Z",
+      "end_utc": "2012-06-28T02:58:53.815814Z",
+      "source_identifier": "p.009.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-06-28T02:58:53.815814Z",
+      "end_utc": "2012-07-05T02:58:52.816010Z",
+      "source_identifier": "p.010.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-07-05T02:58:52.816010Z",
+      "end_utc": "2012-07-12T02:58:52.816206Z",
+      "source_identifier": "p.011.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-07-12T02:58:52.816206Z",
+      "end_utc": "2012-07-19T02:58:52.816399Z",
+      "source_identifier": "p.012.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-07-19T02:58:52.816399Z",
+      "end_utc": "2012-07-26T02:58:52.816586Z",
+      "source_identifier": "p.013.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-07-26T02:58:52.816586Z",
+      "end_utc": "2012-08-02T02:58:52.816765Z",
+      "source_identifier": "p.014.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-08-02T02:58:52.816765Z",
+      "end_utc": "2012-08-09T02:58:52.816934Z",
+      "source_identifier": "p.015.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-08-09T02:58:52.816934Z",
+      "end_utc": "2012-08-16T02:58:52.817090Z",
+      "source_identifier": "p.016.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-08-16T02:58:52.817090Z",
+      "end_utc": "2012-08-23T02:58:52.817230Z",
+      "source_identifier": "p.017.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-08-23T02:58:52.817230Z",
+      "end_utc": "2012-08-30T02:58:52.817353Z",
+      "source_identifier": "p.018.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-08-30T02:58:52.817353Z",
+      "end_utc": "2012-09-06T02:58:52.817458Z",
+      "source_identifier": "p.019.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-09-06T02:58:52.817458Z",
+      "end_utc": "2012-09-13T02:58:52.817541Z",
+      "source_identifier": "p.020.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-09-13T02:58:52.817541Z",
+      "end_utc": "2012-09-20T02:58:52.817603Z",
+      "source_identifier": "p.021.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-09-20T02:58:52.817603Z",
+      "end_utc": "2012-09-27T02:58:52.817642Z",
+      "source_identifier": "p.022.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-09-27T02:58:52.817642Z",
+      "end_utc": "2012-10-04T02:58:52.817657Z",
+      "source_identifier": "p.023.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-10-04T02:58:52.817657Z",
+      "end_utc": "2012-10-11T02:58:52.817648Z",
+      "source_identifier": "p.024.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-10-11T02:58:52.817648Z",
+      "end_utc": "2012-10-18T02:58:52.817615Z",
+      "source_identifier": "p.025.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-10-18T02:58:52.817615Z",
+      "end_utc": "2012-10-25T02:58:52.817558Z",
+      "source_identifier": "p.026.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-10-25T02:58:52.817558Z",
+      "end_utc": "2012-11-01T02:58:52.817479Z",
+      "source_identifier": "p.027.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-11-01T02:58:52.817479Z",
+      "end_utc": "2012-11-08T02:58:52.817378Z",
+      "source_identifier": "p.028.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-11-08T02:58:52.817378Z",
+      "end_utc": "2012-11-15T02:58:52.817256Z",
+      "source_identifier": "p.029.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-11-15T02:58:52.817256Z",
+      "end_utc": "2012-11-22T02:58:52.817115Z",
+      "source_identifier": "p.030.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-11-22T02:58:52.817115Z",
+      "end_utc": "2012-11-29T02:58:52.816957Z",
+      "source_identifier": "p.031.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-11-29T02:58:52.816957Z",
+      "end_utc": "2012-12-06T02:58:52.816786Z",
+      "source_identifier": "p.032.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-12-06T02:58:52.816786Z",
+      "end_utc": "2012-12-13T02:58:52.816602Z",
+      "source_identifier": "p.033.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-12-13T02:58:52.816602Z",
+      "end_utc": "2012-12-20T02:58:52.816409Z",
+      "source_identifier": "p.034.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-12-20T02:58:52.816409Z",
+      "end_utc": "2012-12-27T02:58:52.816210Z",
+      "source_identifier": "p.035.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-12-27T02:58:52.816210Z",
+      "end_utc": "2013-01-02T19:58:52.816016Z",
+      "source_identifier": "p.036.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-01-02T19:58:52.816016Z",
+      "end_utc": "2013-01-09T19:58:52.815814Z",
+      "source_identifier": "p.037.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-01-09T19:58:52.815814Z",
+      "end_utc": "2013-01-16T19:58:52.815614Z",
+      "source_identifier": "p.038.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-01-16T19:58:52.815614Z",
+      "end_utc": "2013-01-23T19:58:52.815420Z",
+      "source_identifier": "p.039.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-01-23T19:58:52.815420Z",
+      "end_utc": "2013-01-30T19:58:52.815235Z",
+      "source_identifier": "p.040.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-01-30T19:58:52.815235Z",
+      "end_utc": "2013-02-06T19:58:52.815062Z",
+      "source_identifier": "p.041.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-02-06T19:58:52.815062Z",
+      "end_utc": "2013-02-13T19:58:52.814903Z",
+      "source_identifier": "p.042.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-02-13T19:58:52.814903Z",
+      "end_utc": "2013-02-20T19:58:52.814760Z",
+      "source_identifier": "p.043.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-02-20T19:58:52.814760Z",
+      "end_utc": "2013-02-27T19:58:52.814636Z",
+      "source_identifier": "p.044.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-02-27T19:58:52.814636Z",
+      "end_utc": "2013-03-06T19:58:52.814532Z",
+      "source_identifier": "p.045.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-03-06T19:58:52.814532Z",
+      "end_utc": "2013-03-13T19:58:52.814450Z",
+      "source_identifier": "p.046.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-03-13T19:58:52.814450Z",
+      "end_utc": "2013-03-20T19:58:52.814390Z",
+      "source_identifier": "p.047.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-03-20T19:58:52.814390Z",
+      "end_utc": "2013-03-27T19:58:52.814355Z",
+      "source_identifier": "p.048.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-03-27T19:58:52.814355Z",
+      "end_utc": "2013-04-03T19:58:52.814343Z",
+      "source_identifier": "p.049.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-04-03T19:58:52.814343Z",
+      "end_utc": "2013-04-10T19:58:52.814355Z",
+      "source_identifier": "p.050.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-04-10T19:58:52.814355Z",
+      "end_utc": "2013-04-17T19:58:52.814391Z",
+      "source_identifier": "p.051.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-04-17T19:58:52.814391Z",
+      "end_utc": "2013-04-24T19:58:52.814450Z",
+      "source_identifier": "p.052.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-04-24T19:58:52.814450Z",
+      "end_utc": "2013-05-01T19:58:52.814532Z",
+      "source_identifier": "p.053.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-05-01T19:58:52.814532Z",
+      "end_utc": "2013-05-08T19:58:52.814633Z",
+      "source_identifier": "p.054.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-05-08T19:58:52.814633Z",
+      "end_utc": "2013-05-15T19:58:52.814755Z",
+      "source_identifier": "p.055.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-05-15T19:58:52.814755Z",
+      "end_utc": "2013-05-22T19:58:52.814893Z",
+      "source_identifier": "p.056.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-05-22T19:58:52.814893Z",
+      "end_utc": "2013-05-29T19:58:52.815047Z",
+      "source_identifier": "p.057.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-05-29T19:58:52.815047Z",
+      "end_utc": "2013-06-05T19:58:52.815214Z",
+      "source_identifier": "p.058.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-06-05T19:58:52.815214Z",
+      "end_utc": "2013-06-12T19:58:52.815392Z",
+      "source_identifier": "p.059.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-06-12T19:58:52.815392Z",
+      "end_utc": "2013-06-19T19:58:52.815579Z",
+      "source_identifier": "p.060.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-06-19T19:58:52.815579Z",
+      "end_utc": "2013-06-26T19:58:52.815771Z",
+      "source_identifier": "p.061.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-06-26T19:58:52.815771Z",
+      "end_utc": "2013-07-03T19:58:52.815967Z",
+      "source_identifier": "p.062.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-07-03T19:58:52.815967Z",
+      "end_utc": "2013-07-10T19:58:52.816163Z",
+      "source_identifier": "p.063.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-07-10T19:58:52.816163Z",
+      "end_utc": "2013-07-17T19:58:52.816356Z",
+      "source_identifier": "p.064.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-07-17T19:58:52.816356Z",
+      "end_utc": "2013-07-24T19:58:52.816545Z",
+      "source_identifier": "p.065.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-07-24T19:58:52.816545Z",
+      "end_utc": "2013-07-31T19:58:52.816727Z",
+      "source_identifier": "p.066.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-07-31T19:58:52.816727Z",
+      "end_utc": "2013-08-07T19:58:52.816898Z",
+      "source_identifier": "p.067.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2013-08-07T19:58:52.816898Z",
+      "end_utc": "2013-08-14T19:58:52.817056Z",
+      "source_identifier": "p.068.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2010-12-31T23:58:53.816083Z",
+      "end_utc": "2011-03-15T11:19:29.915323Z",
+      "source_identifier": "p.001.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-03-15T11:19:29.915323Z",
+      "end_utc": "2011-03-18T17:58:53.814409Z",
+      "source_identifier": "p.001.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-03-18T17:58:53.814409Z",
+      "end_utc": "2011-03-23T18:58:53.814375Z",
+      "source_identifier": "p.002.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-03-23T18:58:53.814375Z",
+      "end_utc": "2011-03-30T19:58:53.814348Z",
+      "source_identifier": "p.003.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-03-30T19:58:53.814348Z",
+      "end_utc": "2011-04-06T20:58:53.814345Z",
+      "source_identifier": "p.004.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-04-06T20:58:53.814345Z",
+      "end_utc": "2011-04-13T21:58:53.814366Z",
+      "source_identifier": "p.005.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-04-13T21:58:53.814366Z",
+      "end_utc": "2011-04-20T22:58:53.814411Z",
+      "source_identifier": "p.006.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-04-20T22:58:53.814411Z",
+      "end_utc": "2011-04-27T23:58:53.814479Z",
+      "source_identifier": "p.007.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-04-27T23:58:53.814479Z",
+      "end_utc": "2011-05-05T00:58:53.814569Z",
+      "source_identifier": "p.008.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-05-05T00:58:53.814569Z",
+      "end_utc": "2011-05-12T01:58:53.814679Z",
+      "source_identifier": "p.009.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-05-12T01:58:53.814679Z",
+      "end_utc": "2011-05-19T02:58:53.814808Z",
+      "source_identifier": "p.010.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-05-19T02:58:53.814808Z",
+      "end_utc": "2011-05-26T03:58:53.814954Z",
+      "source_identifier": "p.011.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-05-26T03:58:53.814954Z",
+      "end_utc": "2011-06-02T04:58:53.815115Z",
+      "source_identifier": "p.012.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-06-02T04:58:53.815115Z",
+      "end_utc": "2011-06-08T17:58:53.815275Z",
+      "source_identifier": "p.013.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-06-08T17:58:53.815275Z",
+      "end_utc": "2011-06-15T18:58:53.815458Z",
+      "source_identifier": "p.014.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-06-15T18:58:53.815458Z",
+      "end_utc": "2011-06-23T03:58:53.815657Z",
+      "source_identifier": "p.015.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-06-23T03:58:53.815657Z",
+      "end_utc": "2011-06-30T00:58:53.815847Z",
+      "source_identifier": "p.016.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-06-30T00:58:53.815847Z",
+      "end_utc": "2011-07-06T22:58:53.816041Z",
+      "source_identifier": "p.017.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-07-06T22:58:53.816041Z",
+      "end_utc": "2011-07-13T19:58:53.816233Z",
+      "source_identifier": "p.018.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-07-13T19:58:53.816233Z",
+      "end_utc": "2011-07-21T04:58:53.816435Z",
+      "source_identifier": "p.019.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-07-21T04:58:53.816435Z",
+      "end_utc": "2011-07-28T02:58:53.816619Z",
+      "source_identifier": "p.020.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-07-28T02:58:53.816619Z",
+      "end_utc": "2011-08-04T02:58:53.816797Z",
+      "source_identifier": "p.021.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-08-04T02:58:53.816797Z",
+      "end_utc": "2011-08-11T02:58:53.816963Z",
+      "source_identifier": "p.022.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-08-11T02:58:53.816963Z",
+      "end_utc": "2011-08-18T02:58:53.817116Z",
+      "source_identifier": "p.023.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-08-18T02:58:53.817116Z",
+      "end_utc": "2011-08-25T02:58:53.817254Z",
+      "source_identifier": "p.024.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-08-25T02:58:53.817254Z",
+      "end_utc": "2011-09-01T02:58:53.817374Z",
+      "source_identifier": "p.025.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-09-01T02:58:53.817374Z",
+      "end_utc": "2011-09-08T01:58:53.817474Z",
+      "source_identifier": "p.026.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-09-08T01:58:53.817474Z",
+      "end_utc": "2011-09-14T22:58:53.817552Z",
+      "source_identifier": "p.027.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-09-14T22:58:53.817552Z",
+      "end_utc": "2011-09-21T19:58:53.817610Z",
+      "source_identifier": "p.028.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-09-21T19:58:53.817610Z",
+      "end_utc": "2011-09-29T03:58:53.817646Z",
+      "source_identifier": "p.029.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-09-29T03:58:53.817646Z",
+      "end_utc": "2011-10-06T00:58:53.817657Z",
+      "source_identifier": "p.030.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-10-06T00:58:53.817657Z",
+      "end_utc": "2011-10-12T21:58:53.817644Z",
+      "source_identifier": "p.031.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-10-12T21:58:53.817644Z",
+      "end_utc": "2011-10-19T17:58:53.817609Z",
+      "source_identifier": "p.032.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-10-19T17:58:53.817609Z",
+      "end_utc": "2011-10-27T03:58:53.817545Z",
+      "source_identifier": "p.033.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-10-27T03:58:53.817545Z",
+      "end_utc": "2011-11-03T03:58:53.817462Z",
+      "source_identifier": "p.034.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-11-03T03:58:53.817462Z",
+      "end_utc": "2011-11-10T03:58:53.817356Z",
+      "source_identifier": "p.035.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-11-10T03:58:53.817356Z",
+      "end_utc": "2011-11-17T03:58:53.817231Z",
+      "source_identifier": "p.036.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-11-17T03:58:53.817231Z",
+      "end_utc": "2011-11-24T03:58:53.817087Z",
+      "source_identifier": "p.037.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-11-24T03:58:53.817087Z",
+      "end_utc": "2011-12-01T03:58:53.816927Z",
+      "source_identifier": "p.038.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-12-01T03:58:53.816927Z",
+      "end_utc": "2011-12-08T02:58:53.816753Z",
+      "source_identifier": "p.039.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-12-08T02:58:53.816753Z",
+      "end_utc": "2011-12-14T23:58:53.816571Z",
+      "source_identifier": "p.040.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-12-14T23:58:53.816571Z",
+      "end_utc": "2011-12-21T20:58:53.816381Z",
+      "source_identifier": "p.041.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-12-21T20:58:53.816381Z",
+      "end_utc": "2011-12-28T17:58:53.816184Z",
+      "source_identifier": "p.042.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2011-12-28T17:58:53.816184Z",
+      "end_utc": "2012-01-05T01:58:53.815972Z",
+      "source_identifier": "p.043.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-01-05T01:58:53.815972Z",
+      "end_utc": "2012-01-11T22:58:53.815774Z",
+      "source_identifier": "p.044.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-01-11T22:58:53.815774Z",
+      "end_utc": "2012-01-18T20:58:53.815577Z",
+      "source_identifier": "p.045.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-01-18T20:58:53.815577Z",
+      "end_utc": "2012-01-26T04:58:53.815376Z",
+      "source_identifier": "p.046.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-01-26T04:58:53.815376Z",
+      "end_utc": "2012-02-02T01:58:53.815197Z",
+      "source_identifier": "p.047.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-02-02T01:58:53.815197Z",
+      "end_utc": "2012-02-08T22:58:53.815029Z",
+      "source_identifier": "p.048.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-02-08T22:58:53.815029Z",
+      "end_utc": "2012-02-15T19:58:53.814876Z",
+      "source_identifier": "p.049.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-02-15T19:58:53.814876Z",
+      "end_utc": "2012-02-23T04:58:53.814729Z",
+      "source_identifier": "p.050.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-02-23T04:58:53.814729Z",
+      "end_utc": "2012-03-01T01:58:53.814611Z",
+      "source_identifier": "p.051.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-03-01T01:58:53.814611Z",
+      "end_utc": "2012-03-07T20:58:53.814515Z",
+      "source_identifier": "p.052.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-03-07T20:58:53.814515Z",
+      "end_utc": "2012-03-15T02:58:53.814434Z",
+      "source_identifier": "p.053.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-03-15T02:58:53.814434Z",
+      "end_utc": "2012-03-21T21:58:53.814382Z",
+      "source_identifier": "p.054.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-03-21T21:58:53.814382Z",
+      "end_utc": "2012-03-29T03:58:53.814350Z",
+      "source_identifier": "p.055.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-03-29T03:58:53.814350Z",
+      "end_utc": "2012-04-04T21:58:53.814344Z",
+      "source_identifier": "p.056.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-04-04T21:58:53.814344Z",
+      "end_utc": "2012-04-12T04:58:53.814362Z",
+      "source_identifier": "p.057.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-04-12T04:58:53.814362Z",
+      "end_utc": "2012-04-18T20:58:53.814401Z",
+      "source_identifier": "p.058.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2012-04-18T20:58:53.814401Z",
+      "end_utc": "2012-04-26T02:58:53.814467Z",
+      "source_identifier": "p.059.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2009-10-29T23:58:53.817508Z",
+      "end_utc": "2010-06-24T23:58:53.815714Z",
+      "source_identifier": "pfile_recon7_1.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2010-06-24T23:58:53.815714Z",
+      "end_utc": "2010-12-31T23:58:53.816083Z",
+      "source_identifier": "pfile_recon7_2.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2009-08-27T23:58:53.817314Z",
+      "end_utc": "2009-09-28T05:24:37.998201Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2009-09-28T05:24:37.998201Z",
+      "end_utc": "2009-10-01T14:06:49.687730Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2009-10-01T14:06:49.687730Z",
+      "end_utc": "2009-10-29T23:58:53.817508Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-11-05T23:58:54.817410Z",
+      "end_utc": "2009-08-27T23:58:53.817314Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-09-05T23:58:54.817456Z",
+      "end_utc": "2008-10-05T06:11:12.417061Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-10-05T06:11:12.417061Z",
+      "end_utc": "2008-10-07T11:07:00.488001Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-10-07T11:07:00.488001Z",
+      "end_utc": "2008-11-05T23:58:54.817410Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-02-14T23:58:54.814893Z",
+      "end_utc": "2008-09-05T23:58:54.817456Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2007-09-29T23:58:54.817649Z",
+      "end_utc": "2008-01-13T19:17:01.734925Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 1,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-01-13T19:17:01.734925Z",
+      "end_utc": "2008-01-15T18:51:03.179937Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2008-01-15T18:51:03.179937Z",
+      "end_utc": "2008-02-14T23:58:54.814893Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2007-07-04T23:58:54.815987Z",
+      "end_utc": "2007-09-29T23:58:54.817649Z",
+      "source_identifier": "pfile.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2006-11-24T23:58:54.817062Z",
+      "end_utc": "2007-05-29T09:27:41.813374Z",
+      "source_identifier": "msgr_20061125_20070706_recon003_sc.nio"
+    },
+    {
+      "target": -236,
+      "center": 2,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2007-05-29T09:27:41.813374Z",
+      "end_utc": "2007-06-13T15:29:44.812417Z",
+      "source_identifier": "msgr_20061125_20070706_recon003_sc.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2007-06-13T15:29:44.812417Z",
+      "end_utc": "2007-07-04T23:58:54.815987Z",
+      "source_identifier": "msgr_20061125_20070706_recon003_sc.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2006-10-31T22:14:24.040471Z",
+      "end_utc": "2006-11-24T23:58:54.817062Z",
+      "source_identifier": "msgr_20050903_20061125_recon002.nio"
+    },
+    {
+      "target": -236,
+      "center": 2,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2006-10-16T19:25:41.111327Z",
+      "end_utc": "2006-10-31T22:14:24.040471Z",
+      "source_identifier": "msgr_20050903_20061125_recon002.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2005-09-02T23:58:55.817411Z",
+      "end_utc": "2006-10-16T19:25:41.111327Z",
+      "source_identifier": "msgr_20050903_20061125_recon002.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2005-08-09T16:03:31.021065Z",
+      "end_utc": "2005-09-02T23:58:55.817411Z",
+      "source_identifier": "pshort.040803-050903.nio"
+    },
+    {
+      "target": -236,
+      "center": 399,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2005-07-26T22:38:49.021197Z",
+      "end_utc": "2005-08-09T16:03:31.021065Z",
+      "source_identifier": "pshort.040803-050903.nio"
+    },
+    {
+      "target": -236,
+      "center": 10,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2004-08-10T04:05:01.429420Z",
+      "end_utc": "2005-07-26T22:38:49.021197Z",
+      "source_identifier": "pshort.040803-050903.nio"
+    },
+    {
+      "target": -236,
+      "center": 399,
+      "frame": 1,
+      "type": 1,
+      "start_utc": "2004-08-03T07:13:35.210002Z",
+      "end_utc": "2004-08-10T04:05:01.429420Z",
+      "source_identifier": "pshort.040803-050903.nio"
+    }
+  ]
+}

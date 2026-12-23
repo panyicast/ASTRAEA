@@ -1,0 +1,84 @@
+{
+  "mission": "MESSENGER",
+  "full_life_accepted": false,
+  "published_primary": false,
+  "single_current_internal_candidate": "venus1/dynamics_venus1.csv.gz",
+  "trajectory_sha256": "63d7029885b332a95127ced9365861bd05f58fa6969fadc740f1c028c3fccb4d",
+  "method": "Continuous 7D DOP853 numerical reconstruction; one starting seed, zero resets, no ephemeris copy or independent stage splicing.",
+  "scope": {
+    "start_utc": "2004-08-04T00:00:00.000000Z",
+    "end_utc": "2006-11-23T00:00:00.000000Z",
+    "rows": 7190,
+    "days": 841.000011570694,
+    "handoff_utc": "2005-09-02T12:00:00.000000Z",
+    "joint_handoff_jump": 0.0,
+    "initial_mass_kg": 1107.25,
+    "final_mass_kg": 984.6624404967037
+  },
+  "handoff_state_units": "heliocentric J2000 km, km/s, kg",
+  "validation_evidence": "venus1/venus1_trial.json",
+  "heldout_entire": {
+    "old_csv": {
+      "n": 984,
+      "position_rmse_km": 50430697.30921903,
+      "velocity_rmse_m_s": 9022.215589611827,
+      "position_max_km": 131018630.73130251,
+      "velocity_max_m_s": 19823.111506663827
+    },
+    "frozen_prior_stage": {
+      "n": 984,
+      "position_rmse_km": 800105.2457657349,
+      "velocity_rmse_m_s": 849.021523966989,
+      "position_max_km": 7207846.487806516,
+      "velocity_max_m_s": 3431.2469690666535
+    },
+    "joint_refit": {
+      "n": 984,
+      "position_rmse_km": 2047.1538062846766,
+      "velocity_rmse_m_s": 2.1576763464697533,
+      "position_max_km": 18914.4306555932,
+      "velocity_max_m_s": 9.579171024378356
+    }
+  },
+  "stopping_evidence": {
+    "after_venus1": {
+      "n": 30,
+      "position_rmse_km": 11711.761875368737,
+      "velocity_rmse_m_s": 7.410502108342808,
+      "position_max_km": 18914.4306555932,
+      "velocity_max_m_s": 7.546474880631372
+    },
+    "largest_position_error_km": 18914.4306555932,
+    "closest_venus1": {
+      "closest_radius_km": 9022.241151007049,
+      "radius_error_km": -16.83963164796478,
+      "time_error_s": -0.431831258927682,
+      "utc": "2006-10-24T08:33:59.497430Z"
+    },
+    "stage2_frozen_seed_failed": {
+      "n": 518,
+      "position_rmse_km": 1102756.9024685484,
+      "velocity_rmse_m_s": 1170.1764803564233,
+      "position_max_km": 7207846.487806516,
+      "velocity_max_m_s": 3431.2469690666535
+    },
+    "reason": "Unmodeled forces and/or force geometry near the flyby are not resolved; no independent absolute accuracy gate for the whole mission. Do not project this outbound error though later flybys."
+  },
+  "unmodeled_intervals": [
+    {
+      "start_utc": "2004-08-03T06:15:56.537Z",
+      "end_utc": "2004-08-04T00:00:00.000000Z",
+      "reason": "No launcher ascent or reconciled separation-day control replay. The -236 kernel only begins at 07:13:35.210 UTC."
+    },
+    {
+      "start_utc": "2006-11-23T00:00:00.000000Z",
+      "end_utc": "2015-04-30T19:26:01.166Z",
+      "reason": "No continuous validated Venus-2, Mercury 1/2/3 flybys, insertion, orbital maintenance, final descent and impact; archived flight-control records or reconstructed ephemerides do not substitute for a successful solve."
+    }
+  ],
+  "internal_regression_only": [
+    "dynamics.csv.gz",
+    "summary.json"
+  ],
+  "public_changes": []
+}

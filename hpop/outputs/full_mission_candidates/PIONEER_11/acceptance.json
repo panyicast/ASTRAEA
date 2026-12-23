@@ -1,0 +1,160 @@
+{
+  "mission": "PIONEER_11",
+  "full_life_accepted": false,
+  "public_candidate": null,
+  "reason": "No uninterrupted measured navigation states or validated dynamics from launch through final engineering contact. Long post-Saturn propagation supplied explicitly as diagnosis, not full-flight solution.",
+  "endpoint_precision": "NASA date only 1995-11-24; UTC midnight is an evaluation convention, NOT the time of final signal.",
+  "spk_actual_bounds": [
+    "1973-04-06T02:25:00.000Z",
+    "1990-01-02T00:00:00.000Z"
+  ],
+  "naif_target": -24,
+  "kernel_sha256": "babbb7c028fa968f6cd99575f1f050fb3b93298319cc591e031db233146a54a9",
+  "source_start_high_precision": "1979-08-20T11:59:09.817Z",
+  "source_stop_high_precision": "1979-09-04T23:59:09.817Z",
+  "saturn_navigation_replay": "hpop/outputs/pioneer11_sat336_replay/summary.json",
+  "initial_to_replay_join": {
+    "jd": 2444121.5,
+    "delta_position_km": 0.0,
+    "delta_velocity_ms": 0.0
+  },
+  "model": "Carried final integrated 7D state (not SPK reinitialization) from the validated Saturn flyby into heliocentric DE440s differential point-mass gravity: Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune; solar 1PN and 1/r2 SRP with inherited estimated area 6 m2 and Cr=1.3. Saturn system is modeled as a point mass beyond flyby boundary. No invented attitude correction impulses, thermal histories or state resets.",
+  "pre_saturn_legacy_to_validated_arc_mismatch": {
+    "utc": "1979-08-20T11:59:09.817Z",
+    "position_km": 29438.914876782725,
+    "velocity_ms": 27.43891243186703
+  },
+  "legacy_kernel_seams": {
+    "total": 14,
+    "source_changes": 9,
+    "largest_position_km": 458950.71368705976
+  },
+  "cruise_holdouts_old_kernel": {
+    "SAT336 exit to end of PN11H": {
+      "utc_from": "1979-09-05T11:59:09.817Z",
+      "utc_to": "1979-10-31T23:59:59.135Z",
+      "n": 13,
+      "pos_rmse_km": 19739.56121728524,
+      "pos_max_km": 31140.632844773038,
+      "vel_rmse_ms": 5.824337921888958,
+      "vel_max_ms": 6.027988044146498
+    },
+    "PN11I": {
+      "utc_from": "1979-11-01T00:00:00.864Z",
+      "utc_to": "1984-12-30T23:59:59.135Z",
+      "n": 379,
+      "pos_rmse_km": 214213.6993183477,
+      "pos_max_km": 352995.72992412705,
+      "vel_rmse_ms": 2.111507592709318,
+      "vel_max_ms": 2.3708157320378382
+    },
+    "PN11J": {
+      "utc_from": "1984-12-31T00:00:00.863Z",
+      "utc_to": "1990-01-01T23:59:59.135Z",
+      "n": 367,
+      "pos_rmse_km": 40693.1269403133,
+      "pos_max_km": 52751.76568922484,
+      "vel_rmse_ms": 0.16582742781794893,
+      "vel_max_ms": 0.1691766388290848
+    }
+  },
+  "legacy_HPOP_same_cruise_holdouts": {
+    "SAT336 exit to end of PN11H": {
+      "n": 13,
+      "pos_rmse_km": 2919149.0751393097,
+      "pos_max_km": 4545253.031722901,
+      "vel_rmse_ms": 856.7435186966919,
+      "vel_max_ms": 945.2319832818062
+    },
+    "PN11I": {
+      "n": 379,
+      "pos_rmse_km": 75852523.96417023,
+      "pos_max_km": 124656036.17879376,
+      "vel_rmse_ms": 739.8622476751127,
+      "vel_max_ms": 837.698447947536
+    },
+    "PN11J": {
+      "n": 367,
+      "pos_rmse_km": 176041641.79077166,
+      "pos_max_km": 221823478.39830193,
+      "vel_rmse_ms": 623.657230376371,
+      "vel_max_ms": 652.6608035571467
+    }
+  },
+  "physical_csv_audit": [
+    {
+      "file": "DIAGNOSTIC_ONLY_continuous_from_saturn.csv",
+      "status": "PASS",
+      "rows": 2674,
+      "duration_days": 5939.501,
+      "mass_range_kg": [
+        237.27,
+        237.27
+      ],
+      "min_r_earth_km": 1257306827.33,
+      "min_r_moon_km": 1257651101.02,
+      "min_r_planets_km": {
+        "saturn": 80953.71,
+        "sun": 1393476280.47
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "Jupiter_PDS_scalar_check": {
+    "n": 1733,
+    "legacy_HPOP_scalar_range_rmse_km": 1094.4129987819383,
+    "P11A_scalar_range_rmse_km": 834.6912740282307,
+    "comment": "P11-J-POS-6-FLYBY-TRAJ-V1.0, object -24 confirmed by observational label and date; PDS product p11trjjup.tab column PRANGE measures distance to planet center. Science geometry, not raw Doppler; common provenance possible."
+  },
+  "cruise_solver_tolerance_sensitivity": {
+    "n": 1186,
+    "pos_rmse_km": 0.015315116440232705,
+    "pos_max_km": 0.031523298947347574,
+    "vel_rmse_ms": 6.880104561353451e-08,
+    "vel_max_ms": 1.26833331560338e-07
+  },
+  "doppler_end_date_coarse_check": {
+    "date_utc": "1990-10-01T00:00:00Z",
+    "heliocentric_AU": 31.701213876649405,
+    "geocentric_AU": 31.91693525665626
+  },
+  "end_routine_operations_date_coarse_check": {
+    "date_utc": "1995-09-30T00:00:00Z",
+    "heliocentric_AU": 44.07612023681293,
+    "geocentric_AU": 44.147106753984666
+  },
+  "last_signal_date_coarse_model": {
+    "date_utc": "1995-11-24T00:00:00Z",
+    "heliocentric_AU": 44.446370440294906,
+    "geocentric_AU": 45.259293377851314
+  },
+  "legacy_jupiter_validation": {
+    "reference_CA": {
+      "utc": "1974-12-03T05:21:29.800Z",
+      "radius_body_km": 113512.89242063042,
+      "seconds_vs_NAIF_published": 0.0006661258631487366
+    },
+    "legacy_CA": {
+      "utc": "1974-12-03T05:25:13.766Z",
+      "radius_body_km": 112017.01997878065,
+      "seconds_vs_NAIF_published": 223.966340747274
+    },
+    "legacy_vs_old_kernel_8days_hourly": {
+      "n": 193,
+      "pos_rmse_km": 5262.444627450505,
+      "pos_max_km": 12846.45219147009,
+      "vel_rmse_ms": 350.3303132717567,
+      "vel_max_ms": 3604.4111353580506
+    },
+    "caveat": "p11-a DE118 archival geometry; NAIF published CA also comes from this kernel. Not an independent tracking measurement."
+  },
+  "files": {
+    "PIONEER_11_saturn_sat336.csv": "a71643d29bc6d1721805fbee325051ccd305780918d8b882a33959f8e6cb6498",
+    "PIONEER_11_full.csv": "f42411f150cd9ffe7eccccb316b3171bca666318a31ff99403733b28d51b235c",
+    "p11-a.bsp": "babbb7c028fa968f6cd99575f1f050fb3b93298319cc591e031db233146a54a9",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "p11trjjup.tab": "000acdd9864dd136c9bb4dc94cb5c016b37ee913e346f3d2251b37c3cc60e0b1"
+  },
+  "scope": "The preceding 1973-1979 phases were audited, not joined. The long extension is not independently measured after coherent Doppler failed, and pre-1990 archived spacecraft states have uncertain pedigree and large jumps. Historical distance checkpoints are scalar only. No extrapolation recast as truth."
+}

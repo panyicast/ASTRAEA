@@ -1,0 +1,155 @@
+{
+  "name": "21-day scientific mapping forecast degree 8",
+  "initial_utc": "2002-02-19T17:14:55.814Z",
+  "end_utc": "2002-03-12T17:14:55.814Z",
+  "initial_counts": 1,
+  "fit_other_states": 0,
+  "coverage_of_source": "JPL actual mapping nav product, not future orbit predictions; 4-minute archive cadence; same track family as initial state.",
+  "gravity": {
+    "degree": 8,
+    "source": "repo original 8x8"
+  },
+  "model_file_sha256": "0323fbd8a358a7e3f45acbbfc74bb7ba176dee97ee391ec0c3a113181d8ff5c9",
+  "reference_sha256": "2ca3fdbe35c2f79ed4cc9468bdd6809e66f31515de356096f767b3469f941fdc",
+  "requirements": {
+    "21_day_prediction_max_km_downtrack_cross_radial": [
+      20,
+      10,
+      10
+    ],
+    "equator_crossing_s": 6,
+    "reconstruction_km_each_axis": 1,
+    "historical_source": "https://descanso.jpl.nasa.gov/evolution/AAS_14-255.pdf",
+    "not_missionwide": true
+  },
+  "groups": {
+    "48h": {
+      "cartesian": {
+        "pos_rmse_km": 5.1668228407155015,
+        "pos_median_km": 4.693772021318472,
+        "pos_max_km": 9.184769234470144,
+        "vel_rmse_ms": 4.5555315474237,
+        "vel_median_ms": 4.202394293903861,
+        "vel_max_ms": 7.8657295953501185,
+        "n": 720
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.15387813833647426,
+          "max_abs_km": 0.34402659832344895,
+          "within_1km": 720
+        },
+        "downtrack": {
+          "rmse_km": 5.151744423905054,
+          "max_abs_km": 9.171998683002299,
+          "within_1km": 33
+        },
+        "crosstrack": {
+          "rmse_km": 0.3631930294549747,
+          "max_abs_km": 0.8258221858436043,
+          "within_1km": 720
+        }
+      }
+    },
+    "day1_7": {
+      "cartesian": {
+        "pos_rmse_km": 7.595856874100999,
+        "pos_median_km": 6.8508980554921415,
+        "pos_max_km": 12.47052351862108,
+        "vel_rmse_ms": 6.672514028598226,
+        "vel_median_ms": 6.133284991928859,
+        "vel_max_ms": 10.371915988753146,
+        "n": 2520
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 0.4228144342327165,
+          "max_abs_km": 1.226645575995376,
+          "within_1km": 2473
+        },
+        "downtrack": {
+          "rmse_km": 7.507170540046381,
+          "max_abs_km": 12.468134904452754,
+          "within_1km": 115
+        },
+        "crosstrack": {
+          "rmse_km": 1.0773393563272378,
+          "max_abs_km": 2.6832885261939046,
+          "within_1km": 1620
+        }
+      }
+    },
+    "day8_21": {
+      "cartesian": {
+        "pos_rmse_km": 141.13206590010162,
+        "pos_median_km": 108.98463779188478,
+        "pos_max_km": 272.0985433296811,
+        "vel_rmse_ms": 124.68047167729468,
+        "vel_median_ms": 96.18971756552986,
+        "vel_max_ms": 238.39089180663777,
+        "n": 5040
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 4.665715169324846,
+          "max_abs_km": 14.930743656687703,
+          "within_1km": 1275
+        },
+        "downtrack": {
+          "rmse_km": 140.9923347961175,
+          "max_abs_km": 271.69818781955166,
+          "within_1km": 0
+        },
+        "crosstrack": {
+          "rmse_km": 4.201506388055765,
+          "max_abs_km": 8.627440023628118,
+          "within_1km": 631
+        }
+      }
+    },
+    "all": {
+      "cartesian": {
+        "pos_rmse_km": 115.31726828206473,
+        "pos_median_km": 45.57735193815783,
+        "pos_max_km": 272.0985433296811,
+        "vel_rmse_ms": 101.87404392812266,
+        "vel_median_ms": 40.17380909151534,
+        "vel_max_ms": 238.39089180663777,
+        "n": 7560
+      },
+      "rtn": {
+        "radial": {
+          "rmse_km": 3.81735371378007,
+          "max_abs_km": 14.930743656687703,
+          "within_1km": 3748
+        },
+        "downtrack": {
+          "rmse_km": 115.2013231290311,
+          "max_abs_km": 271.69818781955166,
+          "within_1km": 115
+        },
+        "crosstrack": {
+          "rmse_km": 3.4864486203221365,
+          "max_abs_km": 8.627440023628118,
+          "within_1km": 2251
+        }
+      }
+    },
+    "equator_crossings": {
+      "ref_count": 510,
+      "matched": 510,
+      "max_abs_s": 80.06015244801529,
+      "rms_s": 34.4813395661732,
+      "within_6s": 209,
+      "within_6s_first_week": 170,
+      "first_week_n": 170
+    }
+  },
+  "model_notes": "No empirical fitting or state updates. 456 kg is adjacent aerobraking calibration mean, not measured mapping mass. No daily attitude-unloading thruster telemetry included. Actual navigation used MGS75E to degree 65, not modern GMM-3 RM1.",
+  "21_day_deterministic_gates": {
+    "downtrack": false,
+    "crosstrack": true,
+    "radial": false,
+    "crossing_time": false
+  }
+}

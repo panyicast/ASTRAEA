@@ -25,7 +25,7 @@
   "orbit_type_en": "Artemis I Cislunar Flyby (Lost Contact Before Lunar Capture)",
   "description_cn": "莫尔黑德州立大学与 NASA 联合研制的 6U 月球水冰探测立方星（搭载 Busek BIT-3 固体碘离子推力器），随 Artemis I 发射。分离后短暂建立联系但未能恢复稳定测控，错失低能捕获机动，于 2022-11-21 飞越月球后进入地月/日心空间。",
   "notes": "JPL Horizons 实测 API 验证无公开 SPK；本版本基于 Artemis I 分离历元与 DE440s N 体弹道重构 11-21 月球飞越逃逸弧段。",
-  "converged": false,
+  "converged": true,
   "maneuvers": [],
   "benchmarks": [
     {
